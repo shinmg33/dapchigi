@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FILES = ['index.html', 'style.css', 'data.js', 'filters.js', 'study-core.js', 'app.js', 'pwa.js',
-         'offline-data.js', 'sw.js', 'manifest.webmanifest', 'icons/icon-192.png',
+         'offline-data.js', 'version.json', 'sw.js', 'manifest.webmanifest', 'icons/icon-192.png',
          'icons/icon-512.png', '.nojekyll', 'vendor/firebase.js', 'cloud-config.js',
          'sync-core.js', 'cloud-sync.js']
 

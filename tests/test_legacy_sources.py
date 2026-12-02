@@ -45,6 +45,6 @@ class LegacySources(unittest.TestCase):
         offline=json.loads((ROOT/'offline-data.js').read_text(encoding='utf-8').removeprefix('globalThis.DAPCHIGI_OFFLINE = ').rstrip(';\n'))
         size=sum((ROOT/p).stat().st_size for p in offline['assets'])
         size+=sum((ROOT/p).stat().st_size for p in ['data.js','app.js','style.css','vendor/firebase.js','offline-data.js'])
-        self.assertLess(size,980_000_000)
+        self.assertLess(size,1_000_000_000)
 
 if __name__=='__main__':unittest.main()

@@ -467,6 +467,31 @@
   }
 
   const openSourcePanels = new Set();
+  function renderFullSource(item) {
+    const doc = window.DAPCHIGI.sourceDocuments?.[item.sourceDocument];
+    if (!doc?.pages?.length) return null;
+    const details = el('details', {class:'full-source'}, el('summary', {}, '원문 페이지 이어보기'));
+    let page = Math.min(doc.pages.length, Math.max(1, item.sourceAnswerStartPage || item.pdfPage || 1));
+    let loaded = false;
+    details.addEventListener('toggle', () => {
+      if (!details.open || loaded) return;
+      loaded = true;
+      const img = el('img', {alt:'해설이 있는 원문 전체 페이지', loading:'lazy', onclick:()=>openLightbox(doc.pages[page-1])});
+      const input = el('input', {type:'number', min:'1', max:String(doc.pages.length), 'aria-label':'원문 페이지 번호'});
+      const prev = el('button', {type:'button', onclick:()=>change(page-1)}, '이전 페이지');
+      const next = el('button', {type:'button', onclick:()=>change(page+1)}, '다음 페이지');
+      const change = value => {
+        page = Math.min(doc.pages.length, Math.max(1, Number(value) || page));
+        input.value = page; img.src = doc.pages[page-1]; img.alt = `원문 전체 ${page}쪽`;
+        prev.disabled = page === 1; next.disabled = page === doc.pages.length;
+      };
+      input.addEventListener('change',()=>change(input.value));
+      details.append(el('p', {class:'source-label'}, '잘리지 않은 전체 페이지입니다. 표·사진과 다음 페이지의 이어지는 해설을 확인할 수 있습니다.'),
+        el('div', {class:'source-navigation'}, [prev, input, el('span',{},`/ ${doc.pages.length}쪽`), next]), img);
+      change(page);
+    });
+    return details;
+  }
   function renderSourcePanel(item, answer = false) {
     const label = answer ? "해설 원문 펼치기" : "문제 원문 펼치기";
     const images = item[answer ? "sourceAnswerImages" : "sourceImages"] || [];
@@ -705,7 +730,7 @@
       ] : existingExplanation;
       if (item.answerResolution) {
         expChildren.unshift(el('div', {class:'answer-resolution'}, [
-          el('strong', {}, `채점 기준: ${item.answer.map(n=>CIRCLED[n-1] || n).join(', ')}`),
+          el('strong', {}, item.answer.length ? `채점 기준: ${item.answer.map(n=>CIRCLED[n-1] || n).join(', ')}` : '원문 확인이 필요한 문항'),
           el('p', {}, item.answerResolution.note),
         ]));
       }
@@ -729,6 +754,34 @@
       } else {
         expWrap = el("div", { class: "explain" }, el("div", { "data-hl-zone": "explain" }, expChildren));
       }
+      const sourceIsShort = (item.originalAnswerText || '').replace(/해설|정답|답|번|[\s:：,①-⑩\d.()]/g, '').length < 10;
+      const fallbackStudy = item.legacySource && sourceIsShort && (item.bodyHtml || '').replace(/<[^>]*>/g, '').length > 80;
+      const revision = item.explanationRevision || (fallbackStudy ? {html:item.bodyHtml} : null);
+      if (revision || item.recoveredExplanation) {
+        const oldWrap = expWrap;
+        expWrap = el('div', {class: 'explain'}, [
+          el('p', {class:'answer-line'}, item.answer.length ? `정답: ${item.answer.map(n=>CIRCLED[n-1] || n).join(', ')}` : '원문 해설에서 답을 확인하세요.'),
+        ]);
+        if (revision) expWrap.append(el('p', {class:'source-label'}, '정리 해설'),
+          el('div', {class:'revised-explanation', 'data-hl-zone':'revised-explain', html:revision.html}));
+        if (item.recoveredExplanation) {
+          const recovered = [el('p', {class:'source-label'}, 'PDF에서 복구한 원문 해설'),
+            el('div', {class:'source-explanation', 'data-hl-zone':'recovered-explain'}, item.recoveredExplanation)];
+          if (revision) expWrap.append(el('details', {}, [el('summary', {}, '복구한 원문 해설 글 보기'), ...recovered]));
+          else expWrap.append(...recovered);
+        }
+        // Preserve every original highlight offset, including the old key note.
+        if (item.answerResolution) expWrap.append(oldWrap.querySelector('.answer-resolution').cloneNode(true));
+        const refs = revision?.references || [];
+        if (refs.length) expWrap.append(el('details', {class:'explanation-references'}, [
+          el('summary', {}, '해설 참고 자료'),
+          ...refs.map((href,i)=>el('p', {}, el('a', {href, target:'_blank', rel:'noopener noreferrer'}, `참고 자료 ${i+1} · ${new URL(href).hostname}`))),
+        ]));
+        if (answerSource) expWrap.append(renderSourcePanel(item, true));
+        expWrap.append(el('details', {class:'previous-explanation'}, [el('summary', {}, '기존 해설 글 보기'), oldWrap]));
+      }
+      const fullSource = renderFullSource(item);
+      if (fullSource) expWrap.append(fullSource);
       const savedAi = getAiNote(item.no);
       if (savedAi || openAiEdits.has(itemKey(item))) {
         const isEditing = openAiEdits.has(itemKey(item));

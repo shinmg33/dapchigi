@@ -8,12 +8,14 @@ class AnswerResolutions(unittest.TestCase):
         items={(s['id'],str(i['no'])):i for s in data['subjects'] for i in s['items']}
         self.assertEqual(len(items),9178)
         resolutions=json.loads((ROOT/'content/answer-resolutions.json').read_text(encoding='utf-8'))
+        revisions=json.loads((ROOT/'content/explanation-revisions.json').read_text(encoding='utf-8'))
         for sid,entries in resolutions.items():
             for no,r in entries.items():
                 q=items[sid,no]
-                self.assertEqual(q['answer'],r['answer'])
+                expected=revisions.get(sid,{}).get(no,{}).get('answer',r['answer'])
+                self.assertEqual(q['answer'],expected)
                 self.assertTrue(all(1<=n<=len(q['choices']) for n in q['answer']))
-                self.assertFalse(q['manualReview'])
+                self.assertEqual(q['manualReview'],not bool(expected))
                 self.assertTrue(q['bodyHtml'])
         self.assertEqual(items['eye','pdf-0005']['answer'],[4])
         self.assertEqual(items['eye','pdf-0104']['answer'],[1])

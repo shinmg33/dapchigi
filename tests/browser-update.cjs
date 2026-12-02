@@ -1,0 +1,92 @@
+// Real service-worker upgrades on an isolated local origin, never the user's profile.
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const http=require('node:http');
+const {execFileSync}=require('node:child_process');
+const root=path.resolve(__dirname,'..');
+const oldNames=['index.html','app.js','pwa.js','sw.js','offline-data.js','style.css','data.js','cloud-sync.js'];
+const baseline=process.env.DAPCHIGI_OLD_REF||'9dccfa28e2afae9f5cf1f75a5644ce795d0d5641';
+const old=Object.fromEntries(oldNames.map(n=>[n,execFileSync('git',['show',baseline+':'+n],{cwd:root,maxBuffer:60*1024*1024})]));
+const offline=JSON.parse(fs.readFileSync(path.join(root,'offline-data.js'),'utf8').replace(/^globalThis.DAPCHIGI_OFFLINE = /,'').replace(/;\s*$/,''));
+const nextHash=offline.version==='aaaaaaaaaaaaaaaa'?'bbbbbbbbbbbbbbbb':'aaaaaaaaaaaaaaaa';
+let phase='old',bad=false;
+const types={'.js':'application/javascript','.json':'application/json','.html':'text/html','.css':'text/css','.webp':'image/webp','.png':'image/png','.webmanifest':'application/manifest+json'};
+const server=http.createServer((req,res)=>{
+ const name=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\//,'')||'index.html';
+ if(name.includes('..')){res.writeHead(400);res.end();return;}
+ if(bad&&name==='version.json'){res.writeHead(503);res.end();return;}
+ let body;
+ if(phase==='old'&&old[name])body=old[name];
+ else if(phase==='future'&&name==='offline-data.js')body=Buffer.from('globalThis.DAPCHIGI_OFFLINE = '+JSON.stringify({...offline,version:nextHash,appVersion:'1.3.2'})+';\n');
+ else if(phase==='future'&&name==='version.json')body=Buffer.from(JSON.stringify({version:nextHash,appVersion:'1.3.2'}));
+ else {
+  const file=path.join(root,name);
+  if(!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);res.end();return;}
+  body=fs.readFileSync(file);
+ }
+ res.writeHead(200,{'Content-Type':types[path.extname(name)]||'application/octet-stream','Content-Length':body.length,'Cache-Control':'no-store'});res.end(body);
+});
+(async()=>{
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const base=`http://127.0.0.1:${server.address().port}/`;
+ const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+ try {
+  const context=await browser.newContext({viewport:{width:390,height:844}});const page=await context.newPage();const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  async function menu(open){if((await page.locator('#toggleBar').getAttribute('aria-expanded')==='true')!==open)await page.locator('#toggleBar').click();}
+  await page.goto(base+'?subject=path');
+  await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>navigator.serviceWorker.controller);
+  const saved=await page.evaluate(()=>{
+   const values={'dapchigi.progress.v1':JSON.stringify({path:{2:{picked:[1],ok:false,wrongCount:2,attempts:3}}}),'dapchigi.notes.v1':JSON.stringify({path:{2:'업데이트 후 유지'}}),'dapchigi.bookmarks.v1':JSON.stringify({path:{2:true}})};
+   for(const [k,v]of Object.entries(values))localStorage.setItem(k,v);return values;
+  });
+  phase='new';await page.evaluate(async()=>{const reg=await navigator.serviceWorker.ready;await reg.update();});
+  await page.waitForFunction(()=>navigator.serviceWorker.getRegistration().then(r=>!!r.waiting),{timeout:60000});
+  await menu(true);
+  await Promise.all([page.waitForEvent('load'),page.locator('#applyUpdate').click()]);
+  await page.waitForFunction(()=>DAPCHIGI_OFFLINE.appVersion==='1.3.1');
+  for(const [k,v]of Object.entries(saved))assert.equal(await page.evaluate(k=>localStorage.getItem(k),k),v);
+  await page.waitForFunction(()=>document.getElementById('updateStatus').textContent.includes('최신 버전입니다'));
+  assert.equal(await page.locator('#updateBadge').isVisible(),false);
+  await menu(true);assert.equal(await page.locator('#applyUpdate').isVisible(),true);await menu(false);
+  phase='future';await page.evaluate(()=>window.dispatchEvent(new Event('online')));
+  await page.locator('#updateBadge').waitFor({state:'visible'});
+  assert.match(await page.locator('#updateStatus').textContent(),/최신 버전이 아닙니다/);
+  for(const width of [320,390,820,1365]){
+   await page.setViewportSize({width,height:844});
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`no badge overflow at ${width}`);
+   assert.ok((await page.locator('#topbar').boundingBox()).height<70,`compact header at ${width}`);
+  }
+  await page.setViewportSize({width:390,height:844});await page.screenshot({path:path.join(root,'work/update-badge-mobile.png')});
+  await page.waitForFunction(()=>!document.getElementById('updateBadge').disabled);
+  await Promise.all([page.waitForEvent('load'),page.locator('#updateBadge').click()]);
+  await page.waitForFunction(()=>DAPCHIGI_OFFLINE.appVersion==='1.3.2');
+  await page.waitForFunction(()=>document.getElementById('updateStatus').textContent.includes('최신 버전입니다'));
+  assert.equal(await page.locator('#updateBadge').isVisible(),false);
+  for(const [k,v]of Object.entries(saved))assert.equal(await page.evaluate(k=>localStorage.getItem(k),k),v);
+  await menu(true);await page.locator('#openOffline').click();await page.selectOption('#offlineSubject','path_cheonan1');
+  await page.locator('#downloadSubject').click();await page.waitForFunction(()=>document.getElementById('downloadStatus').textContent.includes('다운로드 완료'));
+  await page.locator('#closeOffline').click();
+  await context.setOffline(true);
+  const offlinePage=await page.evaluate(async()=>{
+   const file=DAPCHIGI.sourceDocuments['path_cheonan1.pdf'].pages[18];const response=await fetch(file);
+   return {ok:response.ok,missing:response.headers.has('X-Dapchigi-Offline-Missing'),size:(await response.blob()).size};
+  });
+  assert.ok(offlinePage.ok&&!offlinePage.missing&&offlinePage.size>1000,'full original page is included in subject offline download');
+  await context.setOffline(false);
+  await menu(true);await context.setOffline(true);await page.locator('#applyUpdate').click();
+  assert.match(await page.locator('#updateStatus').textContent(),/인터넷 연결/);
+  assert.doesNotMatch(await page.locator('#updateStatus').textContent(),/최신 버전입니다/);
+  bad=true;await context.setOffline(false);
+  await page.waitForFunction(()=>!document.getElementById('applyUpdate').disabled);
+  await page.locator('#applyUpdate').click();
+  await page.waitForFunction(()=>document.getElementById('updateStatus').textContent.includes('실패'));
+  assert.equal(await page.locator('#applyUpdate').isEnabled(),true);
+  bad=false;await page.locator('#applyUpdate').click();
+  await page.waitForFunction(()=>document.getElementById('updateStatus').textContent.includes('최신 버전입니다'));
+  assert.deepEqual(errors,[]);
+  console.log('PWA passed: v1.3.0 -> v1.3.1 -> next release, outdated-only badge, one-click apply, progress/notes/bookmarks preserved, mobile header, offline and network error recovery.');
+ } finally {await browser.close();await new Promise(resolve=>server.close(resolve));}
+})().catch(e=>{console.error(e);server.close();process.exitCode=1;});

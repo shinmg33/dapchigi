@@ -1,0 +1,2390 @@
+{
+  "pedi": {
+    "222": {
+      "sourceHash": "458cefb4dddecf267d5192923efa3ba8fee6fb902e3e6c84ef5b69500c5773da",
+      "html": "<ul><li><strong>핵심 근거:</strong> 염색체 구조 이상 중 결실(미세결실)과 관련된 질환은 <strong>Prader-Willi 증후군(`15q11-13` 부계)</strong>, <strong>DiGeorge 증후군(`22q11.2`)</strong>, <strong>Williams 증후군(`7q11.23`)</strong>의 3가지다.</li><li><strong>오답 컷:</strong> ② Down(`+21`), ⑦ Klinefelter(`47,XXY`), ⑧ Edwards(`+18`)는 염색체 수적 이상이다. ① Noonan은 단일 유전자 변이(AD), ④ Fragile X는 삼핵산 반복 서열 확장(`FMR1` CGG) 질환이다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "287": {
+      "sourceHash": "bb7b08d3f8c964a387ec87a069b3c43ae3e82c730ab394d46621781108d93f0d",
+      "html": "<ul><li><strong>핵심 근거:</strong> 해면 혈관종은 병적 혈관 병변이므로 추가 평가와 처치가 필요하다. 나머지는 정상 신생아에서 보이는 일과성 병변이다.</li><li><strong>오답 컷:</strong> ② 피지샘 증식(sebaceous hyperplasia)은 모체 안드로겐 때문에 코에 생기는 노란 구진으로, 저절로 없어진다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "420": {
+      "sourceHash": "3c43e6dea0225ea5d527ecf7df6195129500fd3e32e40a95ebf9870a41f47c10",
+      "html": "<ul><li><strong>핵심 근거:</strong> 루푸스 산모의 anti-Ro/SSA·anti-La/SSB 항체가 태반을 통과해 신생아 루푸스를 일으키며, 가장 중요한 합병증이 <strong>선천 완전 방실 차단</strong>이다.</li><li><strong>오답 컷:</strong> ② 저혈당증과 ⑤ 저칼슘혈증은 당뇨병 산모 신생아의 대표 합병증이다. ③ 자궁 내 성장지연은 루푸스 산모에서도 생길 수 있으나(태반 혈관 병변, 항인지질항체), 루푸스에 특징적인 이상은 심장 전도 장애다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "422": {
+      "sourceHash": "d77d33eab64ad45a4d519eda9315f5b94243a62886dc120e6a009abc08be85c0",
+      "html": "<ul><li><strong>핵심 근거:</strong> 모체 청색증형 심질환은 태아로 가는 산소 공급을 줄여 자궁 내 성장지연과 조산을 일으킨다.</li><li><strong>오답 컷:</strong> ① 모체 Graves병의 TSH 수용체 자극 항체(TSI)가 태반을 통과하면 신생아 <strong>갑상샘 기능 항진증</strong>이 생긴다. ⑤ 모체 부갑상샘 항진증은 태아 부갑상샘을 억제해 신생아 <strong>저칼슘혈증</strong>(테타니)을 일으킨다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "449": {
+      "sourceHash": "5c7e19d04eb439a13419ba6a713eac1a60a9b295db043122ff167b85edd07848",
+      "html": "<ul><li><strong>핵심 근거:</strong> 증상이 있는 신생아 저혈당은 반드시 정맥 포도당으로 치료하며, 항경련제는 1차 치료가 아니다.</li><li><strong>오답 컷:</strong> ① 고위험 신생아는 혈당이 정상이고 수유가 가능하면 생후 1시간 이내에 조기 수유를 시작해 저혈당을 예방하므로 옳은 설명이다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "469": {
+      "sourceHash": "e54574208ed229dc105929af115293fcceaef82316634e0350800454d8492f25",
+      "html": "<ul><li><strong>이미지 소견:</strong> 문제에서 말하는 구강 점막 사진이 추출되지 않았다 [이미지 확인 필요]. 문맥상 Koplik 반점으로 보이며, 본문만으로도 진단할 수 있다.</li><li><strong>핵심 근거:</strong> 4일간의 발열과 심한 기침, 콧물, 눈곱(결막염)이 있다가 얼굴, 목, 몸통 순으로 홍반성 발진이 나타났으므로 <strong>홍역</strong>이다.</li><li><strong>오답 컷:</strong> ⑤ 돌발진은 고열이 <strong>떨어진 뒤</strong> 몸통에서 발진이 시작되며 3C가 뚜렷하지 않다. ① 풍진은 전구 증상이 가볍고 뒤통수 림프절 비대가 특징이다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "481": {
+      "sourceHash": "56636d78528bda8ad11415aa8e7b9bda5fc61136005a72b15c99df384dc4d87d",
+      "html": "<ul><li><strong>이미지 소견:</strong> 팔 신측에 레이스 모양(망상)의 홍반성 발진이 퍼져 있다.</li><li><strong>핵심 근거:</strong> 열 없이 뺨의 홍반(slapped cheek)으로 시작해 팔다리에 레이스 모양 망상 발진이 이어지면 Parvovirus B19에 의한 <strong>감염홍반(erythema infectiosum, 제5병)</strong>이다.</li><li><strong>오답 컷:</strong> ① 돌발진은 6~15개월 영아에서 3~5일 고열 후 해열과 함께 몸통에 발진이 나온다. ③ 결절홍반(erythema nodosum)은 정강이 신측의 압통성 피하 결절이다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "481-2": {
+      "sourceHash": "910f337b54e3f9c55b1d6b3cf2206b65c5e26c7014a42417e26381864784b8f7",
+      "html": "<ul><li><strong>이미지 소견:</strong> 위는 회백색 삼출막으로 덮인 비대 편도, 아래는 말초혈액도말의 넓고 푸른 세포질을 가진 비정형 림프구(atypical lymphocyte)다(21년도 유사 문항 사진으로 대체).</li><li><strong>핵심 근거:</strong> 고열, 인후통, 삼출성 편도염, 경부 림프절 비대, 비정형 림프구는 EBV에 의한 <strong>전염단핵구증(infectious mononucleosis)</strong>이다. anti-VCA IgG는 IgM과 함께 증상 발현 시점에 이미 양성이므로 입원 당시 양성일 가능성이 높다.</li><li><strong>오답 컷:</strong> ② 가장 심한 합병증은 <strong>비장 파열</strong>이다. ④ 급성기 혈중 EBV DNA PCR은 대개 양성이다. ① 발진은 3~15%에서만 나타나며, ampicillin을 투여하면 크게 늘어난다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "484": {
+      "sourceHash": "175dc47717d98c6eb7866bae7f0d8728ac6369751656095d35ae1c38aaa66788",
+      "html": "<ul><li><strong>이미지 소견:</strong> 위는 회백색 삼출막이 덮인 비대 편도, 아래는 넓고 푸른 세포질을 가진 비정형 림프구다.</li><li><strong>핵심 근거:</strong> 고열, 인후통, 삼출성 편도염, 경부 림프절 비대, 비정형 림프구는 EBV 전염단핵구증이다. 가장 치명적인 합병증은 <strong>비장 파열</strong>이므로 2~4주간 접촉성 운동을 피한다.</li><li><strong>오답 컷:</strong> 항생제 치료는 필요 없고 대증치료가 원칙이다(ampicillin 투여 시 발진 유발). 진단은 비정형 림프구, 이종친화항체(heterophile antibody) 검사, EBV 특이 항체 검사로 하며 림프절 생검은 필요 없다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "484-2": {
+      "sourceHash": "3e8f906bbf84a5013a1861edd67c146b75c1a4452968a3662529e6a24d07ec37",
+      "html": "<ul><li><strong>이미지 소견:</strong> 삼출성 편도염과 비정형 림프구 사진이다.</li><li><strong>핵심 근거:</strong> anti-VCA IgM과 IgG는 증상이 나타날 무렵 이미 양성이므로, 입원 당시 anti-VCA IgG 양성일 가능성이 높다.</li><li><strong>오답 컷:</strong> ④ 급성기 혈중 EBV DNA PCR도 양성인 경우가 많아 매력적이지만, 교과서·강의록이 명확히 제시하는 것은 VCA 항체 양성이라 ⑤가 공식 답이다. ③ 간비대는 10~15%에서만 생긴다(간효소 상승은 약 80%). ① 가장 심한 합병증은 간이 아니라 비장 파열이다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "501": {
+      "sourceHash": "aaa614f88ca92b0d6283e388d26c6fdd94761977a6449c26fc34d045ab9d3c8d",
+      "html": "<ul><li><strong>핵심 근거:</strong> 9개월 영아에서 3일간 39℃ 이상 고열 뒤 해열과 함께 얼굴과 몸통에 반구진 발진이 나왔으므로 돌발진이며, 원인은 <strong>HHV-6</strong>(일부 HHV-7)이다.</li><li><strong>오답 컷:</strong> ③ Parvovirus B19는 감염홍반, ① 풍진 바이러스는 미열과 동시에 나오는 발진, ② 콕사키 A는 수족구병과 herpangina의 원인이다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "502": {
+      "sourceHash": "b474f1a757699797ba5c18098a6b0f6034f0e091057da62c613efc56b9bec833",
+      "html": "<ul><li><strong>이미지 소견:</strong> 영아의 등에 작은 분홍색 반구진 발진이 미만성으로 퍼져 있다.</li><li><strong>핵심 근거:</strong> 고열 뒤 급격한 해열과 함께 몸통에 반구진 발진이 나오면 돌발진이다.</li><li><strong>오답 컷:</strong> 7 감염홍반은 열 없이 뺨 홍조로 시작한다. 1 성홍열은 발열과 동시에 목·겨드랑이에서 시작하는 작은 구진 발진과 딸기혀가 있다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "509": {
+      "sourceHash": "5de73991b6e87b16542545070d628d3efb6c623f12de6c15dafc52f412138209",
+      "html": "<ul><li><strong>핵심 근거:</strong> 상기도 감염 증상 없이 갑자기 시작한 고열, 두통·구토·복통·인후통, 진한 붉은 인두와 연구개·목젖의 출혈 반점, 압통성 전경부 림프절 비대, 햇볕에 탄 피부에 소름이 돋은 듯한 발진은 성홍열이다.</li><li><strong>오답 컷:</strong> ① 포도알균 화상 피부 증후군은 Nikolsky 징후와 표피 박리가 있고 인두염이 없다. ② 독성 쇼크 증후군은 저혈압과 다장기 침범이 필수다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "510": {
+      "sourceHash": "67868c58e6f6c1c8436007d14f09496a5365f99f777fc49d01005c1f12fd56a8",
+      "html": "<ul><li><strong>핵심 근거:</strong> 성홍열 발진은 발열 1~2일 뒤 목, 겨드랑이, 사타구니에서 시작해 24시간 안에 전신으로 퍼지고, 3~7일 뒤 사라지면서 낙설이 생긴다.</li><li><strong>오답 컷:</strong> ① 급성 류마티스열은 <strong>인두 감염</strong> 뒤에만 생기고, 피부 감염 혈청형은 사구체신염을 일으킨다. ④ 항생제는 류마티스열을 예방하지만 급성 사구체신염은 예방하지 못한다. ③ 적절한 항생제 투여 후 <strong>24시간</strong>이 지나면 전염력이 사라진다. ⑤ ASO는 감염 1~3주 뒤 오르기 시작해 3~5주에 최고치이므로 발병 초기에는 두드러지지 않는다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "512": {
+      "sourceHash": "5f7c9bd3138e63560db4cdb2a5f7636be1beb49e34a7bc1d45907be04d47ede1",
+      "html": "<ul><li><strong>핵심 근거:</strong> 창백한 입 주위(circumoral pallor), 흰 딸기혀, 목·겨드랑이에서 시작해 전신으로 퍼지는 발진은 <strong>성홍열(scarlet fever)</strong>이다. 선지 중 GAS 감염을 증명하는 검사는 <strong>ASO</strong> 역가 측정이다.</li><li><strong>오답 컷:</strong> ④ Rheumatoid factor는 GAS 감염과 무관하다. ①②③ streptokinase, hyaluronidase 등은 GAS가 만드는 효소일 뿐 일상 진단검사가 아니다. 실제 급성기 확진은 인두 배양과 신속항원검사가 우선이다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "518": {
+      "sourceHash": "993bfc1629b87cd23bf3f88e382b26482443c0a6e865957bd143cb50e4fe480a",
+      "html": "<ul><li><strong>핵심 근거:</strong> 백일해의 1차 약은 macrolide(erythromycin, clarithromycin, azithromycin)이고 대체약은 TMP-SMX다.</li><li><strong>오답 컷:</strong> ① cephalosporin과 ④ penicillin은 백일해에 효과가 없다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "543": {
+      "sourceHash": "e4183aafcf56699467a3a7f7f7b70a2758f74abd64815a861154712c9671d28e",
+      "html": "<ul><li><strong>핵심 근거:</strong> 장티푸스는 조기 진단 후 적절한 항생제(ceftriaxone, azithromycin 등) 치료가 핵심이다.</li><li><strong>오답 컷:</strong> ⑤ 경구 약독화 생백신(Ty21a)은 <strong>6세 이상</strong>에서 쓰고, 2세 이상에서 쓰는 것은 비경구 <strong>Vi 다당 백신</strong>이다. ③ 만성 보균은 소아에서 낮다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "559": {
+      "sourceHash": "988b3bf1ab67b99e3c5105255b8e5a659128799fcc5ec0c8c9bce49b301a80b3",
+      "html": "<ul><li><strong>핵심 근거:</strong> TSS는 모세혈관 누출로 인한 분포성 쇼크이므로 대량의 수액 공급이 치료의 핵심이다. 여기에 감염원 제거(탐폰 제거, 배농)와 항포도알균 항생제, 독소 생성을 억제하는 clindamycin을 병용한다.</li><li><strong>오답 컷:</strong> ① 재발 시 증상은 오히려 <strong>경하다</strong>. ③ 딸기혀는 흔한 소견이다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "629": {
+      "sourceHash": "919b6de540ea16ee75ce83417faf00ea478a64aa89ec616787c9f4a38e93660a",
+      "html": "<ul><li><strong>이미지 소견:</strong> 아랫입술 안쪽과 구강 점막에 붉은 테두리로 둘러싸인 노란색의 둥글고 얕은 궤양이 1~2개씩 흩어져 있고, 잇몸 침범은 없다.</li><li><strong>핵심 근거:</strong> 잇몸을 침범하지 않은 경계가 뚜렷한 소수의 얕은 궤양은 <strong>아프타 구내염(aphthous stomatitis)</strong>이다. 원인은 불명이며 약 30%에서 가족력이 있다.</li><li><strong>오답 컷:</strong> ①②③⑤ 동통성 경부 림프절 비대, HSV 원인, 아시클로버(acyclovir) 치료, 탈수와 산증은 모두 <strong>헤르페스 잇몸구내염(herpetic gingivostomatitis)</strong>의 특징이다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "635": {
+      "sourceHash": "add9cdbe46ef2edef0a4a7dae69783dafb351ba8b8492e84a6cae765678fc14e",
+      "paragraphs": [
+        "잦은 역류와 사래·기침, 체중 증가 불량은 합병증을 동반한 위식도역류병을 의심하게 한다. 원문은 식후 양와위를 부적절한 조치로 채점했으나, 이를 수면 중 복와위 권고로 받아들이면 안 된다. 영아는 역류가 있어도 수면 시 평평하고 단단한 수면면에 바로 눕히는 것이 원칙이다. 이 문항의 과거 체위 설명과 안전수면 원칙을 구분한다."
+      ],
+      "sources": [],
+      "references": [
+        "https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/What-is-the-safest-sleep-solution-for-my-baby-with-reflux.aspx"
+      ]
+    },
+    "674": {
+      "sourceHash": "5f541c89341b02f97bab127e974c05e66067e087b613528120505cfd75a0799e",
+      "html": "<ul><li><strong>핵심 근거:</strong> PEF는 일중 변동이 있어 오후(약 오후 4시)에 가장 높고 새벽(약 오전 4시)에 가장 낮다.</li><li><strong>오답 컷:</strong> ② PEF는 3회 측정 중 <strong>최고값</strong>을 쓴다. ④ FEV1도 재현성 있는 검사를 3회 이상 얻어야 한다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "676": {
+      "sourceHash": "8eb43f8869dedfbce0a46061abad00056515b58d0b8f123dbf0ef5ebfe091401",
+      "html": "<ul><li><strong>핵심 근거:</strong> FEV1은 재현성이 우수하고 기도 폐쇄를 예민하게 반영해 천식 진단과 조절 평가에 가장 널리 쓰인다.</li><li><strong>오답 컷:</strong> ③④ MMEF(FEF25~75%)는 소기도 폐쇄에 민감하지만 변동이 커 재현성이 떨어진다. ② PEFR은 노력 의존적이어서 재현성이 낮다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "688": {
+      "sourceHash": "4ca0874a8ef1e3ada6fe03db59255ad128391815ea32903e7077b06c79d2e1e9",
+      "html": "<ul><li><strong>핵심 근거:</strong> 엎드리면 호전되는 수유 시 천음은 후두연화증이며 대부분 1~2세에 자연 호전되므로 경과 관찰한다.</li><li><strong>오답 컷:</strong> ③ 수유 후 상체 거상은 위식도역류 처치다. ②⑤ 스테로이드나 기관지확장제는 구조적 연골 미성숙에 효과가 없다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "690": {
+      "sourceHash": "32294b637a9474f364a37a18825516862724dc842441ebcbc578147f477e7929",
+      "html": "<ul><li><strong>핵심 근거:</strong> 엎드리면 후두개와 성문상부 조직이 앞으로 떨어져 기도가 넓어지므로 증상이 줄어든다.</li><li><strong>오답 컷:</strong> ① 후두연화증의 일부(약 10~20% 이상)에서 기관연화증 같은 다른 기도 병변이 동반된다. ③④ 중증에서는 수유곤란과 성장 지연이 생길 수 있고, 이것이 수술 적응증이다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "711": {
+      "sourceHash": "74fac893d649951da19e4fcdb3031edf66d9df289859ee8eb2bda74b8e86e583",
+      "html": "<ul><li><strong>핵심 근거:</strong> 크루프(croup)는 경증이라도 <strong>경구 dexamethasone 1회</strong>(0.15~0.6 mg/kg)로 재방문과 입원이 줄어든다. 스테로이드는 중증도와 관계없이 모든 크루프의 기본 치료다.</li><li><strong>오답 컷:</strong> ② 차갑거나 습한 공기(cool mist)는 무작위 연구에서 효과가 입증되지 않아 응급실 치료로 권장되지 않는다. ⑤ 급성 후두개염(epiglottitis)은 <strong>기도 확보</strong>와 항생제가 핵심이며, 에피네프린 흡입은 도움이 되지 않는다. ①은 후두기관기관지염(laryngotracheobronchitis)처럼 하기도까지 퍼질 수 있으므로 틀리다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "720": {
+      "sourceHash": "d21529d81d70e71ff706c1100473167914e745f1c6556af3194122038b5b171c",
+      "html": "<ul><li><strong>핵심 근거:</strong> 건강하던 8개월 영아가 상기도 감염 증상 뒤 라음, 천명, 흉부 함몰을 보이므로 급성 세기관지염이고, 주원인은 <strong>RSV</strong>다.</li><li><strong>오답 컷:</strong> ④ 크루프는 흡기 천명과 쉰 목소리가 특징이며 하기도 라음과 호기 천명은 맞지 않는다. ② 첫 천명인 영아이므로 천식 악화가 아니다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "722": {
+      "sourceHash": "5d3053d144d853be111e03fd64d616b0576803d4784b403ea7c78e53fae242a8",
+      "html": "<ul><li><strong>핵심 근거:</strong> 보챔은 저산소증의 신호일 수 있으며, 진정제는 <strong>호흡을 억제</strong>하므로 세기관지염에서 피한다.</li><li><strong>오답 컷:</strong> ③ 홍창의는 사망률을 1% 미만으로 보고, 사망 원인을 조절되지 않는 무호흡 발작, 심한 호흡 산증, 탈수로 기술한다. ⑤ 머리와 가슴을 30~40도 올리고 목을 젖히는 자세는 교과서의 보조요법이다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "723": {
+      "sourceHash": "7330dd70980b1c29a36c31054fd9fff74f806146bdffe02607195ea5f5f1d41e",
+      "html": "<ul><li><strong>핵심 근거:</strong> 천명 과거력이 없는 6개월 영아의 <strong>첫 천명</strong>이므로 천식보다 급성 세기관지염을 먼저 생각한다.</li><li><strong>오답 컷:</strong> ③ 진정제를 쓰지 않는 것은 옳은 설명이다. ④ 무호흡 발작, 호흡 산증, 탈수는 교과서에 나온 주요 사망 원인이다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "726": {
+      "sourceHash": "8063da7203391513f98b95150f3b38bc8558efdb3bcbe1b9416c32ce1be6dedd",
+      "html": "<ul><li><strong>핵심 근거:</strong> 영아는 코로 숨을 쉬므로 <strong>비강 흡인</strong>만으로도 호흡곤란과 수유 곤란이 좋아진다.</li><li><strong>오답 컷:</strong> ③ 건강했던 영아에게 스테로이드는 권장되지 않는다. ⑤ 고장성 식염수는 입원 환아에서 도움이 될 수 있다(725번).</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "740": {
+      "sourceHash": "3618fdcf43f7bc61ebdc43ed084e725a2cfb8996bd70a6f6bd8ce95c2d2f9c50",
+      "html": "<ul><li><strong>핵심 근거:</strong> 1차 약제는 <strong>macrolide</strong>(azithromycin, clarithromycin)다. 세포벽이 없어 β-lactam은 듣지 않는다.</li><li><strong>오답 컷:</strong> ② 청소년도 흔하지만 발생률이 가장 높은 연령은 3~10세 학동기 전후다. ③ 콧물은 주 증상이 아니다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "757": {
+      "sourceHash": "053497f0e784ea8d64251287e92e99cb5af4e2a03e1efcd798f09bc15a36a491",
+      "html": "<ul><li><strong>핵심 근거:</strong> 좌측 흉골연 3도 범수축기 잡음은 VSD를 시사하는 병적 잡음이므로 심초음파가 필요하다.</li><li><strong>오답 컷:</strong> ④ 8세의 3도 musical 잡음은 Still 잡음이다. Still 잡음은 3도까지 들릴 수 있어 무해성이다. ③ 고개를 숙이면 사라지는 지속성 잡음은 정맥 잡음이다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "873": {
+      "sourceHash": "486d4718e59513f4edb048597eb0ded7b288163540a6b44a233d957a8dfd17f5",
+      "html": "<ul><li><strong>핵심 근거:</strong> 3주 전 복통, 관절통, 하지 자반 뒤에 혈뇨가 생겼고 C3와 ASO가 정상이므로 HSP 신염이다.</li><li><strong>오답 컷:</strong> ⑤ 사슬알균 감염 후 토리콩팥염은 C3가 감소한다. ② 루푸스 신염은 항핵항체 양성과 보체 감소가 동반된다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "876": {
+      "sourceHash": "55a5f409d73d61796901ac2d467cafc7eca2ddfa54cdac61c5a8289599a648fe",
+      "html": "<ul><li><strong>핵심 근거:</strong> 보체 감소는 SLE 활동성을 반영하고, 나비 모양 발진(malar rash) 등 피부 병변은 광과민성을 보여 햇빛 노출 후 악화된다. 두 선지 모두 맞는 내용이라 문제 오류로 보고 복수 정답으로 처리한다.</li><li><strong>오답 컷:</strong> ⑤ anti-dsDNA는 활동성을 <strong>반영한다</strong>. ① ANA는 대부분 <strong>양성</strong>이다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "886": {
+      "sourceHash": "740578cd03b4078cf41a354f8a87329406d28caa8b2d1a9072754d02d83db616",
+      "html": "<ul><li><strong>핵심 근거:</strong> 철분제 투여 후 48~72시간에 그물적혈구가 증가하기 시작해 5~7일째 최고치에 이른다.</li><li><strong>오답 컷:</strong> ② 골수 적혈구계 증식은 36~48시간에 먼저 나타난다. ① 덜 보채고 식욕이 좋아지는 것은 12~24시간이다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "895": {
+      "sourceHash": "ae2262d7d204dc408d66d619596755fc3b14c7c28b6fb79532206c2a8d5be290",
+      "html": "<ul><li><strong>핵심 근거:</strong> 철분제 반응 중 가장 늦은 것은 1~3개월에 걸친 <strong>저장철 보충</strong>이다. 그래서 혈색소가 정상화된 뒤에도 2~3개월 더 투여한다.</li><li><strong>오답 컷:</strong> ③ 혈색소 상승은 4~30일에 나타난다. ② 식욕 증진은 12~24시간으로 가장 빠르다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "913": {
+      "sourceHash": "f2b8dd07d25b0a4005b6f3dd1bc739ca6fff8e4d82853b57a0a5c0f8b7bc2e3c",
+      "html": "<ul><li><strong>핵심 근거:</strong> 탯줄 탈락 후 출혈이 있고 BT·PT·혈소판은 정상인데 aPTT만 85초로 연장되었다. 혈우병 A를 먼저 확인하기 위해 factor VIII을 정량한다.</li><li><strong>오답 컷:</strong> ③ BT가 정상이므로 vWD 가능성은 낮다. ①② 혈소판 수와 BT가 정상이므로 혈소판 기능이나 항혈소판 항체 검사는 필요 없다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "914": {
+      "sourceHash": "304418c945705b42cdf7f8c896e33e876797a4589da023474316c76682917f31",
+      "html": "<ul><li><strong>핵심 근거:</strong> 발치 후 지혈 장애와 잦은 멍이 있고 aPTT만 단독 연장되어 있다. 내인계 결핍을 확인하기 위해 factor VIII 정량을 시행한다(여아에서도 보인자 lyonization이나 vWD 2N형 등으로 VIII이 낮을 수 있다).</li><li><strong>오답 컷:</strong> ① 혼합검사(mixing test)는 억제인자와 결핍을 감별하는 단계로 시험 정답 흐름상 응고인자 정량이 우선이다. ⑤ 루푸스 항응고인자는 aPTT를 연장시키지만 출혈보다 혈전을 일으킨다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "929": {
+      "sourceHash": "227949b0e32bf9a9b941ce64f480e98ab5b0b0500a48cb12273541e17c657efa",
+      "html": "<ul><li><strong>핵심 근거:</strong> 혈소판 9,000이고 코피가 있어 치료가 필요한 ITP다. <strong>Rh(−)</strong>이므로 항D항체는 쓸 수 없고 선지에 스테로이드가 없어 IVIG가 정답이다.</li><li><strong>오답 컷:</strong> ③ Rh(−)에서는 항D항체가 무효다. ② 신선냉동혈장은 PT·aPTT가 정상이므로 의미가 없다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "945": {
+      "sourceHash": "e47d383a8970b1ee04f682147c6e472e0350cdf580b43582d04beb8f031abd9a",
+      "html": "<ul><li><strong>핵심 근거:</strong> 염색체 50개 이상의 고배수성(hyperdiploidy, DNA index ≥1.16)은 항암제 감수성이 높아 좋은 예후인자다.</li><li><strong>오답 컷:</strong> ③ IKZF1 결손은 Ph-like ALL과 관련된 나쁜 예후인자다. ⑤ 1세 이하 또는 10세 이상은 나쁜 예후다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "947": {
+      "sourceHash": "33fa4e64fb76235cd84fdc77c6307957676e2b624f26cab284b2b9a1bcb399b7",
+      "html": "<ul><li><strong>핵심 근거:</strong> TEL/AML1(ETV6-RUNX1) 재배열은 좋은 예후인자다.</li><li><strong>오답 컷:</strong> ② 진단 시 백혈구 5만 이상은 나쁜 예후다. ④ IKZF1 결손은 나쁜 예후다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "953": {
+      "sourceHash": "05a50ce8f37d90373e11a4cb347fc0a3beddca32f3aba411c2e86808844c17b1",
+      "html": "<ul><li><strong>핵심 근거:</strong> 재발 부위는 골수가 가장 흔하고, 그다음이 중추신경계와 고환이며, 신장 재발은 드물다.</li><li><strong>오답 컷:</strong> ③ 종격동은 T세포 ALL에서 처음 진단 시에도, 재발 시에도 나타날 수 있다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "985": {
+      "sourceHash": "703023a24001e4acb7d0eaa0e5558231ebdd51d8c8f47aa28ba9136966d51423",
+      "html": "<ul><li><strong>핵심 근거:</strong> 부종, 고혈압, 혈뇨가 없고 알부민과 크레아티닌이 정상인 단독 단백뇨는 먼저 <strong>아침 첫 소변</strong>으로 재검해 기립성 단백뇨를 감별한다.</li><li><strong>오답 컷:</strong> ④ 24시간 요단백 검사는 기립성 단백뇨가 배제되고 고정 단백뇨로 확인된 뒤 양을 정할 때 쓴다. ③ 신생검은 아직 적응증이 아니다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "996": {
+      "sourceHash": "04791aeebca5d1bf495c67f586e124840c6dc113c4deec8e5ba8229b7d1e1bbe",
+      "html": "<ul><li><strong>핵심 근거:</strong> 인후염 7일 뒤 혈뇨, 부종, 고혈압, ASO 상승, C3 감소로 APSGN이며, 혈압 145/95 조절을 위해 항고혈압제를 쓴다. 혈색소 8.5는 체액 과다에 의한 희석성 빈혈로 설명된다.</li><li><strong>오답 컷:</strong> ① 크레아티닌 0.6으로 콩팥 기능이 유지되어 투석 적응증(심한 고칼륨혈증, 체액 과다, 요독증)이 없다. ③ 항생제는 보균균 제거 목적으로 줄 수 있지만 신염의 경과를 바꾸지는 못한다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "1017": {
+      "sourceHash": "39bc7ad465face358406590f5cb0e10e187a1fbf18f8a375f546a334f5800512",
+      "html": "<ul><li><strong>핵심 근거:</strong> 5세 남아의 부종, 단백뇨 4+, 알부민 1.1, 콜레스테롤 550, 혈뇨·보체 이상 없음으로 전형적 MCD이며 1차 치료는 프레드니솔론이다. 24시간 단백 1.8 g도 5세 체표면적(약 0.7 m²) 기준으로 콩팥증후군 범위(40 mg/m²/시간 이상)다.</li><li><strong>오답 컷:</strong> ④ 사이클로스포린은 스테로이드 저항·의존형에서 쓴다. ⑤ 혈장분리반출술은 이식 후 FSGS 재발 등 특수 상황에서 쓴다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "1021": {
+      "sourceHash": "3064d6882e6151fe53da87aec7f87d3a473e8481d9c03c4a92d15308754542de",
+      "html": "<ul><li><strong>핵심 근거:</strong> 콩팥증후군 환아의 갑작스러운 흉통, 빈호흡에 발열이 없고 이상 호흡음이 없으면 과응고 상태에 의한 폐색전증을 먼저 생각한다.</li><li><strong>오답 컷:</strong> ⑤ 대엽성 폐렴과 ② 농흉은 발열과 수포음 등이 동반되어야 한다. ① 기흉은 호흡음 감소가 더 뚜렷하고 X선으로 확인된다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "1026": {
+      "sourceHash": "6f068dc6555a9ffa8c6f7d3151359e7ae09f0f2ecf4241ead4c67129e773b25f",
+      "html": "<ul><li><strong>핵심 근거:</strong> 재발성 열성 요로감염은 방광요관역류를 찾기 위한 VCUG 적응증이다.</li><li><strong>오답 컷:</strong> ⑤ 모든 요로감염 영유아에게 VCUG를 하던 과거 권고는 2011 AAP 지침에서 바뀌었다. ② 발열이 48시간 넘게 지속되면 먼저 초음파로 농양이나 폐쇄를 확인한다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "1030": {
+      "sourceHash": "caf56896e3814475ddab7354ad87567afd4abcf8ffc994c625f54066be52ca2b",
+      "html": "<ul><li><strong>핵심 근거:</strong> 원문 선지의 지수(10의 거듭제곱)가 모두 누락되어 수치를 확인할 수 없다. 기존 답 ④는 증상이 있을 때 중간뇨에서 10⁴~5×10⁴ CFU/mL 이상을 의미 있게 보는 기준에 따른 것으로 보인다. 그러나 홍창의 기준으로는 <strong>방광천자 소변은 균수와 관계없이 의미가 있으므로</strong> ①(방광천자 5×10ⁿ CFU/mL)도 정답이 될 수 있어 원문 수치 확인이 필요하다.</li><li><strong>오답 컷:</strong> ⑤ 무균채뇨 주머니 소변은 위양성이 많아 음성일 때 배제용으로만 쓰고, 양성이면 도뇨나 천자로 재확인한다. ③ 증상이 없으면 중간뇨 10⁵ CFU/mL 이상이 필요하다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "1036": {
+      "sourceHash": "d21b2470ca8ca41da9a063845a30d53c2a6dc28cd9736be54daf61ce691462a9",
+      "html": "<ul><li><strong>핵심 근거:</strong> 예방적 항생제는 요로감염이 <strong>반복 재발</strong>할 때 사용한다.</li><li><strong>오답 컷:</strong> ① 요로결석과 ④ 요로 폐쇄(소변 정체)는 원인 교정(결석 제거, 폐쇄 해소)이 우선이다. ③ 출혈방광염은 주로 아데노바이러스에 의한 것으로 항생제 예방 대상이 아니다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "1070": {
+      "sourceHash": "d3ed4e5bd87a4175a26ec38b079777d86b886359a94bc3bed96ef4fce63c07ac",
+      "html": "<ul><li><strong>핵심 근거:</strong> 성장호르몬 결핍증의 확진에는 <strong>인슐린 유발 저혈당 검사</strong> 같은 성장호르몬 자극 검사가 필요하다.</li><li><strong>오답 컷:</strong> ③ IGF-1은 영양 상태 등에 따라 변화가 커서 진단적 가치가 낮다. ⑤ 포도당 부하 검사는 성장호르몬 과다를 진단하는 억제 검사다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "1101": {
+      "sourceHash": "0aa699263023efc9bd5a4ca0f4889b203107903f8fa7151c8207d0e77da1c295",
+      "html": "<ul><li><strong>핵심 근거:</strong> DKA의 첫 처치는 탈수 교정이다. 홍창의 기준으로 pH 7.15는 중증 경계에 해당해 탈수량을 넉넉히(약 10%) 잡고 수액을 계산한다. ISPAD 2022 기준으로는 중등도이며 5~10% 탈수로 추정한다.</li><li><strong>오답 컷:</strong> ① 수액 없이 인슐린부터 주면 안 된다. ④ 소변이 나오면 혈청 칼륨과 관계없이 칼륨을 보충한다. 산증이 교정되며 칼륨이 세포 안으로 들어가 급격히 떨어지기 때문이다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "1111": {
+      "sourceHash": "a3bd55efc97ce9f3d5c9f302095f83da2bc302e37a6200aa2390840c43bdf26c",
+      "html": "<ul><li><strong>핵심 근거:</strong> 18개월~5세의 마른 소아가 전날 저녁을 거르거나 활동량이 많고 일찍 잠든 뒤 이른 아침에 저혈당과 의식 저하를 보이면 <strong>케톤 저혈당증(ketotic hypoglycemia)</strong>이다. 공복 시 지방 분해로 케톤체가 생성되어 <strong>소변 케톤이 양성</strong>으로 나온다.</li><li><strong>오답 컷:</strong> ②③ 고인슐린혈증은 지방 분해를 억제하므로 소변 케톤이 음성인 비케톤 저혈당증을 보이며, 이때 diazoxide나 octreotide를 사용한다. ① 케톤 저혈당증은 공복을 피하고 취침 전 간식을 포함한 <strong>고단백·고탄수화물 식이</strong>가 필요하다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "1154": {
+      "sourceHash": "635e5725ca4a865e6a10f344d540cc41e51dd2024c0e2e388525512d905409d9",
+      "html": "<ul><li><strong>핵심 근거:</strong> 빠르게 진행하는 GBS의 1차 치료는 IVIG다.</li><li><strong>오답 컷:</strong> ③ 혈장교환술은 IVIG의 대안이지만 소아에서는 1차 선택이 아니다. ④ 스테로이드는 효과가 없다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "1160": {
+      "sourceHash": "eb19d322c7715ecc5c4db8f2c9c2674f3f83195132c9228ea9d017e9f062dc47",
+      "html": "<ul><li><strong>핵심 근거:</strong> 소아 Bell 마비는 대부분 수 주에서 수개월 안에 저절로 회복된다.</li><li><strong>오답 컷:</strong> ① 말초성 마비이므로 얼굴 상부만이 아니라 <strong>상하부 전체</strong>가 마비된다. ③ 감각(미각) 마비는 혀의 앞 2/3에 온다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "1161": {
+      "sourceHash": "a43753abd857d970b4fad0b6e229a9fd086f48ea039b28495c4e91f393fc104f",
+      "html": "<ul><li><strong>핵심 근거:</strong> Bell 마비는 얼굴신경핵 이하의 말초성 마비이므로 이마 주름, 눈 감기, 입꼬리 움직임이 모두 약해진다.</li><li><strong>오답 컷:</strong> ② 예후는 성인보다 <strong>소아에서 더 양호</strong>하다. ③ 혀의 후방 1/3은 설인신경 영역이다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "1162": {
+      "sourceHash": "7e889325ffb8ef01d177b42e1583d4bd3e60599e04aff7ef9dbf6cce1f225b63",
+      "html": "<ul><li><strong>핵심 근거:</strong> 고실끈신경(chorda tympani)을 거치는 혀 앞 2/3의 미각이 Bell 마비 환아의 약 절반에서 소실된다.</li><li><strong>오답 컷:</strong> ⑤ 이마가 보존되고 아랫얼굴만 마비되는 것은 <strong>중추성</strong> 얼굴 마비다. ① 소아가 성인보다 예후가 좋다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "1163": {
+      "sourceHash": "fd5d0634b6f0cef7d4386b625bd5ca7b348ad5b5038c50fb5813926e3cd269e0",
+      "html": "<ul><li><strong>핵심 근거:</strong> 소아 Bell 마비의 85% 이상이 완전 회복된다.</li><li><strong>오답 컷:</strong> ⑤ 혀 앞 2/3의 미각 소실은 고실끈신경 분지 이전의 <strong>말초성</strong> 얼굴신경 병변에서 나타나며 중추성 마비의 근거가 아니다. ④ 이마가 보존되는 것은 중추성 마비의 소견이다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "1202": {
+      "sourceHash": "e764726ccafcfc6b3d46f673044292fb101d01cb0bc55a1be8db24b70db56cfc",
+      "html": "<ul><li><strong>핵심 근거:</strong> 큰 머리(두위 95백분위), 튀어나온 이마, 우묵한 콧등, 요부 전만과 튀어나온 배·엉덩이, 정상 인지 발달은 <strong>연골무형성증(achondroplasia, FGFR3 기능획득 돌연변이, 상염색체 우성)</strong>의 전형이다. 문제의 신체 사진은 추출본에 포함되지 않았다.</li><li><strong>오답 컷:</strong> ② 점액다당류증(Hurler 등)은 거친 얼굴과 발달 퇴행, 간비종대가 동반된다. ① 골형성부전증은 반복 골절과 청색 공막이 특징이다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "1205": {
+      "sourceHash": "a98e57ded26dd01d5d74d7ef6205963921552a2b5a4bdb3fcb07548e560ada6e",
+      "html": "<ul><li><strong>핵심 근거:</strong> 짧은 팔다리, 큰 머리와 튀어나온 이마, 들어간 콧날, 짧고 두꺼운 장골과 <strong>상완골이 요골·척골보다 짧은 근위지 단축(rhizomelia)</strong>, 정상 발달은 연골무형성증이다. 가족력이 없는 것은 약 80%가 신생 돌연변이이기 때문이다.</li><li><strong>오답 컷:</strong> ⑤ 저인산혈증 구루병은 혈청 인 저하와 하지 휨이 특징인데 혈액검사가 정상이다. ① 골형성부전증은 반복 골절과 청색 공막이 핵심이다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "1206": {
+      "sourceHash": "57a59fd4e8c3e2486839ad3bcb0ed1283fc4a1c36eb142510e216fcddc763a98",
+      "html": "<ul><li><strong>핵심 근거:</strong> 근위지 단축, 벌어진 중지·약지(trident hand), 이마 돌출, 뒤뚱 걸음은 연골무형성증이다. <strong>대후두공 협착(foramen magnum stenosis)</strong>으로 수두증, 경수 압박, 중추성 수면무호흡이 합병될 수 있다.</li><li><strong>오답 컷:</strong> ② 지능은 정상이다. ⑤ <strong>상염색체 우성</strong>이며 대부분 신생 돌연변이(고령 부계 연령과 관련)다. ③④ 생식 능력이 있고 수명도 거의 정상이다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "1209": {
+      "sourceHash": "d37c3205405117191f8ad640f3787c07630a33ebf3dd43ba710cb6949a5d50d3",
+      "html": "<ul><li><strong>핵심 근거:</strong> 2개월 영아의 피부주름 비대칭과 무릎 높이 차이(Galeazzi 징후)는 DDH를 시사하며, 이 시기의 1차 영상 검사는 <strong>고관절 초음파</strong>다.</li><li><strong>오답 컷:</strong> ① X선은 생후 4~6개월 이후 대퇴골두 골화핵이 생긴 뒤에 1차 검사로 쓴다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "1228": {
+      "sourceHash": "accead54314501fa779819ae4e6821fd48b541923e7f30d10d6a79e34693c751",
+      "html": "<ul><li><strong>핵심 근거:</strong> 국내 봄철 알레르기 비염의 대표 원인은 <strong>참나무, 자작나무, 오리나무</strong> 같은 수목 꽃가루이며, 참나무는 국내 산림 면적이 넓어 감작률이 높다.</li><li><strong>오답 컷:</strong> ⑤ 소나무는 꽃가루 양은 많지만 알레르기 유발력이 약하다. ②④ 돼지풀과 환삼덩굴은 가을, ③ 큰조아재비는 여름의 꽃가루다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "1229": {
+      "sourceHash": "be1eed6c58c14dfb7a1a30ae2bb1d9626860eb896a22eafeb4f0ac36d95173a7",
+      "html": "<ul><li><strong>핵심 근거:</strong> 매년 9월에 한 달간 반복되는 계절성 비염은 가을 잡초 꽃가루가 원인이며, 국내 대표 항원이 <strong>환삼덩굴</strong>이다.</li><li><strong>오답 컷:</strong> ③④ 큰조아재비와 오리새는 늦봄~여름의 목초 꽃가루, ①⑤ 참나무와 삼나무는 봄철 수목 꽃가루다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "1264": {
+      "sourceHash": "744adcad2e1c845d68afc091e7a860db7646c5a46add027b6248dae75ffafe26",
+      "html": "<ul><li><strong>핵심 근거:</strong> 아토피 질환(천식, 알레르기 비염, 아토피피부염)의 개인력과 가족력은 <strong>주진단 기준</strong> 4가지 중 하나다.</li><li><strong>오답 컷:</strong> ① 피부건조증, ② 모공각화증, ③ 눈 주위 색소침착(allergic shiner)은 모두 <strong>보조 기준</strong>이다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "1265": {
+      "sourceHash": "a37c40e575706139e62a2e1f3b33e4823eea48e3296746bc744d1a65632a5dd1",
+      "html": "<ul><li><strong>핵심 근거:</strong> 가려움증은 아토피피부염 진단의 필수 주진단 기준이다.</li><li><strong>오답 컷:</strong> ① 피부건조증, ② 잦은 피부감염, ③ 구순염, ⑤ 눈 주위 색소침착은 모두 보조 기준이다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "1325": {
+      "sourceHash": "9e5b01bfe92402668a2a523108037b2da3e0932582369def94145801331c4650",
+      "html": "<ul><li><strong>핵심 근거:</strong> 우리나라 15~19세 청소년의 사망 원인 1위는 <strong>자살(고의적 자해)</strong>이며, 2위는 운수사고 등 불의의 사고다(통계청 사망원인통계·홍창의 소아과학).</li><li><strong>오답 컷:</strong> ② 교통사고는 영유아~학령기(1~9세) 사고 사망 1위이며, 15~19세에서는 자살에 이어 2위다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "1339": {
+      "sourceHash": "b270695dff38e35ec0d66fc46b39e7c008447752bd21f0aa6f9fe6d8258596ed",
+      "html": "<ul><li><strong>핵심 근거:</strong> 너무 <strong>부드러운 이부자리</strong>는 영아의 안면을 덮어 질식과 재호흡을 유발하는 대표적인 영아 급사 증후군(SIDS) 위험인자다.</li><li><strong>오답 컷:</strong> ① 호발 연령은 <strong>생후 2~4개월</strong>, ⑤ 호발 계절은 <strong>추운 계절(겨울철)</strong>이다. ④ 출제 당시 홍창의 소아과학 표에는 '모체 흡연'으로 한정 표기되어 오답 처리되었으나, 최신 AAP 가이드라인(및 2026년 1334번)에서는 출생 후 아버지 등 가족의 간접흡연도 SIDS 위험인자로 인정하므로 주의한다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "1340": {
+      "sourceHash": "498afcc9b1cca0ab6f74de681ca8ce8eb933052e7bb4c7811b9378196ce7c0c6",
+      "html": "<ul><li><strong>핵심 근거:</strong> 임신 중 및 출생 후 <strong>어머니의 흡연</strong>은 영아 돌연사 증후군(SIDS)의 가장 확립된 위험인자 중 하나다.</li><li><strong>오답 컷:</strong> ① 만삭아가 아니라 <strong>미숙아(&lt;37주, &lt;2,500 g)</strong>가 위험인자이며, ③ 모유수유, ④ 단단한 침구, ⑤ 바로 눕혀 재우기는 모두 예방 인자다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "1341": {
+      "sourceHash": "1652eb396c2d58444ff85fd3028b150b19ad00530c226d47e2e089f661037f80",
+      "html": "<ul><li><strong>핵심 근거:</strong> 생후 4개월 남아의 수면 중 원인 불명 급사는 전형적인 영아 급사 증후군(SIDS)이며, 선지 중 위험인자는 <strong>어머니의 흡연</strong>이다.</li><li><strong>오답 컷:</strong> ② 모체 연령이 <strong>어린</strong> 경우(&lt;20세), ④ <strong>추운</strong> 계절, ⑤ 태반 무게 <strong>증가</strong>가 SIDS 위험인자다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "1342": {
+      "sourceHash": "0f26dffab6d04ddfb25e009e47b9df2c9f91b4160c022192ac036805cd5efef6",
+      "html": "<ul><li><strong>핵심 근거:</strong> 생후 3개월 남아의 수면 중 급사(SIDS)를 예방하려면 <strong>임신 중 금연과 출생 후 담배 연기 노출 차단</strong>이 필수적이다.</li><li><strong>오답 컷:</strong> ② 공갈 젖꼭지(노리개 젖꼭지)는 수면 시 사용이 SIDS 예방에 도움이 된다. ① 부드러운 이불, ④ 엄마와 한 침대, ⑤ 엎드려 재우기는 모두 피해야 한다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "995": {
+      "sourceHash": "4222a651979ca9b1741f1dee04781dcf7390c367c06400bf77042929312da95d",
+      "html": "<ul><li><strong>핵심 근거:</strong> APSGN 증례다. 치료는 안정, 수분·염분 제한과 함께 고혈압을 조절하는 대증치료이며, 항고혈압제(이뇨제, 칼슘통로차단제)를 쓴다.</li><li><strong>오답 컷:</strong> ⑤ 혈압 160/100은 치료가 필요한 수준이라 경과 관찰은 부적절하다. ③ 고용량 스테로이드는 효과가 없다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "1015": {
+      "sourceHash": "da886b87d354000b94250b33c18767791982a52c1b0234bea0cf338afad2990c",
+      "html": "<ul><li><strong>핵심 근거:</strong> 일차성 복막염 증례이며 가장 흔한 원인균은 폐렴사슬알균이다. 콩팥증후군 환아는 소변으로 IgG와 B인자가 빠져나가 피막 세균에 취약하다.</li><li><strong>오답 컷:</strong> ② 대장균은 두 번째로 흔하다. 그래서 경험적 치료로 두 균을 모두 덮는 3세대 세팔로스포린(cefotaxime, ceftriaxone)을 쓴다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "1098": {
+      "sourceHash": "bf63b273a2746c7bc7f524312d754abfb413b9a9b8975c936dd04a850cbb38d7",
+      "html": "<ul><li><strong>핵심 근거:</strong> 염분소실형 21-수산화효소 결핍증 증례다. aldosterone 결핍으로 칼륨이 배설되지 않아 고칼륨혈증이 생긴다.</li><li><strong>오답 컷:</strong> ③ 레닌 활성도는 aldosterone 결핍에 대한 보상으로 <strong>높다</strong>. ④ cortisol 결핍으로 혈당은 <strong>낮다</strong>.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "948": {
+      "sourceHash": "9789269c2a6a9548fa3906d3243866910c1cb6343cba1d6503b2da0bba20c0c6",
+      "html": "<ul><li><strong>핵심 근거:</strong> TEL/AML1 재배열은 좋은 예후인자다.</li><li><strong>오답 컷:</strong> ① 저배수성(&lt;45)과 ② 1세 이하 또는 10세 이상은 나쁜 예후다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    }
+  },
+  "em": {
+    "10": {
+      "sourceHash": "228ca9015cf5ea8b30405de7a2d5fdf0e9aa4af9548ed470486a2391dca27975",
+      "html": "<ul><li><strong>핵심 근거:</strong> 2015 AHA 가이드라인(및 2020 가이드라인)에서 전문기도 확보 전 성인 기본소생술의 가슴압박 대 인공호흡 비율은 <strong>30:2</strong>다.</li><li><strong>오답 컷:</strong> ③ 15:2는 소아·영아의 2인 의료제공자 심폐소생술 비율이다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "12": {
+      "sourceHash": "8f12ea641064dc891c46809cfd9ea143bf8822775f413f9c254ac1cf3d406f2e",
+      "html": "<ul><li><strong>핵심 근거:</strong> AHA 의료제공자 성인 BLS 알고리즘에서 반응 없음 확인과 코드블루 및 제세동기 요청 직후의 다음 단계는 <strong>10초 이내에 호흡(무호흡 또는 심정지호흡)과 경동맥 맥박을 동시에 확인</strong>하는 것이다.</li><li><strong>오답 컷:</strong> ① 심장압박은 호흡과 맥박이 없음을 확인한 직후에 시작한다. ③⑤ 백마스크 환기와 기도유지기는 가슴압박 이후 기도·환기 단계에서 시행한다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "17": {
+      "sourceHash": "5b78240a47a4ff07010ebb459535fdaceb7f9e27aa287e6101ce35af95381f52",
+      "html": "<ul><li><strong>핵심 근거:</strong> 성인의 가슴압박 위치는 흉골(복장뼈) 정중선의 <strong>하부 1/2(lower half of the sternum)</strong>이다.</li><li><strong>오답 컷:</strong> ① 양쪽 젖꼭지 연결선 중앙은 체형과 연령에 따른 개인차가 커서 2010 가이드라인 이후 '흉골 하부 1/2' 표현으로 변경되었다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "21": {
+      "sourceHash": "d319cb6b25018348c619cff9805383be825e0ff77da54764e0163a26fa3a5d32",
+      "html": "<ul><li><strong>핵심 근거:</strong> 2010 ILCOR/AHA 가이드라인의 핵심 변화는 A-B-C에서 C-A-B로의 순서 전환과 '보고·듣고·느끼기' 단계 삭제를 통한 <strong>성인 기본소생술 과정의 단순화</strong>였다.</li><li><strong>오답 컷:</strong> ② 호흡 우선(A-B-C)이 아니라 가슴압박 우선(C-A-B)으로 변경되었다. ④⑤ 압박 속도는 분당 최소 100회 이상(현 100~120회), 깊이는 최소 5 cm 이상(현 5~6 cm)으로 오히려 강화되었다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "24": {
+      "sourceHash": "50c34aca5727dadfb63a9ac75a2de0b7191bd88b25cbc616f14cfbd0c4ba874f",
+      "html": "<ul><li><strong>핵심 근거:</strong> 성인 심폐소생술의 권장 가슴압박 속도는 <strong>분당 100~120회</strong>이므로 분당 120회는 적절한 범위다.</li><li><strong>오답 컷:</strong> ① '보고·듣고·느끼기'는 2010 가이드라인에서 삭제되었다. ③ 일반인은 맥박을 확인하지 않지만, <strong>의료인</strong>은 10초 이내에 경동맥 맥박을 확인한다. ⑤ 압박 깊이는 최소 5 cm(5~6 cm)여야 한다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "59": {
+      "sourceHash": "f3dc9164c39eb57dbdabc1fd43af6246bf49a38b086f29cc1c783d2d971e3376",
+      "html": "<ul><li><strong>핵심 근거:</strong> 전문기도기가 없는 상태에서 <strong>1인 구조자</strong>가 시행하는 기본 심폐소생술은 영아·소아·성인 모두 <strong>가슴압박 대 인공호흡 비율 30:2</strong>다(의료인 2인 구조자 소아·영아 CPR은 15:2).</li><li><strong>오답 컷:</strong> ②④ 위팔동맥 촉지와 두 손가락 압박은 <strong>1세 미만 영아</strong> 기준이다. 4세 소아는 <strong>목동맥(또는 넙다리동맥)</strong>에서 <strong>10초 이내</strong>에 맥박을 확인하고 한 손 또는 두 손으로 압박한다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "61": {
+      "sourceHash": "e6291c53acc67bbf991dce3e138ad0dee4485487d490f3a5f29da6a20fd77b86",
+      "html": "<ul><li><strong>핵심 근거:</strong> 표준 에피네프린 1앰플은 1 mg/mL(1:1,000) 농도이므로, 소아에서 정맥·골내 용량인 <strong>0.01 mg/kg</strong>을 정확하게 계량하려면 10배 희석해 <strong>1:10,000(0.1 mg/mL)</strong> 농도로 만든 뒤 <strong>0.1 mL/kg</strong>을 투여한다.</li><li><strong>오답 컷:</strong> ① 소아도 질식성 심정지가 많지만 소생술 순서는 <strong>C-A-B(가슴압박 우선)</strong>로 통일되어 있으며 기관삽관보다 백마스크 환기가 먼저다. ② 기관삽관 후에는 15:2 중단 없이 지속적 가슴압박을 시행한다. ⑤ 불응성 pVT에는 아데노신이 아니라 아미오다론이나 리도카인을 투여한다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "79": {
+      "sourceHash": "649c91d964a6996508bddc432d5efeacb1e7861a65bc400a19fb23ee5ae75710",
+      "html": "<ul><li><strong>핵심 근거:</strong> 진정 중 호흡 저하·무호흡·상기도 폐쇄가 발생하면 호기 가스 내 이산화탄소 파형이 즉시 소실되거나 분압이 급변하므로, <strong>호기말 이산화탄소 분압측정기(capnometer/capnography)</strong>가 호흡기 폐쇄와 저환기를 가장 빠르고 민감하게 감지한다.</li><li><strong>오답 컷:</strong> ④ 맥박산소측정기(pulse oximeter)는 저환기나 무호흡 발생 후 30~60초 이상 지나야 SpO2가 떨어지며, 특히 산소를 보조 투여 중인 경우에는 저산소혈증 인지가 훨씬 더 늦어진다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "122": {
+      "sourceHash": "a53c0c9b933e17cb70a611a0de723564ce71407cb97f527125a625db9db62d61",
+      "html": "<ul><li><strong>핵심 근거:</strong> 경추 손상이 의심되는 외상 환자에서는 경추의 중립 정렬을 유지한 채 양손으로 하악각을 전상방으로 밀어 올리는 <strong>턱밀어올리기(jaw thrust)</strong>가 가장 안전하고 효과적인 도수 기도확보법이다(ATLS 10판, Tintinalli).</li><li><strong>오답 컷:</strong> ① 두부 후굴(head tilt)과 ③ 경부 거상(neck lift)은 경추를 신전시켜 척수 손상을 유발할 수 있으므로 외상 환자에서 피한다. 머리젖히고 턱들기법(head tilt–chin lift)은 경추 손상이 배제된 비외상 환자에서 사용한다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "124": {
+      "sourceHash": "af600b1095cf3135a629f3c42218306c6ba04e8a1cc47469422b87449729b8a2",
+      "html": "<ul><li><strong>핵심 근거:</strong> 외상 환자에게 FiO2 0.85 이상의 고농도 산소를 공급하려면 저장낭과 일방향 판막이 있는 <strong>보유주머니마스크(reservoir bag mask, 비재호흡마스크)</strong>를 사용해야 한다(보통 10~15 L/분 공급 시 FiO2 0.80~0.95 도달, ATLS 10판).</li><li><strong>오답 컷:</strong> 가. 입대입 인공호흡의 호기 산소 농도는 약 16~17%에 불과하다. 나·다. 코삽입관(최대 ~40~44%)과 단순 안면마스크(8 L/분에서 ~40~60%)는 FiO2 0.85 이상을 유지할 수 없다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "144": {
+      "sourceHash": "c2c392c26ed0ebb0295ac65fb70d62a569d0c61019945e10e2a81750519a8d11",
+      "html": "<ul><li><strong>핵심 근거:</strong> 제시된 지문 그대로 정질액 2 L 주입 후에도 저혈압(80/50 mmHg)과 빈맥(130회/분)이 지속되고 선지에 수혈(pRBC)이 없는 상황이라면, 수액 불응성 쇼크의 1차 승압제인 <strong>노르에피네프린(norepinephrine)</strong>을 선택할 수밖에 없다(Tintinalli). 다만 21-04(143번) 지문의 \"crystalloid 2 L 주입\" 문구가 23-37(145번)에 잘못 합쳐진 복원 오류로 보이며, 실제 외상 무반응 쇼크에서는 승압제보다 <strong>농축적혈구 수혈</strong>이 우선이다.</li><li><strong>오답 컷:</strong> ①② 도파민과 도부타민은 이미 심박수 130회/분인 환자에서 빈맥성 부정맥을 악화시키며, 도부타민은 혈관확장으로 저혈압을 더 심화시킨다. ④ 이미 2 L의 정질액에 무반응인 상태에서 정질액만 추가하면 희석성 응고장애를 유발한다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "252": {
+      "sourceHash": "4dff6d5b6f1100f267fd99a747ec747d00c427afb7772c997d69e701e46993ca",
+      "html": "<ul><li><strong>핵심 근거:</strong> <strong>철(iron)</strong>을 포함한 중금속, 리튬, 알코올류, 탄화수소, 부식제는 활성탄(activated charcoal)에 잘 흡착되지 않으므로 적응증이 아니다.</li><li><strong>오답 컷:</strong> ② 바르비투르산염(barbiturate), ③ 아세트아미노펜, ④ 유기인계(organophosphate), ⑤ 삼환계 항우울제(TCA)는 모두 활성탄에 잘 흡착된다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "253": {
+      "sourceHash": "ee461a05b9add59adcb7a755302e0568339b7bb840a9c46624c256d28cc96a6e",
+      "html": "<ul><li><strong>핵심 근거:</strong> 부식제(산·알칼리), 중금속, 철, 리튬, 알코올류는 활성탄에 거의 흡착되지 않으며, 특히 부식제 중독에서는 점막 손상 평가(내시경)를 방해하므로 활성탄 투여가 금기이다.</li><li><strong>오답 컷:</strong> ① 활성탄 흡인 시 심각한 화학성 폐렴을 일으키므로 기도 확보가 필수적이다. ③ 마비성 장폐색이나 장천공 의심 시에는 사용하지 않는다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "254": {
+      "sourceHash": "93a55d3b78a4cd2a93e1b30a7ee717716b62f6d392b9f748615c4d01ae70c912",
+      "html": "<ul><li><strong>핵심 근거:</strong> 활성탄은 산·알칼리 등 <strong>부식제(caustics)</strong>에 흡착되지 않고 내시경 시야만 가려 점막 화상 평가를 방해하므로 투여 금기이다.</li><li><strong>오답 컷:</strong> ② 투여 전 기도 확보가 필수이며, ③ 마비성 장폐색 환자에서는 금기이고, ④ 주로 음독 후 1~2시간 이내에 투여할 때 효과가 가장 높다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "262": {
+      "sourceHash": "cfbb16aa57b160238a700e54ac58f8539692afca6c7239d3164e2e7a268e1ed9",
+      "html": "<ul><li><strong>핵심 근거:</strong> <strong>프랄리독심(pralidoxime, 2-PAM)</strong>은 유기인계 농약에 의해 인산화된 아세틸콜린에스터라제(AChE)를 노화(aging) 전에 재활성화시켜 니코틴성 증상(근약화, 호흡근 마비)을 교정하는 특이 해독제이다.</li><li><strong>오답 컷:</strong> ① Isoniazid는 pyridoxine, ② Cyanide는 hydroxocobalamin 또는 sodium nitrite/thiosulfate, ④ Dapsone은 methylene blue가 해독제이며 고압산소치료는 일산화탄소(CO) 중독에 사용한다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "263": {
+      "sourceHash": "a1910c910547d471447b14cc75e5707cc6791ec17bd54b28914efb472aa87263",
+      "html": "<ul><li><strong>핵심 근거:</strong> <strong>Deferoxamine</strong>은 철과 결합해 소변으로 배설(vin rosé urine)시키는 <strong>철(iron) 중독의 킬레이트제</strong>이며, 시안화물(cyanide)의 해독제는 hydroxocobalamin 또는 sodium nitrite와 sodium thiosulfate이다.</li><li><strong>오답 컷:</strong> ③ 항콜린성 중독(atropine)의 해독제는 중추신경계로 통과하는 가역적 AChE 억제제인 <strong>physostigmine</strong>이다. ⑤ 메탄올(methyl alcohol) 중독에서는 알코올 탈수소효소(ADH)를 경쟁적으로 억제하기 위해 <strong>에탄올(ethyl alcohol)</strong>이나 fomepizole을 투여한다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "264": {
+      "sourceHash": "ee879fb5ad7034dd2e889175d454e922f199c12c1b5781beb64b52e88bbe1d8f",
+      "html": "<ul><li><strong>핵심 근거:</strong> 부동액의 주성분인 <strong>에틸렌글리콜(ethylene glycol)</strong>은 알코올 탈수소효소(ADH)에 의해 독성 대사체(글리콜산, 옥살산)로 전환되어 심한 대사성 산증과 신부전을 일으키므로, ADH를 경쟁적으로 차단하는 <strong>에탄올(ethanol)</strong>이나 fomepizole이 해독제이다.</li><li><strong>오답 컷:</strong> ① 철 중독의 해독제는 deferoxamine이며 활성탄에는 흡착되지 않는다. ② 경구 혈당강하제 중독에 인슐린을 주면 저혈당이 악화되며, 포도당과 octreotide가 치료제이다. ④ 칼슘통로차단제 중독에 베타차단제를 주면 쇼크와 서맥이 치명적으로 악화된다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "267": {
+      "sourceHash": "ea3feac8925f26e1a20994888534fa38414852442cbfc99a865bdd6df2157e95",
+      "html": "<ul><li><strong>핵심 근거:</strong> 폐암 통증 조절을 위해 경구 마약성 진통제와 패치를 사용 중인 환자에서 <strong>혼수, 심한 호흡 억제(분당 6회), 서맥, 양측 축동</strong>이 확인되었으므로 아편양 제제 중독이며 <strong>날록손(naloxone)</strong> 투여(및 피부 패치 제거)가 가장 적절하다.</li><li><strong>오답 컷:</strong> ② Flumazenil은 벤조디아제핀 중독, ④ Methylene blue는 메트헤모글로빈혈증, ⑤ NAC는 아세트아미노펜 중독 치료제이다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "268": {
+      "sourceHash": "d4b455eea5c01b8a242392b1c8993779641c32c7661978aad17bc532f7356798",
+      "html": "<ul><li><strong>핵심 근거:</strong> 마약성 진통제 및 패치를 사용 중인 말기 위암 환자에서 <strong>의식 저하, 미약한 자발호흡(분당 8회), 양측 축동</strong>을 보이므로 전형적인 아편양 중독이며, 즉시 <strong>날록손(naloxone)</strong>을 투여한다.</li><li><strong>오답 컷:</strong> ①③ 만니톨과 스테로이드는 뇌부종 치료제이며, ④ 뇌 CT 촬영은 즉각 교정 가능한 호흡 억제 원인을 해결하기 전에 우선할 수 없다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "272": {
+      "sourceHash": "caf173e7119187e5b81864a071adf89ff71f3edbcd4bf544ffae3cb2b623437c",
+      "html": "<ul><li><strong>핵심 근거:</strong> 농약 음독 후 혼수, 구토·소변·설사, 서맥(45회/분), 양측 축동, 양폐 수포음(기관지루), 축축한 피부는 <strong>유기인계(organophosphate)</strong> 중독의 전형적인 콜린성 증후군(cholinergic toxidrome)이다.</li><li><strong>오답 컷:</strong> ③ 파라쿼트(paraquat)는 구강·인후 궤양과 진행성 폐섬유화가 특징이며, ①② 글리포세이트·글루포시네이트는 주로 위장관 자극·대사성 산증·지연성 경련(글루포시네이트)을 일으키고 콜린성 증후군은 보이지 않는다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "273": {
+      "sourceHash": "17732214fe973e0d1119bade131a6bdd708f02c9e9c93fbc6614f5c222547d4f",
+      "html": "<ul><li><strong>핵심 근거:</strong> 농약 음독 후 의식 혼미, 저혈압(85/40 mmHg), <strong>서맥(45회/분)</strong>이 동반된 임상 양상은 콜린성 중독(유기인계 농약)에 부합하며, 1차 해독제는 <strong>아트로핀(atropine)</strong>이다.</li><li><strong>오답 컷:</strong> ④ 파라쿼트 중독에서는 산소 투여가 활성산소(superoxide radical) 생성을 촉진해 폐섬유화를 악화시키므로 심한 저산소혈증이 아니면 산소 투여를 피한다. ① 카바메이트 중독의 치료제도 NaHCO₃가 아니라 아트로핀이다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "274": {
+      "sourceHash": "5c3e516c1898cbec35f3a6abe38eccbcd1e9e31c67ad60ef51ae677e5369f4f8",
+      "html": "<ul><li><strong>핵심 근거:</strong> 농약 음독 후 반혼수, 겨드랑이 발한, 축동, 대소변 실금, 저혈압, 저산소혈증(SpO₂ 89%)을 보이는 유기인계 농약 중독 환자에서 과도한 기관지 분비물과 무스카린성 독성을 차단하는 해독제는 <strong>아트로핀(atropine)</strong>이다.</li><li><strong>오답 컷:</strong> ③ 벤조디아제핀은 유기인계 중독에서 경련이 동반될 때 보조적으로 사용하며, ②④⑤ 베타차단제·칼슘통로차단제·에피네프린은 해독제가 아니다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "345": {
+      "sourceHash": "fe52fc4affe78a879571adf9c67f1ebb1003dde0ee92f0b4952f1fb2bcf09ffa",
+      "html": "<ul><li><strong>이미지 소견:</strong> V1~V6 전흉부 유도 전체의 뚜렷한 볼록형 ST분절 상승과 하벽 유도(II, III, aVF)의 상응 ST 하강이 관찰된다(344번과 동일 심전도).</li><li><strong>핵심 근거:</strong> V1~V6(특히 V2~V4에서 가장 뚜렷)의 광범위한 ST분절 상승은 <strong>전벽 심근경색(anterior wall MI, 광범위 전벽 경색)</strong>에 해당한다.</li><li><strong>오답 컷:</strong> ⑤ 심실사이벽(중격) 경색은 V1~V2에 국한되며, ① 하벽 경색은 II, III, aVF에서 ST 상승이 보여야 한다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "352": {
+      "sourceHash": "cd0598bdfef1bb6346c91f3fcb1e5ed509a31371567beb9a79bca406e1113b2d",
+      "html": "<ul><li><strong>핵심 근거:</strong> 급성 관상동맥 증후군의 흉통은 우측·좌측 어깨, 좌측 팔, 턱, 등(견갑부), <strong>상복부(명치)</strong>로 방사되지만 배꼽 아래의 <strong>하복부</strong>로는 방사되지 않는다.</li><li><strong>오답 컷:</strong> ① 우측 어깨 방사통은 좌측 팔 못지않게 심근경색의 양성 우도비(LR 2.9)가 높은 전형적 방사 부위이므로 오답으로 착각하지 않도록 주의한다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "370": {
+      "sourceHash": "091cf017350f5ddce8d168dd808974854925ee55231971917e35fca54425be98",
+      "html": "<ul><li><strong>이미지 소견:</strong> P파가 편평화·소실되고 전흉부 유도(V1–V5)와 하벽 유도(II, III, aVF) 전반에 <strong>뾰족하게 솟은 T파(peaked tented T wave)</strong>와 경도의 QRS 폭 증가가 관찰된다.</li><li><strong>핵심 근거:</strong> 혈액투석 중인 만성신부전 환자에서 전신무력감과 함께 심전도상 뾰족한 T파 및 P파 소실이 확인되므로 진단은 <strong>고칼륨혈증(Hyperkalemia)</strong>이다.</li><li><strong>오답 컷:</strong> ④ 저칼륨혈증은 T파 편평화·역전, ST 하강, 뚜렷한 U파가 특징이다. ② 고칼슘혈증은 QT 간격 단축이 특징이다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "370-2": {
+      "sourceHash": "44acc9a1926c93fc9f7f0b5c52c0b6ca23adba51a1e08986317c10dd5ffa4f0d",
+      "html": "<ul><li><strong>이미지 소견:</strong> 370번과 동일한 심전도로, 뾰족한 T파와 P파 소실 등 고칼륨혈증 심전도 변화를 보인다.</li><li><strong>핵심 근거:</strong> 심전도 변화가 동반된 고칼륨혈증에서는 심근 흥분도를 즉시 낮추어 치명적 부정맥을 예방하는 <strong>칼슘 정주(10% calcium gluconate 10 mL IV)</strong>가 가장 우선적인 치료다.</li><li><strong>오답 컷:</strong> ① 칼륨 투여는 절대 금기다. ③⑤ 제세동과 리도카인은 고칼륨혈증의 원인을 교정하지 못하며 심실세동·심실빈맥 상황이 아니다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "371": {
+      "sourceHash": "08e223549c157f8400365d6561a553016289ac0ba8abb9d2798a4f2559297f61",
+      "html": "<ul><li><strong>이미지 소견:</strong> P파가 소실되고 극도로 넓어진 QRS와 거대한 <strong>높은 T파(V2–V5)</strong>가 융합되어 사인파(sine wave) 양상에 가까워진 중증 고칼륨혈증 심전도다.</li><li><strong>핵심 근거:</strong> 투석 중인 만성신부전 환자에서 사지 무력감, 의식 저하, 저혈압과 함께 사인파에 근접한 중증 고칼륨혈증 심전도가 확인되므로 즉시 <strong>칼슘 글루코네이트(Calcium gluconate) 정주</strong>로 심근을 보호해야 한다.</li><li><strong>오답 컷:</strong> ① KCl은 고칼륨혈증을 치명적으로 악화시킨다. ③④ 아트로핀과 퀴니딘은 고칼륨혈증 치료제가 아니며, 심박수도 100회/분으로 서맥이 아니다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "396": {
+      "sourceHash": "34e318452bca0bbf64eb80fd56390b073c060bfb7e3f617f4f22b80c575d4afb",
+      "html": "<ul><li><strong>핵심 근거:</strong> AHA PALS 기준에서 <strong>서맥(bradycardia)</strong>은 저산소증이 심화되어 보상 기전이 무너진 <strong>호흡부전(Respiratory failure)</strong>의 후기·위험 징후이며 임박한 심정지를 시사한다.</li><li><strong>오답 컷:</strong> ①③④⑤ 빈호흡(tachypnea), 창백함(pale appearance), 불안(anxiety), 호흡 노력 증가(increased breathing effort)는 모두 초기 보상 단계인 <strong>호흡곤란(Respiratory distress)</strong>의 징후다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "474": {
+      "sourceHash": "684e31259f215a4742f278cea683262eb36d9c250c850bce35e3e643f931e578",
+      "html": "<ul><li><strong>이미지 소견:</strong> 비조영 뇌 CT에서 <strong>좌측 피각(putamen)·기저핵</strong> 부위에 콩 모양의 크고 균일한 고음영 뇌실질 내 혈종이 좌측 측뇌실을 압박하고 있다.</li><li><strong>핵심 근거:</strong> 고혈압성 뇌내출혈(ICH)의 가장 흔한 호발 부위는 <strong>기저핵(특히 피각, putamen)</strong>이며, 인접한 내포(internal capsule)를 침범해 반대측(우측) 심한 편마비와 의식저하를 유발한다.</li><li><strong>오답 컷:</strong> ⑤ 소뇌 종양은 천막하(후두개와) 병변이며 급성 당일 편마비와 균일한 고음영 혈종으로 나타나지 않는다. ②③④는 모두 뇌실질 외부(지주막하·경막외·경막하) 출혈이다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "554": {
+      "sourceHash": "cb5ea5ef45efb282e1085498971653f471d35dd5187e751ba23663139b9482a9",
+      "html": "<ul><li><strong>핵심 근거:</strong> 4색 환자분류에서 2순위(응급/Delayed)에 해당하며 즉각적 생명 위협은 없으나 <strong>1시간 이상 진료가 지연되면 위중해질 수 있는 환자</strong>는 <strong>황색(Yellow)</strong>으로 분류한다.</li><li><strong>오답 컷:</strong> ① Red는 즉각 처치가 필요한 1순위이고, ② Green은 수 시간(3시간 이상) 지연이 가능한 3순위 경상자이다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "345-2": {
+      "sourceHash": "63a217106be4b4f0100081e8407f8150afbe1c05ec05ccb65681226967f71dfa",
+      "html": "<ul><li><strong>이미지 소견:</strong> V1~V6 광범위 전벽 STEMI 심전도다.</li><li><strong>핵심 근거:</strong> 전흉부 유도(V1~V6)를 침범하는 전벽 심근경색의 원인 관상동맥은 <strong>좌전하행지 관상동맥(LAD)</strong>이다.</li><li><strong>오답 컷:</strong> ③ 우관상동맥과 ⑤ 후하행지는 하벽 심근경색, ④ 좌회선 관상동맥은 측벽·후벽 심근경색의 주원인이다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    }
+  },
+  "su": {
+    "335": {
+      "sourceHash": "f089f8441020d8e6951a803c16776884949b300d8cd6bfde57e4eb5b5d4b4ef0",
+      "html": "<ul><li><strong>핵심 근거:</strong> ① Nipple-sparing mastectomy (NSM) has been proven to be an oncologically safe technique for treatment of breast cancer. Patients’ primary dissatisfaction with the procedure is the loss of nipple areola complex (NAC) sensation - Rodriguez, Cindy et al. “Nipple-sparing Mastectomy With Immediate Neurosensitization of the Nipple Areola Complex.” Plastic and Reconstructive Surgery G</li><li><strong>오답 컷:</strong> ② 액와부 수술 시 intercostobrachial nerve는 반드시 보존해야 한다.은(는) 정답의 근거와 맞지 않는다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "487": {
+      "sourceHash": "e7f2e74a4be6e43dfac61d92a75c5d97780bf05c10819c93770c4c688c80277c",
+      "html": "<ul><li><strong>핵심 근거:</strong> #개념정리 # 위용종 (Gastric polyp) 진단 : 내시경적으로 조직검사를 실시하여 확진 종류 위기저샘 용종 (Fundic gland polyps) : 47% 위 체부, 위저부의 2-3mm크기의 sessile polyp 대부분 특발성, FAP, Gardner’s syndrome 에서도 나타남 용종 환자의 60%에서 결장암 발견  용종 자체의 악성도는 없으나 발견시 대장내시경 등의 소화기계 검사 필요 증식성 용종 (Hyperplastic polyps) : 70-90% ( 가장 흔함) 1.5cm 미만의 크기 H.pylori 감염에 의한 만성위축성 위염에서 가장 많이 발생, 치료시 용종 자연스럽게 소실되기도함 용종 자체는 Non-neoplastic 하지만, 이형성 변화 </li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "535": {
+      "sourceHash": "b03c6851b32493e4cc689c2c34d85c0c97b0ff54f2347b616e378c2dcdd6a3e5",
+      "html": "<ul><li><strong>핵심 근거:</strong> (파란색 네모) Resect 후에 mitoses &gt;5/50HPF 이므로 adjuvant Gleevec 투여 ?학년-?-? 위의 GIST 에 대해 맞는 것은? 가. 위주위 림프절 절제를 병행한 확대 근치 절제술을 시행한다. 나. 50 세 미만에서 주로 호발하며, 위에서 가장 잘 발생한다. 다. size 4cm, mitotic count 15/50 HPF 는 low Risk 이다. 라. 재발은 간 전이가 동반된 국소 재발이나 복막 파종이 가장 흔한 형태이다. ① 가, 나, 다 ② 가, 다 ③ 나, 라 ④ 라 ⑤ 가, 나, 다, 라 ----------------------------------------------------------------------------------</li><li><strong>오답 컷:</strong> ① 경과 관찰을 한다.은(는) 정답의 근거와 맞지 않는다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "556": {
+      "sourceHash": "efb68ecf9bb73ed46be01598d7b08bd1f8dbc45c471ffc27ee1fa0339e466984",
+      "html": "<ul><li><strong>핵심 근거:</strong> 복부 팽만, 상복부 압통, 담즙성 구토를 한 후 복통 호전. 돌창자 증후군=수입각 증후군을 시사합니다. Billorth II를 받았나보네요. Afferent loop의 음식물 저류로 인해 장이 팽창하는 것이 원인입니다. Billorth I 혹은 Roux-en-Y으로 전환하면 호전되겠죠. Alkaline reflux disease와 헷갈릴 수 있는데, afferent loop syndrome은 복부 팽만과 담즙성 구토 후 바로 증상이 호전되는 것이 특징이고, Alkaline reflux disease는 주로 bile 때문에 생기고 내시경 상 friable, beefy red mucosa가 특징입니다. 점막에 bile로 인한 손상이 있다는 거죠. 얘 역시 billorth II</li><li><strong>오답 컷:</strong> ① 역류성 위염은(는) 정답의 근거와 맞지 않는다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "559": {
+      "sourceHash": "8b914b0ca17199216e9ee3da341ad67fd282557473f0a40dd1870a2d8acea615",
+      "html": "<ul><li><strong>핵심 근거:</strong> 탄수화물은 줄입니다. 탄수화물이 많으면 고삼투압과 고인슐린 폭탄을 맞을 수 있습니다. Billroth II에서 더 잘 발생합니다. 사진보면 이해되실 겁니다. ?학년-?-? 65 세 남자가 식후 30 분경에 발생하는 식은땀과 어지럼증을 동반한 복통 및 설사를 주소로 왔다. 1 개월 전에 위암으로 대부분위절제술과 위빈창자연결술을 받았다. 증상은 급하게 먹거나 단 음식을 먹을 때 더 심하였다고 한다. 진단은? ① 역류 식도염 ② 장폐색증 ③ 빠른 비움 증후군 ④ 들창자 증후군 ⑤ 위배출 지연 ---------------------------------------------------------------------------------------------------------</li><li><strong>오답 컷:</strong> ① 증세가 대부분 호전되므로 환자를 안심시킨다.은(는) 정답의 근거와 맞지 않는다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "612": {
+      "sourceHash": "2928596186bacc37e79c7b3cf66d9e885732395a8b1a23e85e5d6fffd0105bb7",
+      "html": "<ul><li><strong>핵심 근거:</strong> 게실염은 천공인데 내시경은 금기입니다. 수술은 장 분절 절제 후 문합입니다. 4번과 5번 선지가 굉장히 애매합니다… CT를 주지 않아서 현재 어떤 상황인지 알 수가 없습니다. Stage를 못 나눕니다. 복부의 반발압통으로는 아무것도 알 수가 없습니다… 천공인데 당연히 복막자극증세가 나타날 수 있죠. 복부 전체에 반발압통이었다면 응급수술을 하겠지만, 저는 일반적인 게실염의 치료에 대해 묻고 있다고 생각했습니다. 항생제 치료와 배농으로 Stage I, II는 치료할 수 있고 응급수술은 Stage III, IV가 아니면 안 하기 때문에, 또 두번째 내원이니 응급수술을 시행한다는 말이 걸려서 4번으로 했습니다. 끌리는대로 하시면 되겠습니다. #17 첫 번째 내원 시 잦은 복통으로</li><li><strong>오답 컷:</strong> ① 환자의 현재 상태를 파악하기 위해서 응급내시경을 시행한다.은(는) 정답의 근거와 맞지 않는다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "814": {
+      "sourceHash": "02ab0d8fca0b0d8db246e8de47c39aefa00fa72fc19169477bdc8fd524f21534",
+      "html": "<ul><li><strong>핵심 근거:</strong> 18) GB cancer는 T2 (근육층을 넘어) 일 때 간의 부분절제술 시행, Hilar cholangiocarcinoma (Type Ⅱ) 의 경우 간의 caudate lobe 절제, Distal CBD cancer는 Whipple’s op., Intrahepatic cholangiocarcinoma는 hepatectomy, AoV cancer는 pacreatoduodenectomy를 합니다. 유사문제 - 2학년 소화기학 본시 20-1-28 다음 질환 중 간절제가 필요 없는 질환은? ① Hilar cholangiocarcinoma ② Distal bile duct cancer ③ GB cancer ④ Hepatocellular carninoma ⑤ Hepatoblasto</li><li><strong>오답 컷:</strong> ① GB cancer (stage Ⅰ)은(는) 정답의 근거와 맞지 않는다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "72": {
+      "sourceHash": "81dafc87cc714f981b89ff207f8bb01ab021c043fa3b74388217477ef07fd52f",
+      "paragraphs": [
+        "혈역학적으로 안정되고 장 기능이 유지되는 기계환기 환자는 경장영양을 받을 수 있다. 기계환기 자체는 금기가 아니다. 조절되지 않는 위장관 출혈, 장허혈·괴사, 복부구획증후군처럼 장관 사용이 안전하지 않은 상황에서는 경장영양을 보류한다. 필요한 열량이 많다는 이유만으로 투여 경로를 결정하지 않는다."
+      ],
+      "sources": []
+    },
+    "348": {
+      "sourceHash": "52f9d0ca2037c12c08d9c487f135489e4ae4a3d3c4c67903f7d0fb9c572b091c",
+      "paragraphs": [
+        "림프절 전이가 4개이고 호르몬수용체 음성인 유방암이다. 원문의 수술 후 보조치료 기준에 따르면 항암화학요법과 방사선치료를 함께 고려하며, 호르몬수용체 음성이므로 내분비치료는 선택하지 않는다. 따라서 항암치료+방사선치료 조합이 맞다."
+      ],
+      "sources": []
+    },
+    "443": {
+      "sourceHash": "08018a758b65fedbd75a18ac2e3110d5ef0849380a1d8195aabe89fdcf56cc8b",
+      "paragraphs": [
+        "원문 출제 기준은 미숙아의 서혜부탈장을 신생아 중환자실 퇴원 전에 교정하는 것이다. 소아 서혜부탈장은 감돈 위험 때문에 단순히 1세나 취학 전까지 기다리는 질환으로 보지 않는다. 다만 실제 미숙아의 수술 시기는 호흡상태와 마취 위험, 감돈 위험을 함께 평가하여 개별 결정한다."
+      ],
+      "sources": [
+        {
+          "id": "442",
+          "sourceHash": "80428d7017547b48ac0d6561e917e22d54db0a21dcd72bb1c8c1eae9657466d0"
+        }
+      ]
+    },
+    "444": {
+      "sourceHash": "448133cad041d5b2fd20dac455ab42c3d44241c81abe8ef9caf5ca55dd1b681e",
+      "paragraphs": [
+        "환원되지 않는 서혜부 덩이는 감돈탈장을 시사하지만, 이 지문에는 압통·피부색 변화 등 교액을 의심할 단서가 없다. 따라서 먼저 숙련된 의료진의 도수정복을 고려한다. 교액이나 복막염이 의심되거나 정복이 실패하면 응급수술이 필요하다."
+      ],
+      "sources": [
+        {
+          "id": "441",
+          "sourceHash": "b91dbc6fe1344539dc4f54cb1bacc3fe88f537b17e79710b8fb5747a82ec8a72"
+        },
+        {
+          "id": "442",
+          "sourceHash": "80428d7017547b48ac0d6561e917e22d54db0a21dcd72bb1c8c1eae9657466d0"
+        }
+      ]
+    },
+    "445": {
+      "sourceHash": "660258eb56903ccf45e9abe65bdc036092e6ec3aebefe2501befef41af9d03fa",
+      "paragraphs": [
+        "감돈탈장이지만 활력징후가 안정적이고 복막자극 소견이 없어 우선 도수정복을 시도하는 상황이다. 정복에 성공하면 재감돈을 막기 위해 부종이 가라앉는 짧은 기간 후 교정술을 계획한다. 원문은 2~3일 내 수술을 선택하며, 5세까지 기다리거나 자연 환원만 기대하는 것은 부적절하다."
+      ],
+      "sources": [
+        {
+          "id": "442",
+          "sourceHash": "80428d7017547b48ac0d6561e917e22d54db0a21dcd72bb1c8c1eae9657466d0"
+        }
+      ]
+    },
+    "484": {
+      "sourceHash": "1e2c2a8fe714d19f2711c7286890b5b0c92ac5ee7e28400f5d385458be1e04cf",
+      "paragraphs": [
+        "소화성궤양에서 수술을 고려하는 주요 상황은 조절되지 않는 출혈, 천공, 만성 폐쇄 및 적절한 내과치료에도 낫지 않는 경우다. 헬리코박터 감염 자체는 우선 제균치료 대상이며 곧바로 수술 적응증이 아니다. 원문 조합 문제의 NSAID 중단 불가 항목은 난치성 궤양에서 선택적 수술을 고려한다는 맥락으로 이해하고, 단순 재발만으로 모든 환자를 수술하지 않는다."
+      ],
+      "sources": [
+        {
+          "id": "483",
+          "sourceHash": "cd6db96eae0d1ffd1f854a091346d51b33690c223458bda193d0c617d740b29b"
+        }
+      ]
+    },
+    "485": {
+      "sourceHash": "3ba1ab07aea29df439ced5b4b6e4af3b2d97e378e633e21ae506057f9c3d6614",
+      "paragraphs": [
+        "소화성궤양에서 수술을 고려하는 주요 상황은 조절되지 않는 출혈, 천공, 만성 폐쇄 및 적절한 내과치료에도 낫지 않는 경우다. 헬리코박터 감염 자체는 우선 제균치료 대상이며 곧바로 수술 적응증이 아니다. 원문 조합 문제의 NSAID 중단 불가 항목은 난치성 궤양에서 선택적 수술을 고려한다는 맥락으로 이해하고, 단순 재발만으로 모든 환자를 수술하지 않는다."
+      ],
+      "sources": [
+        {
+          "id": "483",
+          "sourceHash": "cd6db96eae0d1ffd1f854a091346d51b33690c223458bda193d0c617d740b29b"
+        }
+      ],
+      "choices": [
+        "가, 나, 다",
+        "가, 다",
+        "나, 라",
+        "라",
+        "가, 나, 다, 라"
+      ]
+    },
+    "491": {
+      "sourceHash": "d3b9013a24fa4f9c4582ae9a94425858089113d7672f03137fce44b68154ec57",
+      "paragraphs": [
+        "고등급 이형성 선종은 암의 동반 가능성이 있어 제거 후 전체 조직을 평가해야 한다. 이 문항에서는 내시경 절제로 병변을 제거하고 병리 결과에 따라 추가 치료와 추적을 결정한다. 선암이 아니라는 이유로 관찰만 하거나 제균·궤양약만으로 대체하지 않는다."
+      ],
+      "sources": [
+        {
+          "id": "490",
+          "sourceHash": "938911ccdeafd76729aae3a3ce4d13d8701d16920e35fa577e24fb98ae52595d"
+        }
+      ]
+    },
+    "512": {
+      "sourceHash": "51b3ae8a47fcfd8ea41e101d3accc9dab417bef09ae3394ac18b625fa78dba92",
+      "paragraphs": [
+        "분문부 위암은 연하곤란, 유문부 위암은 위출구 폐쇄에 따른 음식물 저류·구토와 연결한다. 출혈이 있으면 흑색변·토혈·빈혈이 생길 수 있다. Virchow 림프절, Sister Mary Joseph 결절, 직장선반은 전이를 시사하므로 근치절제가 가능하다는 근거가 아니다. 원문은 우리나라의 40세 이상·2년 간격 위암 검진을 옳은 설명으로 제시한다."
+      ],
+      "sources": []
+    },
+    "518": {
+      "sourceHash": "fe2affeebb96943edd9b56a19a43c0ed51b2e55ccefc589a1363f29c672d56d2",
+      "paragraphs": [
+        "분문부 위암은 연하곤란, 유문부 위암은 위출구 폐쇄에 따른 음식물 저류·구토와 연결한다. 출혈이 있으면 흑색변·토혈·빈혈이 생길 수 있다. Virchow 림프절, Sister Mary Joseph 결절, 직장선반은 전이를 시사하므로 근치절제가 가능하다는 근거가 아니다. 원문은 우리나라의 40세 이상·2년 간격 위암 검진을 옳은 설명으로 제시한다."
+      ],
+      "sources": []
+    },
+    "552": {
+      "sourceHash": "7ed56dff1687f36f3d3bd17390deb62524191978c459328fd42b5942069d0c51",
+      "paragraphs": [
+        "위절제·위공장문합 후 식사 직후 복통·설사와 식은땀·두근거림·현기증이 생기면 조기 덤핑증후군을 생각한다. 음식물이 소장으로 빠르게 유입되면서 체액 이동과 혈관운동 증상이 발생한다. 한 번에 적게 자주 먹고, 음료와 고형식을 나누며, 빠르게 흡수되는 당을 줄이는 것이 증상 조절에 도움이 된다."
+      ],
+      "sources": [
+        {
+          "id": "551",
+          "sourceHash": "000159a14f749383d0f733673462c59dfad85aa14c571088a6e2807431b4374a"
+        }
+      ]
+    },
+    "553": {
+      "sourceHash": "54cf3aa91d7d7d34ba0439fc64a442b2ca29cf22dd87ffdaddfe05b807438b60",
+      "paragraphs": [
+        "위절제·위공장문합 후 식사 직후 복통·설사와 식은땀·두근거림·현기증이 생기면 조기 덤핑증후군을 생각한다. 음식물이 소장으로 빠르게 유입되면서 체액 이동과 혈관운동 증상이 발생한다. 한 번에 적게 자주 먹고, 음료와 고형식을 나누며, 빠르게 흡수되는 당을 줄이는 것이 증상 조절에 도움이 된다."
+      ],
+      "sources": [
+        {
+          "id": "551",
+          "sourceHash": "000159a14f749383d0f733673462c59dfad85aa14c571088a6e2807431b4374a"
+        }
+      ]
+    },
+    "554": {
+      "sourceHash": "4d8c69c4d6059dc657042803bcad8621677f0622506f5ea4fd57f3eb8bafe89c",
+      "paragraphs": [
+        "위절제·위공장문합 후 식사 직후 복통·설사와 식은땀·두근거림·현기증이 생기면 조기 덤핑증후군을 생각한다. 음식물이 소장으로 빠르게 유입되면서 체액 이동과 혈관운동 증상이 발생한다. 한 번에 적게 자주 먹고, 음료와 고형식을 나누며, 빠르게 흡수되는 당을 줄이는 것이 증상 조절에 도움이 된다."
+      ],
+      "sources": [
+        {
+          "id": "551",
+          "sourceHash": "000159a14f749383d0f733673462c59dfad85aa14c571088a6e2807431b4374a"
+        }
+      ]
+    },
+    "555": {
+      "sourceHash": "a2ca002f9765e120080cfdea5f54d702fdb91c31d42522025ddfb25576326217",
+      "paragraphs": [
+        "위공장문합 후 수입각이 막히면 담즙·췌액이 고여 팽창하고 상복부 통증이 생길 수 있다. 담즙성 구토 후 통증이 호전된다는 단서는 들창자증후군(수입각증후군, afferent loop syndrome)에 잘 맞는다. 식사 직후 설사·식은땀이 중심인 덤핑증후군과 구분한다."
+      ],
+      "sources": [
+        {
+          "id": "550",
+          "sourceHash": "8cec8cbfe7a3a3b0865bee6dfcbd9a982558c47b9113b0da84197037de8735a4"
+        },
+        {
+          "id": "556",
+          "sourceHash": "efb68ecf9bb73ed46be01598d7b08bd1f8dbc45c471ffc27ee1fa0339e466984"
+        }
+      ]
+    },
+    "557": {
+      "sourceHash": "6b9907636495a82a7d72f46df1b0b8e4da65afccff0fe862adeb279e7da7b214",
+      "paragraphs": [
+        "위공장문합 후 수입각이 막히면 담즙·췌액이 고여 팽창하고 상복부 통증이 생길 수 있다. 담즙성 구토 후 통증이 호전된다는 단서는 들창자증후군(수입각증후군, afferent loop syndrome)에 잘 맞는다. 식사 직후 설사·식은땀이 중심인 덤핑증후군과 구분한다."
+      ],
+      "sources": [
+        {
+          "id": "550",
+          "sourceHash": "8cec8cbfe7a3a3b0865bee6dfcbd9a982558c47b9113b0da84197037de8735a4"
+        },
+        {
+          "id": "556",
+          "sourceHash": "efb68ecf9bb73ed46be01598d7b08bd1f8dbc45c471ffc27ee1fa0339e466984"
+        }
+      ]
+    },
+    "568": {
+      "sourceHash": "461736986357fb9257d77f789ce795141e4ed7db2ed07b98f07465a9f0effa8d",
+      "paragraphs": [
+        "복부 수술 과거력과 구토·복부팽만은 유착성 장폐색을 시사한다. 여기에 고열, 저혈압, 빈맥, 반동압통이 있어 교액·허혈 또는 복막염을 우려해야 하므로, 소생처치와 함께 응급 수술 평가가 필요하다. 비위관 감압이나 진통제만으로 관찰할 상황이 아니다."
+      ],
+      "sources": [
+        {
+          "id": "567",
+          "sourceHash": "25ee747d87fa4350738972eace82c418d85f5c8a58fc8a46d66097062f5d2692"
+        }
+      ]
+    },
+    "651": {
+      "sourceHash": "1871c60dca54cf002629cc5ca85a6219a58170309d606cc075d72659a5eaabbf",
+      "paragraphs": [
+        "구불결장 종괴에 의한 폐색으로 대변·가스가 통과하지 못하고 복부가 팽창한 상황이다. 원문은 천공·복막염 소견 없이 내시경적 감압이 가능한 상태에서 스텐트를 삽입해 폐색을 먼저 해소하는 답을 제시한다. 스텐트가 불가능하거나 실패하면 수술적 감압을 고려하며, 항암치료만으로 급성 폐색을 해결하려 하지 않는다."
+      ],
+      "sources": [
+        {
+          "id": "650",
+          "sourceHash": "7c034368804da8ecd372eab379445635be86134098e4abf681168cb04b200769"
+        },
+        {
+          "id": "651",
+          "sourceHash": "1871c60dca54cf002629cc5ca85a6219a58170309d606cc075d72659a5eaabbf"
+        }
+      ]
+    },
+    "652": {
+      "sourceHash": "0a83b7313b402b3812fee087b26d7ca357fb71f82aac2a2363323c12e7276940",
+      "paragraphs": [
+        "구불결장 종괴에 의한 폐색으로 대변·가스가 통과하지 못하고 복부가 팽창한 상황이다. 원문은 천공·복막염 소견 없이 내시경적 감압이 가능한 상태에서 스텐트를 삽입해 폐색을 먼저 해소하는 답을 제시한다. 스텐트가 불가능하거나 실패하면 수술적 감압을 고려하며, 항암치료만으로 급성 폐색을 해결하려 하지 않는다."
+      ],
+      "sources": [
+        {
+          "id": "650",
+          "sourceHash": "7c034368804da8ecd372eab379445635be86134098e4abf681168cb04b200769"
+        },
+        {
+          "id": "651",
+          "sourceHash": "1871c60dca54cf002629cc5ca85a6219a58170309d606cc075d72659a5eaabbf"
+        }
+      ]
+    },
+    "785": {
+      "sourceHash": "04021379b49e4c0a8c835202c4d5e2b8fb81478b8452ed87748495a452f40ce3",
+      "paragraphs": [
+        "우상복부 통증과 발열, 백혈구 증가, 담석을 동반한 담낭벽 비후·팽창은 급성 담낭염에 맞는다. 수술을 견딜 수 있는 이 환자의 제시된 치료는 담낭절제술이다. 담석 용해제나 체외충격파만으로 급성 염증을 치료하지 않으며, 담낭 배액과 총담관 배액은 대상 질환이 다르다."
+      ],
+      "sources": []
+    },
+    "812": {
+      "sourceHash": "a31ebaee8c6982dc297889934c0d488a921c2b14e1e0cfc78e60b7845c62cb6c",
+      "paragraphs": [
+        "간문부 담관암에서 절제가 불가능하면 담도 스텐트 등으로 폐쇄를 완화할 수 있다. Bismuth IIIa는 우측 간관 침범이므로 좌측 간절제를 반드시 한다는 설명은 틀리다. 절제 가능한 경우에는 충분한 절제연 확보와 미상엽 담관의 침범 가능성을 고려해야 한다."
+      ],
+      "sources": [
+        {
+          "id": "811",
+          "sourceHash": "327e82241f99a1a95f49a26e595208d314517b792d3fd7c752a3ab2e11813679"
+        }
+      ]
+    },
+    "829": {
+      "sourceHash": "09ade4c3c576d11bc9fac89afcda4b87661e2d2665fa736cf5b9de69912f7324",
+      "paragraphs": [
+        "담낭용종은 크기와 위험인자를 고려해 관찰 또는 담낭절제술을 결정하며, 원문에서는 10 mm 이상일 때 수술을 고려하는 보기를 선택한다. 발견 즉시 모든 용종을 제거하거나 위·대장 용종처럼 일상적으로 내시경 조직검사를 하는 것은 아니다. 담낭암의 예후는 병기에 따라 달라진다."
+      ],
+      "sources": []
+    },
+    "841": {
+      "sourceHash": "983bef33be23c0446aa0ee92ee2dd76f3bcb3740ecbec1b419f444c5e2080613",
+      "paragraphs": [
+        "원문은 총담관낭에 대한 치료로 낭종절제술을 제시한다. 담관낭은 담즙 정체·담관염과 악성화 위험 때문에 단순 배액만으로 끝내기보다 유형에 맞는 절제와 담도 재건을 고려한다. 영상의 정확한 유형은 원문 사진에서 함께 확인한다."
+      ],
+      "sources": [
+        {
+          "id": "836",
+          "sourceHash": "142d7d67057fee015a33a6193a002d5cd4fb60d1323d3e8b9d6b6fc1ccf2db81"
+        }
+      ]
+    }
+  },
+  "ps": {
+    "457": {
+      "sourceHash": "45afd7a18e7141e9e2c03bcdff535b7c6b942b4f75ecdab2423502ac807dce50",
+      "html": "<ul><li><strong>핵심 근거:</strong> 코피는 비강 주변 골절을 시사하며, 치아 교합의 변화는 상악골(maxilla) 골절의 가장 중요한 증상이다. 윗입술의 감각저하는 상악신경(maxillary nerve)의 분지 중 안와하신경(Infraorbital nerve)의 손상을 시사하는 소견이다. 안와하신경이 주행하는 안와 하연을 포함하는 골절은 Le fort II fracture이다. 4번, 5번은 턱관절(하악골) 주변의 골절로, 주로 턱 부위의 통증과 개구 제한을 유발하며, 안면 중앙부 골절인 Le fort fracture와는 구별되는 골절이다. Le fort I 골절(수평골절: transverse fracture): 골절선이 상악 치조돌기(alveolar process of maxilla) 위에서 횡으로 골절되</li><li><strong>오답 컷:</strong> ① Le fort I fracture은(는) 정답의 근거와 맞지 않는다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "4": {
+      "sourceHash": "4c0f6fcd615f6c5f45ad01adca7ac9102525736ea27f52084931a3fbf476fbde",
+      "paragraphs": [
+        "혀의 1/3 결손은 반절 이하의 결손에 해당한다. 얇고 유연한 요측전완피판(radial forearm flap)은 남은 혀의 움직임을 보존하면서 결손을 덮기 좋아 이 문항의 정답이다. 더 큰 결손에서는 필요한 부피에 따라 전외측대퇴피판 등을 고려한다."
+      ],
+      "sources": [
+        {
+          "id": "3",
+          "sourceHash": "45dfb464a1b8f2b147d1996e51b3439435c27e056c0816f092b5092b42779f76"
+        }
+      ]
+    },
+    "19": {
+      "sourceHash": "5b53aaa3f521dc3f6cf98d947671d17cdc77e077cfb908401eec902134733317",
+      "paragraphs": [
+        "피판의 색깔, 온도, 모세혈관 재충혈 및 바늘 자극 후 출혈 양상은 검사자가 관찰하여 판단하는 임상적·주관적 평가다. 도플러 혈류측정기는 혈류 신호를 기기로 측정하므로 이 분류에서 객관적 검사에 해당한다."
+      ],
+      "sources": [
+        {
+          "id": "18",
+          "sourceHash": "ca9188bb55d2929e9b14a8f173384d4eddfcaf979afb73b88bf9fde95120d2c3"
+        }
+      ]
+    },
+    "27": {
+      "sourceHash": "2dbd4875c33e14cece18e7850187b887d4790b4aebaf69fbe1b0852a7f5e83a6",
+      "paragraphs": [
+        "정맥 이식은 짧은 혈관경이나 긴 혈관 결손을 연결하여 문합부의 과도한 긴장을 줄일 때 사용한다. 혈관 굵기 차이, 접근이 어려운 위치, 한 혈관에서 여러 혈관으로 연결해야 하는 경우에도 활용한다. 혈관 굵기에 차이가 없다는 사실 자체는 이식의 적응증이 아니다."
+      ],
+      "sources": []
+    },
+    "28": {
+      "sourceHash": "0410b195ac6c231fb40f144b9ab9653832ee8b6f76ff51de931c1c616426ab45",
+      "paragraphs": [
+        "정맥 이식은 짧은 혈관경이나 긴 혈관 결손을 연결하여 문합부의 과도한 긴장을 줄일 때 사용한다. 혈관 굵기 차이, 접근이 어려운 위치, 한 혈관에서 여러 혈관으로 연결해야 하는 경우에도 활용한다. 혈관 굵기에 차이가 없다는 사실 자체는 이식의 적응증이 아니다."
+      ],
+      "sources": []
+    },
+    "33": {
+      "sourceHash": "d64e985380523d7cf805be563186adfd8f89e46db2d9acb0a58b79d0042afadc",
+      "paragraphs": [
+        "하악골의 긴 뼈 결손을 재건할 때는 혈관화 비골유리피판(fibular free flap)이 대표적인 선택이다. 충분한 길이의 뼈를 얻고 여러 번의 절골로 하악의 곡선을 재현할 수 있으며, 필요하면 피부도 함께 옮길 수 있다."
+      ],
+      "sources": []
+    },
+    "42": {
+      "sourceHash": "eab9b0f8e44739e433b3422d31da7d703dd15fe907d45c32c0eba2c25b711f99",
+      "paragraphs": [
+        "심한 안면 외상의 초기 처치에서는 경추 보호(cervical spine stabilization)와 기도 확보, 호흡 유지, 지혈 및 순환 평가가 우선이다. 보기의 thoracic spine은 흉추를 뜻하므로, 경추 보호를 묻는 이 문항에서는 그 표현이 틀렸다."
+      ],
+      "sources": [
+        {
+          "id": "40",
+          "sourceHash": "c81d01231c48ebc8b78455f12f839bd792f74ac3b225a69c36157d77d20176a5"
+        }
+      ]
+    },
+    "65": {
+      "sourceHash": "c4d3ba31db14589652bb36374511cdf25b6a4131f88de99ea2f0eef485b7f447",
+      "paragraphs": [
+        "눈꺼풀·코·입술·귀는 작은 조직 소실만으로도 기능과 외형에 큰 손상이 생기므로 변연절제를 특히 보수적으로 시행한다. 이 네 부위를 묶어 기억하면 된다. 두피나 이마가 제시된 문항은 이 특별히 보존해야 할 부위의 목록에 해당하지 않는 것을 고르는 문제다."
+      ],
+      "sources": []
+    },
+    "66": {
+      "sourceHash": "3a92e377d824c1d3512f90cc6c8e83fc36883aa63422243990656681189aafef",
+      "paragraphs": [
+        "눈꺼풀·코·입술·귀는 작은 조직 소실만으로도 기능과 외형에 큰 손상이 생기므로 변연절제를 특히 보수적으로 시행한다. 이 네 부위를 묶어 기억하면 된다. 두피나 이마가 제시된 문항은 이 특별히 보존해야 할 부위의 목록에 해당하지 않는 것을 고르는 문제다."
+      ],
+      "sources": []
+    },
+    "67": {
+      "sourceHash": "69749693d077c713911ec572c6510fa2946a5df77a1ae07232b2d48084233897",
+      "paragraphs": [
+        "눈꺼풀·코·입술·귀는 작은 조직 소실만으로도 기능과 외형에 큰 손상이 생기므로 변연절제를 특히 보수적으로 시행한다. 이 네 부위를 묶어 기억하면 된다. 두피나 이마가 제시된 문항은 이 특별히 보존해야 할 부위의 목록에 해당하지 않는 것을 고르는 문제다."
+      ],
+      "sources": []
+    },
+    "83": {
+      "sourceHash": "46d83e25ab1b39ba7de235114f381e36beb7551207a5a35ac8c450171e2e80a0",
+      "paragraphs": [
+        "안와 하벽에는 안와하신경(infraorbital nerve)이 지나간다. 따라서 하벽 골절에서도 뺨·윗입술 부위 감각저하가 나타날 수 있으며, 안와하신경 손상이 일어나지 않는다는 설명은 틀리다. 안와 파열골절은 주로 하벽과 내벽에 발생한다."
+      ],
+      "sources": []
+    },
+    "86": {
+      "sourceHash": "92fc8529cc77e35f33965c147349ba2d3c5a17e79eafbc6538a99a6e2eb1f073",
+      "paragraphs": [
+        "안와 파열골절의 수술 판단에는 외안근 감돈에 의한 운동 제한, 임상적으로 의미 있는 안구함몰이나 안와용적 변화, 큰 골결손 등을 고려한다. Forced duction test 양성은 기계적 운동 제한을 뜻한다. 수상 직후의 복시나 부종만으로 수술 적응증을 단정하지 않는다."
+      ],
+      "sources": [
+        {
+          "id": "85",
+          "sourceHash": "4c9b9a2cab743e4eb98ca07da188418a150f40118c1e26f46d30b449b2386171"
+        }
+      ]
+    },
+    "87": {
+      "sourceHash": "391e4500c26e3a65e6350fdd9ad29331ebe4b72c702fe150b1eb0122356bbcbf",
+      "paragraphs": [
+        "안와 파열골절의 수술 판단에는 외안근 감돈에 의한 운동 제한, 임상적으로 의미 있는 안구함몰이나 안와용적 변화, 큰 골결손 등을 고려한다. Forced duction test 양성은 기계적 운동 제한을 뜻한다. 수상 직후의 복시나 부종만으로 수술 적응증을 단정하지 않는다."
+      ],
+      "sources": [
+        {
+          "id": "85",
+          "sourceHash": "4c9b9a2cab743e4eb98ca07da188418a150f40118c1e26f46d30b449b2386171"
+        }
+      ]
+    },
+    "111": {
+      "sourceHash": "c7b2f9c44828803fd5a1dd61f4b6754e39bf84a0b369801270e8814072e45957",
+      "paragraphs": [
+        "Gillies 접근법은 귀 위쪽 측두부에 절개한 뒤 심부측두근막 아래와 측두근 사이의 층으로 접근하여 함몰된 관골궁을 들어 올리는 방법이다. 따라서 수술 이름을 묻는 문항은 Gillies operation, 접근 층을 묻는 문항은 deep temporal fascia 아래층이 정답이다."
+      ],
+      "sources": []
+    },
+    "112": {
+      "sourceHash": "8ea20e8a8e295d05e695a3e32056cc4fec7cdfd9165a680928fa36178bbfe1f0",
+      "paragraphs": [
+        "Gillies 접근법은 귀 위쪽 측두부에 절개한 뒤 심부측두근막 아래와 측두근 사이의 층으로 접근하여 함몰된 관골궁을 들어 올리는 방법이다. 따라서 수술 이름을 묻는 문항은 Gillies operation, 접근 층을 묻는 문항은 deep temporal fascia 아래층이 정답이다."
+      ],
+      "sources": []
+    },
+    "117": {
+      "sourceHash": "a4059439a544f975637c8fe55eefc5002febae0b95cfc0cda027ea5aab8788d7",
+      "paragraphs": [
+        "하안면 외상 후 개구 제한과 부정교합이 있으면 하악골, 특히 과두부 골절을 평가해야 한다. 제시된 단순촬영 중 modified Towne 촬영은 하악과두와 과두경부를 확인하는 데 도움이 되므로 선택한다."
+      ],
+      "sources": []
+    },
+    "121": {
+      "sourceHash": "288a13323c83700cc9713a6186fcdec43ffd9c0c183dca6c93724763da98d15a",
+      "paragraphs": [
+        "Angle 분류는 상악 제1대구치의 근심협측교두와 하악 제1대구치 협측구의 상대 위치를 기준으로 교합을 분류한다. 이 문항은 기준이 되는 상악 제1대구치를 묻고 있다."
+      ],
+      "sources": []
+    },
+    "123": {
+      "sourceHash": "0b85d81674fcacb51afb11c0fd8ec16ba67b6f56f98a0fb07bff48efe4af2395",
+      "paragraphs": [
+        "Angle Class III는 하악 제1대구치가 정상보다 근심에 위치하는 mesiocclusion이다. 원문에 적힌 Distocclusion은 Class II 용어이므로 Class III와 구분해야 한다. 원문 답은 세 번째 그림으로 기록되어 있으며, 그림에서 상·하악 제1대구치의 상대 위치를 기준으로 판단한다."
+      ],
+      "sources": []
+    },
+    "150": {
+      "sourceHash": "c3cfdf5b3356e47a9e1de5f6138eacfa082dcfc9e6f317dd458fd1bbe28d6548",
+      "paragraphs": [
+        "상피세포는 창상 표면을 이동하다가 서로 접촉하면 이동과 증식이 억제되는 접촉억제(contact inhibition)를 보인다. 초기 염증반응에서는 호중구가 먼저 유입되고 대식세포가 뒤따르며, 창상 수축의 주역은 근섬유모세포다. 켈로이드에 쓰는 스테로이드는 섬유모세포 활동과 교원질 합성을 억제한다."
+      ],
+      "sources": [
+        {
+          "id": "149",
+          "sourceHash": "162cd23b6d95f16c0562ed5d09485cbc679e20bf1d8319864f61e0bc98b7c89e"
+        }
+      ]
+    },
+    "169": {
+      "sourceHash": "1cb1749f1b9dcdd8dbc78a2ee6bbf33f99e997715ba6829de5f693e936f74b09",
+      "paragraphs": [
+        "태아 창상치유는 성인에 비해 염증세포 침윤이 적고, 섬유모세포 이동과 교원질 합성이 활발하며, 히알루론산과 TGF-β3의 발현이 풍부한 것이 특징이다. 따라서 TGF-β3 증가를 제시한 보기가 맞다."
+      ],
+      "sources": [
+        {
+          "id": "168",
+          "sourceHash": "409ced94978db82c6844669ed377fbc679e8c2b77dad3b03fb89653d10ce2059"
+        }
+      ]
+    },
+    "183": {
+      "sourceHash": "f6b40114379929143e5a92ed8e2ab4dc21a9d0be96623c6253aa77b863d5a985",
+      "paragraphs": [
+        "원문 감별표에서는 이물반응이 비후성 반흔에서 더 두드러지는 소견으로 제시된다. 비후성 반흔은 원래 상처 경계 안에 머물고 구축을 동반할 수 있는 반면, 켈로이드는 경계를 넘어 자라고 재발이 흔하다는 임상적 차이도 함께 구분한다."
+      ],
+      "sources": [
+        {
+          "id": "182",
+          "sourceHash": "3ac4b3b3213c64933136e3269bc6870c2ee9354c0be4bd1ac15ea4578cf4cb8e"
+        }
+      ]
+    },
+    "204": {
+      "sourceHash": "ef0d1e1c5616b3c51f7181b527abb4a6f8557bc21433453536f3e4c8d95af57e",
+      "paragraphs": [
+        "천골부 압박궤양의 결손을 덮고 뼈 위에 충분한 완충 조직을 제공하는 데 둔근을 이용한 V-Y 전진피판을 사용할 수 있다. 따라서 제시된 선택지에서는 V-Y gluteus maximus flap을 고른다. 피판 선택은 욕창의 위치와 결손 범위에 따라 달라진다."
+      ],
+      "sources": [
+        {
+          "id": "203",
+          "sourceHash": "a3ef89ed438c4e833637360026487a2f37ca7c50684810d1ebee7c5a1e680e56"
+        }
+      ]
+    },
+    "210": {
+      "sourceHash": "a704770f8876639d3cc49842ea1d686ef5b7c69ddd72719d9b56fceae778011e",
+      "paragraphs": [
+        "유전적으로 동일한 일란성 쌍생아 사이의 이식은 동계이식(isograft)이다. 같은 개인 안에서 옮기면 자가이식, 같은 종의 유전적으로 다른 개체 사이면 동종이식, 서로 다른 종 사이면 이종이식이다."
+      ],
+      "sources": []
+    },
+    "212": {
+      "sourceHash": "a4247bee96b52760673e0629c1d568ec898060cff5122e2be20659cbd2180495",
+      "paragraphs": [
+        "피부이식 후에는 감각신경의 재분포와 재지배가 필요하다. 단순한 통증·촉각·온도 감각보다 미세한 재질을 구분하는 촉각 변별력(tactile discrimination)의 회복이 늦으므로 이를 선택한다."
+      ],
+      "sources": []
+    },
+    "252": {
+      "sourceHash": "20fbce2cd9161069e8172c5df8a09de4ffba5cdbc57ed6b44e17b2743224b497",
+      "paragraphs": [
+        "이하선의 대표적인 가장 흔한 양성 종양은 성인에서 다형선종(pleomorphic adenoma)이며, 원문에서 소아의 가장 흔한 양성 병변으로 제시한 것은 혈관종(hemangioma)이다. 가장 흔한 원발성 악성 종양을 묻는 조합에서는 점액표피양암종(mucoepidermoid carcinoma)을 고른다."
+      ],
+      "sources": [
+        {
+          "id": "249",
+          "sourceHash": "b2f2d66ac653b887102837600c4be99ce03614fe54bd3c857d6585c0bcab6ff6"
+        }
+      ]
+    },
+    "253": {
+      "sourceHash": "a45980997fcad59b2723f93145b24eb52864013c1379c6a6bb5c5eef25a9bc02",
+      "paragraphs": [
+        "이하선의 대표적인 가장 흔한 양성 종양은 성인에서 다형선종(pleomorphic adenoma)이며, 원문에서 소아의 가장 흔한 양성 병변으로 제시한 것은 혈관종(hemangioma)이다. 가장 흔한 원발성 악성 종양을 묻는 조합에서는 점액표피양암종(mucoepidermoid carcinoma)을 고른다."
+      ],
+      "sources": [
+        {
+          "id": "249",
+          "sourceHash": "b2f2d66ac653b887102837600c4be99ce03614fe54bd3c857d6585c0bcab6ff6"
+        }
+      ]
+    },
+    "270": {
+      "sourceHash": "666344e081745b5592cb7d1d0ae86fa46606f62cc847fa528c02e6d31c9b6b9b",
+      "paragraphs": [
+        "화상 손상은 중심부의 응고괴사대(zone of coagulation), 그 주위의 울혈대(zone of stasis), 가장 바깥의 충혈대(zone of hyperemia)로 나눈다. 울혈대는 혈류 회복 여부에 따라 살아날 수 있으므로 비가역적 괴사대와 구분한다. 상피화대는 이 세 구역 분류에 포함되지 않는다."
+      ],
+      "sources": [
+        {
+          "id": "268",
+          "sourceHash": "94f6c2149b0c5c918e393e38e324b3deb449a684e10f9fd68c6511add83126fe"
+        }
+      ]
+    },
+    "346": {
+      "sourceHash": "d0b6540266df2b689037c546ae5ab85244355284a3343f7f12a51b62d6b173ce",
+      "paragraphs": [
+        "원문이 제시한 답은 광배근피판(latissimus dorsi flap)이다. 광배근과 주변 피부·지방을 이용하여 유방 결손을 재건할 수 있으며 복직근 계열 피판 등 다른 방법도 있다. 보기가 복원되지 않아 특정 선택지 번호로 자동 채점하지 않는다."
+      ],
+      "sources": [
+        {
+          "id": "345",
+          "sourceHash": "5285f5aa8ae11cfcdbbec95fa77512a7dc478d07ca361a9b38baadb4fcc040bb"
+        }
+      ]
+    },
+    "448": {
+      "sourceHash": "45896b6bf60cc0b5b2faba4a1d6112df983cfd559a31e39c47785f44b2ed4d6d",
+      "paragraphs": [
+        "Porion은 외이도 상연의 계측점이다. 안와 하연의 가장 낮은 점인 Orbitale와 연결하면 Frankfort horizontal plane의 기준선이 된다. Pogonion은 턱끝의 가장 앞쪽, Menton은 턱의 가장 아래쪽 계측점이므로 구분한다."
+      ],
+      "sources": [
+        {
+          "id": "447",
+          "sourceHash": "bf6dfbe0e0b0bf2b8ffe9b9153c12f6e6e59c6d8d4007a0fa1e93355c6d60bea"
+        }
+      ]
+    }
+  },
+  "pm": {
+    "338": {
+      "sourceHash": "328803672c805029721fbb51e60396254cca3826cee1d4721be52dccf899c298",
+      "html": "<ul><li><strong>핵심 근거:</strong> DMF는 합성피혁제조, 제화, 보호코팅, 접착제 등으로 사용되는 무색의 수용성 유기용제입니다. 표적 장기는 간이고, 노출된 근로자에게 간손상을 유발합니다. 혈청 간기능 검사치가 증가하는데 그 중 일반적으로 AST보다 ALT가 더 많이 증가합니다.3학년 예방의학 재시 13-21, 4학년 12-7, 1학년 예방의학 중간 13-10 인조피혁을 제조하는 공장에서 외국인 근로자가 간기능 이상을 주소로 내과에 내원하였다. 이 근로자는 3개월 전부터 현재 부서에서 유기용제에 노출되는 작업을 했다고 한다. 3개월 전 실시한 채용시 건강진단 결과는 간기능 관련 검사가 모두 정상이♘으나, 내원 당시 간효소 수치가 정상치의 10배 가까이 상승해 있♘으며, 간손상을 일으킬 만한 다른 원인은 가</li><li><strong>오답 컷:</strong> ① 톨루엔은(는) 정답의 근거와 맞지 않는다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "4": {
+      "sourceHash": "77ad010aefc17b8f7bcba272f1dfec40f1d8e31f6f684aa88a98f019b6024610",
+      "paragraphs": [
+        "역학적 삼각형 모형은 병인(agent), 숙주(host), 환경(environment)의 상호관계로 질병 발생을 설명한다. 원인 병원체가 분명한 감염병에 적용하기 좋다. 여러 생활습관·유전·사회환경 요인이 복잡하게 얽힌 만성질환을 설명하는 모형은 거미줄 모형이다."
+      ],
+      "sources": [
+        {
+          "id": "3",
+          "sourceHash": "e745340734aab909d8dd6a75d959e0f30500bd7ecfcfcc2eaab3436f4e6d63d4"
+        }
+      ]
+    },
+    "5": {
+      "sourceHash": "592825a1e2f38847932a28adc7422ac85b9340287504069945246a315d2a664b",
+      "paragraphs": [
+        "역학적 삼각형 모형은 병인(agent), 숙주(host), 환경(environment)의 상호관계로 질병 발생을 설명한다. 원인 병원체가 분명한 감염병에 적용하기 좋다. 여러 생활습관·유전·사회환경 요인이 복잡하게 얽힌 만성질환을 설명하는 모형은 거미줄 모형이다."
+      ],
+      "sources": [
+        {
+          "id": "3",
+          "sourceHash": "e745340734aab909d8dd6a75d959e0f30500bd7ecfcfcc2eaab3436f4e6d63d4"
+        }
+      ]
+    },
+    "6": {
+      "sourceHash": "e7e08f7091129bbc8c9298531a8b88d6edbee1530f174e8981d646a3ca9cc3b1",
+      "paragraphs": [
+        "거미줄 모형은 질병 발생에 관여하는 여러 요인이 복잡하게 연결되어 있음을 강조한다. 심근경색에서 고혈압·당뇨병·지질 이상과 유전·생활습관·사회환경이 얽혀 있다는 지문이 이에 해당한다. 단일 병인·숙주·환경의 관계를 중심으로 하는 역학적 삼각형과 구분한다."
+      ],
+      "sources": [
+        {
+          "id": "3",
+          "sourceHash": "e745340734aab909d8dd6a75d959e0f30500bd7ecfcfcc2eaab3436f4e6d63d4"
+        }
+      ]
+    },
+    "54": {
+      "sourceHash": "7226ffbb13d7c425c638fa91e33722ccd86f368af0dff4dcbf5ff1c96da9c2c9",
+      "paragraphs": [
+        "A지역의 연령별 사망률 대신 표준인구의 연령별 사망률을 A지역 인구수에 곱하므로 간접표준화법이다. 기대 사망수는 4/1000×20,000 + 6/1000×30,000 + 8/1000×30,000 + 12/1000×20,000 = 740명이다.",
+        "표준화사망비는 실제 사망수/기대 사망수 = 700/740이다. 여기에 표준인구의 조사망률 8/1000을 곱하면 간접표준화율은 약 7.57/1000, 즉 7.6/1000이다."
+      ],
+      "sources": [
+        {
+          "id": "53",
+          "sourceHash": "c7a350859729f5d8032e983eafd9c67170eada290135eba239af89d1642ac0f6"
+        }
+      ]
+    },
+    "150": {
+      "sourceHash": "3b20bdbcdba40f5909a117911f16943b0179d1091bd6d440c64ee6123256d8dc",
+      "paragraphs": [
+        "생물학적 지표는 혈액·소변 등에서 물질이나 대사산물을 측정하여 여러 노출 경로를 거친 실제 체내 노출을 반영한다. 이 문항에서는 단순한 노출 여부나 지역 환경시료보다 생체 모니터링 지표를 선택한다. 모든 물질에서 항상 최선인 것은 아니며 반감기와 채취 시점의 영향을 함께 고려한다."
+      ],
+      "sources": [
+        {
+          "id": "149",
+          "sourceHash": "65a185a6fd6e77d52507792d2c01133437129cabf9e8321cbee325f3f44ad061"
+        }
+      ]
+    },
+    "232": {
+      "sourceHash": "c532a83cc2331fc2b95dc8bff1cd970b3a8707a03608980e0c9bdd059e73b066",
+      "paragraphs": [
+        "스테인리스강 용접과 비중격 천공의 조합은 6가 크롬 노출을 시사한다. 6가 크롬은 호흡기 발암 위험과 관련되므로 제시된 장기 중 폐를 감시 대상으로 고른다."
+      ],
+      "sources": []
+    },
+    "256": {
+      "sourceHash": "87b1263ef874318bb5492eca81ad5b3766204df6cbe9d1206cb50efd65fd8572",
+      "paragraphs": [
+        "충분한 자극물 노출로 대부분의 사람에게 발생할 수 있는 것은 자극성 접촉피부염이다. 알레르기 접촉피부염은 감작 후 나타나는 지연형 면역반응이며, 직업성 접촉피부염에서 자극성보다 흔하다는 설명은 틀리다. 직업성 여드름은 오일류·염화탄화수소류와 관련되며, 하이드로퀴논은 탈색성 병변과 구분한다."
+      ],
+      "sources": [
+        {
+          "id": "255",
+          "sourceHash": "95e2eb1cacb13131cf5257927f8a46b1283658a88e4b9706b3055965dc6940c3"
+        }
+      ]
+    },
+    "268": {
+      "sourceHash": "277117df7b20f520a80a309e89435773b81fd7ecebe90a2eff764ba2e2a4ad06",
+      "paragraphs": [
+        "소음성 난청은 보통 양측성 감각신경성 난청으로, 저음역보다 3~6 kHz의 고음역, 특히 4 kHz 부근에서 먼저 두드러진다. 기도·골도 사이의 뚜렷한 차이는 전음성 난청을 시사한다. 노출 중단은 추가 손상을 줄이지만 이미 생긴 영구적 손실을 정상으로 되돌리지는 않는다."
+      ],
+      "sources": [
+        {
+          "id": "267",
+          "sourceHash": "5c54eb7517727b37b584e8730dafcbbcc2a21f8fd2d6cd99ac22dad3e43abfda"
+        }
+      ]
+    },
+    "269": {
+      "sourceHash": "e6033606d46b67cd494e9291b831c1ce89d4d43437a2cb9be5049a64d73c50db",
+      "paragraphs": [
+        "산업장 소음의 일반적인 노출평가는 A가중 음압수준인 dB(A)를 사용하므로, C특성으로 측정한다는 ②가 틀리다. 소음성 난청은 고음역 감각신경성 손실이 특징이다. 원문에 제시된 90 dB·8시간과 5 dB 교환율은 해당 시험의 노출기준이며, 기관별 권고 기준과 구분한다."
+      ],
+      "sources": [
+        {
+          "id": "267",
+          "sourceHash": "5c54eb7517727b37b584e8730dafcbbcc2a21f8fd2d6cd99ac22dad3e43abfda"
+        }
+      ]
+    },
+    "275": {
+      "sourceHash": "ead401bd3f19651239e2a4eee280444e1497bcef1331f6ac1017f9e8a0eae419",
+      "paragraphs": [
+        "산소분압이 낮아지면 저산소 자극으로 환기가 증가하고 이산화탄소가 감소하여 초기에는 호흡성 알칼리증이 생긴다. 따라서 대사성 산증을 일차 변화로 제시한 ②가 틀리다. 기압이 절반이면 산소 비율이 같아도 산소분압은 절반이며, 압축공기 잠수의 질소마취와 상승 시 압축기체 팽창에 의한 손상도 구분해야 한다."
+      ],
+      "sources": [
+        {
+          "id": "274",
+          "sourceHash": "909f035c5c3fcd44f53330651f95998de57a002f5313fcf183b7eef6deead8f7"
+        }
+      ]
+    },
+    "290": {
+      "sourceHash": "21f1feb33efafa50e47905bf070e77b22e37b28ce089c415049181e3f611dc09",
+      "paragraphs": [
+        "흡수선량(Gy)에 방사선 종류의 가중치를 적용한 것이 등가선량(Sv)이고, 각 조직의 등가선량에 조직가중치를 곱해 합한 것이 유효선량(Sv)이다. 조직별 민감도를 반영한다는 ③은 등가선량이 아니라 유효선량의 설명이다. X선·감마선·전자선의 방사선가중치는 1, 알파입자는 20으로 구분한다."
+      ],
+      "sources": [
+        {
+          "id": "289",
+          "sourceHash": "4fd3310b6d70b1c184419cfbdc8dcaca83ce150c135e6d829f5b663d9e6c34d4"
+        }
+      ]
+    },
+    "307": {
+      "sourceHash": "ef5d5e562a7e77bbe4e921130abf0c9ec2d96a858bb33a55e5d2fa1dc0334a80",
+      "paragraphs": [
+        "원문 직업 분류에서 납축전지 제조, 납 제련, 고선 해체, 크리스탈 유리원료 혼합, 라디에이터 수리는 고농도 납 노출 작업이다. 납 광산, 납땜, 케이블·전선 도금 등은 중등도 노출 작업으로 묶는다. 실제 노출 정도는 공정과 환기·보호조치에 따라 달라지므로 이 분류는 해당 시험의 비교 기준으로 이해한다."
+      ],
+      "sources": [
+        {
+          "id": "306",
+          "sourceHash": "fe11b406d4f9af14f7ac85ac6b5077272e57405a7948e4667be30841d3c2f8c6"
+        }
+      ]
+    },
+    "308": {
+      "sourceHash": "96f2662f6b541b41b09bf8a940e3005e0d1aaa29b7adec598554ac9f0f1f2a5f",
+      "paragraphs": [
+        "원문 직업 분류에서 납축전지 제조, 납 제련, 고선 해체, 크리스탈 유리원료 혼합, 라디에이터 수리는 고농도 납 노출 작업이다. 납 광산, 납땜, 케이블·전선 도금 등은 중등도 노출 작업으로 묶는다. 실제 노출 정도는 공정과 환기·보호조치에 따라 달라지므로 이 분류는 해당 시험의 비교 기준으로 이해한다."
+      ],
+      "sources": [
+        {
+          "id": "306",
+          "sourceHash": "fe11b406d4f9af14f7ac85ac6b5077272e57405a7948e4667be30841d3c2f8c6"
+        }
+      ]
+    },
+    "309": {
+      "sourceHash": "4135fe02d70077d3c930fe528f46f67cd953bb24e4e2c9427fbcaee184cb5978",
+      "paragraphs": [
+        "원문 직업 분류에서 납축전지 제조, 납 제련, 고선 해체, 크리스탈 유리원료 혼합, 라디에이터 수리는 고농도 납 노출 작업이다. 납 광산, 납땜, 케이블·전선 도금 등은 중등도 노출 작업으로 묶는다. 실제 노출 정도는 공정과 환기·보호조치에 따라 달라지므로 이 분류는 해당 시험의 비교 기준으로 이해한다."
+      ],
+      "sources": [
+        {
+          "id": "306",
+          "sourceHash": "fe11b406d4f9af14f7ac85ac6b5077272e57405a7948e4667be30841d3c2f8c6"
+        }
+      ]
+    },
+    "313": {
+      "sourceHash": "994c6dc6a807e1cb2a674d466551b03d1112dc569493130db25e62a49a075b20",
+      "paragraphs": [
+        "이 문항의 원문은 ⑤ 망간을 정답으로 기록하고 있다. 다만 연결된 해설에서 금·아연 광산이라는 정보만으로 망간을 특정하는 근거는 확인되지 않는다. 광산 주변의 조사 대상 금속은 광석 조성·제련 과정과 환경시료 결과로 정해야 하므로, 이 답을 모든 금·아연 광산에 일반화하지 않는다."
+      ],
+      "sources": [],
+      "needsSourceReview": true
+    },
+    "315": {
+      "sourceHash": "94d3fdd48aaf8b6cfcd18ef963c33cc265e94e4c39e5329aaeddaa42102548af",
+      "paragraphs": [
+        "카드뮴의 만성 노출은 근위세뇨관 손상과 저분자단백뇨를 일으킬 수 있다. 칼슘 대사 이상과 골연화증·골통증이 동반될 수 있어, 단백뇨·세뇨관 기능저하와 뼈 관련 단서를 함께 묻는 이 문항의 답은 카드뮴이다. 영양 결핍은 독성의 영향을 악화시킬 수 있다."
+      ],
+      "sources": [
+        {
+          "id": "314",
+          "sourceHash": "7f6aa40896a649f4b2318fa1bd9533b8ddabd974279897ddc27ff4e365db9111"
+        }
+      ]
+    },
+    "328": {
+      "sourceHash": "e5723bea02f448271f7a84df71f19013ac7e1d87578dd0da0505555f638b5363",
+      "paragraphs": [
+        "2-브로모프로판은 조혈기능 및 생식기능 장애와 연결한다. 벤젠은 골수 독성, 메탄올은 시신경 손상, 사염화탄소는 간·신장 독성, 이황화탄소는 신경계·심혈관계 영향이 대표적이다. 현재 보기 순서에서는 2-브로모프로판을 연결한 ④가 정답이다."
+      ],
+      "sources": [
+        {
+          "id": "327",
+          "sourceHash": "7e44b3e0850e202d1d7cd1dec1e7cca240495b0f509f0b0f3f8f37138461a44b"
+        }
+      ],
+      "answer": [
+        4
+      ],
+      "answerNote": "현재 보기의 2-브로모프로판–조혈·생식기 장애는 ④입니다. 앞 문항의 개념 설명과 같은 내용의 후속 문항에 맞춰 원문의 ⑤를 바로잡았습니다."
+    },
+    "329": {
+      "sourceHash": "faf67fbf59b604c4c4d6f404c98c8e695b910ef764dc683c8620aaebabab71c4",
+      "paragraphs": [
+        "2-브로모프로판은 조혈기능 및 생식기능 장애와 연결한다. 벤젠은 골수 독성, 메탄올은 시신경 손상, 사염화탄소는 간·신장 독성, 이황화탄소는 신경계·심혈관계 영향이 대표적이다. 현재 보기 순서에서는 2-브로모프로판을 연결한 ④가 정답이다."
+      ],
+      "sources": [
+        {
+          "id": "327",
+          "sourceHash": "7e44b3e0850e202d1d7cd1dec1e7cca240495b0f509f0b0f3f8f37138461a44b"
+        }
+      ]
+    },
+    "337": {
+      "sourceHash": "8c659b79f0884ac16ff1fbe34bcf3ea9556811cb0f7497eb0aa03a0e617a2c88",
+      "paragraphs": [
+        "전자제품 세척 공정의 노말헥산(n-hexane) 노출은 양측성·대칭성 말초신경병증을 일으킬 수 있다. 메틸부틸케톤(MBK)도 공통 대사산물인 2,5-hexanedione을 통해 유사한 신경독성을 나타내므로 ⑤가 맞다. 벤젠의 대표 독성은 조혈장애이며, 일부 금속도 말초신경병증을 유발한다."
+      ],
+      "sources": [
+        {
+          "id": "334",
+          "sourceHash": "97a37c2e68cbf3b65f0b6273ce9cc4202bfb5c623ab2d466d1a5df5f34648c46"
+        }
+      ]
+    },
+    "351": {
+      "sourceHash": "2bd356861be5856747dfc5b1fc84830408c2e358fa84a4f6424de2cd43cbdd80",
+      "paragraphs": [
+        "유기염소계 농약은 환경 잔류성과 내분비 교란 가능성이 특징이므로 ②가 맞다. 유기인계는 아세틸콜린에스테라제 억제로 콜린성 증상을 일으키며, 피레스로이드계는 신경세포 나트륨 통로에 작용한다. 파라쿼트는 비피리딜계 제초제로 폐손상을 일으키므로 고엽제 계열과 구분한다."
+      ],
+      "sources": [
+        {
+          "id": "350",
+          "sourceHash": "9afc237bdc3b5eef555f14c0dd739d7b2e84ffeb6b059b25e4c6d94e158b2f49"
+        }
+      ]
+    },
+    "354": {
+      "sourceHash": "bed7f9b035d9f39ee6ec3201cff1ed7b4a742dec27701ede3d67c511edc322c3",
+      "paragraphs": [
+        "연탄 난방 환경과 의식 혼미는 일산화탄소 중독을 시사한다. 노출 장소에서 벗어나 산소를 공급하는 것이 기본이며, 의식 변화 등 중한 신경학적 소견이 있는 이 문항에서는 고압산소요법을 선택한다. 일산화탄소는 헤모글로빈의 산소 운반과 조직 산소 이용을 방해한다."
+      ],
+      "sources": []
+    },
+    "386": {
+      "sourceHash": "7b302b7c7b8851ef39b8e02c441a5fc5ae7787d35cfe7b422cd079503a6ecdbb",
+      "paragraphs": [
+        "보건의료체계의 투입은 인력·시설·재정·기술·정보 같은 자원이다. 진료와 부서 간 조정은 과정, 건강·의료의 질 향상은 산출과 연결한다. 업무 계획과 재설계는 결과를 분석하여 체계에 반영하는 환류에 해당하므로, 투입을 묻는 답은 보건의료 정보다."
+      ],
+      "sources": [
+        {
+          "id": "385",
+          "sourceHash": "0aef67dea70679d787f3cd192ee1deaab135ed5a822d028281fc3760d039e38d"
+        }
+      ]
+    },
+    "414": {
+      "sourceHash": "f42db9a19a2eaa117e2a6c212200afa5643c23476fa1ed0e5e4569c5f97ba5c0",
+      "paragraphs": [
+        "의사 수의 총량과 지역별 분포는 서로 다른 문제다. 공중보건의 배치와 같은 정책이 있어도 지역 간 인력 불균형이 남을 수 있으므로 이 원문에서는 ④를 선택한다. 다른 보기의 인력 추이와 제도 운영 주체는 출제 당시 상황에 관한 서술이므로 현재의 인력 통계로 그대로 읽지 않는다."
+      ],
+      "sources": [
+        {
+          "id": "413",
+          "sourceHash": "131ce7d989e9cde9a5b55133b264727369f2d9fafa37e6f13ca04d3f792d77a2"
+        }
+      ]
+    },
+    "483": {
+      "sourceHash": "4ce9c904b3002f2d8caeacc1b4b090d9784ad01b064fd375e61dce238f4195b6",
+      "paragraphs": [
+        "자기효능감(self-efficacy)은 어려움이나 장애가 있어도 특정 행동을 성공적으로 수행할 수 있다는 자신의 능력에 대한 믿음이다. 질병에 걸릴 가능성·심각성 또는 행동의 이익·장애에 대한 믿음과는 구분되며, 건강믿음모형에 보완된 요소다."
+      ],
+      "sources": [
+        {
+          "id": "478",
+          "sourceHash": "1124b2323e20353072960cd62e154a4adf4519f07169667fa50b7a39078bd687"
+        }
+      ]
+    },
+    "490": {
+      "sourceHash": "9304f897954c86217b430b3ae7f92c67ce3bb887d2a80efb28a96ca6719331c1",
+      "paragraphs": [
+        "Andersen 의료이용모형에서 성별·연령·교육수준·건강신념은 소인성 요인이다. 소득·의료보험·의료기관 접근성은 실제 이용을 가능하게 하는 가능성 요인이다. 증상이나 의학적 필요는 필요 요인으로 구분한다. 따라서 소득을 다른 인구사회적 특성과 같은 범주로 묶지 않는다."
+      ],
+      "sources": [
+        {
+          "id": "489",
+          "sourceHash": "8fe78622fcaf8f1b707bd30d26a60b8a8ac34983bd72c2b46c7f1bb0830065f8"
+        }
+      ]
+    },
+    "491": {
+      "sourceHash": "023ef99cb05bd37c302593f6bb8f628f632e9e43bc0a3e7d9deccd4c23d146a0",
+      "paragraphs": [
+        "Andersen 의료이용모형에서 성별·연령·교육수준·건강신념은 소인성 요인이다. 소득·의료보험·의료기관 접근성은 실제 이용을 가능하게 하는 가능성 요인이다. 증상이나 의학적 필요는 필요 요인으로 구분한다. 따라서 소득을 다른 인구사회적 특성과 같은 범주로 묶지 않는다."
+      ],
+      "sources": [
+        {
+          "id": "489",
+          "sourceHash": "8fe78622fcaf8f1b707bd30d26a60b8a8ac34983bd72c2b46c7f1bb0830065f8"
+        }
+      ]
+    },
+    "492": {
+      "sourceHash": "5a8602223c35645711f2254bb227dedc488c85870217d6cec3b683b4ac024f5b",
+      "paragraphs": [
+        "Andersen 의료이용모형에서 성별·연령·교육수준·건강신념은 소인성 요인이다. 소득·의료보험·의료기관 접근성은 실제 이용을 가능하게 하는 가능성 요인이다. 증상이나 의학적 필요는 필요 요인으로 구분한다. 따라서 소득을 다른 인구사회적 특성과 같은 범주로 묶지 않는다."
+      ],
+      "sources": [
+        {
+          "id": "489",
+          "sourceHash": "8fe78622fcaf8f1b707bd30d26a60b8a8ac34983bd72c2b46c7f1bb0830065f8"
+        }
+      ]
+    },
+    "509": {
+      "sourceHash": "e0abff088758b77774fef252c8ff2ce40d625d44dac69950a8a85b0cfe443177",
+      "paragraphs": [
+        "원문이 모성사망률이라고 부르는 지표는 출생아 수를 분모로 하는 모성사망비(maternal mortality ratio)의 개념이다. 국제적으로는 모성사망수/출생아수×100,000으로 표시한다. 알파 인덱스는 영아사망률/신생아사망률이며, 주산기 사망은 후기 태아사망과 출생 직후 첫 주의 사망을 함께 본다. 원문의 옛 통계수치와 명칭·배율은 현재 정의와 구분한다."
+      ],
+      "sources": [
+        {
+          "id": "508",
+          "sourceHash": "e424da1d2fe1665bca6df38a105042c36947c649b6a1e83fd2b3518412c8cf42"
+        }
+      ],
+      "references": [
+        "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/maternal-mortality-ratio-%28per-100-000-live-births%29"
+      ]
+    },
+    "716": {
+      "sourceHash": "b28d85cdcb867b7510c735cf59f8d6e72491aa827e659df48fe477c926c4e0ed",
+      "paragraphs": [
+        "마스크 착용 여부와 감염 여부는 모두 범주형 변수다. 독립된 사람들로 구성된 2×2 분할표에서 두 변수의 관련성을 검정하므로 카이제곱검정이 적절하다. 기대빈도가 작으면 Fisher 정확검정을 고려하고, 같은 사람의 전후 자료처럼 짝지어진 이분형 자료라면 McNemar 검정을 사용한다."
+      ],
+      "sources": []
+    }
+  },
+  "path": {
+    "24": {
+      "sourceHash": "36ca08214a29484a05c2ac30d0add78af692d2429879e0b151ee5f7de217e705",
+      "html": "<ul><li><strong>핵심 키워드:</strong> #Part3.김희경교수님 #기출</li><li><strong>문제 풀이 (임상 추론):</strong></li><ul><li>세포골격은 굵기에 따라 microfilament(가장 가늚) &lt; intermediate filament(중간) &lt; microtubule(가장 굵음)으로 나뉩니다. 이 중 intermediate filament는 세포 계통마다 종류가 달라서, 미분화 종양이 어디서 왔는지 알려주는 표지자로 쓰입니다. 종류: cytokeratin(상피세포), vimentin(간엽세포), desmin(근육세포), neurofilament(신경세포 축삭), GFAP(신경교세포), lamin(핵막). ㄱ. cytokeratin → 상피 기원, 즉 암종을 시사합니다. ㄴ. CD20은 B세포 표면의 막단백질로, B세포 림프종 표지자이자 rituximab의 표적일 뿐, intermediate filame</li></ul><li><strong>암기 포인트 (High-Yield):</strong></li><ul><li>Part 3. 김희경 교수님 - text book reading★ 단원의 핵심 정의와 수치를 선지와 대조해 확인한다.</li></ul></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "50": {
+      "sourceHash": "3f21d62a09441c21e3b3eb528458d40387254336e318337ed802cde1cbabd196",
+      "html": "<ul><li><strong>핵심 근거:</strong> 답: 2) +) 3학년 병리학 14-02 다음은 breast에 대한 조직학적 설명이다. 옳은 것은? 1) Invasive ductal carcinoma의 대부분은 invasive lobular carcinoma다. 2) Invasive ductal carcinoma의 조직학적 등급은 tubule의 형성 여부에 따라 다섯 등급으로 나뉜다. 3) 침윤성 암의 50% 이상에서 ductal carcinoma in situ (DCIS)가 동반된 경우, extensive intraductal component (EIC)라 한다. 4) DCIS와 invasive carcinoma의 감별에는 smooth muscle actin 혹은 p63 등의 면역조직화학염색이 도움이 된다. 1) in</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    }
+  },
+  "derm": {
+    "306": {
+      "sourceHash": "d9c7a1a6b0767efc37b6d81981e3b7624070cb73124eb5bbd5060535e578911a",
+      "html": "<ul><li><strong>핵심 근거:</strong> 원래 홍반 단원에 포함되었으나 7판으로 오면서 피하지방 질환으로 옮겼습니다. 결절홍반 – 급성으로 통증/압통 동반한 홍반 &amp; 국소 열감 동반한 피하결절 또는 판이 정강이 또는 발목에 나타난다. 경화홍반 – 결핵균 감염과 연관하여 중년 여성의 종아리에 궤양성 결절 형태로 나타난다. 결절혈관염 – 유사한 임상증상이 결핵균과의 연관성 없이 나타나는 경우 결절혈관염이라 한다. (두 질환의 임상적, 조직학적 특성이 매우 유사하여 두 질환을 하나로 묶어 칭하고 있다) 경화홍반/결절혈관염은 궤양을 동반하는 점으로 결절홍반과 감별 가능하다. 특징 | 결절 홍반(erythema nodosum) | 경화 홍반(erythema induratum) 통증/압통 | O (급성으로 통증와 압통을 동</li><li><strong>오답 컷:</strong> ① 모든 연령에서 발생하나 50~60대에서 호발한다.은(는) 정답의 근거와 맞지 않는다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    }
+  },
+  "uro": {
+    "159": {
+      "sourceHash": "97702dcb1d9de97b677f475c0720ab5e82107449b9fa5e1117768cfbf21aea89",
+      "html": "<ul><li><strong>핵심 근거:</strong> 21) 내려오던 선지와 답은 “④ 라” 였는데, “다”도 맞는 내용으로 생각되어 문제 오류라고 보고 선지를 “다, 라”로 수정하였습니다. 가. Q-tip이 30도 이상인 경우 요도과다 이동성이 있다고 판정합니다 나. 항콜린제는 절박성 요실금에서 사용하는 약물입니다. 다. 1단계는 기침이나 재채기 등 severe stress가 있을 때, 2단계는 걷거나 계단 오르기 등 moderate stress가 있을 때, 3단계는 서있기 등 mild stress가 있을 때 증상이 나타나는 것을 말합니다. 라. 최근에는 요실금의 일차 수술치료로는 TVT (Tension free Vaginal Tape) 그 다음으로 슬링수술을 합니다. 즉 슬링수술보다 좋은 TVT나 TOT 등의 방법이 일차</li><li><strong>오답 컷:</strong> ① 가, 나, 다은(는) 정답의 근거와 맞지 않는다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "241": {
+      "sourceHash": "69714550d1c4a30e3aa0a971d80599933c73c01444403d4bfb6aab16024166e8",
+      "html": "<ul><li><strong>핵심 키워드:</strong> #[요로돌치료] #기출</li><li><strong>문제 풀이 (임상 추론):</strong></li><ul><li>답: ③</li></ul><li><strong>선지별 O/X:</strong></li><ul><li>① (X): 2cm 이상의 하부요관 결석</li><li>② (X): 비기능성 신장을 초래하고 있는 신 녹각석</li><li>③ (O): 양측 요관 결석</li><li>④ (X): 1cm 이상의 상부요관 결석</li><li>⑤ (X): 재발성 요로결석</li></ul><li><strong>암기 포인트 (High-Yield):</strong></li><ul><li>[요로돌 치료] 단원의 핵심 정의와 수치를 선지와 대조해 확인한다.</li></ul></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "248": {
+      "sourceHash": "010711b42993360f07937e821ea71a573681930a4e01d39bb57fc0c572e217c3",
+      "html": "<ul><li><strong>핵심 근거:</strong> 답: ④ 요관 결석이 의심되므로 복부 CT 또는 IVP를 촬영한다.</li><li><strong>오답 컷:</strong> ① 요관 결석 진단하에 체외 충격파 쇄석술을 시행한다.은(는) 정답의 근거와 맞지 않는다.</li></ul>",
+      "sources": [],
+      "basis": "existing-study-explanation"
+    },
+    "11": {
+      "sourceHash": "91e14055bf421d1166432575748239c7e51876b487f0e218971fc3ca3514ba4f",
+      "paragraphs": [
+        "아래요로의 부교감신경은 골반신경(pelvic nerve), 교감신경은 아랫배신경(hypogastric nerve), 체성신경은 음부신경(pudendal nerve)이다. 골반신경은 배뇨근 수축에, 아랫배신경은 저장 기능에, 음부신경은 바깥요도조임근의 수의적 조절에 관여한다."
+      ],
+      "sources": [
+        {
+          "id": "9",
+          "sourceHash": "513ae5500b5cd0c19db8d5a5a02ceb53a383c75b770f4003c70ed43ff9f8cf2d"
+        }
+      ]
+    },
+    "29": {
+      "sourceHash": "2c3ca528210505d261379eba55026288208ef0f2ba005439946cc85c266169ec",
+      "paragraphs": [
+        "조직검사에서 근육층 침범 없이 방광 상피내암(CIS, Tis)이 확인되었다. CIS는 내시경 절제만으로 충분히 치료되지 않으므로, 제시된 보기 중 다음 치료로 적합한 것은 6주간 방광 내 BCG 유도요법이다. 고위험 비근침습방광암에서는 이후 유지요법도 고려한다.",
+        "원문은 ③을 남겨 두었으나 추가 해설이 제시한 ②와 EAU·AUA 지침을 반영하여 채점 기준을 ②로 정리했다. 잔존 종괴나 불완전 절제 여부에 따른 추가 평가와 CIS의 후속 치료는 구분한다."
+      ],
+      "sources": [],
+      "answer": [
+        2
+      ],
+      "answerNote": "CIS 확인 후 치료를 묻는 문항으로 해석하여 최신 추가 해설과 EAU/AUA 지침에 맞게 BCG ②로 정리했습니다.",
+      "references": [
+        "https://uroweb.org/guidelines/non-muscle-invasive-bladder-cancer/chapter/disease-management",
+        "https://www.auanet.org/documents/education/clinical-guidance/non-muscle-invasive-bladder-cancer.pdf"
+      ]
+    },
+    "52": {
+      "sourceHash": "324677b23a6e4d699fc4aa7f57d344c1fe9f6fe1f5649c07264a8071076ff69d",
+      "paragraphs": [
+        "PSA는 전립선암뿐 아니라 양성 전립선비대나 염증에서도 상승할 수 있다. 이 문항은 경도의 PSA 상승과 전립선 크기를 추가 평가하는 원문 흐름에 따라 전립선초음파를 선택한다. PSA 수치 하나만으로 암을 확정하거나, 비대증 약물만 투여하고 평가를 끝내는 것은 적절하지 않다. 현재 진료에서는 PSA 재검, 위험도 평가 및 필요 시 MRI 등을 함께 고려한다."
+      ],
+      "sources": [
+        {
+          "id": "51",
+          "sourceHash": "4a9a80969cb8f3d6159aa03b76c407fc0784d31c27bd560af76138ff2d77d21a"
+        }
+      ]
+    },
+    "67": {
+      "sourceHash": "7de739b1815be5d07d5d8eb154e252b13dd10d9dd05a523bdf5f4fb3cd4e5e61",
+      "paragraphs": [
+        "산전 수신증이 발견된 신생아에서는 출생 후 신장·방광 초음파로 수신증의 지속 여부와 정도, 요관 및 방광의 이상을 먼저 확인한다. 배뇨중방광요도조영술이나 신주사 검사는 초음파 소견과 감염·폐쇄 가능성에 따라 추가한다."
+      ],
+      "sources": []
+    },
+    "92": {
+      "sourceHash": "4db81fc995978b812d9d765fad90df4855637487ef6aff2e4b96bb737a21dd42",
+      "paragraphs": [
+        "신세포암이 의심되는 신장 종괴는 조영 CT나 MRI의 특징으로 평가할 수 있으며, 수술 전 모든 환자에게 신생검을 반드시 시행하는 것은 아니다. 생검은 결과가 치료 방침에 영향을 줄 때 선택적으로 고려한다. 따라서 조직검사 확진이 항상 필요하다는 보기가 틀리다."
+      ],
+      "sources": [
+        {
+          "id": "91",
+          "sourceHash": "1e0493b2637f90509f8e3e25adf68bcd2f4bfcc8149ff86e52c1476a04febb27"
+        },
+        {
+          "id": "93",
+          "sourceHash": "bf2a97df3589d392ca35c6ced9b729abef4275f5909e7b43ecb7b02885f0b07a"
+        }
+      ]
+    },
+    "94": {
+      "sourceHash": "3373ea69734221147e2ccbfa0cc2fc0588a37185f138069dd664130874480aa8",
+      "paragraphs": [
+        "신세포암이 의심되는 신장 종괴는 조영 CT나 MRI의 특징으로 평가할 수 있으며, 수술 전 모든 환자에게 신생검을 반드시 시행하는 것은 아니다. 생검은 결과가 치료 방침에 영향을 줄 때 선택적으로 고려한다. 따라서 조직검사 확진이 항상 필요하다는 보기가 틀리다."
+      ],
+      "sources": [
+        {
+          "id": "91",
+          "sourceHash": "1e0493b2637f90509f8e3e25adf68bcd2f4bfcc8149ff86e52c1476a04febb27"
+        },
+        {
+          "id": "93",
+          "sourceHash": "bf2a97df3589d392ca35c6ced9b729abef4275f5909e7b43ecb7b02885f0b07a"
+        }
+      ]
+    },
+    "101": {
+      "sourceHash": "5161ccd7ca637342f5713915e633645cf32a669ace98430d7726a9ebdd7b5f3c",
+      "paragraphs": [
+        "이 문항의 원문 채점은 추적검사를 시행하는 신낭종에 맞춰져 있다. 낭성 종괴는 벽·격막·조영증강 소견에 따라 추적 또는 치료가 달라지므로, 증상이 없다는 이유만으로 모든 낭종을 방치하거나 모두 암으로 간주해 절제하지 않는다. 단순낭종과 추적이 필요한 복합낭종을 구분해야 하며, 복원된 영상만으로 세부 분류를 확정하기 어려운 점은 남아 있다."
+      ],
+      "sources": []
+    },
+    "126": {
+      "sourceHash": "b633ea33c020eeb7a96112f69251b934829790c7643f63208f7a868a46af5084",
+      "paragraphs": [
+        "전립선암의 대표적인 원격 전이 부위는 뼈이며, 특히 척추·골반 등 몸통 골격에 흔하다. 영상에서는 골형성성(경화성) 전이가 특징적으로 나타날 수 있다."
+      ],
+      "sources": []
+    },
+    "156": {
+      "sourceHash": "22ef3399a667768271aeece0af28e39b2cb1ed3e70581f25ec06f28e699f96c5",
+      "paragraphs": [
+        "신경인성 방광의 치료 목표는 낮은 압력으로 소변을 저장하고 배출하여 신장과 상부요로를 보호하고 감염을 줄이는 것이다. 카테터 자체를 계속 유지하는 것이 목표는 아니며, 상태에 맞는 안전한 배뇨·도뇨 방법을 선택한다."
+      ],
+      "sources": [
+        {
+          "id": "155",
+          "sourceHash": "aab21acf42538b5c6ae6723175d54f9faeecb488ba46fe094ba3677c10170b12"
+        }
+      ]
+    },
+    "172": {
+      "sourceHash": "de73cb9b9310a327b999b417252231925cb56775c54f1711e37d598a295afcbd",
+      "paragraphs": [
+        "칼만증후군(Kallmann syndrome)은 GnRH 분비 장애로 성선자극호르몬이 부족해지는 질환이다. 고환 자체의 손상보다 시상하부·뇌하수체 단계의 이상에 해당하므로 고환이전(pretesticular) 원인으로 분류한다."
+      ],
+      "sources": []
+    },
+    "175": {
+      "sourceHash": "2822f11b7b8a553b2f7721b0e839dc4cffe966aa7f16d12ea1f9c3ee4cb9c3a0",
+      "paragraphs": [
+        "정액검사는 개인 내 변동이 있으므로 한 번의 결과만으로 생식능력을 단정하지 않는다. 원문은 당시 기준인 정액량 2 mL 이상을 제시한 ④를 답으로 삼았다. 이 수치를 현재 WHO 기준과 동일한 정상 하한으로 외우지 말아야 한다. 장기간 금욕, 전날 채취한 검체의 지연 검사, 매우 낮은 총 정자수를 정상으로 보는 설명도 부적절하다."
+      ],
+      "sources": [
+        {
+          "id": "174",
+          "sourceHash": "c6e4ea60d587897e66860180dee9d6077278a2837c0e00303f383fa4ba28687f"
+        }
+      ],
+      "references": [
+        "https://www.who.int/publications/i/item/9789240030787/"
+      ]
+    },
+    "176": {
+      "sourceHash": "d4f4d0921b6e404c846a9138b0be41adf80eab7f1f77d00f19ea827a71fdb648",
+      "paragraphs": [
+        "정액 검체는 통상 2~7일 금욕 후 전량을 적절한 용기에 채취하고, 급격한 온도 변화를 피하여 가능하면 30분 이내, 늦어도 60분 이내 검사를 시작한다. 일반 콘돔이나 냉장 보관은 적절하지 않으며, 이상 결과는 반복 검사와 함께 해석한다.",
+        "원문의 채점 번호는 유지하되 ‘1~2시간까지 괜찮다’는 표현은 현재 검체 취급 권고와 구분한다. 또한 5~7일 금욕도 WHO의 2~7일 범위에 포함되므로, 해당 보기가 있는 옛 문항은 복원·출제 기준에 한계가 있다."
+      ],
+      "sources": [
+        {
+          "id": "174",
+          "sourceHash": "c6e4ea60d587897e66860180dee9d6077278a2837c0e00303f383fa4ba28687f"
+        }
+      ],
+      "references": [
+        "https://www.who.int/publications/i/item/9789240030787/"
+      ]
+    },
+    "177": {
+      "sourceHash": "66354e0d2a24eb75b329b4552ca3205f91eab817daf8c398d13a7e7ebfab5c54",
+      "paragraphs": [
+        "정액 검체는 통상 2~7일 금욕 후 전량을 적절한 용기에 채취하고, 급격한 온도 변화를 피하여 가능하면 30분 이내, 늦어도 60분 이내 검사를 시작한다. 일반 콘돔이나 냉장 보관은 적절하지 않으며, 이상 결과는 반복 검사와 함께 해석한다.",
+        "원문의 채점 번호는 유지하되 ‘1~2시간까지 괜찮다’는 표현은 현재 검체 취급 권고와 구분한다. 또한 5~7일 금욕도 WHO의 2~7일 범위에 포함되므로, 해당 보기가 있는 옛 문항은 복원·출제 기준에 한계가 있다."
+      ],
+      "sources": [
+        {
+          "id": "174",
+          "sourceHash": "c6e4ea60d587897e66860180dee9d6077278a2837c0e00303f383fa4ba28687f"
+        }
+      ],
+      "references": [
+        "https://www.who.int/publications/i/item/9789240030787/"
+      ]
+    },
+    "178": {
+      "sourceHash": "e5e2df47dbefaf2703cd63d54f3f5fc33e49dc241c051eea8468f82c2fa4a5d4",
+      "paragraphs": [
+        "정액 검체는 통상 2~7일 금욕 후 전량을 적절한 용기에 채취하고, 급격한 온도 변화를 피하여 가능하면 30분 이내, 늦어도 60분 이내 검사를 시작한다. 일반 콘돔이나 냉장 보관은 적절하지 않으며, 이상 결과는 반복 검사와 함께 해석한다.",
+        "원문의 채점 번호는 유지하되 ‘1~2시간까지 괜찮다’는 표현은 현재 검체 취급 권고와 구분한다. 또한 5~7일 금욕도 WHO의 2~7일 범위에 포함되므로, 해당 보기가 있는 옛 문항은 복원·출제 기준에 한계가 있다."
+      ],
+      "sources": [
+        {
+          "id": "174",
+          "sourceHash": "c6e4ea60d587897e66860180dee9d6077278a2837c0e00303f383fa4ba28687f"
+        }
+      ],
+      "references": [
+        "https://www.who.int/publications/i/item/9789240030787/"
+      ]
+    },
+    "180": {
+      "sourceHash": "da684c2fb612371cea48874e0d5f96813f18ee56041b364be421831d594e63df",
+      "paragraphs": [
+        "제시된 값 중 정자 운동성 70%는 운동성이 보존된 결과에 해당한다. 정액 pH 3.5는 지나치게 산성이며, 정액량 1.0 mL와 총 정자수 400만은 낮은 값이다. 형태 평가는 검사 기준에 따라 달라지므로 단순히 oval form의 비율을 정형률 기준과 동일하게 해석하지 않는다."
+      ],
+      "sources": []
+    },
+    "200": {
+      "sourceHash": "e9b6614c23031c9336614fa34df81bc47ed9b9c5e57815991a0265d962e464c6",
+      "paragraphs": [
+        "전립선비대증으로 반복되는 요폐, 재발성 요로감염, 방광결석, 폐쇄에 의한 신기능 저하 또는 약물치료 실패가 있으면 수술을 고려한다. 야간뇨나 절박요실금이라는 저장증상 하나만으로 곧바로 수술 적응증이 되는 것은 아니다."
+      ],
+      "sources": [
+        {
+          "id": "198",
+          "sourceHash": "199834ed5c2b038f04e66b984578d94513de72a2b49142bf9ae9cb6d635026c5"
+        },
+        {
+          "id": "199",
+          "sourceHash": "39975e330f72333896336d42093aedf3b5d8bd7826351cab00f06959484fdc66"
+        }
+      ]
+    },
+    "201": {
+      "sourceHash": "9fe97902179ea5b58ea8a8621f373cdadf7b48d95cd5d92a35a266634e5d1177",
+      "paragraphs": [
+        "전립선비대증으로 반복되는 요폐, 재발성 요로감염, 방광결석, 폐쇄에 의한 신기능 저하 또는 약물치료 실패가 있으면 수술을 고려한다. 야간뇨나 절박요실금이라는 저장증상 하나만으로 곧바로 수술 적응증이 되는 것은 아니다."
+      ],
+      "sources": [
+        {
+          "id": "198",
+          "sourceHash": "199834ed5c2b038f04e66b984578d94513de72a2b49142bf9ae9cb6d635026c5"
+        },
+        {
+          "id": "199",
+          "sourceHash": "39975e330f72333896336d42093aedf3b5d8bd7826351cab00f06959484fdc66"
+        }
+      ]
+    },
+    "217": {
+      "sourceHash": "d6e175603af46cb72b09df57ca99922671cb679928f652ff92f351866ac8a0a1",
+      "paragraphs": [
+        "전립선비대증 환자에서 소변이 전혀 나오지 않고 방광이 팽창했다면 급성 요폐다. 우선 요도 도뇨관을 삽입하여 방광을 배액한다. 요도 삽입이 불가능하거나 부적절할 때 치골상부 배액을 고려하며, 전립선 수술보다 급성 폐쇄 해소가 먼저다."
+      ],
+      "sources": []
+    },
+    "218": {
+      "sourceHash": "a781d4b1b4a34f1dc57c2d4afd862caaeef6f2d0b09427ecd440264c2ef47bc1",
+      "paragraphs": [
+        "전립선비대증 환자에서 소변이 전혀 나오지 않고 방광이 팽창했다면 급성 요폐다. 우선 요도 도뇨관을 삽입하여 방광을 배액한다. 요도 삽입이 불가능하거나 부적절할 때 치골상부 배액을 고려하며, 전립선 수술보다 급성 폐쇄 해소가 먼저다."
+      ],
+      "sources": []
+    },
+    "225": {
+      "sourceHash": "52e12cec91c4d51757197485f6077fd749e55e019899345132fd0de2005c11e6",
+      "paragraphs": [
+        "고열·옆구리 통증·농뇨와 신기능 저하가 함께 있으면 감염을 동반한 상부요로 폐쇄를 의심한다. 항생제 치료와 함께 신속한 배액이 필요하며, 보기에서는 경피적 신루술(PCN)이 해당한다. 감염이 조절되기 전에 자연배출만 기다리거나 결석의 최종 제거술부터 시행하는 것과 구분한다."
+      ],
+      "sources": [
+        {
+          "id": "224",
+          "sourceHash": "ed2cd5ffa27e60a9460712bb23b577f3e0142107c4bb59b3bc30da1899436f0d"
+        }
+      ]
+    },
+    "232": {
+      "sourceHash": "b841923314c74ffea26b3609af2d8b3da7aa500120dca207012d4e0b65eff32b",
+      "paragraphs": [
+        "요산석은 단순 X선에서 잘 보이지 않는 대표적인 방사선투과성 결석이다. 칼슘석은 대개 방사선불투과성이며, 시스틴석은 약한 불투과성을 보일 수 있다. 단순 KUB에서 안 보이는 것과 CT에서 검출되지 않는 것은 같은 뜻이 아니다."
+      ],
+      "sources": []
+    },
+    "253": {
+      "sourceHash": "21247bc24fe04ddf9ee2895357a15ff8c55007cf06da8a87a776052c25476d00",
+      "paragraphs": [
+        "요로결석 재발 예방의 기본은 충분한 수분 섭취로 소변을 묽게 유지하고 염분 섭취를 줄이는 것이다. 원문은 하루 요량 2 L 이상과 구연산 함유 음식, 과도한 옥살산 섭취 제한을 제시한다. 식이 칼슘을 무조건 제한하면 장내 옥살산 흡수가 늘 수 있으므로 정상적인 식이 칼슘 섭취를 유지한다."
+      ],
+      "sources": [
+        {
+          "id": "252",
+          "sourceHash": "952d5a3c271b322a435a55563712b3ab6efca4720c4027195f2fe0b5d8afc068"
+        }
+      ]
+    },
+    "255": {
+      "sourceHash": "d1812369a220a17582011555d571efd19fb73ff8ae94ef992ebbf0f0451ee47d",
+      "paragraphs": [
+        "요로결석 재발 예방의 기본은 충분한 수분 섭취로 소변을 묽게 유지하고 염분 섭취를 줄이는 것이다. 원문은 하루 요량 2 L 이상과 구연산 함유 음식, 과도한 옥살산 섭취 제한을 제시한다. 식이 칼슘을 무조건 제한하면 장내 옥살산 흡수가 늘 수 있으므로 정상적인 식이 칼슘 섭취를 유지한다."
+      ],
+      "sources": [
+        {
+          "id": "252",
+          "sourceHash": "952d5a3c271b322a435a55563712b3ab6efca4720c4027195f2fe0b5d8afc068"
+        }
+      ]
+    },
+    "269": {
+      "sourceHash": "26e85555f844baf0a34a092813e42d271f11b49c963f60fa4f6ba0c96cb33630",
+      "paragraphs": [
+        "둔상에 의한 콩팥손상의 대부분이 4~5등급 중증 손상이라는 설명은 틀리다. 혈역학적으로 안정된 환자는 보존적 치료를 우선 고려한다. 초기 지혈과 쇼크 치료가 중요하며, 조절되지 않는 출혈이나 혈관 손상 등에서는 추가 중재 또는 수술이 필요할 수 있다."
+      ],
+      "sources": []
+    },
+    "294": {
+      "sourceHash": "ef5258d4f2c6c5ae763620f13c66aa56381719bd1dc4bc3e7d3a6c4d7bf720ba",
+      "paragraphs": [
+        "전립선 마사지로 얻은 EPS와 마사지 직후 소변인 VB3에서만 염증·세균 소견이 증가하면 병터는 전립선으로 국소화된다. 마사지 전 요도·방광 소변과 비교하여 전립선에서 나온 분비물에 이상이 집중되는지를 보는 검사다."
+      ],
+      "sources": [
+        {
+          "id": "292",
+          "sourceHash": "3f6759b43cca72799f783514c5b261f797cebef1980f47c1dc0def590577c367"
+        }
+      ]
+    },
+    "369": {
+      "sourceHash": "649f3156ae2f3e94ca134c0bad9c6b7ec20945088ee58541a3c059f4fd462521",
+      "paragraphs": [
+        "부고환염은 압통·부종·열감과 염증에 따른 혈류 증가가 흔하다. 반대로 색도플러에서 고환 혈류가 소실된 소견은 고환염전을 우선 의심하게 하므로 부고환염을 지지하는 보기로 보기 어렵다. 고환을 들어 올렸을 때 통증 변화나 고환올림근반사만으로 염전을 배제하지는 않는다."
+      ],
+      "sources": []
+    }
+  },
+  "og": {
+    "9": {
+      "sourceHash": "fbe4514ee2ead76752b15a031b52f427037319fe0073a76f2d14d0cf8566a706",
+      "paragraphs": [
+        "이 문항은 배꼽의 첫 진입부가 아니라 우측 하방의 보조 트로카가 통과하는 복벽 혈관을 묻는다. 원문 강의 해설은 얕은아래배벽동맥(superficial inferior epigastric artery)을 손상 위험 혈관으로 제시한다. 투과조명으로 표재 혈관을 확인하고 복벽 혈관을 피하여 접근한다."
+      ],
+      "sources": [
+        {
+          "id": "8",
+          "sourceHash": "78bcd71ff3916d919567e5e41905fd2d1172c4839d4bba4d69afc559e3b201ae"
+        }
+      ]
+    },
+    "10": {
+      "sourceHash": "1b260d9c08dc7d5c05239c64a552f5ed3f6f26a26282bf85b10b37c6d57fe5b7",
+      "paragraphs": [
+        "이 문항은 배꼽의 첫 진입부가 아니라 우측 하방의 보조 트로카가 통과하는 복벽 혈관을 묻는다. 원문 강의 해설은 얕은아래배벽동맥(superficial inferior epigastric artery)을 손상 위험 혈관으로 제시한다. 투과조명으로 표재 혈관을 확인하고 복벽 혈관을 피하여 접근한다."
+      ],
+      "sources": [
+        {
+          "id": "8",
+          "sourceHash": "78bcd71ff3916d919567e5e41905fd2d1172c4839d4bba4d69afc559e3b201ae"
+        }
+      ]
+    },
+    "92": {
+      "sourceHash": "76e1a0f8754cdda1772e07d5c4c720ba3912b10c6015b73d394d753f24165fa6",
+      "paragraphs": [
+        "임신 중 근종 부위에 국한된 통증이 있고 발열·염증수치 상승이나 자궁수축이 없으면 근종의 변성에 의한 통증을 고려한다. 이 문항에서는 보존적 관찰과 적절한 진통을 선택하며, 조기진통 근거 없이 자궁수축억제제나 스테로이드를 투여하거나 바로 개복하지 않는다."
+      ],
+      "sources": []
+    },
+    "112": {
+      "sourceHash": "4bf92925cee635267cf8b5694f351ccfaf5d20310e5db9d063d0461b4d4fdfbc",
+      "paragraphs": [
+        "오래 지속된 심한 월경통, 자궁 운동성 제한, 압통성 부속기 종괴는 자궁내막증과 난소 자궁내막종에 맞는 단서다. 통증이 심한 자궁내막종을 수술하는 이 문항에서는 낭종절제술을 선택한다. 단순 흡입 배액은 재발 문제를 고려해야 하며, 젊은 미산부에게 자궁·양쪽 부속기를 모두 제거하는 방법을 우선하지 않는다."
+      ],
+      "sources": [
+        {
+          "id": "111",
+          "sourceHash": "4fdc59400986956e80dbf07bfedcc450bc8c518f28d0b7571a3b74c499f0bc5a"
+        }
+      ]
+    },
+    "136": {
+      "sourceHash": "bcd743684429a2760c466b725528247fe720638457a82f000cf2ff5e392453a1",
+      "paragraphs": [
+        "자궁이 전반적으로 커지고 월경통·월경과다가 동반되면 자궁샘근육증을 생각한다. Levonorgestrel 자궁내장치는 출혈과 통증 완화에 사용할 수 있으며, 증상이 심하고 임신을 원하지 않는 경우 자궁절제술을 고려한다. 원문은 ⑤에 더해 ③도 복수정답으로 인정한 문항이므로 두 치료의 적응 상황을 함께 이해한다."
+      ],
+      "sources": [
+        {
+          "id": "135",
+          "sourceHash": "d81b7c848674854bffd7c35a0cb1f01d492e0faa2852f773d0ef03c986988dfa"
+        }
+      ],
+      "answer": [
+        3,
+        5
+      ],
+      "answerNote": "원문이 인정한 복수정답 ③·⑤는 유지하고 중복 추출된 ⑤를 제거했습니다."
+    },
+    "185": {
+      "sourceHash": "8ab1f78802f4098b08a3a1ba854a2b19501507c926ff3d783ca491d2ef4aa8b3",
+      "paragraphs": [
+        "고열과 하복부 통증에 압통·반발압통을 동반한 5 cm 부속기 종괴가 있어 난관난소농양을 의심한다. 단순 난포낭종·난관수종보다 감염성 농양에 맞는 상황이다. 골반염의 중증 합병증으로 평가하며 항생제와 필요 시 배액·수술을 고려한다."
+      ],
+      "sources": [
+        {
+          "id": "182",
+          "sourceHash": "829bfd9a9d1eafb7b240256d6b48feecd231b1651bfabfe1a5454f7a5e1d2d18"
+        }
+      ]
+    },
+    "211": {
+      "sourceHash": "02d56cab32eca4efbfd7250eecd7d9f023f1dfebb515c3c4aceeb4c51e80b621",
+      "paragraphs": [
+        "난소 기형종은 부속기 염전의 위험인자다. 알려진 오른쪽 난소 종괴가 있고 갑자기 심한 하복부 통증과 반발압통이 생겼으므로 오른쪽 난소의 염전이 핵심 진단이다. 원문에서 공식 답으로 지정한 사진은 ⑤이며, 다른 연도의 사진 번호와 혼동하지 않도록 현재 사진의 병변 위치를 함께 확인한다."
+      ],
+      "sources": [
+        {
+          "id": "209",
+          "sourceHash": "0fd124cfc7de2916b772a2006c490c46e3a9d13ec6c994c608daf3ec9153a7cb"
+        }
+      ]
+    },
+    "531": {
+      "sourceHash": "ab693a04c034e06c34155aec4e875d2a9b9a667af77e9a77ddd99fcb3de4395c",
+      "paragraphs": [
+        "정상적인 이차성징이 있는데 초경이 없고 매달 주기적인 복통이 생기면 월경혈 유출로 폐쇄를 의심한다. 처녀막막힘증에서는 월경혈이 질에 고여 질이 팽창하고 처녀막이 불룩하게 보일 수 있다. 호르몬 분비 부족보다는 배출로의 문제라는 점이 감별 핵심이다."
+      ],
+      "sources": [
+        {
+          "id": "530",
+          "sourceHash": "044145062d001e875e16dc15c92d78e33f408c9fb40259b3ecf6e16f0624f520"
+        }
+      ]
+    },
+    "546": {
+      "sourceHash": "91e5eb6a562b17eae8c51edb9963fdade1b5d3960483dde1bfd369b9aa2fb857",
+      "paragraphs": [
+        "40세 이전의 무월경과 안면홍조에 FSH가 크게 상승하고 난소·자궁내막이 작게 관찰되어 일차성 난소기능부전, 즉 조기난소기능부전에 맞는다. 시상하부·뇌하수체 원인이라면 성선자극호르몬이 낮거나 부적절하게 정상인 경우가 많다는 점과 구분한다."
+      ],
+      "sources": [
+        {
+          "id": "545",
+          "sourceHash": "0681801c9c9d7a498c1a2360c75c0690b051f74bf1ae99b3ad925e962defdff9"
+        }
+      ]
+    },
+    "715": {
+      "sourceHash": "45521369345982502e4183eec872d3e7398a3df8b44462b3c4244e1aea9e45bd",
+      "paragraphs": [
+        "참기 어려운 요의 직후 소변이 새고 요역동학검사에서 불수의적 배뇨근 수축이 확인되므로 절박요실금이다. 방광훈련과 함께 사용할 약제로 제시된 것은 무스카린대항제다. Q-tip 10°는 뚜렷한 요도 과운동성을 시사하지 않으며, 복압성 요실금의 수술과 구분한다."
+      ],
+      "sources": [
+        {
+          "id": "714",
+          "sourceHash": "86ca1a74253245fc65ac4448896671348e9e3e63e59f7070651693bf8524f3e8"
+        }
+      ]
+    }
+  },
+  "ob": {
+    "102": {
+      "sourceHash": "5c683547a30dd6cd039aaf67413139ca6630813e16a2770784e47f5a8ec4cee3",
+      "paragraphs": [
+        "사중표지자검사는 모체 혈액의 AFP, hCG, 비결합 에스트리올(uE3), inhibin A를 이용하는 임신 중기 선별검사다. 선별검사 선택은 산모와 상담하여 결정하며, 고위험 산모에게만 제공하는 검사는 아니다. 양성 결과는 확진이 아니므로 추가 상담과 정밀평가가 필요하다."
+      ],
+      "sources": [
+        {
+          "id": "101",
+          "sourceHash": "ef94e6fe88c9c12807f22fec048dd3cde430c88d7aaf7b736804828ce9b8ae77"
+        }
+      ]
+    },
+    "268": {
+      "sourceHash": "0d1cd7f0ecb51b9ca36c587c4ba4af1a2d6611d375bae648c54c7a65ae608c97",
+      "paragraphs": [
+        "양수지수 4 cm는 양수과소를 시사한다. 전자간증에서는 태반 기능 저하로 태아 신장 관류와 소변 생성이 감소할 수 있어 이 문항의 답이 된다. 태아의 삼킴 장애를 일으키는 질환이나 모체 당뇨와 관련된 양수과다와 구분한다."
+      ],
+      "sources": [
+        {
+          "id": "264",
+          "sourceHash": "acee03bca24f327616627466b3aed2b4f0431c899f426316522a0532fa8ff3ac"
+        }
+      ]
+    }
+  },
+  "ns": {
+    "104": {
+      "sourceHash": "3e7cd9b6f66d6b1153d43e26ba2170b40eb8ae483fecba2213c4c9b0f3f7d8a9",
+      "paragraphs": [
+        "소뇌출혈은 후두와의 좁은 공간에서 뇌간 압박과 폐쇄성 수두증을 일으켜 빠르게 악화될 수 있다. 따라서 악화·압박 소견이 있는 경우 혈종 제거와 감압을 적극 고려하는 대표적 위치다. 모든 자발성 뇌출혈에서 위치와 상태에 관계없이 수술한다는 뜻은 아니다."
+      ],
+      "sources": [
+        {
+          "id": "103",
+          "sourceHash": "17d5290b3af20c069f77ded5fb17e262c798d51e7355c7da02b68beaf322c433"
+        }
+      ]
+    },
+    "231": {
+      "sourceHash": "cbd678f0d12d2ef8ae45e40acdadd7146b7af8897ce5de20e9c645c3b8aad339",
+      "paragraphs": [
+        "원문은 깊은 혈종에서도 정위적 혈종흡인술이 가능하다는 설명을 제시한다. 혈종 제거의 목적은 적절한 대상에서 압박과 두개내압 상승을 줄이는 것이다. 다만 현재 문제 본문과 전체 보기가 복원되지 않아 구체적인 수술 적응증이나 다른 선지의 옳고 그름까지는 판정할 수 없다."
+      ],
+      "sources": []
+    },
+    "364": {
+      "sourceHash": "697dd0d8451452584a7307e184b4afdb6bdc9cbe94ada135b818d025921d1641",
+      "paragraphs": [
+        "고령자에서 가벼운 두부 외상 후 수주가 지나 서서히 두통과 편마비가 진행되면 만성 경막하혈종을 우선 생각한다. 뇌위축과 음주력은 위험요인이 될 수 있다. 외상 직후 급격히 악화되는 급성 혈종이나 갑작스러운 발병의 뇌경색과 시간 경과가 다르다."
+      ],
+      "sources": []
+    },
+    "438": {
+      "sourceHash": "8571460ed23025983a6c7cd91bbf4f506794380b0cd6e48041866fac801f3431",
+      "paragraphs": [
+        "뇌정위수술은 3차원 좌표를 이용해 목표 부위에 정확히 접근하는 방법이며, 전통적인 방식에서는 두개골에 좌표틀을 고정한다. 뇌심부자극술(DBS)은 전기자극을 주는 방법으로 의도적으로 병소를 만드는 파괴술과 다르다.",
+        "파킨슨병의 DBS는 보통 레보도파 반응이 있으면서 약물치료에도 조절이 어렵거나 운동합병증이 생긴 경우를 고려한다. 추체로를 손상시키는 것이 목적은 아니다. 현재 보기가 일부만 복원되어 있어 원문의 서로 다른 문제에 붙은 ①·⑤ 번호를 하나의 문항에 합쳐 적용하지 않는다."
+      ],
+      "sources": []
+    }
+  },
+  "rm": {
+    "33": {
+      "sourceHash": "bbad118e5745df7872165cec9222c9b954fba9eb392330d3977df33ffe1ac6b0",
+      "paragraphs": [
+        "목적 있는 동작을 충분히 반복하고 수행 결과와 정확도에 대한 피드백을 주는 것은 운동학습과 신경가소성을 돕는다. 따라서 동작 수행의 정확도에 대해 피드백을 준다는 보기가 맞다. 모든 자극을 최소화하거나 재활 강도를 일률적으로 줄이는 것이 원칙은 아니며, 환자의 기능과 피로도에 맞춰 조절한다."
+      ],
+      "sources": [
+        {
+          "id": "32",
+          "sourceHash": "0a1e54fa911c45ae3123f3ef6d5c5ff8913e41270ac6737c4abc02ab36cf0ee9"
+        }
+      ]
+    }
+  },
+  "cs": {
+    "82": {
+      "sourceHash": "c89af1749dbcbf50dbe7b16fe8eb5704b22bc3b493b8109c7b95bf2cfc7b6a6d",
+      "paragraphs": [
+        "갑작스럽고 심한 흉통이 등으로 방사되는 것은 급성 대동맥박리의 전형적 양상이다. 따라서 ‘대부분 무증상’이라는 ①은 대동맥박리 유형과 관계없이 이 증례에 맞지 않는다.",
+        "상행대동맥을 침범하는 Stanford A형은 응급수술이 원칙이고, 합병증 없는 B형은 초기 약물치료를 중심으로 평가한다. 원문은 영상의 A/B형 해석에 따라 다른 보기의 판단이 갈렸지만, 공통적으로 틀린 ①을 이 문항의 단일 채점 기준으로 정리했다."
+      ],
+      "sources": [],
+      "answer": [
+        1
+      ],
+      "answerNote": "원문에서 영상 유형 해석에 따라 답이 갈렸지만, 두 해석에서 공통으로 틀린 ①을 단일 채점 기준으로 선택했습니다."
+    }
+  },
+  "an": {
+    "pdf-0021": {
+      "sourceHash": "8ae3136070c8fbf0d04814ef2844496893033d27020bfd73efacb9dc4ffba689",
+      "paragraphs": [
+        "금식 시간은 흡인 위험을 줄이기 위한 기준이지 시간이 지났다는 이유만으로 위험이 사라지는 보장은 아니다. 응급 복부수술과 위 배출 지연 가능성이 있는 이 환자는 통상적인 금식 시간을 충족해도 흡인 위험을 고려해야 하므로 ⑤가 맞다. 프림이 들어간 믹스커피는 맑은 액체와 동일하게 취급하지 않는다."
+      ],
+      "sources": []
+    },
+    "pdf-0081": {
+      "sourceHash": "0dce77363cd97952086cedd1ae3c199fbff84a49f9bd3bbe4bb2d2e3a493a8c7",
+      "paragraphs": [
+        "Miller 날은 직선형으로 후두덮개를 직접 들어 올리므로 큰 후두덮개를 가진 환자에서 유용하다. 현재 보기에서는 ④이다.",
+        "저장백 마스크는 산소농도를 정밀하게 고정하는 장치가 아니며, Venturi 마스크는 정해진 농도를 제공하지만 100% 산소 공급용이라는 설명은 틀리다. Combitube는 위치에 맞는 통로를 사용하여 식도 또는 기관에 위치한 경우 모두 환기를 제공할 수 있다. 성문상기도기는 어려운 기도 관리의 구조 방법으로 사용할 수 있다."
+      ],
+      "sources": [
+        {
+          "id": "pdf-0080",
+          "sourceHash": "423dfb3e464d4ac3ec1241e4856355ad32a4ec39b3fa537dcb92f79380e84ee2"
+        }
+      ]
+    },
+    "pdf-0105": {
+      "sourceHash": "99cc13db6aadcfe316635a9df234260140ab63c5ae06b78234887e72b3751d74",
+      "paragraphs": [
+        "MAC는 표준 통증 자극에 환자의 50%가 움직이지 않는 폐포 내 흡입마취제 농도다. 성별은 대표적인 변화 요인이 아니므로 ①을 선택한다. 고령과 임신은 MAC를 낮추고, 만성 알코올 사용과 체온 상승은 높이는 방향으로 작용할 수 있다. 낮은 MAC는 높은 마취제 역가를 뜻한다."
+      ],
+      "sources": []
+    },
+    "pdf-0106": {
+      "sourceHash": "c7df2212016f0bd2702ce1926992a3ebbe50b0a62a4ebd1cf2e301b1809e325f",
+      "paragraphs": [
+        "흡입마취 중단 후 각성을 빠르게 하려면 폐를 통해 마취제가 신속히 배출되어야 한다. 비재호흡 회로는 내쉰 마취제의 재흡입을 줄이므로 ③을 선택한다. 신선가스 유량과 폐포환기를 줄이면 제거가 느려지며, 혈액/가스 분배계수가 높은 마취제는 혈액에 더 많이 용해되어 각성이 늦어질 수 있다."
+      ],
+      "sources": []
+    },
+    "pdf-0126": {
+      "sourceHash": "ed29178c09889f852cfd64c7d2ebab7307963b71c64a5c851740095be33dccdb",
+      "paragraphs": [
+        "Thiopental은 급성 간헐성 포르피린증을 악화시킬 수 있으므로 금기라는 ⑤가 맞다. 이 약은 호흡과 순환을 억제할 수 있어 기도 미확보나 저혈량성 쇼크에서도 안전하다고 볼 수 없다. 뇌혈류·두개내압은 감소시키며, 천식 환자에서 기관지확장 효과를 기대해 선택하는 약은 ketamine과 구분한다."
+      ],
+      "sources": [
+        {
+          "id": "pdf-0125",
+          "sourceHash": "bf4dd7aad8216a2006bf17396cb18bd69421bc55eee445a3d53df4ac21329f49"
+        }
+      ]
+    },
+    "pdf-0129": {
+      "sourceHash": "22ac25daddb1b160381dd8a0917da08cd9b64334a83a74129d5d048843ee6ee3",
+      "paragraphs": [
+        "Ketamine은 NMDA 수용체 길항제로 해리성 마취와 진통 효과를 함께 나타내며 기관지 평활근을 이완시키는 특성이 있다. 따라서 진정·진통과 기관지확장을 함께 묻는 이 문항의 답은 ketamine이다. 다른 보기의 진정·최면제는 같은 정도의 진통 효과를 기대하는 약이 아니다."
+      ],
+      "sources": [
+        {
+          "id": "pdf-0128",
+          "sourceHash": "8914430b56d3b93c4b42cc82beef544981eb684e68a446e64275b9bc8b8f94bf"
+        }
+      ]
+    },
+    "pdf-0140": {
+      "sourceHash": "149744970b48215459047e0b14b7b57c6ca9f16c253f2dbfbab1737fe5b936f6",
+      "paragraphs": [
+        "출혈에 따른 저혈압·빈맥과 급성 신경학적 악화가 함께 있어 순환 억제가 적은 마취유도제를 고려하는 상황이다. Etomidate는 비교적 혈역학적 변화가 적고 뇌대사·뇌혈류를 줄이는 특성이 있어 제시된 보기 중 적절하다. 부신억제 등 별도의 한계가 있으므로 모든 쇼크 환자에서 무조건 안전하다는 뜻은 아니다."
+      ],
+      "sources": []
+    },
+    "pdf-0158": {
+      "sourceHash": "7fb31a1e5361b380e2c5ade7724de1732017cd0a26cd698ddd89e13b88e16675",
+      "paragraphs": [
+        "척추마취 후 앉거나 서면 심해지고 누우면 완화되는 두통은 경막천자후두통(PDPH)에 맞는다. 경막외 혈액봉합술은 천자 위치와 가까운 곳에 자가혈을 주입해 누출을 막는 치료이며, 주입 중 통증이 생기면 멈추거나 시술을 조절해야 한다. 많은 수액이나 카페인이 누출 자체를 확실히 해결하는 것은 아니며 혈액을 무조건 30 mL 이상 주입하지 않는다."
+      ],
+      "sources": []
+    },
+    "pdf-0172": {
+      "sourceHash": "90e32d123f4ac1b636d95e707174918b9e05a5d6e5b6702e922a6e9e1e8eb904",
+      "paragraphs": [
+        "일반적인 성인 체액 구획에서 세포내액은 총체액의 약 2/3, 세포외액은 약 1/3이므로 ③이 맞다. 신생아는 세포외액 비율이 높고, 노화와 함께 총체액과 제지방량은 감소하는 경향이 있다. 모세혈관을 통한 수분 이동은 정수압과 교질삼투압을 함께 고려한다."
+      ],
+      "sources": []
+    },
+    "pdf-0180": {
+      "sourceHash": "376f45675c3621f252f72c8a008bdcd20d77583c82dc6bd50d8ba1f33c4b2023",
+      "paragraphs": [
+        "급성동량혈액희석법은 수술 직전에 혈액을 채취하면서 순환혈액량을 유지하고, 필요한 시점에 재주입하는 자가혈 보존 방법이다. 원문은 이를 무수혈 수술의 선택지로 제시한다. 다만 종교명만으로 수용 여부를 단정할 수 없으며, 연속 회로 유지 등 허용 조건과 개인의 의사를 수술 전에 확인해야 한다. 저장해 둔 자가혈·성분제제의 수용 여부도 각각 다를 수 있다."
+      ],
+      "sources": []
+    },
+    "pdf-0182": {
+      "sourceHash": "fbeecf2aa01d93357387ebfce8fd24ddaf3e9acff55e7d1b01e9be66628c9722",
+      "paragraphs": [
+        "주입 속도는 100방울/분이고 수액세트는 20방울/mL이다. 따라서 100÷20 = 5 mL/분이며, 한 시간에는 5×60 = 300 mL가 들어간다. 방울 수를 바로 mL로 읽지 말고 수액세트의 점적계수로 먼저 나눈다."
+      ],
+      "sources": []
+    },
+    "pdf-0254": {
+      "sourceHash": "c00425d717262170ba09c6e6efd9e365cf48cda7f9bdcdd754ef94b535b14870",
+      "paragraphs": [
+        "의식이 없고 정상 호흡이 없는 사람은 심정지를 의심하여 도움 요청과 응급의료체계 활성화, AED 확보 및 신속한 기본소생술이 필요하다. 의료인의 호흡·맥박 확인도 오래 지연하지 않는다.",
+        "원문은 ④를 추정 답으로 적었지만 현재 ④의 내용은 복원되지 않았다. ‘119 신고와 AED 준비’였다는 원문 추측을 실제 보기로 확정하여 새로 만들 수는 없으므로, 이 문항은 원문 확인 후 자가 채점하도록 남긴다."
+      ],
+      "sources": [],
+      "answer": [],
+      "answerNote": "정답으로 추정된 ④의 실제 보기 내용이 복원되지 않아 자동 채점을 해제했습니다.",
+      "references": [
+        "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support"
+      ]
+    },
+    "pdf-0255": {
+      "sourceHash": "99ccc04ab0f7946575a5e95cac97558087c85790673ce890ad23e429d1d0d093",
+      "paragraphs": [
+        "가슴압박 중단은 가능한 한 짧게 하고 호흡·맥박 확인 등으로 멈추는 시간도 10초 미만으로 제한하므로 ④가 맞다. 성인 가슴압박은 분당 100~120회와 약 5~6 cm 깊이를 목표로 하며, 과도한 환기나 오랜 맥박 확인으로 압박을 지연하지 않는다."
+      ],
+      "sources": []
+    },
+    "pdf-0283": {
+      "sourceHash": "1427960e484a5fa676f18ca9d4cf61a8ad8e7adc5644f6b662a191599a961bb4",
+      "paragraphs": [
+        "노화하면 제지방량과 총체액량은 줄고 체지방 비율은 증가하는 경향이 있으므로 ③이 맞다. 혈관 경직도는 증가하고 체온 조절 및 베타수용체 반응은 감소한다. 흡입마취제 요구량은 나이에 따라 감소하지만 이를 60세 이후에만 시작되는 변화로 제한하지 않는다."
+      ],
+      "sources": []
+    },
+    "pdf-0303": {
+      "sourceHash": "be20d7f606735e67528e2cfd82b3d22e0113223927d7bdb37405235fbe20a116",
+      "paragraphs": [
+        "C섬유는 가늘고 무수초성이어서 얇은 유수섬유인 Aδ보다 전도속도가 느리다. 따라서 C섬유가 더 빠르다는 ②가 틀리다. Aδ는 빠르고 날카로운 일차 통증, C섬유는 느리고 둔한 통증을 전달하며, Aβ의 촉각 입력은 통증 조절과 신경병증성 이질통에 관여할 수 있다."
+      ],
+      "sources": [
+        {
+          "id": "pdf-0301",
+          "sourceHash": "7b35cadb8744b9fbbe53d54e8de0b4b50d731789ab13e2d106ca0abf007c5154"
+        },
+        {
+          "id": "pdf-0302",
+          "sourceHash": "805d07e569c8f22c73ebfa4c7e9ec521d570b31ebb1f7d5ac658e6bdc239eb5f"
+        }
+      ]
+    },
+    "pdf-0336": {
+      "sourceHash": "21f6013611d5efa9da66dc7e403efa31a9c9531f9a326c8d91a08d663fe5a960",
+      "paragraphs": [
+        "이 문항은 새 원문 해설의 채점 기준인 ①을 유지한다. 조기 수분섭취는 의식·기도보호·연하기능이 회복되고 오심이 조절된 상태에서 적절히 시행한다는 조건으로 이해해야 하며, 무조건 빨리 마시게 한다는 뜻은 아니다.",
+        "퇴원 점수는 판단을 돕는 도구이고 퇴원 책임과 기관의 승인 절차를 대체하지 않는다. 전신마취·진정 후에는 보호자 동행 등 안전한 귀가 계획이 필요하며, 회복이 빠른 약물을 썼다는 이유만으로 이를 생략하지 않는다. 이전 해설의 ③ 관련 의견은 원문에 보존했다."
+      ],
+      "sources": []
+    }
+  },
+  "eye": {
+    "pdf-0018": {
+      "sourceHash": "95df6ec022600d47e85367ade06ab706af7ab2557e08d09c982f3ec9ff420146",
+      "paragraphs": [
+        "② 직접검안경은 확대된 직상을 한 눈으로 보는 검사로, 도상이나 양안 입체시라는 설명이 틀리다. 간접검안경은 도상을 보지만 시야가 넓고 양안 입체시가 가능하다.",
+        "세극등 자체로는 주로 각막·전방·수정체·앞유리체를 관찰한다. RAPD는 두 눈의 구심성 동공반사 차이로 시신경 또는 심한 망막 기능 이상을 시사한다. 프리즘 교대가림검사는 사시각 측정에 쓰인다."
+      ],
+      "sources": [
+        {
+          "id": "pdf-0017",
+          "sourceHash": "63f0e50d9b0ad12f89f35b427569c4658cc09c211ac8f5553a78e6fd3b302d1f"
+        }
+      ],
+      "references": [
+        "https://eyewiki.aao.org/Binocular_Indirect_Ophthalmoscopy",
+        "https://www.aao.org/young-ophthalmologists/yo-info/article/indirect-ophthalmoscopy-101"
+      ]
+    },
+    "pdf-0019": {
+      "sourceHash": "66d6a93502c5205c6d97dfb80250f9980f6a3d15834a16f0aa5287d84e281f3e",
+      "paragraphs": [
+        "④ 간접검안경은 넓은 범위의 망막을 관찰할 수 있으며, 공막누르기를 병행하면 주변부 망막 관찰에 유리하다.",
+        "① 직접검안경의 망막상은 상하좌우가 뒤집히지 않은 직상이다. ② 직접검안경은 단안 검사이므로 양안 입체시가 없다. ③ 간접검안경은 직접검안경보다 시야가 넓다. ⑤ 세극등으로 안저를 관찰하려면 접촉·비접촉 보조렌즈가 필요하며, 기구 자체로는 주로 전안부와 앞유리체를 본다."
+      ],
+      "sources": [
+        {
+          "id": "pdf-0017",
+          "sourceHash": "63f0e50d9b0ad12f89f35b427569c4658cc09c211ac8f5553a78e6fd3b302d1f"
+        },
+        {
+          "id": "pdf-0021",
+          "sourceHash": "1f633d082178d1310581f8d2f94f758af6ff381754c9c4fb869eaaccc55971df"
+        }
+      ],
+      "references": [
+        "https://eyewiki.aao.org/Binocular_Indirect_Ophthalmoscopy",
+        "https://www.aao.org/young-ophthalmologists/yo-info/article/indirect-ophthalmoscopy-101"
+      ]
+    },
+    "pdf-0020": {
+      "sourceHash": "a06938833d83033345abf166e6fb12c69464c4cd609d1647e62af96566cf4850",
+      "paragraphs": [
+        "도상검안경은 간접검안경을 뜻한다. 시야가 넓고 입체시가 가능하여 주변부 망막을 보기 좋지만, 보이는 상은 상하좌우가 반대로 된 도상이다. 따라서 ‘상하좌우 그대로 볼 수 있다’는 ①이 틀렸다."
+      ],
+      "sources": [
+        {
+          "id": "pdf-0017",
+          "sourceHash": "63f0e50d9b0ad12f89f35b427569c4658cc09c211ac8f5553a78e6fd3b302d1f"
+        }
+      ],
+      "references": [
+        "https://eyewiki.aao.org/Binocular_Indirect_Ophthalmoscopy",
+        "https://www.aao.org/young-ophthalmologists/yo-info/article/indirect-ophthalmoscopy-101"
+      ]
+    },
+    "pdf-0022": {
+      "sourceHash": "1094da9e111347c87316e4d09bc0aeef9fa9773b97870688539e43f30ece9a0a",
+      "paragraphs": [
+        "② 양안 간접검안경은 볼록 보조렌즈를 사용하여 넓은 범위와 주변부 망막을 관찰한다. 직접검안경은 대략 15배 확대된 직상을 보지만 단안 검사이므로 입체시가 없다.",
+        "세극등 안저검사도 보조렌즈와 양안 관찰로 입체시가 가능하다. 직접검안경은 환자의 협조와 광학매체 상태의 영향을 받으며, 모든 안저검사에서 반드시 산동이 필요한 것은 아니다."
+      ],
+      "sources": [
+        {
+          "id": "pdf-0017",
+          "sourceHash": "63f0e50d9b0ad12f89f35b427569c4658cc09c211ac8f5553a78e6fd3b302d1f"
+        },
+        {
+          "id": "pdf-0021",
+          "sourceHash": "1f633d082178d1310581f8d2f94f758af6ff381754c9c4fb869eaaccc55971df"
+        }
+      ],
+      "references": [
+        "https://eyewiki.aao.org/Binocular_Indirect_Ophthalmoscopy",
+        "https://www.aao.org/young-ophthalmologists/yo-info/article/indirect-ophthalmoscopy-101"
+      ]
+    },
+    "pdf-0146": {
+      "sourceHash": "dcc8059c4cf4843d41c6bc075ddf967139e6de18e3779d59ec576fc6a71a6eb1",
+      "paragraphs": [
+        "원문이 제시한 진단은 안성 대상포진(herpes zoster ophthalmicus)이다. 삼차신경 안분지 분포의 대상포진에서 각막염·포도막염 등 안구 침범을 동반할 수 있다. 점상상피각막염, 가성수지상 병변, 원반각막염, 홍채섬모체염 등은 관련 안구 합병증으로 정리한다."
+      ],
+      "sources": []
+    },
+    "pdf-0307": {
+      "sourceHash": "114e06a267fe623e84d8a4c6d670cadaaf1546cebd1b2df6723d758ffda7410f",
+      "paragraphs": [
+        "이 문항의 기준에서 정상 안압 범위는 대략 10~21 mmHg이지만, 두 눈의 차이가 8 mmHg까지 정상이라는 설명은 틀리다. 뚜렷한 양안 비대칭은 평가가 필요하다. 안압은 자세·시간대 등에 따라 변하며, 함입안압계 측정에는 공막경성이 영향을 준다. 범위 안의 안압만으로 녹내장을 배제할 수는 없다."
+      ],
+      "sources": []
+    },
+    "pdf-0331": {
+      "sourceHash": "c41128d4e94a55769d0a37d0bb42fbe5bb85e4d79a733ba2b59ac9ac63950c1c",
+      "paragraphs": [
+        "원문 비교 기준은 안압 상승, 뚜렷한 양안 안압 차이, 양안 유두함몰비 차이, 가족력 등을 녹내장 의심 단서로 묶고 유두함몰비 0.6 이상을 제시한다. 따라서 제시된 기준과 다른 0.4 이상이라는 ③을 선택한다.",
+        "유두함몰비 하나의 수치만으로 정상·녹내장을 확정하지는 않는다. 시신경유두 크기, 테두리 소실, 망막신경섬유층 및 시야검사 소견을 함께 평가한다."
+      ],
+      "sources": [
+        {
+          "id": "pdf-0330",
+          "sourceHash": "5f22b30e10afc328c17cbca977bbb468ce50eabed30e497c6074ea07d735228b"
+        }
+      ]
+    },
+    "pdf-0420": {
+      "sourceHash": "4fa73e176ea73f67c6025951a958e5188b7778ea18432f2d7fffd555a10d9465",
+      "paragraphs": [
+        "시각로(optic tract)는 시신경교차 뒤에 있으므로 손상되면 병변 반대쪽의 동명반맹이 생긴다. 시신경 손상은 같은 쪽 단안 시력소실, 시신경교차 손상은 전형적으로 양귀쪽 반맹과 연결한다.",
+        "원문의 채점은 ③이다. 다만 후두엽 병변도 반대쪽 동명반맹을 만들 수 있어 현재 복원된 ④ 역시 성립할 수 있다. 후두엽 병변에서 황반보존이 나타날 수 있다는 차이를 함께 이해하며, 복원 보기의 이 한계는 숨기지 않는다."
+      ],
+      "sources": [
+        {
+          "id": "pdf-0421",
+          "sourceHash": "5b33026f4802413d6ea82c5ee953aa7078b7a7d1ae276e26f83e62b43cb85bb6"
+        }
+      ]
+    }
+  },
+  "lm2": {
+    "pdf-0097": {
+      "sourceHash": "99dd7aeaf9aef681b02b9616ed5307be858586f87f3531b8ad0df378964aea30",
+      "paragraphs": [
+        "증상이 없는 접촉자의 원문 선별검사는 상기도 검체인 비인두·구인두 면봉 검체를 제시한 ④로 채점한다. 객담은 실제 배출 가능한 하기도 검체가 필요한 상황과 구분한다. 현재 허용 검체는 사용하는 검사법과 기관 지침에 따라 달라질 수 있으므로 이 옛 문항을 모든 COVID-19 검사에 공통되는 단일 채취법으로 일반화하지 않는다."
+      ],
+      "sources": []
+    }
+  },
+  "os": {
+    "pdf-0079": {
+      "sourceHash": "3efb369df5fc59ebe24b848dbbafd65eeefc929d9ac76f82d386580ccfeab464",
+      "paragraphs": [
+        "원문은 골단과 골간단에 걸친 용해성 병변 및 30~40대라는 연령을 근거로 거대세포종을 제시한다. 거대세포종은 골격 성숙 후 관절면 가까운 골단부까지 이어지는 병변이 특징이다. 증상이 없다는 사실만으로 배제하지 않으며, 골단을 잘 침범하지 않는 다른 용해성 병변과 위치를 비교한다."
+      ],
+      "sources": []
+    }
+  }
+}

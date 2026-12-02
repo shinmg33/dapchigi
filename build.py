@@ -13,6 +13,8 @@ import re
 from pathlib import Path
 from tools.clean_text import clean_value
 from tools.answer_resolutions import apply_resolutions
+from tools.explanation_revisions import apply_revisions
+from tools.source_recovery import apply_source_repairs, source_file
 
 ROOT = Path(__file__).parent
 CONTENT = ROOT / "content"
@@ -150,6 +152,12 @@ def main() -> None:
     subjects = []
     resolution_path = CONTENT / 'answer-resolutions.json'
     resolutions = json.loads(resolution_path.read_text(encoding='utf-8')) if resolution_path.exists() else {}
+    revision_path = CONTENT / 'explanation-revisions.json'
+    revisions = json.loads(revision_path.read_text(encoding='utf-8')) if revision_path.exists() else {}
+    repair_path = CONTENT / 'source-repairs.json'
+    repairs = json.loads(repair_path.read_text(encoding='utf-8')) if repair_path.exists() else {}
+    catalog_path = CONTENT / 'source-catalog.json'
+    catalog = json.loads(catalog_path.read_text(encoding='utf-8')) if catalog_path.exists() else {}
     for subj in SUBJECTS:
         batches = sorted((CONTENT / subj["id"]).glob("b*.md"))
         items = []
@@ -186,7 +194,16 @@ def main() -> None:
         has_pdf = args.include_pdf_links and (ROOT / "pdf" / f"{subj['id']}.pdf").exists()
         items = clean_value(items)
         apply_resolutions(items, resolutions.get(subj['id'], {}))
+        apply_source_repairs(items, repairs.get(subj['id'], {}))
+        apply_revisions(items, revisions.get(subj['id'], {}))
         for item in items:
+            file = source_file(item, subj['id'])
+            if file in catalog:
+                item['sourceDocument'] = file
+                answer_pages = item.get('sourceAnswerPages') or []
+                answer_images = item.get('sourceAnswerImages') or item.get('images_a') or []
+                match = re.search(r'-(?:a|review)-(\d+)\.', answer_images[0]) if answer_images else None
+                item['sourceAnswerStartPage'] = answer_pages[0]['page'] if answer_pages else int(match[1]) if match else item.get('pdfPage', 1)
             for field in ["images", "images_a", "sourceImages", "sourceAnswerImages"]:
                 if field in item:
                     item[field] = [image_map.get(p, {}).get("path", p) for p in item[field]]
@@ -194,7 +211,7 @@ def main() -> None:
         subjects.append({**subj, "hasPdf": has_pdf, "items": items})
         print(f"{subj['id']}: {len(batches)}개 묶음, {len(items)}문제")
 
-    js = "window.DAPCHIGI = " + json.dumps({"subjects": subjects}, ensure_ascii=False) + ";\n"
+    js = "window.DAPCHIGI = " + json.dumps({"subjects": subjects, 'sourceDocuments': catalog}, ensure_ascii=False) + ";\n"
     (ROOT / "data.js").write_text(js, encoding="utf-8")
 
 

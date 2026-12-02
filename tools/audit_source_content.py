@@ -1,0 +1,59 @@
+"""Audit all question/source links and, with local PDFs, replay PDF slicing.
+
+This checks extraction and source coverage, not independent medical correctness.
+Run from the repository: python tools/audit_source_content.py --pdf
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parent.parent
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--pdf', action='store_true')
+    args=parser.parse_args()
+    data=json.loads((ROOT/'data.js').read_text(encoding='utf-8').removeprefix('window.DAPCHIGI = ').rstrip(';\n'))
+    result={'scope':'source extraction and page coverage; not independent medical review','subjects':{},'documents':{}}
+    for subject in data['subjects']:
+        sid=subject['id']; items=subject['items']
+        result['subjects'][sid]={'questions':len(items),'revisedExplanations':sum('explanationRevision' in q for q in items),'sourceRepairs':sum('recoveredExplanation' in q for q in items)}
+        for q in items:
+            doc=data['sourceDocuments'][q['sourceDocument']]
+            assert 1<=q['sourceAnswerStartPage']<=len(doc['pages']), (sid,q['no'])
+            for field in ['sourcePages','sourceAnswerPages']:
+                for p in q.get(field,[]):
+                    assert p['src'] in doc['pages'],(sid,q['no'],p['src'])
+    used={q['sourceDocument'] for s in data['subjects'] for q in s['items']}
+    for file in sorted(used):
+        doc=data['sourceDocuments'][file]
+        for path in doc['pages']:assert (ROOT/path).is_file(),path
+        record={'pages':len(doc['pages']),'sha256':doc['sha256']}
+        if args.pdf:
+            import pymupdf as fitz
+            source=ROOT/'pdf'/file
+            assert hashlib.sha256(source.read_bytes()).hexdigest()==doc['sha256'],file
+            with fitz.open(source) as pdf:assert len(pdf)==len(doc['pages']),file
+            record['pdfVerified']=True
+        result['documents'][file]=record
+    if args.pdf:
+        import pymupdf as fitz
+        from import_pdfs import SOURCES, import_tagged, import_photos, VISUALS
+        for sid in SOURCES:
+            with fitz.open(ROOT/'pdf'/f'{sid}.pdf') as doc:
+                for p in range(len(doc)):VISUALS[sid,p]=[]
+                fresh,_=import_photos(doc,False) if sid=='path_cheonan2' else import_tagged(sid,doc,False,False)
+            existing={q['no']:q for q in json.loads((ROOT/'content'/sid/'imported.questions.json').read_text(encoding='utf-8'))}
+            for q in fresh:
+                for field in ['bodyHtml','sourceImages','sourceAnswerImages']:
+                    assert q.get(field)==existing[q['no']].get(field),(sid,q['no'],field)
+            result['subjects'][sid]['pdfSlicesReplayed']=len(fresh)
+            result['subjects'][sid]['multipleAnswerSlices']=sum(len(q.get('sourceAnswerImages',q.get('images_a',[])))>1 for q in fresh)
+    output=ROOT/'content/source-audit.json'
+    output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print('Verified',sum(s['questions'] for s in result['subjects'].values()),'questions,',len(used),'source documents,',sum(d['pages'] for d in result['documents'].values()),'complete pages.')
+
+
+if __name__=='__main__':main()

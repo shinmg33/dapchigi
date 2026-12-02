@@ -642,3 +642,18 @@ body.tool-eraser mark.hl { touch-action: manipulation; }
 .quick-start { flex-basis: 100%; font-size: .9rem; }
 .quick-start summary { cursor: pointer; color: var(--muted, #9da8bc); }
 .quick-start p { line-height: 1.6; }
+.update-badge { border-color: var(--accent); color: var(--accent); font-size: .78rem; padding: 5px 7px; white-space: nowrap; }
+#updateStatus { font-size: .8rem; color: var(--muted); }
+#updateStatus.outdated { color: var(--accent); font-weight: 600; }
+.revised-explanation { line-height: 1.7; }
+.revised-explanation > p { margin: .7em 0; }
+.full-source { margin: 12px 0; }
+.full-source summary, .previous-explanation summary { cursor: pointer; min-height: 36px; padding: 5px 0; color: var(--muted); }
+.full-source > img { display: block; width: 100%; height: auto; background: #fff; cursor: zoom-in; margin-top: 10px; }
+.source-navigation { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.source-navigation input { width: 65px; }
+@media (max-width: 420px) {
+  .has-update .active-subj-pill { max-width: 22vw; }
+  .has-update .compact-row { gap: 5px; }
+  .has-update .toggle-bar-btn { padding-left: 6px; padding-right: 6px; font-size: .8rem; }
+}

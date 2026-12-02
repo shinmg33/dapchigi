@@ -10,11 +10,14 @@ def main():
     data = json.loads((ROOT / 'data.js').read_text(encoding='utf-8').removeprefix('window.DAPCHIGI = ').rstrip(';\n'))
     assets, subjects = {}, {}
     digest = hashlib.sha256()
+    app_version = json.loads((ROOT / 'package.json').read_text(encoding='utf-8'))['version']
+    digest.update(app_version.encode())
     for name in ['index.html', 'style.css', 'data.js', 'filters.js', 'study-core.js', 'app.js', 'pwa.js', 'sw.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'vendor/firebase.js', 'cloud-config.js', 'sync-core.js', 'cloud-sync.js']:
         digest.update((ROOT / name).read_bytes())
     for subject in data['subjects']:
         paths = sorted({path for item in subject['items'] for field in ['images', 'images_a', 'sourceImages', 'sourceAnswerImages'] for path in item.get(field, [])})
         paths = sorted(set(paths) | {page['src'] for item in subject['items'] for field in ['sourcePages', 'sourceAnswerPages'] for page in item.get(field, [])})
+        paths = sorted(set(paths) | {path for item in subject['items'] for path in data.get('sourceDocuments', {}).get(item.get('sourceDocument'), {}).get('pages', [])})
         total = 0
         for path in paths:
             file = (ROOT / path).resolve()
@@ -25,8 +28,9 @@ def main():
             total += len(body)
         subjects[subject['id']] = {'title': subject['title'], 'count': len(subject['items']), 'bytes': total, 'files': paths}
     digest.update(json.dumps(assets, sort_keys=True).encode())
-    manifest = {'version': digest.hexdigest()[:16], 'subjects': subjects, 'assets': assets}
+    manifest = {'version': digest.hexdigest()[:16], 'appVersion': app_version, 'subjects': subjects, 'assets': assets}
     (ROOT / 'offline-data.js').write_text('globalThis.DAPCHIGI_OFFLINE = ' + json.dumps(manifest, ensure_ascii=False) + ';\n', encoding='utf-8')
+    (ROOT / 'version.json').write_text(json.dumps({'version': manifest['version'], 'appVersion': app_version}) + '\n', encoding='utf-8')
     print(f"Offline manifest: {len(subjects)} subjects, {len(assets)} images, version {manifest['version']}")
 
 

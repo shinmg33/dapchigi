@@ -5,7 +5,7 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8767/dapchigi/';
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
  const a=await browser.newPage();
- await a.addInitScript(()=>{localStorage.setItem('dapchigi.progress.v1',JSON.stringify({path_cheonan1:{'pdf-0001':{picked:[5],ok:true}}}));localStorage.setItem('gemini.api.key','DO_NOT_EXPORT');localStorage.setItem('dapchigi.highlights.v1',JSON.stringify({path:{'2':[{zone:'source-explain',start:0,end:3,color:'yellow'}]}}));});
+ await a.addInitScript(()=>{localStorage.setItem('dapchigi.progress.v1',JSON.stringify({path_cheonan1:{'pdf-0001':{picked:[5],ok:true}}}));localStorage.setItem('gemini.api.key','DO_NOT_EXPORT');localStorage.setItem('dapchigi.highlights.v1',JSON.stringify({path:{'2':[{zone:'source-explain',start:0,end:3,color:'yellow'},{zone:'revised-explain',start:0,end:4,color:'pink'},{zone:'recovered-explain',start:0,end:4,color:'green'}]}}));});
  await a.goto(base+'?subject=path_cheonan1');
  await a.evaluate(()=>{
    const bookmarks={path:{1:true}};
@@ -25,6 +25,7 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8767/dapchigi/';
  await b.locator('#studyFile').setInputFiles(file);
  await b.waitForFunction(()=>document.querySelector('.result')?.textContent.includes('정답'));
  assert.equal(await b.evaluate(()=>JSON.parse(localStorage.getItem('dapchigi.highlights.v1')).path['2'][0].zone),'source-explain');
+ assert.deepEqual(await b.evaluate(()=>JSON.parse(localStorage.getItem('dapchigi.highlights.v1')).path['2'].map(h=>h.zone)),['source-explain','revised-explain','recovered-explain']);
  assert.equal(await b.evaluate(()=>JSON.parse(localStorage.getItem('dapchigi.bookmarks.v1')).path['1']),true);
  assert.equal(await b.evaluate(()=>JSON.parse(localStorage.getItem('dapchigi.progress.v1')).path['1'].wrongCount),2);
  assert.equal(await b.evaluate(()=>JSON.parse(localStorage.getItem('dapchigi.progress.v1')).path['1'].excludeWrong),true);

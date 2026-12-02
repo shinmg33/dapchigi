@@ -18,6 +18,110 @@
   let applyingUpdate = false;
   let statusGeneration = 0;
   let ready = Promise.resolve(null);
+  let checkingUpdate = false;
+  let latestVersion = null;
+  let lastUpdateCheck = 0;
+  let updateMessage = '';
+  const currentVersion = manifest.appVersion ? `v${manifest.appVersion}` : '현재 버전';
+  const isOutdated = () => Boolean(registration?.waiting || (latestVersion && latestVersion.version !== manifest.version));
+  function updateControls() {
+    const outdated = isOutdated();
+    $('updateBadge').hidden = !outdated;
+    $('topbar').classList.toggle('has-update', outdated);
+    $('updateStatus').classList.toggle('outdated', outdated);
+    $('applyUpdate').disabled = checkingUpdate || applyingUpdate;
+    $('updateBadge').disabled = checkingUpdate || applyingUpdate;
+    $('applyUpdate').textContent = applyingUpdate ? '업데이트 적용 중…' : checkingUpdate ? '업데이트 확인 중…' : outdated ? '업데이트 적용' : '업데이트 확인';
+    const newer = latestVersion?.appVersion ? ` · v${latestVersion.appVersion} 사용 가능` : '';
+    $('updateStatus').textContent = `${currentVersion} · ${outdated ? '최신 버전이 아닙니다' + newer : updateMessage || '업데이트를 확인할 수 있습니다.'}` + (outdated && updateMessage ? ` · ${updateMessage}` : '');
+  }
+  function watchInstalling(reg) {
+    const worker = reg.installing;
+    worker?.addEventListener('statechange', () => {
+      if (worker.state === 'installed') updateMessage = '';
+      updateControls();
+    });
+  }
+  async function waitForInstall(reg) {
+    if (!reg.installing || reg.waiting) return;
+    const worker = reg.installing;
+    await new Promise((resolve, reject) => {
+      const finish = error => { clearTimeout(timer); worker.removeEventListener('statechange', changed); error ? reject(error) : resolve(); };
+      const changed = () => {
+        if (worker.state === 'installed' || worker.state === 'activated') finish();
+        else if (worker.state === 'redundant') finish(new Error('새 버전 준비에 실패했습니다. 다시 시도해 주세요.'));
+      };
+      const timer = setTimeout(() => finish(new Error('새 버전을 준비하는 중입니다. 잠시 후 다시 눌러주세요.')), 45000);
+      worker.addEventListener('statechange', changed);
+      changed();
+    });
+  }
+  async function bounded(promise, ms = 25000) {
+    let timer;
+    try {
+      return await Promise.race([promise, new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error('앱 준비가 지연되고 있습니다. 잠시 후 다시 눌러주세요.')), ms);
+      })]);
+    } finally { clearTimeout(timer); }
+  }
+  function applyWaitingUpdate() {
+    if (!registration?.waiting) return false;
+    applyingUpdate = true;
+    updateMessage = '풀이 기록을 유지하며 새 버전으로 전환합니다.';
+    updateControls();
+    registration.waiting.postMessage({type: 'SKIP_WAITING'});
+    setTimeout(() => {
+      applyingUpdate = false;
+      updateMessage = '전환이 지연되고 있습니다. 다시 눌러주세요.';
+      updateControls();
+    }, 20000);
+    return true;
+  }
+  async function checkForUpdates(apply = false) {
+    if (checkingUpdate || applyingUpdate) return;
+    if (apply && applyWaitingUpdate()) return;
+    if (!supported) {
+      updateMessage = '설치한 앱 또는 온라인 실행 주소에서 업데이트할 수 있습니다.';
+      updateControls();
+      return;
+    }
+    if (!navigator.onLine) {
+      updateMessage = '인터넷 연결 후 최신 버전을 확인할 수 있습니다.';
+      updateControls();
+      return;
+    }
+    checkingUpdate = true;
+    lastUpdateCheck = Date.now();
+    updateMessage = '';
+    updateControls();
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+      const url = new URL('version.json', base);
+      url.searchParams.set('check', Date.now());
+      const response = await fetch(url, {cache: 'no-store', signal: controller.signal});
+      if (!response.ok) throw new Error('업데이트 확인에 실패했습니다. 다시 눌러주세요.');
+      const latest = await response.json();
+      if (!/^[a-f0-9]{16}$/.test(latest.version) || !/^\d+\.\d+\.\d+$/.test(latest.appVersion)) throw new Error('버전 정보를 확인하지 못했습니다. 다시 눌러주세요.');
+      latestVersion = latest;
+      clearTimeout(timeout);
+      const reg = await bounded(ready);
+      if (!reg) throw new Error('앱 준비에 실패했습니다. 앱을 다시 열어주세요.');
+      await bounded(reg.update());
+      if (apply) {
+        await waitForInstall(reg);
+        if (applyWaitingUpdate()) return;
+      }
+      updateMessage = isOutdated() ? '새 버전을 준비 중입니다. 업데이트 적용을 눌러주세요.' : '최신 버전입니다.';
+    } catch (error) {
+      updateMessage = error.name === 'AbortError' ? '확인 시간이 초과됐습니다. 인터넷 연결 후 다시 눌러주세요.' : error.message || '업데이트를 확인하지 못했습니다.';
+    } finally {
+      clearTimeout(timeout);
+      checkingUpdate = false;
+      updateControls();
+    }
+  }
+  updateControls();
 
   function connection() {
     $('connectionStatus').textContent = navigator.onLine ? '온라인' : '오프라인 · 내려받은 과목 이용 가능';
@@ -47,9 +151,9 @@
     ready = navigator.serviceWorker.register(new URL('sw.js', base), {scope: base.pathname, updateViaCache: 'none'})
       .then(async reg => {
         registration = reg;
-        const update = () => { $('applyUpdate').hidden = !reg.waiting; };
-        update();
-        reg.addEventListener('updatefound', () => reg.installing?.addEventListener('statechange', update));
+        updateControls();
+        watchInstalling(reg);
+        reg.addEventListener('updatefound', () => watchInstalling(reg));
         await navigator.serviceWorker.ready;
         return reg;
       }).catch(() => {
@@ -60,11 +164,17 @@
       if (applyingUpdate) location.reload();
     });
   }
-  $('applyUpdate').addEventListener('click', () => {
-    if (!registration?.waiting) return;
-    applyingUpdate = true;
-    registration.waiting.postMessage({type: 'SKIP_WAITING'});
-  });
+  $('applyUpdate').addEventListener('click', () => checkForUpdates(true));
+  $('updateBadge').addEventListener('click', () => checkForUpdates(true));
+  ready.then(() => checkForUpdates());
+  const checkWhenVisible = () => {
+    if (document.visibilityState === 'visible' && Date.now() - lastUpdateCheck > 60000) checkForUpdates();
+  };
+  window.addEventListener('focus', checkWhenVisible);
+  document.addEventListener('visibilitychange', checkWhenVisible);
+  window.addEventListener('online', () => { lastUpdateCheck = 0; checkWhenVisible(); });
+  window.addEventListener('offline', () => { updateMessage = '인터넷 연결 후 최신 버전을 확인할 수 있습니다.'; updateControls(); });
+  setInterval(checkWhenVisible, 5 * 60 * 1000);
 
   for (const [id, subject] of Object.entries(manifest.subjects)) {
     const option = document.createElement('option');

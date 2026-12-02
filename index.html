@@ -18,6 +18,7 @@
     <div class="topbar-row compact-row">
       <h1>답치기</h1>
       <span class="active-subj-pill" id="activeSubjPill"></span>
+      <button type="button" id="updateBadge" class="update-badge" hidden title="최신 버전이 아닙니다. 눌러서 업데이트하세요.">새 버전 있음</button>
       <button id="toggleBar" type="button" class="ghost toggle-bar-btn" aria-expanded="false" aria-controls="studyControls">☰ 메뉴 펼치기</button>
     </div>
   </header>
@@ -74,7 +75,8 @@
   <div class="app-tools" aria-label="설치와 다운로드">
     <button type="button" id="installApp">앱 설치</button>
     <button type="button" id="openOffline">과목 다운로드</button>
-    <button type="button" id="applyUpdate" hidden>업데이트 적용</button>
+    <button type="button" id="applyUpdate">업데이트 확인</button>
+    <span id="updateStatus" role="status" aria-live="polite"></span>
     <span id="connectionStatus" role="status"></span>
   </div>
 
@@ -92,6 +94,7 @@
 
   <dialog id="installDialog" class="download-dialog" aria-labelledby="installTitle">
     <h2 id="installTitle">휴대폰에 답치기 설치</h2>
+    <p><b>PC Chrome</b>: 주소창의 설치 아이콘으로 설치할 수 있습니다. 설치한 앱에서도 메뉴의 <b>업데이트 확인</b> 버튼을 사용할 수 있습니다.</p>
     <p><b>Android</b>: Chrome 메뉴에서 <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 선택하세요.</p>
     <p><b>iPhone / iPad</b>: Safari의 공유 메뉴에서 <b>홈 화면에 추가</b>를 선택하세요.</p>
     <p>설치 후 앱을 열고 <b>과목 다운로드</b>를 완료하면 인터넷 없이도 해당 과목의 문제·사진·해설을 볼 수 있습니다.</p>
