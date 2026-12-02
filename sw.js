@@ -8,6 +8,16 @@ const files = ['index.html', 'style.css', 'data.js', 'filters.js', 'app.js', 'pw
   'offline-data.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
   'vendor/firebase.js', 'cloud-config.js', 'sync-core.js', 'cloud-sync.js'];
 const shellURLs = new Set(files.map(path => new URL(path, base).href));
+let assetIndex;
+async function cachedImage(cache, key, hash) {
+  const direct = await cache.match(key);
+  if (direct) return direct;
+  // Images deduplicated in a newer release may already exist under an old path.
+  // Reuse the identical content hash so existing offline downloads keep working.
+  assetIndex ??= cache.keys().then(keys => new Map(keys.map(request => [new URL(request.url).searchParams.get('asset'), request.url])));
+  const oldKey = (await assetIndex).get(hash);
+  return oldKey ? cache.match(oldKey) : undefined;
+}
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -45,13 +55,14 @@ self.addEventListener('fetch', event => {
     const cache = await caches.open(ASSETS);
     const key = new URL(path, base);
     key.searchParams.set('asset', hash);
-    const cached = await cache.match(key.href);
+    const cached = await cachedImage(cache, key.href, hash);
     if (cached) return cached;
     try {
       const response = await fetch(event.request);
       if (response.ok) {
         const saving = cache.put(key.href, response.clone()).catch(() => {});
         event.waitUntil(saving);
+        if (assetIndex) assetIndex.then(index => index.set(hash, key.href));
       }
       return response;
     } catch {
