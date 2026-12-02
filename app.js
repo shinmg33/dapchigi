@@ -866,6 +866,16 @@
         }
         expWrap.append(aiBox);
       }
+      const theoryKey = window.DAPCHIGI_KMLE_LINKS?.[item.sid]?.[item.no];
+      const theory = window.DAPCHIGI_THEORY_INDEX?.entries[theoryKey];
+      if (theory) {
+        const book = window.DAPCHIGI_THEORY_INDEX.books.find(b => b.id === theory.book);
+        const href = 'theory.html?' + new URLSearchParams({id:theoryKey, from:`${item.sid}:${item.no}`});
+        expWrap.append(el('div', {class:'kmle-reference'}, [
+          el('strong', {}, '참고할 국시내용 : '),
+          el('a', {href}, `${book.title} · ${theory.title}`),
+        ]));
+      }
       card.append(expWrap);
     }
     applyCardHighlights(card, item.no);
@@ -1214,6 +1224,10 @@
     }
     const urlSubj = new URLSearchParams(location.search).get("subject");
     if (urlSubj && subjects.some((s) => s.id === urlSubj)) prefs.subject = urlSubj;
+    const urlQuestion = new URLSearchParams(location.search).get('question');
+    if (urlQuestion && subject().items.some(q => q.no === urlQuestion)) {
+      prefs.view = 'single'; prefs.pos[prefs.subject] = urlQuestion;
+    }
     const sel = $("#subject");
     for (const s of subjects) sel.append(el("option", { value: s.id }, `${s.title} (${s.items.length})`));
     sel.value = subject().id;

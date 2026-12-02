@@ -9,13 +9,14 @@ ROOT = Path(__file__).resolve().parent.parent
 FILES = ['index.html', 'style.css', 'data.js', 'filters.js', 'study-core.js', 'app.js', 'pwa.js',
          'offline-data.js', 'version.json', 'sw.js', 'manifest.webmanifest', 'icons/icon-192.png',
          'icons/icon-512.png', '.nojekyll', 'vendor/firebase.js', 'cloud-config.js',
-         'sync-core.js', 'cloud-sync.js']
+         'sync-core.js', 'cloud-sync.js', 'theory.html', 'theory.css', 'theory.js', 'theory-index.js', 'kmle-links.js']
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--zip', type=Path)
     parser.add_argument('--dist', type=Path)
+    parser.add_argument('--theory-library', type=Path, help='Include theory files under kmle/ in the ZIP only')
     args = parser.parse_args()
     if not args.zip and not args.dist:
         parser.error('Choose --zip or --dist')
@@ -38,7 +39,14 @@ def main():
         with zipfile.ZipFile(args.zip, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
             for path in paths:
                 archive.write(ROOT / path, path)
-            archive.writestr('START.txt', 'Mobile: https://shinmg33.github.io/dapchigi/\nInstall from the browser, then download subjects in the app.\nDesktop: extract all files, then open index.html.\nOriginal PDFs are not included.\n')
+            if args.theory_library:
+                library = args.theory_library.resolve()
+                index = json.loads((library/'library.json').read_text(encoding='utf8'))
+                for name in sorted(index['assets']):
+                    source = (library/name).resolve()
+                    assert source.is_relative_to(library) and source.suffix.lower() != '.pdf'
+                    archive.write(source, 'kmle/'+name)
+            archive.writestr('START.txt', 'Mobile: https://shinmg33.github.io/dapchigi/\nInstall from the browser, then download subjects in the app.\nDesktop: extract all files, then open index.html. Theory files are in kmle/.\nOriginal PDFs and KMLE exam questions are not included.\n')
         with zipfile.ZipFile(args.zip) as archive:
             assert not any(name.lower().endswith('.pdf') for name in archive.namelist())
         print(f'ZIP: {args.zip.resolve()} ({args.zip.stat().st_size / 1e6:.1f} MB, no PDFs)')

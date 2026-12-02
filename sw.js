@@ -1,12 +1,15 @@
 /* Offline app shell and content-addressed subject images. No API calls cached. */
 importScripts('./offline-data.js');
+importScripts('./theory-index.js');
 const RELEASE = self.DAPCHIGI_OFFLINE.version;
 const SHELL = `dapchigi-shell-${RELEASE}`;
 const ASSETS = 'dapchigi-assets-v1';
 const base = new URL('./', self.location.href);
 const files = ['index.html', 'style.css', 'data.js', 'filters.js', 'study-core.js', 'app.js', 'pwa.js',
   'offline-data.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
-  'vendor/firebase.js', 'cloud-config.js', 'sync-core.js', 'cloud-sync.js'];
+  'vendor/firebase.js', 'cloud-config.js', 'sync-core.js', 'cloud-sync.js',
+  'theory.html', 'theory.css', 'theory.js', 'theory-index.js', 'kmle-links.js'];
+const theoryBase = new URL(self.DAPCHIGI_THEORY_INDEX.base, base);
 const shellURLs = new Set(files.map(path => new URL(path, base).href));
 let assetIndex;
 async function cachedImage(cache, key, hash) {
@@ -38,11 +41,29 @@ self.addEventListener('message', event => {
 });
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
-  if (event.request.method !== 'GET' || url.origin !== base.origin || !url.pathname.startsWith(base.pathname)) return;
+  if (event.request.method !== 'GET' || url.origin !== base.origin) return;
+  if (url.pathname.startsWith(theoryBase.pathname)) {
+    const path = decodeURIComponent(url.pathname.slice(theoryBase.pathname.length));
+    const hash = self.DAPCHIGI_THEORY_INDEX.assets[path];
+    if (!hash) return;
+    event.respondWith((async () => {
+      const cache = await caches.open('dapchigi-kmle-v1');
+      const key = new URL(path, theoryBase); key.searchParams.set('asset', hash);
+      const old = await cache.match(key.href); if (old) return old;
+      try {
+        const response = await fetch(event.request);
+        if (response.status === 200) event.waitUntil(cache.put(key.href, response.clone()).catch(() => {}));
+        return response;
+      } catch { return new Response('이론을 먼저 오프라인 저장해주세요.', {status:503,headers:{'X-Dapchigi-Offline-Missing':'1'}}); }
+    })());
+    return;
+  }
+  if (!url.pathname.startsWith(base.pathname)) return;
   const path = decodeURIComponent(url.pathname.slice(base.pathname.length));
   if (path.toLowerCase().endsWith('.pdf')) return;
-  if (event.request.mode === 'navigate' && (path === '' || path === 'index.html')) {
-    event.respondWith(caches.open(SHELL).then(cache => cache.match(new URL('index.html', base))).then(cached => cached || fetch(event.request)));
+  if (event.request.mode === 'navigate' && (path === '' || path === 'index.html' || path === 'theory.html')) {
+    const page = path === 'theory.html' ? path : 'index.html';
+    event.respondWith(caches.open(SHELL).then(cache => cache.match(new URL(page, base))).then(cached => cached || fetch(event.request)));
     return;
   }
   if (shellURLs.has(url.href)) {

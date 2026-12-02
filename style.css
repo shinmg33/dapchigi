@@ -661,3 +661,6 @@ body.tool-eraser mark.hl { touch-action: manipulation; }
 .previous-question { margin: 1rem 0; color: var(--muted); }
 .previous-question > summary { cursor: pointer; }
 .previous-question[open] { padding: .75rem; border: 1px solid var(--line); border-radius: .6rem; }
+.theory-nav { display:inline-block;padding:8px 12px;border:1px solid var(--line);border-radius:8px;color:var(--accent);text-decoration:none;font-size:14px; }
+.kmle-reference { margin:24px 0 4px;padding:14px 16px;border:1px solid var(--line);border-radius:10px; }
+.kmle-reference a { color:var(--accent);text-underline-offset:3px;line-height:1.7; }

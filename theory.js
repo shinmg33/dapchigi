@@ -1,0 +1,88 @@
+(() => {
+ 'use strict';
+ const index=globalThis.DAPCHIGI_THEORY_INDEX, $=id=>document.getElementById(id);
+ const base=new URL(location.protocol==='file:'?'./kmle/':index.base,location.href);
+ const books=new Map(index.books.map(b=>[b.id,b])), entries=Object.entries(index.entries);
+ const CACHE='dapchigi-kmle-v1';let current=null,generation=0,controller=null;
+ const from=new URL(location.href).searchParams.get('from');
+ if(from&&/^[a-z0-9_]+:[a-z0-9-]+$/i.test(from)){
+  const [subject,question]=from.split(':');$('backToQuestion').href='index.html?'+new URLSearchParams({subject,question});
+  $('backToQuestion').textContent='← 보던 문제로';
+ }
+ const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
+ const norm=s=>s.toLowerCase().replace(/[\s·,()[\]-]/g,'').replaceAll('갑상선','갑상샘').replaceAll('전립선','전립샘');
+ function href(key){const p=new URLSearchParams({id:key});if(from)p.set('from',from);return 'theory.html?'+p;}
+ function trail(entry){const b=books.get(entry.book);return b.title+' · '+b.chapters.filter(c=>entry.chapters.includes(c.id)).map(c=>c.title).join(' / ');}
+ function link(key,detail=false){const e=index.entries[key];const a=node('a',e.title);a.href=href(key);a.dataset.theory=key;if(current===key)a.setAttribute('aria-current','page');if(detail)a.append(node('small',trail(e)));return a;}
+ function showLibrary(open){document.body.classList.toggle('library-open',open);$('libraryToggle').setAttribute('aria-expanded',String(open));$('libraryToggle').textContent=open?'본문 보기':'목차·검색';}
+ function renderList(){
+  const query=norm($('theorySearch').value),book=$('theoryBook').value,root=$('theoryList');root.replaceChildren();
+  const matched=entries.filter(([key,e])=>(!book||e.book===book)&&(!query||norm(e.title+' '+trail(e)+' '+e.headings.join(' ')).includes(query)));
+  $('searchCount').textContent=`${matched.length}개 이론`;
+  if(query){for(const [key]of matched)root.append(link(key,true));if(!matched.length)root.append(node('p','검색 결과가 없습니다. 다른 질환명이나 단원명으로 검색해 보세요.'));return;}
+  for(const b of index.books){if(book&&b.id!==book)continue;const d=node('details'),summary=node('summary',b.title);d.open=!!book||index.entries[current]?.book===b.id;d.append(summary);
+   for(const c of b.chapters){d.append(node('p',c.title,'chapter-title'));for(const key of c.theories)d.append(link(key));}root.append(d);
+  }
+ }
+ function cacheKey(file){const u=new URL(file,base);u.searchParams.set('asset',index.assets[file]);return u.href;}
+ async function cached(file){if(!('caches'in window)||location.protocol==='file:')return null;return (await caches.open(CACHE)).match(cacheKey(file));}
+ async function saved(entry){if(!('caches'in window)||location.protocol==='file:')return false;const c=await caches.open(CACHE);for(const file of entry.files)if(!await c.match(cacheKey(file)))return false;return true;}
+ async function content(key){
+  if(globalThis.DAPCHIGI_THEORY_CONTENT?.[key])return globalThis.DAPCHIGI_THEORY_CONTENT[key];
+  const e=index.entries[key],response=await cached(e.file),blob=response?URL.createObjectURL(await response.blob()):null;
+  try {await new Promise((resolve,reject)=>{
+   const script=document.createElement('script');script.src=blob||new URL(e.file,base).href;
+   const timer=setTimeout(()=>{script.remove();reject(new Error('이론을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 시도해주세요.'));},20000);
+   script.onload=()=>{clearTimeout(timer);script.remove();resolve();};script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error('이론을 불러오지 못했습니다. 연결 후 다시 시도하거나, 미리 저장한 이론을 열어주세요.'));};document.head.append(script);
+  });}finally{if(blob)URL.revokeObjectURL(blob);}
+  const result=globalThis.DAPCHIGI_THEORY_CONTENT?.[key];if(!result||result.key!==key)throw new Error('이론 자료를 확인할 수 없습니다.');return result;
+ }
+ async function show(key,push=false){
+  const turn=++generation;controller?.abort();controller=null;current=index.entries[key]?key:null;
+  if(push)history.pushState({},'',href(key));
+  $('theoryArticle').hidden=!current;$('theoryWelcome').hidden=!!current;renderList();
+  if(!current){showLibrary(true);if(key)$('theoryWelcome').querySelector('h2').textContent='해당 이론을 찾을 수 없습니다. 목차에서 선택해주세요.';return;}
+  const entry=index.entries[key];showLibrary(false);$('theoryBreadcrumb').textContent=trail(entry);$('theoryTitle').textContent=entry.title;document.title=entry.title+' · 국시 이론 · 답치기';
+  $('theoryContent').replaceChildren();$('theoryStatus').textContent='이론을 불러오는 중…';$('theorySize').textContent=(entry.bytes/1024/1024).toFixed(1)+' MB';$('saveTheory').disabled=false;$('cancelTheory').hidden=true;
+  $('saveTheory').textContent='이 이론 오프라인 저장';window.scrollTo(0,0);
+  try {
+   const data=await content(key);if(turn!==generation)return;
+   $('theoryContent').innerHTML=data.html.replaceAll('__KMLE_BASE__',base.href);
+   for(const table of $('theoryContent').querySelectorAll('table')){const wrap=node('div',null,'theory-table-wrap');table.before(wrap);wrap.append(table);}
+   // Cached media is also usable before the newest worker takes control.
+   for(const media of $('theoryContent').querySelectorAll('img,video'))media.addEventListener('error',()=>{media.alt='이 그림은 인터넷 연결 또는 이론 저장 후 볼 수 있습니다.';},{once:true});
+   const isSaved=await saved(entry);if(turn!==generation)return;
+   $('theoryStatus').textContent=isSaved?'오프라인 저장 완료 · 인터넷 없이 볼 수 있습니다.':'';
+   $('saveTheory').textContent=isSaved?'저장 상태 확인':'이 이론 오프라인 저장';
+  }catch(error){if(turn!==generation)return;$('theoryStatus').textContent=error.message;const retry=node('button','다시 불러오기');retry.onclick=()=>show(key);$('theoryContent').append(retry);}
+ }
+ async function download(){
+  if(!current)return;
+  if(location.protocol==='file:'){$('theoryStatus').textContent='다운로드한 이론 파일은 이미 이 기기에 저장되어 있습니다.';return;}
+  if(!('caches'in window)){$('theoryStatus').textContent='이 브라우저에서는 오프라인 저장을 지원하지 않습니다.';return;}
+  const key=current,e=index.entries[key],turn=generation,ac=new AbortController();controller=ac;
+  $('saveTheory').disabled=true;$('cancelTheory').hidden=false;let done=0;
+  try {
+   const cache=await caches.open(CACHE);let next=0;
+   await Promise.all(Array.from({length:4},async()=>{
+    while(next<e.files.length){if(ac.signal.aborted)throw new DOMException('중단','AbortError');const file=e.files[next++];const url=cacheKey(file);
+     if(!await cache.match(url)){const res=await fetch(new URL(file,base),{signal:ac.signal,cache:'reload'});if(!res.ok||res.headers.has('X-Dapchigi-Offline-Missing'))throw new Error('자료 일부를 받지 못했습니다. 연결을 확인하고 다시 저장해주세요.');await cache.put(url,res);}
+     done++;if(turn===generation)$('theoryStatus').textContent=`오프라인 저장 중 ${done} / ${e.files.length}`;
+    }
+   }));
+   if(turn===generation){$('theoryStatus').textContent='오프라인 저장 완료 · 인터넷 없이 볼 수 있습니다.';$('saveTheory').textContent='저장 상태 확인';}
+  }catch(error){ac.abort();if(turn===generation)$('theoryStatus').textContent=error.name==='AbortError'?'저장을 중단했습니다. 다시 누르면 이어서 저장합니다.':error.message;}
+  finally{if(turn===generation){$('saveTheory').disabled=false;$('cancelTheory').hidden=true;}if(controller===ac)controller=null;}
+ }
+ for(const b of index.books){const option=node('option',b.title);option.value=b.id;$('theoryBook').append(option);}
+ $('theorySearch').addEventListener('input',renderList);$('theoryBook').addEventListener('change',renderList);
+ $('libraryToggle').onclick=()=>showLibrary(!document.body.classList.contains('library-open'));
+ $('saveTheory').onclick=download;$('cancelTheory').onclick=()=>controller?.abort();$('theoryTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+ document.addEventListener('click',event=>{const a=event.target.closest('a[data-theory],a.theory-internal');if(!a||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  const key=a.dataset.theory||new URL(a.href,location.href).searchParams.get('id');if(!index.entries[key])return;event.preventDefault();show(key,true);
+ });
+ $('theoryContent').addEventListener('click',event=>{const img=event.target.closest('img');if(!img)return;$('theoryImage').querySelector('img').src=img.src;$('theoryImage').showModal();});
+ $('closeTheoryImage').onclick=()=>$('theoryImage').close();window.addEventListener('popstate',()=>show(new URL(location.href).searchParams.get('id')));
+ if(location.protocol!=='file:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
+ show(new URL(location.href).searchParams.get('id'));
+})();
