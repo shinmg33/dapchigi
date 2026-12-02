@@ -267,6 +267,10 @@ def import_tagged(sid, doc, render, figures=False):
             item['choices'] = [c.split('\n', 1)[0] for c in item['choices']]
             item['stem'] += '\n골밀도 검사 (구분 / T-score / Z-score)\n' + '\n'.join(table_lines)
         item["manualReview"] = not bool(item["answer"])
+        if any('미복원' in choice for choice in item['choices']):
+            item['choices'] = [choice for choice in item['choices'] if '미복원' not in choice]
+            item['answer'] = []
+            item['manualReview'] = True
         # The PDF explicitly disputes this answer; retain choices for self-check.
         if (sid, number) in [('an', 261), ('lm2', 79)]:
             item['answer'] = []

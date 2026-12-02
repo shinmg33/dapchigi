@@ -27,6 +27,7 @@ class ImportTests(unittest.TestCase):
     def test_choices_must_have_complete_numbering(self):
         self.assertEqual(parse_choices([{"text": "질문?\n① A\n③ C"}])[1], [])
         self.assertEqual(parse_choices([{"text": "질문?\n① A\n② B"}])[1], ["A", "B"])
+        self.assertEqual(parse_choices([{"text": "질문?\n1)A\n2)B\n3)C"}])[1], ["A", "B", "C"])
 
     def test_generated_data_and_assets(self):
         data = json.loads((ROOT / "data.js").read_text(encoding="utf-8").removeprefix("window.DAPCHIGI = ").rstrip(";\n"))

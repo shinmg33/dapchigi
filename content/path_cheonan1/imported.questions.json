@@ -198,23 +198,20 @@
       2023
     ],
     "mode": "B",
-    "flag": false,
+    "flag": true,
     "imported": true,
     "pdfFile": "path_cheonan1.pdf",
     "pdfName": "천안 병리학",
     "pdfPage": 5,
     "stem": "대표적으로 사용되는 헤마톡실린-에오신 염색법에서 hematoxylin으로 인해 보라색으로 염\n색되는 부위는?",
     "choices": [
-      "핵",
-      "3) 4) 5) 미복원"
+      "핵"
     ],
-    "answer": [
-      1
-    ],
+    "answer": [],
     "answerText": "1) 핵",
     "images": [],
     "images_a": [],
-    "manualReview": false,
+    "manualReview": true,
     "headerHtml": "<strong>원문 기재 답: 1) 핵</strong>",
     "sourceImages": [
       "img/imported/path_cheonan1/pdf-0006-q-5.jpg"
@@ -437,18 +434,26 @@
       2023
     ],
     "mode": "B",
-    "flag": true,
+    "flag": false,
     "imported": true,
     "pdfFile": "path_cheonan1.pdf",
     "pdfName": "천안 병리학",
     "pdfPage": 10,
-    "stem": "암세포의 특징으로 옳지 않은 것은?\n1)핵 크기 증가\n2)분열 증가\n3)주변조직침윤\n4)원격 전이\n5)명확한 경계",
-    "choices": [],
-    "answer": [],
+    "stem": "암세포의 특징으로 옳지 않은 것은?",
+    "choices": [
+      "핵 크기 증가",
+      "분열 증가",
+      "주변조직침윤",
+      "원격 전이",
+      "명확한 경계"
+    ],
+    "answer": [
+      5
+    ],
     "answerText": "5) 명확한 경계",
     "images": [],
     "images_a": [],
-    "manualReview": true,
+    "manualReview": false,
     "headerHtml": "<strong>원문 기재 답: 5) 명확한 경계</strong>",
     "sourceImages": [
       "img/imported/path_cheonan1/pdf-0012-q-10.jpg",
@@ -519,8 +524,14 @@
     "pdfFile": "path_cheonan1.pdf",
     "pdfName": "천안 병리학",
     "pdfPage": 12,
-    "stem": "병리 검사 중 수술 중 응급조직병리검사로 절제연을 평가하고 sentinel lymph node에 암 있는\n지 확인하는 검사는 무엇인가?\n1)세포도말검사\n2)면역조직화학검사\n3)동결절편검사\n4)분자병리검사\n5)세침흡인세포검사",
-    "choices": [],
+    "stem": "병리 검사 중 수술 중 응급조직병리검사로 절제연을 평가하고 sentinel lymph node에 암 있는\n지 확인하는 검사는 무엇인가?",
+    "choices": [
+      "세포도말검사",
+      "면역조직화학검사",
+      "동결절편검사",
+      "분자병리검사",
+      "세침흡인세포검사"
+    ],
     "answer": [],
     "answerText": "3 동결절편검사",
     "images": [],
