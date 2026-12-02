@@ -16,6 +16,7 @@ from tools.answer_resolutions import apply_resolutions
 from tools.explanation_revisions import apply_revisions
 from tools.source_recovery import apply_source_repairs, source_file
 from tools.question_revisions import apply_question_revisions
+from tools.learner_revisions import apply_learner_revisions, apply_learner_sources
 
 ROOT = Path(__file__).parent
 CONTENT = ROOT / "content"
@@ -159,6 +160,10 @@ def main() -> None:
     repairs = json.loads(repair_path.read_text(encoding='utf-8')) if repair_path.exists() else {}
     question_path = CONTENT / 'question-revisions.json'
     question_revisions = json.loads(question_path.read_text(encoding='utf-8')) if question_path.exists() else {}
+    learner_path = CONTENT / 'learner-revisions.json'
+    learner_revisions = json.loads(learner_path.read_text(encoding='utf-8')) if learner_path.exists() else {}
+    learner_sources_path = CONTENT / 'learner-source-regions.json'
+    learner_sources = json.loads(learner_sources_path.read_text(encoding='utf-8')) if learner_sources_path.exists() else {}
     catalog_path = CONTENT / 'source-catalog.json'
     catalog = json.loads(catalog_path.read_text(encoding='utf-8')) if catalog_path.exists() else {}
     for subj in SUBJECTS:
@@ -200,6 +205,8 @@ def main() -> None:
         apply_source_repairs(items, repairs.get(subj['id'], {}))
         apply_revisions(items, revisions.get(subj['id'], {}))
         apply_question_revisions(items, question_revisions.get(subj['id'], {}))
+        apply_learner_revisions(items, learner_revisions.get(subj['id'], {}))
+        apply_learner_sources(items, learner_sources.get(subj['id'], {}))
         for item in items:
             file = source_file(item, subj['id'])
             if file in catalog:

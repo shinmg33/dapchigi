@@ -41,7 +41,7 @@
         "correct",
         "opening"
       ],
-      "score": 17.03,
+      "score": 28.03,
       "runnerUp": null
     },
     "82": {
@@ -62,7 +62,7 @@
       "zones": [
         "correct"
       ],
-      "score": 15.9,
+      "score": 26.9,
       "runnerUp": null
     },
     "104": {
@@ -84,7 +84,7 @@
         "correct",
         "opening"
       ],
-      "score": 12.33,
+      "score": 23.33,
       "runnerUp": null
     },
     "118": {
@@ -140,7 +140,7 @@
         "opening",
         "stem"
       ],
-      "score": 17.77,
+      "score": 28.77,
       "runnerUp": null
     },
     "145-2": {
@@ -151,7 +151,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.77,
+      "score": 27.77,
       "runnerUp": null
     },
     "152": {
@@ -366,7 +366,29 @@
       "zones": [
         "correct"
       ],
-      "score": 11.47,
+      "score": 22.47,
+      "runnerUp": null
+    },
+    "217": {
+      "target": "book-59/4065",
+      "title": "생식샘 저하증",
+      "term": "생식샘 저하증",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.9,
+      "runnerUp": null
+    },
+    "225": {
+      "target": "book-59/4065",
+      "title": "생식샘 저하증",
+      "term": "생식샘 저하증",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.9,
       "runnerUp": null
     },
     "265": {
@@ -376,7 +398,7 @@
       "zones": [
         "correct"
       ],
-      "score": 11.2,
+      "score": 22.2,
       "runnerUp": null
     },
     "270": {
@@ -397,9 +419,10 @@
       "term": "윌슨병",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 14.2,
+      "score": 19.2,
       "runnerUp": null
     },
     "272": {
@@ -408,9 +431,10 @@
       "term": "윌슨병",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 14.2,
+      "score": 19.2,
       "runnerUp": null
     },
     "274": {
@@ -500,7 +524,7 @@
         "correct",
         "opening"
       ],
-      "score": 19.97,
+      "score": 28.97,
       "runnerUp": null
     },
     "342": {
@@ -568,6 +592,17 @@
       ],
       "score": 18.97,
       "runnerUp": null
+    },
+    "349": {
+      "target": "book-60/4114",
+      "title": "신생아 질환 - 주산기 가사 및 소생술",
+      "term": "신생아가사",
+      "zones": [
+        "correct",
+        "opening"
+      ],
+      "score": 27.83,
+      "runnerUp": "book-60/4115"
     },
     "382": {
       "target": "book-60/4113",
@@ -663,9 +698,10 @@
       "term": "패혈증",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 14.2,
+      "score": 19.2,
       "runnerUp": null
     },
     "399": {
@@ -688,6 +724,17 @@
         "opening"
       ],
       "score": 14.2,
+      "runnerUp": null
+    },
+    "401": {
+      "target": "book-56/3925",
+      "title": "뇌수막염",
+      "term": "수막염",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 18.2,
       "runnerUp": null
     },
     "402": {
@@ -789,6 +836,17 @@
       "score": 14.2,
       "runnerUp": null
     },
+    "420": {
+      "target": "circulation/4177",
+      "title": "방실차단",
+      "term": "방실차단",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 18.27,
+      "runnerUp": null
+    },
     "428": {
       "target": "book-56/3951",
       "title": "환경적 손상",
@@ -796,7 +854,18 @@
       "zones": [
         "correct"
       ],
-      "score": 11.27,
+      "score": 22.27,
+      "runnerUp": null
+    },
+    "436": {
+      "target": "book-58/4039",
+      "title": "양수, 태반, 탯줄 이상",
+      "term": "양수과다증",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 18.33,
       "runnerUp": null
     },
     "437": {
@@ -821,17 +890,27 @@
       "score": 14.33,
       "runnerUp": null
     },
-    "444": {
-      "target": "book-59/4066",
-      "title": "당뇨병",
-      "term": "당뇨병",
+    "441": {
+      "target": "book-54/3890",
+      "title": "저칼슘혈증",
+      "term": "저칼슘혈증",
       "zones": [
-        "section",
         "opening",
-        "stem"
+        "diagnosis"
       ],
-      "score": 19.7,
+      "score": 18.33,
       "runnerUp": null
+    },
+    "444": {
+      "target": "book-59/4067",
+      "title": "저혈당",
+      "term": "저혈당",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.7,
+      "runnerUp": "book-59/4066"
     },
     "445": {
       "target": "book-59/4066",
@@ -854,8 +933,8 @@
         "correct",
         "opening"
       ],
-      "score": 19.7,
-      "runnerUp": null
+      "score": 28.7,
+      "runnerUp": "book-58/4045"
     },
     "447": {
       "target": "book-59/4066",
@@ -868,6 +947,17 @@
       "score": 18.7,
       "runnerUp": null
     },
+    "482": {
+      "target": "book-53/3843",
+      "title": "엡스타인-바 바이러스 감염",
+      "term": "infectious mononucleosis",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 19.5,
+      "runnerUp": null
+    },
     "488": {
       "target": "book-56/3925",
       "title": "뇌수막염",
@@ -876,7 +966,7 @@
         "correct",
         "opening"
       ],
-      "score": 12.27,
+      "score": 23.27,
       "runnerUp": null
     },
     "525": {
@@ -885,9 +975,10 @@
       "term": "파상풍",
       "zones": [
         "section",
+        "opening",
         "stem"
       ],
-      "score": 14.2,
+      "score": 15.2,
       "runnerUp": null
     },
     "526": {
@@ -920,7 +1011,7 @@
         "correct",
         "opening"
       ],
-      "score": 12.13,
+      "score": 23.13,
       "runnerUp": null
     },
     "556": {
@@ -992,17 +1083,16 @@
       "score": 15.2,
       "runnerUp": null
     },
-    "571": {
-      "target": "book-59/4069",
-      "title": "설사",
-      "term": "설사",
+    "572": {
+      "target": "book-60/4106",
+      "title": "소아의 영양",
+      "term": "모유수유",
       "zones": [
-        "section",
-        "opening",
-        "stem"
+        "correct",
+        "opening"
       ],
-      "score": 19.63,
-      "runnerUp": "book-61/4153"
+      "score": 27.77,
+      "runnerUp": "book-59/4069"
     },
     "573": {
       "target": "book-59/4069",
@@ -1448,15 +1538,15 @@
       "runnerUp": "book-61/4155"
     },
     "616": {
-      "target": "book-59/4073",
-      "title": "위장관 출혈",
-      "term": "위장관 출혈",
+      "target": "book-59/4074",
+      "title": "장중첩증",
+      "term": "장중첩증",
       "zones": [
-        "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.83,
-      "runnerUp": "book-61/4168"
+      "score": 22.77,
+      "runnerUp": "book-59/4073"
     },
     "619": {
       "target": "book-59/4073",
@@ -1464,10 +1554,22 @@
       "term": "위장관 출혈",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.83,
+      "score": 23.83,
       "runnerUp": "book-61/4168"
+    },
+    "639": {
+      "target": "book-59/4075",
+      "title": "비대 날문 협착증",
+      "term": "pyloric stenosis",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 23.5,
+      "runnerUp": null
     },
     "640": {
       "target": "book-59/4076",
@@ -1487,7 +1589,7 @@
       "zones": [
         "correct"
       ],
-      "score": 15.97,
+      "score": 26.97,
       "runnerUp": null
     },
     "651": {
@@ -1497,7 +1599,18 @@
       "zones": [
         "correct"
       ],
-      "score": 11.27,
+      "score": 22.27,
+      "runnerUp": null
+    },
+    "657": {
+      "target": "book-61/4129",
+      "title": "급성 바이러스 간염",
+      "term": "급성 바이러스 간염",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 18.53,
       "runnerUp": null
     },
     "672": {
@@ -1573,9 +1686,10 @@
       "term": "기도 폐쇄",
       "zones": [
         "section",
+        "opening",
         "stem"
       ],
-      "score": 12.27,
+      "score": 13.27,
       "runnerUp": null
     },
     "691": {
@@ -1617,9 +1731,10 @@
       "term": "세기관지염",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 14.33,
+      "score": 19.33,
       "runnerUp": null
     },
     "718": {
@@ -1643,7 +1758,7 @@
         "correct",
         "opening"
       ],
-      "score": 15.33,
+      "score": 24.33,
       "runnerUp": null
     },
     "720": {
@@ -1901,7 +2016,7 @@
       "zones": [
         "correct"
       ],
-      "score": 15.9,
+      "score": 26.9,
       "runnerUp": null
     },
     "770": {
@@ -1912,7 +2027,7 @@
         "section",
         "correct"
       ],
-      "score": 18.9,
+      "score": 27.9,
       "runnerUp": null
     },
     "772": {
@@ -1923,7 +2038,7 @@
         "section",
         "correct"
       ],
-      "score": 18.9,
+      "score": 27.9,
       "runnerUp": null
     },
     "773": {
@@ -1934,7 +2049,7 @@
         "section",
         "correct"
       ],
-      "score": 18.9,
+      "score": 27.9,
       "runnerUp": null
     },
     "774": {
@@ -1945,7 +2060,7 @@
         "section",
         "correct"
       ],
-      "score": 18.9,
+      "score": 27.9,
       "runnerUp": null
     },
     "775": {
@@ -1956,7 +2071,7 @@
         "section",
         "correct"
       ],
-      "score": 18.9,
+      "score": 27.9,
       "runnerUp": null
     },
     "776": {
@@ -1967,7 +2082,7 @@
         "section",
         "correct"
       ],
-      "score": 18.9,
+      "score": 27.9,
       "runnerUp": null
     },
     "777": {
@@ -1978,7 +2093,7 @@
         "section",
         "correct"
       ],
-      "score": 18.9,
+      "score": 27.9,
       "runnerUp": null
     },
     "780": {
@@ -2000,7 +2115,7 @@
         "section",
         "correct"
       ],
-      "score": 18.9,
+      "score": 27.9,
       "runnerUp": null
     },
     "785": {
@@ -2012,7 +2127,7 @@
         "correct",
         "opening"
       ],
-      "score": 19.9,
+      "score": 28.9,
       "runnerUp": null
     },
     "786": {
@@ -2023,7 +2138,7 @@
         "section",
         "correct"
       ],
-      "score": 18.9,
+      "score": 27.9,
       "runnerUp": null
     },
     "787": {
@@ -2034,7 +2149,7 @@
         "section",
         "correct"
       ],
-      "score": 18.9,
+      "score": 27.9,
       "runnerUp": null
     },
     "788": {
@@ -2045,7 +2160,7 @@
         "section",
         "correct"
       ],
-      "score": 18.83,
+      "score": 27.83,
       "runnerUp": null
     },
     "790": {
@@ -2056,7 +2171,7 @@
         "section",
         "correct"
       ],
-      "score": 18.83,
+      "score": 27.83,
       "runnerUp": null
     },
     "791": {
@@ -2066,9 +2181,10 @@
       "zones": [
         "section",
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 19.83,
+      "score": 29.83,
       "runnerUp": null
     },
     "792": {
@@ -2091,7 +2207,7 @@
         "correct",
         "opening"
       ],
-      "score": 19.83,
+      "score": 28.83,
       "runnerUp": null
     },
     "795": {
@@ -2125,18 +2241,7 @@
         "correct",
         "opening"
       ],
-      "score": 19.83,
-      "runnerUp": null
-    },
-    "803": {
-      "target": "book-59/4094",
-      "title": "청색증 선천 심질환",
-      "term": "대혈관전위",
-      "zones": [
-        "section",
-        "opening"
-      ],
-      "score": 18.83,
+      "score": 28.83,
       "runnerUp": null
     },
     "804": {
@@ -2148,7 +2253,7 @@
         "correct",
         "opening"
       ],
-      "score": 19.83,
+      "score": 28.83,
       "runnerUp": null
     },
     "805": {
@@ -2170,7 +2275,7 @@
         "section",
         "correct"
       ],
-      "score": 18.83,
+      "score": 27.83,
       "runnerUp": null
     },
     "809": {
@@ -2179,9 +2284,10 @@
       "term": "대혈관전위",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.83,
+      "score": 23.83,
       "runnerUp": null
     },
     "810": {
@@ -2223,9 +2329,10 @@
       "term": "대혈관전위",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.83,
+      "score": 23.83,
       "runnerUp": null
     },
     "824": {
@@ -2234,9 +2341,10 @@
       "term": "심근염",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 14.2,
+      "score": 19.2,
       "runnerUp": null
     },
     "825": {
@@ -2385,7 +2493,7 @@
         "correct",
         "opening"
       ],
-      "score": 19.83,
+      "score": 28.83,
       "runnerUp": null
     },
     "856": {
@@ -2456,6 +2564,17 @@
       "score": 18.83,
       "runnerUp": null
     },
+    "863": {
+      "target": "book-59/4057",
+      "title": "소아기 특발성 관절염",
+      "term": "소아기 특발성 관절염",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 23.1,
+      "runnerUp": null
+    },
     "870": {
       "target": "book-59/4058",
       "title": "헤노흐-쉔라인 자반병",
@@ -2483,9 +2602,21 @@
       "title": "소아의 영양",
       "term": "모유수유",
       "zones": [
-        "correct"
+        "correct",
+        "opening"
       ],
-      "score": 15.77,
+      "score": 27.77,
+      "runnerUp": null
+    },
+    "890": {
+      "target": "book-71/4465",
+      "title": "철결핍빈혈",
+      "term": "철결핍빈혈",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 18.33,
       "runnerUp": null
     },
     "910": {
@@ -2517,9 +2648,10 @@
       "term": "혈우병",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 14.2,
+      "score": 19.2,
       "runnerUp": null
     },
     "913": {
@@ -2584,8 +2716,19 @@
       "zones": [
         "correct"
       ],
-      "score": 16.23,
+      "score": 27.23,
       "runnerUp": "book-71/4473"
+    },
+    "935": {
+      "target": "book-56/3926",
+      "title": "뇌종양",
+      "term": "뇌종양",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 18.2,
+      "runnerUp": null
     },
     "936": {
       "target": "book-71/4463",
@@ -2607,7 +2750,7 @@
         "correct",
         "opening"
       ],
-      "score": 15.2,
+      "score": 24.2,
       "runnerUp": null
     },
     "938": {
@@ -2773,7 +2916,7 @@
       "zones": [
         "correct"
       ],
-      "score": 11.13,
+      "score": 22.13,
       "runnerUp": null
     },
     "967": {
@@ -2886,7 +3029,7 @@
         "correct",
         "opening"
       ],
-      "score": 12.2,
+      "score": 23.2,
       "runnerUp": null
     },
     "989": {
@@ -2897,7 +3040,7 @@
         "correct",
         "opening"
       ],
-      "score": 12.2,
+      "score": 23.2,
       "runnerUp": null
     },
     "990": {
@@ -2908,7 +3051,7 @@
         "correct",
         "opening"
       ],
-      "score": 12.2,
+      "score": 23.2,
       "runnerUp": null
     },
     "992": {
@@ -2922,16 +3065,6 @@
       "score": 19.43,
       "runnerUp": "book-53/3830"
     },
-    "993": {
-      "target": "circulation/4173",
-      "title": "고혈압",
-      "term": "고혈압",
-      "zones": [
-        "correct"
-      ],
-      "score": 11.2,
-      "runnerUp": null
-    },
     "995": {
       "target": "circulation/4173",
       "title": "고혈압",
@@ -2940,7 +3073,7 @@
         "correct",
         "opening"
       ],
-      "score": 12.2,
+      "score": 23.2,
       "runnerUp": null
     },
     "996": {
@@ -2951,7 +3084,7 @@
         "correct",
         "opening"
       ],
-      "score": 12.2,
+      "score": 23.2,
       "runnerUp": null
     },
     "998": {
@@ -2964,6 +3097,17 @@
       ],
       "score": 14.4,
       "runnerUp": null
+    },
+    "1001": {
+      "target": "book-59/4090",
+      "title": "신증후군",
+      "term": "신증후군",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.77,
+      "runnerUp": "book-63/4240"
     },
     "1005": {
       "target": "book-59/4090",
@@ -3004,9 +3148,10 @@
       "term": "신증후군",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.77,
+      "score": 23.77,
       "runnerUp": "book-63/4240"
     },
     "1009": {
@@ -3015,9 +3160,10 @@
       "term": "신증후군",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.77,
+      "score": 23.77,
       "runnerUp": "book-63/4240"
     },
     "1010": {
@@ -3081,9 +3227,10 @@
       "term": "신증후군",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.77,
+      "score": 23.77,
       "runnerUp": "book-63/4240"
     },
     "1018": {
@@ -3116,19 +3263,8 @@
         "correct",
         "opening"
       ],
-      "score": 12.27,
+      "score": 23.27,
       "runnerUp": null
-    },
-    "1022": {
-      "target": "book-59/4091",
-      "title": "요로감염",
-      "term": "요로감염",
-      "zones": [
-        "section",
-        "opening"
-      ],
-      "score": 18.77,
-      "runnerUp": "book-63/4229"
     },
     "1023": {
       "target": "book-59/4091",
@@ -3174,7 +3310,7 @@
         "opening",
         "stem"
       ],
-      "score": 20.77,
+      "score": 29.77,
       "runnerUp": "book-63/4229"
     },
     "1027": {
@@ -3228,9 +3364,10 @@
       "term": "요로감염",
       "zones": [
         "section",
+        "opening",
         "stem"
       ],
-      "score": 18.77,
+      "score": 19.77,
       "runnerUp": "book-63/4229"
     },
     "1035": {
@@ -3285,9 +3422,10 @@
       "title": "용혈성 빈혈",
       "term": "용혈성 빈혈",
       "zones": [
-        "correct"
+        "correct",
+        "opening"
       ],
-      "score": 11.33,
+      "score": 23.33,
       "runnerUp": null
     },
     "1057": {
@@ -3346,15 +3484,15 @@
       "runnerUp": null
     },
     "1062": {
-      "target": "book-59/4061",
-      "title": "저신장",
-      "term": "저신장",
+      "target": "book-59/4064",
+      "title": "성조숙증",
+      "term": "성조숙증",
       "zones": [
-        "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.7,
-      "runnerUp": null
+      "score": 22.77,
+      "runnerUp": "book-59/4061"
     },
     "1064": {
       "target": "book-59/4061",
@@ -3365,7 +3503,7 @@
         "correct",
         "opening"
       ],
-      "score": 19.7,
+      "score": 28.7,
       "runnerUp": null
     },
     "1065": {
@@ -3412,8 +3550,19 @@
         "opening",
         "stem"
       ],
-      "score": 20.7,
+      "score": 29.7,
       "runnerUp": null
+    },
+    "1075": {
+      "target": "book-59/4062",
+      "title": "갑상샘기능저하증",
+      "term": "갑상샘기능저하증",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 23.03,
+      "runnerUp": "book-54/3866"
     },
     "1077": {
       "target": "book-59/4062",
@@ -3455,7 +3604,7 @@
       "zones": [
         "correct"
       ],
-      "score": 15.7,
+      "score": 26.7,
       "runnerUp": "book-54/3902"
     },
     "1086": {
@@ -3465,7 +3614,7 @@
       "zones": [
         "correct"
       ],
-      "score": 15.7,
+      "score": 26.7,
       "runnerUp": "book-54/3902"
     },
     "1090": {
@@ -3474,9 +3623,10 @@
       "term": "성조숙증",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.77,
+      "score": 23.77,
       "runnerUp": null
     },
     "1091": {
@@ -3511,7 +3661,7 @@
         "correct",
         "opening"
       ],
-      "score": 19.77,
+      "score": 28.77,
       "runnerUp": null
     },
     "1095": {
@@ -3700,28 +3850,6 @@
       "term": "두통",
       "zones": [
         "section",
-        "stem"
-      ],
-      "score": 14.13,
-      "runnerUp": null
-    },
-    "1127": {
-      "target": "book-56/3930",
-      "title": "두통",
-      "term": "두통",
-      "zones": [
-        "section",
-        "stem"
-      ],
-      "score": 14.13,
-      "runnerUp": null
-    },
-    "1128": {
-      "target": "book-56/3930",
-      "title": "두통",
-      "term": "두통",
-      "zones": [
-        "section",
         "opening",
         "stem"
       ],
@@ -3731,6 +3859,18 @@
     "1129": {
       "target": "book-56/3930",
       "title": "두통",
+      "term": "편두통",
+      "zones": [
+        "opening",
+        "stem",
+        "diagnosis"
+      ],
+      "score": 19.2,
+      "runnerUp": null
+    },
+    "1130": {
+      "target": "book-56/3930",
+      "title": "두통",
       "term": "두통",
       "zones": [
         "section",
@@ -3740,15 +3880,15 @@
       "score": 15.13,
       "runnerUp": null
     },
-    "1130": {
-      "target": "book-56/3930",
-      "title": "두통",
-      "term": "두통",
+    "1131": {
+      "target": "book-56/3925",
+      "title": "뇌수막염",
+      "term": "meningitis",
       "zones": [
-        "section",
-        "stem"
+        "opening",
+        "diagnosis"
       ],
-      "score": 14.13,
+      "score": 18.67,
       "runnerUp": null
     },
     "1132": {
@@ -3768,9 +3908,10 @@
       "term": "수막염",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 14.2,
+      "score": 19.2,
       "runnerUp": null
     },
     "1135": {
@@ -3779,9 +3920,10 @@
       "term": "수막염",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 14.2,
+      "score": 19.2,
       "runnerUp": null
     },
     "1136": {
@@ -3860,7 +4002,7 @@
       "zones": [
         "correct"
       ],
-      "score": 11.27,
+      "score": 22.27,
       "runnerUp": null
     },
     "1229": {
@@ -4012,16 +4154,15 @@
       "runnerUp": "book-72/4494"
     },
     "1248": {
-      "target": "book-59/4097",
-      "title": "기관지 천식",
-      "term": "천식",
+      "target": "book-59/4096",
+      "title": "아토피 피부염",
+      "term": "아토피 피부염",
       "zones": [
-        "section",
-        "opening",
-        "stem"
+        "correct",
+        "opening"
       ],
-      "score": 19.63,
-      "runnerUp": "book-59/4096"
+      "score": 27.9,
+      "runnerUp": "book-59/4097"
     },
     "1249": {
       "target": "book-59/4097",
@@ -4051,9 +4192,10 @@
       "term": "천식",
       "zones": [
         "section",
+        "opening",
         "stem"
       ],
-      "score": 18.63,
+      "score": 19.63,
       "runnerUp": "book-72/4494"
     },
     "1252": {
@@ -4165,9 +4307,10 @@
       "term": "아토피 피부염",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.9,
+      "score": 23.9,
       "runnerUp": null
     },
     "1262": {
@@ -4179,7 +4322,7 @@
         "correct",
         "opening"
       ],
-      "score": 19.9,
+      "score": 28.9,
       "runnerUp": null
     },
     "1263": {
@@ -4264,15 +4407,27 @@
       "score": 19.9,
       "runnerUp": null
     },
+    "1272": {
+      "target": "book-64/4244",
+      "title": "아나필락시스",
+      "term": "아나필락시스",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 18.4,
+      "runnerUp": null
+    },
     "1273": {
       "target": "book-64/4244",
       "title": "아나필락시스",
       "term": "아나필락시스",
       "zones": [
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 12.4,
+      "score": 24.4,
       "runnerUp": null
     },
     "1283": {
@@ -4294,9 +4449,10 @@
       "zones": [
         "section",
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 15.27,
+      "score": 25.27,
       "runnerUp": null
     },
     "1291": {
@@ -4305,9 +4461,10 @@
       "term": "불안장애",
       "zones": [
         "section",
+        "opening",
         "stem"
       ],
-      "score": 14.27,
+      "score": 15.27,
       "runnerUp": null
     },
     "1292": {
@@ -4316,9 +4473,10 @@
       "term": "언어장애",
       "zones": [
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 12.27,
+      "score": 24.27,
       "runnerUp": null
     },
     "1299": {
@@ -4330,6 +4488,18 @@
         "stem"
       ],
       "score": 14.2,
+      "runnerUp": null
+    },
+    "1300": {
+      "target": "book-56/3963",
+      "title": "중이염",
+      "term": "중이염",
+      "zones": [
+        "section",
+        "opening",
+        "diagnosis"
+      ],
+      "score": 19.2,
       "runnerUp": null
     },
     "1301": {
@@ -4361,9 +4531,10 @@
       "term": "중이염",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 14.2,
+      "score": 19.2,
       "runnerUp": null
     },
     "1304": {
@@ -4387,7 +4558,7 @@
         "correct",
         "opening"
       ],
-      "score": 15.2,
+      "score": 24.2,
       "runnerUp": null
     },
     "316": {
@@ -4832,9 +5003,10 @@
       "term": "심폐소생술",
       "zones": [
         "section",
+        "opening",
         "stem"
       ],
-      "score": 18.83,
+      "score": 19.83,
       "runnerUp": null
     },
     "73": {
@@ -4878,7 +5050,7 @@
         "correct",
         "opening"
       ],
-      "score": 14.13,
+      "score": 25.13,
       "runnerUp": null
     },
     "137": {
@@ -4978,6 +5150,17 @@
       "zones": [
         "section",
         "stem"
+      ],
+      "score": 16.13,
+      "runnerUp": null
+    },
+    "149": {
+      "target": "book-67/4328",
+      "title": "쇼크",
+      "term": "쇼크",
+      "zones": [
+        "section",
+        "opening"
       ],
       "score": 16.13,
       "runnerUp": null
@@ -5169,7 +5352,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.63,
+      "score": 27.63,
       "runnerUp": null
     },
     "184": {
@@ -5179,7 +5362,7 @@
       "zones": [
         "correct"
       ],
-      "score": 16.17,
+      "score": 27.17,
       "runnerUp": null
     },
     "186": {
@@ -5189,7 +5372,18 @@
       "zones": [
         "correct"
       ],
-      "score": 16.17,
+      "score": 27.17,
+      "runnerUp": null
+    },
+    "187": {
+      "target": "book-56/3951",
+      "title": "환경적 손상",
+      "term": "열사병",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.7,
       "runnerUp": null
     },
     "188": {
@@ -5209,9 +5403,10 @@
       "term": "열사병",
       "zones": [
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 16.7,
+      "score": 28.7,
       "runnerUp": null
     },
     "190": {
@@ -5221,7 +5416,18 @@
       "zones": [
         "correct"
       ],
-      "score": 16.17,
+      "score": 27.17,
+      "runnerUp": null
+    },
+    "194": {
+      "target": "book-56/3951",
+      "title": "환경적 손상",
+      "term": "hypothermia",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 23.23,
       "runnerUp": null
     },
     "201": {
@@ -5231,7 +5437,7 @@
       "zones": [
         "correct"
       ],
-      "score": 13.13,
+      "score": 24.13,
       "runnerUp": null
     },
     "202": {
@@ -5350,7 +5556,7 @@
         "opening",
         "stem"
       ],
-      "score": 18.13,
+      "score": 27.13,
       "runnerUp": null
     },
     "213": {
@@ -5382,7 +5588,7 @@
       "zones": [
         "correct"
       ],
-      "score": 13.27,
+      "score": 24.27,
       "runnerUp": null
     },
     "316": {
@@ -5392,7 +5598,7 @@
       "zones": [
         "correct"
       ],
-      "score": 13.27,
+      "score": 24.27,
       "runnerUp": null
     },
     "320": {
@@ -5402,7 +5608,7 @@
       "zones": [
         "correct"
       ],
-      "score": 13.6,
+      "score": 24.6,
       "runnerUp": null
     },
     "323": {
@@ -5413,7 +5619,18 @@
         "correct",
         "opening"
       ],
-      "score": 14.27,
+      "score": 25.27,
+      "runnerUp": null
+    },
+    "334": {
+      "target": "circulation/4213",
+      "title": "급성 관상동맥 증후군",
+      "term": "급성 관상동맥 증후군",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 20.6,
       "runnerUp": null
     },
     "348": {
@@ -5435,7 +5652,7 @@
         "correct",
         "opening"
       ],
-      "score": 14.13,
+      "score": 25.13,
       "runnerUp": null
     },
     "354-4": {
@@ -5446,7 +5663,7 @@
         "correct",
         "opening"
       ],
-      "score": 14.27,
+      "score": 25.27,
       "runnerUp": null
     },
     "388": {
@@ -5457,7 +5674,7 @@
         "correct",
         "opening"
       ],
-      "score": 14.13,
+      "score": 25.13,
       "runnerUp": null
     },
     "402": {
@@ -5467,7 +5684,7 @@
       "zones": [
         "correct"
       ],
-      "score": 13.13,
+      "score": 24.13,
       "runnerUp": null
     },
     "406": {
@@ -5477,7 +5694,7 @@
       "zones": [
         "correct"
       ],
-      "score": 13.27,
+      "score": 24.27,
       "runnerUp": null
     },
     "416": {
@@ -5486,9 +5703,10 @@
       "term": "장폐색",
       "zones": [
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 14.2,
+      "score": 26.2,
       "runnerUp": null
     },
     "417": {
@@ -5498,7 +5716,7 @@
       "zones": [
         "correct"
       ],
-      "score": 13.33,
+      "score": 24.33,
       "runnerUp": null
     },
     "421": {
@@ -5509,7 +5727,7 @@
         "correct",
         "opening"
       ],
-      "score": 14.33,
+      "score": 25.33,
       "runnerUp": null
     },
     "424": {
@@ -5518,9 +5736,21 @@
       "term": "장폐색",
       "zones": [
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 14.2,
+      "score": 26.2,
+      "runnerUp": null
+    },
+    "432": {
+      "target": "book-61/4161",
+      "title": "말로리-바이스 증후군",
+      "term": "말로리-바이스 증후군",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 20.6,
       "runnerUp": null
     },
     "433": {
@@ -5543,7 +5773,7 @@
         "opening",
         "stem"
       ],
-      "score": 15.13,
+      "score": 26.13,
       "runnerUp": null
     },
     "442": {
@@ -5555,7 +5785,7 @@
         "opening",
         "stem"
       ],
-      "score": 15.13,
+      "score": 26.13,
       "runnerUp": null
     },
     "455": {
@@ -5565,7 +5795,7 @@
       "zones": [
         "correct"
       ],
-      "score": 14.47,
+      "score": 25.47,
       "runnerUp": null
     },
     "470": {
@@ -5575,7 +5805,7 @@
       "zones": [
         "correct"
       ],
-      "score": 14.47,
+      "score": 25.47,
       "runnerUp": null
     },
     "471": {
@@ -5586,7 +5816,7 @@
         "correct",
         "opening"
       ],
-      "score": 15.2,
+      "score": 26.2,
       "runnerUp": null
     },
     "479": {
@@ -5595,9 +5825,21 @@
       "term": "지주막하출혈",
       "zones": [
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 14.4,
+      "score": 26.4,
+      "runnerUp": null
+    },
+    "481": {
+      "target": "book-54/3882",
+      "title": "항이뇨호르몬 질환",
+      "term": "SIADH",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 20.33,
       "runnerUp": null
     },
     "495": {
@@ -5608,7 +5850,7 @@
         "correct",
         "opening"
       ],
-      "score": 14.27,
+      "score": 25.27,
       "runnerUp": null
     },
     "496": {
@@ -5618,7 +5860,7 @@
       "zones": [
         "correct"
       ],
-      "score": 13.27,
+      "score": 24.27,
       "runnerUp": null
     },
     "499": {
@@ -5629,7 +5871,62 @@
         "correct",
         "opening"
       ],
-      "score": 15.07,
+      "score": 26.07,
+      "runnerUp": null
+    },
+    "506": {
+      "target": "book-58/4041",
+      "title": "임신과 고혈압",
+      "term": "자간증",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 20.2,
+      "runnerUp": null
+    },
+    "509": {
+      "target": "book-58/4041",
+      "title": "임신과 고혈압",
+      "term": "자간증",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 20.2,
+      "runnerUp": null
+    },
+    "511": {
+      "target": "book-58/4049",
+      "title": "자궁외 임신",
+      "term": "자궁외 임신",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 20.33,
+      "runnerUp": null
+    },
+    "528": {
+      "target": "book-56/3970",
+      "title": "급성 외상성 견관절 탈구",
+      "term": "견관절탈구",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 20.33,
+      "runnerUp": null
+    },
+    "533": {
+      "target": "book-56/3976",
+      "title": "수근관 증후군",
+      "term": "수근관 증후군",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 20.4,
       "runnerUp": null
     },
     "538": {
@@ -5640,7 +5937,7 @@
         "correct",
         "opening"
       ],
-      "score": 14.13,
+      "score": 25.13,
       "runnerUp": null
     },
     "590": {
@@ -5651,7 +5948,7 @@
         "correct",
         "opening"
       ],
-      "score": 15.13,
+      "score": 26.13,
       "runnerUp": null
     },
     "170": {
@@ -5668,7 +5965,7 @@
       "zones": [
         "correct"
       ],
-      "score": 15.7,
+      "score": 26.7,
       "runnerUp": null
     },
     "25": {
@@ -5689,7 +5986,7 @@
       "zones": [
         "correct"
       ],
-      "score": 13.47,
+      "score": 24.47,
       "runnerUp": null
     },
     "27": {
@@ -5754,9 +6051,10 @@
       "term": "월경통",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.7,
+      "score": 23.7,
       "runnerUp": null
     },
     "54": {
@@ -5868,7 +6166,7 @@
         "opening",
         "stem"
       ],
-      "score": 20.7,
+      "score": 29.7,
       "runnerUp": null
     },
     "64": {
@@ -6072,9 +6370,10 @@
       "zones": [
         "section",
         "opening",
-        "stem"
+        "stem",
+        "diagnosis"
       ],
-      "score": 19.77,
+      "score": 24.77,
       "runnerUp": null
     },
     "85": {
@@ -6183,9 +6482,10 @@
       "term": "자궁내막증",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.83,
+      "score": 23.83,
       "runnerUp": null
     },
     "101": {
@@ -6198,6 +6498,17 @@
         "stem"
       ],
       "score": 19.83,
+      "runnerUp": null
+    },
+    "102": {
+      "target": "book-57/4005",
+      "title": "골반염",
+      "term": "골반염",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.7,
       "runnerUp": null
     },
     "103": {
@@ -6217,9 +6528,10 @@
       "term": "자궁내막증",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.83,
+      "score": 23.83,
       "runnerUp": null
     },
     "105": {
@@ -6243,7 +6555,7 @@
         "opening",
         "stem"
       ],
-      "score": 20.83,
+      "score": 29.83,
       "runnerUp": null
     },
     "107": {
@@ -6255,7 +6567,7 @@
         "correct",
         "opening"
       ],
-      "score": 19.83,
+      "score": 28.83,
       "runnerUp": null
     },
     "108": {
@@ -6266,7 +6578,7 @@
         "section",
         "correct"
       ],
-      "score": 18.83,
+      "score": 27.83,
       "runnerUp": null
     },
     "109": {
@@ -6320,9 +6632,10 @@
       "zones": [
         "section",
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 19.83,
+      "score": 29.83,
       "runnerUp": null
     },
     "116": {
@@ -6336,6 +6649,17 @@
       "score": 18.83,
       "runnerUp": null
     },
+    "117": {
+      "target": "book-54/3897",
+      "title": "골다공증",
+      "term": "골다공증",
+      "zones": [
+        "correct",
+        "opening"
+      ],
+      "score": 25.27,
+      "runnerUp": null
+    },
     "121": {
       "target": "book-57/4025",
       "title": "자궁내막증",
@@ -6344,7 +6668,7 @@
         "section",
         "correct"
       ],
-      "score": 18.83,
+      "score": 27.83,
       "runnerUp": null
     },
     "124": {
@@ -6378,28 +6702,39 @@
         "correct",
         "opening"
       ],
-      "score": 19.9,
+      "score": 28.9,
       "runnerUp": null
     },
-    "129": {
-      "target": "book-57/4019",
-      "title": "임신융모질환",
-      "term": "hydatidiform mole",
-      "zones": [
-        "correct"
-      ],
-      "score": 16.57,
-      "runnerUp": null
-    },
-    "130": {
+    "128": {
       "target": "book-57/4027",
       "title": "자궁샘근육증",
       "term": "자궁선근증",
       "zones": [
-        "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 16.83,
+      "score": 22.83,
+      "runnerUp": null
+    },
+    "129": {
+      "target": "book-57/4027",
+      "title": "자궁샘근육증",
+      "term": "adenomyosis",
+      "zones": [
+        "correct"
+      ],
+      "score": 27.23,
+      "runnerUp": null
+    },
+    "134": {
+      "target": "book-57/4025",
+      "title": "자궁내막증",
+      "term": "자궁내막증",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.83,
       "runnerUp": null
     },
     "136": {
@@ -6416,12 +6751,11 @@
     "138": {
       "target": "book-57/4027",
       "title": "자궁샘근육증",
-      "term": "자궁샘근육증",
+      "term": "adenomyosis",
       "zones": [
-        "section",
-        "opening"
+        "correct"
       ],
-      "score": 18.9,
+      "score": 27.23,
       "runnerUp": null
     },
     "139": {
@@ -6441,9 +6775,10 @@
       "term": "세균질증",
       "zones": [
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 16.77,
+      "score": 28.77,
       "runnerUp": null
     },
     "227": {
@@ -6593,15 +6928,14 @@
       "runnerUp": null
     },
     "241": {
-      "target": "book-57/4015",
-      "title": "성폭행",
-      "term": "성폭행",
+      "target": "book-57/4020",
+      "title": "자궁경부암",
+      "term": "자궁경부암",
       "zones": [
-        "section",
-        "opening"
+        "correct"
       ],
-      "score": 18.7,
-      "runnerUp": "book-57/4020"
+      "score": 26.83,
+      "runnerUp": "book-57/4015"
     },
     "242": {
       "target": "book-57/4015",
@@ -6633,7 +6967,7 @@
         "correct",
         "opening"
       ],
-      "score": 14.13,
+      "score": 25.13,
       "runnerUp": null
     },
     "245": {
@@ -6659,16 +6993,15 @@
       "runnerUp": null
     },
     "247": {
-      "target": "book-57/4015",
-      "title": "성폭행",
-      "term": "성폭행",
+      "target": "book-53/3832",
+      "title": "파상풍",
+      "term": "파상풍",
       "zones": [
-        "section",
-        "opening",
-        "stem"
+        "correct",
+        "opening"
       ],
-      "score": 19.7,
-      "runnerUp": "book-53/3832"
+      "score": 25.2,
+      "runnerUp": "book-57/4015"
     },
     "307": {
       "target": "book-57/4011",
@@ -6731,9 +7064,10 @@
       "term": "자궁경부암",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.83,
+      "score": 23.83,
       "runnerUp": null
     },
     "375": {
@@ -6742,9 +7076,10 @@
       "term": "자궁경부암",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.83,
+      "score": 23.83,
       "runnerUp": null
     },
     "376": {
@@ -6873,15 +7208,14 @@
       "runnerUp": null
     },
     "433": {
-      "target": "book-57/4021",
-      "title": "자궁내막암",
-      "term": "자궁내막암",
+      "target": "circulation/4173",
+      "title": "고혈압",
+      "term": "고혈압",
       "zones": [
-        "section",
-        "stem"
+        "correct"
       ],
-      "score": 18.83,
-      "runnerUp": "circulation/4173"
+      "score": 24.2,
+      "runnerUp": "book-57/4021"
     },
     "434": {
       "target": "book-57/4021",
@@ -6891,7 +7225,7 @@
         "section",
         "correct"
       ],
-      "score": 18.83,
+      "score": 27.83,
       "runnerUp": null
     },
     "435": {
@@ -7200,9 +7534,10 @@
       "term": "무월경",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.7,
+      "score": 23.7,
       "runnerUp": null
     },
     "489": {
@@ -7299,15 +7634,14 @@
       "runnerUp": null
     },
     "500": {
-      "target": "book-57/4000",
-      "title": "무월경 총론",
-      "term": "무월경",
+      "target": "book-69/4416",
+      "title": "항정신병 약물",
+      "term": "항정신병 약물",
       "zones": [
-        "section",
-        "stem"
+        "correct"
       ],
-      "score": 18.7,
-      "runnerUp": "book-69/4416"
+      "score": 24.4,
+      "runnerUp": "book-57/4000"
     },
     "501": {
       "target": "book-57/4000",
@@ -7326,9 +7660,10 @@
       "term": "무월경",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.7,
+      "score": 23.7,
       "runnerUp": null
     },
     "503": {
@@ -7349,9 +7684,10 @@
       "zones": [
         "section",
         "opening",
-        "stem"
+        "stem",
+        "diagnosis"
       ],
-      "score": 19.7,
+      "score": 24.7,
       "runnerUp": null
     },
     "505": {
@@ -7360,9 +7696,10 @@
       "term": "무월경",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.7,
+      "score": 23.7,
       "runnerUp": null
     },
     "506": {
@@ -7371,9 +7708,10 @@
       "term": "무월경",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.7,
+      "score": 23.7,
       "runnerUp": null
     },
     "507": {
@@ -7382,22 +7720,21 @@
       "term": "무월경",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.7,
+      "score": 23.7,
       "runnerUp": null
     },
     "508": {
-      "target": "book-57/4000",
-      "title": "무월경 총론",
-      "term": "무월경",
+      "target": "book-58/4035",
+      "title": "산욕기 질환",
+      "term": "산욕기",
       "zones": [
-        "section",
-        "opening",
-        "stem"
+        "correct"
       ],
-      "score": 19.7,
-      "runnerUp": null
+      "score": 24.2,
+      "runnerUp": "book-57/4000"
     },
     "509": {
       "target": "book-57/4000",
@@ -7412,16 +7749,14 @@
       "runnerUp": null
     },
     "510": {
-      "target": "book-57/4000",
-      "title": "무월경 총론",
-      "term": "무월경",
+      "target": "book-57/3999",
+      "title": "다낭성 난소 증후군",
+      "term": "다낭성 난소 증후군",
       "zones": [
-        "section",
-        "opening",
-        "stem"
+        "correct"
       ],
-      "score": 19.7,
-      "runnerUp": "book-57/3999"
+      "score": 27.03,
+      "runnerUp": "book-57/4000"
     },
     "511": {
       "target": "book-57/4000",
@@ -7469,15 +7804,14 @@
       "runnerUp": null
     },
     "518": {
-      "target": "book-57/4000",
-      "title": "무월경 총론",
-      "term": "무월경",
+      "target": "book-59/4065",
+      "title": "생식샘 저하증",
+      "term": "생식샘 저하증",
       "zones": [
-        "section",
-        "stem"
+        "correct"
       ],
-      "score": 18.7,
-      "runnerUp": "book-59/4065"
+      "score": 21.4,
+      "runnerUp": "book-57/4000"
     },
     "519": {
       "target": "book-57/4000",
@@ -7488,17 +7822,6 @@
         "opening"
       ],
       "score": 18.7,
-      "runnerUp": null
-    },
-    "521": {
-      "target": "book-57/4028",
-      "title": "폐경",
-      "term": "폐경",
-      "zones": [
-        "correct",
-        "opening"
-      ],
-      "score": 16.63,
       "runnerUp": null
     },
     "522": {
@@ -7601,6 +7924,17 @@
       "score": 18.7,
       "runnerUp": null
     },
+    "559": {
+      "target": "book-57/3999",
+      "title": "다낭성 난소 증후군",
+      "term": "PCOS",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.77,
+      "runnerUp": null
+    },
     "562": {
       "target": "book-57/4008",
       "title": "보조생식술",
@@ -7609,7 +7943,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.77,
+      "score": 27.77,
       "runnerUp": null
     },
     "571": {
@@ -7620,7 +7954,18 @@
         "correct",
         "opening"
       ],
-      "score": 16.77,
+      "score": 27.77,
+      "runnerUp": null
+    },
+    "572": {
+      "target": "book-57/4008",
+      "title": "보조생식술",
+      "term": "체외수정",
+      "zones": [
+        "correct",
+        "opening"
+      ],
+      "score": 27.77,
       "runnerUp": null
     },
     "579": {
@@ -7630,7 +7975,7 @@
       "zones": [
         "correct"
       ],
-      "score": 15.77,
+      "score": 26.77,
       "runnerUp": null
     },
     "587": {
@@ -7791,6 +8136,16 @@
       "score": 18.63,
       "runnerUp": null
     },
+    "603": {
+      "target": "book-58/4037",
+      "title": "산전 진단",
+      "term": "융모막융모생검",
+      "zones": [
+        "correct"
+      ],
+      "score": 24.47,
+      "runnerUp": null
+    },
     "605": {
       "target": "book-57/3997",
       "title": "피임",
@@ -7800,6 +8155,28 @@
         "stem"
       ],
       "score": 18.63,
+      "runnerUp": null
+    },
+    "617": {
+      "target": "book-57/4000",
+      "title": "무월경 총론",
+      "term": "무월경",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.7,
+      "runnerUp": null
+    },
+    "618": {
+      "target": "book-57/4000",
+      "title": "무월경 총론",
+      "term": "무월경",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.7,
       "runnerUp": null
     },
     "624": {
@@ -7846,7 +8223,7 @@
         "correct",
         "opening"
       ],
-      "score": 17.03,
+      "score": 28.03,
       "runnerUp": null
     },
     "628": {
@@ -7901,18 +8278,18 @@
         "correct",
         "opening"
       ],
-      "score": 16.83,
+      "score": 27.83,
       "runnerUp": null
     },
     "633": {
       "target": "book-57/3999",
       "title": "다낭성 난소 증후군",
-      "term": "다낭성 난소 증후군",
+      "term": "polycystic ovary",
       "zones": [
-        "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 19.03,
+      "score": 23.5,
       "runnerUp": null
     },
     "634": {
@@ -7934,7 +8311,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.83,
+      "score": 27.83,
       "runnerUp": null
     },
     "641": {
@@ -8109,15 +8486,14 @@
       "runnerUp": null
     },
     "668": {
-      "target": "book-57/4028",
-      "title": "폐경",
-      "term": "폐경",
+      "target": "circulation/4173",
+      "title": "고혈압",
+      "term": "고혈압",
       "zones": [
-        "section",
-        "stem"
+        "correct"
       ],
-      "score": 18.63,
-      "runnerUp": "circulation/4173"
+      "score": 24.2,
+      "runnerUp": "book-57/4028"
     },
     "669": {
       "target": "book-57/4028",
@@ -8239,8 +8615,30 @@
         "correct",
         "opening"
       ],
-      "score": 16.7,
+      "score": 27.7,
       "runnerUp": null
+    },
+    "700": {
+      "target": "book-57/4009",
+      "title": "요실금",
+      "term": "요실금",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.7,
+      "runnerUp": null
+    },
+    "708": {
+      "target": "book-63/4229",
+      "title": "요로감염",
+      "term": "요로감염",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 20.27,
+      "runnerUp": "book-59/4091"
     },
     "709": {
       "target": "book-57/4009",
@@ -8248,9 +8646,10 @@
       "term": "요실금",
       "zones": [
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 16.7,
+      "score": 28.7,
       "runnerUp": null
     },
     "711": {
@@ -8261,7 +8660,30 @@
         "correct",
         "opening"
       ],
-      "score": 16.7,
+      "score": 27.7,
+      "runnerUp": null
+    },
+    "712": {
+      "target": "book-57/4009",
+      "title": "요실금",
+      "term": "요실금",
+      "zones": [
+        "opening",
+        "stem",
+        "diagnosis"
+      ],
+      "score": 23.7,
+      "runnerUp": null
+    },
+    "715": {
+      "target": "book-57/4009",
+      "title": "요실금",
+      "term": "요실금",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.7,
       "runnerUp": null
     },
     "724": {
@@ -8278,6 +8700,31 @@
     "37": {
       "target": "book-57/4028",
       "title": "폐경",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "35": {
+      "target": "book-57/4013",
+      "title": "비정상 자궁출혈",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "39": {
+      "target": "book-57/4013",
+      "title": "비정상 자궁출혈",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "130": {
+      "target": "book-57/4027",
+      "title": "자궁샘근육증",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "285": {
+      "target": "book-57/4014",
+      "title": "상피성 난소암",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "741": {
+      "target": "book-57/4020",
+      "title": "자궁경부암",
       "review": "Reviewed question focus rather than incidental disease or broad source section."
     }
   },
@@ -8307,18 +8754,29 @@
     "68": {
       "target": "book-58/4036",
       "title": "산전 관리",
-      "term": "산전 관리",
+      "term": "산전관리",
       "zones": [
         "section",
         "opening"
       ],
       "score": 18.77,
+      "runnerUp": null
+    },
+    "78": {
+      "target": "book-58/4037",
+      "title": "산전 진단",
+      "term": "목덜미투명대",
+      "zones": [
+        "correct",
+        "opening"
+      ],
+      "score": 27.9,
       "runnerUp": null
     },
     "96": {
       "target": "book-58/4037",
       "title": "산전 진단",
-      "term": "산전 진단",
+      "term": "산전진단",
       "zones": [
         "section",
         "opening"
@@ -8326,10 +8784,21 @@
       "score": 18.77,
       "runnerUp": null
     },
+    "97": {
+      "target": "book-58/4037",
+      "title": "산전 진단",
+      "term": "융모막융모생검",
+      "zones": [
+        "correct",
+        "opening"
+      ],
+      "score": 27.97,
+      "runnerUp": null
+    },
     "107": {
       "target": "book-58/4037",
       "title": "산전 진단",
-      "term": "산전 진단",
+      "term": "산전진단",
       "zones": [
         "section",
         "opening",
@@ -8341,7 +8810,7 @@
     "109": {
       "target": "book-58/4037",
       "title": "산전 진단",
-      "term": "산전 진단",
+      "term": "산전진단",
       "zones": [
         "section",
         "stem"
@@ -8356,18 +8825,40 @@
       "zones": [
         "correct"
       ],
-      "score": 16.7,
+      "score": 27.7,
       "runnerUp": null
     },
-    "164": {
-      "target": "book-58/4030",
-      "title": "정상 분만진통",
-      "term": "정상 분만",
+    "131": {
+      "target": "book-58/4042",
+      "title": "분만 전 태아안녕평가",
+      "term": "비수축검사",
       "zones": [
-        "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.77,
+      "score": 22.83,
+      "runnerUp": null
+    },
+    "133": {
+      "target": "book-58/4039",
+      "title": "양수, 태반, 탯줄 이상",
+      "term": "양수과다증",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.83,
+      "runnerUp": null
+    },
+    "161": {
+      "target": "book-58/4054",
+      "title": "태아성장지연",
+      "term": "태아성장지연",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.9,
       "runnerUp": null
     },
     "166": {
@@ -8414,6 +8905,17 @@
       "score": 18.77,
       "runnerUp": null
     },
+    "175": {
+      "target": "book-58/4033",
+      "title": "분만 전 출혈",
+      "term": "태반조기박리",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.9,
+      "runnerUp": null
+    },
     "179": {
       "target": "book-58/4030",
       "title": "정상 분만진통",
@@ -8458,6 +8960,28 @@
       "score": 18.63,
       "runnerUp": null
     },
+    "213": {
+      "target": "book-58/4052",
+      "title": "조기 진통",
+      "term": "조기 진통",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.77,
+      "runnerUp": null
+    },
+    "215": {
+      "target": "book-58/4052",
+      "title": "조기 진통",
+      "term": "조기 진통",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.77,
+      "runnerUp": null
+    },
     "216": {
       "target": "book-58/4052",
       "title": "조기 진통",
@@ -8476,7 +9000,7 @@
       "zones": [
         "correct"
       ],
-      "score": 13.2,
+      "score": 24.2,
       "runnerUp": null
     },
     "238": {
@@ -8488,6 +9012,38 @@
         "stem"
       ],
       "score": 13.77,
+      "runnerUp": null
+    },
+    "240": {
+      "target": "book-58/4039",
+      "title": "양수, 태반, 탯줄 이상",
+      "term": "양수과소증",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.83,
+      "runnerUp": null
+    },
+    "241": {
+      "target": "book-58/4039",
+      "title": "양수, 태반, 탯줄 이상",
+      "term": "양수과소증",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.83,
+      "runnerUp": null
+    },
+    "243": {
+      "target": "book-59/4066",
+      "title": "당뇨병",
+      "term": "당뇨병",
+      "zones": [
+        "correct"
+      ],
+      "score": 21.2,
       "runnerUp": null
     },
     "248": {
@@ -8558,6 +9114,50 @@
       "score": 18.77,
       "runnerUp": null
     },
+    "256": {
+      "target": "book-58/4039",
+      "title": "양수, 태반, 탯줄 이상",
+      "term": "양수과소증",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.83,
+      "runnerUp": null
+    },
+    "257": {
+      "target": "book-58/4039",
+      "title": "양수, 태반, 탯줄 이상",
+      "term": "양수과소증",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.83,
+      "runnerUp": null
+    },
+    "258": {
+      "target": "book-58/4039",
+      "title": "양수, 태반, 탯줄 이상",
+      "term": "양수과소증",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.83,
+      "runnerUp": null
+    },
+    "268": {
+      "target": "book-58/4041",
+      "title": "임신과 고혈압",
+      "term": "전자간증",
+      "zones": [
+        "correct",
+        "opening"
+      ],
+      "score": 27.77,
+      "runnerUp": null
+    },
     "269": {
       "target": "book-58/4049",
       "title": "자궁외 임신",
@@ -8575,9 +9175,10 @@
       "term": "자궁외 임신",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.83,
+      "score": 23.83,
       "runnerUp": null
     },
     "271": {
@@ -8644,7 +9245,7 @@
         "correct",
         "opening"
       ],
-      "score": 19.83,
+      "score": 28.83,
       "runnerUp": null
     },
     "278": {
@@ -8665,9 +9266,10 @@
       "zones": [
         "section",
         "opening",
-        "stem"
+        "stem",
+        "diagnosis"
       ],
-      "score": 19.83,
+      "score": 24.83,
       "runnerUp": null
     },
     "280": {
@@ -8791,7 +9393,7 @@
         "correct",
         "opening"
       ],
-      "score": 19.63,
+      "score": 28.63,
       "runnerUp": null
     },
     "293": {
@@ -8827,7 +9429,7 @@
         "correct",
         "opening"
       ],
-      "score": 19.63,
+      "score": 28.63,
       "runnerUp": null
     },
     "296": {
@@ -8839,7 +9441,7 @@
         "correct",
         "opening"
       ],
-      "score": 19.63,
+      "score": 28.63,
       "runnerUp": null
     },
     "297": {
@@ -8861,7 +9463,7 @@
         "section",
         "correct"
       ],
-      "score": 18.63,
+      "score": 27.63,
       "runnerUp": null
     },
     "300": {
@@ -8873,7 +9475,7 @@
         "correct",
         "opening"
       ],
-      "score": 19.63,
+      "score": 28.63,
       "runnerUp": null
     },
     "301": {
@@ -8918,7 +9520,7 @@
         "correct",
         "opening"
       ],
-      "score": 19.63,
+      "score": 28.63,
       "runnerUp": null
     },
     "305": {
@@ -8941,7 +9543,7 @@
         "correct",
         "opening"
       ],
-      "score": 19.63,
+      "score": 28.63,
       "runnerUp": null
     },
     "309": {
@@ -8968,15 +9570,15 @@
       "runnerUp": null
     },
     "315": {
-      "target": "circulation/4173",
-      "title": "고혈압",
-      "term": "고혈압",
+      "target": "book-58/4041",
+      "title": "임신과 고혈압",
+      "term": "자간증",
       "zones": [
-        "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 16.2,
-      "runnerUp": null
+      "score": 22.7,
+      "runnerUp": "circulation/4173"
     },
     "316": {
       "target": "circulation/4173",
@@ -9014,47 +9616,47 @@
       "runnerUp": null
     },
     "323": {
-      "target": "circulation/4173",
-      "title": "고혈압",
-      "term": "고혈압",
+      "target": "book-58/4041",
+      "title": "임신과 고혈압",
+      "term": "전자간증",
       "zones": [
-        "section",
+        "correct",
         "opening"
       ],
-      "score": 16.2,
-      "runnerUp": null
+      "score": 27.77,
+      "runnerUp": "circulation/4173"
     },
     "324": {
-      "target": "circulation/4173",
-      "title": "고혈압",
-      "term": "고혈압",
+      "target": "book-58/4041",
+      "title": "임신과 고혈압",
+      "term": "전자간증",
       "zones": [
-        "section",
+        "correct",
         "opening"
       ],
-      "score": 16.2,
-      "runnerUp": null
+      "score": 27.77,
+      "runnerUp": "circulation/4173"
     },
     "325": {
-      "target": "circulation/4173",
-      "title": "고혈압",
-      "term": "고혈압",
+      "target": "book-58/4041",
+      "title": "임신과 고혈압",
+      "term": "전자간증",
       "zones": [
-        "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 16.2,
-      "runnerUp": null
+      "score": 22.77,
+      "runnerUp": "circulation/4173"
     },
-    "326": {
-      "target": "circulation/4173",
-      "title": "고혈압",
-      "term": "고혈압",
+    "329": {
+      "target": "book-58/4041",
+      "title": "임신과 고혈압",
+      "term": "자간증",
       "zones": [
-        "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 16.2,
+      "score": 22.7,
       "runnerUp": null
     },
     "330": {
@@ -9069,27 +9671,15 @@
       "runnerUp": null
     },
     "331": {
-      "target": "circulation/4173",
-      "title": "고혈압",
-      "term": "고혈압",
+      "target": "book-58/4041",
+      "title": "임신과 고혈압",
+      "term": "전자간증",
       "zones": [
-        "section",
-        "opening"
-      ],
-      "score": 16.2,
-      "runnerUp": null
-    },
-    "333": {
-      "target": "circulation/4173",
-      "title": "고혈압",
-      "term": "고혈압",
-      "zones": [
-        "section",
         "opening",
-        "stem"
+        "diagnosis"
       ],
-      "score": 17.2,
-      "runnerUp": null
+      "score": 22.77,
+      "runnerUp": "circulation/4173"
     },
     "335": {
       "target": "circulation/4173",
@@ -9124,15 +9714,37 @@
       "score": 16.2,
       "runnerUp": null
     },
-    "341": {
-      "target": "circulation/4173",
-      "title": "고혈압",
-      "term": "고혈압",
+    "339": {
+      "target": "book-58/4041",
+      "title": "임신과 고혈압",
+      "term": "전자간증",
       "zones": [
-        "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 16.2,
+      "score": 22.77,
+      "runnerUp": null
+    },
+    "341": {
+      "target": "book-58/4041",
+      "title": "임신과 고혈압",
+      "term": "전자간증",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.77,
+      "runnerUp": "circulation/4173"
+    },
+    "343": {
+      "target": "book-58/4033",
+      "title": "분만 전 출혈",
+      "term": "전치태반",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.77,
       "runnerUp": null
     },
     "344": {
@@ -9142,7 +9754,29 @@
       "zones": [
         "correct"
       ],
-      "score": 16.7,
+      "score": 27.7,
+      "runnerUp": null
+    },
+    "346": {
+      "target": "book-58/4033",
+      "title": "분만 전 출혈",
+      "term": "전치태반",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.77,
+      "runnerUp": null
+    },
+    "354": {
+      "target": "book-58/4033",
+      "title": "분만 전 출혈",
+      "term": "태반조기박리",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.9,
       "runnerUp": null
     },
     "356": {
@@ -9153,7 +9787,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.9,
+      "score": 27.9,
       "runnerUp": null
     },
     "358": {
@@ -9163,7 +9797,7 @@
       "zones": [
         "correct"
       ],
-      "score": 15.9,
+      "score": 26.9,
       "runnerUp": null
     },
     "360": {
@@ -9173,7 +9807,7 @@
       "zones": [
         "correct"
       ],
-      "score": 15.9,
+      "score": 26.9,
       "runnerUp": null
     },
     "361": {
@@ -9184,7 +9818,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.9,
+      "score": 27.9,
       "runnerUp": null
     },
     "362": {
@@ -9194,7 +9828,106 @@
       "zones": [
         "correct"
       ],
-      "score": 15.9,
+      "score": 26.9,
+      "runnerUp": null
+    },
+    "363": {
+      "target": "book-58/4033",
+      "title": "분만 전 출혈",
+      "term": "태반조기박리",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.9,
+      "runnerUp": null
+    },
+    "388": {
+      "target": "book-58/4035",
+      "title": "산욕기 질환",
+      "term": "산욕기",
+      "zones": [
+        "opening",
+        "stem"
+      ],
+      "score": 13.7,
+      "runnerUp": null
+    },
+    "391": {
+      "target": "book-58/4035",
+      "title": "산욕기 질환",
+      "term": "산욕기",
+      "zones": [
+        "section",
+        "opening"
+      ],
+      "score": 18.7,
+      "runnerUp": null
+    },
+    "394": {
+      "target": "book-58/4035",
+      "title": "산욕기 질환",
+      "term": "산욕기",
+      "zones": [
+        "section",
+        "opening"
+      ],
+      "score": 18.7,
+      "runnerUp": null
+    },
+    "395": {
+      "target": "book-58/4035",
+      "title": "산욕기 질환",
+      "term": "유방울혈",
+      "zones": [
+        "correct",
+        "opening",
+        "diagnosis"
+      ],
+      "score": 28.77,
+      "runnerUp": null
+    },
+    "396": {
+      "target": "book-58/4035",
+      "title": "산욕기 질환",
+      "term": "산욕기",
+      "zones": [
+        "section",
+        "opening"
+      ],
+      "score": 18.7,
+      "runnerUp": null
+    },
+    "408": {
+      "target": "book-55/3913",
+      "title": "항인지질증후군",
+      "term": "항인지질증후군",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 20.47,
+      "runnerUp": null
+    },
+    "420": {
+      "target": "book-58/4041",
+      "title": "임신과 고혈압",
+      "term": "전자간증",
+      "zones": [
+        "correct"
+      ],
+      "score": 26.77,
+      "runnerUp": null
+    },
+    "452": {
+      "target": "book-63/4230",
+      "title": "무증상 세균뇨",
+      "term": "무증상 세균뇨",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 20.4,
       "runnerUp": null
     },
     "474": {
@@ -9205,7 +9938,7 @@
         "correct",
         "opening"
       ],
-      "score": 14.27,
+      "score": 25.27,
       "runnerUp": null
     },
     "475": {
@@ -9214,20 +9947,21 @@
       "term": "포상기태",
       "zones": [
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 14.27,
+      "score": 26.27,
       "runnerUp": null
     },
     "478": {
       "target": "book-57/4019",
       "title": "임신융모질환",
-      "term": "임신융모질환",
+      "term": "포상기태",
       "zones": [
-        "section",
+        "correct",
         "opening"
       ],
-      "score": 16.4,
+      "score": 25.27,
       "runnerUp": null
     },
     "479": {
@@ -9236,10 +9970,16 @@
       "term": "포상기태",
       "zones": [
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 14.27,
+      "score": 26.27,
       "runnerUp": null
+    },
+    "326": {
+      "target": "book-58/4041",
+      "title": "임신과 고혈압",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
     }
   },
   "su": {
@@ -9373,7 +10113,7 @@
       "zones": [
         "correct"
       ],
-      "score": 13.33,
+      "score": 24.33,
       "runnerUp": "book-59/4073"
     },
     "85": {
@@ -9450,7 +10190,7 @@
       "zones": [
         "correct"
       ],
-      "score": 13.2,
+      "score": 24.2,
       "runnerUp": null
     },
     "112": {
@@ -9460,7 +10200,7 @@
       "zones": [
         "correct"
       ],
-      "score": 13.27,
+      "score": 24.27,
       "runnerUp": "book-59/4091"
     },
     "136": {
@@ -9470,7 +10210,30 @@
       "zones": [
         "correct"
       ],
-      "score": 13.2,
+      "score": 24.2,
+      "runnerUp": null
+    },
+    "148": {
+      "target": "book-66/4309",
+      "title": "장폐색",
+      "term": "장폐쇄",
+      "zones": [
+        "opening",
+        "stem",
+        "diagnosis"
+      ],
+      "score": 23.7,
+      "runnerUp": "book-59/4076"
+    },
+    "169": {
+      "target": "book-56/3973",
+      "title": "급성 구획 증후군",
+      "term": "compartment syndrome",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 21.27,
       "runnerUp": null
     },
     "185": {
@@ -9736,6 +10499,29 @@
       "score": 19.63,
       "runnerUp": null
     },
+    "255": {
+      "target": "book-66/4315",
+      "title": "양성 유방질환",
+      "term": "섬유선종",
+      "zones": [
+        "opening",
+        "stem",
+        "diagnosis"
+      ],
+      "score": 23.77,
+      "runnerUp": null
+    },
+    "257": {
+      "target": "book-66/4315",
+      "title": "양성 유방질환",
+      "term": "유방농양",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.77,
+      "runnerUp": null
+    },
     "258": {
       "target": "book-66/4315",
       "title": "양성 유방질환",
@@ -9744,7 +10530,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.77,
+      "score": 27.77,
       "runnerUp": null
     },
     "261": {
@@ -9753,9 +10539,10 @@
       "term": "섬유선종",
       "zones": [
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 16.77,
+      "score": 28.77,
       "runnerUp": null
     },
     "262": {
@@ -9765,7 +10552,7 @@
       "zones": [
         "correct"
       ],
-      "score": 15.77,
+      "score": 26.77,
       "runnerUp": null
     },
     "294": {
@@ -9777,6 +10564,17 @@
         "stem"
       ],
       "score": 18.9,
+      "runnerUp": null
+    },
+    "305": {
+      "target": "book-66/4316",
+      "title": "유방암",
+      "term": "유방암",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.7,
       "runnerUp": null
     },
     "314": {
@@ -9796,9 +10594,10 @@
       "term": "유방암",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.7,
+      "score": 23.7,
       "runnerUp": null
     },
     "318": {
@@ -9990,9 +10789,10 @@
       "zones": [
         "section",
         "opening",
-        "stem"
+        "stem",
+        "diagnosis"
       ],
-      "score": 19.7,
+      "score": 24.7,
       "runnerUp": null
     },
     "339": {
@@ -10081,9 +10881,10 @@
       "zones": [
         "section",
         "opening",
-        "stem"
+        "stem",
+        "diagnosis"
       ],
-      "score": 19.7,
+      "score": 24.7,
       "runnerUp": null
     },
     "349": {
@@ -10103,9 +10904,10 @@
       "term": "유방암",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.7,
+      "score": 23.7,
       "runnerUp": null
     },
     "352": {
@@ -10250,7 +11052,7 @@
       "zones": [
         "correct"
       ],
-      "score": 13.47,
+      "score": 24.47,
       "runnerUp": null
     },
     "369": {
@@ -10325,9 +11127,10 @@
       "term": "서혜부탈장",
       "zones": [
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 16.83,
+      "score": 28.83,
       "runnerUp": null
     },
     "429": {
@@ -10336,9 +11139,10 @@
       "term": "대퇴탈장",
       "zones": [
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 16.77,
+      "score": 28.77,
       "runnerUp": null
     },
     "430": {
@@ -10349,7 +11153,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.77,
+      "score": 27.77,
       "runnerUp": null
     },
     "448": {
@@ -10363,6 +11167,17 @@
       "score": 14.43,
       "runnerUp": null
     },
+    "455": {
+      "target": "book-66/4307",
+      "title": "충수돌기염",
+      "term": "appendicitis",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 23.3,
+      "runnerUp": null
+    },
     "478": {
       "target": "book-61/4158",
       "title": "소화성 궤양",
@@ -10372,7 +11187,7 @@
         "opening",
         "stem"
       ],
-      "score": 15.33,
+      "score": 26.33,
       "runnerUp": null
     },
     "495": {
@@ -10612,9 +11427,10 @@
       "term": "GIST",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.77,
+      "score": 23.77,
       "runnerUp": null
     },
     "531": {
@@ -10724,9 +11540,10 @@
       "term": "장폐색",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.7,
+      "score": 23.7,
       "runnerUp": null
     },
     "571": {
@@ -10759,7 +11576,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.7,
+      "score": 27.7,
       "runnerUp": null
     },
     "596": {
@@ -10780,19 +11597,8 @@
       "zones": [
         "correct"
       ],
-      "score": 15.7,
+      "score": 26.7,
       "runnerUp": "book-59/4076"
-    },
-    "674": {
-      "target": "book-61/4169",
-      "title": "대장암",
-      "term": "대장암",
-      "zones": [
-        "opening",
-        "stem"
-      ],
-      "score": 11.2,
-      "runnerUp": null
     },
     "689": {
       "target": "book-61/4165",
@@ -10832,12 +11638,11 @@
     "698": {
       "target": "book-66/4320",
       "title": "항문",
-      "term": "치핵",
+      "term": "치루",
       "zones": [
-        "section",
-        "opening"
+        "correct"
       ],
-      "score": 18.63,
+      "score": 26.63,
       "runnerUp": null
     },
     "699": {
@@ -10926,7 +11731,7 @@
         "correct",
         "opening"
       ],
-      "score": 19.63,
+      "score": 28.63,
       "runnerUp": null
     },
     "707": {
@@ -10981,7 +11786,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.63,
+      "score": 27.63,
       "runnerUp": null
     },
     "717": {
@@ -11048,7 +11853,7 @@
         "section",
         "correct"
       ],
-      "score": 18.77,
+      "score": 27.77,
       "runnerUp": "book-61/4119"
     },
     "753": {
@@ -11058,7 +11863,7 @@
       "zones": [
         "correct"
       ],
-      "score": 17.0,
+      "score": 28.0,
       "runnerUp": null
     },
     "754": {
@@ -11068,7 +11873,7 @@
       "zones": [
         "correct"
       ],
-      "score": 17.0,
+      "score": 28.0,
       "runnerUp": null
     },
     "755": {
@@ -11146,7 +11951,7 @@
         "correct",
         "opening"
       ],
-      "score": 14.2,
+      "score": 25.2,
       "runnerUp": null
     },
     "776": {
@@ -11170,7 +11975,7 @@
         "correct",
         "opening"
       ],
-      "score": 19.83,
+      "score": 28.83,
       "runnerUp": null
     },
     "778": {
@@ -11179,9 +11984,10 @@
       "term": "혈액 담즙증",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.83,
+      "score": 23.83,
       "runnerUp": null
     },
     "779": {
@@ -11217,16 +12023,28 @@
       "score": 18.7,
       "runnerUp": "book-61/4133"
     },
-    "785": {
-      "target": "book-66/4302",
-      "title": "담석 및 담낭염",
-      "term": "담낭염",
+    "782": {
+      "target": "book-66/4304",
+      "title": "담낭절제술",
+      "term": "담낭절제술",
       "zones": [
-        "section",
-        "opening"
+        "correct",
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.7,
-      "runnerUp": "book-61/4133"
+      "score": 28.83,
+      "runnerUp": "book-66/4302"
+    },
+    "785": {
+      "target": "book-66/4304",
+      "title": "담낭절제술",
+      "term": "담낭절제술",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.83,
+      "runnerUp": "book-66/4302"
     },
     "786": {
       "target": "book-66/4302",
@@ -11256,9 +12074,10 @@
       "term": "담낭염",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.7,
+      "score": 23.7,
       "runnerUp": "book-61/4133"
     },
     "791": {
@@ -11301,9 +12120,10 @@
       "term": "담낭염",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.7,
+      "score": 23.7,
       "runnerUp": "book-61/4133"
     },
     "798": {
@@ -11393,7 +12213,7 @@
         "correct",
         "opening"
       ],
-      "score": 19.7,
+      "score": 28.7,
       "runnerUp": "book-61/4134"
     },
     "829": {
@@ -11552,7 +12372,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.7,
+      "score": 27.7,
       "runnerUp": "book-61/4146"
     },
     "871": {
@@ -11562,30 +12382,8 @@
       "zones": [
         "correct"
       ],
-      "score": 15.7,
+      "score": 26.7,
       "runnerUp": "book-61/4134"
-    },
-    "873": {
-      "target": "book-66/4311",
-      "title": "위암의 외과적 접근",
-      "term": "위암",
-      "zones": [
-        "section",
-        "stem"
-      ],
-      "score": 18.63,
-      "runnerUp": "book-61/4167"
-    },
-    "877": {
-      "target": "book-66/4311",
-      "title": "위암의 외과적 접근",
-      "term": "위암",
-      "zones": [
-        "section",
-        "stem"
-      ],
-      "score": 18.63,
-      "runnerUp": "book-61/4167"
     },
     "908": {
       "target": "book-66/4321",
@@ -11594,7 +12392,7 @@
       "zones": [
         "correct"
       ],
-      "score": 15.9,
+      "score": 26.9,
       "runnerUp": null
     },
     "923": {
@@ -11606,18 +12404,18 @@
         "correct",
         "opening"
       ],
-      "score": 14.47,
+      "score": 23.47,
       "runnerUp": null
     },
     "924": {
       "target": "book-59/4075",
       "title": "비대 날문 협착증",
-      "term": "비대 날문 협착증",
+      "term": "pyloric stenosis",
       "zones": [
-        "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 13.47,
+      "score": 18.0,
       "runnerUp": null
     },
     "926": {
@@ -11639,7 +12437,7 @@
       "zones": [
         "correct"
       ],
-      "score": 11.0,
+      "score": 22.0,
       "runnerUp": null
     },
     "928": {
@@ -11693,10 +12491,16 @@
       "term": "장중첩증",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 13.27,
+      "score": 18.27,
       "runnerUp": null
+    },
+    "674": {
+      "target": "book-66/4299",
+      "title": "대장암의 외과적 접근",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
     }
   },
   "ps": {
@@ -11730,7 +12534,7 @@
         "correct",
         "opening"
       ],
-      "score": 14.6,
+      "score": 25.6,
       "runnerUp": null
     },
     "143": {
@@ -11741,7 +12545,7 @@
         "correct",
         "stem"
       ],
-      "score": 14.2,
+      "score": 25.2,
       "runnerUp": null
     },
     "168": {
@@ -11755,6 +12559,28 @@
       "score": 11.8,
       "runnerUp": null
     },
+    "232": {
+      "target": "book-56/3984",
+      "title": "바이러스성 피부질환",
+      "term": "사마귀",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 20.2,
+      "runnerUp": null
+    },
+    "236": {
+      "target": "book-56/3984",
+      "title": "바이러스성 피부질환",
+      "term": "molluscum contagiosum",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 21.33,
+      "runnerUp": null
+    },
     "237": {
       "target": "book-56/3987",
       "title": "종양성 피부질환",
@@ -11762,7 +12588,19 @@
       "zones": [
         "correct"
       ],
-      "score": 13.53,
+      "score": 24.53,
+      "runnerUp": null
+    },
+    "336": {
+      "target": "book-71/4462",
+      "title": "림프종",
+      "term": "림프종",
+      "zones": [
+        "opening",
+        "stem",
+        "diagnosis"
+      ],
+      "score": 21.2,
       "runnerUp": null
     },
     "376": {
@@ -11772,7 +12610,7 @@
       "zones": [
         "correct"
       ],
-      "score": 14.07,
+      "score": 25.07,
       "runnerUp": null
     },
     "473": {
@@ -11782,7 +12620,7 @@
       "zones": [
         "correct"
       ],
-      "score": 14.2,
+      "score": 25.2,
       "runnerUp": null
     }
   },
@@ -11805,7 +12643,7 @@
       "zones": [
         "correct"
       ],
-      "score": 15.83,
+      "score": 26.83,
       "runnerUp": null
     },
     "85": {
@@ -11813,9 +12651,11 @@
       "title": "역학적 연구 방법",
       "term": "코호트연구",
       "zones": [
-        "correct"
+        "correct",
+        "opening",
+        "diagnosis"
       ],
-      "score": 15.83,
+      "score": 28.83,
       "runnerUp": null
     },
     "95": {
@@ -11825,7 +12665,7 @@
       "zones": [
         "correct"
       ],
-      "score": 15.7,
+      "score": 26.7,
       "runnerUp": null
     },
     "96": {
@@ -11835,7 +12675,7 @@
       "zones": [
         "correct"
       ],
-      "score": 15.77,
+      "score": 26.77,
       "runnerUp": null
     },
     "176": {
@@ -11913,7 +12753,7 @@
       "zones": [
         "correct"
       ],
-      "score": 15.77,
+      "score": 26.77,
       "runnerUp": null
     },
     "221": {
@@ -11924,7 +12764,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.83,
+      "score": 27.83,
       "runnerUp": null
     },
     "222": {
@@ -11935,7 +12775,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.83,
+      "score": 27.83,
       "runnerUp": null
     },
     "224": {
@@ -11978,7 +12818,7 @@
       "zones": [
         "correct"
       ],
-      "score": 15.7,
+      "score": 26.7,
       "runnerUp": null
     },
     "232": {
@@ -12023,7 +12863,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.7,
+      "score": 27.7,
       "runnerUp": null
     },
     "242": {
@@ -12034,7 +12874,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.7,
+      "score": 27.7,
       "runnerUp": null
     },
     "248": {
@@ -12067,7 +12907,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.7,
+      "score": 27.7,
       "runnerUp": null
     },
     "265": {
@@ -12078,7 +12918,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.63,
+      "score": 27.63,
       "runnerUp": null
     },
     "267": {
@@ -12153,9 +12993,10 @@
       "term": "카드뮴",
       "zones": [
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 16.7,
+      "score": 28.7,
       "runnerUp": null
     },
     "317": {
@@ -12175,9 +13016,10 @@
       "term": "납중독",
       "zones": [
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 16.7,
+      "score": 28.7,
       "runnerUp": null
     },
     "325": {
@@ -12197,9 +13039,10 @@
       "term": "유기용제",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.77,
+      "score": 23.77,
       "runnerUp": null
     },
     "327": {
@@ -12254,7 +13097,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.77,
+      "score": 27.77,
       "runnerUp": null
     },
     "334": {
@@ -12307,9 +13150,10 @@
       "term": "유기용제",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.77,
+      "score": 23.77,
       "runnerUp": null
     },
     "340": {
@@ -12326,23 +13170,24 @@
     "342": {
       "target": "book-65/4292",
       "title": "유해가스",
-      "term": "유해가스",
+      "term": "황화수소",
       "zones": [
-        "section",
-        "opening"
+        "correct",
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.77,
+      "score": 28.77,
       "runnerUp": null
     },
     "343": {
       "target": "book-65/4292",
       "title": "유해가스",
-      "term": "유해가스",
+      "term": "질소산화물",
       "zones": [
-        "section",
-        "stem"
+        "correct",
+        "opening"
       ],
-      "score": 18.77,
+      "score": 27.83,
       "runnerUp": null
     },
     "344": {
@@ -12460,15 +13305,14 @@
       "runnerUp": null
     },
     "393": {
-      "target": "book-65/4268",
-      "title": "보건의료체계",
-      "term": "보건의료체계",
+      "target": "book-65/4519",
+      "title": "보건의료자원",
+      "term": "보건의료자원",
       "zones": [
-        "section",
-        "stem"
+        "correct"
       ],
-      "score": 18.9,
-      "runnerUp": "book-65/4519"
+      "score": 26.9,
+      "runnerUp": "book-65/4268"
     },
     "413": {
       "target": "book-65/4519",
@@ -12526,17 +13370,27 @@
       "score": 18.77,
       "runnerUp": null
     },
-    "435": {
-      "target": "book-65/4276",
-      "title": "의료의 질",
-      "term": "의료의 질",
+    "434": {
+      "target": "book-68/4376",
+      "title": "의료기관",
+      "term": "의료기관",
       "zones": [
-        "section",
-        "opening",
-        "stem"
+        "correct",
+        "opening"
       ],
-      "score": 19.77,
-      "runnerUp": "book-68/4376"
+      "score": 27.77,
+      "runnerUp": "book-65/4276"
+    },
+    "435": {
+      "target": "book-68/4376",
+      "title": "의료기관",
+      "term": "의료기관",
+      "zones": [
+        "correct",
+        "opening"
+      ],
+      "score": 27.77,
+      "runnerUp": "book-65/4276"
     },
     "436": {
       "target": "book-65/4276",
@@ -12590,7 +13444,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.77,
+      "score": 27.77,
       "runnerUp": null
     },
     "441": {
@@ -12667,7 +13521,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.77,
+      "score": 27.77,
       "runnerUp": null
     },
     "462": {
@@ -12678,7 +13532,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.83,
+      "score": 27.83,
       "runnerUp": null
     },
     "463": {
@@ -12689,7 +13543,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.83,
+      "score": 27.83,
       "runnerUp": null
     },
     "466": {
@@ -12741,9 +13595,10 @@
       "title": "유해금속",
       "term": "카드뮴",
       "zones": [
-        "correct"
+        "correct",
+        "opening"
       ],
-      "score": 15.7,
+      "score": 27.7,
       "runnerUp": null
     },
     "582": {
@@ -12754,7 +13609,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.83,
+      "score": 27.83,
       "runnerUp": null
     },
     "586": {
@@ -12765,7 +13620,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.7,
+      "score": 27.7,
       "runnerUp": null
     },
     "588": {
@@ -12776,7 +13631,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.77,
+      "score": 27.77,
       "runnerUp": null
     },
     "590": {
@@ -12787,7 +13642,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.63,
+      "score": 27.63,
       "runnerUp": null
     },
     "597": {
@@ -12798,7 +13653,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.83,
+      "score": 27.83,
       "runnerUp": null
     },
     "606": {
@@ -12809,7 +13664,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.7,
+      "score": 27.7,
       "runnerUp": null
     },
     "609": {
@@ -12818,9 +13673,21 @@
       "term": "납중독",
       "zones": [
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 16.7,
+      "score": 28.7,
+      "runnerUp": null
+    },
+    "615": {
+      "target": "book-65/4291",
+      "title": "유기용제",
+      "term": "유기용제",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.77,
       "runnerUp": null
     },
     "627": {
@@ -12842,7 +13709,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.7,
+      "score": 27.7,
       "runnerUp": null
     },
     "634": {
@@ -12852,7 +13719,29 @@
       "zones": [
         "correct"
       ],
-      "score": 15.7,
+      "score": 26.7,
+      "runnerUp": null
+    },
+    "640": {
+      "target": "book-65/4291",
+      "title": "유기용제",
+      "term": "유기용제",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.77,
+      "runnerUp": null
+    },
+    "642": {
+      "target": "book-65/4290",
+      "title": "유해금속",
+      "term": "납중독",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.7,
       "runnerUp": null
     },
     "648": {
@@ -12864,7 +13753,7 @@
         "opening",
         "stem"
       ],
-      "score": 17.7,
+      "score": 28.7,
       "runnerUp": null
     },
     "655": {
@@ -12875,7 +13764,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.7,
+      "score": 27.7,
       "runnerUp": null
     },
     "669": {
@@ -12886,7 +13775,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.83,
+      "score": 27.83,
       "runnerUp": null
     },
     "673": {
@@ -12897,7 +13786,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.77,
+      "score": 27.77,
       "runnerUp": null
     },
     "695": {
@@ -12908,7 +13797,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.77,
+      "score": 27.77,
       "runnerUp": null
     },
     "716": {
@@ -12919,7 +13808,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.77,
+      "score": 27.77,
       "runnerUp": null
     },
     "744": {
@@ -12928,9 +13817,10 @@
       "term": "카이제곱",
       "zones": [
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 16.77,
+      "score": 28.77,
       "runnerUp": null
     },
     "796": {
@@ -12939,9 +13829,21 @@
       "term": "t-검정",
       "zones": [
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 16.7,
+      "score": 28.7,
+      "runnerUp": null
+    },
+    "816": {
+      "target": "book-65/4263",
+      "title": "의료이용",
+      "term": "의료이용",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.77,
       "runnerUp": null
     },
     "879": {
@@ -12951,7 +13853,7 @@
       "zones": [
         "correct"
       ],
-      "score": 15.77,
+      "score": 26.77,
       "runnerUp": null
     },
     "932": {
@@ -12959,23 +13861,37 @@
       "title": "유해금속",
       "term": "카드뮴",
       "zones": [
-        "correct"
+        "correct",
+        "opening"
       ],
-      "score": 15.7,
+      "score": 27.7,
       "runnerUp": null
-    }
-  },
-  "path": {
-    "58": {
-      "target": "book-66/4313",
-      "title": "위장관기질종양",
-      "term": "GIST",
+    },
+    "987": {
+      "target": "book-65/4290",
+      "title": "유해금속",
+      "term": "납중독",
       "zones": [
         "opening",
-        "stem"
+        "diagnosis"
       ],
-      "score": 11.27,
+      "score": 22.7,
       "runnerUp": null
+    },
+    "913": {
+      "target": "book-65/4259",
+      "title": "질병 및 사망분포의 측정",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "924": {
+      "target": "book-65/4294",
+      "title": "환경과 건강",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "929": {
+      "target": "book-65/4253",
+      "title": "비전염성 질환의 역학",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
     }
   },
   "ent": {
@@ -12984,9 +13900,10 @@
       "title": "감각신경성 난청",
       "term": "감각신경성난청",
       "zones": [
-        "correct"
+        "correct",
+        "opening"
       ],
-      "score": 15.97,
+      "score": 27.97,
       "runnerUp": null
     },
     "46": {
@@ -12994,9 +13911,76 @@
       "title": "감각신경성 난청",
       "term": "돌발성난청",
       "zones": [
-        "correct"
+        "correct",
+        "opening"
       ],
-      "score": 15.83,
+      "score": 27.83,
+      "runnerUp": null
+    },
+    "48": {
+      "target": "book-56/3964",
+      "title": "감각신경성 난청",
+      "term": "돌발성난청",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.83,
+      "runnerUp": null
+    },
+    "51": {
+      "target": "book-56/3964",
+      "title": "감각신경성 난청",
+      "term": "돌발성난청",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.83,
+      "runnerUp": null
+    },
+    "52": {
+      "target": "book-56/3964",
+      "title": "감각신경성 난청",
+      "term": "돌발성난청",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.83,
+      "runnerUp": null
+    },
+    "57": {
+      "target": "book-56/3963",
+      "title": "중이염",
+      "term": "중이염",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.7,
+      "runnerUp": null
+    },
+    "59": {
+      "target": "book-56/3962",
+      "title": "고막 천공",
+      "term": "고막손상",
+      "zones": [
+        "section",
+        "opening"
+      ],
+      "score": 18.77,
+      "runnerUp": null
+    },
+    "60": {
+      "target": "book-56/3962",
+      "title": "고막 천공",
+      "term": "고막천공",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.77,
       "runnerUp": null
     },
     "62": {
@@ -13004,20 +13988,20 @@
       "title": "고막 천공",
       "term": "고막천공",
       "zones": [
-        "correct"
+        "correct",
+        "opening"
       ],
-      "score": 15.77,
+      "score": 27.77,
       "runnerUp": null
     },
     "63": {
       "target": "book-56/3965",
       "title": "현훈",
-      "term": "어지럼증",
+      "term": "전정신경염",
       "zones": [
-        "section",
-        "stem"
+        "correct"
       ],
-      "score": 18.77,
+      "score": 26.83,
       "runnerUp": null
     },
     "64": {
@@ -13025,9 +14009,10 @@
       "title": "현훈",
       "term": "메니에르",
       "zones": [
-        "correct"
+        "correct",
+        "opening"
       ],
-      "score": 15.77,
+      "score": 27.77,
       "runnerUp": null
     },
     "66": {
@@ -13036,9 +14021,10 @@
       "term": "어지럼증",
       "zones": [
         "section",
+        "opening",
         "stem"
       ],
-      "score": 18.77,
+      "score": 19.77,
       "runnerUp": null
     },
     "67": {
@@ -13047,9 +14033,10 @@
       "term": "어지럼증",
       "zones": [
         "section",
+        "opening",
         "stem"
       ],
-      "score": 18.77,
+      "score": 19.77,
       "runnerUp": null
     },
     "68": {
@@ -13063,16 +14050,26 @@
       "score": 18.77,
       "runnerUp": null
     },
-    "72": {
+    "70": {
       "target": "book-56/3965",
       "title": "현훈",
       "term": "어지럼증",
       "zones": [
         "section",
-        "stem"
+        "opening"
       ],
       "score": 18.77,
-      "runnerUp": "book-56/3964"
+      "runnerUp": null
+    },
+    "72": {
+      "target": "book-56/3964",
+      "title": "감각신경성 난청",
+      "term": "돌발성난청",
+      "zones": [
+        "correct"
+      ],
+      "score": 26.83,
+      "runnerUp": "book-56/3965"
     },
     "73": {
       "target": "book-56/3965",
@@ -13080,9 +14077,10 @@
       "term": "어지럼증",
       "zones": [
         "section",
+        "opening",
         "stem"
       ],
-      "score": 18.77,
+      "score": 19.77,
       "runnerUp": null
     },
     "74": {
@@ -13091,9 +14089,10 @@
       "term": "어지럼증",
       "zones": [
         "section",
+        "opening",
         "stem"
       ],
-      "score": 18.77,
+      "score": 19.77,
       "runnerUp": null
     },
     "76": {
@@ -13101,9 +14100,10 @@
       "title": "현훈",
       "term": "전정신경염",
       "zones": [
-        "correct"
+        "correct",
+        "opening"
       ],
-      "score": 15.83,
+      "score": 27.83,
       "runnerUp": null
     },
     "78": {
@@ -13111,9 +14111,22 @@
       "title": "이개 및 외이도 질환",
       "term": "외이도염",
       "zones": [
-        "correct"
+        "correct",
+        "opening",
+        "diagnosis"
       ],
-      "score": 15.77,
+      "score": 28.77,
+      "runnerUp": null
+    },
+    "86": {
+      "target": "book-56/3963",
+      "title": "중이염",
+      "term": "중이염",
+      "zones": [
+        "section",
+        "opening"
+      ],
+      "score": 18.7,
       "runnerUp": null
     },
     "87": {
@@ -13122,9 +14135,10 @@
       "term": "중이염",
       "zones": [
         "section",
+        "opening",
         "stem"
       ],
-      "score": 18.7,
+      "score": 19.7,
       "runnerUp": null
     },
     "88": {
@@ -13133,7 +14147,19 @@
       "term": "중이염",
       "zones": [
         "section",
+        "opening",
         "stem"
+      ],
+      "score": 19.7,
+      "runnerUp": null
+    },
+    "89": {
+      "target": "book-56/3963",
+      "title": "중이염",
+      "term": "중이염",
+      "zones": [
+        "section",
+        "opening"
       ],
       "score": 18.7,
       "runnerUp": null
@@ -13144,7 +14170,63 @@
       "term": "중이염",
       "zones": [
         "section",
-        "correct"
+        "correct",
+        "opening"
+      ],
+      "score": 28.7,
+      "runnerUp": null
+    },
+    "91": {
+      "target": "book-56/3963",
+      "title": "중이염",
+      "term": "중이염",
+      "zones": [
+        "section",
+        "opening"
+      ],
+      "score": 18.7,
+      "runnerUp": null
+    },
+    "92": {
+      "target": "book-56/3963",
+      "title": "중이염",
+      "term": "중이염",
+      "zones": [
+        "section",
+        "opening"
+      ],
+      "score": 18.7,
+      "runnerUp": null
+    },
+    "93": {
+      "target": "book-56/3963",
+      "title": "중이염",
+      "term": "중이염",
+      "zones": [
+        "section",
+        "opening"
+      ],
+      "score": 18.7,
+      "runnerUp": null
+    },
+    "94": {
+      "target": "book-56/3963",
+      "title": "중이염",
+      "term": "중이염",
+      "zones": [
+        "section",
+        "opening"
+      ],
+      "score": 18.7,
+      "runnerUp": null
+    },
+    "95": {
+      "target": "book-56/3963",
+      "title": "중이염",
+      "term": "중이염",
+      "zones": [
+        "section",
+        "opening"
       ],
       "score": 18.7,
       "runnerUp": null
@@ -13155,9 +14237,65 @@
       "term": "중이염",
       "zones": [
         "section",
+        "opening",
         "stem"
       ],
+      "score": 19.7,
+      "runnerUp": null
+    },
+    "97": {
+      "target": "book-56/3963",
+      "title": "중이염",
+      "term": "중이염",
+      "zones": [
+        "section",
+        "opening"
+      ],
       "score": 18.7,
+      "runnerUp": null
+    },
+    "98": {
+      "target": "book-56/3963",
+      "title": "중이염",
+      "term": "중이염",
+      "zones": [
+        "section",
+        "opening"
+      ],
+      "score": 18.7,
+      "runnerUp": null
+    },
+    "99": {
+      "target": "book-56/3963",
+      "title": "중이염",
+      "term": "중이염",
+      "zones": [
+        "section",
+        "opening"
+      ],
+      "score": 18.7,
+      "runnerUp": null
+    },
+    "100": {
+      "target": "book-56/3963",
+      "title": "중이염",
+      "term": "중이염",
+      "zones": [
+        "section",
+        "opening"
+      ],
+      "score": 18.7,
+      "runnerUp": null
+    },
+    "101": {
+      "target": "book-56/3963",
+      "title": "중이염",
+      "term": "진주종성 중이염",
+      "zones": [
+        "section",
+        "opening"
+      ],
+      "score": 18.97,
       "runnerUp": null
     },
     "102": {
@@ -13167,9 +14305,9 @@
       "zones": [
         "section",
         "correct",
-        "stem"
+        "opening"
       ],
-      "score": 19.97,
+      "score": 28.97,
       "runnerUp": null
     },
     "103": {
@@ -13178,9 +14316,21 @@
       "term": "중이염",
       "zones": [
         "section",
-        "correct"
+        "correct",
+        "opening"
       ],
-      "score": 18.7,
+      "score": 28.7,
+      "runnerUp": null
+    },
+    "109": {
+      "target": "book-56/3963",
+      "title": "중이염",
+      "term": "중이염",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.7,
       "runnerUp": null
     },
     "147": {
@@ -13200,7 +14350,42 @@
       "term": "부비동염",
       "zones": [
         "section",
-        "correct"
+        "correct",
+        "opening"
+      ],
+      "score": 28.77,
+      "runnerUp": null
+    },
+    "149": {
+      "target": "book-56/3957",
+      "title": "부비동염",
+      "term": "부비동염",
+      "zones": [
+        "section",
+        "opening",
+        "diagnosis"
+      ],
+      "score": 23.77,
+      "runnerUp": null
+    },
+    "150": {
+      "target": "book-56/3957",
+      "title": "부비동염",
+      "term": "부비동염",
+      "zones": [
+        "section",
+        "opening"
+      ],
+      "score": 18.77,
+      "runnerUp": null
+    },
+    "151": {
+      "target": "book-56/3957",
+      "title": "부비동염",
+      "term": "부비동염",
+      "zones": [
+        "section",
+        "opening"
       ],
       "score": 18.77,
       "runnerUp": null
@@ -13211,9 +14396,10 @@
       "term": "부비동염",
       "zones": [
         "section",
+        "opening",
         "stem"
       ],
-      "score": 18.77,
+      "score": 19.77,
       "runnerUp": null
     },
     "153": {
@@ -13227,15 +14413,61 @@
       "score": 18.77,
       "runnerUp": null
     },
+    "154": {
+      "target": "book-56/3957",
+      "title": "부비동염",
+      "term": "부비동염",
+      "zones": [
+        "section",
+        "opening"
+      ],
+      "score": 18.77,
+      "runnerUp": null
+    },
+    "155": {
+      "target": "book-56/3957",
+      "title": "부비동염",
+      "term": "부비동염",
+      "zones": [
+        "section",
+        "opening"
+      ],
+      "score": 18.77,
+      "runnerUp": null
+    },
     "156": {
       "target": "book-56/3957",
       "title": "부비동염",
       "term": "부비동염",
       "zones": [
         "section",
+        "opening",
         "stem"
       ],
+      "score": 19.77,
+      "runnerUp": null
+    },
+    "157": {
+      "target": "book-56/3957",
+      "title": "부비동염",
+      "term": "부비동염",
+      "zones": [
+        "section",
+        "opening"
+      ],
       "score": 18.77,
+      "runnerUp": null
+    },
+    "158": {
+      "target": "book-56/3957",
+      "title": "부비동염",
+      "term": "부비동염",
+      "zones": [
+        "section",
+        "opening",
+        "diagnosis"
+      ],
+      "score": 23.77,
       "runnerUp": null
     },
     "160": {
@@ -13247,6 +14479,18 @@
         "stem"
       ],
       "score": 18.77,
+      "runnerUp": null
+    },
+    "161": {
+      "target": "book-56/3957",
+      "title": "부비동염",
+      "term": "부비동염",
+      "zones": [
+        "section",
+        "opening",
+        "diagnosis"
+      ],
+      "score": 23.77,
       "runnerUp": null
     },
     "162": {
@@ -13266,9 +14510,10 @@
       "term": "부비동염",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.77,
+      "score": 23.77,
       "runnerUp": null
     },
     "164": {
@@ -13293,18 +14538,67 @@
       "score": 18.77,
       "runnerUp": null
     },
+    "167": {
+      "target": "book-56/3958",
+      "title": "비염",
+      "term": "비염",
+      "zones": [
+        "section",
+        "opening"
+      ],
+      "score": 18.63,
+      "runnerUp": null
+    },
+    "168": {
+      "target": "book-64/4245",
+      "title": "알레르기 비염",
+      "term": "알레르기 비염",
+      "zones": [
+        "section",
+        "opening",
+        "diagnosis"
+      ],
+      "score": 21.4,
+      "runnerUp": "book-56/3958"
+    },
     "170": {
       "target": "book-56/3958",
       "title": "비염",
       "term": "비염",
       "zones": [
         "section",
+        "opening",
         "stem"
       ],
-      "score": 18.63,
-      "runnerUp": null
+      "score": 19.63,
+      "runnerUp": "book-64/4245"
     },
     "172": {
+      "target": "book-56/3958",
+      "title": "비염",
+      "term": "비염",
+      "zones": [
+        "section",
+        "opening",
+        "stem"
+      ],
+      "score": 19.63,
+      "runnerUp": "book-64/4245"
+    },
+    "179": {
+      "target": "book-64/4245",
+      "title": "알레르기 비염",
+      "term": "알레르기 비염",
+      "zones": [
+        "section",
+        "opening",
+        "stem",
+        "diagnosis"
+      ],
+      "score": 22.4,
+      "runnerUp": "book-56/3958"
+    },
+    "180": {
       "target": "book-56/3958",
       "title": "비염",
       "term": "비염",
@@ -13328,13 +14622,72 @@
       "score": 19.63,
       "runnerUp": "book-64/4245"
     },
+    "185": {
+      "target": "book-56/3958",
+      "title": "비염",
+      "term": "비염",
+      "zones": [
+        "section",
+        "opening",
+        "stem"
+      ],
+      "score": 19.63,
+      "runnerUp": "book-64/4245"
+    },
+    "191": {
+      "target": "book-56/3958",
+      "title": "비염",
+      "term": "비염",
+      "zones": [
+        "section",
+        "opening",
+        "stem"
+      ],
+      "score": 19.63,
+      "runnerUp": "book-64/4245"
+    },
+    "193": {
+      "target": "book-56/3958",
+      "title": "비염",
+      "term": "비염",
+      "zones": [
+        "section",
+        "opening"
+      ],
+      "score": 18.63,
+      "runnerUp": null
+    },
+    "271": {
+      "target": "book-56/3955",
+      "title": "구강, 편도, 타액선 질환",
+      "term": "타석증",
+      "zones": [
+        "section",
+        "opening",
+        "diagnosis"
+      ],
+      "score": 23.7,
+      "runnerUp": null
+    },
     "272": {
       "target": "book-56/3955",
       "title": "구강, 편도, 타액선 질환",
       "term": "타석증",
       "zones": [
         "section",
-        "correct"
+        "correct",
+        "opening"
+      ],
+      "score": 28.7,
+      "runnerUp": null
+    },
+    "273": {
+      "target": "book-56/3955",
+      "title": "구강, 편도, 타액선 질환",
+      "term": "타석증",
+      "zones": [
+        "section",
+        "opening"
       ],
       "score": 18.7,
       "runnerUp": null
@@ -13345,9 +14698,10 @@
       "term": "타석증",
       "zones": [
         "section",
+        "opening",
         "stem"
       ],
-      "score": 18.7,
+      "score": 19.7,
       "runnerUp": null
     },
     "278": {
@@ -13355,9 +14709,10 @@
       "title": "구강, 편도, 타액선 질환",
       "term": "편도주위농양",
       "zones": [
-        "correct"
+        "correct",
+        "opening"
       ],
-      "score": 15.9,
+      "score": 27.9,
       "runnerUp": null
     },
     "287": {
@@ -13365,9 +14720,10 @@
       "title": "구강, 편도, 타액선 질환",
       "term": "편도염",
       "zones": [
-        "correct"
+        "correct",
+        "opening"
       ],
-      "score": 15.7,
+      "score": 27.7,
       "runnerUp": null
     },
     "290": {
@@ -13375,9 +14731,11 @@
       "title": "후두와 기타 두경부 질환",
       "term": "성대결절",
       "zones": [
-        "correct"
+        "correct",
+        "opening",
+        "diagnosis"
       ],
-      "score": 15.77,
+      "score": 28.77,
       "runnerUp": null
     },
     "291": {
@@ -13385,9 +14743,32 @@
       "title": "후두와 기타 두경부 질환",
       "term": "성대결절",
       "zones": [
-        "correct"
+        "correct",
+        "opening"
       ],
-      "score": 15.77,
+      "score": 27.77,
+      "runnerUp": null
+    },
+    "292": {
+      "target": "book-56/3956",
+      "title": "후두와 기타 두경부 질환",
+      "term": "성대결절",
+      "zones": [
+        "opening",
+        "stem"
+      ],
+      "score": 13.77,
+      "runnerUp": null
+    },
+    "300": {
+      "target": "book-56/3956",
+      "title": "후두와 기타 두경부 질환",
+      "term": "성대마비",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.77,
       "runnerUp": null
     }
   },
@@ -13399,7 +14780,7 @@
       "zones": [
         "correct"
       ],
-      "score": 15.83,
+      "score": 26.83,
       "runnerUp": null
     },
     "80": {
@@ -13409,7 +14790,7 @@
       "zones": [
         "correct"
       ],
-      "score": 16.1,
+      "score": 27.1,
       "runnerUp": null
     },
     "81": {
@@ -13420,7 +14801,7 @@
         "correct",
         "opening"
       ],
-      "score": 17.1,
+      "score": 28.1,
       "runnerUp": null
     },
     "83": {
@@ -13430,19 +14811,18 @@
       "zones": [
         "correct"
       ],
-      "score": 16.1,
+      "score": 27.1,
       "runnerUp": null
     },
     "89": {
-      "target": "book-56/3991",
-      "title": "접촉피부염",
-      "term": "접촉피부염",
+      "target": "book-56/3992",
+      "title": "기타 습진성 질환",
+      "term": "지루피부염",
       "zones": [
-        "section",
-        "opening"
+        "correct"
       ],
-      "score": 18.83,
-      "runnerUp": "book-56/3992"
+      "score": 26.83,
+      "runnerUp": "book-56/3991"
     },
     "94": {
       "target": "book-56/3993",
@@ -13453,7 +14833,7 @@
         "correct",
         "opening"
       ],
-      "score": 19.77,
+      "score": 28.77,
       "runnerUp": null
     },
     "100": {
@@ -13462,7 +14842,7 @@
       "term": "약물발진",
       "zones": [
         "section",
-        "stem"
+        "opening"
       ],
       "score": 18.77,
       "runnerUp": null
@@ -13487,7 +14867,7 @@
         "correct",
         "opening"
       ],
-      "score": 14.27,
+      "score": 25.27,
       "runnerUp": null
     },
     "112": {
@@ -13498,7 +14878,7 @@
         "correct",
         "stem"
       ],
-      "score": 14.27,
+      "score": 25.27,
       "runnerUp": null
     },
     "134": {
@@ -13538,7 +14918,7 @@
       "zones": [
         "correct"
       ],
-      "score": 15.77,
+      "score": 26.77,
       "runnerUp": null
     },
     "161": {
@@ -13569,7 +14949,7 @@
         "correct",
         "opening"
       ],
-      "score": 17.83,
+      "score": 28.83,
       "runnerUp": null
     },
     "204": {
@@ -13630,7 +15010,18 @@
       "zones": [
         "correct"
       ],
-      "score": 15.77,
+      "score": 26.77,
+      "runnerUp": null
+    },
+    "285": {
+      "target": "book-56/3989",
+      "title": "색소성 피부질환",
+      "term": "백반증",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.7,
       "runnerUp": null
     },
     "287": {
@@ -13640,7 +15031,7 @@
       "zones": [
         "correct"
       ],
-      "score": 16.03,
+      "score": 27.03,
       "runnerUp": null
     },
     "295": {
@@ -13651,6 +15042,17 @@
         "stem"
       ],
       "score": 11.03,
+      "runnerUp": null
+    },
+    "307": {
+      "target": "book-55/3908",
+      "title": "베체트병",
+      "term": "베체트병",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 20.27,
       "runnerUp": null
     },
     "335": {
@@ -13824,6 +15226,28 @@
       "score": 17.13,
       "runnerUp": null
     },
+    "60": {
+      "target": "book-56/3919",
+      "title": "요로결석",
+      "term": "요로결석",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.77,
+      "runnerUp": "book-63/4233"
+    },
+    "84": {
+      "target": "book-56/3924",
+      "title": "요로계 악성종양",
+      "term": "신세포암",
+      "zones": [
+        "section",
+        "opening"
+      ],
+      "score": 18.77,
+      "runnerUp": null
+    },
     "86": {
       "target": "book-56/3924",
       "title": "요로계 악성종양",
@@ -13933,9 +15357,10 @@
       "term": "방광암",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 18.7,
+      "score": 23.7,
       "runnerUp": null
     },
     "106": {
@@ -14016,7 +15441,7 @@
         "correct",
         "opening"
       ],
-      "score": 19.7,
+      "score": 28.7,
       "runnerUp": null
     },
     "115": {
@@ -14153,9 +15578,10 @@
       "zones": [
         "section",
         "opening",
-        "stem"
+        "stem",
+        "diagnosis"
       ],
-      "score": 19.77,
+      "score": 24.77,
       "runnerUp": null
     },
     "130": {
@@ -14201,7 +15627,18 @@
         "opening",
         "stem"
       ],
-      "score": 15.2,
+      "score": 26.2,
+      "runnerUp": null
+    },
+    "150": {
+      "target": "book-57/4009",
+      "title": "요실금",
+      "term": "요실금",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 20.2,
       "runnerUp": null
     },
     "151": {
@@ -14213,7 +15650,7 @@
         "opening",
         "stem"
       ],
-      "score": 15.2,
+      "score": 26.2,
       "runnerUp": null
     },
     "153": {
@@ -14222,9 +15659,22 @@
       "term": "요실금",
       "zones": [
         "opening",
-        "stem"
+        "stem",
+        "diagnosis"
       ],
-      "score": 11.2,
+      "score": 21.2,
+      "runnerUp": null
+    },
+    "154": {
+      "target": "book-57/4009",
+      "title": "요실금",
+      "term": "요실금",
+      "zones": [
+        "opening",
+        "stem",
+        "diagnosis"
+      ],
+      "score": 21.2,
       "runnerUp": null
     },
     "160": {
@@ -14249,6 +15699,18 @@
       "score": 11.2,
       "runnerUp": null
     },
+    "164": {
+      "target": "book-57/4009",
+      "title": "요실금",
+      "term": "요실금",
+      "zones": [
+        "opening",
+        "stem",
+        "diagnosis"
+      ],
+      "score": 21.2,
+      "runnerUp": null
+    },
     "173": {
       "target": "book-56/3921",
       "title": "기타 음낭 질환",
@@ -14257,7 +15719,7 @@
         "correct",
         "opening"
       ],
-      "score": 17.17,
+      "score": 28.17,
       "runnerUp": null
     },
     "184": {
@@ -14289,7 +15751,7 @@
         "correct",
         "opening"
       ],
-      "score": 14.33,
+      "score": 25.33,
       "runnerUp": null
     },
     "241": {
@@ -14300,7 +15762,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.77,
+      "score": 27.77,
       "runnerUp": null
     },
     "242": {
@@ -14310,7 +15772,18 @@
       "zones": [
         "correct"
       ],
-      "score": 15.77,
+      "score": 26.77,
+      "runnerUp": null
+    },
+    "248": {
+      "target": "book-56/3919",
+      "title": "요로결석",
+      "term": "요관결석",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.77,
       "runnerUp": null
     },
     "275": {
@@ -14408,9 +15881,9 @@
       "zones": [
         "section",
         "correct",
-        "stem"
+        "opening"
       ],
-      "score": 17.27,
+      "score": 26.27,
       "runnerUp": null
     },
     "299": {
@@ -14419,7 +15892,7 @@
       "term": "요로감염",
       "zones": [
         "section",
-        "stem"
+        "opening"
       ],
       "score": 16.27,
       "runnerUp": null
@@ -14446,27 +15919,50 @@
       "score": 16.27,
       "runnerUp": null
     },
+    "303": {
+      "target": "book-63/4231",
+      "title": "급성 방광염",
+      "term": "급성 방광염",
+      "zones": [
+        "correct",
+        "opening"
+      ],
+      "score": 25.33,
+      "runnerUp": "book-63/4229"
+    },
     "304": {
       "target": "book-63/4229",
       "title": "요로감염",
       "term": "요로감염",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 16.27,
+      "score": 21.27,
       "runnerUp": null
     },
     "305": {
-      "target": "book-63/4229",
-      "title": "요로감염",
-      "term": "요로감염",
+      "target": "book-63/4231",
+      "title": "급성 방광염",
+      "term": "급성 방광염",
       "zones": [
-        "section",
+        "opening",
+        "diagnosis"
+      ],
+      "score": 20.33,
+      "runnerUp": "book-63/4229"
+    },
+    "306": {
+      "target": "book-56/3924",
+      "title": "요로계 악성종양",
+      "term": "전립선암",
+      "zones": [
+        "correct",
         "opening"
       ],
-      "score": 16.27,
-      "runnerUp": null
+      "score": 27.77,
+      "runnerUp": "book-63/4229"
     },
     "307": {
       "target": "book-63/4229",
@@ -14503,6 +15999,17 @@
       "score": 17.27,
       "runnerUp": null
     },
+    "343": {
+      "target": "book-56/3920",
+      "title": "급성 음낭증",
+      "term": "고환염전",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.77,
+      "runnerUp": null
+    },
     "347": {
       "target": "book-56/3920",
       "title": "급성 음낭증",
@@ -14510,7 +16017,7 @@
       "zones": [
         "correct"
       ],
-      "score": 15.77,
+      "score": 26.77,
       "runnerUp": null
     },
     "350": {
@@ -14533,7 +16040,7 @@
         "correct",
         "opening"
       ],
-      "score": 19.77,
+      "score": 28.77,
       "runnerUp": null
     },
     "354": {
@@ -14555,7 +16062,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.83,
+      "score": 27.83,
       "runnerUp": null
     },
     "363": {
@@ -14578,7 +16085,19 @@
       "zones": [
         "correct"
       ],
-      "score": 14.13,
+      "score": 25.13,
+      "runnerUp": null
+    },
+    "90": {
+      "target": "book-56/3929",
+      "title": "출혈성 뇌졸중",
+      "term": "뇌내출혈",
+      "zones": [
+        "opening",
+        "stem",
+        "diagnosis"
+      ],
+      "score": 23.77,
       "runnerUp": null
     },
     "99": {
@@ -14587,9 +16106,10 @@
       "term": "경막하혈종",
       "zones": [
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 16.83,
+      "score": 28.83,
       "runnerUp": null
     },
     "172": {
@@ -14612,7 +16132,7 @@
         "opening",
         "stem"
       ],
-      "score": 17.7,
+      "score": 28.7,
       "runnerUp": null
     },
     "177": {
@@ -14644,7 +16164,7 @@
       "zones": [
         "correct"
       ],
-      "score": 13.2,
+      "score": 24.2,
       "runnerUp": null
     },
     "199": {
@@ -14686,7 +16206,7 @@
       "zones": [
         "correct"
       ],
-      "score": 13.9,
+      "score": 24.9,
       "runnerUp": null
     },
     "206": {
@@ -14697,7 +16217,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.7,
+      "score": 27.7,
       "runnerUp": null
     },
     "207": {
@@ -14741,7 +16261,7 @@
         "opening",
         "stem"
       ],
-      "score": 17.7,
+      "score": 28.7,
       "runnerUp": null
     },
     "246": {
@@ -14749,9 +16269,21 @@
       "title": "출혈성 뇌졸중",
       "term": "지주막하출혈",
       "zones": [
-        "correct"
+        "correct",
+        "opening"
       ],
-      "score": 15.9,
+      "score": 27.9,
+      "runnerUp": null
+    },
+    "258": {
+      "target": "book-56/3925",
+      "title": "뇌수막염",
+      "term": "meningitis",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 23.17,
       "runnerUp": null
     },
     "259": {
@@ -14762,7 +16294,7 @@
         "correct",
         "opening"
       ],
-      "score": 17.17,
+      "score": 28.17,
       "runnerUp": null
     },
     "260": {
@@ -14772,7 +16304,7 @@
       "zones": [
         "correct"
       ],
-      "score": 15.77,
+      "score": 26.77,
       "runnerUp": null
     },
     "342": {
@@ -14782,7 +16314,7 @@
       "zones": [
         "correct"
       ],
-      "score": 15.83,
+      "score": 26.83,
       "runnerUp": null
     },
     "344": {
@@ -14792,7 +16324,7 @@
       "zones": [
         "correct"
       ],
-      "score": 15.83,
+      "score": 26.83,
       "runnerUp": null
     },
     "359": {
@@ -14802,7 +16334,7 @@
       "zones": [
         "correct"
       ],
-      "score": 16.57,
+      "score": 27.57,
       "runnerUp": null
     },
     "360": {
@@ -14811,9 +16343,10 @@
       "term": "epidural hematoma",
       "zones": [
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 17.57,
+      "score": 29.57,
       "runnerUp": null
     },
     "363": {
@@ -14824,7 +16357,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.83,
+      "score": 27.83,
       "runnerUp": null
     },
     "364": {
@@ -14835,7 +16368,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.83,
+      "score": 27.83,
       "runnerUp": null
     },
     "366": {
@@ -14845,7 +16378,7 @@
       "zones": [
         "correct"
       ],
-      "score": 16.57,
+      "score": 27.57,
       "runnerUp": null
     },
     "380": {
@@ -14888,11 +16421,22 @@
       "zones": [
         "correct"
       ],
-      "score": 16.63,
+      "score": 27.63,
       "runnerUp": null
     }
   },
   "rm": {
+    "67": {
+      "target": "book-54/3882",
+      "title": "항이뇨호르몬 질환",
+      "term": "요붕증",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 20.2,
+      "runnerUp": null
+    },
     "73": {
       "target": "book-67/4341",
       "title": "척수 손상",
@@ -14912,7 +16456,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.97,
+      "score": 27.97,
       "runnerUp": null
     },
     "132": {
@@ -14921,9 +16465,10 @@
       "term": "회전근개파열",
       "zones": [
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 16.9,
+      "score": 28.9,
       "runnerUp": null
     },
     "140": {
@@ -14934,7 +16479,7 @@
         "correct",
         "opening"
       ],
-      "score": 17.57,
+      "score": 28.57,
       "runnerUp": null
     },
     "152": {
@@ -14945,8 +16490,38 @@
         "correct",
         "opening"
       ],
-      "score": 17.3,
+      "score": 28.3,
       "runnerUp": null
+    },
+    "165": {
+      "target": "book-59/4086",
+      "title": "뇌성마비",
+      "term": "뇌성마비",
+      "zones": [
+        "opening",
+        "stem",
+        "diagnosis"
+      ],
+      "score": 18.27,
+      "runnerUp": null
+    }
+  },
+  "cs": {
+    "24": {
+      "target": "book-66/4326",
+      "title": "기타 혈관 질환",
+      "term": "하지정맥류",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 20.33,
+      "runnerUp": null
+    },
+    "93": {
+      "target": "book-66/4325",
+      "title": "깊은정맥혈전증",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
     }
   },
   "an": {
@@ -14957,7 +16532,17 @@
       "zones": [
         "correct"
       ],
-      "score": 13.33,
+      "score": 24.33,
+      "runnerUp": null
+    },
+    "pdf-0338": {
+      "target": "book-59/4097",
+      "title": "기관지 천식",
+      "term": "기관지 천식",
+      "zones": [
+        "correct"
+      ],
+      "score": 21.33,
       "runnerUp": null
     }
   },
@@ -15046,7 +16631,7 @@
       "zones": [
         "correct"
       ],
-      "score": 15.77,
+      "score": 26.77,
       "runnerUp": null
     },
     "pdf-0174": {
@@ -15110,9 +16695,10 @@
       "term": "망막정맥폐쇄",
       "zones": [
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 16.9,
+      "score": 28.9,
       "runnerUp": null
     },
     "pdf-0233": {
@@ -15195,7 +16781,7 @@
       "zones": [
         "correct"
       ],
-      "score": 15.77,
+      "score": 26.77,
       "runnerUp": null
     },
     "pdf-0246": {
@@ -15206,7 +16792,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.77,
+      "score": 27.77,
       "runnerUp": null
     },
     "pdf-0250": {
@@ -15238,7 +16824,18 @@
       "zones": [
         "correct"
       ],
-      "score": 15.9,
+      "score": 26.9,
+      "runnerUp": null
+    },
+    "pdf-0272": {
+      "target": "book-56/3943",
+      "title": "망막박리",
+      "term": "망막박리",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.77,
       "runnerUp": null
     },
     "pdf-0305": {
@@ -15252,6 +16849,40 @@
       "score": 13.7,
       "runnerUp": null
     },
+    "pdf-0316": {
+      "target": "book-56/3941",
+      "title": "녹내장",
+      "term": "녹내장",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.7,
+      "runnerUp": null
+    },
+    "pdf-0328": {
+      "target": "book-56/3941",
+      "title": "녹내장",
+      "term": "녹내장",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.7,
+      "runnerUp": null
+    },
+    "pdf-0330": {
+      "target": "book-56/3941",
+      "title": "녹내장",
+      "term": "녹내장",
+      "zones": [
+        "opening",
+        "stem",
+        "diagnosis"
+      ],
+      "score": 23.7,
+      "runnerUp": null
+    },
     "pdf-0405": {
       "target": "book-56/3948",
       "title": "시신경염",
@@ -15261,6 +16892,29 @@
         "stem"
       ],
       "score": 13.77,
+      "runnerUp": null
+    },
+    "pdf-0413": {
+      "target": "book-56/3948",
+      "title": "시신경염",
+      "term": "시신경염",
+      "zones": [
+        "opening",
+        "stem",
+        "diagnosis"
+      ],
+      "score": 23.77,
+      "runnerUp": null
+    },
+    "pdf-0440": {
+      "target": "book-56/3939",
+      "title": "각막 질환",
+      "term": "각막궤양",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.77,
       "runnerUp": null
     },
     "pdf-0005": {
@@ -15284,7 +16938,18 @@
         "opening",
         "stem"
       ],
-      "score": 15.4,
+      "score": 26.4,
+      "runnerUp": null
+    },
+    "pdf-0116": {
+      "target": "book-64/4244",
+      "title": "아나필락시스",
+      "term": "아나필락시스",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 20.4,
       "runnerUp": null
     },
     "pdf-0118": {
@@ -15295,7 +16960,7 @@
         "correct",
         "opening"
       ],
-      "score": 14.4,
+      "score": 25.4,
       "runnerUp": null
     },
     "pdf-0119": {
@@ -15306,7 +16971,7 @@
         "correct",
         "opening"
       ],
-      "score": 14.4,
+      "score": 25.4,
       "runnerUp": null
     }
   },
@@ -15319,7 +16984,7 @@
         "correct",
         "opening"
       ],
-      "score": 15.5,
+      "score": 26.5,
       "runnerUp": null
     },
     "pdf-0049": {
@@ -15328,9 +16993,10 @@
       "term": "말라리아",
       "zones": [
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 14.27,
+      "score": 26.27,
       "runnerUp": null
     },
     "pdf-0050": {
@@ -15339,9 +17005,10 @@
       "term": "거대적혈모구빈혈",
       "zones": [
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 14.53,
+      "score": 26.53,
       "runnerUp": null
     },
     "pdf-0051": {
@@ -15350,10 +17017,27 @@
       "term": "거대적혈모구빈혈",
       "zones": [
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 14.53,
+      "score": 26.53,
       "runnerUp": null
+    },
+    "pdf-0080": {
+      "target": "book-71/4468",
+      "title": "용혈성 빈혈",
+      "term": "용혈성 빈혈",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 20.33,
+      "runnerUp": null
+    },
+    "pdf-0012": {
+      "target": "book-67/4333",
+      "title": "수혈 부작용",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
     }
   },
   "lm4": {
@@ -15364,7 +17048,7 @@
       "zones": [
         "correct"
       ],
-      "score": 13.47,
+      "score": 24.47,
       "runnerUp": null
     },
     "pdf-0036": {
@@ -15375,7 +17059,7 @@
         "correct",
         "opening"
       ],
-      "score": 11.2,
+      "score": 22.2,
       "runnerUp": null
     },
     "pdf-0071": {
@@ -15384,9 +17068,10 @@
       "term": "전신경화증",
       "zones": [
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 14.33,
+      "score": 26.33,
       "runnerUp": null
     },
     "pdf-0090": {
@@ -15397,7 +17082,7 @@
         "correct",
         "opening"
       ],
-      "score": 14.4,
+      "score": 25.4,
       "runnerUp": null
     },
     "pdf-0093": {
@@ -15409,20 +17094,33 @@
         "opening",
         "stem"
       ],
-      "score": 15.4,
+      "score": 26.4,
       "runnerUp": null
     }
   },
   "os": {
+    "pdf-0034": {
+      "target": "book-54/3897",
+      "title": "골다공증",
+      "term": "골다공증",
+      "zones": [
+        "opening",
+        "stem",
+        "diagnosis"
+      ],
+      "score": 21.27,
+      "runnerUp": null
+    },
     "pdf-0050": {
       "target": "book-55/3907",
       "title": "류마티스 관절염",
       "term": "류마티스 관절염",
       "zones": [
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 14.47,
+      "score": 26.47,
       "runnerUp": null
     },
     "pdf-0051": {
@@ -15433,7 +17131,7 @@
         "correct",
         "opening"
       ],
-      "score": 14.47,
+      "score": 25.47,
       "runnerUp": null
     },
     "pdf-0053": {
@@ -15444,7 +17142,7 @@
         "correct",
         "opening"
       ],
-      "score": 14.13,
+      "score": 25.13,
       "runnerUp": null
     },
     "pdf-0054": {
@@ -15453,9 +17151,10 @@
       "term": "gout",
       "zones": [
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 14.27,
+      "score": 26.27,
       "runnerUp": null
     },
     "pdf-0055": {
@@ -15465,7 +17164,51 @@
       "zones": [
         "correct"
       ],
-      "score": 13.27,
+      "score": 24.27,
+      "runnerUp": null
+    },
+    "pdf-0060": {
+      "target": "book-55/3915",
+      "title": "강직성 척추염",
+      "term": "강직성 척추염",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 20.4,
+      "runnerUp": null
+    },
+    "pdf-0061": {
+      "target": "book-55/3915",
+      "title": "강직성 척추염",
+      "term": "강직성 척추염",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 20.4,
+      "runnerUp": null
+    },
+    "pdf-0092": {
+      "target": "book-53/3860",
+      "title": "골수염",
+      "term": "골수염",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 20.2,
+      "runnerUp": null
+    },
+    "pdf-0099": {
+      "target": "book-53/3860",
+      "title": "골수염",
+      "term": "골수염",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 20.2,
       "runnerUp": null
     },
     "pdf-0111": {
@@ -15475,7 +17218,7 @@
       "zones": [
         "correct"
       ],
-      "score": 16.7,
+      "score": 27.7,
       "runnerUp": null
     },
     "pdf-0147": {
@@ -15486,7 +17229,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.9,
+      "score": 27.9,
       "runnerUp": null
     },
     "pdf-0148": {
@@ -15497,7 +17240,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.9,
+      "score": 27.9,
       "runnerUp": null
     },
     "pdf-0149": {
@@ -15508,7 +17251,7 @@
         "correct",
         "opening"
       ],
-      "score": 16.77,
+      "score": 27.77,
       "runnerUp": null
     },
     "pdf-0151": {
@@ -15519,7 +17262,7 @@
         "correct",
         "opening"
       ],
-      "score": 17.3,
+      "score": 28.3,
       "runnerUp": null
     },
     "pdf-0243": {
@@ -15540,7 +17283,7 @@
       "zones": [
         "correct"
       ],
-      "score": 16.1,
+      "score": 27.1,
       "runnerUp": null
     },
     "pdf-0248": {
@@ -15551,7 +17294,18 @@
         "correct",
         "opening"
       ],
-      "score": 17.1,
+      "score": 28.1,
+      "runnerUp": null
+    },
+    "pdf-0251": {
+      "target": "book-56/3971",
+      "title": "고관절 질환",
+      "term": "대퇴골두무혈성괴사",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 23.1,
       "runnerUp": null
     },
     "pdf-0279": {
@@ -15561,7 +17315,18 @@
       "zones": [
         "correct"
       ],
-      "score": 15.77,
+      "score": 26.77,
+      "runnerUp": null
+    },
+    "pdf-0306": {
+      "target": "book-55/3907",
+      "title": "류마티스 관절염",
+      "term": "류마티스 관절염",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 20.47,
       "runnerUp": null
     },
     "pdf-0347": {
@@ -15570,10 +17335,16 @@
       "term": "구획증후군",
       "zones": [
         "correct",
-        "opening"
+        "opening",
+        "diagnosis"
       ],
-      "score": 16.83,
+      "score": 28.83,
       "runnerUp": null
+    },
+    "pdf-0118": {
+      "target": "book-56/3969",
+      "title": "유착성 관절낭염",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
     }
   }
 }

@@ -27,6 +27,13 @@ OVERRIDES = {
  ('pedi','316'):'book-60/4114', ('pedi','590'):'book-60/4108',
  ('su','250'):None, ('su','955'):None, ('uro','317'):None,
  ('og','37'):'book-57/4028',
+ ('og','35'):'book-57/4013', ('og','39'):'book-57/4013',
+ ('og','130'):'book-57/4027', ('og','285'):'book-57/4014', ('og','741'):'book-57/4020',
+ ('ob','326'):'book-58/4041', ('su','149'):None, ('su','584'):None,
+ ('su','674'):'book-66/4299', ('pm','913'):'book-65/4259',
+ ('pm','924'):'book-65/4294', ('pm','929'):'book-65/4253',
+ ('lm3','pdf-0012'):'book-67/4333', ('os','pdf-0118'):'book-56/3969',
+ ('cs','93'):'book-66/4325',
 }
 SYNONYMS = {
  '3832':'tetanus|파상풍', '3837':'vibrio vulnificus|비브리오 패혈증',
@@ -93,6 +100,11 @@ SYNONYMS = {
  '4025':'endometriosis', '4027':'자궁선근증|adenomyosis', '4028':'menopause',
  '4030':'정상 분만', '4033':'전치태반|태반조기박리|placenta previa|placental abruption',
  '4034':'산후출혈|산후 출혈',
+ '4035':'산욕기|유방울혈', '4036':'산전진찰|산전관리', '4037':'산전진단|목덜미투명대|목덜미 투명대|융모막융모생검',
+ '4039':'양수과다증|양수과소증|전치혈관|태반유착',
+ '4041':'전자간증|자간증|임신중독증|임신성고혈압|preeclampsia|eclampsia',
+ '4042':'비수축검사|태아생물리학계수|태아안녕평가|생물리학적계수',
+ '4045':'임신성당뇨병|임신성당뇨|gestational diabetes',
  '4057':'소아특발관절염|소아류마티스관절염', '4058':'henoch-schonlein|헤노흐|IgA혈관염',
  '4059':'kawasaki|가와사키', '4063':'선천부신과형성|congenital adrenal hyperplasia',
  '4062':'선천갑상샘저하증|선천성갑상샘저하증|선천갑상선저하증|congenital hypothyroidism',
@@ -136,6 +148,28 @@ def load():
     return json.loads((ROOT/'theory-index.js').read_text(encoding='utf8').removeprefix('globalThis.DAPCHIGI_THEORY_INDEX = ').rstrip(';\n'))
 
 
+def main_explanation(q):
+    """Use the same foreground text as the learner, excluding old answer variants."""
+    for text in [q.get('learnerExplanation'),q.get('questionExplanation'),q.get('explanationRevision',{}).get('html'),q.get('recoveredExplanation')]:
+        if text:return html.unescape(re.sub('<[^>]+>',' ',text))
+    raw=q.get('originalAnswerText','')
+    short=len(re.sub(r'해설|정답|답|번|[\s:：,①-⑩\d.()]','',raw))<10
+    body=html.unescape(re.sub('<[^>]+>',' ',q.get('bodyHtml','')))
+    return body if short and len(body)>80 and '별도 해설이 없' not in body else raw or body
+
+
+def explicit_focus(text,alias):
+    # A positive diagnosis or named central concept in the opening explanation.
+    # Never promote a differential, negation, or later wrong-option discussion.
+    opening=re.split(r'오답|[①②③④⑤]\s*[:.]|(?:\n|^)\s*[1-5][.)]\s|\n\s*\d+번[.]',text)[0][:400]
+    for sentence in re.split(r'\n|(?<=[.!?])\s+',opening):
+        value=norm(sentence)
+        if alias not in value or re.search(r'아니|배제|없으|없다|감별|반면|비교|예방|다음으로|경우|때고려',value):continue
+        if re.search(r'(?:진단|의심되는질환|의심되는진단|원인질환)'+re.escape(alias),value):return True
+        if re.search(re.escape(alias)+r'(?:이|가|에|을|를)?(?:의심|해당|입니다|이다|의전형|소견)',value):return True
+    return False
+
+
 def main():
     index = load(); entries = index['entries']; books = {b['id']:b for b in index['books']}
     candidates = {}
@@ -151,7 +185,7 @@ def main():
     for subject in data['subjects']:
         sid=subject['id']
         for q in subject['items']:
-            text = q.get('questionExplanation') or q.get('explanationRevision',{}).get('html') or q.get('recoveredExplanation') or q.get('originalAnswerText') or q.get('bodyHtml','')
+            text = main_explanation(q)
             # Wrong-option explanations and old-year variants should not outrank the main explanation.
             opening = re.split(r'오답|[①②③④⑤]\s*[:.]',text)[0][:700]
             correct=' '.join(q['choices'][a-1] for a in q['answer'] if 1<=a<=len(q['choices']))
@@ -167,7 +201,10 @@ def main():
                     if raw.isascii() and len(alias)<=4:
                         original=' '.join([q.get('section',''),correct,q['stem'],opening])
                         if not re.search(r'(?<![A-Za-z])'+re.escape(raw)+r'(?![A-Za-z])',original,re.I):continue
-                    found=[(z,w) for z,w in [('section',15),('correct',13),('opening',10),('stem',8)] if alias in zones[z]]
+                    if len(alias)<=2:
+                        original=' '.join([q.get('section',''),correct,q['stem'],opening])
+                        if not re.search(r'(?<![가-힣A-Za-z])'+re.escape(raw)+r'(?:[이가의로는을를와과]|(?=\s|$|[,.)]))',original):continue
+                    found=[(z,w) for z,w in [('section',15),('correct',24),('opening',10),('stem',8)] if alias in zones[z]]
                     if not found:continue
                     # Long correct statements often mention a complication or a
                     # differential, not the topic. Only a named answer is decisive.
@@ -176,11 +213,13 @@ def main():
                     direct_stem = bool(re.search(re.escape(alias)+r'(?:에대한|에관한|의특징|의진단|의치료|의원인|의병태|의증상|의분류)',zones['stem']))
                     has_section=any(z=='section' for z,w in found)
                     has_answer=any(z=='correct' for z,w in found)
-                    if not has_section and not has_answer and not direct_stem:
+                    has_focus=not heading and len(alias)>=3 and not re.search(r'옳|틀|아닌|잘못|맞는|가장흔',zones['stem']) and explicit_focus(text,alias)
+                    if has_focus:found.append(('diagnosis',19))
+                    if not has_section and not has_answer and not direct_stem and not has_focus:
                         # A disease in the history or the explanation alone is not
                         # enough to identify what this question is actually testing.
                         continue
-                    if len(found)<2 and not has_answer and not direct_stem:continue
+                    if len(found)<2 and not has_answer and not direct_stem and not has_focus:continue
                     if not found:continue
                     score=max(w for z,w in found) + min(3,len(found)-1) + min(1.5,len(alias)/15)
                     if heading:score-=2

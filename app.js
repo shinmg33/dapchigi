@@ -581,7 +581,7 @@
             })()
           : null,
       ]),
-      el("div", { class: "stem-zone", "data-hl-zone": item.questionRevision ? "revised-stem" : "stem" }, renderStem(item.stem)),
+      el("div", { class: "stem-zone", "data-hl-zone": item.learnerPreviousQuestion ? "learner-stem" : item.questionRevision ? "revised-stem" : "stem" }, renderStem(item.stem)),
     );
 
     if (item.questionNotice) card.append(el('p', {class:'source-label question-notice'}, item.questionNotice));
@@ -611,7 +611,7 @@
 
       const btn = el("button", { class: classes.join(" "), type: "button", onclick: () => { if (!tool) pick(item, n); } }, [
         el("span", { class: "num" }, CIRCLED[i] ?? `${n}.`),
-        el("span", { "data-hl-zone": `${item.questionRevision ? 'revised-' : ''}ch-${i}` }, text),
+        el("span", { "data-hl-zone": `${item.learnerPreviousQuestion ? 'learner-' : item.questionRevision ? 'revised-' : ''}ch-${i}` }, text),
       ]);
       if (graded) btn.disabled = true;
       list.append(el("li", {}, btn));
@@ -718,6 +718,16 @@
     }
 
     if (showAnswer) {
+      if (item.learnerPreviousQuestion) {
+        const old = item.learnerPreviousQuestion;
+        const prefix = old.revised ? 'revised-' : '';
+        card.append(el('details', {class:'previous-question learner-previous-question'}, [
+          el('summary', {}, '이전 버전의 문제·보기와 형광펜 표시'),
+          el('p', {class:'source-label'}, '원문을 다시 대조하여 위의 문제와 보기를 정리했습니다.'),
+          el('div', {'data-hl-zone':`${prefix}stem`}, renderStem(old.stem)),
+          el('ol', {}, old.choices.map((text,i)=>el('li', {'data-hl-zone':`${prefix}ch-${i}`},text))),
+        ]));
+      }
       if (item.previousQuestion) {
         const old = item.previousQuestion;
         const previous = el('details', {class:'previous-question'}, [
@@ -770,7 +780,7 @@
         expWrap = el("div", { class: "explain" }, el("div", { "data-hl-zone": "explain" }, expChildren));
       }
       const sourceIsShort = (item.originalAnswerText || '').replace(/해설|정답|답|번|[\s:：,①-⑩\d.()]/g, '').length < 10;
-      const fallbackStudy = item.legacySource && sourceIsShort && (item.bodyHtml || '').replace(/<[^>]*>/g, '').length > 80;
+      const fallbackStudy = item.legacySource && sourceIsShort && !/별도 해설이 없/.test(item.bodyHtml || '') && (item.bodyHtml || '').replace(/<[^>]*>/g, '').length > 80;
       const revision = item.explanationRevision || (fallbackStudy ? {html:item.bodyHtml} : null);
       if (revision || item.recoveredExplanation) {
         const oldWrap = expWrap;
@@ -803,6 +813,17 @@
           el('div', {class:'source-explanation', 'data-hl-zone':'question-explain'}, item.questionExplanation),
           el('details', {class:'previous-explanation'}, [el('summary', {}, '기존 해설 글 보기'), previous]),
         ]);
+        if (answerSource) expWrap.append(renderSourcePanel(item, true));
+      }
+      if (item.learnerExplanation) {
+        const previous = expWrap;
+        expWrap = el('div', {class:'explain learner-explanation'}, [
+          el('p', {class:'answer-line'}, item.answer.length ? `정답: ${item.answer.map(n=>CIRCLED[n-1] || n).join(', ')}` : '해설에서 답을 확인하세요.'),
+          el('div', {class:'source-explanation', 'data-hl-zone':'learner-explain'}, item.learnerExplanation),
+          el('details', {class:'previous-explanation'}, [el('summary', {}, '이전 해설과 형광펜 표시'), previous]),
+        ]);
+        if (item.images_a?.length) expWrap.append(el('div', {class:'images'}, item.images_a.map(src=>
+          el('img', {src,alt:`${item.no}번 해설 이미지`,loading:'lazy',onclick:()=>openLightbox(src)}))));
         if (answerSource) expWrap.append(renderSourcePanel(item, true));
       }
       const fullSource = renderFullSource(item);

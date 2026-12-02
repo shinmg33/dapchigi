@@ -1,0 +1,9806 @@
+{
+ "pedi": {
+  "12": {
+   "sourceHash": "07e925ece35d9015ca60efcc762fd184444b1e8388e097403def9db031a88ddd",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pedi/p0009.webp",
+     "page": 9,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0010.webp",
+     "page": 10,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pedi/p0009.webp",
+     "page": 9,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0010.webp",
+     "page": 10,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "file": "pedi.pdf",
+   "page": 9,
+   "method": "question-text",
+   "originalPages": [
+    9
+   ]
+  },
+  "122": {
+   "sourceHash": "6c4183b34c9f4db7c5c87b34b5602e675babfbea0a24730233199e8aee045048",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pedi/p0074.webp",
+     "page": 74,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0075.webp",
+     "page": 75,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pedi/p0074.webp",
+     "page": 74,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0075.webp",
+     "page": 75,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "file": "pedi.pdf",
+   "page": 74,
+   "method": "original-text-span",
+   "originalPages": [
+    74
+   ]
+  },
+  "131": {
+   "sourceHash": "5d3c38fd2c7dc84795c2b9b3d64f9b70ba4185c0b0cf8fa88b0103d88bad530e",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pedi/p0078.webp",
+     "page": 78,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0079.webp",
+     "page": 79,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pedi/p0078.webp",
+     "page": 78,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0079.webp",
+     "page": 79,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "file": "pedi.pdf",
+   "page": 78,
+   "method": "question-text",
+   "originalPages": [
+    78
+   ]
+  },
+  "143": {
+   "sourceHash": "b76faa8db7c37900e7f4cc1680776194e430f0835cd47dff3c6134054957ac7b",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pedi/p0084.webp",
+     "page": 84,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0085.webp",
+     "page": 85,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pedi/p0084.webp",
+     "page": 84,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0085.webp",
+     "page": 85,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "file": "pedi.pdf",
+   "page": 84,
+   "method": "question-text",
+   "originalPages": [
+    84
+   ]
+  },
+  "161": {
+   "sourceHash": "2e9d6d7d5eb132fc57eff778abb76c97a829e786a13c183b111773158faae1ad",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pedi/p0094.webp",
+     "page": 94,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pedi/p0094.webp",
+     "page": 94,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "file": "pedi.pdf",
+   "page": 94,
+   "method": "original-text-span",
+   "originalPages": [
+    94
+   ]
+  },
+  "162": {
+   "sourceHash": "ecf1b406a9d593169307c6447091daacd38eb4a477776f33c74e074a33c108c2",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pedi/p0094.webp",
+     "page": 94,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pedi/p0094.webp",
+     "page": 94,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "file": "pedi.pdf",
+   "page": 94,
+   "method": "original-text-span",
+   "originalPages": [
+    94
+   ]
+  },
+  "219": {
+   "sourceHash": "8aa066e7512b0c97af144215e706171108df1a0a61cabcc7566606ffcd59d5ea",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pedi/p0123.webp",
+     "page": 123,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pedi/p0123.webp",
+     "page": 123,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "file": "pedi.pdf",
+   "page": 123,
+   "method": "original-text-span",
+   "originalPages": [
+    123
+   ]
+  },
+  "239": {
+   "sourceHash": "26ced5ad4c24a43e853f7907827fdd759951f9276352900bd7bb2bcb0424161c",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pedi/p0134.webp",
+     "page": 134,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pedi/p0134.webp",
+     "page": 134,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "file": "pedi.pdf",
+   "page": 134,
+   "method": "question-text",
+   "originalPages": [
+    133,
+    134
+   ]
+  },
+  "254": {
+   "sourceHash": "810caccb00a7f399ecbb4eb6232fa468b274e79c483ae3ce1201a9c79be70dba",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pedi/p0142.webp",
+     "page": 142,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0143.webp",
+     "page": 143,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pedi/p0142.webp",
+     "page": 142,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0143.webp",
+     "page": 143,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "file": "pedi.pdf",
+   "page": 142,
+   "method": "original-text-span",
+   "originalPages": [
+    142
+   ]
+  },
+  "371": {
+   "sourceHash": "20b280f3ef5f6bd67953956d09e643a5c91cf30b4d83590109d946e30c8e36e2",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pedi/p0201.webp",
+     "page": 201,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0202.webp",
+     "page": 202,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pedi/p0201.webp",
+     "page": 201,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0202.webp",
+     "page": 202,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "file": "pedi.pdf",
+   "page": 201,
+   "method": "question-text",
+   "originalPages": [
+    201
+   ]
+  },
+  "415": {
+   "sourceHash": "024f51e99a923271c3d034f7dc9226952507bf78ab5b070883944e04b161d2ff",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pedi/p0222.webp",
+     "page": 222,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0223.webp",
+     "page": 223,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pedi/p0222.webp",
+     "page": 222,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0223.webp",
+     "page": 223,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "file": "pedi.pdf",
+   "page": 222,
+   "method": "original-text-span",
+   "originalPages": [
+    222
+   ]
+  },
+  "563": {
+   "sourceHash": "71502ab1ea333290391d5e874b3e3e5288720254d3c03abdd75e0489af3aa2a5",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pedi/p0303.webp",
+     "page": 303,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0304.webp",
+     "page": 304,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pedi/p0303.webp",
+     "page": 303,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0304.webp",
+     "page": 304,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "file": "pedi.pdf",
+   "page": 303,
+   "method": "original-text-span",
+   "originalPages": [
+    303
+   ]
+  },
+  "707": {
+   "sourceHash": "59335f388df495f37e7ba0776ce93a5a4c0ce051b4dd75cbbf1a29660a9af37d",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pedi/p0369.webp",
+     "page": 369,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0370.webp",
+     "page": 370,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pedi/p0369.webp",
+     "page": 369,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0370.webp",
+     "page": 370,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "file": "pedi.pdf",
+   "page": 369,
+   "method": "original-text-span",
+   "originalPages": [
+    369
+   ]
+  },
+  "709": {
+   "sourceHash": "acd337937307de489546954220b5872e4e93d393a08a691aea96d34c110da8ae",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pedi/p0371.webp",
+     "page": 371,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0372.webp",
+     "page": 372,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pedi/p0371.webp",
+     "page": 371,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0372.webp",
+     "page": 372,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "file": "pedi.pdf",
+   "page": 371,
+   "method": "question-text",
+   "originalPages": [
+    371
+   ]
+  },
+  "808": {
+   "sourceHash": "59d3389fbb5ae87465afce67ba3bf54a671e4826fea5c58444295f3ee8cee03e",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pedi/p0423.webp",
+     "page": 423,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pedi/p0423.webp",
+     "page": 423,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "file": "pedi.pdf",
+   "page": 423,
+   "method": "question-text",
+   "originalPages": [
+    423
+   ]
+  },
+  "848": {
+   "sourceHash": "6a213f3136e6cf6b67052787de5f8ce10838752f922617c77e0dd3cdd2fcdf79",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pedi/p0439.webp",
+     "page": 439,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0440.webp",
+     "page": 440,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0441.webp",
+     "page": 441,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pedi/p0439.webp",
+     "page": 439,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0440.webp",
+     "page": 440,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0441.webp",
+     "page": 441,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "file": "pedi.pdf",
+   "page": 439,
+   "method": "question-text",
+   "originalPages": [
+    440
+   ]
+  },
+  "868": {
+   "sourceHash": "63ef35d24f9038e3f8f40e78521086d882ece033e1e17935878852e0a746f928",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pedi/p0449.webp",
+     "page": 449,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0450.webp",
+     "page": 450,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pedi/p0449.webp",
+     "page": 449,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0450.webp",
+     "page": 450,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "file": "pedi.pdf",
+   "page": 449,
+   "method": "question-text",
+   "originalPages": [
+    449
+   ]
+  },
+  "873": {
+   "sourceHash": "21d82ec5fe22b41ef94032c0c3dcc3af67b712406d287792dc0dfb701a1defe6",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pedi/p0452.webp",
+     "page": 452,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0453.webp",
+     "page": 453,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pedi/p0452.webp",
+     "page": 452,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0453.webp",
+     "page": 453,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "file": "pedi.pdf",
+   "page": 452,
+   "method": "question-text",
+   "originalPages": [
+    452
+   ]
+  },
+  "923": {
+   "sourceHash": "76db4963e9e49665c00bf312b07153f0c05437515d088f469d340168cfe2ad2d",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pedi/p0476.webp",
+     "page": 476,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pedi/p0476.webp",
+     "page": 476,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "file": "pedi.pdf",
+   "page": 476,
+   "method": "question-text",
+   "originalPages": [
+    476
+   ]
+  },
+  "924": {
+   "sourceHash": "49dcd50f23d8ab07406345a5ccbb03ff2039bc631da2880431ae946e1f8cdfe9",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pedi/p0476.webp",
+     "page": 476,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0477.webp",
+     "page": 477,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pedi/p0476.webp",
+     "page": 476,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0477.webp",
+     "page": 477,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "file": "pedi.pdf",
+   "page": 476,
+   "method": "question-text",
+   "originalPages": [
+    476
+   ]
+  },
+  "958": {
+   "sourceHash": "010e5eb5840795aaa9bc1fc5ba3333b68f692d46a39e5fe2900b5dd62bf0651a",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pedi/p0491.webp",
+     "page": 491,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pedi/p0491.webp",
+     "page": 491,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "file": "pedi.pdf",
+   "page": 491,
+   "method": "original-text-span",
+   "originalPages": [
+    491
+   ]
+  },
+  "990": {
+   "sourceHash": "5fb1dd01fdef9444c097d26b6e463eaa4f25b2a4caaf92367581e3b46ab102b8",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pedi/p0505.webp",
+     "page": 505,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pedi/p0505.webp",
+     "page": 505,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "file": "pedi.pdf",
+   "page": 505,
+   "method": "original-text-span",
+   "originalPages": [
+    504
+   ]
+  },
+  "1010": {
+   "sourceHash": "1a7978e2443b4840aa339ce247117315db8f6ba508668938f5aa3d18f33b5034",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pedi/p0514.webp",
+     "page": 514,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pedi/p0514.webp",
+     "page": 514,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "file": "pedi.pdf",
+   "page": 514,
+   "method": "question-text",
+   "originalPages": [
+    514
+   ]
+  },
+  "1040": {
+   "sourceHash": "7868fddf60b1aba2d82440b596c6a1cc8cddd2eec97eb221f76f1ab110901bdd",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pedi/p0526.webp",
+     "page": 526,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pedi/p0526.webp",
+     "page": 526,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "file": "pedi.pdf",
+   "page": 526,
+   "method": "question-text",
+   "originalPages": [
+    526
+   ]
+  },
+  "1143": {
+   "sourceHash": "8aa482a1eece306970229f410005657bbd3bbb2352e0412412bd792b227c93da",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pedi/p0572.webp",
+     "page": 572,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0573.webp",
+     "page": 573,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pedi/p0572.webp",
+     "page": 572,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0573.webp",
+     "page": 573,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "file": "pedi.pdf",
+   "page": 572,
+   "method": "question-text",
+   "originalPages": [
+    572
+   ]
+  },
+  "1157": {
+   "sourceHash": "b637063bdc1a9eda918455a6ce4dc4d4a42f09975e5eece624b7209237d81802",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pedi/p0579.webp",
+     "page": 579,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0580.webp",
+     "page": 580,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pedi/p0579.webp",
+     "page": 579,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0580.webp",
+     "page": 580,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "file": "pedi.pdf",
+   "page": 579,
+   "method": "original-text-span",
+   "originalPages": [
+    579
+   ]
+  },
+  "1320": {
+   "sourceHash": "f9d473ac56de11dc0c66e6819b8d0fc771f461bf350506fdbf192a25247ba1aa",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pedi/p0665.webp",
+     "page": 665,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0666.webp",
+     "page": 666,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pedi/p0665.webp",
+     "page": 665,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pedi/p0666.webp",
+     "page": 666,
+     "rect": [
+      0,
+      0,
+      595.44,
+      841.92
+     ],
+     "size": [
+      595.44,
+      841.92
+     ]
+    }
+   ],
+   "file": "pedi.pdf",
+   "page": 665,
+   "method": "question-text",
+   "originalPages": [
+    665
+   ]
+  }
+ },
+ "em": {
+  "145": {
+   "sourceHash": "3f151861e97423eb466d36d1f76f6c72585287e6cf805bf86a7cbded0e2d1d8f",
+   "sourcePages": [
+    {
+     "src": "assets/sources/em/p0065.webp",
+     "page": 65,
+     "rect": [
+      0,
+      0,
+      595.0,
+      842.0
+     ],
+     "size": [
+      595.0,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/em/p0066.webp",
+     "page": 66,
+     "rect": [
+      0,
+      0,
+      595.0,
+      842.0
+     ],
+     "size": [
+      595.0,
+      842.0
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/em/p0065.webp",
+     "page": 65,
+     "rect": [
+      0,
+      0,
+      595.0,
+      842.0
+     ],
+     "size": [
+      595.0,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/em/p0066.webp",
+     "page": 66,
+     "rect": [
+      0,
+      0,
+      595.0,
+      842.0
+     ],
+     "size": [
+      595.0,
+      842.0
+     ]
+    }
+   ],
+   "file": "em.pdf",
+   "page": 65,
+   "method": "original-text-span",
+   "originalPages": [
+    65
+   ]
+  },
+  "459": {
+   "sourceHash": "ef56b1c53c10d55ffff41e65eb71f311c8d7cdaac1d88ad9e922fbb4d6e3138d",
+   "sourcePages": [
+    {
+     "src": "assets/sources/em/p0220.webp",
+     "page": 220,
+     "rect": [
+      0,
+      0,
+      595.0,
+      842.0
+     ],
+     "size": [
+      595.0,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/em/p0221.webp",
+     "page": 221,
+     "rect": [
+      0,
+      0,
+      595.0,
+      842.0
+     ],
+     "size": [
+      595.0,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/em/p0222.webp",
+     "page": 222,
+     "rect": [
+      0,
+      0,
+      595.0,
+      842.0
+     ],
+     "size": [
+      595.0,
+      842.0
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/em/p0220.webp",
+     "page": 220,
+     "rect": [
+      0,
+      0,
+      595.0,
+      842.0
+     ],
+     "size": [
+      595.0,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/em/p0221.webp",
+     "page": 221,
+     "rect": [
+      0,
+      0,
+      595.0,
+      842.0
+     ],
+     "size": [
+      595.0,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/em/p0222.webp",
+     "page": 222,
+     "rect": [
+      0,
+      0,
+      595.0,
+      842.0
+     ],
+     "size": [
+      595.0,
+      842.0
+     ]
+    }
+   ],
+   "file": "em.pdf",
+   "page": 220,
+   "method": "original-text-span",
+   "originalPages": [
+    221,
+    222
+   ]
+  },
+  "520": {
+   "sourceHash": "b311ca416f0c35f4984ec7c3749968ec13531ac0ee648e1d437c4e6406a79a37",
+   "sourcePages": [
+    {
+     "src": "assets/sources/em/p0254.webp",
+     "page": 254,
+     "rect": [
+      0,
+      0,
+      595.0,
+      842.0
+     ],
+     "size": [
+      595.0,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/em/p0255.webp",
+     "page": 255,
+     "rect": [
+      0,
+      0,
+      595.0,
+      842.0
+     ],
+     "size": [
+      595.0,
+      842.0
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/em/p0254.webp",
+     "page": 254,
+     "rect": [
+      0,
+      0,
+      595.0,
+      842.0
+     ],
+     "size": [
+      595.0,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/em/p0255.webp",
+     "page": 255,
+     "rect": [
+      0,
+      0,
+      595.0,
+      842.0
+     ],
+     "size": [
+      595.0,
+      842.0
+     ]
+    }
+   ],
+   "file": "em.pdf",
+   "page": 254,
+   "method": "original-text-span",
+   "originalPages": [
+    254
+   ]
+  }
+ },
+ "og": {
+  "63": {
+   "sourceHash": "21100f25c6b89e15b892c22b5f0bb5501af793b5c2a1317c9178ea28d8715138",
+   "sourcePages": [
+    {
+     "src": "assets/sources/og/p0028.webp",
+     "page": 28,
+     "rect": [
+      0,
+      0,
+      594.96,
+      840.96
+     ],
+     "size": [
+      594.96,
+      840.96
+     ]
+    },
+    {
+     "src": "assets/sources/og/p0029.webp",
+     "page": 29,
+     "rect": [
+      0,
+      0,
+      594.96,
+      840.96
+     ],
+     "size": [
+      594.96,
+      840.96
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/og/p0028.webp",
+     "page": 28,
+     "rect": [
+      0,
+      0,
+      594.96,
+      840.96
+     ],
+     "size": [
+      594.96,
+      840.96
+     ]
+    },
+    {
+     "src": "assets/sources/og/p0029.webp",
+     "page": 29,
+     "rect": [
+      0,
+      0,
+      594.96,
+      840.96
+     ],
+     "size": [
+      594.96,
+      840.96
+     ]
+    }
+   ],
+   "file": "og.pdf",
+   "page": 28,
+   "method": "original-text-span",
+   "originalPages": [
+    28,
+    29
+   ]
+  },
+  "137": {
+   "sourceHash": "10be38f2a72410c2d761153e43f84c7c99df5ad0c3e93a6895ec86f3a9b0cbf5",
+   "sourcePages": [
+    {
+     "src": "assets/sources/og/p0066.webp",
+     "page": 66,
+     "rect": [
+      0,
+      0,
+      594.96,
+      840.96
+     ],
+     "size": [
+      594.96,
+      840.96
+     ]
+    },
+    {
+     "src": "assets/sources/og/p0067.webp",
+     "page": 67,
+     "rect": [
+      0,
+      0,
+      594.96,
+      840.96
+     ],
+     "size": [
+      594.96,
+      840.96
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/og/p0066.webp",
+     "page": 66,
+     "rect": [
+      0,
+      0,
+      594.96,
+      840.96
+     ],
+     "size": [
+      594.96,
+      840.96
+     ]
+    },
+    {
+     "src": "assets/sources/og/p0067.webp",
+     "page": 67,
+     "rect": [
+      0,
+      0,
+      594.96,
+      840.96
+     ],
+     "size": [
+      594.96,
+      840.96
+     ]
+    }
+   ],
+   "file": "og.pdf",
+   "page": 66,
+   "method": "question-text",
+   "originalPages": [
+    66,
+    67
+   ]
+  },
+  "217": {
+   "sourceHash": "01eafe3c884f2d79c2f8659ee9085438cd6164a7e1625f8de9b4c84dd058cd24",
+   "sourcePages": [
+    {
+     "src": "assets/sources/og/p0111.webp",
+     "page": 111,
+     "rect": [
+      0,
+      0,
+      594.96,
+      840.96
+     ],
+     "size": [
+      594.96,
+      840.96
+     ]
+    },
+    {
+     "src": "assets/sources/og/p0112.webp",
+     "page": 112,
+     "rect": [
+      0,
+      0,
+      594.96,
+      840.96
+     ],
+     "size": [
+      594.96,
+      840.96
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/og/p0111.webp",
+     "page": 111,
+     "rect": [
+      0,
+      0,
+      594.96,
+      840.96
+     ],
+     "size": [
+      594.96,
+      840.96
+     ]
+    },
+    {
+     "src": "assets/sources/og/p0112.webp",
+     "page": 112,
+     "rect": [
+      0,
+      0,
+      594.96,
+      840.96
+     ],
+     "size": [
+      594.96,
+      840.96
+     ]
+    }
+   ],
+   "file": "og.pdf",
+   "page": 111,
+   "method": "question-text",
+   "originalPages": [
+    111,
+    112
+   ]
+  },
+  "530": {
+   "sourceHash": "ab0f3670b944e5f9cbce7503557c6e037e83ffd8796c25deb4a22dd4f946681e",
+   "sourcePages": [
+    {
+     "src": "assets/sources/og/p0271.webp",
+     "page": 271,
+     "rect": [
+      0,
+      0,
+      594.96,
+      842.04
+     ],
+     "size": [
+      594.96,
+      842.04
+     ]
+    },
+    {
+     "src": "assets/sources/og/p0272.webp",
+     "page": 272,
+     "rect": [
+      0,
+      0,
+      594.96,
+      842.04
+     ],
+     "size": [
+      594.96,
+      842.04
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/og/p0271.webp",
+     "page": 271,
+     "rect": [
+      0,
+      0,
+      594.96,
+      842.04
+     ],
+     "size": [
+      594.96,
+      842.04
+     ]
+    },
+    {
+     "src": "assets/sources/og/p0272.webp",
+     "page": 272,
+     "rect": [
+      0,
+      0,
+      594.96,
+      842.04
+     ],
+     "size": [
+      594.96,
+      842.04
+     ]
+    }
+   ],
+   "file": "og.pdf",
+   "page": 271,
+   "method": "original-text-span",
+   "originalPages": [
+    271,
+    272
+   ]
+  },
+  "638": {
+   "sourceHash": "a7fcdf0ffd01bdd2987946cc9edfddd47075de262a369dbdaa7c00bb51454dd4",
+   "sourcePages": [
+    {
+     "src": "assets/sources/og/p0317.webp",
+     "page": 317,
+     "rect": [
+      0,
+      0,
+      594.96,
+      840.96
+     ],
+     "size": [
+      594.96,
+      840.96
+     ]
+    },
+    {
+     "src": "assets/sources/og/p0318.webp",
+     "page": 318,
+     "rect": [
+      0,
+      0,
+      594.96,
+      840.96
+     ],
+     "size": [
+      594.96,
+      840.96
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/og/p0317.webp",
+     "page": 317,
+     "rect": [
+      0,
+      0,
+      594.96,
+      840.96
+     ],
+     "size": [
+      594.96,
+      840.96
+     ]
+    },
+    {
+     "src": "assets/sources/og/p0318.webp",
+     "page": 318,
+     "rect": [
+      0,
+      0,
+      594.96,
+      840.96
+     ],
+     "size": [
+      594.96,
+      840.96
+     ]
+    }
+   ],
+   "file": "og.pdf",
+   "page": 317,
+   "method": "original-text-span",
+   "originalPages": [
+    317,
+    318
+   ]
+  },
+  "657": {
+   "sourceHash": "dfeadcdee299537707f088802b0e5ff2158fd29dcc16d7b884ed570e032da1ce",
+   "sourcePages": [
+    {
+     "src": "assets/sources/og/p0325.webp",
+     "page": 325,
+     "rect": [
+      0,
+      0,
+      594.96,
+      840.96
+     ],
+     "size": [
+      594.96,
+      840.96
+     ]
+    },
+    {
+     "src": "assets/sources/og/p0326.webp",
+     "page": 326,
+     "rect": [
+      0,
+      0,
+      594.96,
+      840.96
+     ],
+     "size": [
+      594.96,
+      840.96
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/og/p0325.webp",
+     "page": 325,
+     "rect": [
+      0,
+      0,
+      594.96,
+      840.96
+     ],
+     "size": [
+      594.96,
+      840.96
+     ]
+    },
+    {
+     "src": "assets/sources/og/p0326.webp",
+     "page": 326,
+     "rect": [
+      0,
+      0,
+      594.96,
+      840.96
+     ],
+     "size": [
+      594.96,
+      840.96
+     ]
+    }
+   ],
+   "file": "og.pdf",
+   "page": 325,
+   "method": "original-text-span",
+   "originalPages": [
+    325,
+    326
+   ]
+  },
+  "749": {
+   "sourceHash": "7f5bc05071331e208904c46ba2269bdf67dd1286f15ef195649716af62102e11",
+   "sourcePages": [
+    {
+     "src": "assets/sources/og/p0361.webp",
+     "page": 361,
+     "rect": [
+      0,
+      0,
+      594.96,
+      840.96
+     ],
+     "size": [
+      594.96,
+      840.96
+     ]
+    },
+    {
+     "src": "assets/sources/og/p0362.webp",
+     "page": 362,
+     "rect": [
+      0,
+      0,
+      594.96,
+      840.96
+     ],
+     "size": [
+      594.96,
+      840.96
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/og/p0361.webp",
+     "page": 361,
+     "rect": [
+      0,
+      0,
+      594.96,
+      840.96
+     ],
+     "size": [
+      594.96,
+      840.96
+     ]
+    },
+    {
+     "src": "assets/sources/og/p0362.webp",
+     "page": 362,
+     "rect": [
+      0,
+      0,
+      594.96,
+      840.96
+     ],
+     "size": [
+      594.96,
+      840.96
+     ]
+    }
+   ],
+   "file": "og.pdf",
+   "page": 361,
+   "method": "original-text-span",
+   "originalPages": [
+    361,
+    362
+   ]
+  }
+ },
+ "ob": {
+  "164": {
+   "sourceHash": "56902043cea858a30247d5823b492bf0e0e35184c6922bda8db18152607fec44",
+   "sourcePages": [
+    {
+     "src": "assets/sources/ob/p0083.webp",
+     "page": 83,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/ob/p0084.webp",
+     "page": 84,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/ob/p0083.webp",
+     "page": 83,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/ob/p0084.webp",
+     "page": 84,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "ob.pdf",
+   "page": 83,
+   "method": "original-text-span",
+   "originalPages": [
+    108
+   ]
+  }
+ },
+ "su": {
+  "169": {
+   "sourceHash": "0e1be41698660424a6461617f49fe386885265dcd425a147c320257692f48403",
+   "sourcePages": [
+    {
+     "src": "assets/sources/su/p0080.webp",
+     "page": 80,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/su/p0081.webp",
+     "page": 81,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/su/p0080.webp",
+     "page": 80,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/su/p0081.webp",
+     "page": 81,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "su.pdf",
+   "page": 80,
+   "method": "question-text",
+   "originalPages": [
+    81,
+    82
+   ]
+  },
+  "256": {
+   "sourceHash": "921d57d6697cee444310a4a6d4fc34ba4bca45f119417c429d70f9124268c368",
+   "sourcePages": [
+    {
+     "src": "assets/sources/su/p0125.webp",
+     "page": 125,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/su/p0125.webp",
+     "page": 125,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "su.pdf",
+   "page": 125,
+   "method": "question-text",
+   "originalPages": [
+    125
+   ]
+  },
+  "257": {
+   "sourceHash": "306d0958e7d383fa8db09b0794c27ac13658314904c4accd285a18a41a5b6982",
+   "sourcePages": [
+    {
+     "src": "assets/sources/su/p0125.webp",
+     "page": 125,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/su/p0126.webp",
+     "page": 126,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/su/p0127.webp",
+     "page": 127,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/su/p0125.webp",
+     "page": 125,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/su/p0126.webp",
+     "page": 126,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/su/p0127.webp",
+     "page": 127,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "su.pdf",
+   "page": 125,
+   "method": "question-text",
+   "originalPages": [
+    125
+   ]
+  },
+  "403": {
+   "sourceHash": "7f74d37d73f6a824b85e760af789320b1f419e7f9e92e71e88cd835eff9af6ab",
+   "sourcePages": [
+    {
+     "src": "assets/sources/su/p0191.webp",
+     "page": 191,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/su/p0192.webp",
+     "page": 192,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/su/p0191.webp",
+     "page": 191,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/su/p0192.webp",
+     "page": 192,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "su.pdf",
+   "page": 191,
+   "method": "question-text",
+   "originalPages": [
+    190
+   ]
+  },
+  "427": {
+   "sourceHash": "a22ad30989eb37f3c11bc4883c832af3ea829b82ffd359e10359911e4e5cc54c",
+   "sourcePages": [
+    {
+     "src": "assets/sources/su/p0201.webp",
+     "page": 201,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/su/p0202.webp",
+     "page": 202,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/su/p0201.webp",
+     "page": 201,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/su/p0202.webp",
+     "page": 202,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "su.pdf",
+   "page": 201,
+   "method": "question-text",
+   "originalPages": [
+    201
+   ]
+  },
+  "470": {
+   "sourceHash": "44493157e588846f09d6146b893bf91f54169b896f635a5aa745c8064772358d",
+   "sourcePages": [
+    {
+     "src": "assets/sources/su/p0218.webp",
+     "page": 218,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/su/p0219.webp",
+     "page": 219,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/su/p0218.webp",
+     "page": 218,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/su/p0219.webp",
+     "page": 219,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "su.pdf",
+   "page": 218,
+   "method": "question-text",
+   "originalPages": [
+    218
+   ]
+  },
+  "538": {
+   "sourceHash": "dc5cc0414f2d6d44ec7ac80eb0dd51295c7fe6ce054cc2a803d4602412778ce6",
+   "sourcePages": [
+    {
+     "src": "assets/sources/su/p0264.webp",
+     "page": 264,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/su/p0265.webp",
+     "page": 265,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/su/p0264.webp",
+     "page": 264,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/su/p0265.webp",
+     "page": 265,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "su.pdf",
+   "page": 264,
+   "method": "question-text",
+   "originalPages": [
+    264
+   ]
+  },
+  "551": {
+   "sourceHash": "e9fe1db50a20cdb7c61449723b85dc752f35fc7ee21dbafa41fb26fd19ddc64f",
+   "sourcePages": [
+    {
+     "src": "assets/sources/su/p0268.webp",
+     "page": 268,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/su/p0268.webp",
+     "page": 268,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "su.pdf",
+   "page": 268,
+   "method": "original-text-span",
+   "originalPages": [
+    268
+   ]
+  },
+  "952": {
+   "sourceHash": "843bd4b06f75b581d9dc34ba5dcbcf10add464fcc6ff1493ed4cc1b19c8dcf2b",
+   "sourcePages": [
+    {
+     "src": "assets/sources/su/p0472.webp",
+     "page": 472,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/su/p0472.webp",
+     "page": 472,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "su.pdf",
+   "page": 472,
+   "method": "original-text-span",
+   "originalPages": [
+    472
+   ]
+  },
+  "742": {
+   "sourceHash": "954f4c350af9df2937ed9d1570206e544a3c9b3ed68f130772f6c390c20214fe",
+   "sourcePages": [
+    {
+     "src": "assets/sources/su/p0368.webp",
+     "page": 368,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/su/p0368.webp",
+     "page": 368,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "su.pdf",
+   "page": 368,
+   "method": "visual-question-and-answer-region-review",
+   "originalPages": [
+    368
+   ]
+  }
+ },
+ "ps": {
+  "291": {
+   "sourceHash": "69f8f7c84745b60b46915cb86dd4887585b8ee444cfa0182989c34739d2a854c",
+   "sourcePages": [
+    {
+     "src": "assets/sources/ps/p0105.webp",
+     "page": 105,
+     "rect": [
+      0,
+      0,
+      595.28,
+      841.89
+     ],
+     "size": [
+      595.28,
+      841.89
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/ps/p0105.webp",
+     "page": 105,
+     "rect": [
+      0,
+      0,
+      595.28,
+      841.89
+     ],
+     "size": [
+      595.28,
+      841.89
+     ]
+    }
+   ],
+   "file": "ps.pdf",
+   "page": 105,
+   "method": "original-text-span",
+   "originalPages": [
+    105
+   ]
+  }
+ },
+ "pm": {
+  "120": {
+   "sourceHash": "7b325960a7bddcb71c8440596dd15956e4eb7bffa7b209c0cea6159f29a00076",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm/p0056.webp",
+     "page": 56,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    },
+    {
+     "src": "assets/sources/pm/p0057.webp",
+     "page": 57,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm/p0056.webp",
+     "page": 56,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    },
+    {
+     "src": "assets/sources/pm/p0057.webp",
+     "page": 57,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    }
+   ],
+   "file": "pm.pdf",
+   "page": 56,
+   "method": "question-text",
+   "originalPages": [
+    56
+   ]
+  },
+  "138": {
+   "sourceHash": "e8a4ed718138b75da0c9a3d938872c148c6b19f4ca10c2e0aafd25fdfc25e4a1",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm/p0064.webp",
+     "page": 64,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm/p0064.webp",
+     "page": 64,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    }
+   ],
+   "file": "pm.pdf",
+   "page": 64,
+   "method": "original-text-span",
+   "originalPages": [
+    64
+   ]
+  },
+  "142": {
+   "sourceHash": "43ceb16a2724babdd0b1d39bdc3e8718a48230469dd567a7c09b49f5cb2275bc",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm/p0065.webp",
+     "page": 65,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm/p0065.webp",
+     "page": 65,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    }
+   ],
+   "file": "pm.pdf",
+   "page": 65,
+   "method": "original-text-span",
+   "originalPages": [
+    65
+   ]
+  },
+  "170": {
+   "sourceHash": "95bbdfb85b82a73f869e045a3b39b6435ae88d65084fc81fa3429156ced64b4b",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm/p0077.webp",
+     "page": 77,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm/p0077.webp",
+     "page": 77,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    }
+   ],
+   "file": "pm.pdf",
+   "page": 77,
+   "method": "original-text-span",
+   "originalPages": [
+    18
+   ]
+  },
+  "199": {
+   "sourceHash": "ce0cce42fff0db4d4e5c124e9fe72a73c8ad61b08f7ece86ed035b365926972a",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm/p0091.webp",
+     "page": 91,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    },
+    {
+     "src": "assets/sources/pm/p0092.webp",
+     "page": 92,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm/p0091.webp",
+     "page": 91,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    },
+    {
+     "src": "assets/sources/pm/p0092.webp",
+     "page": 92,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    }
+   ],
+   "file": "pm.pdf",
+   "page": 91,
+   "method": "question-text",
+   "originalPages": [
+    90,
+    91
+   ]
+  },
+  "370": {
+   "sourceHash": "8e02699362480685ff03d4e5ccb31aa150f875754dcca03dcff9f644f3c215fc",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm/p0168.webp",
+     "page": 168,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm/p0168.webp",
+     "page": 168,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    }
+   ],
+   "file": "pm.pdf",
+   "page": 168,
+   "method": "original-text-span",
+   "originalPages": [
+    168
+   ]
+  },
+  "448": {
+   "sourceHash": "ad12812edefb46691f5757a83a2bc8afa2056dc61b2aa18f5147b8a620743dfd",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm/p0193.webp",
+     "page": 193,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm/p0193.webp",
+     "page": 193,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    }
+   ],
+   "file": "pm.pdf",
+   "page": 193,
+   "method": "question-text",
+   "originalPages": [
+    193
+   ]
+  },
+  "462": {
+   "sourceHash": "8a8c6169c3f143931851ae5ad117cca8a475f867b048bfb6212e1d4ee2f03e5b",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm/p0197.webp",
+     "page": 197,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    },
+    {
+     "src": "assets/sources/pm/p0198.webp",
+     "page": 198,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm/p0197.webp",
+     "page": 197,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    },
+    {
+     "src": "assets/sources/pm/p0198.webp",
+     "page": 198,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    }
+   ],
+   "file": "pm.pdf",
+   "page": 197,
+   "method": "original-text-span",
+   "originalPages": [
+    197,
+    198
+   ]
+  },
+  "561": {
+   "sourceHash": "378851dec2bf3acf346ebc9534a491fc7c224afc8db5d92c02cd30c6326dceb9",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-03/p0007.webp",
+     "page": 7,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0008.webp",
+     "page": 8,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0009.webp",
+     "page": 9,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0010.webp",
+     "page": 10,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-03/p0007.webp",
+     "page": 7,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0008.webp",
+     "page": 8,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0009.webp",
+     "page": 9,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0010.webp",
+     "page": 10,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/03.pdf",
+   "page": 7,
+   "method": "question-text",
+   "originalPages": [
+    143
+   ]
+  },
+  "568": {
+   "sourceHash": "0a786dfaa102fec6c9ac3a0d20c4773066e9b9ff8ce10b24fef3aa5c58c38010",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-15/p0006.webp",
+     "page": 6,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-15/p0007.webp",
+     "page": 7,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-15/p0006.webp",
+     "page": 6,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-15/p0007.webp",
+     "page": 7,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/15.pdf",
+   "page": 6,
+   "method": "question-text",
+   "originalPages": [
+    11
+   ]
+  },
+  "569": {
+   "sourceHash": "ea7b9725c528c953c8222cb39b176c69e99e8c1dda19dc61b7969a5945fb153a",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-15/p0007.webp",
+     "page": 7,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-15/p0007.webp",
+     "page": 7,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/15.pdf",
+   "page": 7,
+   "method": "question-text",
+   "originalPages": [
+    16
+   ]
+  },
+  "570": {
+   "sourceHash": "04680b05da017e42e77781c36a06e6cfd63166574fa7c360e2e397251b890504",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-15/p0007.webp",
+     "page": 7,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-15/p0008.webp",
+     "page": 8,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-15/p0007.webp",
+     "page": 7,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-15/p0008.webp",
+     "page": 8,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/15.pdf",
+   "page": 7,
+   "method": "question-text",
+   "originalPages": [
+    19
+   ]
+  },
+  "571": {
+   "sourceHash": "3162cf6c94c7373b54315c11481fefec70db3e3e9a80f05523d1fb09cec745b1",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-15/p0008.webp",
+     "page": 8,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-15/p0009.webp",
+     "page": 9,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-15/p0008.webp",
+     "page": 8,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-15/p0009.webp",
+     "page": 9,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/15.pdf",
+   "page": 8,
+   "method": "question-text",
+   "originalPages": [
+    26
+   ]
+  },
+  "573": {
+   "sourceHash": "9dfe8d8fe4211d850b65398d935ead93388c41a33518308b73204569ae0390c5",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-15/p0010.webp",
+     "page": 10,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-15/p0010.webp",
+     "page": 10,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/15.pdf",
+   "page": 10,
+   "method": "original-text-span",
+   "originalPages": [
+    27
+   ]
+  },
+  "574": {
+   "sourceHash": "8d636df2190765ce807b3388a8990e485eb3c51bcc2f1eb89a211d46aa6b8f5b",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-15/p0010.webp",
+     "page": 10,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-15/p0011.webp",
+     "page": 11,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-15/p0010.webp",
+     "page": 10,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-15/p0011.webp",
+     "page": 11,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/15.pdf",
+   "page": 10,
+   "method": "question-text",
+   "originalPages": [
+    27,
+    28
+   ]
+  },
+  "575": {
+   "sourceHash": "290dd3bc59ce67dec0ae2560fc4dcf62ea6531bb8006c252bf8b7b95eef6ca18",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-15/p0011.webp",
+     "page": 11,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-15/p0011.webp",
+     "page": 11,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/15.pdf",
+   "page": 11,
+   "method": "question-text",
+   "originalPages": [
+    28
+   ]
+  },
+  "578": {
+   "sourceHash": "32790a7570eb6001e89bb446cf58886760404a7ea4b379ebd5366b311aac7660",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-15/p0012.webp",
+     "page": 12,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-15/p0012.webp",
+     "page": 12,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/15.pdf",
+   "page": 12,
+   "method": "question-text",
+   "originalPages": [
+    99
+   ]
+  },
+  "581": {
+   "sourceHash": "8e06737f64fc8687a0615b000e9a348eedd7dfb9ecc2a24d9b0c2756db367c8f",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-03/p0007.webp",
+     "page": 7,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0008.webp",
+     "page": 8,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0009.webp",
+     "page": 9,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0010.webp",
+     "page": 10,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-03/p0007.webp",
+     "page": 7,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0008.webp",
+     "page": 8,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0009.webp",
+     "page": 9,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0010.webp",
+     "page": 10,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/03.pdf",
+   "page": 7,
+   "method": "question-text",
+   "originalPages": [
+    143
+   ]
+  },
+  "582": {
+   "sourceHash": "b8482805cbfa9b76ac8dc3ac9ef395ea26640872e048420eb1dada0dac65dacb",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-15/p0014.webp",
+     "page": 14,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-15/p0014.webp",
+     "page": 14,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/15.pdf",
+   "page": 14,
+   "method": "question-text",
+   "originalPages": [
+    102
+   ]
+  },
+  "587": {
+   "sourceHash": "f44ae3f482becafd7d080478a6f98b73aeedfeff033af4c5515d940dab4b41c4",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-15/p0016.webp",
+     "page": 16,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-15/p0017.webp",
+     "page": 17,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-15/p0016.webp",
+     "page": 16,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-15/p0017.webp",
+     "page": 17,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/15.pdf",
+   "page": 16,
+   "method": "question-text",
+   "originalPages": [
+    145
+   ]
+  },
+  "618": {
+   "sourceHash": "0d2971473174f416a5bf31047c01b702db56e623c5e54075e18996844eddce6a",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-15/p0032.webp",
+     "page": 32,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-15/p0033.webp",
+     "page": 33,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-15/p0034.webp",
+     "page": 34,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-15/p0035.webp",
+     "page": 35,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-15/p0032.webp",
+     "page": 32,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-15/p0033.webp",
+     "page": 33,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-15/p0034.webp",
+     "page": 34,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-15/p0035.webp",
+     "page": 35,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/15.pdf",
+   "page": 32,
+   "method": "question-text",
+   "originalPages": [
+    44,
+    45
+   ]
+  },
+  "623": {
+   "sourceHash": "86f1abbad1c34dd570f1b2a22104a25319b739c41e002cb7eac7df53b0e68d8c",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-15/p0036.webp",
+     "page": 36,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-15/p0037.webp",
+     "page": 37,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-15/p0038.webp",
+     "page": 38,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-15/p0039.webp",
+     "page": 39,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-15/p0036.webp",
+     "page": 36,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-15/p0037.webp",
+     "page": 37,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-15/p0038.webp",
+     "page": 38,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-15/p0039.webp",
+     "page": 39,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/15.pdf",
+   "page": 36,
+   "method": "question-text",
+   "originalPages": [
+    25
+   ]
+  },
+  "642": {
+   "sourceHash": "4cfe4a49ebde155c3ba7a2294fd9dfccf03eb06ae9a069a070b8d6d5980691ce",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-15/p0050.webp",
+     "page": 50,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-15/p0051.webp",
+     "page": 51,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-15/p0050.webp",
+     "page": 50,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-15/p0051.webp",
+     "page": 51,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/15.pdf",
+   "page": 50,
+   "method": "question-text",
+   "originalPages": [
+    55
+   ]
+  },
+  "643": {
+   "sourceHash": "eb61864e6b9d3afbf9576b43ca0a401e4e1cbee81b1d60a2f6b468584219bf32",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-15/p0051.webp",
+     "page": 51,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-15/p0051.webp",
+     "page": 51,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/15.pdf",
+   "page": 51,
+   "method": "question-text",
+   "originalPages": [
+    61,
+    62
+   ]
+  },
+  "670": {
+   "sourceHash": "980c6171f5bd9d132ba5dc0f16a1790c82ab00d7299eeb0cc57a11705460789b",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-01/p0005.webp",
+     "page": 5,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-01/p0006.webp",
+     "page": 6,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-01/p0007.webp",
+     "page": 7,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-01/p0008.webp",
+     "page": 8,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-01/p0005.webp",
+     "page": 5,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-01/p0006.webp",
+     "page": 6,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-01/p0007.webp",
+     "page": 7,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-01/p0008.webp",
+     "page": 8,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/01.pdf",
+   "page": 5,
+   "method": "question-text",
+   "originalPages": [
+    41
+   ]
+  },
+  "673": {
+   "sourceHash": "6c1d3fced51dff591e388b8c9bf04e51a38d42eed047beda19485cff035db412",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-01/p0009.webp",
+     "page": 9,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-01/p0010.webp",
+     "page": 10,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-01/p0011.webp",
+     "page": 11,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-01/p0012.webp",
+     "page": 12,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-01/p0009.webp",
+     "page": 9,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-01/p0010.webp",
+     "page": 10,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-01/p0011.webp",
+     "page": 11,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-01/p0012.webp",
+     "page": 12,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/01.pdf",
+   "page": 9,
+   "method": "original-text-span",
+   "originalPages": [
+    9
+   ]
+  },
+  "677": {
+   "sourceHash": "ba3e8d478786225694a0efaa9eae7a624a8fa482cfaefc321cde940ca93d1de4",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-01/p0012.webp",
+     "page": 12,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-01/p0013.webp",
+     "page": 13,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-01/p0014.webp",
+     "page": 14,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-01/p0015.webp",
+     "page": 15,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-01/p0012.webp",
+     "page": 12,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-01/p0013.webp",
+     "page": 13,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-01/p0014.webp",
+     "page": 14,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-01/p0015.webp",
+     "page": 15,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/01.pdf",
+   "page": 12,
+   "method": "question-text",
+   "originalPages": [
+    49
+   ]
+  },
+  "684": {
+   "sourceHash": "39eaedc6865fe0bb2df6ee3a55ac0dd8c420f0ac998e056e47da9062afc85eab",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-01/p0018.webp",
+     "page": 18,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-01/p0019.webp",
+     "page": 19,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-01/p0020.webp",
+     "page": 20,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-01/p0021.webp",
+     "page": 21,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-01/p0018.webp",
+     "page": 18,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-01/p0019.webp",
+     "page": 19,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-01/p0020.webp",
+     "page": 20,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-01/p0021.webp",
+     "page": 21,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/01.pdf",
+   "page": 18,
+   "method": "question-text",
+   "originalPages": [
+    18
+   ]
+  },
+  "687": {
+   "sourceHash": "d15d5341598f025a01b7a493cd33e0f3cd0ea6c4f8f361fd3446e6bad0cae8e7",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm/p0062.webp",
+     "page": 62,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm/p0062.webp",
+     "page": 62,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    }
+   ],
+   "file": "pm.pdf",
+   "page": 62,
+   "method": "question-text",
+   "originalPages": [
+    62
+   ]
+  },
+  "692": {
+   "sourceHash": "a1ff152bf17616e238bde37736fd335100817eb0ee371977eb7e775a91f40ff0",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-03/p0002.webp",
+     "page": 2,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0003.webp",
+     "page": 3,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0004.webp",
+     "page": 4,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0005.webp",
+     "page": 5,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-03/p0002.webp",
+     "page": 2,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0003.webp",
+     "page": 3,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0004.webp",
+     "page": 4,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0005.webp",
+     "page": 5,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/03.pdf",
+   "page": 2,
+   "method": "question-text",
+   "originalPages": [
+    43
+   ]
+  },
+  "703": {
+   "sourceHash": "e14e10b9f4fa03cb8d431fb2a05bfce73b681a724cc9018e1a11c4eeb5098ce4",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-03/p0011.webp",
+     "page": 11,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0012.webp",
+     "page": 12,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0013.webp",
+     "page": 13,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0014.webp",
+     "page": 14,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-03/p0011.webp",
+     "page": 11,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0012.webp",
+     "page": 12,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0013.webp",
+     "page": 13,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0014.webp",
+     "page": 14,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/03.pdf",
+   "page": 11,
+   "method": "question-text",
+   "originalPages": [
+    173,
+    174
+   ]
+  },
+  "706": {
+   "sourceHash": "86fbf7b3246a7656a858981b67048b97f8957b9c13c61ac505dcef06387b0818",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-03/p0014.webp",
+     "page": 14,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0015.webp",
+     "page": 15,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0016.webp",
+     "page": 16,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0017.webp",
+     "page": 17,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-03/p0014.webp",
+     "page": 14,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0015.webp",
+     "page": 15,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0016.webp",
+     "page": 16,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0017.webp",
+     "page": 17,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/03.pdf",
+   "page": 14,
+   "method": "question-text",
+   "originalPages": [
+    171
+   ]
+  },
+  "709": {
+   "sourceHash": "cf2f308ab7042e64f403001175e6ae648023b4c17c89d406d1cb138059920142",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm/p0007.webp",
+     "page": 7,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm/p0007.webp",
+     "page": 7,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    }
+   ],
+   "file": "pm.pdf",
+   "page": 7,
+   "method": "question-text",
+   "originalPages": [
+    61,
+    62
+   ]
+  },
+  "711": {
+   "sourceHash": "b054eacddf6edc758d1859327f82f0f84275b1f47d0bdba64bfb665857263ddc",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-03/p0016.webp",
+     "page": 16,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0017.webp",
+     "page": 17,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0018.webp",
+     "page": 18,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0019.webp",
+     "page": 19,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-03/p0016.webp",
+     "page": 16,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0017.webp",
+     "page": 17,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0018.webp",
+     "page": 18,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0019.webp",
+     "page": 19,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/03.pdf",
+   "page": 16,
+   "method": "question-text",
+   "originalPages": [
+    14
+   ]
+  },
+  "713": {
+   "sourceHash": "39f053859a488e700788003f1a12a65574df33b4b71b6d50fc1c62c08b7f3f01",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm/p0036.webp",
+     "page": 36,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    },
+    {
+     "src": "assets/sources/pm/p0037.webp",
+     "page": 37,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm/p0036.webp",
+     "page": 36,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    },
+    {
+     "src": "assets/sources/pm/p0037.webp",
+     "page": 37,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    }
+   ],
+   "file": "pm.pdf",
+   "page": 36,
+   "method": "question-text",
+   "originalPages": [
+    36,
+    37
+   ]
+  },
+  "732": {
+   "sourceHash": "7579f615c0022c6687bf996e7096c9546765f1c205e464c2962d5d985b2b8f43",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-03/p0029.webp",
+     "page": 29,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0030.webp",
+     "page": 30,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0031.webp",
+     "page": 31,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0032.webp",
+     "page": 32,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-03/p0029.webp",
+     "page": 29,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0030.webp",
+     "page": 30,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0031.webp",
+     "page": 31,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0032.webp",
+     "page": 32,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/03.pdf",
+   "page": 29,
+   "method": "question-text",
+   "originalPages": [
+    53
+   ]
+  },
+  "737": {
+   "sourceHash": "6a8fc153303af1bbbd5dd2fb19fa94e7965aed1e39b20b22a5410b68210e37ad",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-03/p0031.webp",
+     "page": 31,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0032.webp",
+     "page": 32,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-03/p0031.webp",
+     "page": 31,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-03/p0032.webp",
+     "page": 32,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/03.pdf",
+   "page": 31,
+   "method": "question-text",
+   "originalPages": [
+    66
+   ]
+  },
+  "757": {
+   "sourceHash": "f9b2b53c33f5fddf09f23626b5a30a0e240e6550f12a50132c050bda2fdf32ce",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-05/p0007.webp",
+     "page": 7,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-05/p0007.webp",
+     "page": 7,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/05.pdf",
+   "page": 7,
+   "method": "question-text",
+   "originalPages": [
+    184
+   ]
+  },
+  "768": {
+   "sourceHash": "f659fc9cacdfba6ee235ee77b8501eb0a890a644fe6d8b178f12bea25b4629a0",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-06/p0003.webp",
+     "page": 3,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-06/p0004.webp",
+     "page": 4,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-06/p0005.webp",
+     "page": 5,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-06/p0006.webp",
+     "page": 6,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-06/p0003.webp",
+     "page": 3,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-06/p0004.webp",
+     "page": 4,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-06/p0005.webp",
+     "page": 5,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-06/p0006.webp",
+     "page": 6,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/06.pdf",
+   "page": 3,
+   "method": "question-text",
+   "originalPages": [
+    15
+   ]
+  },
+  "770": {
+   "sourceHash": "60170c1d9e04675f429990117af4f25e841109288c7563ab5db7df34167d2ac6",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-06/p0004.webp",
+     "page": 4,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-06/p0005.webp",
+     "page": 5,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-06/p0006.webp",
+     "page": 6,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-06/p0007.webp",
+     "page": 7,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-06/p0004.webp",
+     "page": 4,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-06/p0005.webp",
+     "page": 5,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-06/p0006.webp",
+     "page": 6,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-06/p0007.webp",
+     "page": 7,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/06.pdf",
+   "page": 4,
+   "method": "question-text",
+   "originalPages": [
+    20
+   ]
+  },
+  "775": {
+   "sourceHash": "b8ae767c0167044032b5fd48fcc200432faed14acf3fb4604f52e10b139ead1d",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm/p0007.webp",
+     "page": 7,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    },
+    {
+     "src": "assets/sources/pm/p0008.webp",
+     "page": 8,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm/p0007.webp",
+     "page": 7,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    },
+    {
+     "src": "assets/sources/pm/p0008.webp",
+     "page": 8,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    }
+   ],
+   "file": "pm.pdf",
+   "page": 7,
+   "method": "question-text",
+   "originalPages": [
+    7
+   ]
+  },
+  "778": {
+   "sourceHash": "f00582deae940389a17812a3172efc9c3064149d3ddbacb4660cf34af374a900",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm/p0044.webp",
+     "page": 44,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm/p0044.webp",
+     "page": 44,
+     "rect": [
+      0,
+      0,
+      594.75,
+      842.25
+     ],
+     "size": [
+      594.75,
+      842.25
+     ]
+    }
+   ],
+   "file": "pm.pdf",
+   "page": 44,
+   "method": "question-text",
+   "originalPages": [
+    44
+   ]
+  },
+  "795": {
+   "sourceHash": "d549b7514b720c6453214cd7b5bc3088672cbc04602d03892aff216806210ea1",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-07/p0001.webp",
+     "page": 1,
+     "rect": [
+      0,
+      0,
+      595.25,
+      842.0
+     ],
+     "size": [
+      595.25,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/pm-07/p0002.webp",
+     "page": 2,
+     "rect": [
+      0,
+      0,
+      595.25,
+      842.0
+     ],
+     "size": [
+      595.25,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/pm-07/p0003.webp",
+     "page": 3,
+     "rect": [
+      0,
+      0,
+      595.25,
+      842.0
+     ],
+     "size": [
+      595.25,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/pm-07/p0004.webp",
+     "page": 4,
+     "rect": [
+      0,
+      0,
+      595.25,
+      842.0
+     ],
+     "size": [
+      595.25,
+      842.0
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-07/p0001.webp",
+     "page": 1,
+     "rect": [
+      0,
+      0,
+      595.25,
+      842.0
+     ],
+     "size": [
+      595.25,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/pm-07/p0002.webp",
+     "page": 2,
+     "rect": [
+      0,
+      0,
+      595.25,
+      842.0
+     ],
+     "size": [
+      595.25,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/pm-07/p0003.webp",
+     "page": 3,
+     "rect": [
+      0,
+      0,
+      595.25,
+      842.0
+     ],
+     "size": [
+      595.25,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/pm-07/p0004.webp",
+     "page": 4,
+     "rect": [
+      0,
+      0,
+      595.25,
+      842.0
+     ],
+     "size": [
+      595.25,
+      842.0
+     ]
+    }
+   ],
+   "file": "pm/07.pdf",
+   "page": 1,
+   "method": "question-text",
+   "originalPages": [
+    20
+   ]
+  },
+  "802": {
+   "sourceHash": "6841c24adb0183673b3e7674d86ec08fc90de4d73cb0a1d4dc14924fac9fac37",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-07/p0003.webp",
+     "page": 3,
+     "rect": [
+      0,
+      0,
+      595.25,
+      842.0
+     ],
+     "size": [
+      595.25,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/pm-07/p0004.webp",
+     "page": 4,
+     "rect": [
+      0,
+      0,
+      595.25,
+      842.0
+     ],
+     "size": [
+      595.25,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/pm-07/p0005.webp",
+     "page": 5,
+     "rect": [
+      0,
+      0,
+      595.25,
+      842.0
+     ],
+     "size": [
+      595.25,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/pm-07/p0006.webp",
+     "page": 6,
+     "rect": [
+      0,
+      0,
+      595.25,
+      842.0
+     ],
+     "size": [
+      595.25,
+      842.0
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-07/p0003.webp",
+     "page": 3,
+     "rect": [
+      0,
+      0,
+      595.25,
+      842.0
+     ],
+     "size": [
+      595.25,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/pm-07/p0004.webp",
+     "page": 4,
+     "rect": [
+      0,
+      0,
+      595.25,
+      842.0
+     ],
+     "size": [
+      595.25,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/pm-07/p0005.webp",
+     "page": 5,
+     "rect": [
+      0,
+      0,
+      595.25,
+      842.0
+     ],
+     "size": [
+      595.25,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/pm-07/p0006.webp",
+     "page": 6,
+     "rect": [
+      0,
+      0,
+      595.25,
+      842.0
+     ],
+     "size": [
+      595.25,
+      842.0
+     ]
+    }
+   ],
+   "file": "pm/07.pdf",
+   "page": 3,
+   "method": "question-text",
+   "originalPages": [
+    39
+   ]
+  },
+  "808": {
+   "sourceHash": "dfe5fe53f58e9c109d095914133df12de6b3e431c05625caf6f1f3cfb70d456b",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-07/p0006.webp",
+     "page": 6,
+     "rect": [
+      0,
+      0,
+      595.25,
+      842.0
+     ],
+     "size": [
+      595.25,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/pm-07/p0007.webp",
+     "page": 7,
+     "rect": [
+      0,
+      0,
+      595.25,
+      842.0
+     ],
+     "size": [
+      595.25,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/pm-07/p0008.webp",
+     "page": 8,
+     "rect": [
+      0,
+      0,
+      595.25,
+      842.0
+     ],
+     "size": [
+      595.25,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/pm-07/p0009.webp",
+     "page": 9,
+     "rect": [
+      0,
+      0,
+      595.25,
+      842.0
+     ],
+     "size": [
+      595.25,
+      842.0
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-07/p0006.webp",
+     "page": 6,
+     "rect": [
+      0,
+      0,
+      595.25,
+      842.0
+     ],
+     "size": [
+      595.25,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/pm-07/p0007.webp",
+     "page": 7,
+     "rect": [
+      0,
+      0,
+      595.25,
+      842.0
+     ],
+     "size": [
+      595.25,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/pm-07/p0008.webp",
+     "page": 8,
+     "rect": [
+      0,
+      0,
+      595.25,
+      842.0
+     ],
+     "size": [
+      595.25,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/pm-07/p0009.webp",
+     "page": 9,
+     "rect": [
+      0,
+      0,
+      595.25,
+      842.0
+     ],
+     "size": [
+      595.25,
+      842.0
+     ]
+    }
+   ],
+   "file": "pm/07.pdf",
+   "page": 6,
+   "method": "question-text",
+   "originalPages": [
+    145
+   ]
+  },
+  "839": {
+   "sourceHash": "f47cee1e453c86c48d9064049a526daa9a04449924f820dc7080b9d454fe9df9",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-09/p0013.webp",
+     "page": 13,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-09/p0014.webp",
+     "page": 14,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-09/p0013.webp",
+     "page": 13,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-09/p0014.webp",
+     "page": 14,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/09.pdf",
+   "page": 13,
+   "method": "question-text",
+   "originalPages": [
+    45
+   ]
+  },
+  "853": {
+   "sourceHash": "04346880d77b6f38ee890cc7e8530d064908c35a5620d8a9e20f58569a065f04",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-08/p0008.webp",
+     "page": 8,
+     "rect": [
+      0,
+      0,
+      595.0,
+      842.0
+     ],
+     "size": [
+      595.0,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/pm-08/p0009.webp",
+     "page": 9,
+     "rect": [
+      0,
+      0,
+      595.0,
+      842.0
+     ],
+     "size": [
+      595.0,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/pm-08/p0010.webp",
+     "page": 10,
+     "rect": [
+      0,
+      0,
+      595.0,
+      842.0
+     ],
+     "size": [
+      595.0,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/pm-08/p0011.webp",
+     "page": 11,
+     "rect": [
+      0,
+      0,
+      595.0,
+      842.0
+     ],
+     "size": [
+      595.0,
+      842.0
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-08/p0008.webp",
+     "page": 8,
+     "rect": [
+      0,
+      0,
+      595.0,
+      842.0
+     ],
+     "size": [
+      595.0,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/pm-08/p0009.webp",
+     "page": 9,
+     "rect": [
+      0,
+      0,
+      595.0,
+      842.0
+     ],
+     "size": [
+      595.0,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/pm-08/p0010.webp",
+     "page": 10,
+     "rect": [
+      0,
+      0,
+      595.0,
+      842.0
+     ],
+     "size": [
+      595.0,
+      842.0
+     ]
+    },
+    {
+     "src": "assets/sources/pm-08/p0011.webp",
+     "page": 11,
+     "rect": [
+      0,
+      0,
+      595.0,
+      842.0
+     ],
+     "size": [
+      595.0,
+      842.0
+     ]
+    }
+   ],
+   "file": "pm/08.pdf",
+   "page": 8,
+   "method": "question-text",
+   "originalPages": [
+    37
+   ]
+  },
+  "876": {
+   "sourceHash": "a8bf2ed0618429b7d387cc2dc62aa989d1f8805c844669b47eaa2e6201fc2ad0",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-09/p0013.webp",
+     "page": 13,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-09/p0014.webp",
+     "page": 14,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-09/p0013.webp",
+     "page": 13,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-09/p0014.webp",
+     "page": 14,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/09.pdf",
+   "page": 13,
+   "method": "question-text",
+   "originalPages": [
+    45
+   ]
+  },
+  "917": {
+   "sourceHash": "b97bf386d595f46ef887cebdc299a6f7fa0a1e64d142dd5091b1d3f6bbf0d73e",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-12/p0017.webp",
+     "page": 17,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-12/p0018.webp",
+     "page": 18,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-12/p0019.webp",
+     "page": 19,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-12/p0020.webp",
+     "page": 20,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-12/p0017.webp",
+     "page": 17,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-12/p0018.webp",
+     "page": 18,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-12/p0019.webp",
+     "page": 19,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-12/p0020.webp",
+     "page": 20,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/12.pdf",
+   "page": 17,
+   "method": "question-text",
+   "originalPages": [
+    229
+   ]
+  },
+  "938": {
+   "sourceHash": "2cf280cd589f31dcc1955455a9b3b09c8558a7ad5049f3b9e5e4460b8eb43b5a",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-13/p0007.webp",
+     "page": 7,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-13/p0008.webp",
+     "page": 8,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-13/p0007.webp",
+     "page": 7,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-13/p0008.webp",
+     "page": 8,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/13.pdf",
+   "page": 7,
+   "method": "question-text",
+   "originalPages": [
+    33
+   ]
+  },
+  "949": {
+   "sourceHash": "d9cbc82d637099fef72437c24c8b5d871ec529cbf89c5d504c28980d771469b5",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-14/p0001.webp",
+     "page": 1,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-14/p0002.webp",
+     "page": 2,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-14/p0001.webp",
+     "page": 1,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-14/p0002.webp",
+     "page": 2,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/14.pdf",
+   "page": 1,
+   "method": "question-text",
+   "originalPages": [
+    12
+   ]
+  },
+  "950": {
+   "sourceHash": "2a216a6c8fc2083424d2426cf546823fce1691834c3c4d6eca8d23e087cb4ead",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-14/p0002.webp",
+     "page": 2,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-14/p0003.webp",
+     "page": 3,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-14/p0002.webp",
+     "page": 2,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-14/p0003.webp",
+     "page": 3,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/14.pdf",
+   "page": 2,
+   "method": "question-text",
+   "originalPages": [
+    35
+   ]
+  },
+  "951": {
+   "sourceHash": "2c4229800e83c3ed98f12d86c3b3479dd0be27ba217eb498aae78f524a66cc24",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-14/p0003.webp",
+     "page": 3,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-14/p0003.webp",
+     "page": 3,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/14.pdf",
+   "page": 3,
+   "method": "original-text-span",
+   "originalPages": [
+    24,
+    25
+   ]
+  },
+  "955": {
+   "sourceHash": "65990146503a1070bfa2475d2b90b746bf0c4f835937799e4bf0d3e3922d979d",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-14/p0005.webp",
+     "page": 5,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-14/p0006.webp",
+     "page": 6,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-14/p0005.webp",
+     "page": 5,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-14/p0006.webp",
+     "page": 6,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/14.pdf",
+   "page": 5,
+   "method": "question-text",
+   "originalPages": [
+    164
+   ]
+  },
+  "965": {
+   "sourceHash": "02b17039c361ab98958fca5cc3bd046f9e7f7ac47ffad57bf5488d0d2107c48c",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-12/p0008.webp",
+     "page": 8,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-12/p0009.webp",
+     "page": 9,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-12/p0010.webp",
+     "page": 10,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-12/p0011.webp",
+     "page": 11,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-12/p0008.webp",
+     "page": 8,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-12/p0009.webp",
+     "page": 9,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-12/p0010.webp",
+     "page": 10,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-12/p0011.webp",
+     "page": 11,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/12.pdf",
+   "page": 8,
+   "method": "question-text",
+   "originalPages": [
+    8
+   ]
+  },
+  "991": {
+   "sourceHash": "8d344596fa83a2438a30391f2ac6bd716f34418fa7c924d06de724b54c325908",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-14/p0029.webp",
+     "page": 29,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-14/p0030.webp",
+     "page": 30,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-14/p0029.webp",
+     "page": 29,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/pm-14/p0030.webp",
+     "page": 30,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/14.pdf",
+   "page": 29,
+   "method": "question-text",
+   "originalPages": [
+    156
+   ]
+  },
+  "992": {
+   "sourceHash": "1b5f598f6e39ce087ffbdb38b06d3d753c490f4251178214d42ae8b456817caa",
+   "sourcePages": [
+    {
+     "src": "assets/sources/pm-14/p0030.webp",
+     "page": 30,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/pm-14/p0030.webp",
+     "page": 30,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "file": "pm/14.pdf",
+   "page": 30,
+   "method": "question-text",
+   "originalPages": [
+    159
+   ]
+  }
+ },
+ "ent": {
+  "4": {
+   "sourceHash": "98c060731ecf20931a117e7041045f334fcc2fda13d9564a89bfca78bdf278ee",
+   "sourcePages": [
+    {
+     "src": "assets/sources/ent/p0004.webp",
+     "page": 4,
+     "rect": [
+      0,
+      0,
+      595.28,
+      841.89
+     ],
+     "size": [
+      595.28,
+      841.89
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/ent/p0004.webp",
+     "page": 4,
+     "rect": [
+      0,
+      0,
+      595.28,
+      841.89
+     ],
+     "size": [
+      595.28,
+      841.89
+     ]
+    }
+   ],
+   "file": "ent.pdf",
+   "page": 4,
+   "method": "original-text-span",
+   "originalPages": [
+    4
+   ]
+  },
+  "14": {
+   "sourceHash": "fd32e16d01f097de6871dbd8204df32f6bdbf51741d3335c7b7806581a79953b",
+   "sourcePages": [
+    {
+     "src": "assets/sources/ent/p0009.webp",
+     "page": 9,
+     "rect": [
+      0,
+      0,
+      595.28,
+      841.89
+     ],
+     "size": [
+      595.28,
+      841.89
+     ]
+    },
+    {
+     "src": "assets/sources/ent/p0010.webp",
+     "page": 10,
+     "rect": [
+      0,
+      0,
+      595.28,
+      841.89
+     ],
+     "size": [
+      595.28,
+      841.89
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/ent/p0009.webp",
+     "page": 9,
+     "rect": [
+      0,
+      0,
+      595.28,
+      841.89
+     ],
+     "size": [
+      595.28,
+      841.89
+     ]
+    },
+    {
+     "src": "assets/sources/ent/p0010.webp",
+     "page": 10,
+     "rect": [
+      0,
+      0,
+      595.28,
+      841.89
+     ],
+     "size": [
+      595.28,
+      841.89
+     ]
+    }
+   ],
+   "file": "ent.pdf",
+   "page": 9,
+   "method": "internal-question-span",
+   "originalPages": [
+    9
+   ]
+  },
+  "102": {
+   "sourceHash": "23d3591858e608d36a2d8f7eb2410d6ddfdd3aa18a8f247c549376dadff11060",
+   "sourcePages": [
+    {
+     "src": "assets/sources/ent/p0060.webp",
+     "page": 60,
+     "rect": [
+      0,
+      0,
+      595.28,
+      841.89
+     ],
+     "size": [
+      595.28,
+      841.89
+     ]
+    },
+    {
+     "src": "assets/sources/ent/p0061.webp",
+     "page": 61,
+     "rect": [
+      0,
+      0,
+      595.28,
+      841.89
+     ],
+     "size": [
+      595.28,
+      841.89
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/ent/p0060.webp",
+     "page": 60,
+     "rect": [
+      0,
+      0,
+      595.28,
+      841.89
+     ],
+     "size": [
+      595.28,
+      841.89
+     ]
+    },
+    {
+     "src": "assets/sources/ent/p0061.webp",
+     "page": 61,
+     "rect": [
+      0,
+      0,
+      595.28,
+      841.89
+     ],
+     "size": [
+      595.28,
+      841.89
+     ]
+    }
+   ],
+   "file": "ent.pdf",
+   "page": 60,
+   "method": "original-text-span",
+   "originalPages": [
+    59
+   ]
+  }
+ },
+ "derm": {
+  "99": {
+   "sourceHash": "02043168dcbe536007e472bf8602327cc5bb5fbb47ec5ec9f780a72a8907987c",
+   "sourcePages": [
+    {
+     "src": "assets/sources/derm/p0044.webp",
+     "page": 44,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/derm/p0044.webp",
+     "page": 44,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "derm.pdf",
+   "page": 44,
+   "method": "original-text-span",
+   "originalPages": [
+    44
+   ]
+  },
+  "106": {
+   "sourceHash": "96cb2c67f79b2c01717210aa802953b7710a4340a5aa951392e60079956e4fa6",
+   "sourcePages": [
+    {
+     "src": "assets/sources/derm/p0049.webp",
+     "page": 49,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/derm/p0050.webp",
+     "page": 50,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/derm/p0049.webp",
+     "page": 49,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/derm/p0050.webp",
+     "page": 50,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "derm.pdf",
+   "page": 49,
+   "method": "original-text-span",
+   "originalPages": [
+    49
+   ]
+  },
+  "123": {
+   "sourceHash": "91fd279a2adc150ef79b55536fa0f5cc95bd479763214fb0f5b0beb7f7bc7f9e",
+   "sourcePages": [
+    {
+     "src": "assets/sources/derm/p0059.webp",
+     "page": 59,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/derm/p0059.webp",
+     "page": 59,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "derm.pdf",
+   "page": 59,
+   "method": "original-text-span",
+   "originalPages": [
+    59,
+    60,
+    61,
+    62
+   ]
+  },
+  "177": {
+   "sourceHash": "3885b166668475e4f4ee89c3faae6a43c2f6f614afc87b28cf6703d7c6f9fe01",
+   "sourcePages": [
+    {
+     "src": "assets/sources/derm/p0127.webp",
+     "page": 127,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/derm/p0128.webp",
+     "page": 128,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/derm/p0127.webp",
+     "page": 127,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/derm/p0128.webp",
+     "page": 128,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "derm.pdf",
+   "page": 127,
+   "method": "original-text-span",
+   "originalPages": [
+    163
+   ]
+  },
+  "184": {
+   "sourceHash": "6158cc2897925c1bbc02cace615d0d9b2010ac96d4074a7534caf4388565c830",
+   "sourcePages": [
+    {
+     "src": "assets/sources/derm/p0094.webp",
+     "page": 94,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/derm/p0094.webp",
+     "page": 94,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "derm.pdf",
+   "page": 94,
+   "method": "original-text-span",
+   "originalPages": [
+    94
+   ]
+  },
+  "217": {
+   "sourceHash": "8d5d7cdb1b0f00a5fc9abe2afc11f5d32f70978e7ef5a712d71e0e256be7a60b",
+   "sourcePages": [
+    {
+     "src": "assets/sources/derm/p0107.webp",
+     "page": 107,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/derm/p0107.webp",
+     "page": 107,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "derm.pdf",
+   "page": 107,
+   "method": "original-text-span",
+   "originalPages": [
+    107
+   ]
+  },
+  "286": {
+   "sourceHash": "b7c525c87a8df2b4ecb16b7aa73aff513d803ae39a66614d107be9cbdf1b793b",
+   "sourcePages": [
+    {
+     "src": "assets/sources/derm/p0136.webp",
+     "page": 136,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/derm/p0137.webp",
+     "page": 137,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/derm/p0136.webp",
+     "page": 136,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/derm/p0137.webp",
+     "page": 137,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "derm.pdf",
+   "page": 136,
+   "method": "original-text-span",
+   "originalPages": [
+    136
+   ]
+  },
+  "290": {
+   "sourceHash": "d648db5373425fe26c3e2ee3b7953edc1da3c7c8348128d62c9b07adfc84af37",
+   "sourcePages": [
+    {
+     "src": "assets/sources/derm/p0138.webp",
+     "page": 138,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/derm/p0138.webp",
+     "page": 138,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "derm.pdf",
+   "page": 138,
+   "method": "original-text-span",
+   "originalPages": [
+    138
+   ]
+  },
+  "371": {
+   "sourceHash": "7257d9218a1eb6a77ed41ed43141da3ef3302ae542124030b3a18e3a9a694e2b",
+   "sourcePages": [
+    {
+     "src": "assets/sources/derm/p0173.webp",
+     "page": 173,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/derm/p0173.webp",
+     "page": 173,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "derm.pdf",
+   "page": 173,
+   "method": "original-text-span",
+   "originalPages": [
+    173
+   ]
+  },
+  "98": {
+   "sourceHash": "8eaa6a9709f158f9ab74c40dcdeaa94805e1cffaac406a38d66f7efed61a4ec7",
+   "sourcePages": [
+    {
+     "src": "assets/sources/derm/p0044.webp",
+     "page": 44,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/derm/p0044.webp",
+     "page": 44,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "derm.pdf",
+   "page": 44,
+   "method": "visual-question-and-answer-region-review",
+   "originalPages": [
+    43,
+    44
+   ]
+  }
+ },
+ "uro": {
+  "316": {
+   "sourceHash": "1badc33f6edef6175cf750149fef2da67025c31003fab782d56a9bd381fc650a",
+   "sourcePages": [
+    {
+     "src": "assets/sources/uro/p0123.webp",
+     "page": 123,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/uro/p0124.webp",
+     "page": 124,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/uro/p0125.webp",
+     "page": 125,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/uro/p0123.webp",
+     "page": 123,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/uro/p0124.webp",
+     "page": 124,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/uro/p0125.webp",
+     "page": 125,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "file": "uro.pdf",
+   "page": 123,
+   "method": "original-text-span",
+   "originalPages": [
+    123
+   ]
+  },
+  "360": {
+   "sourceHash": "2959a7fd1d387f5fece016c371eb559fe8fe86cf041a14a95a595ac324f23259",
+   "sourcePages": [
+    {
+     "src": "assets/sources/uro/p0144.webp",
+     "page": 144,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/uro/p0144.webp",
+     "page": 144,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "file": "uro.pdf",
+   "page": 144,
+   "method": "question-text",
+   "originalPages": [
+    144
+   ]
+  },
+  "361": {
+   "sourceHash": "86a2216feb1ad467220403fb9ad61aa9f26ba625e9313c245bc3c926446b221c",
+   "sourcePages": [
+    {
+     "src": "assets/sources/uro/p0148.webp",
+     "page": 148,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/uro/p0149.webp",
+     "page": 149,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/uro/p0150.webp",
+     "page": 150,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/uro/p0151.webp",
+     "page": 151,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/uro/p0148.webp",
+     "page": 148,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/uro/p0149.webp",
+     "page": 149,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/uro/p0150.webp",
+     "page": 150,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/uro/p0151.webp",
+     "page": 151,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "file": "uro.pdf",
+   "page": 148,
+   "method": "question-text",
+   "originalPages": [
+    148
+   ]
+  },
+  "364": {
+   "sourceHash": "1a0a0ca52dd895d74f29e45c0707494eab731d88d56728a4f0e32d5439a44b23",
+   "sourcePages": [
+    {
+     "src": "assets/sources/uro/p0149.webp",
+     "page": 149,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/uro/p0150.webp",
+     "page": 150,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/uro/p0151.webp",
+     "page": 151,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/uro/p0149.webp",
+     "page": 149,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/uro/p0150.webp",
+     "page": 150,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/uro/p0151.webp",
+     "page": 151,
+     "rect": [
+      0,
+      0,
+      595.2,
+      841.92
+     ],
+     "size": [
+      595.2,
+      841.92
+     ]
+    }
+   ],
+   "file": "uro.pdf",
+   "page": 149,
+   "method": "original-text-span",
+   "originalPages": [
+    149
+   ]
+  }
+ },
+ "rm": {
+  "11": {
+   "sourceHash": "a8a6f2909691dbd4a17102548967df69d588e6a8f64fd045598851fd546a1fe8",
+   "sourcePages": [
+    {
+     "src": "assets/sources/rm/p0005.webp",
+     "page": 5,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/rm/p0006.webp",
+     "page": 6,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/rm/p0005.webp",
+     "page": 5,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/rm/p0006.webp",
+     "page": 6,
+     "rect": [
+      0,
+      0,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "file": "rm.pdf",
+   "page": 5,
+   "method": "question-text",
+   "originalPages": [
+    5
+   ]
+  }
+ },
+ "cs": {
+  "11": {
+   "sourceHash": "573e3a112bdc236fcd9275147b7d62320c2dcc35ee1d8649344ee5fe410db92b",
+   "sourcePages": [
+    {
+     "src": "assets/sources/cs/p0009.webp",
+     "page": 9,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/cs/p0009.webp",
+     "page": 9,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    }
+   ],
+   "file": "cs.pdf",
+   "page": 9,
+   "method": "question-text",
+   "originalPages": [
+    8,
+    9
+   ]
+  },
+  "17": {
+   "sourceHash": "348821cd6817a79947eb39589b4114cb4d802828b8428ccb6fa704f0afa579d4",
+   "sourcePages": [
+    {
+     "src": "assets/sources/cs/p0011.webp",
+     "page": 11,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0012.webp",
+     "page": 12,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/cs/p0011.webp",
+     "page": 11,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0012.webp",
+     "page": 12,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    }
+   ],
+   "file": "cs.pdf",
+   "page": 11,
+   "method": "original-text-span",
+   "originalPages": [
+    12,
+    13
+   ]
+  },
+  "19": {
+   "sourceHash": "eaaa956d7017ba75c22f6af2082ea0c057072c373048b6c8e8e0bb3d3fa5838a",
+   "sourcePages": [
+    {
+     "src": "assets/sources/cs/p0014.webp",
+     "page": 14,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/cs/p0014.webp",
+     "page": 14,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    }
+   ],
+   "file": "cs.pdf",
+   "page": 14,
+   "method": "question-text",
+   "originalPages": [
+    13,
+    14
+   ]
+  },
+  "23": {
+   "sourceHash": "b65e76ae02fe65f58c5b1efbf1adf83d45baad9f64afaecbde0d34fe687438fd",
+   "sourcePages": [
+    {
+     "src": "assets/sources/cs/p0015.webp",
+     "page": 15,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0016.webp",
+     "page": 16,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0017.webp",
+     "page": 17,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/cs/p0015.webp",
+     "page": 15,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0016.webp",
+     "page": 16,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0017.webp",
+     "page": 17,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    }
+   ],
+   "file": "cs.pdf",
+   "page": 15,
+   "method": "original-text-span",
+   "originalPages": [
+    16,
+    17
+   ]
+  },
+  "32": {
+   "sourceHash": "bf39c8a2b8112b4db88cbaaf49b3d06d825af5f55d54fe72b4364a6d445828d6",
+   "sourcePages": [
+    {
+     "src": "assets/sources/cs/p0021.webp",
+     "page": 21,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/cs/p0021.webp",
+     "page": 21,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    }
+   ],
+   "file": "cs.pdf",
+   "page": 21,
+   "method": "original-text-span",
+   "originalPages": [
+    21,
+    22
+   ]
+  },
+  "36": {
+   "sourceHash": "f1ade2777517e96f4bdd9fa0cbd059d178eaa87d20912d4d86cfa87598416db6",
+   "sourcePages": [
+    {
+     "src": "assets/sources/cs/p0027.webp",
+     "page": 27,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0028.webp",
+     "page": 28,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/cs/p0027.webp",
+     "page": 27,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0028.webp",
+     "page": 28,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    }
+   ],
+   "file": "cs.pdf",
+   "page": 27,
+   "method": "question-text",
+   "originalPages": [
+    27,
+    28
+   ]
+  },
+  "44": {
+   "sourceHash": "7bbf20f27a8789e679630a75c530f5f63738bbd7e30197a8702d07b79847f243",
+   "sourcePages": [
+    {
+     "src": "assets/sources/cs/p0037.webp",
+     "page": 37,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0038.webp",
+     "page": 38,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0039.webp",
+     "page": 39,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/cs/p0037.webp",
+     "page": 37,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0038.webp",
+     "page": 38,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0039.webp",
+     "page": 39,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    }
+   ],
+   "file": "cs.pdf",
+   "page": 37,
+   "method": "original-text-span",
+   "originalPages": [
+    36,
+    37
+   ]
+  },
+  "78": {
+   "sourceHash": "a9101ab56cb149269dc7b29152645e270b33fc432ab82ae9319d6886fd9b8ff9",
+   "sourcePages": [
+    {
+     "src": "assets/sources/cs/p0066.webp",
+     "page": 66,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0067.webp",
+     "page": 67,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0068.webp",
+     "page": 68,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/cs/p0066.webp",
+     "page": 66,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0067.webp",
+     "page": 67,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0068.webp",
+     "page": 68,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    }
+   ],
+   "file": "cs.pdf",
+   "page": 66,
+   "method": "original-text-span",
+   "originalPages": [
+    67
+   ]
+  },
+  "85": {
+   "sourceHash": "3f721a7e226ace2002c59c2c6a4f92f9bd1dc2703ee1718afee48705f53b7d6b",
+   "sourcePages": [
+    {
+     "src": "assets/sources/cs/p0070.webp",
+     "page": 70,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0071.webp",
+     "page": 71,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0072.webp",
+     "page": 72,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/cs/p0070.webp",
+     "page": 70,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0071.webp",
+     "page": 71,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0072.webp",
+     "page": 72,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    }
+   ],
+   "file": "cs.pdf",
+   "page": 70,
+   "method": "original-text-span",
+   "originalPages": [
+    74
+   ]
+  },
+  "86": {
+   "sourceHash": "8bdddc2cdd3750d3bc77ad894034a4567bba268189461c99f682ec29dd345e99",
+   "sourcePages": [
+    {
+     "src": "assets/sources/cs/p0070.webp",
+     "page": 70,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0071.webp",
+     "page": 71,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0072.webp",
+     "page": 72,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/cs/p0070.webp",
+     "page": 70,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0071.webp",
+     "page": 71,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0072.webp",
+     "page": 72,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    }
+   ],
+   "file": "cs.pdf",
+   "page": 70,
+   "method": "original-text-span",
+   "originalPages": [
+    74
+   ]
+  },
+  "87": {
+   "sourceHash": "0acd77f824e522e154852a2b1474d8b13c0f3b197fb3ddbcd154b6d48d359cd0",
+   "sourcePages": [
+    {
+     "src": "assets/sources/cs/p0070.webp",
+     "page": 70,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0071.webp",
+     "page": 71,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0072.webp",
+     "page": 72,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/cs/p0070.webp",
+     "page": 70,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0071.webp",
+     "page": 71,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0072.webp",
+     "page": 72,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    }
+   ],
+   "file": "cs.pdf",
+   "page": 70,
+   "method": "original-text-span",
+   "originalPages": [
+    74,
+    75
+   ]
+  },
+  "104": {
+   "sourceHash": "63a9099d153dcf1926d933b8f84d42e1ac710b9bbe145f63a90786cf7a4d89ac",
+   "sourcePages": [
+    {
+     "src": "assets/sources/cs/p0087.webp",
+     "page": 87,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0088.webp",
+     "page": 88,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0089.webp",
+     "page": 89,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0090.webp",
+     "page": 90,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/cs/p0087.webp",
+     "page": 87,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0088.webp",
+     "page": 88,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0089.webp",
+     "page": 89,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    },
+    {
+     "src": "assets/sources/cs/p0090.webp",
+     "page": 90,
+     "rect": [
+      0,
+      0,
+      595.0,
+      841.0
+     ],
+     "size": [
+      595.0,
+      841.0
+     ]
+    }
+   ],
+   "file": "cs.pdf",
+   "page": 87,
+   "method": "original-text-span",
+   "originalPages": [
+    89,
+    90
+   ]
+  }
+ }
+}
