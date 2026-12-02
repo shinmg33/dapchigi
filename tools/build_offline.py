@@ -10,7 +10,7 @@ def main():
     data = json.loads((ROOT / 'data.js').read_text(encoding='utf-8').removeprefix('window.DAPCHIGI = ').rstrip(';\n'))
     assets, subjects = {}, {}
     digest = hashlib.sha256()
-    for name in ['index.html', 'style.css', 'data.js', 'filters.js', 'app.js', 'pwa.js', 'sw.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'vendor/firebase.js', 'cloud-config.js', 'sync-core.js', 'cloud-sync.js']:
+    for name in ['index.html', 'style.css', 'data.js', 'filters.js', 'study-core.js', 'app.js', 'pwa.js', 'sw.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'vendor/firebase.js', 'cloud-config.js', 'sync-core.js', 'cloud-sync.js']:
         digest.update((ROOT / name).read_bytes())
     for subject in data['subjects']:
         paths = sorted({path for item in subject['items'] for field in ['images', 'images_a', 'sourceImages', 'sourceAnswerImages'] for path in item.get(field, [])})

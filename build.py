@@ -12,6 +12,7 @@ import json
 import re
 from pathlib import Path
 from tools.clean_text import clean_value
+from tools.answer_resolutions import apply_resolutions
 
 ROOT = Path(__file__).parent
 CONTENT = ROOT / "content"
@@ -147,6 +148,8 @@ def main() -> None:
     aliases_file = ROOT / 'image-aliases.json'
     aliases = json.loads(aliases_file.read_text(encoding='utf-8')) if aliases_file.exists() and not args.source_images else {}
     subjects = []
+    resolution_path = CONTENT / 'answer-resolutions.json'
+    resolutions = json.loads(resolution_path.read_text(encoding='utf-8')) if resolution_path.exists() else {}
     for subj in SUBJECTS:
         batches = sorted((CONTENT / subj["id"]).glob("b*.md"))
         items = []
@@ -182,6 +185,7 @@ def main() -> None:
                 it.update(originals[it['no']])
         has_pdf = args.include_pdf_links and (ROOT / "pdf" / f"{subj['id']}.pdf").exists()
         items = clean_value(items)
+        apply_resolutions(items, resolutions.get(subj['id'], {}))
         for item in items:
             for field in ["images", "images_a", "sourceImages", "sourceAnswerImages"]:
                 if field in item:

@@ -4,7 +4,7 @@ const RELEASE = self.DAPCHIGI_OFFLINE.version;
 const SHELL = `dapchigi-shell-${RELEASE}`;
 const ASSETS = 'dapchigi-assets-v1';
 const base = new URL('./', self.location.href);
-const files = ['index.html', 'style.css', 'data.js', 'filters.js', 'app.js', 'pwa.js',
+const files = ['index.html', 'style.css', 'data.js', 'filters.js', 'study-core.js', 'app.js', 'pwa.js',
   'offline-data.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
   'vendor/firebase.js', 'cloud-config.js', 'sync-core.js', 'cloud-sync.js'];
 const shellURLs = new Set(files.map(path => new URL(path, base).href));

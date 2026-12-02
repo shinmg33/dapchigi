@@ -1,6 +1,6 @@
 /* Per-question field revisions. Deletions are tombstones so resets also sync. */
 (function (root) {
-  const KINDS = ['progress', 'notes', 'ainotes', 'highlights'];
+  const KINDS = ['progress', 'notes', 'ainotes', 'highlights', 'bookmarks'];
   const key = (kind, sid, no) => [kind, sid, no].map(encodeURIComponent).join('~');
   const newer = (a, b) => !b || a.clock > b.clock || (a.clock === b.clock && a.op > b.op);
   const valid = r => r && KINDS.includes(r.kind) && typeof r.sid === 'string' && /^[a-z0-9_]+$/.test(r.sid)

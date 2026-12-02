@@ -5,9 +5,15 @@
   const NOTES_KEY = "dapchigi.notes.v1";
   const AI_NOTES_KEY = "dapchigi.ainotes.v1";
   const HL_KEY = "dapchigi.highlights.v1";
+  const BOOKMARK_KEY = "dapchigi.bookmarks.v1";
+  const Study = window.DapchigiStudy;
   const HL_COLORS = ["yellow", "green", "pink"];
 
   const subjects = window.DAPCHIGI?.subjects ?? [];
+  const subjectById = new Map(subjects.map(s => [s.id, s]));
+  for (const s of subjects) for (const item of s.items) item.sid = s.id;
+  const allItems = subjects.flatMap(s => s.items);
+  const itemKey = item => `${item.sid}:${item.no}`;
   const $ = (sel) => document.querySelector(sel);
   const el = (tag, attrs = {}, children = []) => {
     const node = document.createElement(tag);
@@ -28,6 +34,7 @@
   const notes = load(NOTES_KEY, {});
   const aiNotes = load(AI_NOTES_KEY, {});
   const highlights = load(HL_KEY, {});
+  const bookmarks = load(BOOKMARK_KEY, {});
   const prefs = { subject: subjects[0]?.id, reveal: false, view: window.matchMedia("(max-width: 640px)").matches ? "single" : "list", sort: "default", collapsed: true, hlColor: "yellow", pos: {}, ...load(PREF_KEY, {}) };
   // Apply the compact layout once for existing installations, then remember the user's choice.
   if (prefs.controlsVersion !== 2) {
@@ -42,9 +49,13 @@
   const saveNotes = () => saveStudy('notes', NOTES_KEY, notes);
   const saveAiNotes = () => saveStudy('ainotes', AI_NOTES_KEY, aiNotes);
   const saveHighlights = () => saveStudy('highlights', HL_KEY, highlights);
+  const saveBookmarks = () => saveStudy('bookmarks', BOOKMARK_KEY, bookmarks);
   const savePrefs = () => localStorage.setItem(PREF_KEY, JSON.stringify(prefs));
 
   let filter = "all";
+  let scopeAll = false;
+  let attemptedHere = new Set();
+  let retrying = new Set();
   let query = "";
   let section = "";
   let year = "";
@@ -64,23 +75,29 @@
   let openChatForItem = null;
   let toggleChatPane = () => {};
 
-  const subject = () => subjects.find((s) => s.id === prefs.subject) ?? subjects[0];
-  const record = (no) => progress[subject().id]?.[no];
-  const getNote = (no) => notes[subject().id]?.[no] ?? "";
+  const subject = () => subjectById.get(scopeAll && queue[pos] ? queue[pos].sid : prefs.subject) ?? subjects[0];
+  const scopeItems = () => scopeAll ? allItems : subject().items;
+  const record = (no, sid = subject().id) => progress[sid]?.[no];
+  const blindReview = () => filter === 'wrong' || filter === 'twice';
+  const visibleRecord = item => retrying.has(itemKey(item)) || (blindReview() && !attemptedHere.has(itemKey(item))) ? null : record(item.no, item.sid);
+  const getNote = (no, sid = subject().id) => notes[sid]?.[no] ?? "";
   const setNote = (no, val) => {
     const sid = subject().id;
     notes[sid] ??= {};
     if (val.trim()) notes[sid][no] = val;
     else delete notes[sid][no];
     saveNotes();
+    renderCollections();
+    updateBookmarkStatus(no);
   };
-  const getAiNote = (no) => aiNotes[subject().id]?.[no] ?? "";
-  const setAiNote = (no, val) => {
-    const sid = subject().id;
+  const getAiNote = (no, sid = subject().id) => aiNotes[sid]?.[no] ?? "";
+  const setAiNote = (no, val, sid = subject().id) => {
     aiNotes[sid] ??= {};
     if (val.trim()) aiNotes[sid][no] = val;
     else delete aiNotes[sid][no];
     saveAiNotes();
+    renderCollections();
+    if (sid === subject().id) updateBookmarkStatus(no);
   };
   const getHls = (no) => highlights[subject().id]?.[no] ?? [];
   const setHls = (no, list) => {
@@ -90,10 +107,10 @@
     else delete highlights[sid][no];
     saveHighlights();
   };
-  const isSingle = () => prefs.view === "single";
+  const isSingle = () => scopeAll || prefs.view === "single";
+  const isSaved = item => Study.isSaved(bookmarks[item.sid]?.[item.no], getNote(item.no,item.sid), getAiNote(item.no,item.sid));
 
-  function setRecord(no, value) {
-    const sid = subject().id;
+  function setRecord(no, value, sid = subject().id) {
     progress[sid] ??= {};
     if (value) progress[sid][no] = value;
     else delete progress[sid][no];
@@ -129,16 +146,18 @@
   };
 
   function matches(item) {
-    const rec = record(item.no);
+    const rec = record(item.no, item.sid);
     if (section && item.section !== section) return false;
     if (!window.DapchigiFilters.matchesYear(item, year, yearMode)) return false;
     if (gradeFilter && itemGrade(item) !== gradeFilter) return false;
     if (filter === "A" && item.mode !== "A") return false;
     if (filter === "flag" && !item.flag) return false;
     if (filter === "unsolved" && rec) return false;
-    if (filter === "wrong" && !(rec && !rec.ok)) return false;
+    if (filter === "wrong" && !Study.inWrongReview(rec)) return false;
+    if (filter === "twice" && !Study.inWrongReview(rec,true)) return false;
+    if (filter === "saved" && !isSaved(item)) return false;
     if (!query) return true;
-    const hay = [item.source, item.section, item.stem, ...item.choices, item.bodyHtml, item.headerHtml, item.searchText || "", item.originalQuestionText || "", item.originalAnswerText || "", getNote(item.no), getAiNote(item.no)]
+    const hay = [item.source, item.section, item.stem, ...item.choices, item.bodyHtml, item.headerHtml, item.searchText || "", item.originalQuestionText || "", item.originalAnswerText || "", getNote(item.no,item.sid), getAiNote(item.no,item.sid)]
       .join(" ")
       .replace(/<[^>]+>/g, "")
       .toLowerCase();
@@ -150,34 +169,36 @@
   function grade(item, picked) {
     const ans = [...item.answer].sort().join(",");
     const ok = [...picked].sort().join(",") === ans;
-    setRecord(item.no, { picked, ok });
-    delete pending[item.no];
+    setRecord(item.no, Study.afterAttempt(record(item.no,item.sid), picked, ok), item.sid);
+    attemptedHere.add(itemKey(item)); retrying.delete(itemKey(item));
+    delete pending[itemKey(item)];
     rerenderCard(item);
     renderStats();
   }
 
   function pick(item, n) {
-    if (record(item.no) || n < 1 || n > item.choices.length) return;
+    if (visibleRecord(item) || n < 1 || n > item.choices.length) return;
     if (item.answer.length === 1) return grade(item, [n]);
-    const cur = new Set(pending[item.no] ?? []);
+    const cur = new Set(pending[itemKey(item)] ?? []);
     cur.has(n) ? cur.delete(n) : cur.add(n);
-    pending[item.no] = [...cur];
+    pending[itemKey(item)] = [...cur];
     rerenderCard(item);
   }
 
   function submitMulti(item) {
-    if (item.answer.length && !record(item.no) && pending[item.no]?.length) grade(item, pending[item.no]);
+    if (item.answer.length && !visibleRecord(item) && pending[itemKey(item)]?.length) grade(item, pending[itemKey(item)]);
   }
 
   function togglePeek(item) {
-    if (record(item.no) || prefs.reveal) return;
-    peeked.has(item.no) ? peeked.delete(item.no) : peeked.add(item.no);
+    if (visibleRecord(item) || (!blindReview() && prefs.reveal && !retrying.has(itemKey(item)))) return;
+    peeked.has(itemKey(item)) ? peeked.delete(itemKey(item)) : peeked.add(itemKey(item));
     rerenderCard(item);
   }
 
   function retry(item) {
-    setRecord(item.no, null);
-    peeked.delete(item.no);
+    retrying.add(itemKey(item)); attemptedHere.delete(itemKey(item));
+    delete pending[itemKey(item)];
+    peeked.delete(itemKey(item));
     rerenderCard(item);
     renderStats();
   }
@@ -499,11 +520,11 @@
   }
 
   function renderCard(item) {
-    const rec = record(item.no);
+    const rec = visibleRecord(item);
     const multi = item.answer.length > 1;
     const graded = Boolean(rec);
-    const showAnswer = graded || prefs.reveal || peeked.has(item.no);
-    const selection = pending[item.no] ?? [];
+    const showAnswer = graded || (!blindReview() && !retrying.has(itemKey(item)) && prefs.reveal) || peeked.has(itemKey(item));
+    const selection = pending[itemKey(item)] ?? [];
 
     const card = el("article", {
       class: "card" + (item.structured ? " structured-card" : "") + (item.imported ? " imported-card" : "") + (item.photoQuestion ? " photo-card" : "") + (graded ? (rec.ok ? " done-ok" : " done-bad") : ""),
@@ -514,7 +535,8 @@
       el("div", { class: "meta" }, [
         el("span", { class: "no" }, `${item.imported ? Number(item.no.split("-").pop()) : item.no}번`),
         el("span", {}, item.source),
-        isSingle() ? el("span", {}, `· ${item.section}`) : null,
+        isSingle() ? el("span", {}, `· ${scopeAll ? shortTitle(subjectById.get(item.sid).title) : item.section}`) : null,
+        Study.wrongCount(record(item.no,item.sid)) ? el("span", { class: "wrong-count" }, `누적 오답 ${Study.wrongCount(record(item.no,item.sid))}회`) : null,
         item.mode === "A" ? el("span", { class: "badge a" }, "최근 3개년") : null,
         item.flag ? el("span", { class: "badge flag" }, item.imported ? "원문 답 확인" : "⚠️ 기존 답안 재검토") : null,
         item.imported || item.sourcePages?.length ? el("span", { class: "badge" }, "PDF 원문") : null,
@@ -581,18 +603,28 @@
       actions.append(el("button", { type: "button", onclick: () => submitMulti(item) },
         `채점 (${item.answer.length}개 고르기)`));
     }
-    if (!graded && !prefs.reveal) {
+    if (!graded && (!prefs.reveal || blindReview() || retrying.has(itemKey(item)))) {
       actions.append(el("button", { type: "button", class: "ghost", onclick: () => togglePeek(item) },
-        peeked.has(item.no) ? "해설 닫기" : "해설 보기"));
+        peeked.has(itemKey(item)) ? "해설 닫기" : "해설 보기"));
     }
     if (graded) {
       actions.append(el("button", { type: "button", class: "ghost", onclick: () => retry(item) }, "다시 풀기"));
     }
+    const historyRecord = record(item.no,item.sid);
+    if (Study.wrongCount(historyRecord)) {
+      actions.append(el('button', {type:'button',class:'ghost dismiss-wrong-btn',onclick:()=>{
+        const latest = record(item.no,item.sid);
+        setRecord(item.no,{...latest,excludeWrong:!latest.excludeWrong},item.sid);
+        rerenderCard(item); renderStats();
+      }},historyRecord.excludeWrong ? '오답노트에 다시 포함' : '오답노트에서 제외'));
+      if (historyRecord.excludeWrong) actions.append(el('span',{class:'saved-reason'},'오답노트에서 제외됨'));
+    }
     if ((item.imported || item.legacySource) && !item.answer.length && showAnswer && !graded) {
       for (const [ok, label] of [[true, "맞혔어요"], [false, "복습할게요"]]) {
         actions.append(el("button", { type: "button", class: "ghost", onclick: () => {
-          setRecord(item.no, { picked: pending[item.no] ?? [], ok, self: true });
-          delete pending[item.no];
+          setRecord(item.no, Study.afterAttempt(record(item.no,item.sid), pending[itemKey(item)] ?? [], ok, true), item.sid);
+          attemptedHere.add(itemKey(item)); retrying.delete(itemKey(item));
+          delete pending[itemKey(item)];
           rerenderCard(item);
           renderStats();
         } }, label));
@@ -603,11 +635,21 @@
       type: "button",
       class: "ghost memo-btn" + (hasNote ? " has-note" : ""),
       onclick: () => {
-        openMemos.has(item.no) ? openMemos.delete(item.no) : openMemos.add(item.no);
+        openMemos.has(itemKey(item)) ? openMemos.delete(itemKey(item)) : openMemos.add(itemKey(item));
         rerenderCard(item);
       },
     }, hasNote ? "📝 메모 있음" : "📝 메모");
     actions.append(memoBtn);
+    const bookmarkBtn = el("button", { type: "button", class: "ghost bookmark-btn",
+      "aria-pressed": String(bookmarks[item.sid]?.[item.no] === true), onclick: () => {
+        bookmarks[item.sid] ??= {};
+        if (bookmarks[item.sid][item.no]) delete bookmarks[item.sid][item.no];
+        else bookmarks[item.sid][item.no] = true;
+        saveBookmarks(); updateBookmarkStatus(item.no); renderCollections();
+        if (filter === 'saved' && !isSaved(item)) render();
+      } }, bookmarks[item.sid]?.[item.no] ? "★ 보관 중" : "☆ 별도 보관");
+    actions.append(bookmarkBtn);
+    actions.append(el("span", { class: "saved-reason" }, getNote(item.no).trim() || getAiNote(item.no).trim() ? "메모로 자동 보관" : ""));
     actions.append(el("button", {
       type: "button",
       class: "ghost ai-ask-btn",
@@ -620,8 +662,8 @@
     }
     card.append(actions);
 
-    if (openMemos.has(item.no) || hasNote) {
-      if (openMemos.has(item.no)) {
+    if (openMemos.has(itemKey(item)) || hasNote) {
+      if (openMemos.has(itemKey(item))) {
         const statusEl = el("span", {}, hasNote ? "저장됨" : "");
         const ta = el("textarea", { placeholder: "이 문제에 대한 메모를 입력하세요…" });
         ta.value = getNote(item.no);
@@ -638,8 +680,9 @@
           onclick: () => {
             ta.value = "";
             setNote(item.no, "");
-            openMemos.delete(item.no);
-            rerenderCard(item);
+            openMemos.delete(itemKey(item));
+            if (filter === 'saved' && !isSaved(item)) render();
+            else rerenderCard(item);
           },
         }, "메모 삭제");
         card.append(el("div", { class: "memo-box" }, [
@@ -660,6 +703,12 @@
         el("p", { class: "source-label" }, "원문 해설"),
         el("div", { class: "source-explanation", "data-hl-zone": "source-explain" }, item.originalAnswerText),
       ] : existingExplanation;
+      if (item.answerResolution) {
+        expChildren.unshift(el('div', {class:'answer-resolution'}, [
+          el('strong', {}, `채점 기준: ${item.answer.map(n=>CIRCLED[n-1] || n).join(', ')}`),
+          el('p', {}, item.answerResolution.note),
+        ]));
+      }
       if (item.images_a?.length) {
         expChildren.push(
           el("div", { class: "images" }, item.images_a.map((src) =>
@@ -681,8 +730,8 @@
         expWrap = el("div", { class: "explain" }, el("div", { "data-hl-zone": "explain" }, expChildren));
       }
       const savedAi = getAiNote(item.no);
-      if (savedAi || openAiEdits.has(item.no)) {
-        const isEditing = openAiEdits.has(item.no);
+      if (savedAi || openAiEdits.has(itemKey(item))) {
+        const isEditing = openAiEdits.has(itemKey(item));
         const aiBox = el("div", { class: "ai-saved-box" });
         const headBtns = [];
         if (isEditing) {
@@ -693,15 +742,16 @@
               type: "button",
               onclick: () => {
                 setAiNote(item.no, ta.value);
-                openAiEdits.delete(item.no);
-                rerenderCard(item);
+                openAiEdits.delete(itemKey(item));
+                if (filter === 'saved' && !isSaved(item)) render();
+                else rerenderCard(item);
               },
             }, "저장"),
             el("button", {
               type: "button",
               class: "ghost",
               onclick: () => {
-                openAiEdits.delete(item.no);
+                openAiEdits.delete(itemKey(item));
                 rerenderCard(item);
               },
             }, "취소"),
@@ -716,7 +766,7 @@
               type: "button",
               class: "ghost",
               onclick: () => {
-                openAiEdits.add(item.no);
+                openAiEdits.add(itemKey(item));
                 rerenderCard(item);
               },
             }, "편집"),
@@ -725,8 +775,9 @@
               class: "ghost",
               onclick: () => {
                 setAiNote(item.no, "");
-                openAiEdits.delete(item.no);
-                rerenderCard(item);
+                openAiEdits.delete(itemKey(item));
+                if (filter === 'saved' && !isSaved(item)) render();
+                else rerenderCard(item);
               },
             }, "삭제"),
           );
@@ -766,9 +817,9 @@
   }
 
   function rebuildQueue() {
-    const keepNo = queue[pos]?.no ?? prefs.pos[subject().id];
-    queue = sortItems(subject().items.filter(matches));
-    const idx = queue.findIndex((it) => it.no === keepNo);
+    const keepKey = queue[pos] ? itemKey(queue[pos]) : scopeAll ? null : `${subject().id}:${prefs.pos[subject().id]}`;
+    queue = sortItems(scopeItems().filter(matches));
+    const idx = queue.findIndex((it) => itemKey(it) === keepKey);
     pos = idx >= 0 ? idx : 0;
   }
 
@@ -784,6 +835,9 @@
     $("#next").disabled = pos >= queue.length - 1;
     if (!item) return;
     main.append(renderCard(item));
+    $("#activeSubjPill").textContent = shortTitle(subject().title);
+    $("#subject").value = subject().id;
+    document.title = `답치기 · ${shortTitle(subject().title)}`;
     prefs.pos[subject().id] = item.no;
     savePrefs();
   }
@@ -793,7 +847,16 @@
     document.body.classList.toggle("single", single);
     $("#pager").hidden = !single;
     $("#hint").hidden = !single;
-    for (const b of $("#view").children) b.classList.toggle("active", b.dataset.view === prefs.view);
+    for (const b of $("#view").children) {
+      b.classList.toggle("active", b.dataset.view === (single ? 'single' : 'list'));
+      b.disabled = scopeAll && b.dataset.view === 'list';
+    }
+    $("#reveal").disabled = blindReview();
+    $("#reveal").checked = !blindReview() && prefs.reveal;
+    $("#collectionContext").hidden = !scopeAll;
+    $("#collectionLabel").textContent = `전체 과목 · ${{wrong:'틀린 문제',twice:'두 번 이상 틀린 문제',saved:'별도 보관문제'}[filter] || ''}`;
+    $("#reviewHint").hidden = !blindReview();
+    for (const button of $('#filters').children) button.classList.toggle('active',!scopeAll && button.dataset.filter === filter);
     if (single) {
       rebuildQueue();
       renderSingle();
@@ -808,6 +871,7 @@
     if (next === pos || next < 0) return;
     pos = next;
     renderSingle();
+    renderStats();
     window.scrollTo({ top: 0 });
   }
 
@@ -821,17 +885,17 @@
     const curId = subject().id;
     tabs.replaceChildren(
       ...subjects.map((s) => {
-        const solved = Object.keys(progress[s.id] ?? {}).length;
-        const total = s.items.length;
+        const {solved,total,percent} = Study.completion(s.items,progress[s.id]);
         const countLabel = solved ? `${solved}/${total}` : `${total}`;
-        return el(
+        const button = el(
           "button",
           {
             type: "button",
             role: "tab",
             "aria-selected": String(s.id === curId),
             class: "subject-tab" + (s.id === curId ? " active" : ""),
-            title: s.title,
+            title: `${s.title} · ${solved}/${total} 풀이 (${Math.round(percent)}%)`,
+            "aria-label": `${shortTitle(s.title)}, ${total}문항 중 ${solved}문항 풀이, ${Math.round(percent)}퍼센트`,
             onclick: () => selectSubject(s.id),
           },
           [
@@ -839,17 +903,22 @@
             el("span", { class: "tab-count" }, countLabel),
           ],
         );
+        button.style.setProperty('--solved-percent',`${percent}%`);
+        return button;
       }),
     );
   }
 
   function selectSubject(id) {
     if (!subjects.some((s) => s.id === id)) return;
-    if (prefs.subject === id && $("#subject").value === id) return;
+    if (!scopeAll && prefs.subject === id && $("#subject").value === id) return;
+    if (scopeAll) filter = 'all';
+    scopeAll = false;
     prefs.subject = id;
     $("#subject").value = id;
     pending = {};
     peeked = new Set();
+    attemptedHere.clear(); retrying.clear(); openMemos.clear(); openAiEdits.clear();
     queue = [];
     section = "";
     year = "";
@@ -866,8 +935,8 @@
   }
 
   function renderStats() {
-    const items = subject().items;
-    const recs = items.map((it) => record(it.no)).filter(Boolean);
+    const items = scopeItems();
+    const recs = items.map((it) => record(it.no,it.sid)).filter(Boolean);
     const ok = recs.filter((r) => r.ok).length;
     const pct = recs.length ? Math.round((ok / recs.length) * 100) : 0;
     $("#stats").innerHTML =
@@ -876,6 +945,40 @@
     const range = year ? `${year}년${yearMode === "since" ? " 이후 (선택 연도 포함)" : "만"}` : "전체 연도";
     $("#yearHint").textContent = `${range} · 현재 조건 ${count}문제 · 대표 출제 연도 기준${year ? " · 연도 미상 제외" : ""}`;
     renderSubjectTabs();
+    renderCollections();
+    const meter = Study.completion(subject().items,progress[subject().id]);
+    $('#activeSubjPill').style.setProperty('--solved-percent',`${meter.percent}%`);
+    $('#activeSubjPill').title = `${meter.solved}/${meter.total} 풀이 (${Math.round(meter.percent)}%)`;
+  }
+
+  function updateBookmarkStatus(no) {
+    const card = document.getElementById(`q${no}`);
+    if (!card) return;
+    const manual = bookmarks[subject().id]?.[no] === true;
+    const button = card.querySelector('.bookmark-btn');
+    if (button) { button.textContent = manual ? '★ 보관 중' : '☆ 별도 보관'; button.setAttribute('aria-pressed',String(manual)); }
+    const reason = card.querySelector('.saved-reason');
+    if (reason) reason.textContent = getNote(no).trim() || getAiNote(no).trim() ? '메모로 자동 보관' : '';
+  }
+
+  function renderCollections() {
+    for (const button of document.querySelectorAll('[data-collection]')) {
+      const kind = button.dataset.collection;
+      const count = allItems.filter(item => kind === 'saved' ? isSaved(item)
+        : Study.inWrongReview(record(item.no,item.sid),kind === 'twice')).length;
+      button.querySelector('.collection-count').textContent = count;
+      button.classList.toggle('active',scopeAll && filter === kind);
+      button.setAttribute('aria-pressed',String(scopeAll && filter === kind));
+    }
+  }
+
+  function openCollection(kind) {
+    scopeAll = true; filter = kind; section = ''; year = ''; gradeFilter = ''; query = '';
+    queue = []; pos = 0; pending = {}; peeked.clear(); attemptedHere.clear(); retrying.clear();
+    openMemos.clear(); openAiEdits.clear(); openSourcePanels.clear();
+    $('#search').value = '';
+    fillSections(); fillYears(); fillGrades(); render();
+    window.scrollTo({top:0});
   }
 
   let lightboxZoom = 1, lightboxFocus = null, previousOverflow = "";
@@ -908,12 +1011,15 @@
   }
 
   function resetAll() {
+    const sid = subject().id;
     if (!confirm(`"${subject().title}"\n\n풀이 기록, 필터, 검색을 모두 지우고 첫 문제로 돌아갈까요?`)) return;
     delete progress[subject().id];
     saveProgress();
     pending = {};
     peeked = new Set();
     filter = "all";
+    scopeAll = false; prefs.subject = sid;
+    attemptedHere.clear(); retrying.clear();
     query = "";
     section = "";
     year = "";
@@ -982,11 +1088,11 @@
 
   function fillSections() {
     const sel = $("#section");
-    const names = [...new Set(subject().items.map((it) => it.section))];
+    const names = [...new Set(scopeItems().map((it) => it.section))];
     sel.replaceChildren(
-      el("option", { value: "" }, `전체 단원 (${subject().items.length})`),
+      el("option", { value: "" }, `전체 단원 (${scopeItems().length})`),
       ...names.map((name) => {
-        const n = subject().items.filter((it) => it.section === name).length;
+        const n = scopeItems().filter((it) => it.section === name).length;
         return el("option", { value: name }, `${name} (${n})`);
       }),
     );
@@ -996,11 +1102,11 @@
 
   function fillYears() {
     const sel = $("#year");
-    const years = [...new Set(subject().items.map((it) => it.year).filter(Boolean))].sort((a, b) => b - a);
+    const years = [...new Set(scopeItems().map((it) => it.year).filter(Boolean))].sort((a, b) => b - a);
     sel.replaceChildren(
       el("option", { value: "" }, "전체 연도"),
       ...years.map((y) => {
-        const n = subject().items.filter((it) => window.DapchigiFilters.matchesYear(it, y, yearMode)).length;
+        const n = scopeItems().filter((it) => window.DapchigiFilters.matchesYear(it, y, yearMode)).length;
         return el("option", { value: String(y) }, `${y}년${yearMode === "since" ? " 이후" : ""} (${n})`);
       }),
     );
@@ -1011,11 +1117,11 @@
   function fillGrades() {
     const sel = $("#grade");
     if (!sel) return;
-    const grades = [...new Set(subject().items.map(itemGrade).filter(Boolean))].sort();
+    const grades = [...new Set(scopeItems().map(itemGrade).filter(Boolean))].sort();
     sel.replaceChildren(
       el("option", { value: "" }, "전체 학년"),
       ...grades.map((g) => {
-        const n = subject().items.filter((it) => itemGrade(it) === g).length;
+        const n = scopeItems().filter((it) => itemGrade(it) === g).length;
         return el("option", { value: g }, `${g}학년 (${n})`);
       }),
     );
@@ -1122,10 +1228,17 @@
     $("#filters").addEventListener("click", (e) => {
       const btn = e.target.closest("button[data-filter]");
       if (!btn) return;
+      const sid = subject().id;
+      const wasAll = scopeAll;
+      scopeAll = false; prefs.subject = sid;
       filter = btn.dataset.filter;
+      pending = {}; peeked.clear(); attemptedHere.clear(); retrying.clear(); openSourcePanels.clear();
+      if (wasAll) { queue = []; section = ''; fillSections(); fillYears(); fillGrades(); }
       for (const b of $("#filters").children) b.classList.toggle("active", b === btn);
       render();
     });
+    document.querySelectorAll('[data-collection]').forEach(button => button.addEventListener('click', () => openCollection(button.dataset.collection)));
+    $('#leaveCollection').addEventListener('click', () => { const sid = subject().id; filter = 'all'; selectSubject(sid); });
 
     $("#search").addEventListener("input", (e) => { query = e.target.value.trim().toLowerCase(); render(); });
 
@@ -1133,7 +1246,7 @@
     $("#next").addEventListener("click", () => go(1));
     $("#jump").addEventListener("change", (e) => {
       const n = Number(e.target.value);
-      if (n >= 1 && n <= queue.length) { pos = n - 1; renderSingle(); }
+      if (n >= 1 && n <= queue.length) { pos = n - 1; renderSingle(); renderStats(); }
       else e.target.value = pos + 1;
     });
 
@@ -1443,12 +1556,12 @@
     };
 
     const currentItem = () => {
+      if (isSingle() && queue[pos]) return queue[pos];
       const s = subject();
       if (targetNo != null) {
         const found = s.items.find((it) => String(it.no) === String(targetNo));
         if (found) return found;
       }
-      if (isSingle() && queue[pos]) return queue[pos];
       return null;
     };
 
@@ -1494,18 +1607,18 @@
       saveCfg();
     });
 
-    const attachCanvasBtn = (box, text, itemNo) => {
+    const attachCanvasBtn = (box, text, itemNo, itemSid = subject().id) => {
       const footBtns = [];
       if (itemNo != null) {
         const expSaveBtn = el("button", {
           type: "button",
           onclick: () => {
-            const prev = getAiNote(itemNo);
+            const prev = getAiNote(itemNo,itemSid);
             const next = prev ? `${prev}\n\n---\n\n${text}` : text;
-            setAiNote(itemNo, next);
-            const it = subject().items.find((x) => String(x.no) === String(itemNo));
+            setAiNote(itemNo, next, itemSid);
+            const it = itemSid === subject().id ? subject().items.find((x) => String(x.no) === String(itemNo)) : null;
             if (it) {
-              if (!record(it.no) && !prefs.reveal) peeked.add(it.no);
+              if (!record(it.no) && !prefs.reveal) peeked.add(itemKey(it));
               rerenderCard(it);
             }
             expSaveBtn.textContent = "✓ 해설에 저장됨";
@@ -1566,6 +1679,7 @@
       }
       if (promptText == null) input.value = "";
       const activeNo = currentItem()?.no ?? null;
+      const activeSid = currentItem()?.sid ?? subject().id;
       addMsg("user", q);
       const pendingEl = addMsg("bot", "생각 중…", false, false, activeNo);
       busy = true;
@@ -1662,7 +1776,7 @@
         reply = reply.trim() || "(응답 없음)";
         const prefix = usedModel !== cfg.model ? `> *${usedModel}로 자동 전환됨*\n\n` : "";
         pendingEl.innerHTML = renderChatMd(prefix + reply);
-        attachCanvasBtn(pendingEl, reply, activeNo);
+        attachCanvasBtn(pendingEl, reply, activeNo, activeSid);
         history.push({ role: "user", parts: [{ text: q }] });
         history.push({ role: "model", parts: [{ text: reply }] });
       } catch (err) {
@@ -1690,6 +1804,10 @@
     $("#next")?.addEventListener("click", () => { targetNo = null; setTimeout(refreshCtx, 0); });
     $("#subjectTabs")?.addEventListener("click", () => { targetNo = null; setTimeout(refreshCtx, 0); });
     $("#subject")?.addEventListener("change", () => { targetNo = null; setTimeout(refreshCtx, 0); });
+    for (const selector of ['#collections', '#leaveCollection', '#filters']) {
+      $(selector)?.addEventListener('click', () => { targetNo = null; setTimeout(refreshCtx, 0); });
+    }
+    $('#jump')?.addEventListener('change', () => { targetNo = null; setTimeout(refreshCtx, 0); });
 
     const resizer = $("#chatResizer");
     let resizing = null;
@@ -1715,13 +1833,21 @@
     resizer?.addEventListener("pointercancel", endResize);
   }
 
+  let studyOwner = localStorage.getItem('dapchigi.sync.owner') || 'guest';
   window.addEventListener('dapchigi:remote', event => {
-    for (const [kind, target] of Object.entries({progress, notes, ainotes: aiNotes, highlights})) {
+    const nextOwner = localStorage.getItem('dapchigi.sync.owner') || 'guest';
+    const ownerChanged = studyOwner !== nextOwner;
+    if (ownerChanged) {
+      studyOwner = nextOwner;
+      pending = {}; peeked.clear(); attemptedHere.clear(); retrying.clear();
+      openMemos.clear(); openAiEdits.clear(); openSourcePanels.clear();
+    }
+    for (const [kind, target] of Object.entries({progress, notes, ainotes: aiNotes, highlights, bookmarks})) {
       for (const key of Object.keys(target)) delete target[key];
       Object.assign(target, event.detail[kind] || {});
     }
     // Do not replace a textarea while the user is typing a memo.
-    if (!document.activeElement?.matches('textarea, [contenteditable="true"]')) render();
+    if (ownerChanged || !document.activeElement?.matches('textarea, [contenteditable="true"]')) render();
     else renderStats();
   });
   init();

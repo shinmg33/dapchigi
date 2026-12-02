@@ -18,7 +18,7 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(source_years("3학년 천안 15~21-1"), list(range(2015, 2022)))
         self.assertEqual(source_years("4학년 23-1, 2학년 26-10"), [2023, 2026])
 
-    def test_ambiguous_answer_never_auto_graded(self):
+    def test_import_does_not_guess_before_reviewed_resolution(self):
         for text in ["답: 2 / 3", "답: 5?", "답: 2, 3", "답: 2 또는 4", "답: 6"]:
             self.assertEqual(parse_answer([{"text": text}], 5)[0], [], text)
         self.assertEqual(parse_answer([{"text": "답: ①"}], 5)[0], [1])
@@ -90,7 +90,8 @@ class ImportTests(unittest.TestCase):
         lm2 = {i['no']: i for i in subjects['lm2']['items']}
         self.assertEqual(lm2['pdf-0058']['choices'][-1], 'Chloride')
         self.assertIn('삼투압', lm2['pdf-0058']['bodyHtml'])
-        self.assertEqual(lm2['pdf-0079']['answer'], [])
+        self.assertEqual(lm2['pdf-0079']['answer'], [5])
+        self.assertIn('전원 정답',lm2['pdf-0079']['answerResolution']['note'])
         an = {i['no']: i for i in subjects['an']['items']}
         self.assertEqual(len(an['pdf-0102']['choices']), 5)
         self.assertIn('54세', an['pdf-0141']['stem'])

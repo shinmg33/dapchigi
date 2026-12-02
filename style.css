@@ -81,6 +81,9 @@ h1 { font-size: 20px; margin: 0; }
 
 .subject-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
 .subject-tab {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -88,17 +91,31 @@ h1 { font-size: 20px; margin: 0; }
   padding: 5px 12px;
   border-radius: 999px;
 }
+.subject-tab::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--solved-percent, 0%); background: rgba(47,111,237,.24); pointer-events: none; transition: width .25s ease; z-index: -1; }
 .subject-tab .tab-count {
   font-size: 12px;
   font-weight: 500;
   color: var(--muted);
 }
 .subject-tab.active {
-  background: var(--accent);
+  background: var(--card);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--text);
 }
-.subject-tab.active .tab-count { color: rgba(255, 255, 255, .85); }
+.subject-tab.active .tab-count { color: var(--muted); }
+.active-subj-pill { background: linear-gradient(to right, rgba(47,111,237,.24) var(--solved-percent, 0%), var(--bg) var(--solved-percent, 0%)); }
+.collection-nav { padding: 10px 0; border-top: 1px solid var(--line); }
+.collection-heading, .collection-nav small { flex-basis: 100%; font-size: 13px; color: var(--muted); }
+.collection-count { display: inline-block; min-width: 20px; color: var(--accent); font-size: 13px; }
+.collection-nav button.active { border-color: var(--accent); background: var(--ok-bg); }
+.collection-context { max-width: 900px; margin: 10px auto 0; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.collection-context[hidden], .review-hint[hidden] { display: none; }
+.collection-context button { font-size: 12px; flex: none; }
+.review-hint { max-width: 900px; margin: 8px auto 0; padding: 0 16px; font-size: 13px; color: var(--muted); }
+.saved-reason, .wrong-count { font-size: 12px; color: var(--muted); }
+.answer-resolution { padding: 10px 12px; margin-bottom: 14px; border-left: 3px solid var(--accent); background: rgba(47,111,237,.08); border-radius: 4px; }
+.answer-resolution p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.bookmark-btn[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
 #subject[hidden] { display: none; }
 
 select, input[type="search"], button {
@@ -214,7 +231,8 @@ main { max-width: 900px; margin: 16px auto 80px; padding: 0 16px; }
 .source-explanation { white-space: pre-line; overflow-wrap: anywhere; }
 .source-label { color: var(--muted); font-size: 13px; }
 @media (max-width: 640px) {
-  .subject-tabs { display: none; }
+  .subject-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 4px; }
+  .subject-tab { flex: none; }
   #subject { max-width: 100%; }
   .topbar-row select { max-width: 100%; }
   .topbar { padding: 6px 10px; }
