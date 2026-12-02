@@ -1,0 +1,62 @@
+/* Offline app shell and content-addressed subject images. No API calls cached. */
+importScripts('./offline-data.js');
+const RELEASE = self.DAPCHIGI_OFFLINE.version;
+const SHELL = `dapchigi-shell-${RELEASE}`;
+const ASSETS = 'dapchigi-assets-v1';
+const base = new URL('./', self.location.href);
+const files = ['index.html', 'style.css', 'data.js', 'filters.js', 'app.js', 'pwa.js',
+  'offline-data.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
+  'vendor/firebase.js', 'cloud-config.js', 'sync-core.js', 'cloud-sync.js'];
+const shellURLs = new Set(files.map(path => new URL(path, base).href));
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(SHELL);
+    try { await cache.addAll(files.map(path => new Request(new URL(path, base), {cache: 'reload'}))); }
+    catch (error) { await caches.delete(SHELL); throw error; }
+  })());
+});
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const names = await caches.keys();
+    await Promise.all(names.filter(name => name.startsWith('dapchigi-shell-') && name !== SHELL).map(name => caches.delete(name)));
+    await self.clients.claim();
+  })());
+});
+self.addEventListener('message', event => {
+  if (event.data?.type === 'SKIP_WAITING') self.skipWaiting();
+});
+self.addEventListener('fetch', event => {
+  const url = new URL(event.request.url);
+  if (event.request.method !== 'GET' || url.origin !== base.origin || !url.pathname.startsWith(base.pathname)) return;
+  const path = decodeURIComponent(url.pathname.slice(base.pathname.length));
+  if (path.toLowerCase().endsWith('.pdf')) return;
+  if (event.request.mode === 'navigate' && (path === '' || path === 'index.html')) {
+    event.respondWith(caches.open(SHELL).then(cache => cache.match(new URL('index.html', base))).then(cached => cached || fetch(event.request)));
+    return;
+  }
+  if (shellURLs.has(url.href)) {
+    event.respondWith(caches.open(SHELL).then(cache => cache.match(event.request)).then(cached => cached || fetch(event.request)));
+    return;
+  }
+  const hash = self.DAPCHIGI_OFFLINE.assets[path];
+  if (!hash) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(ASSETS);
+    const key = new URL(path, base);
+    key.searchParams.set('asset', hash);
+    const cached = await cache.match(key.href);
+    if (cached) return cached;
+    try {
+      const response = await fetch(event.request);
+      if (response.ok) {
+        const saving = cache.put(key.href, response.clone()).catch(() => {});
+        event.waitUntil(saving);
+      }
+      return response;
+    } catch {
+      return new Response('<svg xmlns="http://www.w3.org/2000/svg" width="700" height="100"><rect width="100%" height="100%" fill="#f4f5f7"/><text x="20" y="55" font-size="24">오프라인 저장이 필요한 이미지입니다.</text></svg>',
+        {status: 200, headers: {'Content-Type': 'image/svg+xml; charset=utf-8', 'X-Dapchigi-Offline-Missing': '1'}});
+    }
+  })());
+});

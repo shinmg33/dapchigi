@@ -1,0 +1,568 @@
+[
+ {
+  "no": 121,
+  "stem": "Angle의 부정교합 분류법으로 치아교합에서 가장 중요한 것은?",
+  "choices": [
+   "상악 견치",
+   "하악 견치",
+   "상악 제1대구치",
+   "하악 제1대구치",
+   "하악 내절치"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 122,
+  "stem": "안면골 골절에서 교합의 적합성을 파악하는 것은 중요하다. 교합이란 윗니와 아랫니와의 관계를 나타내는 것으로 Angle의 분류에 의한 교합의 분류 중 Class II인 Distocclusion의 적합한 그림은?",
+  "choices": [
+   "좌측 그림",
+   "가운데 그림",
+   "우측 그림"
+  ],
+  "answer": [
+   3
+  ],
+  "images": [
+   "img/ps/p0122_1.png",
+   "img/ps/p0122_2.png"
+  ]
+ },
+ {
+  "no": 123,
+  "stem": "안면골 골절에서 교합의 적합성을 파악하는 것은 중요하다. 교합이란 윗니와 아랫니와의 관계를 나타내는 것으로 Angle의 분류에 의한 교합의 분류 중 Class Ⅲ인 Distocclusion의 적합한 그림은?",
+  "choices": [
+   "첫 번째 사진",
+   "두 번째 사진",
+   "세 번째 사진"
+  ],
+  "answer": [
+   3
+  ],
+  "images": [
+   "img/ps/p0123_1.png"
+  ]
+ },
+ {
+  "no": 124,
+  "stem": "안면골 골절에서 교합의 적합성을 파악하는 것은 중요하다. 교합이란 윗니와 아랫니와의 관계를 나타내는 것으로 Angle의 분류에 의한 교합의 분류 중 Class II인 Distocclusion의 적합한 그림은?",
+  "choices": [
+   "첫 번째 사진",
+   "두 번째 사진",
+   "세 번째 사진"
+  ],
+  "answer": [
+   1
+  ],
+  "images": [
+   "img/ps/p0124_1.png"
+  ]
+ },
+ {
+  "no": 125,
+  "stem": "상악과 하악의 상호 관계 중 상악 후치(posterior teeth)의 협축(볼쪽) 교두첨(buccal cusp)이 하악 후치의 협부 교두점보다 바깥쪽에 있고 상악 전치(anterior teeth)가 하악 전치의 입술 쪽에 있는 상태를 무엇이라 하는가?",
+  "choices": [
+   "Neutral occlusion",
+   "Cross bite",
+   "Open bite",
+   "Over-bite",
+   "Over jet"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 126,
+  "stem": "다음 중 Edentulous mandible fracture에 대한 설명으로 옳은 것은?",
+  "choices": [
+   "하악골의 위축 정도와 합병증의 발생은 관련이 없다.",
+   "일반적으로 하악골골절의 많은 빈도를 차지한다.0",
+   "골절의 위치는 angle이나 condyle이 빈번하다.",
+   "변위가 심하지 않은 골절의 보존적 치료 시에는 틀니를 제거한다.",
+   "양측보다는 편측이 더 흔하다."
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 127,
+  "stem": "Mandible fracture 골절편 변위를 결정하는 근육 중 elevator 그룹에 속하는 근육은?",
+  "choices": [
+   "Mylohyoid",
+   "Digastricus",
+   "Med. Pterygoid",
+   "Geniohyoid",
+   "Platysma"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 128,
+  "stem": "Mandible fracture 골절편 변위를 결정하는 근육 중 elevator 그룹에 속하는 근육은?",
+  "choices": [
+   "Mylohyoid",
+   "Digastricus",
+   "Genioglossus",
+   "Geniohyoid",
+   "Masseter"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 129,
+  "stem": "다음 중 전안면골골절(Panfacial fracture)의 수술 시 가장 중요하게 고려해야할 점은?",
+  "choices": [
+   "안와골 용적의 회복",
+   "양측 관골부의 균형",
+   "정상적인 교합의 회복",
+   "상악골의 해부학적 복원",
+   "안면부 길이의 정상 복원"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 130,
+  "stem": "다음 중 얼굴뼈 중에서 Vertical buttress에 속하지 않는 것은?",
+  "choices": [
+   "Nasofacial buttress",
+   "Zygomaticomaxillary buttress",
+   "Pterygomaxillary buttress",
+   "Mandibular buttress",
+   "Palatal buttress"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 131,
+  "stem": "전안면골골절(panfacial bone fracture)의 수술시 가장 중요하게 고려해야 할 점은?",
+  "choices": [
+   "안와골 용적",
+   "정상적인 교합의 회복",
+   "양축 관골부의 균형",
+   "상악골의 해부학적 복원",
+   "안변부 길이의 정상 복원"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 132,
+  "stem": "안면골 골절에 골절에 대한 내용이다. 틀린 것은?",
+  "choices": [
+   "조기에 단번의 수술로 복원한다.",
+   "본래의 해부학적 위치로 환원하고 뼈 유합이 될 때까지 확고하게 고정한다.",
+   "치료 시기는 부종이 발생하기 전인 가능한 24 시간 이내가 가장 이상적이다.",
+   "소아 환자의 경우 골절부의 유합이 어른보다 늦게 일어난다.",
+   "3주 이상 지연되면 골절부에 섬유성 유합이 일어나므로 골절 정복이 힘들 수 있다."
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 133,
+  "stem": "후벽골절과 경막파열이 된 경우 경막을 복원하고 후벽을 제거하고 전벽을 재건하는 방법은?",
+  "choices": [
+   "Frontal sinus anterior wall reduction",
+   "Frontal sinus posterior wall reduction",
+   "Cranialization",
+   "Nasofrontal duct reconstruction",
+   "Dura repair"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 134,
+  "stem": "전두부 손상 환자에서 frontal sinus anterior & posterior table fracture 가 확인되었다. Nasofrontal duct obstruction이 CT에서 확인되었다. 치료는?",
+  "choices": [
+   "Augmentation with alloplastic material",
+   "Calvarial bone graft",
+   "Closed reduction with K-wire",
+   "Cranialization",
+   "Open reduction and fixation"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 135,
+  "stem": "전두동 골절 시 전두동 폐색술(obliteration)이 필요한 것은?",
+  "choices": [
+   "전벽 단독 골절",
+   "비전두관 손상 동반",
+   "전벽과 후벽 동반 골절",
+   "비골 골절 동반",
+   "상악골 골절 동반"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 136,
+  "stem": "소아골절에 대한 설명 중 옳은 것은? / 가. 골절 치유가 빠르다. / 나. 변형에 대한 교정 능력이 크다. / 다. 골단판 손상이 동반될 수 있다. / 라. 성장 장애보다는 관절 운동장애가 문제된다.",
+  "choices": [
+   "가, 나, 다",
+   "가, 다",
+   "나, 라",
+   "라",
+   "가, 나, 다, 라"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 137,
+  "stem": "다음 중 Mandible condylar fracture 시 mandibular condyle의 displacement를 유발시키는 근육은?",
+  "choices": [
+   "Zygomaticus major muscle.",
+   "Temporalis muscle",
+   "Masseter muscle",
+   "Medial pterygoid muscle",
+   "Lateral pterygoid muscle"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 138,
+  "stem": "보존적치료 (conservative management)가 가능한 하악과두 골절 (condylar fracture)에 해당하는 것은?",
+  "choices": [
+   "Both condylar neck fracture with normocclusion",
+   "Condylar axis angulation 40 degree",
+   "Condylar head lateral override with open bite",
+   "Fracture gap > 6mm",
+   "Malocclusion due to ramus shortening"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 139,
+  "stem": "소아 안면골 골절의 특징으로 옳은 것은?",
+  "choices": [
+   "골절부가 천천히 유합되므로 조기 수술은 피하는 편이다.",
+   "경미한 부정교합이라도 반드시 수술해야 한다.",
+   "고정을 위한 금속판은 골유합 후에도 유지한다.",
+   "5세 이전의 골절이 흔하다.",
+   "머리가 크고 얼굴이 작아 안면골 골절은 드물다."
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 140,
+  "stem": "안면부 외상 환자의 CT 사진이다. 진단은?",
+  "choices": [
+   "Frontal sinus fracture",
+   "Blow out fracture",
+   "Zygoma fracture",
+   "Nasal bone fracture",
+   "Mandible fracture"
+  ],
+  "answer": [
+   1
+  ],
+  "images": [
+   "img/ps/p0140_1.png"
+  ]
+ },
+ {
+  "no": 141,
+  "stem": "피부창상의 봉합에 대한 내용 중 옳지 않은 것은?",
+  "choices": [
+   "일차봉합은 수상 후 6-8시간 내에 봉합하는 것으로 적절한 변연 절제 및 항생제 투여를 병용하면 수상 24-48시간 후에도 가능하다.",
+   "리도카인은 용량이 5-7mg/kg이며, 에피네프린을 혼합하면 전신적 중독성이 적에 일어나고 마취 효과가 더 오래 지속된다.",
+   "봉합 부위의 긴장강도는 1주 후에는 5%, 4주 후에는 45%로 증가하여 8주 후에 최대치에 이르지만 정상 피부의 80%를 넘지 못한다.",
+   "피부의 봉합 전에 절단면 하부를 약간 박리하여 봉합부의 긴장을 완화하고, 봉합 후 피부 단면이 내반(inversion)되게 한다.",
+   "흡수성 봉합사로는 catgut, vicryl, dexon 등이 있다."
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 142,
+  "stem": "피부창상의 봉합에 대한 내용 중 옳지 않은 것은?",
+  "choices": [
+   "일차봉합은 수상 후 6-8시간 내에 봉합하는 것으로 적절한 변연 절제 및 항생제 투여를 병용하면 수상 24-48시간 후에도 가능하다.",
+   "리도카인은 용량이 5-7mg/kg이며, 에피네프린을 혼합하면 전신적 중독성이 적에 일어나고 마취 효과가 짧아진다.",
+   "봉합 부위의 긴장강도는 1주 후에는 5%, 4주 후에는 45%로 증가하여 8주 후에 최대치에 이르지만 정상 피부의 80%를 넘지 못한다.",
+   "흡수성 봉합사로는 catgut, vicryl, dexon 등이 있다.",
+   "피부의 봉합 전에 절단면 하부를 약간 박리하여 봉합부의 긴장을 완화하고, 봉합 후 피부 단면이 외반(eversion)되게 한다."
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 143,
+  "stem": "피부 봉합 후 봉합사 반흔의 잔존 여부에 영향을 가장 적게 미치는 요소는?",
+  "choices": [
+   "봉합사 발사시기",
+   "신체부위",
+   "창상 주변부 긴장도",
+   "봉합사의 종류",
+   "켈로이드"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 144,
+  "stem": "다음 중 흡수되는 봉합사가 아닌 것은?",
+  "choices": [
+   "Vicyl",
+   "Chromic catgut",
+   "Polydioxanone(PDS)",
+   "Polypropylene",
+   "Dexon"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 145,
+  "stem": "Skin edge의 eversion을 위해 가장 좋은 suture method는?",
+  "choices": [
+   "Simple interrupted suture",
+   "Vertical mattress suture",
+   "Subcuticular continuous suture",
+   "Continuous over and over suture",
+   "Horizontal mattress suture"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 146,
+  "stem": "국소마취제에 epinephrine을 섞어 사용하는 이유는?",
+  "choices": [
+   "Vasocontriction으로 hemostasis 를 유도",
+   "국소마취제 사용 용량의 증대",
+   "마취 시간의 감소",
+   "Circulation의 확인",
+   "말초혈관의 혈액순환 촉진"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 147,
+  "stem": "창상 치유 과정 중 염증기에 해당하는 과정은?",
+  "choices": [
+   "1 - hemostasis",
+   "2 - wound contraction",
+   "3 - epithelial resurfacing",
+   "4 - granulation tissue formation",
+   "5 - extracellular matrix formation"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 148,
+  "stem": "창상 치유과정에서 혈관신생(angiogenesis)에 가장 중요한 성장인자는?",
+  "choices": [
+   "PDGF",
+   "TGF-b",
+   "IGF",
+   "KGF",
+   "bFGF"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 149,
+  "stem": "창상치유 과정에 대한 내용이다. 옳은 것은?",
+  "choices": [
+   "염증 단계는 창상 치유의 첫 번째 단계이며, macrophages가 가장 먼저 나타난다.",
+   "창상치유 과정은 염증단계, 상피화단계, 증식단계, 성숙단계의 순으로 나타난다.",
+   "창상이 육아 조직으로 채워지게 되는 단계는 성숙단계이다.",
+   "창상 수축의 주역할을 하는 것은 macrophage이다.",
+   "켈로이드에서 steroid 주사는 섬유모세포와 교원질 합성을 증가시킨다."
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 150,
+  "stem": "창상치유 과정에 대한 내용이다. 옳은 것은?",
+  "choices": [
+   "염증 단계는 창상 치유의 첫 번째 단계이며 macrophasge 가 가장 먼저 나타난다.",
+   "창상 치유 과정은 염증단계, 증식단계, 상피화단계, 성숙단계의 순으로 나타난다.",
+   "상피화단계에서 상피세포의 이동은 contact inhibition에 의해 조절된다.",
+   "창상 수축의 주역할을 하는 것은 macrophage이다.",
+   "켈로이드에서 steroid주사는 섬유모세포와 교원질 합성을 증가시킨다."
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 151,
+  "stem": "다음 창상 치유 과정 중 가장 중요한 역할을 하며, 이는 단계가 오래 지속되면 다음 상처 치유과정이 지연되기 때문이고 파괴되거나 괴사된 조직이 깨끗이 청소되는 단계는?",
+  "choices": [
+   "염증단계",
+   "혈관단계",
+   "상피화단계",
+   "증식단계",
+   "성숙단계"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 152,
+  "stem": "다음 창상치유 과정 중 섬유모세포가 결합조직의 주성분인 교원섬유(collagen fiber)를 합성하여 창상이 신장강도를 갖는 단계는?",
+  "choices": [
+   "염증단계",
+   "혈관단계",
+   "상피화단계",
+   "증식단계",
+   "성숙단계"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 153,
+  "stem": "창상치유의 과정 중 성숙단계(maturation phase)에 대한 설명이다. 옳은 것은? / 가. 정상 피부에서 Type 1 collagen이 80%, Type 3 collagen이 20%로 존재하나 injury 시에는 Type 3 collagen이 증가한다. / 나. Proteoglycans와 Glycosaminoglycan(GAG)으로 구성된 ground substance는 창상기질의 또 다른 중요한 요소이다. / 다. Fibronectin은 collagen이 조직에 침착하는데 있어서 골격으로 작용한다. / 라. 성숙단계를 통해 반흔은 상처입기 이전의 장력을 회복하게 된다.",
+  "choices": [
+   "가, 나, 다",
+   "가, 다",
+   "나, 라",
+   "라",
+   "가, 나, 다, 라"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 154,
+  "stem": "다음 중 다량의 육아조직이 형성되어 창상부위를 채우고 수축되며 상피화로 치유되는 창상 치유 형태는 어느 것인가?",
+  "choices": [
+   "일차유합",
+   "지연일차유합",
+   "이차유합",
+   "지연이차유합",
+   "삼차유합"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 155,
+  "stem": "다음 중 창상 치유 과정에서 가장 먼저 나타나는 세포는?",
+  "choices": [
+   "Fibroblast",
+   "Neutrophil",
+   "Macrophage",
+   "Keratinocyte",
+   "Endothelial cell"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 156,
+  "stem": "19. Macrophage, neutrophil이 등장하는 시기? / ⑤",
+  "choices": [
+   "염증기",
+   "상피화기",
+   "증식기",
+   "성숙기"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 157,
+  "stem": "다음 중 창상 치유 과정에서 염증단계의 마지막 무렵에 나타나는 것은?",
+  "choices": [
+   "섬유모세포(Fibroblast)",
+   "호중구(Neutrophil)",
+   "대식세포(Macrophage)",
+   "림프구(Lymphocyte)",
+   "혈소판(Platelet)"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 158,
+  "stem": "다음 중 창상 치유 과정에서 가장 먼저 나타나는 세포는?",
+  "choices": [
+   "Macrophage",
+   "Platelet",
+   "Lymphocyte",
+   "PMN",
+   "Fibroblast"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 159,
+  "stem": "다음 중 창상 치유 과정에서 가장 먼저 나타나는 것은?",
+  "choices": [
+   "섬유모세포(Fibroblast)",
+   "호중구(Neutrophil)",
+   "대식세포(Macrophage)",
+   "혈소판(platelet)",
+   "림프구(Lymphocyte)"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 160,
+  "stem": "진피에 존재하는 주요한 세포로 상처치유 과정 중 증식기에 아교섬유(collagen fiber)를 합성하는 세포는?",
+  "choices": [
+   "Macerphage",
+   "Fibroblast",
+   "Keratinocyte",
+   "Lymphocyte",
+   "Endothelial cell"
+  ],
+  "answer": [
+   2
+  ]
+ }
+]

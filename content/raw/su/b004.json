@@ -1,0 +1,922 @@
+[
+ {
+  "no": 161,
+  "section": "수술 후 소화기계 합병증",
+  "tag": "3학년 외과학 재시 16-1-35",
+  "question": [
+   "대장암으로 우측 대장절제술을 시행받은 72세 남자 환자가 수술 후 이틀째부터 소변이 갑자기 나오지 않았다. 혈압, 맥박, 호흡수는 정상이었고 중심정맥압은 8mmHg이었다. 이 환자에서 우선 시행해야 할 조치는?",
+   "① 알부민 투여",
+   "② 폐부종 확인",
+   "③ 수액 급속 정주",
+   "④ 도뇨관 이상 여부 확인",
+   "⑤ 이뇨제 투여 후 소변량 관찰"
+  ],
+  "answer": [
+   "답: 4.",
+   "해설: 소변이 갑자기 나오지 않을 때 항상 먼저 감별해야 할 것은 obstructive uropathy입니다. 도뇨관 이상 여부를 확인합니다. CVP는 정상이므로 저혈량이 원인이 아님을 알 수 있습니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 162,
+  "section": "수술 후 소화기계 합병증",
+  "tag": "3학년 외과학 본시 15-1-11",
+  "question": [
+   "68세 남자가 직장암으로 저위전방절제술을 시행받았다. 마취에서 회복 후 병실로 옮겨진 후 환자는 지속적인 하복부 통증과 팽만감을 호소하였다. 생체징후는 안정적이었으나 도뇨관을 통해 소변이 전혀 나오지 않았다. 배액관에 이상 소견은 보이지 않았다. 이 환자에게 가장 먼저 시행할 조치는?",
+   "① 장관 내 출혈의 가능성이 있으므로 직장수지검사를 한다.",
+   "② 도뇨관이 막히지 않았는지 확인한다.",
+   "③ 수술 후 수액 부족 현상이 있으므로 생리식염수를 투여한다.",
+   "④ 복부 팽만이 있으므로 단순 복부 촬영술로 장마비를 확인한다.",
+   "⑤ 이뇨제를 사용한다."
+  ],
+  "answer": [
+   "답: 2."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 163,
+  "section": "수술 후 소화기계 합병증",
+  "tag": "4학년 외과학 본시 14-1",
+  "question": [
+   "65세 남자 환자가 조영증강 컴퓨터촬영으로 신동맥 이하의 복부 대동맥류를 진단받고 대동맥류 수술 후 다음과 같은 소견을 보였다. 가장 가능성 있는 핍뇨의 원인은?",
+   "혈압 110/70 mmHg, 맥박 110 회/분, 체온 37.2도, 소변량 10 ml/hr, BUN 35 mg/dL, Serum creatinine 2.4 mg/dL, 요비중 1.03, FeNa 0.9%, Urine Na 19 mOsm/L, 심전도 정상",
+   "① 조영제 독성",
+   "② 혈량 저하증",
+   "③ 전립선 비대증",
+   "④ 신독성 항생제 사용",
+   "⑤ 마이오글로빈에 의한 신독성"
+  ],
+  "answer": [
+   "답: 1.",
+   "해설: base sCr을 모르지만 AKI가 발생했다고 추정할 수 있겠습니다. Pulse가 증가해 있는 것이 걸리긴 하지만… 순수 저혈량에 의한 prerenal azotemia라면 FeNa가 1보다 매우 낮은 것이 일반적이고 BUN/Cr>20:1이 일반적인 소견이므로 조영제 독성에 의한 것이라 볼 수 있겠습니다. 조영제 독성 신손상은 intrinsic AKI와 prerenal AKI의 특성을 모두 가져 FeNa가 1% 미만인 것이 특징적임을 아실 것입니다.",
+   "#17 예방: 수분 공급, N-acetylcysteine 전처치, sodium bicarbonate, 조영제 교체"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 164,
+  "section": "수술 후 소화기계 합병증",
+  "tag": "4학년 외과학 본시 14-3",
+  "question": [
+   "70세 여자 환자가 담낭 농양으로 담낭 절제술을 시행 받고 7일 째부터 복통과 하루 2L의 설사, 고열, 복부 팽만이 나타났다. 본 합병증과 관련된 가능성이 가장 높은 원인균은?",
+   "① Escherichia coli",
+   "② Clostridium difficle",
+   "③ Klebsiella pneumonia",
+   "④ Staphylococcus aureus",
+   "⑤ Pseudomonas aeruginosa"
+  ],
+  "answer": [
+   "답: 5.",
+   "해설: 담낭 절제술 후 고열, 복부팽만, 복통이 발생했습니다. Healthcare-acquired intra-abdominal infection(HA-IAI)로 보입니다. 전형적인 community acquired IAI는 E.coli, K.pneumoniae가 흔한 원인균이지만, HA-IAI에서는 enterococcus, Enterobacter, Pseudomonas aeruginosa가 원인균이 됩니다. 따라서, 이들 Gram (-) regimen을 갖는 anti를 써야 합니다. - 소화기계 감염 진료지침 권고안, 2008 대한감염학회, 대한화학요법학회, 대한임상미생물학회. 2~3일 이내라는 기준이 있는 HAP와 달리, 지역사회와 의료관련 감염을 구분하는 명확한 기준은 찾지 못 했습니다. 하지만 수술이라는 명백한 의료행위가 있다는 점에서 합당해 보입니다.",
+   "#17 Secondary peritonitis is polymicrobial, with anaerobic gram-negative bacilli (e.g., Bacteroides fragilis) predominating and E. coli and Klebsiella spp. commonly isolated from community-onset infections. Various antibiotic regimens of an appropriate spectrum may be prescribed. Enterococci, Pseudomonas, and other bacteria may be isolated but do not require specific therapy if the patient is otherwise healthy (e.g., not immunocompromised) and responding to therapy as prescribed. When HA-IAI is a complication of disease or therapy, the flora is more likely to reflect MDR pathogens,vand outcomes are worsened if empirical therapy is not appropriate. For example, enterococci, Enterobacter, and Pseudomonas are more prevalent, whereas E. coli and Klebsiella are less common. Antibiotic therapy must be adjusted accordingly, and surgical source control must be achieved. -Sabiston p.257"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 165,
+  "section": "수술 후 소화기계 합병증",
+  "tag": "4학년 외과학 본시 15-R-4",
+  "question": [
+   "63세 여자가 천공성 충수염으로 복강경하 충수절제술을 시행 받고 수술 후 4일째 퇴원하였다. 퇴원 3일 후 환자는 지속적인 우하복부 통증과 고열이 있어 다시 병원에 왔다. 신체검사에서 우하복부에 동통을 동반한 덩이가 만져졌고 혈액검사에서 백혈구 수가 증가되어 있었다.",
+   "이 환자에서 확진을 위해 가장 좋은 검사는? (1가지)",
+   "1. 객담검사",
+   "2. 혈액배양",
+   "3. 단순 흉부 X선 촬영",
+   "4. 흉부 컴퓨터단층촬영",
+   "5. 소변배양검사",
+   "6. 복부 컴퓨터단층촬영",
+   "7. 단순 복부 X선 촬영",
+   "8. 위 내시경"
+  ],
+  "answer": [
+   "답: 6번",
+   "해설: 덩이가 만져지므로 복부내 농양 의심 하에 CT 시행합니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 166,
+  "section": "수술 후 소화기계 합병증",
+  "tag": "4학년 외과학 본시 17-9",
+  "question": [
+   "80세 남자환자가 직장암으로 수술 전 항암방사선 요법을 시행한 후 직장암 수술을 받았다. 과거력에서 당뇨와 천식이 있었다. 천식을 조절하기 위해 스테로이드 흡입은 증상이 있을 때만 간간히 하였다. 이 환자가 수술 후 상처 불유합이 발생하였다. 불유합의 원인이라고 보기 어려운 것은?",
+   "① 80세의 고령",
+   "② 직장암",
+   "③ 수술 전 항암방사선 요법",
+   "④ 당뇨",
+   "⑤ 천식"
+  ],
+  "answer": [
+   "답: 2.",
+   "80세의 고령, 수술 전 CCRT, 당뇨, 천식으로 인한 스테로이드 장기 복용"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0166_1.png"
+  ]
+ },
+ {
+  "no": 167,
+  "section": "수술 후 소화기계 합병증",
+  "tag": "3학년 외과학 본시 17-2-1",
+  "question": [
+   "57세 여자 환자가 화농성담낭염으로 담낭절제술을 받은 후 담즙누출이 확인되어 배액술을 받고 금식을 유지 중이다. 수술 후 5일째 갑자기 의식소실, 경련 증상을 보였으며, 혈액검사에서 Na 110 mEq/L, K 3.5mEq/L 로 확인되었다. 처치는?",
+   "① 항이뇨호르몬 (ADH)",
+   "② 3% 생리식염수",
+   "③ 에피네프린",
+   "④ 0.9% 생리식염수",
+   "⑤ 신선냉동혈장"
+  ],
+  "answer": [
+   "답: 2.",
+   "해설: 저나트륨혈증으로 인한 의식소실 나타났습니다. 3% saline으로 치료합니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 168,
+  "section": "수술 후 소화기계 합병증",
+  "tag": "3학년 외과학 본시 23-02-15, 25-01-39",
+  "question": [
+   "58세의 남성이 위암으로 distal gastrectomy와 gastrojejunostomy를 완료하였다. 수술 2일차에 38도의 열 있었으나, 깊은 심호흡과 기침을 장려하여 증상이 완화되었다. 수술 후 6일차에 열은 38.5도였으며 배액관이 지저분하였다. WBC 13,000 그리고 배액관의 Amylase, Lipase 매우 높았음(1,000 이상). 복부x ray에서 장마비 소견이 있었으며 CXR에서 Lt. Costophrenic angle의 blunting이 나타났다. 진단은? (조은정)",
+   "① 무기폐",
+   "② 폐렴",
+   "③ 창상감염",
+   "④ 문합부 누출",
+   "⑤ UTI"
+  ],
+  "answer": [
+   "정답: 4",
+   "해설:",
+   "발열+배액관 지저분함+WBC 13000 -> 감염 소견",
+   "배액관의 Amylase, Lipase 매우 높음 -> 소화액이 복강 내로 새고 있음",
+   "distal gastrectomy와 gastrojejunostomy 수술력",
+   "이로 인해 장마비 및 복막염, 좌측 감염성 흉수도 발생"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 169,
+  "section": "외상",
+  "tag": "3학년 외과학 26-1-??",
+  "question": [
+   "Q. 49세 남자가 자동차 충돌사고로 외상센터에 왔다. 구조 당시 안전벨트를 매고 있었으며 복부 통증 및 양쪽 무릎 통증을 호소하였다. 일차평가 시 기도는 이상이 없었고, 호흡도 원활하였다. 혈압 70/40mmHg, 맥박 121회/분, 호흡 20회/분이며 의식은 혼미하였다. FAST (Focused Assessment with Sonography for Trauma)에서 복강내 액체 저류 소견을 보이고 양쪽 다리에 통증 및 열린 상처가 있으나 외부출혈은 보이지 않았다. 기관내 삽관 후 수액치료에도 혈압이 오르지 않는 상태였다. 복부 팽만이 진행하였고 복강 내 압력이 24mmHg로 측정되었다. 환자에게 나타날 수 있는 생리적 변화는?",
+   "1. 소변량 증가",
+   "2. 전신혈관저항 감소",
+   "3. 심박출량(Cardiac output) 증가",
+   "4. 일회박출량(Stroke volume) 증가",
+   "5. 중심정맥압(central venous pressure (CVP)) 증가"
+  ],
+  "answer": [
+   "답: 5번",
+   "해설: 21학번 응급의학/외상학 4-6 외상각론-복부(pf. 윤종혁) 강조점이었습니다.",
+   "복부구획증후군(abdominal compartment syndrome)이다. 횡격막이 상승해 흉강 내압이 증가하고 정맥환류가 감소한다.",
+   "신장 압박과 신정맥압 상승으로 소변량이 감소한다.",
+   "전신혈관저항은 증가한다.",
+   "정맥환류 감소로 심박출량이 감소한다.",
+   "일회박출량도 감소한다.",
+   "흉강 내압 상승으로 측정 CVP, PCWP가 (허위로) 증가한다."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0169_1.png"
+  ]
+ },
+ {
+  "no": 170,
+  "section": "외상",
+  "tag": "3학년 외과학 26-1-??",
+  "question": [
+   "Q. 24세 남자가 우상복부를 칼에 찔려 응급실에 왔다. 도착 시 의식 명료, 혈압 128/82 mmHg, 맥박 96회/분, 체온 36.9도로 안정적이었다. 복막자극징후는 없었고, 국소창상 탐색에서 전근막(anterior fascia)을 관통하지 않았으며 FAST(Focused Assessment with Sonography in Trauma)는 음성이었다. 가장 적절한 처치는?",
+   "1. 즉각적인 응급 개복술",
+   "2. 진단적 복강경",
+   "3. 연속적 신체진찰 및 경과관찰",
+   "4. 복강경하 세척 및 배액",
+   "5. 광범위 예방적 항생제 투여"
+  ],
+  "answer": [
+   "답: 3번",
+   "해설: 21학번 응급의학/외상학 4-6 외상각론-복부(pf. 윤종혁) 강조점이었습니다.",
+   "혈역학적으로 안정되고 복막자극징후가 없다. 국소 창상 탐색에서 전근막 비관통이 확인되어 복강 내 손상 가능성이 낮다. 창상 처치 후 경과관찰하며 퇴원도 가능하다.",
+   "응급 개복술은 쇼크, 복막염, 내장 탈출 시 시행한다.",
+   "2), 4) 전근막 관통 시 고려한다.",
+   "적절하다.",
+   "광범위 예방적 항생제는 불필요하다.",
+   "“Local wound exploration to determine fascial violation, serial clinical exams,",
+   "or diagnostic imaging for the hemodynamically appropriate patient represent equivalent pathways to safe management. Patients without any fascial penetration can be considered for discharge. If the local wound exploration reveals any evidence of possible fascial penetration, patients should be monitored with serial abdominal examinations, undergo CT imaging, or be considered for diagnostic laparoscopy.”"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0170_1.png",
+   "img/su/p0170_2.png"
+  ]
+ },
+ {
+  "no": 171,
+  "section": "외상",
+  "tag": "3학년 외과학 본시 13-1-18",
+  "question": [
+   "오토바이를 타고 가던 젊은 남성이 1톤 트럭에 부딪히는 교통사고가 나서 응급실에 실려 왔다. 다음 우선 확인하여야 하는 것은 무엇인가?",
+   "① 맥박",
+   "② 혈압",
+   "③ 의식상태",
+   "④ 호흡상태",
+   "⑤ 동공반사"
+  ],
+  "answer": [
+   "답: 4(공식 답).",
+   "해설: 뭔가 당연히 의식을 확인해야 할 것 같지만, 이 문제는 primary survey의 다섯 스텝, ABCDE를 알고 있냐는 문제로 보입니다. A는 airway and cervical spine protection, B는 breathing, C는 circulation, D는 disability or neurologic condition, E는 exposure and environmental control으로, A 단계에서 환자가 말을 할 수 있는 지 물어보는 방식으로 airway를 평가하고, 응급으로 윤상갑상인대절개술을 시행할 수 있습니다. 다음 B에서 흉곽운동 시진, 호흡음 청진을 하고, 청색증을 평가합니다. C에서는 shock을 평가하고 D에서 GCS 및 신경학적 검진을 시행합니다. E에서는 환자의 전신을 검사해 위해가 될만한 요소를 완전히 제거합니다. (저체온증에서 젖은 옷, 유기인산 농약 먹은 사람에서 옷…) -Sabiston p.434",
+   "#17 맥박, 혈압은 C에 해당, 의식상태, 호흡상태는 D에 해당",
+   "#18 응급환자 평가에서 ABC는 응과야마입니다 걍 외우세요 Airway breath circulation."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 172,
+  "section": "외상",
+  "tag": "4학년 외과학 본시 19-10, 22-10, 23-10, 25-10",
+  "question": [
+   "49세 남자가 공사 현장에서 3미터 높이에서 추락하는 사고 후 옆구리 통증을 호소하여 응급실에 내원하였다. 환자의 의식은 명료하고 혈압 140/90mmHg, 심박수 92/분, 호흡수 22/분, 체온 36.7 °C였다. 신체 진찰에서 왼쪽 옆구리 하부 늑골이 만져지는 부위에 피부발적과 찰과상 및 부종이 있었다. 옆구리 근처 압통 외 다른 부위의 압통이나 반발통은 관찰되지 않았다. 다움 중 시행해야 하는 검사로 적절성이 가장 낮은 것은? (조한별)",
+   "① 흉부 X선 촬영",
+   "② 복부 X선 촬영",
+   "③ 복부 초음파",
+   "④ 복부 컴퓨터단층촬영",
+   "⑤ 복부 자기공명영상"
+  ],
+  "answer": [
+   "답: 5.",
+   "해설: 추락 손상 후 왼쪽 옆구리에 압통을 호소하고 있습니다. Blunt trauma로 가장 흔히 손상되는 장기인 비장이 있는 위치죠. 혈역학적으로 안정되지 않았다면 골반 출혈도 의심해볼 법한데 골반쪽에 압통도 없어서 넘어간 것 같습니다. 비장 손상이 의심되는데 MRI찍을 시간이 없죠. CT가 가장 중요하죠. 늑골 쪽이기 때문에 폐 손상이 있진 않은지, 또 혹시 소장이나 위 손상에 의한 pneumoperitoneum이 있진 않은지 확인을 위해 CXR을 찍고, 찍는 김에 Simple abdomen도 찍을 수 있겠습니다. 또, CT를 조영증강하여 찍을 것이기 때문에 CT를 찍은 직후에 simple abdomen은 조영제 유출을 통해 비뇨기계통 손상도 러프하게 파악할 수 있습니다. 초음파는 bedside에서 할 수 있다는 점에서 가능하겠습니다.",
+   "#18 복부외상환자(blunt trauma)에서의 imaging modality :",
+   "1)V/S stable ->CCT                                      2)V/S unstable -> FAST",
+   "보통 환자에서는 진단->치료 순으로 진행되지만 외상환자의 경우 처치가 먼저가 됩니다. 처치해서 V/S 안정시켜놓고 CT 등을 찍어야 합니다. V/S가 불안정하지만 원인파악이 필요하다면 FAST가 필요합니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 173,
+  "section": "외상",
+  "tag": "3학년 외과학 본시 13-1-8",
+  "question": [
+   "37세 남자가 교통사고를 당한 후 의식을 잃고 응급실에 실려 왔다. 병원 후송 중 혈압이 측정되지 않아서, 엠뷸런스 안에서 기도삽관과 심폐소생술을 받았다. 응급실 도착 후 심전도에서 심실세동(ventricular fibrillation)이 관찰되었다. 치료는?",
+   "① 세동제거(defibrillation)",
+   "② 아트로핀 투여",
+   "③ 리도카인 투여",
+   "④ 개흉심장마사지",
+   "⑤ 심장 박동조율기(pacemaker) 삽입"
+  ],
+  "answer": [
+   "답: 1.",
+   "해설: 이 필요 없을 듯"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 174,
+  "section": "외상",
+  "tag": "4학년 외과학 19-1, 22-01, 23-01, 25-01",
+  "question": [
+   "51 세 남자가 작업 중 추락하며 발생한 골반 및 상하지의 다발성 골절로 병원에 왔다. 내원 당시 혈압은 60/30mmHg, 맥박 135회/분이었다 혈관조영술로 골반색전술을 시행하였으며, 중환자실로 이송하였다. 환자에게는 생리식염수 3L, 농축적혈구 10팩, 농축혈소판 10팩, 신선동결혈장 10팩이 수혈되었으며, 현재 혈압은 95/69mmHg, 맥박 100회/분이었다. 중환자실에서 시행한 혈액 검사 결과는 다움과 같았다. 이후 환자의 출혈성향을 개선시키기 위하여 추가적으로 필요한 가장 적합한 조치는? (조한별)",
+   "혈색소 10.2g/dl, 백혈구 7,200/mm3, 혈소판 120,000/mm3, 프로트롬빈시간 18초(참고치 11-14초), 활성화 부분트롬보플라스틴시간 42초 (참고치 23~45초), 피브리노겐 45mg/dl (참고치 170~350), D-이중접합체 5.9μg/ml (참고치 <0.5), 알부민 2.9g/dl, 나트륨 149mEq, 염화물 106mEq, 칼륨 3.7mEq, 칼슘 7mEq, 이 온화된 칼슘 1.0mEq",
+   "① 하트만용액 추가 투여",
+   "② 동결침전물제제(cryoprecipitate) 추가 투여",
+   "③ 생리식염수 추가 투여",
+   "④ 신선동결혈장 추가 수혈",
+   "⑤ 농축혈소판 추가 수혈"
+  ],
+  "answer": [
+   "답: 2.",
+   "해설: 대량 수혈 후 PT 상승과 피브리노겐 저하, D-dimer의 상승이 관찰되고 있습니다. DIC 가능성이 높겠네요. DIC면 부족한 것을 보충해줘 하는데요. 수혈 가이드라인 2020개정판에 따라 PT와 aPTT, fibrinogen을 봤을 때 PT는 참고치 중간값의 1.5배 이하, aPTT는 정상, Fibrinogen은 120 이하로 떨어져있어, cryoprecipitate의 적응증이 됩니다. FFP는 fibrinogen보다는 응고인자를 균형 있게 보충해주는 제제라 이 상황에 사용하면 fibrinogen이 상대적으로 더 부족해지면서 희석성 응고장애가 악화됩니다. 아래는 2020 수혈 가이드라인 대량수혈 부분의 일부입니다.",
+   "- 2020 수혈 가이드라인",
+   "1) plt는 언제 수혈하는가?",
+   "출혈이 없는 안정된 사람 | 1만~2만 사이 또는 이상",
+   "출혈없는 불안정 | 2만~5만 사이 또는 이상",
+   "출혈이 있거나 침습적 처치(수술) | 5만~10만 사이 또는 이상의 plt 수치를 유지하기 위해 plt transfusion",
+   "2) FFP와 cryoprecipitate의 차이는 무엇인가?",
+   "FFP | 혈장 coagulation factor를 얼려놓은 것",
+   "crypecipitate | fibrinogen을 고농도로 얼려놓은 것",
+   "3) 왜 답이 cryporecipitate인가?",
+   "; coagulation factor가 충분합니다(PT만 살짝 늘어났고 aptt는 정상). 반면, fibrinogen은 떨어져있기 때문에 cryoprecipitate를 줄 수 있습니다. 수혈의 기준이되는 수치는 위에 첨부된 2020 가이드라인을 참고하시면 됩니다. FFP+cryoprecipitate를 같이줄 수도 있습니다(DIC의 경우가 그러합니다)."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0174_1.png"
+  ]
+ },
+ {
+  "no": 175,
+  "section": "경부외상",
+  "tag": "3학년 외과학 본시 14-2-11",
+  "question": [
+   "응급실로 내원한 심한 상악 안면골 골절 및 경추 손상이 의심되는 39세 남자 환자가 호흡곤란을 호소하였다. 기도 유지를 위해 가장 좋은 방법은?",
+   "① 마스크 호흡",
+   "② 기관절개술",
+   "③ 경구기관삽관술",
+   "④ 경비기관삽관술",
+   "⑤ 윤상갑상인대절개술"
+  ],
+  "answer": [
+   "답: 5.",
+   "해설: intubation이 실패하거나 심각한 안면 손상을 입어 intubation을 시행하지 못 할 경우 cricothyroidotomy를 시행합니다. Tracheostomy는 laryngotracheal seperation이나 laryngeal fracture가 있어 cricothyroidotomy의 효과가 적을 것으로 예상될 때 시행합니다. 현재 환자 경추 골절로 intubation 필요하고(phrenic nerve C3~C5) 심한 악안면 골절이 있으므로 윤상갑상인대절개술의 적응증이 됩니다.",
+   "#18 Cervical injury, Maxilalry fx로 difficult airway가 예상되는 환자입니다. 어려운 기도나 실패한 기도의 경우 결국엔 cricothyroidectomy를 시행합니다. 2015년 어려운 기도 알고리즘에 따르면 E tube, 백마스크 환기, supraglottic airway 등등의 가능성을 따져보고 안될 것 같으면 cricothyroidectomy를 시행하라고 되어있습니다.",
+   "1,3,4의 경우 현재 maxillary fx와 경부손상으로 힘들 것 같고 나머지 2,5가 될 수 있는데 Tracheosotmy는 전신마취걸고 하는 수술입니다. 보통 응급이 아닌상황에서 시행하게되며 기도관리 가이드라인에는 없는 방법입니다. Cricothyroidectomy는 신속하게 airway를 확보할 수 있어 응급일 때 쓸 수 있기 때문에 답은 5가 됩니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 176,
+  "section": "경부외상",
+  "tag": "4학년 외과학 본시 21-41",
+  "question": [
+   "67세 남성이 보행자 교통사고로 다발성 손상을 입었다. 의식은 없으며 V/S은 70/50-135-35-37도이며 수액공급 후에도 BP는 상승하지 않았다. 촬영한 X-ray에서는 다음과 같았을 때 가장 시급한 조치는?",
+   "① 산소치료",
+   "② 심낭막 천자",
+   "③ 기관삽관",
+   "④ 가슴막천자",
+   "⑤ 가슴관삽입"
+  ],
+  "answer": [
+   "답: 4.",
+   "해설: #17 [전북 김창민] tension pneumothorax",
+   "저혈압, 빈맥, 반대쪽으로의 기도편위 / 긴장성 기흉을 의심할 수 있음. / 치료: 즉각적인 바늘 감압술 후 흉관삽관",
+   "#18 동일"
+  ],
+  "images_q": [
+   "img/su/p0176_1.jpeg"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 177,
+  "section": "경부외상",
+  "tag": "3학년 외과학 본시 23-02-03",
+  "question": [
+   "남성 지게차와 벽에 끼어 수상. 눈을 뜨고 사지 움직이나 대화는 어렵다. BP 76/50, HR 140, BT 36, RR 32, SaO2 90%, Hb 4.9, WBC 18,300, Platelet 87,000. 적절한 치료는?",
+   "Xray: 대퇴골 골절, 조영증강 CT: 혈복강",
+   "① RBC:FFP:PLT = 2:2:1 수혈",
+   "② Rbc 10pint 한번에 수혈",
+   "③ 즉시 Rh-O RBC 5pint 수혈",
+   "④ 스테로이드 고용량 투여",
+   "⑤ 생리식염수 3L 급속 주액"
+  ],
+  "answer": [
+   "답: 1 (3?)",
+   "혈압 저하, 빈맥, 의식 저하, Hb 4.9, hypovolemic shock class 3-4 예상 출혈량 1500-2000ml 대량 수혈이 필요한 상황. 생명을 위협하는 심한 출혈 상황에서 대량 수혈시 권장되는 통상적인 투여 비율은 1:1:1, 또는 이보다 높은 적혈구 비율이 권장됨. (2022 수혈 가이드라인) 가이드라인과 비율이 다르지만, 상황과 의료기관에 따라 달라지는 것 같습니다.",
+   "2> 혈소판, 응고인자 보충없이 수혈시 응고장애 가능성",
+   "3>환자의 혈액혈을 모른다면 응급으로 Rh- O RBC 2unit 수혈후, 혈액검사 결과에 따라 혈액제제 투여. 환자의 혈액형을 모르는 상황인지 확실하지 않지만 1번에 더 답에 가까워 보입니다..",
+   "4> spetic shock에서 수액치료, vasopressor 에도 호전없을시 사용",
+   "5>, hypovolemic shock class 3-4 에서는 Crystalloid에 더해서 blood수혈이 필요하며, 보통 수액은 2L를 투여하나 대량수혈이 필요한 환자의 경우 1L만 투여함."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 178,
+  "section": "경부외상",
+  "tag": "4학년 외과학 26-1-28. 3학년 23-02-03, 25-02-08과 동일 – 해설 추가",
+  "question": [],
+  "answer": [
+   "정답 ① RBC:FFP:PLT = 2:2:1 수혈",
+   "BP 76/50, HR 140, 의식 저하, Hb 4.9로 출혈성 쇼크 4단계(혈액량 40% 이상 소실)에 해당한다. 이런 대량 출혈 환자는 대량수혈 프로토콜(MTP)을 가동해 적혈구, 신선동결혈장, 혈소판을 균형 있게 수혈해야 한다. 적혈구만 주면 응고인자와 혈소판이 희석되어 응고병증이 생기고 출혈이 더 심해진다. 이 환자도 혈소판이 87,000으로 이미 떨어져 있다. 선지의 2:2:1은 적혈구:혈장을 1:1로 맞춘 균형 수혈이라는 점에서 정답이다.",
+   "**  대량수혈 프로토콜(massive transfusion protocol, MTP)",
+   "대량 출혈 환자에게 혈액제제를 정해진 비율로, 검사 결과를 기다리지 않고 신속하게 공급하기 위해 병원이 미리 정해 둔 절차다. 의료진이 MTP를 선언하면 혈액은행이 적혈구, 혈장, 혈소판을 한 묶음(팩)으로 준비해 계속 보내 주고, 출혈이 조절될 때까지 반복한다.",
+   "- 대량수혈의 정의: 24시간 내 적혈구 10단위 이상, 또는 1시간 내 3–4단위 이상 수혈.",
+   "- 수혈 비율: 적혈구:혈장:혈소판을 1:1:1에 가깝게 준다.",
+   "- 혈액형 확인 전에는 교차시험 없이 O형 적혈구와 AB형 혈장을 먼저 쓰고, 혈액형이 확인되면 같은 형으로 바꾼다.",
+   "- 합병증: 저칼슘혈증(혈액제제의 citrate가 칼슘과 결합 → 칼슘 보충 필요), 고칼륨혈증, 저체온(가온기로 데워서 수혈), 수혈 관련 급성 폐손상(TRALI), 순환 과부하(TACO).",
+   "출혈성 쇼크 단계(ATLS): 1단계 15% 미만, 2단계 15–30%(빈맥), 3단계 30–40%(혈압 저하 시작), 4단계 40% 이상(심한 저혈압, 의식 저하, 맥박 140 이상).",
+   "혈역학적으로 불안정한 혈복강은 응급 개복술 대상이며, 출혈과 오염만 우선 조절하고 이후 재수술하는 손상 통제 수술(damage control surgery)을 한다.",
+   "② 적혈구만 대량으로 한 번에 주면 희석성 응고병증이 생긴다.",
+   "③ 교차시험 없이 O형 적혈구를 쓰는 것은 초기 응급 수혈로 가능하지만, 적혈구 단독으로는 부족하고 균형 수혈로 이어가야 한다.",
+   "④ 출혈성 쇼크에서 스테로이드는 효과가 없다.",
+   "⑤ 대량 정질액 투여는 희석성 응고병증, 저체온, 산증을 악화시킨다. ATLS 10판에서는 초기 정질액을 1 L 정도로 제한하고 빨리 혈액제제로 넘어가도록 권한다."
+  ],
+  "images_q": [
+   "img/su/p0178_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 179,
+  "section": "복부외상",
+  "tag": "3학년 외과학 본시 25-01-48",
+  "question": [
+   "48. 다발성 외상 환자가 응급실에 내원하였다. BP 70/40, PR 120, RR 23회이며 시간당 소변량이 10cc 이하이다. 도뇨관을 통해 측정한 방광내압은 30mmHg이다. 가장 적절한 치료는?"
+  ],
+  "answer": [
+   "답 : 응급 개복술",
+   "[해설자: 조은정]",
+   "방광내압(=복강내압의 간접 측정)이 30으로 높으므로 Abdominal compartment syndrome (ACS)이 의심됩니다. 복강 내압이 12mmHg+ 장기부전이 있는 것이 ACS의 정의입니다. ACS는 복강 내 압력 상승으로 인해 venous return 감소 → CO 저하 → 신장 혈류감소 → 소변량 감소, 저혈압을 유발합니다. 원인으로 복강 내 압력을 높이는 다양한 수술(간이식, 대동맥류, 다발성 외상 등)로 발생합니다. 궁극적인 치료는 응급개복술입니다. 혈역학적으로 불안정하고 소변량이 감소한 상태에서는 즉각적인 응급 개복술이 필요합니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 180,
+  "section": "복부외상",
+  "tag": "2학년 응급의학과 외상학 본시 21-24",
+  "question": [
+   "44세 남자환자 Motocytle TA로 응급실 내원하였다. 내원시 혈액검사상 Hb15.0g/dL, Hematocrit 45.7% 였고 의식은 명료하였다. BUN 17.1, Cr 0.74mg/dL, BP 99/54, PR 73 RR18 BT37.1 이었다. 엑스레이 검사를 시행하였고 left clavicle fracture, rib fracture, ulna fracture, L5 transverse process fracture, pelvic bone fracture, left tibial fracture가 관찰되었다. 1시간 후 BP 92/43 PR 63 RR 16이며 CBC에서 Hb 12.8g/dL Hct 39.0%로 감소하였으나 여전히 의식은 명료하였고 복부진찰 상 압통, 복부팽만 등은 관찰되지 않았다. 복부 CT 상 그림과 같은 손상을 보였다. CT촬영 후 재검한 CBC에서 Hb 11.0g/dL, Hct 33.7%로 감소된 소견이었다. 이 환자에서 가장 먼저 시행해볼 수 있는 치료는?",
+   "경피 혈관 색전술",
+   "신장 절제술",
+   "비장 절제술",
+   "신장 이식",
+   "경피 혈액 배액술"
+  ],
+  "answer": [
+   "답:1)",
+   "해설:비장파열에서 지속적인 출혈로 치료가 필요한 상태입니다. 환자는 의식이 명료하고 생징후가 유지되며 복부팽만이 없고 CT 영상에서 급성 출혈(조영제 누출)의 소견이 없어 비수술적 치료를 기대해볼 수 있겠습니다. 비장절제술 보다는 경피 혈전 색전술로 지혈을 시도해보는 것이 합당합니다. 신장으로부터의 출혈로 인해 신장 주위 후복막 출혈이 있으나 신장의 손상은 경미하여 경과관찰합니다.",
+   "라고 교수님이 해설하셨습니다. 우선 BP가 저혈압에 거의 가깝지만 HR이 상승하지않아 Acute massive volume loss라고 보기 힘듭니다. 1시간 후에 f/u v/s에서도 마찬가지이나 cbc에서 Hb가 줄어든 것으로 보아 지속적인 Bleeding이 있는건 맞습니다. 따라서 이에대한 조치를 취해야하는데, 당장 Spleen에 대량출혈이 있어 환자가 죽을상태는 아니기 때문에 Splenectomy 보단 angioembolization을 시행하는게 타당합니다. 원래 hemodynamically stable환자에서의 pseudoaneurysm이나 Extravasation이 Angio의 Ix입니다만, 사실 자세히보시면 Extravasation있습니다."
+  ],
+  "images_q": [
+   "img/su/p0180_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 181,
+  "section": "복부외상",
+  "tag": "4학년 외과학 본시 17-4, 3학년 외과학 19-1-05, 20-2-01",
+  "question": [
+   "56세 남자 환자가 교통사고 후 응급실로 내원하였다. 내원 당시 의식은 명료하였다. 우상복부 통증 호소하였고 진찰 시 상복부 전체에 압통이 있었다. 과거력에서 고혈압, 당뇨, B형 간염이 있었다. 생징후는 혈압 90/60mmHg, 맥박 110회/분, 호흡 18회/분, 체온 36.2도로 확인되었다. 내원 당시 시행한 일반혈액검사에서 WBC 16,300/UL, Hb 6.8g/dL, platelet 70,000/uL 로 측정되었다. 복부단층촬영소견은 사진 1과 같았다. 다음 환자에서 가장 먼저 시행해야 할 것은?",
+   "① platelet 투여",
+   "② angiography",
+   "③ paracentesis",
+   "④ PRBC 투여",
+   "antibiotics 투여"
+  ],
+  "answer": [
+   "답: 4.",
+   "해설:",
+   "압통 외에 복막염 증세는 보이지 않습니다. 따라서 CT를 찍었고 stomach 주위에 공기음영과 액체 저류가 보이는데… 간손상 때문인지 위 천공 때문인지 명확하지 않지만 사진상 우측 상단에 점막 결손이 보여 위 천공이 의심됩니다. 따라서 탐색적 개복술을 해야 합니다. 간은 Aorta가 증강되어있으므로 CTCE이고 조영제가 새어나오고 있고 hematoma가 생겼음을 알 수 있지만 Active bleeding은 보이지 않습니다. hypotension/tachycardia/metabolic acidosis/신체진찰 상 shock의 징후가 모두 없다면 보존적 치료할 수 있지만, 하나라도 있다면 수술적 치료를 요합니다. 보존적 치료를 한다면 혹시 모를 delayed bleeding을 masking하지 않게 하기 위해 fluid 공급이 제한되지만 수술적 치료를 할 것이므로 preoperative management를 하는 것이 좋겠습니다. Hb 6.8로 7보다 낮으므로 pRBC 투여가 필요하고 plt은 50,000개 이상이므로 적응증이 되지 않습니다. Angiography는 위 사진과 같이 extravasation이 있어 pseudoaneurysm이 의심될 때 좋은 intervention이지만, 당장 해야 할 처치는 아닙니다. – Sabsiton 458",
+   "#18 ABC를 적용해보면, Circulation이 불안정합니다. 따라서 IV fluid를 줘야 하는데 CBC를 보니 hb가 떨어져 있습니다. 수혈의 적응증이므로 fluid+transfusion을 우선해야합니다. 증상 유무와 관계없이 Hb 7.0 미만은 수혈 Ix이므로 수혈이 필요합니다.(20’ 수혈 가이드라인, 족보니까 외우세요. 증상은 anemia관련 증상입니다)",
+   "-Abd. Trauma 환자에서 v/s stable하냐 unstable하냐의 기준은 Volume resuscitation을 했을 때를 기준으로 합니다. ns주고 rbc주고 했는데도 v/s가 변하지 않는다면 그 때 개복 또는 복강경을 쓰면 됩니다. 만약 v/s stable 하다면 CBC등등을 보며 f/u합니다."
+  ],
+  "images_q": [
+   "img/su/p0181_1.png"
+  ],
+  "images_a": [
+   "img/su/p0181_2.png"
+  ]
+ },
+ {
+  "no": 182,
+  "section": "복부외상",
+  "tag": "3학년 외과학 본시 19-1-08",
+  "question": [
+   "21세 남자환자가 오토바이 사고로 응급실에 내원하였다. 좌측 옆구리 통증으로 호소하였으며 혈압 90/70mmHg, 맥박수 110 회/분 이었고, Hb은 9.5g/dL로 확인되었다. 복부 컴퓨터 단층촬영소견은 사진2와 같았으며 비장 실질의 약 70%에서 손상이 관찰되었다. 타장기의 손상은 관찰되지 않았다. 가장 적절한 치료는?",
+   "① 수액을 투여하며 경과를 관찰한다.",
+   "② Packed red blood cell 수혈을 시행하며 경과를 관찰한다.",
+   "③ 저용량의 도파민을 투여하며 경과를 관찰한다.",
+   "④ 응급수술을 시행한다.",
+   "⑤ 혈관색전술을 시행한다."
+  ],
+  "answer": [
+   "답: 4.",
+   "해설: 사진이 없지만, 혈역학적으로 불안정한 Grade IV의 비장 손상. 탐색적 개복술이 필요합니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 183,
+  "section": "복부외상",
+  "tag": "4학년 외과학 21-34",
+  "question": [
+   ". 8세 남아가 버스에 깔려 응급실로 입원하였다. Vital sign은 안정적이었고 복부 CT는 다음과 같을 때 적절한 조치는?",
+   "(유사한 사진을 찾을 수 없었습니다. 적어온 것에 따르면 좌엽 쪽에 3~4cm 크기의 hematoma가 있으며 주위에 fluid collection이 있고 extravasation은 없었습니다.)",
+   "① 입원관찰",
+   "② 색전술",
+   "③ 좌엽절제술",
+   "④ 확대간좌엽절제술",
+   "⑤ 경피적혈종배액술"
+  ],
+  "answer": [
+   "답: 1.",
+   "해설 : #17 [전북 노석준] 간손상에서 환자의 v/s 안정된 경우 supportive, conservative management합니다. -kmle p.185-",
+   "#18 v/s stable하고 peritoneal irritation sign없으면 일단 non op. manage의 적응증입니다. 다만 간손상의 경우, Non operative manage에 Angiography를 통한 emoblization이 옵션인 경우가 있습니다. Pseudoaneurysm or Contrast enhance CT에서 조영제의 extravasation이 있다면, angioembolization을 권고합니다. 위의 문제의 경우, 앞서 말했던게 아무것도 없고 v/s stable하기 때문에 ICU 입원시켜서 f/u하면 됩니다."
+  ],
+  "images_q": [
+   "img/su/p0183_1.jpeg"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 184,
+  "section": "복부외상",
+  "tag": "3학년 외과학 본시 21-1-? 18-1-47",
+  "question": [
+   "42세 남자가 자전거를 타고 가던 중 좌측으로 넘어진 후 좌측 옆구리 통증으로 응급실에 내원하였다. 좌측 옆구리에 경미한 압통은 있었으나 복부강직은 없었으며, 내원 시 촬영한 복부 컴퓨터 단층 촬영에서 비장 열상이 약 2cm 깊이로 관찰되었다. 활력징후는 체온 36.5도, 호흡수 25회, 맥박 79회/분, 혈압 130/85mmHg로 안정적이었다. 다음 중 이 환자에 대한 적절한 치료는?",
+   "경과 관찰",
+   "비장 적출술",
+   "비장 혈관 색전술",
+   "비장 꿰맴술",
+   "⑤   진단적 개복술"
+  ],
+  "answer": [
+   "답: 1.",
+   "해설:",
+   "CT에서 hollow organ injury 없이 비장의 Grade II laceration만 보입니다. 12cm짜리 장기에서 2cm면 별로 안 심하겠죠. 복막염의 징후도 없고 바이탈도 안정적이네요. 해줄 게 없습니다.",
+   "#17",
+   "#18 v/s stable한데 peritoneal irritation sign없고 CT상 lace 외 특이사항 없으므로 입원 후 f/u. 작년 기출입니다."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0184_1.png"
+  ]
+ },
+ {
+  "no": 185,
+  "section": "복부외상",
+  "tag": "3학년 외과학 본시 16-1-4, 재시 16-1-4",
+  "question": [
+   "다음 중 복부외상의 치료에 대한 설명으로 틀린 것은?",
+   "① 십이지장의 둔상으로 인한 십이지장 혈종 때는 수술적 치료가 필요하다.",
+   "② 둔상으로 인한 췌장절단은 췌장의 두부와 체부 사이에 호발한다.",
+   "③ 간손상이 일어난 경우 가능한 보존적 치료를 한다.",
+   "④ 비장 문부 손상시 적극적으로 치료한다.",
+   "⑤ 진단적 복강내 세척술은 위장 천공진단에 도움이 된다."
+  ],
+  "answer": [
+   "답: 1.",
+   "해설: 십이지장의 둔상으로 인한 십이지장 혈종은 gastric outlet obstruction을 유발하지 않는 한 수술적 치료를 하지 않고, 저절로 흡수될 수 있습니다. 나머지는 맞는 설명이며, 간 손상의 경우 앞서 말했듯이 v/s이 흔들리거나 shock의 증거가 없는 한 보존적 치료(비수술적 치료)를 합니다. – Sabiston p. 461",
+   "#18 The approach to management of duodenal injuries depends on the location of the injury and the amount of tissue destruction. Hematomas of the duodenal wall will often resolve without intervention and are an issue only if they cause a gastric outlet obstruction. Treatment of obstructing hematomas consists of gastric decompression, initiation of total parenteral nutrition, and reevaluation of gastric emptying with a contrast study after 5 to 7 days.-sabiston 21판"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 186,
+  "section": "복부외상",
+  "tag": "4학년 외과학 본시 13-11",
+  "question": [
+   "복부 둔상 10시간 후 환자에서 바터씨팽대부 2cm 상방의 십이지장 둘레에 70%가 찢어진 손상이 발견되었다. 췌장손상은 없었다. 가장 적절한 치료는?",
+   "① 췌십이지장 절제술",
+   "② 일차봉합 및 비위관 감압술",
+   "③ 일차봉합, 비위관 감암술, 담도배액술",
+   "④ 일차봉합, 유문배제술, 위공장문합술",
+   "⑤ 일차봉합, 미주신경 절단술, 유문성형술"
+  ],
+  "answer": [
+   "답: 4.",
+   "해설:",
+   "교과서에 십이지장 외상의 정확한 grade는 나오지 않아 구글링한 결과",
+   "American association of Trauma의 grading system을 찾았고 Grade 3에 해당함을 알 수 있습니다.(AOV 상방 2cm는 D2입니다.)",
+   "Grading이 교과서에 없으니… Grading에 따른 처치도 나오지 않았습니다. 있는 말은 full thickness injury나 세로로 길게 찢어졌거나 AOV를 involve했다면 pyloric exclusion과 Roux-en-Y를 해라…뿐이어서 역시 구글링했습니다.",
+   "Pyloric exclusion(유문배제술)은 음식물이 유문을 통과하지 않도록 막고 위에 절개창을 내어 음식물이 절개창을 통해 나오도록 하는 것입니다. 따라서 이 안에 GJ를(위공장문합술) 한다는 것이 전제되어 있습니다. Grade III부터는 primary closure로는 안 되는 것 같습니다.",
+   "#17 Pancreaticoduodenectomy는 Grade Ⅳ or Ⅴ일 때 고려합니다.",
+   "#18 선지 5)는 ulcer perfo때 하는 방법입니다. 2)애서 decompression은 duodenal injury에서 hematoma로 인해 obstruction이 있는 경우 치료임."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0186_1.png",
+   "img/su/p0186_2.jpeg",
+   "img/su/p0186_3.jpeg"
+  ]
+ },
+ {
+  "no": 187,
+  "section": "복부외상",
+  "tag": "3학년 외과학 본시 15-2-10",
+  "question": [
+   "64세 남자가 친구들과 공기총으로 꿩 사냥을 하다 친구가 쏜 공기총 오발로 배꼽 주위의 총상을 입어 응급실에 왔다. 복벽의 관통은 의심되었지만 압통, 반발통은 보이지 않았다. 이 환자에게 가장 적절한 처치는?",
+   "① 진단적 개복술을 바로 시행한다.",
+   "② 항생제 치료를 한다.",
+   "③ 경과 관찰한다.",
+   "④ 총상 부위를 상처 세척을 시행한다.",
+   "⑤ 진단적 복강세척술을 시행한다."
+  ],
+  "answer": [
+   "답: 1.",
+   "해설: 배꼽에 총상이 있으므로 penetrating abdominal trauma 중 Gunshot으로 인한 anterior abdominal injury입니다. 총상환자에서 RUQ나 back, flank에 발생했다면 CT 먼저 찍고 결정할 수 있겠으나, anterior abdomen은 90% 이상에서 내부장기손상이 있으므로 바로 laparotomy를 시행합니다. -Schwartz p.180",
+   "#18 동일"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 188,
+  "section": "복부외상",
+  "tag": "3학년 외과학 본시 15-1-10",
+  "question": [
+   "37세 남자 환자가 오토바이를 타고 가다 차에 치여 응급실에 내원하였다. 복부 CT에서 간열상 및 혈복강 소견이 관찰되었고 복부 검진에서 복막자극증상은 보이지 않았다. 생체징후는 안정적이었고 혈색소는 11.8g/dL로 중환자실에 입원하여 보존적 처리를 하기로 하였다. 환자는 내원 2일 후 38도의 고열과 복부 전체의 압통 및 반발통이 발생하였고 혈색소는 10.5g/dL였다. 흉부 X-ray 소견은 사진(사진1)과 같았다. 이 환자에게 가장 적절한 치료를 고르시오.",
+   "① 복통을 조절하기 위해 진통제를 투여한다.",
+   "② 혈색소가 감소하였으므로 지혈을 위해 간동맥색전술을 실시한다.",
+   "③ 세침 흡인으로 간열상에 의한 혈복강을 배액한다.",
+   "④ 고열이 발생하였으므로 항생제 종류를 변경하여 투여한다.",
+   "⑤ 장천공에 의한 복막염이 의심되므로 즉시 개복한다."
+  ],
+  "answer": [
+   "답: 5.",
+   "해설: X-ray 상 free air 보입니다. 장천공이 처음 CT 찍을 때 드러나지 않은 것 같습니다.",
+   "#18 pneumoperi Tx->개복"
+  ],
+  "images_q": [
+   "img/su/p0188_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 189,
+  "section": "복부외상",
+  "tag": "4학년 외과학 본시 15-3",
+  "question": [
+   "복막염은 복막과 복강의 감염으로 발생하는 질환으로 일차성 또는 이차성 복막염으로 분류된다. 일차성 복막염에 해당되는 것을 고르시오.",
+   "① 십이지장 천공에 의한 복막염",
+   "② 간경화 환자에서 발생한 자발성 세균성 복막염",
+   "③ 외상에 의한 대장 천공으로 발생한 복막염",
+   "④ 급성 맹장염에 의한 복막염",
+   "⑤ 대장 게실염에 의한 복막염"
+  ],
+  "answer": [
+   "답: 2.",
+   "해설: Primary peritonitis results from bacterial, chlamydial, fungal, or mycobacterial infection in the absence of perforation of the GI tract, whereas secondary peritonitis occurs in the setting of GI perforation. Frequent causes of secondary bacterial peritonitis include peptic ulcer disease, acute appendicitis, colonic diverticulitis, and pelvic inflammatory disease. – Sabiston p.1078",
+   "#18 동일"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 190,
+  "section": "복부외상",
+  "tag": "4학년 외과학 본시 13-R-3",
+  "question": [
+   "다음은 외과적 영역에서 주로 거론되는 세균들이다. 이들 중 어른보다 어린아이에서 일차성 복막염의 원인이 되는 균주를 모두 고르시오.",
+   "1. Clostrium perfringens",
+   "2. Hemolytic Streptococcus",
+   "3. Methicillin-resistant S. aureus",
+   "4. Pneumococccus",
+   "5. S. epidermis",
+   "6. E. coli",
+   "7. Klebsiella",
+   "8. Shigella"
+  ],
+  "answer": [
+   "답: Adult: E.coli, Klebsiella pneumoniae / Child: S. aureus, Streptococcus pneumoniae – Sabiston p.1078",
+   "-> #17 Hemolytic Streptococcus, Pneumococcus",
+   "해설 :",
+   "#17 기존 선배님들 답에 의하면 2.3 ..? 번이 답인데 아래 내용은 관련 교과서 내용입니다(Sabiston p.1078)",
+   "The most common pathogens in adults with SBP(Spontaneous Bacterial Peritonitis) are the aerobic enteric flora Escherichia coli and Klebsiella pneumonia. In children with nephrogenic or hepatogenic ascites, group A streptococcus, Staphylococcus aureus, and Streptococcus pneumonia are common isolates.",
+   "그런데 아래 교과서 내용 보면 2, 4번이 답인 것 같습니다.(Sabiston p.1121)",
+   "Primary peritonitis occurs more commonly in children and is most often due to pneumococcus or hemolytic streptococcus. Adults with end-stage renal disease on peritoneal dialysis can develop infections of their peritoneal fluid, with the most common organisms being gram-positive cocci. Adults with ascites and cirrhosis can develop primary peritonitis, and in these cases the organisms are usually Escherichia coli and Klebsiella.",
+   "어린아이에서 어른보다 S. aureus에 의한 일차성 복막염이 흔한 것은 맞지만, MRSA가 이에 해당하는 지에 대한 명확한 근거는 못 찾았습니다. 참고로 원발성 복막염의 가장 흔한 경우는 세균감염(=SBP)이며, cirrhosis나 nephrotic synd.과 관련해 발생하는 경우가 흔하다고 합니다.",
+   "#18 저도 2,4에 동의합니다. 원내감염도 아닌데 MRSA가 흔한 pathogen일까요?"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 191,
+  "section": "복부외상",
+  "tag": "4학년 외과학 본시 17- 6, 18-3",
+  "question": [
+   "23세 남자가 자전거를 타고 가던 중 좌측으로 넘어간 후 좌측 옆구리 통증으로 응급실에 내원하였다. 좌측 옆구리에 경미한 압통은 있었으나 복부강직은 없었으며, 내원 시 촬영한 복부 컴퓨터 단층 촬영에서 비장열상이 약 1.5cm 깊이로 관찰되었다. 활력징후는 혈압 120/75mmHg, 맥박 79회/분, 호흡수 20회/분, 체온 36.5도로 안정적이었다. 다음 중 이 환자에 대한 적절한 치료는?",
+   "① 비장절제술",
+   "② 혈관촬영술",
+   "③ 퇴원 후 외래 추적관찰",
+   "④ 경과관찰",
+   "⑤ 진단적 개복술"
+  ],
+  "answer": [
+   "답: 2. -> #17 답: 4",
+   "해설: 비장은 가장 흔히 복부외상에서 손상받는 장기입니다. Ongoing bleeding보다는 저절로 멎는 경우가 더 흔하지만 late bleeding이 문제가 됩니다. 비장손상 또한 활력징후가 안정적이고 활동성 출혈의 증거가 없다면 보존적 치료를 시행하지만, 비장이 워낙 부드럽고 비장절제술이라는 비교적 간단한 술기로 처치할 수 있다는 점에서 간보다는 수술이 선호되는 경향이 있습니다. 비장열상이 1.5cm이므로 Grade II에 해당하고 stable한 Grade I~III는 비수술적으로 치료하는 경향이 있습니다. 비수술적이라 하여도 long term surveillance가 필요합니다. -Sabiston p.436",
+   "#17 혈관촬영술은 CT에서 조영제 유출 있을 때 intervention 목적으로 시행합니다.",
+   "#18 동일"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0191_1.png"
+  ]
+ },
+ {
+  "no": 192,
+  "section": "복부외상",
+  "tag": "3학년 외과학 본시 15-1-47",
+  "question": [
+   "42세 남자가 운전자 교통사고로 응급실에 내원하였다. 혈압은 80/50mmHg, 심박수 120회/분으로 의식은 drowsy 상태였다. CT 소견은 사진(사진 10)과 같았다. 이 환자의 치료에 대하여 바르게 기술한 것은?",
+   "① 혈역학적으로 안정되고 내장기관의 손상이 없어도 간 절제술을 시행하는 것이 원칙이다.",
+   "② 진단을 위하여 가장 먼저 혈관조영술을 시행한다.",
+   "③ 개복수술 시 Pringle 수기를 시행하여도 출혈이 있는 경우에는 간 후면 대정맥이나 간정맥 손상으로 추정해 볼 수 있다.",
+   "④ 중증도 간 손상시 최근에는 대부분 응급 간이식으로 치료한다.",
+   "⑤ 작거나 중증도 이하의 출혈하지 않는 피막하혈종이나 간내혈종이라 할지라도 수술적 처치를 시행하는 것이 안전하다."
+  ],
+  "answer": [
+   "답: 3.",
+   "해설:",
+   "진단을 위해서는 CT를 찍겠죠. Pringle maneuver는 hepatodudodenal ligament를 결찰해 간동맥과 간문맥으로부터의 혈류를 차단하여(#17 간정맥 혈류는 유지) bleeding을 최소화하는 기법입니다. 이걸로도 안 멈춘다면 이 이후의 혈관에 문제가 있음을 생각할 수 있습니다.",
+   "중증도 간 손상이 무엇인지 명시된 교과서가 없지만 고등급의 간 손상도 출혈의 증거 없이 혈역학적으로 안정하다면 비수술적 치료를 고려할 수 있습니다. 간 이식이 응급으로 됐으면 간암환자들이 죄다 간 이식 받고 살았겠죠.",
+   "#18",
+   "입원해서 f/u하면된다.",
+   "탐색적 복강경을 해야한다.",
+   "맞다",
+   "저거보다 v/s stablity가 더 중요하다.",
+   "입원해서 f/u하면된다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 193,
+  "section": "복부외상",
+  "tag": "4학년 외과학 본시 13-12",
+  "question": [
+   "간 열상을 받은 환자에서 Pringle maneuver을 시행함에도 불구하고 열상 부위로부터 출혈이 계속될 때 손상되었을 것으로 의심되는 부위가 아닌 것은?",
+   "① 좌간정맥",
+   "② 우간정맥",
+   "③ 하대정맥",
+   "④ 간문맥",
+   "⑤ 좌위동맥에서 기시하는 간동맥"
+  ],
+  "answer": [
+   "답: 4.",
+   "해설:",
+   "5의 경우 왼쪽과 같은 배리에이션이니 Pringle maneuver로는 안 되겠죠?(빨간색 표시가 pringle maneuver로 결찰하는 곳)"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0193_1.jpeg"
+  ]
+ },
+ {
+  "no": 194,
+  "section": "복부외상",
+  "tag": "3학년 외과학 본시 14-1-1, 4학년 외과학 본시 16-1, 18-06",
+  "question": [
+   "교통사고로 차에 치어 내원하였다. 내원 당시 혈압 90/60 mmHg, 맥박수 120회/분이었다. 복부 컴퓨터촬영상 간 및 후복막에 혈종이 보였다. Hartmann 수액을 2,000 cc 주입하였으나 혈압이 80/60 mmHg으로 나타났다. 다음으로 취해야 할 조치는?",
+   "① 즉시 개복수술",
+   "② 다량의 albumin 투여",
+   "③ H/S 1 L 추가 투여",
+   "④ Dopamine 투여",
+   "⑤ Whole blood 투여"
+  ],
+  "answer": [
+   "답: 1.",
+   "해설: 혈복강이 있고 수액공급으로도 해결되지 않는 shock가 있네요. Active bleeding이 있음을 알 수 있겠습니다. 바로 개복합니다. 이 상태에서 하트만을 더 주는 것은 의미 없을 뿐더러 급성복강구획증후군을 유발하는 원인이 됩니다.",
+   "#18 ATLS했는데 v/s unstable->Op indication"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 195,
+  "section": "복부외상",
+  "tag": "3학년 외과학 본시 13-1-9",
+  "question": [
+   "18세 남자가 교통사고로 왔다. 우상복부 압통은 있었으나 반동압통은 없었다. 혈압 110/90mmHg, 맥박 90회/분, 호흡 20회/분, 체온 37.2도였다. 복부 컴퓨터 단층촬영에서 간우엽 손상과 혈액복막강(hemoperitoneum)이 관찰되었으나 조영제가 간동맥 밖으로 유출되지는 않았다. 유리 공기(free air)는 없었다. 혈액검사 결과이다. 처치는?",
+   "백혈구 13,400/mm3, 혈색소 7.0g/dL, 혈소판 265,000/mm3, 총 빌리루빈 1.1mg/dL, 직접 빌리루빈 0.8mg/dL, 알칼리 인산분해효소(ALP) 120U/L, 아스파르테이트 아미노전달효소(AST) 120U/L, 알라닌 아미노전달효소(ALT) 137U/L, 아밀라아제 150U/L",
+   "① 혈관조영술",
+   "② 피부경유 배액술",
+   "③ 시험개복술",
+   "④ 수혈 및 경과 관찰",
+   "⑤ 진단적 복강내 세척술"
+  ],
+  "answer": [
+   "답: 4.",
+   "해설: 수혈하면 안 될 것 같은데 마땅한 게 없습니다… 혈관조영술은 CT에서 조영제 유출이 있을 때 intervention 위해 시행합니다.",
+   "#17 간손상 환자에서 혈역학적으로 안정된 경우 경과관찰(검사, 수액, 수혈 등 비침습적 치료 포함)합니다.—kmle188",
+   "#18 Hb 7.0으로 수혈 Ix니까 수혈하면됩니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 196,
+  "section": "복부외상",
+  "tag": "4학년 외과학 본시 13-R-1",
+  "question": [
+   "다음은 외상에 의한 간 손상 환자의 상태를 나열한 것이다. 다음과 같은 간 손상의 상황에서 비 수술적 보존요법을 시행할 수 있는 경우는?",
+   "1. Grade 1-3의 간 손상",
+   "2. 간 실질에 3cm 깊이의 손상",
+   "3. 하대정맥의 동반손상",
+   "4. 2단위 이하의 수혈",
+   "5. 복막 자극 증상이 없는 경우",
+   "6. 심한 혈역학적 불안정"
+  ],
+  "answer": [
+   "답: 1, 2, 4, 5.",
+   "#17 해설 : Grade4 이상 및 혈역학적으로 불안정한 경우 수술적 치료를 고려합니다."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0196_1.png"
+  ]
+ },
+ {
+  "no": 197,
+  "section": "복부외상",
+  "tag": "3학년 외과학 20-2-3",
+  "question": [
+   "24세 여자가 칼에 배를 찔려서 응급실에 왔다. 임신한 지 16주가 되었으며 평소에 건강에 이상은 없었다고 하였다. 혈압 125/85mmHg, 맥박수 84회/분, 호흡수 20회/분, 체온 36.9도이다. 배꼽에서 6cm 위쪽으로 4cm의 상처가 있고 그곳으로 큰 그물막(omentum)이 밀려나와 있었다. 복부초음파 검사를 하니 명백한 장기손상은 발견할 수 없었으며 복강내에 액체도 관찰되지 않았다. 태아의 심박동도 정상이었다. 일반혈액검사이다. 치료는?",
+   "백혈구 5,900/mm3, 혈색소 11.3 g/dL, 혈소판 130,000/mm3",
+   "① 진단적 복강 세척술",
+   "② 전신마취하에 개복술",
+   "③ 상처소독하며 5일관 경과관찰 후 상처봉합",
+   "④ 그대로 놔두었다가 분만 후 다시 평가하여 조치",
+   "⑤ 국소마취하에 나온 지방을 밀어 넣고 소독 후 상처 봉합"
+  ],
+  "answer": [
+   "답: 2.",
+   "해설: omentum이 나와있으니 evisceration이 있습니다. 탐색적 개복술합니다. 탐색적 개복술에는 금기가 없습니다.",
+   "#18 동일"
+  ],
+  "images_q": [
+   "img/su/p0197_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 198,
+  "section": "복부외상",
+  "tag": "3학년 외과학 21-1-10, 22-01-10, 23-01-10",
+  "question": [
+   "복강에 칼 찔려서 온 환자이다. 다음 설명 중 옳은 것은?",
+   "외부출혈 증거 없으면 복막내출혈도 없다",
+   "shock를 보이는 경우가 많아 초기에 즉각적인 처치가 필요하다.",
+   "복부 자상의 경우 응급실에서 칼을 뽑아 손상 정도를 확인한다.",
+   "복부 외상의 경우 크게 출혈성(?)과 위장관파열(?)로 인한 복강내 오염을 생각해 볼 수 있다.",
+   "FAST(Focused Assessment with Sonography for Trauma)로 십이지장을 포함한 후복막장기를 볼 수 있다."
+  ],
+  "answer": [
+   "답) 4번??",
+   "해설) [프론테스테리온 정의찬]  복원이 완전하지 않아 복부 외상과 교과서 찾은 내용을 기준으로 해설을 달겠습니다.",
+   "복부 외상은 둔상과 관통상으로 나누며 그 중 관통상은 다시 총상과 자상으로 나누어집니다. 둔상이 가장 흔하며 교통사고, 낙상, 폭행 등에 의해 생깁니다.",
+   "관통상 환자에서 손상 기전에 상관 없이 쇼크 또는 복막자극 징후를 보이면 exploratory laparotomy가 필요합니다.",
+   "총상 환자는 대부분 복강 내에 손상이 있기 때문에 대게 exploratory laparotomy를 시행합니다.",
+   "자상 환자는 복막자극 징후, 내장적출, 저혈압이 없는 경우에는 wound exploration, CT를 시행합니다. Wound exploration 결과 복막이 열려있고 다른 소견이 없을 시에는 경과 관찰합니다. 복막이 열려있으면서 복막염, 혈역학적 불안정, Hb의 현저한 감소, Leukocytosis가 동반되면 Laparotomy를 시행합니다.",
+   "1. 교과서에서 해당 내용을 찾지 못했지만 외부출혈 없이도 복막 내 출혈이 있을 수 있을 것 같습니다.",
+   "2. 총상에 비하면 자상이 shock를 보이는 경우가 적을 것 같습니다만… 잘 모르겠네요",
+   "3. Retained foreign bodies traversing the abdominal wall should be maintained throughout the initial evaluation and protected from excessive movement. These should then be removed only after defining a definitive plan, which almost always includes abdominal operation to manage associated injuries. – Sabiston 20th 432",
+   "4. Penetrating mechanisms directly lacerate solid and hollow viscera, resulting in bleeding and intra-abdominal contamination that often require surgical repair. – Sabiston 20th 432",
+   "교과서에서 찾은 가장 비슷한 문장인데 이게 위장관 출혈과 복강 내 오염으로 크게 구분한다는 의미로 해석될 수 있는 지는 의문입니다.",
+   "5. Three-dimensional imaging with CT also provides the ability to visualize the retroperitoneum, which cannot be evaluated with FAST or diagnostic peritoneal lavage. – Sabiston 20th 433",
+   "#18 저도 4번 같습니다. 1, 3, 5는 확실히 아닙니다(근거는 위에 있습니다.)2번의 경우 열심히 근거를 찾아봤는데 교과서에도 없고 구글링해도 나오질 않습니다만, 칼을 꽂고 수술실까지 들어오면 쇼크위험은 낮지 않나 싶습니다. 아무래도 칼이 들어온자리로 출혈이 날텐데 그 자리를 칼이 막고있으니까요 그래서 작년에 배우길 뭐가 꽂혀있으면 뽑지말고 수술방까지 올리라는 내용이 있었습니다.",
+   "# 20 2번",
+   "해설) #17, 18복원이 완전하지 않아 복부 외상과 교과서 찾은 내용을 기준으로 해설을 달겠습니다. 복부 외상은 둔상과 관통상으로 나누며 그 중 관통상은 다시 총상과 자상으로 나누어집니다.",
+   "1. “Hemoperitoneum may occur without overt external bleeding.” – Sabiston 20th ed.",
+   "2. 관통상, 특히 복부 장기 손상을 동반한 자상은 복강 내 출혈 또는 장기 손상에 의해 쇼크 발생 가능성이 높습니다. 장기, 대혈관 손상시 복강내출혈로 인한 쇼크 발생이 충분히 가능합니다",
+   "“Penetrating trauma to the abdomen can result in hemorrhagic or septic shock and requires early resuscitation and surgical control.” – Schwartz’s Principles of Surgery",
+   "3. Retained foreign bodies traversing the abdominal wall should be maintained throughout the initial evaluation and protected from excessive movement. These should then be removed only after defining a definitive plan, which almost always includes abdominal operation to manage associated injuries. – Sabiston 20th 432",
+   "4. Penetrating mechanisms directly lacerate solid and hollow viscera, resulting in bleeding and intra-abdominal contamination that often require surgical repair. – Sabiston 20th 432 교과서에서 찾은 가장 비슷한 문장인데 이게 위장관 출혈과 복강 내 오염으로 크게 구분한다는 의미로 해석될 수 있는 지는 의문입니다.  실제 임상에서 이 두 가지가 완전히 나뉘는 개념이라기보다는 동시에 발생하는 경우도 많고, 기전이나 손상 부위에 따라 다르므로 이분법적으로 나누는 표현은 다소 과도해보입니다.",
+   "5. Three-dimensional imaging with CT also provides the ability to visualize the retroperitoneum, which cannot be evaluated with FAST or diagnostic peritoneal lavage. – Sabiston 20th 433"
+  ],
+  "images_q": [
+   "img/su/p0198_1.png"
+  ],
+  "images_a": [
+   "img/su/p0198_2.png"
+  ]
+ },
+ {
+  "no": 199,
+  "section": "복부외상",
+  "tag": "3학년 외과학 본시 23-02-12, 25-01-43",
+  "question": [
+   "29세 남자가 칼에 배를 찔려서 왔다. 칼은 이미 제거된 상태였다. 의식은 명료하였고, 혈압은 130/90mmHg, 맥박 108회/분, 호흡 18회/분, 체온 37.3도였다. 출혈은 멈춘 상태였고, 손상 부위가 좁아 손가락이 들어가지 않았다. 시행한 복부 CT 상 손상부위 근방의 복막 안쪽으로 air가 다수 관찰되었다. 다음 중 적절한 처치는?",
+   "① 경과관찰",
+   "② 단순상처봉합",
+   "③ 상처지연봉합",
+   "④ 복막천자",
+   "⑤ 진단적 복강경"
+  ],
+  "answer": [
+   "답:5",
+   "CT상으로 복막 안쪽으로 air 관찰된 것으로 보아 복막 관통 가능성이 있음-> 혈역학적으로 안정적이기 때문에 복강경으로 상처 평가가 선행되는 것이 맞아보입니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 200,
+  "section": "화상",
+  "tag": "3학년 외과학 본시 26-01-??",
+  "question": [
+   "Q. 고압 전기에 감전된 40세 환자. 우측 팔과 양쪽 다리 화상 입어서 전신 화상에 준해 집중 치료하고자 한다. 화상치료 했을 때 v/s 안정적이었고 소변에서 myoglobin 나왔고 진한 갈색의 소변이 나온다. 수액치료 충분한지 파악하기 위한 검사는?",
+   "1. 심박수",
+   "2. 중심정맥압",
+   "3. 평균 동맥압",
+   "4. 소변량",
+   "5. 동맥혈 산소포화도"
+  ],
+  "answer": [
+   "답: 4번 (소변량)",
+   "【유사】 3학년 외과학 본시 15-1-2, 25-01-21 — \"화상 환자 수액요법 시 투여한 수액량의 적절성을 평가하는 가장 중요한 기준\" (정답: 시간당 소변량). 2026 문제는 고압전기 화상·myoglobin뇨 상황이 추가되었으나 평가 지표는 같음.",
+   "답: 5.",
+   "해설: Therefore, monitoring of the resuscitation is crucial to ensure acceptable outcome. This is easily monitored in burned patients with normal renal function by following the volume of urine output, which should be at 0.5 mL/hr in adults and 1.0 mL/kg/hr in children. -Sabiston p.514",
+   "#18 동일. 외과에서 수액 잘들어가고있는지 보는 지표는 Urine output입니다.",
+   "#21 urine output (성인 0.5mL/kg/hr, 소아 1.0mL/kg/hr)"
+  ],
+  "images_q": [],
+  "images_a": []
+ }
+]

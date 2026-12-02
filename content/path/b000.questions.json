@@ -1,0 +1,439 @@
+[
+  {
+    "no": 1,
+    "stem": "병리 육안 검사에 대한 설명이다. 틀린 것은?",
+    "choices": [
+      "위나 대장의 경우 원칙적으로 모든 내강을 열고 2차원 구조물로 만든다.",
+      "조기위암의 경우, 정확한 평가를 위해 조직구축검사(mapping)를 시행한다.",
+      "진행성 대장암의 경우, 종양의 크기가 큰 경우 대표적인 절편을 골라 파라핀 블록으로 제작해도 무방하다.",
+      "위나 대장에 붙어있는 장막 하 지방은 모두 깨끗이 제거한다",
+      "대장암의 육안검사 시, 종양 이외에도 용종이나 궤양 등 의심되는 부분을 절편으로 제작하여야 한다."
+    ],
+    "answer": [
+      4
+    ]
+  },
+  {
+    "no": 2,
+    "stem": "동결절편검사의 적응증인지 아닌지를 구별할 수 있는 가장 좋은 판단기준은?",
+    "choices": [],
+    "answer": [],
+    "answerText": "해설: 동결절편검사는 진단이 몇 분 이내에 이루어지는 검사이다. 주로 암 수술 시 mass lesion이나 regional lymph node에"
+  },
+  {
+    "no": 3,
+    "stem": "동결절편 검사에 대한 옳은 것은?",
+    "choices": [],
+    "answer": [],
+    "answerText": "해설:"
+  },
+  {
+    "no": 4,
+    "stem": "수술중 동결절편검사의 적응증이 아닌것은?",
+    "choices": [],
+    "answer": [],
+    "answerText": "해설:"
+  },
+  {
+    "no": 5,
+    "stem": "다음은 광학 현미경용 조직표본제작 과정이다. 다음을 순서대로 나열하시오. / 육안검사 – (              ) – 봉입 / A.     파라핀 포매 / B.     염색 / C.     탈수 / D.     박절 / 육안 검사 à 고정 à 탈수 à 투명화 à 파라핀포매 à 박절 à 염색 à 봉입 / 고정 à 육안검사 à 탈수 à 투명화 à 파라핀포매 à 박절 à 염색 à 봉입 12.05 아래와 같이 수정 / 출처: https://www.cnuh.com/health/inspect.cs?act=view&infoId=683 / 출처가 전남대 의대 홈페이지이긴 하지만, 병리 실습때 했던 걸 복기해보면 이미 수술실에서 포르말린 고정을 한 채로 왔던 검체를 저희가 육안으로 보고 잘랐던 기억이 있네요.. / 입니다. 아래 병리학 수업자료에는 육안검사 항목 자체가 빠져있습니다 ㅜㅜ",
+    "choices": [
+      "A-C-D-B",
+      "A-D-B-C",
+      "B-C-A-D",
+      "C-A-B-D",
+      "C-A-D-B"
+    ],
+    "answer": [
+      5
+    ],
+    "images": [
+      "img/path/p0005_1.png",
+      "img/path/p0005_2.png",
+      "img/path/p0005_3.png"
+    ]
+  },
+  {
+    "no": 6,
+    "stem": "병리 슬라이드 만드는 순서 / 보기) 탈수, 염색, 봉입, 파라핀포매, 박절, 육안검사",
+    "choices": [],
+    "answer": [],
+    "answerText": "해설:"
+  },
+  {
+    "no": 7,
+    "stem": "병리과 조직검사 의뢰지에 기술할 항목들을 나열한 것이다. 아래 적혀있는 것 외에 기술할 항목명을 4가지 쓰시오. / 환자이름 / 병록번호 / 나이, 성별 / (               ) / (               ) / (               ) / (               )",
+    "choices": [],
+    "answer": [],
+    "answerText": "검체명(부위), 수술(검사)명, 임상진단, 검체 채취 연월일"
+  },
+  {
+    "no": 8,
+    "stem": "다음은 AJCC의 T병기 산정에 대한 원칙이다. 맞는 것을 고르시오. / 3 환자가 선행화학/방사선 요법으로 치료받은 경우, 접미사로 소문자 y를 T병기 뒤에 붙여준다.. / 4.종양이 여러 개 일 때는 접미사로 m을 T 뒤에 붙인다 / 5. 임상적인 T 병기와 병리학적 T 병기는 언제나 같다.",
+    "choices": [],
+    "answer": [],
+    "answerText": "4번"
+  },
+  {
+    "no": 9,
+    "stem": "다음은 AJCC의 T병기 산정에 대한 원칙이다. 맞는 것을 고르시오. / 종양이 여러 개라면 크기를 더하여 T 병기를 결정한다. / T병기 앞에 붙는 접두사인 소문자 c는 clinical, p는 pathological, r은 radiological을 의미한다. / 환자가 선행화학/방사선 요법으로 치료받은 경우, 접미사로 소문자 y를 T병기 뒤에 붙여준다. / 종양이 여러 개 일 때는 접미사로 m을 T 뒤에 붙인다 / 임상적인 T 병기와 병리학적 T 병기는 언제나 같다.",
+    "choices": [],
+    "answer": [],
+    "answerText": "풀이 :"
+  },
+  {
+    "no": 10,
+    "stem": "34세 여자환자가 왼쪽 유방의 종괴가 발견되어 내원하였다. MRI 소견 상, 환자의 왼쪽 위 가슴 전반에 걸쳐 8cm  가량의 종괴가 관찰되었다. 환자는 선행화학요법으로 치료받은 후 유방절제술을 시행하였다. 육안검색에서 환자의 왼쪽 위 바깥쪽 사분면 및 왼쪽 위 안쪽 사분면 에 각각 4.0cm 과 1.5cm 크기의 종괴가 발견되었다. 조직검사 상 두 종괴는분화가 좋지 않은 암종이었으며 두 종괴 사이의 유방 실질은 조직학적으로 정상이었으므로 병리의사는 종괴가 두 개 인것으로 판단하였다. 아래 유방암의 T병기를 참조하여 병리보고서에 기재할 이 환자의 병리학적 T 병기를 고르시오 / T1c: Tumor >10 but <=20 mm / T2: Tumor > 20 but <=50mm / T3: Tumor > 50mm",
+    "choices": [
+      "ypT2(m)",
+      "mpT3(y)",
+      "mpT2(y) and mpT1c(y)",
+      "ypT3(m)",
+      "ypT2 and ypT1c"
+    ],
+    "answer": [
+      1,
+      2
+    ]
+  },
+  {
+    "no": 11,
+    "stem": "34세 여자환자가 왼쪽 유방의 종괴가 발견되어 내원하였다. MRI 소견 상, 환자의 왼쪽 위 가슴 전반에 걸처 8cm가량의 종괴가 관찰되었다. 환자는 선행화학요법으로 치료받은 후 유방절제술을 시행하였다. 육안검색에서 환자의 왼쪽 위 바깥쪽 사분면 및 왼쪽 위 사분면에 각각 4.0 cm, 1.5cm크기의 종괴가 발견되었다. 조직검사 상 두 종괴는 분화가 좋지 않은 암종이었으며 두 종괴 사이의 유방실질은 조직학적으로 정상이었으므로 병리의사는 종괴가 두 개인것으로 판단하였다. 아래 유방암의 T 병기를 참조하여 병리보고서에 기재할 이 환자의 병리학적 T병기를 고르시오. / T1c: Tumor >10 but <=20mm / T2: Tumor > 20 but <= 50mm / T3: Tumor > 50mm / ypT2(m) / mpT3(y) / mpT2(y) and mpT1c(y) / ypT3(m) / ypT2 and ypT1c",
+    "choices": [],
+    "answer": [],
+    "answerText": "풀이 :"
+  },
+  {
+    "no": 12,
+    "stem": "34세 여자환자가 왼쪽 유방의 종괴가 발견되어 내원하였다. MRI 소견 상, 환자의 왼쪽 위 가슴 전반에 걸쳐 8cm 가량의 종괴가 관찰되었다. 환자는 선행화학요법으로 치료받은 후 유방절제술을 시행하였다. 육안검색에서 환자의 왼쪽 위 바깥쪽 사분면 및 왼쪽 위 안쪽 사분면에 각각 1.5cm와 0.8cm 크기의 종괴가 발견되었다. 조직검사 상 두 종괴는 분화가 좋지 않은 암종이었으며 두 종괴 사이의 유방 실질은 조직학적으로 정상이었으므로 병리의사는 종괴가 두 개 인 것으로 판단하였다. 아래 유방암의 T병기를 참조하여 병리보고서에 기재할 이 환자의 병리학적 T 병기를 고르시오. / T1c: Tumor > 10 but <=20mm / T2: Tumor > 20 but <=50mm / T3: Tumor > 50mm",
+    "choices": [
+      "ypT2(m)",
+      "mpT3(y)",
+      "mpT2(y) and mpT1c(y)",
+      "ypT1c(m)",
+      "ypT2 and ypT1c"
+    ],
+    "answer": [
+      4
+    ]
+  },
+  {
+    "no": 13,
+    "stem": "다음 중 맞는 말은?",
+    "choices": [
+      "대장은 모두 복막 내에 위치해 있으며 복막 침범이 있는 경우 절제연 양성으로 생각한다.",
+      "위암의 경우크기에 의해 t stage 가 정해지므로 정확한 크기 측정이 필요하다.",
+      "조기대장암은 크기 1cm 미만의 암을 의미한다",
+      "위암에서 전체 종양의 50 프로 미만에서 선을 형성하는 경우, 저분화성 선암으로 생각한다.",
+      "원위 위절제술의 경우 식도 조직이 일부 포함되는 경우가 많다."
+    ],
+    "answer": [
+      4
+    ]
+  },
+  {
+    "no": 14,
+    "stem": "다음 중 틀린 말은?",
+    "choices": [
+      "직장(rectum)의 일부는 복막내 장기가 아니다.",
+      "미복원",
+      "조기대장암은 크기 1cm 미만의 암을 의미한다.",
+      "위암에서 전체 종양의 50 프로 미만에서 선을 형성하는 경우, 저분화성 선암으로 생각한다",
+      "전체 위절제술의 경우 식도 조직이 포함되는 경우가 많다."
+    ],
+    "answer": [
+      3
+    ]
+  },
+  {
+    "no": 15,
+    "stem": "암환자의 예후와 치료법에 영향을 미치는 대표적인 인자로 암의 등급과 병기가 있다. 다음은 grading system의 예이다. 해당되는 종양의 이름을 쓰시오. / 1) Gleason score / 2) Fuhrmann grade",
+    "choices": [],
+    "answer": [],
+    "answerText": "1) 전립선암 (Prostate cancer), 2) 투명세포 신세포암 (Clear cell renal cell carcinoma)"
+  },
+  {
+    "no": 16,
+    "stem": "현재 RNA 발현을 보는 가장 흔한 방법인 DNA microarray 분석 방법을 그림을 통하여 설명하시오. / *DNA칩: 글라스에 유전자를 암호화하는 cDNA나 올리고 Oligo-DNA를 질서정연하게 배열한 것. cDNA는 mRNA를 역전사효소로 DNA로 바꾼 DNA고, oligo DNA는 화학적으로 합성한 짧은 길이의 DNA 조각. / ex) 정상세포는 녹색, 암세포는 붉은색 / (각각의 cDNA는 각자 자신의 상보적인 서열과 결합) / [추가] 복원된 건 없는데, 김희경 교수님께서 객관식으로 기출한 적이 있다고 하십니다. / - DNA microarray는 이름과 달리 RNA sequencing입니다. 암과 정상 조직에서 mRNA를 추출해서 검사하기 때문입니다. / → RNA(발현)를 보는 검사인 건 맞는데 sequencing은 아닙니다. mRNA를 cDNA로 바꿔 형광 표지한 뒤 칩의 probe와 hybridization시켜서 보는 방식입니다. / cf. NGS: DNA sequencing / - 정상조직이 필요하다는 점도 기억해두면 좋겠습니다. / 3학년 병리과(부천) 22-09, 21-09, 20-레포트, 15-02 / 분자검사가 (15’ 분자적 진단방법) 사용되는 6가지 예를 쓰고 간단히 설명하시오.",
+    "choices": [],
+    "answer": [],
+    "answerText": "원문 참조",
+    "images": [
+      "img/path/p0016_1.png",
+      "img/path/p0016_2.png"
+    ]
+  },
+  {
+    "no": 17,
+    "stem": "암 분자검사 맞게 연결된 것을 고르시오. / 가 : PML-RARA - Acute promyelocytic leukemia / 나 : BCR ABL - Acute lymphoblastic leukemia / 다 : ERBB1(EGFR) ALK gene rearrangement of lung caner / 라 : BRAF - melanoma",
+    "choices": [],
+    "answer": [],
+    "answerText": "해설:"
+  },
+  {
+    "no": 18,
+    "stem": "동결절편검사의 적응증에 대해 짧게 기술하시오. / 주로 암 수술 시 resection margin이나 regional lymph node에 암 전이가 있는지 신속하게 확인함으로써 그대로 수술을 마칠지, 추가적인 resection이 필요할 지 결정하기 위해 사용된다. / 3학년 병리학 14-11 / 다음은 diagnostic cytology 종류이다. 다음 검사법을 주로 사용하는 장기의 예를 한 가지씩 쓰시오. / Exfoliative cytology – 객담, cervicovaginal smear / Fine-needle aspiration - 유방, 갑상샘, 림프절, 침샘 등 / 3학년 병리학 15-01 / 다음 중 aspiration으로 유용하게 진단할 수 있는 세포검사를 모두 고르시오.",
+    "choices": [],
+    "answer": [],
+    "answerText": "해설: [세포진단]"
+  },
+  {
+    "no": 19,
+    "stem": "★악성 종양의 진단과 치료에서 면역조직화학염색(immunohistochemistry)의 유용한 예를 열거하시오. / +) 림프종, 백혈병 진단 / ※ 25년도 복원에는 13번, 14번 두 문제로 복원되어 있었으나 동일한 문제로 예상됩니다. 혹시 몰라 둘 다 넣어둡니다. / 3학년 병리과(부천) 25-13 / 면역형광염색에 대해 맞는 것은? (복원 원문은 ‘면역형광염색’이나, 보기 내용상 면역조직화학염색(IHC) 문제로 보입니다.) / 가. 일차 병변 위치 파악 / 나. H&E stain에서 유사한 것들 정확한 진단 / 다. 잔류 암세포 파악 / 라. 예후 및 치료 효과성 예측 / ① 가, 다 / ② 나, 라 / ③ 가 나 다",
+    "choices": [],
+    "answer": [],
+    "answerText": "해설:"
+  },
+  {
+    "no": 20,
+    "stem": "IHC에 대해 맞는 것을 모두 고르시오. / ㄱ. 원발병소 모르는 암에서 대부분 조직특이항원이 있어서 도움된다 / ㄴ. 악성흑색종, 미분화암종, 육종 등 H&E로 구분 잘 안 되는 경우 많은데 이때 도움된다 / ㄷ. 유방암에서 치료방향 설정에 도움된다 / ㄹ. 치료 후 남은 암 있는지 판정하는 데 도움된다",
+    "choices": [],
+    "answer": [],
+    "answerText": "해설:"
+  },
+  {
+    "no": 21,
+    "stem": "FISH(fluorescent in situ hybridization)은 분자병리검사 중 하나로 최근에는 종양의 진단과 치료에 유용하게 사용되고 있다. 다음 중 HER2 FISH 검사 시 사용되는 세포유전학적 변화는?",
+    "choices": [],
+    "answer": [],
+    "answerText": "해설: [FISH]"
+  },
+  {
+    "no": 22,
+    "stem": "현재 병리과에서 시행하고 있는 분자병리 검사 중 유전자 변이 검사(Mutation analysis)의 표적 유전자를 3가지 쓰시오.",
+    "choices": [],
+    "answer": [],
+    "answerText": "EGFR, KRAS, BRAF"
+  },
+  {
+    "no": 23,
+    "stem": "★Circos plot에서 알 수 있는 정보 / - Structural rearrangement in chromosome / - Region of loss of heterozygosity and allelic imbalance / - Copy number profile: loss or gain / - Point mutation / 3학년 병리과(부천) 21-10 / 세포질 골격에 해당하는 intermediate filament 는 특징적으로 조직 특이성을 보여 분화가 좋지 않는 종양의 기원을 평가하는데 사용된다. 여기에 해당하는 5가지 예를 나열하고 간단히 설명하시요.",
+    "choices": [],
+    "answer": [],
+    "answerText": "carcinoma – cytokeratin(keratin은 keratinizing and nonkeratinizing epithelia에서 발견"
+  },
+  {
+    "no": 24,
+    "stem": "Intermediate filament에 해당하는 것을 고르시오. / ㄱ. Cytokeratin / ㄴ. CD20 / ㄷ. Desmin / ㄹ. TTF-1",
+    "choices": [],
+    "answer": [],
+    "answerText": "해설:"
+  },
+  {
+    "no": 25,
+    "stem": "Pulmonary adenocarcinoma in situ의 정의를 기술하시오. / Lung cancer that derives from the distal bronchioles or aveoli that initially exhibit a specific non-invasive growth pattern / - malignant epithelical cells of lepidic pattern(noninvasive growth along intact alveolar septae) / - no evidence of invasion / - tumor size≤3cm / [추가 설명] / Atypical / adenonomatous hyperplasia | Adenocarcinoma in situ | Minimally invasive / adenocarcinoma | Lepidic predominant / invasive adenocarcioma / - Proliferation of atypical pneumocyte of lepidic pattern / - cytology that falls short of carcinoma / - tumor size≤5mm |  | - predominant lepidic growth / - ≤5mm of invasion(without lymphatic, vascular, pleural invasion) / - tumor size≤3cm | -predominant lepidic growth / - >5mm of invasion / 폐의 제자리 선암종(Pulmonary adenocarcinoma in situ)의 조직학적 진단 기준을 기술하시오. / 3학년 병리과(부천) 22-06, 21-02, 19-01, 23-09 / 다음은 폐에서 adenocarcinoma in situ 에 대한 설명으로 옳은 것은? / ㄱ. tumor size 3cm 이하 / ㄴ. pure lepidic pattern / ㄷ. stromal. vascular. or pleural invasion / ㄹ. cell type mostly non mucinous type / ㅁ. spread through air space  (22년도 새로 추가된 선지) / 1. ㄱㄴㄷ / 2. ㄱㄷㄹ / 3. ㄱㄴㄹ / 4. ㄴㄷㄹ / 5. ㄱㄴㄷㄹ / 1) Tumor 크기 3cm 이하 / 2) solitary tumor / 3) pure lepidic growth(lepidic 은 종양세포들이 pre-existing alveolar structure를 따라 비늘 모양으로 성장하는 것을 말한다고 합니다. 우측의 사진처럼 종양세포가 framework of alveolar septae를 따라 성장하는 패턴이라고 합니다. (솔직히 봐도 모르겠습니다.) / 4) No stromal, vascular, or pleural invasion: 만약 간질을 침범했을 때 그 범위가 0.5cm 이하라면 Minimally invasive adenocarcinoma, MIA 로 진단하고 0.5를 넘는 경우 또는 혈관 및 림프절을 침범하는 경우 Invasive adenocarcinoma 로 진단하게 됩니다. / 5) No histologic patterns of invasive adenocarcinoma / 6) No spread through air spaces / 7) Cell type mostly nonmucinous / 8) Minimal/absent nuclear atypia / 9) ± septal widening with sclerosis/elastosis / ㄷ. 반대입니다. (위 조건의 4번조건) no stromal, vascular, or pleural invasion",
+    "choices": [
+      "Tumor 크기 3cm 이하",
+      "solitary tumor",
+      "pure lepidic growth",
+      "No stromal, vascular, or pleural invasion",
+      "No histologic patterns of invasive adenocarcinoma",
+      "No spread through air spaces",
+      "Cell type mostly nonmucinous",
+      "Minimal/absent nuclear atypia",
+      "± septal widening with sclerosis/elastosis"
+    ],
+    "answer": [
+      3
+    ]
+  },
+  {
+    "no": 26,
+    "stem": "AIS(Adenocarcinoma In Situ) of lung 조직학적 특징. / [2011 IASLC/ATS/ERS lung adenocarcinoma classification: criteria of AIS] / 1) Tumor 크기 3cm 이하 / 2) solitary tumor / 3) pure lepidic growth(lepidic 은 종양세포들이 pre-existing alveolar structure를 따라 비늘 모양으로 성장하는 것을 말한다고 합니다. 우측의 사진처럼 종양세포가 framework of alveolar septae를 따라 성장하는 패턴이라고 합니다. (솔직히 봐도 모르겠습니다.) / 4) No stromal, vascular, or pleural invasion: 만약 간질을 침범했을 때 그 범위가 0.5cm 이하라면 Minimally invasive adenocarcinoma, MIA 로 진단하고 0.5를 넘는 경우 또는 혈관 및 림프절을 침범하는 경우 Invasive adenocarcinoma 로 진단하게 됩니다. / 5) No histologic patterns of invasive adenocarcinoma",
+    "choices": [
+      "3cm 이하",
+      "주위 조직 침범",
+      "복원 x",
+      "복원 x",
+      "복원 x",
+      "No spread through air spaces",
+      "Cell type mostly nonmucinous",
+      "Minimal/absent nuclear atypia",
+      "± septal widening with sclerosis/elastosis"
+    ],
+    "answer": [
+      1
+    ],
+    "images": [
+      "img/path/p0026_1.png"
+    ]
+  },
+  {
+    "no": 27,
+    "stem": "UIP(usual interstitial pneumonia) definitive 4 criteria (19) / Histopathologic criteria for definitive UIP pattern에 대하여 기술하시오. (15) / 특발폐섬유증(idiopathic pulmonary fibrosis)의 특징적인 조직학적 소견을 열거하시오. (14) / Subpleural and paraseptal -patchy interstitial fibrosis / Temporally heterogeneous / Fibroblastic foci / Honeycomb fibrosis / [해설] / UIP의 진단은 HRCT feature 와 pathological feature 두 가지를 모두 고려해서 다학제 진단으로 이뤄집니다. / UIP Definitive criteria 에 해당하는 병리 소견인 경우HRCT 결과와 무관하게 IPF 의 가능성이 있다고 볼 수 있습니다. / (자료출처: 특발성 폐 섬유화증의 병인 및 최신 진단 기준, 순천향 서울병원 어수택교수님) / 3학년 병리학(부천) 22-05, 21-03, 23-10 / Idiopathic pulmonary fibrosis 조직학적 특징이 아닌것은? / 1. marked Interstitial fibrosis with architectural distortion / 2. honeycombing appearance / 3. presence of fibroblastic foci / 4. Hyaline membrane / Fibroblastic foci – earliest lesion containing exuberant fibroblastic proliferation à become more collagenous and less cellular / Patchy interstitial fibrosis – subpleural and paraseptal / Varies in intensity and age of fibrosis – temporally heterogeneous / Coexistence of both early and late lesions / Honeycomb fibrosis / Dense collagenous fibrosis with relatively normal lung and fibroblastic foci / 4. hyaline membrane은 Not UIP pattern인 community-acquired viral pneumonia 나 sarcoidosis (hyaline fibrous scar) 의 특징입니다. / → hyaline membrane은 diffuse alveolar damage(DAD)의 특징으로 ARDS, AIP 등에서 보입니다. UIP 소견이 아닙니다. (21) / 출처: 본1-2 병리학 Lung2 김동원 교수님 수업자료",
+    "choices": [
+      "심한 섬유화 소견과 동반된 구조의 변형",
+      "섬유화에 의한 patchy involvement",
+      "fibroblastic foci",
+      "UIP가 아닌 다른 질환으로 진단할 수 있는 조직학적 소견의 부재",
+      "patchy involvement of lung parenchyme"
+    ],
+    "answer": [
+      4
+    ],
+    "images": [
+      "img/path/p0027_1.png",
+      "img/path/p0027_2.jpeg"
+    ]
+  },
+  {
+    "no": 28,
+    "stem": "IPF(Interstitial pulmonary fibrosis) 의 조직학적 특징. / #IPF의 조직학적 특징 / IPF는 간질성 폐질환(ILD) 의 가장 흔한 형태입니다. 원인 불명의 섬유성 간질성 폐렴이 만성적으로 진행하는 특수한 형태로 주로 노년층에서 그리고 폐에 국한되어 발생하며 조직병리학적 및/또는 방사선학적으로 통상 간질성 폐렴(UIP) 의 형태와 연관됩니다. / UIP의 특징을 쓰는 게 답인 걸까요..? UIP의 특징은 위에 있습니다.",
+    "choices": [],
+    "answer": [],
+    "answerText": "은 다른 거 같다 하시는 분은 알려주세요."
+  },
+  {
+    "no": 29,
+    "stem": "IPF의 임상적 소견에 대하여 기술하시오. / - Exertional dyspnea, nonproductive cough(dry cough), fatigue / - 흡연력 / - 청진: late inspiratory “Velcro-like” rale, fine crackles(bilateral basilar), 병이 진행되면 tachypnea, tachycardia도 가능 / - clubbing, cyanosis / - 말기에는 pulmonary hypertension과 cor pulmonale가 발생하면 P2 증가, tricuspid insufficiency, peripheral edema / 임상적 소견이 이걸 말하는 게 맞는지 잘 모르겠네요. 그냥 19-02와 동일한 문제인 거 같기도 합니다. / 3학년 병리학 19-04, 15-04, 14-03 / 만성 폐쇄성 폐질환(Chronic obstructive pulmonary disease)의 종류를 간단히 기술하시오. (14) / Associated disorder with COPD에 대하여 기술하시오. (15) / COPD 종류별 조직학적 특징 서술 (3가지 이상) (19) / Submucosal bronchial gland enlargement and goblet cell metaplasia / Cellular infiltrates (neutrophils and lymphocytes) of bronchial glands / Airway epithelial squamous metaplasia, ciliary dysfunction, hypertrophy of smooth muscle and connective tissue / Bronchiolitis at an early stage / Luminal and inflammatory exudates / Pathological extension of goblet cells and squamous metaplasia into peripheral airways / Peribronchial fibrosis and airway narrowing with progressive disease / Alveolar wall destruction from loss of epithelial and endothelial cells / abnormal enlargement of airspaces distal to terminal bronchioles / Microscopic emphysematous changes / - Centrilobular—dilatation and destruction of respiratory bronchioles (commonly found in smokers and predominantly in upper zones) / - Panacinar—destruction of the whole acinus (commonly found in α1 antitrypsin deficiency and more common in lower zones) / Macroscopic emphysematous changes: Microscopic changes progress to bulla formation (defined as an emphysematous airspace > 1 cm in diameter) / 출처: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1463976/ / 솔직히 이게 맞는지도 모르겠고 만약 맞다면 이걸 외워서 쓰라는 것도 너무 잔인하네요. [최일환] / 3학년 병리학 14-01 / 정상 기관지의 해부학적 구조를 간단히 기술하시오. / 3학년 병리학 14-05 / Pulmonary small cell carcinoma에 대하여 간단히 기술하시오. / - Central airway(major bronchus)에서 기원 / - Small(lymphocyte 2-3배), dark-staining cells with little cytoplasm, nucleoli 불분명 / - 증식 속도 가장 빠르고 early metastasis → poor prognosis / - CTx.가 주된 치료. Limited stage의 small cell lung cancer의 경우는 수술하기도 / - Bombesin(gastrin releasing peptide), NSE, ACTH, ADH 분비 / - 부종양 증후군 흔함: SIADH, hypokalemia, Lambert-Eaton syndrome / 3학년 병리학 14-06 / Targetable genetic alterating in lung cancers / 1) EGFR: adenocarcinoma 45%, 분화 좋음 → Gefitinib, erlotinib, afatinib, osimertinib / 2) ALK: 4%, 분화 나쁨 → Crizotinib, ceritinib, alectinib / 3) ROS1: 1% → Crizotinib, certinib / 3학년 병리학 14-? / Hyperchromasia / Cancer cell의 핵이 진해지고 커지는 변화 / 문아림교수님 티칭때 한 내용 위주로 정리했습니다. / -Subepithelial 문제 : 초반에 albumin과 같이 작은 애들이 나가고, 이후 큰 애들이 나가서 nephrotic syndrome 관련 / -Subendothelial 문제 : 혈관 근처, 염증관련, 혈관 문제가 생겨서 혈류가 잘 안오니까 GFR 떨어짐. Nephritic 관련. / -Mesangial 문제 : endothelial, epithelial stability 관련. 망가져도 초반엔 증상이 없음. 이후엔 nephritic, nephrotic 다 가능함. / 1. Nephrotic : MCD(Foot process가 diffuse하게 망가짐), FSGS(podocyte 자체가 망가짐. 일부에만 발생함. Podocyte가 떨어져나가서 fibrosis 등이 발생하여 들러붙는 느낌), MGN(subepithelial deposit, 염증X) / 2. Asymptomatic or gross hematuria : IgA nephropathy(mesangial deposit) / 3. Nephritic : MPGN(subendothelial deposit), APIGN / 3학년 병리학 23-03, 19-14(유사) / Ig A nephropathy의 조직학적 특징으로 옳은 것은? / 가. mesangial deposit / 나. Ig A deposit / 다. subepithelial deposit / 라. gbm의 증가 / ① 가나다 / ② 가다 / ③ 나라 / ④ 라",
+    "choices": [
+      "만성 기관지염",
+      "Small airway disease",
+      "Emphysema",
+      "PD-L1 (면역관문억제제 대상 판정, pembrolizumab 등)",
+      "가나다라"
+    ],
+    "answer": [
+      1
+    ],
+    "images": [
+      "img/path/p0029_1.jpg",
+      "img/path/p0029_2.png"
+    ]
+  },
+  {
+    "no": 30,
+    "stem": "Ig A nephropathy 조직학적 특징",
+    "choices": [],
+    "answer": [],
+    "answerText": "해설:",
+    "images": [
+      "img/path/p0030_1.png"
+    ]
+  },
+  {
+    "no": 31,
+    "stem": "신장 병리 사진/EM 사진 주고 무슨 질환인지 맞추기 (객) (교수님 슬라이드 사진에서 나온듯) / 사진이 없어서 22’ 수업자료 정리했습니다. / IgA mesangial deposit / mesangial matrix가 capillary lumen 크기보다 넓어져 있으면 mesangial matrix deposit이라고 하고, mesangium에핵이 2개까지는 정상, 3개 이상부터 mesangial cell proliferation이라고 합니다. 위의 슬라이드에서는 모두 확인됩니다. 그리고 결정적으로 IF에서 mesangial에 IgA가 deposit되어있는 것이 확인됩니다. / IgA nephropathy / IF = All negative / 일부분만 focal sclerosis가 확인됩니다. 이렇게 생긴 경우는 주로 podocyte injury로 GBM에서 떨어져나가 지들끼리 뭉쳐서 나타납니다. / FSGS (현미경적 소견이기도 하면서 질환명이기도 합니다.) / H&E에서 capillary 따라 균일하게 GBM 두꺼워져 있는 모습 확인되고 silver stain에서 일부 공기방울 같은 모습 확인됩니다. IF에서도 Granular(Pseudolinear) staining 확인됩니다. / MGN / [MGN] / Subepithelial deposit에 의하여 podocyte 증식이나 염증은 동반되지 않는다. (그래서 GN이라고 하는것도 싫어하신다고 하네요. 그냥 membranous nephropathy라고 하신답니다.) / Subepithelial deposit이 있으면 silver stain에서 그 모습이 공기방울 같은 형태로 확인이 되고 더 진행되면 그 사이사이로 GBM이 자라들어와서 silver stain에서 spike가 보입니다. / 공기방울은 subepithelial deposit이 염색이 안되어 보이는 것이고, Spike를 잘 모르겠다고 했더니 저렇게 낙타 눈썹처럼 삐져나오는 모양으로 보인다고 하셨습니다. (위 케이스 silver stain에서는 아무리봐도 spike는 잘 모르겠고, 일부 공기방울같은게 보이넌 것 같습니다,,-뇌피셜임) / C3 저하, ASO 상승, C3 침착 / PSGN / [PIGN] / 보통 전형적인 케이스는 어린아이에게서 감염의 증상이 있었고, 예후가 좋고 치료가 잘되는 경우가 많은데, 실제 저런 경우는 생검까지 안가는 경우가 많다고 합니다. 요새는 면역저하자, 당뇨병을 앓고있는 경우에 나타나는 어른환자가 많아지고 있고, 이에 따라 치료가 조금 어려운 경우도 많다고 하네요. / PIGN의 경우에는 subendothelial, subepithelial, mesangial deposit이 모두 일어납니다. 하지만 주로 subendothelial deposit의 경우에는 계속 혈류가 있기 때문에 빨리 wash out 되어 사라져서 생검을 하는 경우에는 보이지 않는 경우가 많아서 흔히 PSGN의 전자현미경 소견은 subepithelial deposit이라고 말하게 되었다고 합니다. 주로 GBM이 꺾이게 되는 부위에 침착이되면 wash-out이 잘 안된다고 하네요. / 요새는 질환이 변하고 있어서 S.pyogenes 외에 다른 균에 의하는 경우도 있다고 합니다. / PAS에서 Mesangial hypercellularity, IF에서 풀하우스 패턴 / Lupus nephritis / [Lupus nephritis] / 모든 형태로 나타날 수 있습니다. / 2형은 mesangial cell 이 2개가 된 것이 mesangial cell proliferation도 있고, deposit도 있네요, IgA nephropathy와 유사한 증상을 보입니다. / 3,4형은  subendothelial deposit이 확인되어 nephritic하게 나타날 것 같네요. 거기다 neutrophil도 등장했습니다. 염증도 있습니다. 이런경우 뭔가 봐도 빨리 치료해야할 것 같지 않나요?(라고 교수님이 하셨습니다,,) / 5형은 subepithelial deposit이 확인되네요. MGN 느낌으로 nephrotic하게 나타날 것 같네요. / Crescent가 확인되고, IF에서 all negative / RPGN / [RPGN] / RPGN은 주로 1형 Anti GBM disease-폐증상도 같이, 2형 Immune complex관련, 3형 Pauci-immune 이렇게 나뉘는데, 위 증례는 pauci-immune 이니까 ANCA와 관련이 많습니다. / 3학년 병리과(부천) 23-01 / 다음 사진에 있는 화살표에서 관찰할 수 있는 소견은? (범위: 신장병리) / 사진은 시험에 출제된 사진과 다르며 복원자가 유사한 사진을 제출한 것입니다. / ① Global sclerosis / ② Focal sclerosis / ③ Crescent / ④ GBM thickening / ⑤ Mesangial matrix expansion",
+    "choices": [
+      "F/27 proteinuria(4년전), TP/Cr = 405.9",
+      "M/38 proteinuria, 고혈압 TP/Cr = 7752, 24hr protein 5,808mg",
+      "F/60 proteinuria, Hematuria, 고혈압, 고지혈증, 24hr urine Pr 8448mg, Albumin 5133mg",
+      "M/38 Swelling, 소변량 감소, 당뇨, 고혈압, ASO 373, C3/C4 33/36",
+      "F/48 General weakness, fever, ANA + 1:1280",
+      "F/57 General weakness, fever (15주차 기준 이건 수업 안하셨습니다.)"
+    ],
+    "answer": [
+      3
+    ],
+    "images": [
+      "img/path/p0031_1.jpeg",
+      "img/path/p0031_2.png",
+      "img/path/p0031_3.jpeg",
+      "img/path/p0031_4.jpeg",
+      "img/path/p0031_5.jpeg",
+      "img/path/p0031_6.jpeg",
+      "img/path/p0031_7.jpeg",
+      "img/path/p0031_8.png",
+      "img/path/p0031_9.png",
+      "img/path/p0031_10.png",
+      "img/path/p0031_11.png",
+      "img/path/p0031_12.jpeg",
+      "img/path/p0031_13.jpeg",
+      "img/path/p0031_14.png",
+      "img/path/p0031_15.png",
+      "img/path/p0031_16.jpeg",
+      "img/path/p0031_17.jpeg",
+      "img/path/p0031_18.png",
+      "img/path/p0031_19.png"
+    ]
+  },
+  {
+    "no": 32,
+    "stem": "다음 전자현미경 사진에서 보이는 소견으로 가장 합당한 진단을 고르시오. / 사진은 강의록과 동일한 사진으로 출제되었습니다.",
+    "choices": [
+      "MCD",
+      "FSGS",
+      "MGN",
+      "MPGN",
+      "Crescentic GN"
+    ],
+    "answer": [
+      3
+    ],
+    "images": [
+      "img/path/p0032_1.jpeg"
+    ]
+  },
+  {
+    "no": 33,
+    "stem": "EM 사진 주고 (신장 티칭 수업자료에 없는 사진이었고, 야마대로 MPGN으로 쓴 사람이 많았음) / (1) 보이는 소견은? / (2) 가장 가능성 높은 질환은?",
+    "choices": [],
+    "answer": [],
+    "answerText": "풀이 : 사진이 복원되지 않아 풀이를 쓰기 어려워 2021 본 2 신장병리학 수업자료에 있는 EM 사진 첨부하겠습니다. 티칭 파일과 함께 공부하"
+  },
+  {
+    "no": 34,
+    "stem": "Pauci immune crescentic glomerulonephritis에 대한 설명으로 옳은 것은? / ③ / ④ / ⑤",
+    "choices": [
+      "ANCA 양성",
+      "C3 양성"
+    ],
+    "answer": [
+      1
+    ]
+  },
+  {
+    "no": 35,
+    "stem": "Pauci immune crescentic glomerulonephritis에 대한 설명으로 옳은 것 (객) / C3어쩌구 보기 있었던듯 / Large vessel을 침범한다 / 복원 x / 복원 x / 복원 x",
+    "choices": [],
+    "answer": [],
+    "answerText": "해설: pauci immune 이란 IF에서 면역침착이 결여되어 있다는 뜻으로 즉 면역 복합체가 침착되지 않았다는 뜻입니다. Microscopi"
+  },
+  {
+    "no": 36,
+    "stem": "다음 중 nephrotic syndrome이 주된 증상으로 나타나는 질환을 모두 고르시오.",
+    "choices": [],
+    "answer": [],
+    "answerText": "해설:"
+  },
+  {
+    "no": 37,
+    "stem": "lupus nephritis에서 nephrotic에 제일 가까운 class를 고르시오.",
+    "choices": [],
+    "answer": [],
+    "answerText": "해설:"
+  },
+  {
+    "no": 38,
+    "stem": "다음 화살표로 가리키는 침착물질 (eletron dense deposits) 중 가장 가능성이 높은 항체를 고르시오.",
+    "choices": [],
+    "answer": [],
+    "answerText": "해설: Post streptococcal glomerulonephritis에서 보일 수 있는 electron dense deposit은 GBM ",
+    "images": [
+      "img/path/p0038_1.png"
+    ]
+  },
+  {
+    "no": 39,
+    "stem": "다음 화살표가 가리키는 1)병변의 병리학적 소견을 적고 해당 소견을 보일 수 있는 2)대표적인 질환명을 적으시오. / → GBM thickening 하면 보통 membranous nephropathy(그 외 diabetic nephropathy)를 대표로 쓰고, MPGN은 double contour(tram-track)로 많이 물어봅니다. 사진이 없어서 MPGN일 수도 있으니 같이 적어둡니다. (21) / 3학년 병리학 15-06 / Clear cell renal cell carcinoma 환자에서 향후 추적 관찰 시 가장 전이암이 발견될 확률이 높은 장기를 두 가지 고르시오. / lung / lymph node / liver / peritoneal cavity / prostate",
+    "choices": [],
+    "answer": [],
+    "answerText": "해설: [Clear cell renal cell carcinoma의 흔한 전이암]",
+    "images": [
+      "img/path/p0039_1.png"
+    ]
+  },
+  {
+    "no": 40,
+    "stem": "신장암이 가장 빈번하게 침습하는 전이의 경로를 고르시오.",
+    "choices": [
+      "Lymphatic invasion",
+      "Vascular invasion",
+      "Perineural invasion",
+      "Seeding of body cavities"
+    ],
+    "answer": [
+      2
+    ]
+  }
+]

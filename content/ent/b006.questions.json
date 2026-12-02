@@ -1,0 +1,629 @@
+[
+ {
+  "no": 241,
+  "stem": "다음은 경부의 외과적 해부 (surgical anatomy)에 대한 설명이다. 틀린 것은? / 일측 경부의 경계는 상방으로는 하악(mandible)의 하연과 유양돌기(mastoid bone)의 하연, 하방으로는 흉골(sternum)과 쇄골(clavicle)의 상연, 전방으로는 경부의 중앙 가상선, 후방으로는 흉쇄유돌근(sternocleidomastoid muscle)의 후연이다. / 이복근의 후복부(digastric muscle, posterior belly)를 기준으로 Level I과 II가 나누어진다. / 척추부신경(spinal accessory nerve)을 기준으로 전방은 level IIa, 후방은 level IIb로 나뉘어진다. / 설골(hyoid bone)을 기준으로 상방은 level II, 하방은 level III으로 나뉘어진다. / Level III와 IV를 구분하는 경계는 윤상연골(cricoid cartilage)이다.",
+  "choices": [],
+  "answer": [],
+  "answerText": "①",
+  "images": [
+   "img/ent/p0241_1.png",
+   "img/ent/p0241_2.png"
+  ]
+ },
+ {
+  "no": 242,
+  "stem": "29. 다음은 경부의 외과적 해부 (surgical anatomy)에 대한 설명이다. 틀린 것은?",
+  "choices": [
+   "일측 경부의 경계는 상방으로는 하악(mandible)의 하연과 유양돌기(mastoid bone)의 하연, 하방으로는 흉골과 쇄골의 상연, 전방으로는 경부의 중앙 가상선, 후방으로는 승모근의 후연이다.",
+   "Level 1a와 6은 좌우구분이 없이 앞에 위치한다",
+   "척추부신경(spinal accessory n.)을 기준으로 level 5a, level 5b로 나뉘어진다.",
+   "설골(hyoid bone)을 기준으로 상방은 level2, 하방은 level 3로 나뉘어진다.",
+   "⑤   Level 3와 4를 구분하는 경계는 윤상연골(cricoid cartilage)이다"
+  ],
+  "answer": [
+   3
+  ],
+  "images": [
+   "img/ent/p0242_1.png",
+   "img/ent/p0242_2.png"
+  ]
+ },
+ {
+  "no": 243,
+  "stem": "47세 여자 환자의 우측 갑상선 수술 시행 후 사진이다 화살표가 가리키는 구조물의 이름과 기능의 조합으로 옳은 것은? / (4학년 25-27, 23-27)",
+  "choices": [
+   "반회 후두 신경(Recurrent laryngeal nerve) - 성대 내 근육 움직임",
+   "상부 후두 신경(Superior laryngeal nerve) - 성대 내 근육 움직임",
+   "반회 후두 신경(Recurrent laryngeal nerve) - 후두 내 감각",
+   "상부 후두 신경(Superior laryngeal nerve) - 후두 내 감각",
+   "반회 후두 신경(Recurrent laryngeal nerve) - 윤상갑상근의 움직임"
+  ],
+  "answer": [
+   3,
+   5
+  ],
+  "images": [
+   "img/ent/p0243_1.jpg",
+   "img/ent/p0243_2.png",
+   "img/ent/p0243_3.png",
+   "img/ent/p0243_4.png",
+   "img/ent/p0243_5.png"
+  ]
+ },
+ {
+  "no": 244,
+  "stem": "갑상선 수술 도중 우측 상후두신경 (superior laryngeal nerve)이 손상되었다. 이로 인해 움직임의 영향을 받는 근육과 환자가 호소할 수 있는 증상으로 맞게 짝지어진 것은?",
+  "choices": [
+   "외윤상피열근 (lateral cricoarytenoid muscle) - 우측 성대 마비로 인한 애성 (hoarseness)",
+   "후윤상피열근 (posterior cricoarytenoid muscle) - 고음 발성시 어려움",
+   "피열간근 (interarytenoid muscle) - 우측 성대 마비로 인한 애성 (hoarseness)",
+   "윤상갑상근 (cricothyroid muscle) - 고음 발성시 어려움",
+   "윤상갑상근 (cricothyroid muscle) - 우측 성대 마비로 인한 애성 (hoarseness)"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 245,
+  "stem": "다음은 76세 여자 환자에서 좌측 갑상선 절제술 후 그림이다. (1)과 (2)의 조합으로 옳은 것은? / 상후두신경-반회후두신경 / 상후두신경-부갑상선 / 반회후두신경-상후두신경 / 반회후두신경-부갑상선 / 부갑상선-반회후두신경 / 사진이 없어 알 수 없습니다. / 참고하시라고 비슷한 view의 사진을 올려드립니다.",
+  "choices": [],
+  "answer": [],
+  "answerText": "?",
+  "images": [
+   "img/ent/p0245_1.jpg"
+  ]
+ },
+ {
+  "no": 246,
+  "stem": "다음은 갑상선 수술후의 모습이다. 화살표가 가리키는 신경의 이름은?",
+  "choices": [
+   "상후두신경(superior laryngeal nerve)",
+   "반회후두신경(Recurrent laryngeal nerve)",
+   "안면신경(facial nerve)",
+   "척추부신경(spinal accessory nerve)",
+   "설신경(hypoglossal nerve)"
+  ],
+  "answer": [
+   2
+  ],
+  "images": [
+   "img/ent/p0246_1.jpg"
+  ]
+ },
+ {
+  "no": 247,
+  "stem": "다음은 45세 여자 환자가 갑상선 유두상 암종(thyroid papillary cancer)로 갑상선 전절제술(total thyroidectomy)후의 수술시야의 모습이다. 다음이 화살표가 가리키는 구조물은 무엇인가?",
+  "choices": [
+   "상후두신경",
+   "되돌이후두 신경",
+   "설인신경",
+   "설하신경",
+   "설신경"
+  ],
+  "answer": [
+   2
+  ],
+  "images": [
+   "img/ent/p0247_1.jpg"
+  ]
+ },
+ {
+  "no": 248,
+  "stem": "다음은 45세 여자 환자가 갑상선 유두상 암종(thyroid papillary cancer)로 갑상선 전절제술(total thyroidectomy)후의 수술 시야의 모습이다. 다음이 화살표가 가리키는 구조물에 대한 설명은 무엇인가?",
+  "choices": [
+   "우측은 대동맥궁을 돌아, 좌측은 쇄골하 동맥을 돌아 상승하여 주행한다.",
+   "손상 시 수술 후 고음장애를 호소한다.",
+   "주행경로상 좌측과 우측의 차이가 있을 수 없다.",
+   "제 9번 뇌신경(설인신경)과 연관이 있다.",
+   "양측을 동시에 손상 시 호흡곤란을 호소할 수 있다."
+  ],
+  "answer": [
+   5
+  ],
+  "images": [
+   "img/ent/p0248_1.jpg",
+   "img/ent/p0248_2.jpg"
+  ]
+ },
+ {
+  "no": 249,
+  "stem": "후두내 근육 중 지배받는 근육이 다른 하나는?",
+  "choices": [
+   "Cricothyroid muscle",
+   "Posterior cricoarytenoid muscle",
+   "Lateral cricoarytenoid muscle",
+   "Interarytenoid muscle",
+   "Thyroarytenoid muscle"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 250,
+  "stem": "다음 중 지배하는 신경, 근육의 이름과 기능이 맞게 기술된 것은?",
+  "choices": [
+   "Superior laryngeal nerve external branch / Cricothyroid muscle / High pitch voice",
+   "Superior laryngeal nerve internal branch / Pyriform sinus / Pharyngeal constriction",
+   "Recurrent laryngeal nerve / Posterior cricoarytenoid muscle / Vocal cord abduction",
+   "Recurrent laryngeal nerve / Cricothyroid muscle / Vocal cord adduction",
+   "Recurrent laryngeal nerve / Interarytenoid muscle / Vocal cord abduction"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 251,
+  "stem": "다음 중 후두 larynx 구조물은?",
+  "choices": [
+   "비인강(Nasopharynx)",
+   "이상와(Pyriform sinus)",
+   "편도(Tonsil)",
+   "이관(Eustachian tube)",
+   "후두개(Epiglottis)"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 252,
+  "stem": "다음은 소아와 성인 후두의 구조에 대한 내용이다. 틀린 것은?",
+  "choices": [
+   "영아의 후두개는 Omega 모양이다.",
+   "영아에서 설골이 성인에 비하여 아래쪽에 위치한다.",
+   "영아에서 가장 좁은 부위는 성문하부의 윤상연골궁(cricoid arch)이다.",
+   "영아의 성대는 50% 이상이 연골로 이루어져 있다.",
+   "성인의 성대는 성대돌기가 길고 막성 부위가 짧아 발성 기능에 유리하다."
+  ],
+  "answer": [
+   5,
+   2,
+   5
+  ]
+ },
+ {
+  "no": 253,
+  "stem": "다음 중 소아 후두의 특징으로 맞는 것은?",
+  "choices": [
+   "후두개가 길다.",
+   "기도에서 가장 좁은 부위는 성문부위이다.",
+   "성대의 2/3 이상이 근육 또는 연조직으로 이루어져 있어 호흡기능에 유리하다.",
+   "성인에 비해 부종이 덜 심하게 생긴다.",
+   "성문부와 후두개의 각이 더 둔각을 이룬다."
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 254,
+  "stem": "다음은 Vocal fold microanatomy이다. 다음 중 body-cover theory의 cover를 지칭하는 구조는?",
+  "choices": [
+   "Epithelium + basement membrane zone (BMZ)",
+   "Epithelium + BMZ + superficial layer of lamina propria",
+   "Epithelium + BMZ + superficial and middle layer of lamina propria",
+   "Epithelium + BMZ + entire layer of lamina propria",
+   "Epithelium + BMZ + entire layer of lamina propria + vocal ligament"
+  ],
+  "answer": [
+   2
+  ],
+  "images": [
+   "img/ent/p0254_1.png"
+  ]
+ },
+ {
+  "no": 255,
+  "stem": "다음 화살표의 구조물의 바른 명칭으로 옳은 조합은?",
+  "choices": [
+   "가: 윤상연골 나: 성대(진성대)",
+   "가: 피열연골 나: 가성대",
+   "가: 소각연골 나: 가성대",
+   "가: 후두개 나: 성대(진성대)",
+   "가: 갑상연골 나: 성대(진성대)"
+  ],
+  "answer": [
+   4
+  ],
+  "images": [
+   "img/ent/p0255_1.jpg",
+   "img/ent/p0255_2.jpg"
+  ]
+ },
+ {
+  "no": 256,
+  "stem": "정상 후두의 내시경 사진이다. 다음 중 A~E로 맞는 명칭 순서는?",
+  "choices": [
+   "True vocal cord, Ventricle, Vallecula, Arytenoid, Esophagus",
+   "True vocal cord, False vocal cord, Epiglottis, Cricoid, Pyriform sinus",
+   "True vocal cord, False vocal cord, Epiglottis, Arytenoid, Pyriform sinus",
+   "False vocal cord, True vocal cord, Epiglottis, Arytenoid, Esophagus",
+   "False vocal cord, True vocal cord, Vallecula, Arytenoid, Pyriform sinus"
+  ],
+  "answer": [
+   3
+  ],
+  "images": [
+   "img/ent/p0256_1.png"
+  ]
+ },
+ {
+  "no": 257,
+  "stem": "다음 후두의 구조물 중 화살표가 나타내는 구조물은?",
+  "choices": [
+   "피열연골(arytenoid cartilage)",
+   "흉골갑상근(sternothyroid muscle)",
+   "윤상갑상근(cricothyroid muscle)",
+   "성대(vocal cord)",
+   "기관(trachea)"
+  ],
+  "answer": [
+   3
+  ],
+  "images": [
+   "img/ent/p0257_1.jpg",
+   "img/ent/p0257_2.jpg"
+  ]
+ },
+ {
+  "no": 258,
+  "stem": "후두 사진이다. 다음 화살표로 표시된 구조물 손상(근육, 신경)시 나타나는 대표적인 증상은?",
+  "choices": [
+   "흡인(aspiration)",
+   "저음장애",
+   "연하장애",
+   "연하통",
+   "고음장애"
+  ],
+  "answer": [
+   5
+  ],
+  "images": [
+   "img/ent/p0258_1.jpg"
+  ]
+ },
+ {
+  "no": 259,
+  "stem": "다음 중 후두부위 중 성문하부의 경계에 대한 기술로 맞는 것은?",
+  "choices": [
+   "후두전정부위에서 윤상연골 (cricoid cartilage)의 상연까지",
+   "성대를 포함해서 성대인대의 5-7mm 아래까지",
+   "성문부 최하단에서 윤상연골 (cricoid cartilage)의 하연까지",
+   "후두개첨단 (tip of epiglottis)에서 후두 전정 (ventricle)까지",
+   "성문부 1cm 아래부터 첫 기관연골(1st tracheal ring) 상부까지"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 260,
+  "stem": "4주 간의 혀 좌측의 통증을 주소로 내원한 48세 여자 환자의 좌측 혀 사진이다. 치료받았지만 증상의 호전이 없었다고 한다. 다음으로 해야 할 것은?",
+  "choices": [
+   "전산화단층촬영(CT)",
+   "세침흡입조직검사(FNAB)",
+   "생검(punch biopsy) / 절개생검 (incisional biopsy)",
+   "부분 설 절제술(parital glossectomy)",
+   "자기공명영상촬영(MRI)",
+   "양전자방출 단층촬영(PET)"
+  ],
+  "answer": [
+   3
+  ],
+  "images": [
+   "img/ent/p0260_1.jpg"
+  ]
+ },
+ {
+  "no": 261,
+  "stem": "4주 간의 혀 좌측의 통증을 주소로 내원한 48세 여자 환자의 좌측 혀 사진이다. 치료받았지만 증상의 호전이 없었다고 한다. 다음으로 해야 할 것은?",
+  "choices": [
+   "전산화단층촬영(CT)",
+   "세침흠입조직검사(FNAB)",
+   "생검(punch biopsy)",
+   "자기공명영상촬영 (MRI)",
+   "레이저 소작술"
+  ],
+  "answer": [
+   3
+  ],
+  "images": [
+   "img/ent/p0261_1.png"
+  ]
+ },
+ {
+  "no": 262,
+  "stem": "다음 중 악성화 위험성이 가장 큰 구강 병변은?",
+  "choices": [
+   "Lichen planus 편평태선",
+   "Submucosal fibrosis 구강점막하섬유증",
+   "Leukoplakia 백반증",
+   "Erythroleukoplakia 적백색반",
+   "Sublingual keratosis 설하각화증"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 263,
+  "stem": "다음 중 악성화 위험이 가장 큰 구강 병변은?",
+  "choices": [
+   "Leukoplakia 백반증",
+   "Erythroplakia 적색반",
+   "Lichen planus 편평태선",
+   "Sublingual keratosis 설하각화증",
+   "Submucosal fibrosis 구강점막하섬유증"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 264,
+  "stem": "구강병변 중 Premalignant lesion이 아닌 것은?",
+  "choices": [
+   "Erythroplakia (적색반)",
+   "Leukoplakia (백반증)",
+   "Lichen planus (편평태선)",
+   "Submucous fibrosis (점막하 섬유증)",
+   "Black hairy tongue (흑모설)"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 265,
+  "stem": "46세 여자 환자가 2달 전부터 지속된 혀통증을 주소로 내원하였다. 이학적 검사에서 다음과 같은 소견이 관찰되었다. 가장 우선적으로 해야하는 것은?",
+  "choices": [
+   "전산화단층촬영(CT)",
+   "자기공명영상(MRI)",
+   "조직검사(incisional biopsy)",
+   "병변 내 스테로이드 주사",
+   "가글 및 추적 관찰"
+  ],
+  "answer": [
+   3
+  ],
+  "images": [
+   "img/ent/p0265_1.jpg"
+  ]
+ },
+ {
+  "no": 266,
+  "stem": "25세 여자 환자가 사진과 같은 심한 통증을 동반하는 궤양으로 내원하였다. 이 질환에 대한 설명으로 옳은 것은?",
+  "choices": [
+   "발생 후 1~2주 내에 치유되며, 재발은 드문 편이다.",
+   "만성일 경우에도 악성의 가능성은 적으므로 감별진단을 위한 조직검사는 필요없다.",
+   "원인은 대부분 Vit. C의 부족이다.",
+   "증상이 심할 경우 전신 또는 국소 스테로이드를 사용할 수 있다.",
+   "대부분 2차 감염이 동반되므로 항생제를 사용해야 한다."
+  ],
+  "answer": [
+   4
+  ],
+  "images": [
+   "img/ent/p0266_1.jpg"
+  ]
+ },
+ {
+  "no": 267,
+  "stem": "다음은 구강저 봉와직염(Ludwig Angina)에 대한 설명이다. 옳은 조합은?",
+  "choices": [
+   "주로 부비동염이 원인이다.",
+   "설하공간과 악하공간을 침범하며 주로 일측성이다.",
+   "조기항생제투여와 악설골근(mylohyoid m.)의 박리와 배농을 위한 시험절개가 요구된다.",
+   "호흡곤란이 급속히 진행될 때 기도삽관(Intubation) 으로 쉽게 기도유지가 가능하다.",
+   "항생제 치료로 충분하다."
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 268,
+  "stem": "발적을 동반한 심한 악하부 종창, 혀의 돌출, 구강저의 부종을 주소로 내원하였다. 증상의 경과가 빠르게 진행되었으나 호흡은 양호하였다. 적절한 처치는?",
+  "choices": [
+   "우선 치과적 치료 및 충치에 대한 처리를 한다.",
+   "기도확보를 위하여 즉시 기관절개술을 시행한다.",
+   "기관 절개 및 광범위 절개 배농, 괴사조직 제거술을 시행한다.",
+   "종창 부위의 농양이 있을 가능성이 있으므로 즉시 절개 배농한다.",
+   "강력한 항생제 치료를 시행하면서 활력 증후의 변화를 유의 관찰한다."
+  ],
+  "answer": [
+   5
+  ],
+  "images": [
+   "img/ent/p0268_1.jpg",
+   "img/ent/p0268_2.jpg"
+  ]
+ },
+ {
+  "no": 269,
+  "stem": "발적을 동반한 심한 악하부 종창, 혀의 돌출, 구강저의 부종을 주소로 내원하였다. 증상의 경과가 빠르게 진행되었으나 호흡은 양호하였다. 적절하지 않은 처치는?",
+  "choices": [
+   "치과적 진료 및 필요시 충치에 대한 치료를 한다.",
+   "기도확보를 위해 즉시 기관절개술을 시행한다.",
+   "강력한 항생제 치료를 시행하면서 활력 증후의 변화를 유의 관찰한다.",
+   "CT를 시행 후 종창 부위의 농양 형성이 의심될 경우 즉시 외과적 치료를 시행해야 한다.",
+   "광범위 절개 및 배농 시, 괴사조직 제거술을 함께 시행한다."
+  ],
+  "answer": [
+   2
+  ],
+  "images": [
+   "img/ent/p0269_1.jpg",
+   "img/ent/p0269_2.jpg"
+  ]
+ },
+ {
+  "no": 270,
+  "stem": "발적을 동반한 심한 악하부 종창, 혀의 돌출, 구강저의 부종을 주소로 내원하였다. 증상의 경과가 빠르게 진행되었으나 호흡은 양호하였다. 적절하지 않은 처치는? (사진)",
+  "choices": [
+   "우선 치과적 치료 및 충치에 대한 처리를 한다.",
+   "강력한 항생제 치료를 시행하면서 활력 증후의 변화를 유의 관찰한다.",
+   "기도확보를 위하여 즉시 기관절개술을 시행한다.",
+   "CT를 시행 후 종창 부위의 농양 형성이 의심될 경우 즉시 외과적 치료를 시행해야 한다.",
+   "광범위 절개 및 배농시, 괴사조직 제거술을 함께 시행한다."
+  ],
+  "answer": [
+   3
+  ],
+  "images": [
+   "img/ent/p0270_1.png"
+  ]
+ },
+ {
+  "no": 271,
+  "stem": "33세 남자 환자가 수 개월부터 지속된 식사 후 악화되는 좌측 악하선부위의 종창(swelling) 및 압통을 주소로 내원하였다. 상기 환자의 진단을 위해 외래에서 가장 먼저 시행하여야 하는 검사는?",
+  "choices": [
+   "경부전산화단층촬영",
+   "경부초음파검사",
+   "구강과 경부의 양수촉진검사 (bimanual palpation)",
+   "악하선 부위의 미세세침흡인검사",
+   "항생제를 포함한 약물 치료 후 경과 관찰"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 272,
+  "stem": "45세 남자가 3개월 전부터 반복되는 좌측 턱밑 부종과 통증을 주소로 내원하였다. 증상은 주로 식사 직전이나 식사 중에 심해지며, 식사 후 수십 분에서 1시간 정도 지나면 서서히 호전된다고 하였다. 최근에는 신 음식이나 냄새를 맡을 때도 턱밑이 뻐근하게 붓는 느낌이 있다고 하였다. 가장 의심되는 진단은?",
+  "choices": [
+   "급성 이하선염",
+   "악하선 타석증",
+   "설하선 낭종",
+   "경부 림프절염",
+   "구강저 농양"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 273,
+  "stem": "45세 여환이 좌측 상경부의 통증, 부종 및 발열감으로 내원하였다. 이 증상은 최근 몇 개월간 식사 후 반복적으로 악화되었다고 한다. CT 소견은 그림과 같다. 이 질환에 대해 맞는 설명은?",
+  "choices": [
+   "설하선(Sublingual gland)에 생긴 질환이다.",
+   "Stensen duct 입구에 생긴 질환이다.",
+   "Bimanual palpation이 진단에 중요하다.",
+   "이 환자는 타액선 제거술이 필요하다.",
+   "방사선을 이용한 영상검사에서 병변위치를 언제나 알 수 있다."
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 274,
+  "stem": "다음 중 타석증이 Submandibular gland (턱밑샘, 악하선)에 호발하는 이유로 옳지 않은 것은?",
+  "choices": [
+   "Acidic pH",
+   "상대적으로 다른 타액선에 비해 높은 점성의 타액",
+   "상대적으로 높은 타액 내 calcium, phosphate 함량",
+   "중력에 역행하여 주행하는 악하선관",
+   "악하선관의 직경보다 작은 악하선의 입구"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 275,
+  "stem": "35세 남자가 3일 전부터 고열과 인후통이 지속되어 내원하였다. 기침은 없었고, 혈압은 120/60mmHg, 맥박 95회/분, 호흡수 18회/분, 체온 38.4°C였다. 양측 목에 압통이 있는 다발성 림프절이 촉진되었다. 아래는 환자의 인두 사진이다. 치료는?",
+  "choices": [
+   "아목시실린 (amoxicillin)",
+   "독시사이클린 (doxycycline)",
+   "암포테리신B (amphotericin B)",
+   "오셀타미비어 (oseltamivir)",
+   "시프로플록사신 (ciprofloxacin)"
+  ],
+  "answer": [
+   1
+  ],
+  "images": [
+   "img/ent/p0275_1.png"
+  ]
+ },
+ {
+  "no": 276,
+  "stem": "22세 여자가 1주 전부터 열이 나고 목이 아프고 전신에 권태감이 있다며 응급실에 왔다. 최근 대학 입시 준비로 극심한 피로를 느꼈다고 한다. 혈압 110/70 mmHg, 맥박 85회/분, 호흡 18회/분, 체온 38.8 °C이다. 양쪽 목 뒤 림프절이 커져있고 누르면 아파한다. 구강 내 편도가 심하게 부어 있다. 왼쪽 갈비뼈 아래에서 비장이 약 3 cm 크기로 부드럽게 촉진된다. 혈액검사 결과는 다음과 같다. 진단은? / 검사 결과 / 백혈구 15,200/mm³ (림프구 62 %, 비전형 림프구 15 %) / 혈색소 10.5 g/dL, 혈소판 100,000/mm³ / 아스파트산아미노기전달효소 105 U/L / 알라닌아미노기전달효소 112 U/L / 총 빌리루빈 1.2 mg/dL / 이종친화항체 양성",
+  "choices": [
+   "고양이할퀸병",
+   "전염단핵구증",
+   "사슬알균인두염",
+   "거대세포바이러스 감염증",
+   "급성사람면역결핍바이러스 증후군"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 277,
+  "stem": "6세 남아가 급성 편도선염 후 발생하여 2주 간 지속된 양측 경부의 종물을 주소로 내원하였다. 병력에서 편도선염으로 1주 간 항생제 치료를 받았으며 조금 작아지는 느낌이 있다고 하였다. 이학적 검사에서 양측 경부의 대칭적으로 압통이 있고 잘 움직이고 부드럽게 1 cm 정도의 다발성 림프절이 촉진되었으며 구강 등 다른 이학적 검사 상 이상 소견은 관찰되지 않았다. 환자의 처치로 옳은 것은?",
+  "choices": [
+   "항생제 추가 투여",
+   "경과 관찰",
+   "초음파 및 미세세침 흡인검사",
+   "경부 전산화 단층촬영",
+   "경부 림프절의 절제생검"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 278,
+  "stem": "20 세 남자에서 오른쪽 인두와 귀 통증이 있다. 환자는 급성 편도염으로 치료받던 중이었다. 체온은 38℃였다. 물 마실 때 삼키기 힘들고, 숨쉴 때 악취가 난다. 구강 검진에서 목젖이 왼쪽으로 치우쳐 있고, 오른쪽의 편도가 반대쪽보다 커져 있다. lat. neck X-ray 에서 종괴가 관찰된다. 이 환자의 진단은 무엇인가?",
+  "choices": [
+   "급성 후두염",
+   "급성 세기관지염",
+   "후두 농양",
+   "편도 주위 농양",
+   "구강암"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 279,
+  "stem": "40세 남자환자가 수일 전부터 발생한 인후통과 발열을 동반한 감기증세로 근처의 개인병원에서 보존적으로 치료하는 중에도 증세가 악화되어 내원 시 이학적 검사상 약간의 개구장애가 있었으며 구인두검사는 다음과 같았다. 이 환자에 대해 옳은 것은?",
+  "choices": [
+   "악성 종양의 가능성이 높으므로 조직 검사를 시행하여야 한다.",
+   "응급으로 구개편도 절제술을 시행한다.",
+   "주사기를 통해 천자를 시행하는 것은 출혈을 조장하므로 치료에 도움이 되지 않는다.",
+   "일단 치료되면 재발하지 않는다",
+   "절개 및 배농을 시행하고 세균 배양 검사에 따라 항생제 치료를 시도한다."
+  ],
+  "answer": [
+   5
+  ],
+  "images": [
+   "img/ent/p0279_1.jpg"
+  ]
+ },
+ {
+  "no": 280,
+  "stem": "37세 남자 환자가 3일 전부터 시작된 고열과 오한 및 목통증을 주소로 외래로 내원하였다. 목통증으로 인해 식사가 힘든 상태이며 이학적 검사에서 다음과 같은 소견을 보였다. 이 환자의 치료로 옳지 않은 것을 고르시오.",
+  "choices": [
+   "수액치료",
+   "항생제 치료",
+   "가글제 사용",
+   "응급 편도절제술",
+   "해열 진통제 사용"
+  ],
+  "answer": [
+   4
+  ],
+  "images": [
+   "img/ent/p0280_1.jpg"
+  ]
+ }
+]

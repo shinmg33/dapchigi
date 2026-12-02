@@ -1,0 +1,569 @@
+[
+ {
+  "no": 401,
+  "stem": "Eyelid에 대한 특징으로 맞는 것은?",
+  "choices": [
+   "Thin한 특징으로 인하여 반흔, 구축이 흔하지 않다.",
+   "Orbicularis oculi m.은 palpebral portion, preseptal portion으로 구분된다.",
+   "Muller m. 은 oculomotor nerve의 지배를 받는다.",
+   "tarsal plate는 posterior lamella에 속한다.",
+   "Skin 밖에는 meibomian gland opening이 있다."
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 402,
+  "stem": "눈꺼풀 처짐에 관한 설명으로 맞는 것은?",
+  "choices": [
+   "눈꺼풀 처짐의 분류상 Horner 증후군은 신경성 눈꺼풀처짐으로 분류된다.",
+   "눈꺼풀 처짐의 수술은 가능한 6세 이후에 시행하는 것이 원칙이다.",
+   "MRD는 아래눈꺼풀과 위눈꺼풀의 가장자리의 거리로 측정한다.",
+   "정상 MRD 1은 10~12mm이다.",
+   "눈꺼풀 올림근의 기능 측정을 위해 보톡스를 이용한다."
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 403,
+  "stem": "눈꺼풀 처짐에 관한 설명으로 맞는 것은?",
+  "choices": [
+   "눈꺼풀 처짐의 분류상 Horner 증후군은 가성 눈꺼풀처짐으로 분류된다.",
+   "선천성 눈꺼풀 처짐의 수술은 가능한 빨리 시행하는 것이 원칙이다.",
+   "MRD는 아래눈꺼풀과 위눈꺼풀의 가장자리의 거리로 측정한다.",
+   "정상 MRD 1은 10~12mm이다.",
+   "눈꺼풀 올림근의 기능 측정을 위해 보톡스를 이용한다."
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 404,
+  "stem": "양악수술시 가장 중요하게 고려되는 것은?",
+  "choices": [
+   "안면비대칭",
+   "기저질환",
+   "얼굴의 비율과 모양",
+   "상악과 하악의 위치",
+   "치아의 교합"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 405,
+  "stem": "이상적인 필러의 조건은?",
+  "choices": [
+   "discernible by touch",
+   "long lasting(if not permanent)",
+   "maximum downtime",
+   "biologic inertness",
+   "unpredictable"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 406,
+  "stem": "Nasal septum의 구성 중 해당하지 않는 구조물은?",
+  "choices": [
+   "Septal cartilage",
+   "Nasal crest of maxilla",
+   "Cribriformplate",
+   "Vomer",
+   "Perpendicular plate of ethmoid bone"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 407,
+  "stem": "코의 혈액 공급에 관한 그림이다. 다음 A가 가르키는 혈관은?",
+  "choices": [
+   "Lateral nasal artery",
+   "Angular artery",
+   "Facial artery",
+   "Columellar artery",
+   "Anteriorethmoidal artery"
+  ],
+  "answer": [
+   1
+  ],
+  "images": [
+   "img/ps/p0407_1.png"
+  ]
+ },
+ {
+  "no": 408,
+  "stem": "다음 중 Open rhinoplasty 시 nasal tip의 혈행 공급을 위해서 손상을 주의해야 할 혈관은??",
+  "choices": [
+   "Lateral nasal artery",
+   "Columellar artery",
+   "Superior labial artery",
+   "Angular artery",
+   "External nasal artery"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 409,
+  "stem": "다음 그림과 같이 columella의 폭을 조절하고 strut을 안정화 시키는 suturing technique은?",
+  "choices": [
+   "Interdomal suture",
+   "Transdomal suture",
+   "Medial crural suture",
+   "Intercrural septal suture",
+   "Joined transdomal suture"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 410,
+  "stem": "다음 사진에서 제시하는 수술 방법은?",
+  "choices": [
+   "Intercrural suture",
+   "Interdomal suture",
+   "Lateral crural mattress suture",
+   "Medial crural fixation suture",
+   "Transdomal suture"
+  ],
+  "answer": [
+   2
+  ],
+  "images": [
+   "img/ps/p0410_1.png"
+  ]
+ },
+ {
+  "no": 411,
+  "stem": "다음 중 Silicone을 이용한 augmentation rhinoplasty시 가장 흔한 합병증으로 옳은 것은?",
+  "choices": [
+   "Implant deviation",
+   "Implant exposure",
+   "Implant infection",
+   "Implant fracture",
+   "Capsular contracture"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 412,
+  "stem": "다음 중 Nasal dorsum augmentation시 이용되는 재제 중 dorsal height 예측이 쉬운 것은?",
+  "choices": [
+   "Dermofat",
+   "Rib cartilage",
+   "Diced septal cartilage",
+   "Silicone",
+   "Gore-Tex"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 413,
+  "stem": "다음 중 하악각성형술(mandibular angle ostectomy)에서 손상되기 쉬운 신경은?",
+  "choices": [
+   "mental nerve",
+   "inferior alveolar nerve",
+   "marginal mandibular branch of facial nerve",
+   "infraorbital nerve",
+   "cervical branch of facial nerve"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 414,
+  "stem": "다음 구조물 중 해부학적 층이 다른 것은?",
+  "choices": [
+   "Galea",
+   "Platysma",
+   "Orbicularis fascia",
+   "Superficial musculoaponeurotic system",
+   "Superficial layer of deep temporal fascia"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 415,
+  "stem": "얼굴은 다음과 5가지 층으로 구분된다. 그 중 빨간 화살표가 가리키고 있는 3번째 층의 구조물에 해당하는 구조물로 알맞은 것은?",
+  "choices": [
+   "Parotidomasseteric fascia",
+   "Platysma-auricular fascia",
+   "Deep temporal fascia",
+   "Temporoparietal fascia",
+   "Prezygomatic space"
+  ],
+  "answer": [
+   4
+  ],
+  "images": [
+   "img/ps/p0415_1.png"
+  ]
+ },
+ {
+  "no": 416,
+  "stem": "Lipoabdominoplasty에서 inferior perforating a의 출혈을 줄이고 아래로 당기면 얇아지며(?) upper flap의 지지를 해주는 구조물은?",
+  "choices": [
+   "Periumbilical fat",
+   "Camper’s fascia",
+   "Scarpa’s fascia",
+   "Rectus abdominis fascia",
+   "Infraumbilical fusion(?)"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 417,
+  "stem": "Platysma-SMAS plication 후 가장 흔한 합병증은?",
+  "choices": [
+   "hematoma",
+   "dysesthesia",
+   "motor symptoms",
+   "surface irregularity",
+   "delayed wound healing"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 418,
+  "stem": "얼굴 근육 중에서 노화에 의한 위축이 가장 많이 일어나는 근육은?",
+  "choices": [
+   "Orbicularis Oculi",
+   "Zygometicus major",
+   "upper lip elevator",
+   "upper lip orbicularis",
+   "levator labii superoris"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 419,
+  "stem": "안면근육 중 가장 표층에 위치하는 것은?",
+  "choices": [
+   "Mentalis",
+   "Buccinator",
+   "Orbicularis oculi",
+   "Zygomaticus major",
+   "Depressor anguli oris"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 420,
+  "stem": "다음 안면부 근육 중 deep muscle layer에 해당하는 근육은?",
+  "choices": [
+   "Risorius",
+   "Orbicularis oris",
+   "Zygomaticus minor",
+   "Buccinator",
+   "Levator labii superioris"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 421,
+  "stem": "다음 안면부 근육 중 가장 심부에 존재하는 근육은?",
+  "choices": [
+   "Orbicularis oculi",
+   "Bucinnator",
+   "Orbicularis oris",
+   "Platysma",
+   "Levator labii superioris"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 422,
+  "stem": "비성형술 시 다음 그림과 같은 술식에 해당하는 이름은?",
+  "choices": [
+   "Septal extension graft",
+   "Onlay graft",
+   "Spreader graft",
+   "Derotation graft",
+   "Columellar stryt graft"
+  ],
+  "answer": [
+   3
+  ],
+  "images": [
+   "img/ps/p0422_1.png"
+  ]
+ },
+ {
+  "no": 423,
+  "stem": "다음 얼굴 표정근 중 얼굴신경 주행이 얕은 곳으로부터 들어가는 근육은?",
+  "choices": [
+   "Frontalis",
+   "Orbicularis oculi",
+   "Procerus",
+   "Masseter",
+   "Buccinator"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 424,
+  "stem": "medial nasolabial fold랑 central upper lip elevation시키는 근육은?",
+  "choices": [
+   "levator anguli oris",
+   "zygomaticus major",
+   "zygomativus minor",
+   "?",
+   "levator alaque nasi"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 425,
+  "stem": "입술 끝이 올라가는 Mona Lisa Smile을 만드는 것에 가장 큰 영향을 주는 근육은?",
+  "choices": [
+   "Levator anguli ori muscle",
+   "Levator labii superioris alaeque nasi muscle",
+   "Nasalis muscle",
+   "Risorius muscle",
+   "Zygomaticus muscle"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 426,
+  "stem": "Rhinoplasty를 했을 때 nasal airway obstruction이 가장 잘 발생하는 곳은?",
+  "choices": [
+   "ext. airway",
+   "int. airway",
+   "mid turbinate",
+   "vestibule",
+   "post. choanae"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 427,
+  "stem": "Rhinoplasty를 했을 때 nasal airway obstruction 이 가장 잘 발생하는 곳은?",
+  "choices": [
+   "External valve",
+   "Vestibule",
+   "Internal valve",
+   "middle turbinate",
+   "Posterior choanae"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 428,
+  "stem": "다음 검사 방법과 목적은? (사진문제) 검사목적 몰라도 풀렸음",
+  "choices": [],
+  "answer": [],
+  "answerText": "Cottle maneuver",
+  "images": [
+   "img/ps/p0428_1.png"
+  ]
+ },
+ {
+  "no": 429,
+  "stem": "사진의 미간 주름을 만들고, 보톡스 주사의 타겟이 되는 근육은? / (미간을 찡그리고 있고, 양 옆에 위에서 아래로 주름 잡힌 사진????)",
+  "choices": [
+   "Procerus",
+   "Frontalis",
+   "Orbicularis oculi",
+   "Corrugator supercilli",
+   "Depressor supercilli"
+  ],
+  "answer": [
+   4
+  ],
+  "images": [
+   "img/ps/p0429_1.png"
+  ]
+ },
+ {
+  "no": 430,
+  "stem": "보톡스 전 후 사진 제시, 보톡스 전에는 웃을 때 잇몸이 많이 보이고 팔자 주름이 심했으나 보톡스 후에는 잇몸이 잘 안보이고 팔자 주름도 옅어짐 / 보톡스를 주사한 근육은? / 2) / 3) / 4) Levator labii superioris / 5) Levator labii superioris alaeque nasi",
+  "choices": [],
+  "answer": [],
+  "answerText": "5) Levator labii superioris alaeque nasi"
+ },
+ {
+  "no": 431,
+  "stem": "필러 금기가 아닌 것은?",
+  "choices": [
+   "피부 경화증",
+   "임산부",
+   "수유부",
+   "아스피린 복용",
+   "청소년"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 432,
+  "stem": "안면 거상술의 술식 중 SMAS layer를 거상하지 않는 술식은?",
+  "choices": [
+   "MACS lift",
+   "SMASectomy",
+   "Subperiosteal forehead lift",
+   "Deep plane facelift",
+   "Dual plane facelift"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 433,
+  "stem": "다음 구조물 중 해부학적 층이 다른 것은?",
+  "choices": [
+   "Platysma",
+   "Galea",
+   "Orbicularis oculi m. fascia",
+   "Superficial musculoaponeurotic system",
+   "Superficial layer of deep temporal fascia"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 434,
+  "stem": "얼굴의 해부학적 구조물 중 다른 층에 해당하는 것은?",
+  "choices": [
+   "Masseteric fascia",
+   "Orbicularis oculi",
+   "Platysma",
+   "SMAS",
+   "Temporoparietal fascia"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 435,
+  "stem": "다음 중 표층으로부터 innervation 되는 근육은?",
+  "choices": [
+   "Depressor labii inferioris",
+   "Mentalis",
+   "Platysma",
+   "Risorius",
+   "Zygomaticus major"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 436,
+  "stem": "Z성형술에서 이론상으로 75% 길이의 연장을 하려면 시행해야 할 각도는?",
+  "choices": [
+   "30도",
+   "45도",
+   "60도",
+   "75도",
+   "90도"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 437,
+  "stem": "다음과 같이 60도 각도로 Z-plasty를 시행하였을 때 얻을 수 있는 길이의 연장 정도는? / (그림이 복원되지 않았으나, 아래 비교문항의 퀴즈 그림과 동일한 것으로 생각됩니다.)",
+  "choices": [
+   "25%",
+   "30%",
+   "45%",
+   "60%",
+   "75%"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 438,
+  "stem": "Prezygomatic space의 천장을 이루는 구조물은?",
+  "choices": [
+   "Malar fat pad",
+   "Buccal fat pad",
+   "Lateral orbital thickening",
+   "SOOF(sub-orbicularis oculi fat)",
+   "ROOF(retro-orbicularis oculi fat)"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 439,
+  "stem": "Aging face에서 점선 부위 변형의 명칭은?",
+  "choices": [
+   "Crow's feet",
+   "Tear trough",
+   "Malar bag",
+   "Mid-cheek groove",
+   "Palpebromalar groove"
+  ],
+  "answer": [
+   4
+  ],
+  "images": [
+   "img/ps/p0439_1.png"
+  ]
+ },
+ {
+  "no": 440,
+  "stem": "Aging face에서 노란색 점선 부위 변형의 명칭은?",
+  "choices": [
+   "Crow's feet",
+   "Malar bag",
+   "Mid-cheek groove",
+   "Palpebromalar groove",
+   "Tear trough"
+  ],
+  "answer": [
+   5
+  ]
+ }
+]

@@ -1,0 +1,552 @@
+[
+ {
+  "no": 161,
+  "stem": "5개월 아이가 우측 사경을 주소로 내원하였다. 머리를 가누기 시작할 무렵부터 증상이 있었고 양측 경부근육 촉지 시 차이는 없었으며 초음파 검사도 정상 소견이었다. 발달 지연이나 신경학적 이상 증상은 없었다. 치료 방법으로 가장 적절한 것은?",
+  "choices": [
+   "경추부 보조기 착용",
+   "우측 흉쇄유돌근 마사지",
+   "수동적 운동을 통한 좌측 경부 굴곡",
+   "두부정위반응을 이용한 좌측 경부 근육 강화",
+   "장난감을 이용한 좌측 상방 주시"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 162,
+  "stem": "4개월 아이가 우측으로 고개 기울임 발생하여 내원하였다. 증세는 머리 가누기 시작할 무렵부터 있었고 양측 목 근육 촉지시 만져지는 건 없었으며 경부 초음파상에서도 정상 소견이 확인되었다. 또한 발달 지연이나 신경학적 이상 소견 동반되어 있지 않았다. 적절한 치료 방법은?",
+  "choices": [
+   "우측 흉쇄유돌근 마사지",
+   "경추부 보조기 착용",
+   "두부 정위 반응을 이용한 좌측 경부 근육 강화",
+   "우측 경부 굴곡근 스트레칭",
+   "일정 기간 경과 관찰"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 163,
+  "stem": "뇌성마비의 원인에 대한 설명으로 옳은 것은?",
+  "choices": [],
+  "answer": [],
+  "answerText": "17-08, 14-09 ③, ④ 산모의 융모양막염은 뇌성마비의 위험을 증가시킨다."
+ },
+ {
+  "no": 164,
+  "stem": "미숙아에서 발견되는 경직성 뇌성마비 환아들에서 특징적으로 보이는 뇌 MRI 소견은?",
+  "choices": [
+   "Cerebral infarction",
+   "Hydrocephalus",
+   "Macrocephaly",
+   "Periventricular leukomalacia",
+   "Schizencephaly"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 165,
+  "stem": "MRI 소견(periventricular leukomalacia)과 동반되어 흔히 발생할 수 있는 뇌성마비에서 보이는 소견은?",
+  "choices": [
+   "과거에 비해 이 타입이 뇌성마비가 증가하는 추세이다.",
+   "핵황달을 동반한 환아에서 많이 발견된다.",
+   "대부분 보행이 불가능하다.",
+   "근육의 불수의적인 운동이 특징적이다.",
+   "만삭아에서 발생한 뇌성마비환아에서 흔히 나타난다."
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 166,
+  "stem": "다음 뇌성마비 환아에 대한 기술 중 옳은 것은?",
+  "choices": [
+   "과거에 비해 의료기술의 발달로 유병율이 줄어드는 질환이다.",
+   "연하곤란은 주로 구강기의 문제로 인한 것이다.",
+   "운동장애가 심할수록 인지기능 장애의 위험도는 감소한다.",
+   "편마비형 뇌성마비 환아에서 하지의 감각장애와 다리길이의 차이와는 상관관계가 없다.",
+   "만삭아에서의 허혈성 뇌병증은 미숙아에서의 백질연하증에 비해 증세가 미약하다."
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 167,
+  "stem": "뇌성마비와 관련하여 발생가능한 임상양상이 아닌 것은?",
+  "choices": [
+   "안과적 질환으로 사시가 흔하다.",
+   "섭식장애로 인한 영양실조 가능성이 높다.",
+   "비정상적인 근긴장도로 인해 뼈의 성장이 비정상적으로 성장한다.",
+   "정신지체를 동반하는 경우가 뇌성마비 환아의 대다수에서 발생한다.",
+   "경직성 사지마비에서 고관절 탈구 가능성이 높다."
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 168,
+  "stem": "뇌성마비 환아에서 다음 항목중 앞으로 보행이 어려울 것으로 예상되는 것은?",
+  "choices": [
+   "생후 6 개월에 겨우 머리를 가눈다.",
+   "생후 18 개월에 엄마라는 단어를 말하지 못한다.",
+   "2 살에 양 발목 구축으로 까치발로 걷는다.",
+   "3 살에 엄마 손을 잡고 겨우 선다.",
+   "4 살에 혼자 앉기 어렵다."
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 169,
+  "stem": "48개월 뇌성마비 양지마비 환아가 외래를 방문하였다. 환아는 현재 후방 보행기를 사용하여 실내에서 보행 가능하며, 하지의 경직과 첨족 변형을 보이고 있다. 이 환아에서 가장 적절한 치료는?",
+  "choices": [
+   "아킬레스 건절제술",
+   "척수강 내 바클로펜 펌프 시술",
+   "척수 posterior column의 전기 자극",
+   "보툴리눔 독소 주사와 연속 석고고정",
+   "근긴장이상증(dystonia)이 동반된 경우 선택적 후근절제술"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 170,
+  "stem": "48개월 뇌성마비 양지마비 환아가 외래를 방문하였다. 환아는 현재 후방 보행기를 사용하여 실내에서 보행 가능하며, 하지의 경직과 첨족 변형을 보이고 있다. 이 환아에서 가장 적절한 치료는?",
+  "choices": [
+   "아킬레스건 절제술",
+   "척수강 내 바클로펜 펌프 시술",
+   "보톡스 주사와 석고 고정",
+   "척수 posterior column의 전기 자극",
+   "선택적 후근 절제술"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 171,
+  "stem": "뇌성마비 환아에서 고관절 탈구를 유발시키는 원인에 해당되지 않는 항목은?",
+  "choices": [
+   "강한 고관절 내전근 및 굴곡근",
+   "고관절 외전근 기능 소실",
+   "반복적인 체중부하 운동",
+   "작은 비구(acetabulum)",
+   "기형화된 대퇴골두"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 172,
+  "stem": "경직성 뇌성마비 환아의 보행패턴 교정에 사용되는 치료가 아닌 것은?",
+  "choices": [],
+  "answer": [],
+  "answerText": "13-21, 12-18 ④ 근력운동 (muscle strengthening)"
+ },
+ {
+  "no": 173,
+  "stem": "49세 여자 환자가 우측 상지부종으로 내원하였다. 10개월 전 우측 유방암 (T1N1M0)으로 유방 보존 종양 절제술과 액와부 림프절 절제술을 시행 받았다. 부종은 최근 들어 근위부부터 급격히 발생하였고 부종이 있는 부위의 피부가 얼룩덜룩 하였다. 팔 안쪽과 5번째 손가락에 저린감도 호소하였다. 다음 시행해야 할 검사는?",
+  "choices": [
+   "Bone scan",
+   "lymphoscintigraphy",
+   "duplex sonography",
+   "bioimpedance analysis",
+   "MRI with contrast enhancement"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 174,
+  "stem": "유방암으로 인한 상지 림프부종의 치료에 포함되지 않는 것은?",
+  "choices": [
+   "피부관리",
+   "운동치료",
+   "적외선 치료",
+   "저탄력 압박붕대",
+   "도수림프마사지"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 175,
+  "stem": "좌측 유방전절제술과 액와 림프절 절제술을 받은 42세 여자 환자가 방사선 치료를 앞두고, 좌측 팔이 무겁고 붓는 증상이 있어 내원하였다. 좌측 팔둘레가 우측에 비해 2.8cm 이상 증가한 소견을 보였으며, 열감이나 발적은 없었다. 적절한 치료는?",
+  "choices": [
+   "이뇨제를 처방한다.",
+   "저탄력 붕대로 압박한다.",
+   "운동할 때는 스타킹이나 붕대를 제거한다.",
+   "도수 림프 마사지는 60mmHg의 압력으로 한다.",
+   "도수 림프 마사지는 상지를 먼저 한 후 체간의 순서로 한다."
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 176,
+  "stem": "다음 중 각종 암재활에 대한 설명으로 옳지 않은 것은?",
+  "choices": [
+   "림프부종 환자에게 시행하는 MLD(Manual lymphatic drainage) massage는 림프의 정체가 있는 부위로부터 먼 부위(distal region)에서 시작하여야 한다.",
+   "고선량 방사선 치료(high dose radiation therapy)를 시행 받은 두경부암 환자의 5~15%는 방사선 골괴사(osteoradionecriosis)로 인한 극심한 통증을 호소하며, 이러한 통증은 NSAIDs 와 opioid를 함께 사용하여 적극적으로 치료되어야 한다.",
+   "두경부암 환자에서 combined modality therapy는 정상 조직의 손상률을 감소시킨다.",
+   "ALND(axillary lymph node dissection)를 시행한 유방암 환자의 35%가 지속되는 견관절의 관절가동범위의 제한을 호소한다.",
+   "방사선 치료 후 경부 구축(cervical contracture)이 발생한 환자의 경우, 첫 2 년동안은 적어도 하루 2 회 이상 관절가동범위 운동(ROM exercise)의 시행이 권장된다."
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 177,
+  "stem": "당뇨 환자의 심장 재활에 대한 설명 중 옳은 것은?",
+  "choices": [
+   "비만하지 않은 당뇨 환자에서 유산소 운동은 인슐린 저항성이 증가된다.",
+   "주된 운동 효과는 인슐린 저항에 대한 atherogenic tendency 의 증가이다.",
+   "케톤요증 당뇨환자는 강화된 지속운동이 필요하다.",
+   "자율신경병증 당뇨환자는 심박수 기준으로 운동 강도를 결정한다.",
+   "체성감각저하 당뇨환자는 수영, 자전거, armchair 운동이 적절하다."
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 178,
+  "stem": "만성폐쇄성폐질환(COPD) 환자에 적용되는 호흡재활훈련 방법 중 흡기와 호기의 비율이 1:2가 되도록 하여 입안에서 생긴 양압이 기도 내로 전달되어 소기도의 폐쇄를 막아주고 분비물의 축적도 방지하게 하는 것은?",
+  "choices": [
+   "Huffing",
+   "Pursed lip breathing",
+   "Air-shifting technique",
+   "Diaphragmatic breathing",
+   "Glossopharyngeal breathing"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 179,
+  "stem": "폐기능검사 pattern 중 obstructive pattern에 해당되는 것은?",
+  "choices": [
+   "FEV1/FVC ratio = 90%",
+   "Total lung capacity의 감소",
+   "Vital capacity의 증가",
+   "Residual volume 증가",
+   "Functional residual capacity의 감소"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": "179-2",
+  "stem": "폐기능 검사 pattern 중 obstructive pattern 에 해당되는 것은?",
+  "choices": [
+   "Residual volume 감소",
+   "Total lung capacity 감소",
+   "Residual volume 증가",
+   "Functional residual capacity의 감소",
+   "Vital capacity 증가"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 180,
+  "stem": "다음은 pulmonary function test 의 그림이다. 이 중 restrictive pattern 에 해당하는 것의 번호를 적으시오. (그림)",
+  "choices": [],
+  "answer": [],
+  "answerText": "②"
+ },
+ {
+  "no": 181,
+  "stem": "다음 중 호흡근육의 피로(fatigue)를 가장 잘 반영하는 지표는?",
+  "choices": [
+   "Dyspnea",
+   "Hypoxemia",
+   "Hypercapnia",
+   "O2 saturation",
+   "Respiratory rate"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 182,
+  "stem": "폐에 주입될 수 있는 최대 공기량을 측정하여 호흡기계 탄성을 간접적으로 파악할 수 있는 평가 지표는?",
+  "choices": [
+   "MIC (maximal insufflation capacity)",
+   "FEV1",
+   "Respiratory minute volume",
+   "PCF (peak cough flow)",
+   "FRC (functional residual capacity)"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 183,
+  "stem": "다음 중 기도 분비물 제거에 이용되는 기구는 어느 것인가? / Iron lung / Incentive spirometer / Non invasive intermittent positive pressure ventilator / Positive expiratory pressure (PEP) device / Diaphragmatic pacemaker",
+  "choices": [
+   "Pneumobelt",
+   "Incentive spirometer",
+   "Non invasive intermittent positive pressure ventilator",
+   "Machenical in-exsufflator",
+   "Diaphragmatic pacemaker"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 184,
+  "stem": "설인호흡법(glossopharyngeal breathing)에 대한 설명으로 옳은 것은?",
+  "choices": [
+   "흡기근 위약으로 폐활량이 감소된 경우에는 효과적이지 못하다.",
+   "기관절개술(tracheostomy)을 유지하고 있는 환자에서 효과적이다.",
+   "심한 구근마비가 있는 환자에서 효과적이다.",
+   "인공호흡기 고장 시 대체로 사용할 수 있으며 한 호흡 당 6-9 회 삼킬 수 있다.",
+   "호흡뿐만 아니라 객담제거에도 효과적이다."
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 185,
+  "stem": "손목 골절 후 손이 살짝 스쳐도 극심한 통증을 호소하는 환자에게 대조욕(Contrast bath)치료의 목적은?",
+  "choices": [
+   "마사지",
+   "공동화",
+   "혈관수축",
+   "분자진동",
+   "신경학적 탈감작"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 186,
+  "stem": "스포츠 손상의 시기에 따른 재활과정에 대한 다음의 설명 중 옳지 않은 것은?",
+  "choices": [
+   "스포츠 손상의 재활과정은 조직의 치유과정과 더불어 기능의 회복 과정에 맞추어 진행되어야 한다.",
+   "급성기 재활에는 손상된 조직의 치유, 과부하된 조직과 생체역학적 기능 회복에 그 목표가 있다.",
+   "회복기 재활은 스포츠 재활 시기 중 가장 긴 부분이다.",
+   "기능회복기 재활은 스포츠 재활의 마지막 과정으로 운동 중 손상 예방 프로그램도 포함하게 된다.",
+   "전조건화(prehabilitaion)란 이전의 손상을 받은 운동선수에게 스포츠 동작을 하기 위한 조건화 프로그램(conditioning strategies)로 정의된다."
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 187,
+  "stem": "어린 운동선수에서, 근골격계에 발생하는 스포츠 손상 및 변형에 관련된 설명으로 옳은 것은?",
+  "choices": [
+   "외상성 어깨 탈구 후 재발의 위험성은 성인보다 높다.",
+   "어린 운동선수에서 흔한 척추의 변형은 척추 전만증이다.",
+   "Osgood-Schlatter 손상은 성인이 되면서 증상이 악화된다.",
+   "종골 골단염 (Sever’s disease)은 급속한 성장기에 증상이 완화된다.",
+   "Little league elbow는 어린 운동선수의 팔꿈치 관절의 요골축 압박손상이다."
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 188,
+  "stem": "보조기 착용의 목적이 아닌 것은?",
+  "choices": [
+   "기능보조",
+   "근력강화",
+   "통증감소",
+   "복원 X",
+   "변형 예방"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 189,
+  "stem": "다음 보장구의 이름은? (그림 1)",
+  "choices": [
+   "cane",
+   "walker",
+   "axillary crutch",
+   "wheelchair",
+   "Lofstrand crutch"
+  ],
+  "answer": [
+   1
+  ],
+  "images": [
+   "img/rm/p0189_1.jpeg",
+   "img/rm/p0189_2.png"
+  ]
+ },
+ {
+  "no": "189-2",
+  "stem": "다음 보장구의 이름은? (그림 2)",
+  "choices": [
+   "cane",
+   "walker",
+   "axillary crutch",
+   "wheelchair",
+   "Lofstrand crutch"
+  ],
+  "answer": [
+   2
+  ],
+  "images": [
+   "img/rm/p0189_1.jpeg",
+   "img/rm/p0189_2.png"
+  ]
+ },
+ {
+  "no": 190,
+  "stem": "뇌경색으로 인한 우측 편마비 환자가 foot drop이 있어 보행에 어려움이 있다. 환자에게 적절한 보조기는?",
+  "choices": [
+   "ankle foot orthosis",
+   "rocker bottom shoes",
+   "hip knee ankle foot orthosis",
+   "knee brace",
+   "knee ankle foot orthosis"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 191,
+  "stem": "족관절 및 거골하관절의 안정성을 증가시키기 위한 플라스틱 단하지 보조기에 대한 설명으로 틀린 것은?",
+  "choices": [
+   "족관절 부위의 trim line 을 가능한 족관절 내외과 전방으로 제작한다.",
+   "플라스틱관의 두께를 증가시킨다.",
+   "발등 및 하퇴 부위의 strap 너비를 증가시킨다.",
+   "족관절 부분의 내외측부에 탄소섬유보강제를 사용한다.",
+   "장단지 및 족관절 부분에 주름(corrugation)을 만든다."
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 192,
+  "stem": "다음 보조기의 기능은 무엇인가? (그림 AFO)",
+  "choices": [],
+  "answer": [],
+  "answerText": "Contracture 예방, 보행을 도움",
+  "images": [
+   "img/rm/p0192_1.jpeg"
+  ]
+ },
+ {
+  "no": 193,
+  "stem": "상기 보조기에 대한 설명으로 옳은 것은? (그림)",
+  "choices": [
+   "골절 부위 관절을 움직이게 되면 골절치유를 방해하게 되므로 사용해서는 안된다.",
+   "골유합이 완전히 될 때까지 상기 보조기를 사용하는 것이 좋다.",
+   "슬관절을 고정한다면 100% 체중부하감소 효과가 있다.",
+   "원위부 대최골절보다 근위부 대퇴골절인 경우가 더 이상적이다.",
+   "궁둥뼈(ischium) 자체가 체중부하 압력 분산에 가장 중요하다."
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 194,
+  "stem": "Body wighted-supported ambulation training with harness-supported 에 관한 설명 중 맞는 것은?",
+  "choices": [
+   "Downward excursion of the body’s COG(center of gravity)를 증가시킨다.",
+   "Neurogenic claudication 을 호소하는 환자에게 도움이 된다.",
+   "걷거나 뛸 때의 vertical component of the ground reaction force 를 증가시킨다.",
+   "Compressive force on the lumbar spine 을 증가시킨다.",
+   "Cross sectional area of the spinal canal and neural foramina 를 감소시킨다."
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 195,
+  "stem": "기침보조기(mechanical insufflation-exsulfflation)의 적응증으로 옳은 것은?",
+  "choices": [
+   "기흉",
+   "수포성 폐기종",
+   "경수손상 사지 마비",
+   "뇌성 마비",
+   "케네디(Kennedy)씨 병"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 196,
+  "stem": "다음 보조기에 관한 설명 중 맞는 것은? (그림)",
+  "choices": [],
+  "answer": [],
+  "answerText": "14-22, 13-11, 12-2-13, 12-1-30(주관식)  Thumb 을 opposition 에 위치시켜 pinch grasp 를 도와주"
+ },
+ {
+  "no": 197,
+  "stem": "절단 환자의 치료로 맞는 것?",
+  "choices": [
+   "하지 절단 환자는 조기에 목발 보행 시작해야 한다",
+   "부종이 있는 환자에서는 절단면 성숙하게 하기 위해 건드리지 않는다",
+   "부종이 완전히 없어지면 의지 착용",
+   "부피 감소가 완료되고 나면 목발을 처방한다",
+   "양하지를 절단한 경우 의지를 절단 전의 길이로 되도록 맞춘다"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 198,
+  "stem": "절단 환자의 재활에 대한 설명으로 옳은 것은?",
+  "choices": [
+   "삼환계 항우울제의 복용은 환상통(phantom pain)의 발생률을 높인다.",
+   "하퇴 의지 최초 착용 시에는 20 분마다 피부상태를 살펴본다.",
+   "상지 의지 착용의 경우 종일 착용이 가능한 시기는 3 개월 이후이다.",
+   "대퇴 절단 환자에서 슬관절 신전, 고관절 신전 및 내전 구축 방지가 중요하다.",
+   "재활치료는 의지 장착 후에 시행한다."
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 199,
+  "stem": "뇌 손상 환자의 상지 운동으로 사진과 같은 기구를 이용하였다. 이런 형태의 운동은 어느 항목에 속하는지 고르시오.",
+  "choices": [],
+  "answer": [],
+  "answerText": "사진X"
+ },
+ {
+  "no": 200,
+  "stem": "다음 보조기에 관한 설명 중 맞는 것은?",
+  "choices": [],
+  "answer": [],
+  "answerText": "사진X"
+ }
+]

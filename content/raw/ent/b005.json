@@ -1,0 +1,956 @@
+[
+ {
+  "no": 201,
+  "section": "수면무호흡증",
+  "tag": "2학년 재시 13-32",
+  "question": [
+   "다음은 코골이와 폐쇄성 수면 무호흡증에 관련된 내용이다. 이 중 틀린 내용은 무엇인가?",
+   "① 무호흡(apnea)는 10초 동안 호흡이 없는 것으로 정의된다",
+   "② 수면무호흡증은 수술적 치료로 대부분의 경우 호전된다",
+   "③ 저호흡(hypopnea)은 10초 동안 호흡이 30% 이상 감소되면서 산소포화도가 4% 이상 감소되는 것으로 정의된다",
+   "④ 수면무호흡증은 무호흡과 저호흡이 한 시간에 5회 이상 나타나면 진단이 가능하다",
+   "⑤ 수면무호흡증의 치료에 있어 체중감소, 적절한 운동, 식이요법, 금연, 금주 등의 생활습관 개선이 중요하다",
+   "① 무호흡은 구강과 비강 통한 호흡기류가 10초 이상 정지하는 것을 말한다.",
+   "② 수술 방법에 따라 조금씩 다르지만 성공률은 대략 50% 내외이다.",
+   "③ 저호흡은 10초 동안 호흡량이 Tidal volume의 30% 이상 감소하고 산소포화도가 4% 이상 저하된 것을 말한다.",
+   "④ 한시간 동안 발생한 무호흡과 저호흡 횟수를 더한 것을 AHI(무호흡-저호흡 지수, Apnea-Hypopnea index)라 하는데, 이것이 5 이상이면 수면무호흡증으로 진단이 가능하다.",
+   "⑤ 맞다."
+  ],
+  "answer": [
+   "답: ②"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 202,
+  "section": "비골골절",
+  "tag": "4학년 26-05, 25-03, 23-03, 22-03, 19-03, 17-16, 14-04, 13-08 ┃ 3학년 25-03, 23-03, 22-03, 21-03, 20-27, 19-07, 17-23, 16-03, 15-14 ┃ 2학년 19-21, 재시 14-13, 13-02, 12-2-01, 12-1-70",
+  "question": [
+   "비골골절에 관한 기술 중 옳은 것은?",
+   "주로 비골의 상부에서 일어난다.",
+   "비관혈적 정복시 성인의 경우 종창이 감소한 2주 이후에 시행한다.",
+   "단순 x ray 촬영만으로도 확진 가능하다.",
+   "비중격 탈골, 안구나 누액계 손상 유무도 관찰해야 한다.",
+   "개방성 골절이 80% 이상을 차지한다.",
+   "[해설자-20홍다운]",
+   "1 주로 비골의 중하부에서 일어납니다(nasal bridge의 thin bone)",
+   "2 골절선 내에 섬유성 결합조직이 생기기 전에 비관혈적 정복을 시행해야 하므로, 성인에서는 5~10일 내에 비관혈적 정복을 시행하는 것이 바람직합니다. 다만, 골절 발생 직후(6시간 내)의 경우 바로 정복할 수도 있습니다.",
+   "3 단순 X-ray 촬영은 신뢰도가 낮습니다. 비골에는 다양한 봉합선들이 있어 이들과 골절선을 감별하기가 어렵고, 단순골절만 있는경우 soft tissue의 부종이 골절선을 가릴 수 있습니다. 따라서 정확한 골절부위와 정도를 알기 위해 CT를 많이 시행합니다.",
+   "4 맞습니다.",
+   "5 비개방성 골절이 더 흔합니다."
+  ],
+  "answer": [
+   "답: ④"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 203,
+  "section": "비골골절",
+  "tag": "2학년 26-47(선지 순서만 바뀜), 25-40, 23-21, 21-21, 16-01",
+  "question": [
+   "비골골절에 관한 기술 중 틑린 것은?",
+   "① 대부분 비골의 중간하부에서 호발한다.",
+   "② 충격이 클 경우 비골은 물론 비중격 또한 탈구되거나 골절될 수 있다.",
+   "③ 촉진시 압통이나 염발음(crepitus)를 느낄 수 있다.",
+   "④ 진단시 Nasal bone view 같은 방사선학적 검사가 가장 중요하다.",
+   "⑤ 비관혈적 정복시 성인의 경우 5-10일 사이에 시행하는 것이 좋다.",
+   "[해설자-20홍다운]",
+   "① 대부분 비골의 중하부에서 발생합니다.",
+   "②, ③ 맞습니다.",
+   "④ 비골골절의 진단에는 병력, 임상소견, 진찰소견이 X-ray 보다 중요한데, 이는 단순 X-ray 촬영의 신뢰도가 낮기 때문입니다.",
+   "⑤ 골절선 내에 섬유성 결합조직이 생기기 전에 비관혈적 정복을 시행해야 하므로, 성인에서는 5~10일 내에 비관혈적 정복을 시행하는 것이 바람직합니다. (참고로 소아는 3~7일 내)",
+   "[21 추가 해설] (선지 번호는 2학년 25-40 기준)",
+   "① Nasal bone fracture 에서 단순 방사선 검사보다 임상적 이학적 검사가 더 정확",
+   "- 다양한 봉합선 등과 골절선의 감별이 어려움",
+   "- 연조직의 부종이 골절선을 차폐할 수 있음",
+   "- 과거의 골절과 최근의 골절을 구분할 수 없음"
+  ],
+  "answer": [
+   "답: ④ / 2학년 26-47 ①"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 204,
+  "section": "코 성형",
+  "tag": "4학년 25-04, 23-04 ┃ 3학년 23-04",
+  "question": [
+   "개방 비성형술 중 피부피판 박리술과정이다. 손상될 수 있는 구조물은?",
+   "1) Lower lateral cartilage",
+   "2) Septal cartilage",
+   "3) Inferior turbinate",
+   "4) Infra orbital nerve",
+   "5) Sphenopalatine artery",
+   "[해설자-20홍다운]",
+   "개방 비성형술에서 피부피판 박리술은 비주(transcolumellar) 절개와 변연 절개 후, 하외측비연골(lower lateral cartilage) 위의 supraperichondrial plane에서 피부–연부조직 피판을 거상하는 과정입니다.",
+   "해당 부위에는 하외측비연골의 medial crura가 위치하므로, 피부피판 박리 과정에서 하외측비연골이 손상될 수 있습니다."
+  ],
+  "answer": [
+   "답 : 1번"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 205,
+  "section": "코 성형",
+  "tag": "4학년 26-04(선지 순서만 바뀜), 25-12, 22-04, 19-04 ┃ 3학년 25-04, 23-04, 22-04, 21-04, 20-28, 18-34",
+  "question": [
+   "외비성형술 중 연골 비배부의 만곡을 교정하기 위해 다음과 같은 술식을 시행하였다. 어떤 술식인가?",
+   "1 Septoplasty",
+   "2 Spreader graft",
+   "3 Caudal extension graft",
+   "4 Columella strut",
+   "5 Cap graft",
+   "[25 해설자-김선진]",
+   "Spreader graft에 대한 설명입니다.",
+   "Spreader graft는 상외측 연골과 비중격 사이의 공간에 긴 막대모양으로 연골 이식물을 삽입해",
+   "1) 비밸브각을 넓혀 코막힘을 개선하고",
+   "2) 비중격의 배부지주 (dorsal strut)를 곧게 펴 비중격 미부나 배부의 만곡을 교정하는 효과를 통해 코막힘을 개선하는 술식입니다."
+  ],
+  "answer": [
+   "답: ② / 4학년 26-04 ③"
+  ],
+  "images_q": [
+   "img/ent/p0205_1.jpg",
+   "img/ent/p0205_2.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 206,
+  "section": "코 성형",
+  "tag": "3학년 17-28, 16-11, 15-09 ┃ 2학년 15-19",
+  "question": [
+   "다음은 코성형에 관련된 대표적인 술식들이다. 이 중 코성형을 주된 목적으로 하는 술식이 아닌 한 가지는?",
+   "① Corrective rhinoplasty",
+   "② Dorsal augmentation",
+   "③ Septoplasty",
+   "④ Hump reduction",
+   "⑤ Tip surgery",
+   "⑥ Columellar strut",
+   "Corrective rhinoplasty: 사비교정을 위해 실시, 즉 휘어진 콧등을 교정하는 것",
+   "Dorsal augmentation: 비배부 이식으로 콧등을 높임",
+   "Septoplasty: 비중격 변형이 있을 때 비강기도와 겉모습의 대칭성을 회복해 코막힘 등의 기능개선과 미용적 개선을 동시에 하는 것.",
+   "Hump reduction: 매부리코를 줄이는 것",
+   "Tip surgery: 비첨 수술(코끝 수술)을 통칭하는 것.",
+   "Columellar strut(비주지주): 비첨의 융기를 조절하기 위해 실시, 즉 코끝 높이는 것",
+   "Septoplasty는 기능적 성형의 목적이 있기에 3번이 가장 적절합니다."
+  ],
+  "answer": [
+   "답: ③"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 207,
+  "section": "코 성형",
+  "tag": "2학년 16-06",
+  "question": [
+   "다음 외비성형술 술식 중 절골술(osteotomy)이 주로 사용되는 조합은?",
+   "① Corrective rhinoplasty / hump nose surgery",
+   "② Tip surgery / hump nose surgery",
+   "③ Alar base resection / corrective rhinoplasty",
+   "④ Augmentation rhinoplasty / tip surgery",
+   "⑤ Augmentation rhinoplasty / Alar base resection",
+   "절골술이 주로 사용되는 조합에는 corrective rhinoplasty, hump nose surgery등이 있다."
+  ],
+  "answer": [
+   "답: ①"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 208,
+  "section": "코 성형",
+  "tag": "2학년 11-15",
+  "question": [
+   "코성형술에 관한 맞는 조합은?",
+   "① 휘어진 코(deviated nose)를 교정할 때 내측 및 외측 절골술이 필요하다.",
+   "② 코끝이 콧등보다 약간 낮아야 한다.",
+   "③ 비교정술(Corrective rhinoplasty)시 내, 외측 절골술을 먼저 시행하고 비중격 교정술을 시행한다.",
+   "④ 축비술(reduction rhinoplasty)시 골부를 먼저 제거하고 연골부를 제거한다.",
+   "① 휘어진 코를 교정할 때는 내측절골술을 시행해 넓은 골성 비배나 심각한 비골 피라미드의 비대칭을 교정하고, 외측절골술을 통해 비골 피라미드의 측면 윤곽을 대칭적으로 만든 뒤, 내측절골술을 시행한 것을 외측절골술과 연결시킨다.",
+   "② 코끝이 콧등보다 살짝 높아야 한다.",
+   "③, ④ 뼈를 자르는 절골술은 코성형 중에서도 가장 침습적 술식이므로, 가능하면 수술 마지막에 시행하는 것이 수술에 의한 부종을 줄일 수 있는 방법이다."
+  ],
+  "answer": [
+   "답: ①"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 209,
+  "section": "비강내 이물",
+  "tag": "3학년 19-19",
+  "question": [
+   "4세 남아가 좌측 콧물을 주소로 내원하였다. PNS view를 시행하니 다음과 같은 소견이 보였을 때 이와 관련된 설명으로 적절한 것은?",
+   "주로 성인에서 많이 발견된다.",
+   "즉시 응급으로 전신마취 하 제거해야 한다.",
+   "Foley catheter의 balloon을 이용하여 blind 시아에서 제거하는 것이 가장 효과적이다.",
+   "비중격 천공, 점막 유착등의 합병증은 발생하지 않는다.",
+   "주 증상은 주로 양측성 비루이다.",
+   "사진이 없긴 한데 선지를 보면 비강내 이물같네요. 단추형 건전지가 비강내 이물로 들어간 상황이라고 가정하고 문제를 풀어보면,",
+   "① 주로 유소아 및 정신지체자에서 많이 발견됩니다.",
+   "② 단추형 건전지가 이물인 경우 응급상황으로 간주하여 최대한 빨리 제거해야 합니다. 수시간 내에 제거하지 않으면 접촉면에 괴사가 발생합니다. 또한 협조가 되지 않는 환자의 경우 종종 전신마취가 필요할 수 있다고 교과서에 써있는 것으로 생각해 볼 때 4세 남아, 단추형 건전지라 즉시 응급으로 전신마취 하 제거가 필요하다는 것을 아는지 물어보려고 한 문제 같습니다.",
+   "③ 비강 이물은 보통 Forceps나 갈고리 등을 이용해 제거합니다. 사진이 없어서 잘은 모르겠지만 Blind 시야보다는 시야를 확보한 상태에서 제거하는 것이 적절할 것 같습니다.",
+   "④ 단추형 건전지의 경우 조금만 늦어도 이러한 합병증이 발생하기 때문에 최대한 빨리 제거해야합니다.",
+   "⑤ 양측성이 아니라 일측 비폐색 및 화농성 비루입니다."
+  ],
+  "answer": [
+   "답: ②"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 210,
+  "section": "비강내 이물",
+  "tag": "3학년 17-27",
+  "question": [
+   "5세 남아가 5일 전부터 시작된 오른쪽 코의 냄새나는 누런 콧물로 내원하였다. 통증은 호소하지 않았고, 체온 36.8도, 호흡수 20회, 호흡음은 정상이었다. 진단은?",
+   "급성 비염",
+   "위축성 비염",
+   "비중격만곡",
+   "치성 굴염",
+   "비강 이물",
+   "일측성으로 오른쪽 코에서만 누렇고 냄새나는 콧물이 나오고 발열을 비롯한 다른 전신 증상이 없습니다. 환자의 나이가 5세인 것을 고려해보았을 때, 비강 내에 무언가를 집어넣었을 가능성이 높아 보입니다."
+  ],
+  "answer": [
+   "답: ⑤"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 211,
+  "section": "부비동 종양",
+  "tag": "4학년 26-02(선지 순서만 바뀜), 25-02, 23-02, 22-01, 19-01, 17-15 ┃ 3학년 25-02, 23-02, 22-02, 21-02 ┃ 2학년 25-39, 23-20, 22-21, 21-20, 16-02",
+  "question": [
+   "비강 및 부비동에 발생하는 종양에 관한 설명이다. 옳은 설명을 고르시오.",
+   "반전성 유두종은 주로 비강측벽에서 발생하며 악성으로 전환 가능성이 있다.",
+   "반전성 유두종은 국소 침습 가능성이 거의 없어 치료 시 부분 절제로 충분하다.",
+   "악성종양의 대부분은 편평세포암이며 호발부위는 접형동, 비강, 전두동 순이다.",
+   "비인강 혈관섬유종은 중년 여성에게 호발하며 수술 전 진단을 위하여 외래에서 조직 생검을 통해 확진한다.",
+   "비강 및 부비동에 생기는 악성종양은 부위가 한정되어 완전절제가 용이하여 수술 경과 및 예후가 좋은 편에 속한다.",
+   "[해설자-20홍다운]",
+   "① 반전성 유두종은 10%의 악성전환 가능성이 있다",
+   "② 반전성 유두종은 국소 침습 가능성이 높아 완전절제해야한다.",
+   "③ 악성 종양의 대부분은 편평세포암이 맞지만, 호발 부위는 상악동 (60%), 비강 (20%), 사골동 (15%) 순이다.",
+   "④ 비인강 혈관섬유종은 사춘기 남성에서 호발하며, 조직생검이 아닌 혈관조영술로 확진한다.",
+   "⑤ 비강 및 부비동 종양은 접근이 어려우며, 진행이 빨라 예후는 좋지 않은 편이다.",
+   "[21 추가 해설]",
+   "[비강 및 부비동에 발생하는 종양]",
+   "1) 반전성 유두종 / Inverted papilloma | - 40~60대에 호발, 남자에서 2~3배 높게 발생 / - 주로 일측성으로 비강측벽에서 발생 / - 국소적 침습성 / - 치료 후 재발율이 높으며, 약 10% 전후에서 악성 동반 혹은 악성으로 전환 / - 치료 : 악성동반 가능성(10%) 있어서 완전 절제",
+   "2) 혈관섬유종 / Angiofibroma | - 주로 사춘기 남자에게 호발 / - 증상 : 반복적 비출혈, 일측성 코막힘 등 / - 진단 : 자세한 병력 청취, 비내시경 소견, 방사선 검사(CT, MRI), 술전 혈관조영술로 영양혈관 확인 (조직 생검은 X)",
+   "3) 악성종양 | - 비강과 부비동 악성 종양은 전체 악성 종양의 약 1% 정도이며, 70% 이상이 상피조직에서 발생하며 편평세포암이 대부분 차지 / - 상악동(60%), 비강(20%), 사골동(15%), 접형동과 전두동 또는 비전정(5%) / - 45세 이상에서 주로 발생하고 남성에 2배 정도 많다 / - 비강 및 부비동에 생기는 악성종양은 예후가 좋지 않아 생존률이 낮다"
+  ],
+  "answer": [
+   "답: ① / 4학년 26-02 ④"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 212,
+  "section": "부비동 종양",
+  "tag": "2학년 26-46",
+  "question": [
+   "비강 및 부비동에 발생하는 종양에 관한 설명이다. 옳은 설명을 고르시오.",
+   "① 반전성 유두종은 국소 침습 가능성이 있어 치료 시 완전 절제한다.",
+   "② 반전성 유두종은 주로 비강 측벽에서 발생하며 악성으로 전환 되지는 않는다.",
+   "③ 악성 종양의 대부분은 편평세포암이며 호발 부위는 접형동, 비강, 상악동 순이다.",
+   "④ 비인강 혈관섬유종은 여자에게 호발하며 수술 전 진단을 위하여 외래에서 조직 생검을 하여야 한다.",
+   "⑤ 비강 및 부비동에 생기는 악성 종양은 부위가 한정되어 완전 절제가 용이하여 수술 결과 및 예후가 좋은 편이다.",
+   "① 반전성 유두종은 국소 침습 가능성이 높아 완전절제해야한다.",
+   "② 반전성 유두종은 10%의 악성전환 가능성이 있다",
+   "③ 악성 종양의 대부분은 편평세포암이 맞지만, 호발 부위는 상악동 (60%), 비강 (20%), 사골동 (15%) 순이다.",
+   "④ 비인강 혈관섬유종은 사춘기 남성에서 호발하며, 조직생검이 아닌 혈관조영술로 확진한다.",
+   "⑤ 비강 및 부비동 종양은 접근이 어려우며, 진행이 빨라 예후는 좋지 않은 편이다."
+  ],
+  "answer": [
+   "답: ①"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 213,
+  "section": "부비동 내시경 수술",
+  "tag": "4학년 11-10",
+  "question": [
+   "다음 CT와 같은 소견을 보이는 환자에게 부비동 내시경 수술을 시행할 경우 가장 주의하여야 할 합병증은 무엇인가?",
+   "① 뇌척수액 비루",
+   "② 안구 손상",
+   "③ 유착",
+   "④ 비루관 손상",
+   "⑤ 감염",
+   "왼쪽 안구 안와의 내측벽(lamina papyracea)에 결손이 있는 것을 볼 수 있습니다. 안구손상을 가장 주의해야할 것입니다."
+  ],
+  "answer": [
+   "답: ②"
+  ],
+  "images_q": [
+   "img/ent/p0213_1.jpg"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 214,
+  "section": "부비동 내시경 수술",
+  "tag": "3학년 13-13, 재시 12-10",
+  "question": [
+   "부비동 내시경 수술 시 제일 먼저 제거되는 조직은?",
+   "① Uncinate process",
+   "② Inferior turbinate",
+   "③ Middle turbinate",
+   "④ Ethmoid bulla",
+   "⑤ Superior turbinate",
+   "Uncinate process 🡪 Ethmoid bulla 🡪 middle turbinate 🡪 Superior turbinate"
+  ],
+  "answer": [
+   "답: ①"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 215,
+  "section": "기타",
+  "tag": "2학년 26-48, 25-41, 23-22, 22-22. 21-22",
+  "question": [
+   "71세 남자환자가 1일 전부터 시작된 코 입구의 부종과 통증을 주소로 내원하였다. 이학적 검사는 사진과 같다. 이 환자의 질환에 대한 설명으로 틀린 것은?",
+   "원인은 외상이며, 콧털 제거가 흔한 원인이다.",
+   "주된 원인균은 S.aureus이다.",
+   "화농성 농양이 형성되면 절개 배농한다.",
+   "항생제 치료에도 경과가 잘 호전되지 않는 경우가 많다.",
+   "병변이 dangerous triangle에 위치하므로 드물게 cavernous thrombophlebitis로 발전할 수 있다.",
+   "[해설자-20홍다운]",
+   "코에 생긴 모낭염입니다.",
+   "① 코 만지거나 후비거나 풀거나 코털 뽑거나 하는 행동이 감염의 원인이 될 수 있습니다.",
+   "② 맞습니다.",
+   "③ 화농이 심하거나 종기로 진행하면 항생제+적절한 시기에 농포의 절개배농이 필요합니다.",
+   "④ 심하지 않은 경우엔 국소 항생제 연고 도포로 치료되고, 경구항생제는 대개 불필요합니다.",
+   "⑤ Dangerous triangle은 양측 입 끝이랑 미간 안쪽입니다. 이 부위의 심한 화농이 있으면 안와나 해면정맥동으로 파급될 수 있습니다",
+   "[21 추가 해설]",
+   "코 종기 짜야 사진입니다. 코 입구에 국소적인 화농성 병변과 뚜렷한 발적 및 부종이 보이고, 통증도 동반되어 있습니다.",
+   "[코 종기(nasal furuncle)]",
+   "정의 | 외비, 비전정, 인중 등에서 모낭 및 주위 진피 조직에 발생하는 급성 화농성 염증성 결절",
+   "원인 | - 주로 S. aureus / - 코 쓰다듬기, 후비기, 풀기, 코털 뽑기 등의 코 자주 만지기",
+   "증상 | 발적, 통증, 압통, 화농성 분비물과 가피, 부종, cellulitis, 발열, 오한 / → 농포 터진 후 증상 급격히 감소",
+   "치료 | - 심하지 않을 시 : 소독, mupirocin, fusidate 등의 국소 항생제 연고 / - 화농 심할 시 (abscess) : S. aureus에 대한 항생제, 적절한 시기의 I&D, 발열 시 culture",
+   "기출 선지 | - 조기에 S. aureus 커버하는 국소적 및 전신적 항생제로 잘 커버되어 경과 잘 호전됨 / - 병변이 dangerous triangle에 위치하므로 드물게 cavernous thrombophlebitis로 발전할 수 있음"
+  ],
+  "answer": [
+   "답: ④"
+  ],
+  "images_q": [
+   "img/ent/p0215_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 216,
+  "section": "기타",
+  "tag": "4학년 26-06, 25-06, 23-06, 22-06, 3학년 25-06, 23-06, 22-06, 21-06, 2학년 17-37",
+  "question": [
+   "56세 남자환자가 2일전부터 발생한 안면부 압통을 동반한 종창으로 내원하였다. 4일 전 벌레에 물린 이후 상처 부위를 자주 만졌다고 하며, x-ray(PNS waters)에서 부비동에 염증 소견은 없었고, 최근 치과적 문제도 없었다 한다. 의심되는 원인균으로 가장 가능성이 높은 것은?",
+   "Staphylococcus epidermidis",
+   "Haemophilus influenzae",
+   "Streptococcus pyogenes",
+   "Pseudomonas aeruginosa",
+   "Moraxella catarrhalis",
+   "[해설자-20홍다운]"
+  ],
+  "answer": [
+   "해설 : 부비동에 염증 소견이 없고, 치과적 문제도 없으며, 4일 전 벌레에 물린 이후 상처 부위를 자주 만지고 안면부 압통을 동반한 종창(swelling)을 보아 erysipelas를 의심해볼 수 있습니다. Erysipelas는 streptococcus pyogenes에 의해 일으켜집니다.",
+   "얼굴의 연부조직 감염이 의심됩니다. 단독(Erysipelas)와 연조직염(cellulitis)를 구분해야 하는데, 단독은 진피의 상층부를 침범하며 정상피부와 구별되는 융기된 경계를 나타내고, 연조직염은 진피와 피하조직을 침범하며 병변의 경계구분이 명확하지 않습니다. 단독(Erysipelas)이 연조직염(cellulitis)의 superficial한 형태라고 생각하시면 됩니다.",
+   "아래 그림에서와 같이, 단독 환자군에서 가장 흔한 감염부위는 얼굴(80%)이고, 연조직염 환자군에서 가장 흔한 감염부위는 하지(64.9%)입니다.",
+   "단독(Erysipelas)의 흔한 원인균은 group A β-hemolytic streptococci, 즉 Streptococcus pyogenes 입니다.",
+   "출처 : https://illnessee.com/erysipelas-pictures/  “Erysipelas” 항목에서 같은 사진을 찾았습니다.",
+   "곽이경 외, “단독과 연조직염의 임상적 특성과 원인균에 관한 연구”, Infection&chemotherapy, 2012, https://icjournal.org/DOIx.php?id=10.3947/ic.2012.44.2.45",
+   "+ 2017년 수업자료 (복원 답은 1번으로 되어있어 첨부합니다)",
+   "답: 3번"
+  ],
+  "images_q": [
+   "img/ent/p0216_1.png"
+  ],
+  "images_a": [
+   "img/ent/p0216_2.jpg",
+   "img/ent/p0216_3.jpg",
+   "img/ent/p0216_4.png"
+  ]
+ },
+ {
+  "no": 217,
+  "section": "기타",
+  "tag": "2학년 15-16",
+  "question": [
+   "다음은 외비와 비강의 질환들이다. 이 중 외비가 아닌 비강에 주로 생기는 질환인 것은?",
+   "Erysipelas",
+   "Rhinophyma",
+   "Lupus vulgaris",
+   "Rosacea",
+   "Lobular capillary hemangioma"
+  ],
+  "answer": [
+   "해설 :",
+   "Erysipelas : 피부 감염병의 한 종류로 진피의 상층부를 침범하는 연부조직 감염",
+   "Rhinophyma (주사비) : 주사피부염이 코에 나타난 것",
+   "Lupus vulgaris : 피부 결핵의 대표적인 것",
+   "Rosacea 얼굴의 중앙부위를 침범하는 만성 충혈성 질환으로 주로 코와 뺨등에 발생",
+   "Lobular capillary hemangioma : 소엽성 모세혈관성 혈관종으로 주로 코에서 비중격 점막, 비갑개 측면에 생김",
+   "답 : 5"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 218,
+  "section": "기타",
+  "tag": "3학년 15-01",
+  "question": [
+   "다음 중 코의 기능이 아닌 것은?",
+   "① 호흡기능(respiratory function)",
+   "② 발성기능(phonatory function)",
+   "③ 후각기능(olfactory function)",
+   "④ 공명기능(voice resonance)",
+   "⑤ 모두맞다"
+  ],
+  "answer": [
+   "풀이) 1,3은 당연하고 2와 4의 문제가 됩니다. 작년 강의록에 비강 및 부비동은 공명에는 관여하나 발성에는 직접 관여하지 않는다고 나와있습니다.",
+   "답) 2",
+   "구인두"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ent/p0218_1.png"
+  ]
+ },
+ {
+  "no": 219,
+  "section": "두경부 구조와 기능",
+  "tag": "3학년 25-29, 23-29, 22-29, 21-29",
+  "question": [
+   "다음중 구강암에 속하지 않는 것은?",
+   "① 볼점막암 (buccal mucosa cancer)",
+   "② 후구치삼각암 (retromolar trigone cancer)",
+   "③ 구강설암 (oral tongue cancer)",
+   "④ 연구개암 (soft palate cancer)",
+   "⑤ 구강저암 (floor of mouth cancer)",
+   "Oral cavity의 경계: cutaneous vermilion junction of lip, junction of hard&soft palate, line of the circumvallate papillae",
+   "노란색으로 표시한 곳 보다 바깥쪽이 Oral cavity입니다.",
+   "Soft palate는 안쪽이므로 구강 내 구조물이 아닙니다."
+  ],
+  "answer": [
+   "답: 4번"
+  ],
+  "images_q": [
+   "img/ent/p0219_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 220,
+  "section": "두경부 구조와 기능",
+  "tag": "4학년 14-18",
+  "question": [
+   "다음 중 구강(oral cavity)의 구조물이 아닌 것은?",
+   "① Mobile tongue",
+   "② Alveolar ridge",
+   "③ Uvula",
+   "④ Retromolar trigone",
+   "⑤ Hard palate",
+   "Oral cavity의 경계: cutaneous vermilion junction of lip, junction of hard&soft palate, line of the circumvallate papillae",
+   "노란색으로 표시한 곳 보다 바깥쪽이 Oral cavity입니다.",
+   "Uvula는 안쪽이므로 구강 내 구조물이 아닙니다."
+  ],
+  "answer": [
+   "답: ③"
+  ],
+  "images_q": [
+   "img/ent/p0220_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 221,
+  "section": "두경부 구조와 기능",
+  "tag": "4학년 14-23, 13-13 │ 2학년 재시 14-9",
+  "question": [
+   "인두근육(pharyngeal muscles)중 인두거근(levator pharyngeus muscle)에 해당하는 근육이 아닌 것은?",
+   "① 경돌인두근 (stylopharyngeous m.)",
+   "② 이관인두근 (salphingopharyngeous m.)",
+   "③ 구개인두근 (palatopharyngeous m.)",
+   "④ 상인두수축근 (sup. pharyngeal constrictor m.)",
+   "⑤ 이설근 (genioglossus m.)",
+   "각 muscle의 function",
+   "① 경돌인두근 (stylopharyngeous m.): Elevates pharynx and larynx",
+   "② 이관인두근 (salphingopharyngeous m.): Elevates pharynx, opens auditory tube during swallowing",
+   "③ 구개인두근 (palatopharyngeous m.): Palatopharyngeus muscle assists deglutition as it shortens the pharynx by elevating it superiorly, anteriorly and medially",
+   "위 세 근육이 pharynx를 elevate하는 pharynx의 inner longitudinal layer muscles입니다.",
+   "④ 상인두수축근 (sup. pharyngeal constrictor m.)",
+   "4는 pharynx의 outer circular layer의 muscle 중 하나로 pharynx를 수축시켜 음식물의 삼킴을 돕는다고 합니다. Pharnx를 horizontal 한 평면에서 수축시키는 것인데, 올리는 방향으로도 작용하는 지는 모르겠습니다.",
+   "⑤ 이설근 (genioglossus m.)",
+   "Pharnx를 elevate한다는 근거는 찾지 못했습니다."
+  ],
+  "answer": [
+   "답: ④, ⑤"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 222,
+  "section": "두경부 구조와 기능",
+  "tag": "4학년 25-25, 23-25, 22-25, 2학년 25-54, 23-36, 22-36, 21-36, 17-02, 16-22",
+  "question": [
+   "Oral cavity를 구분하는 구조물(division)에 속하지 않은 것은?",
+   "구강저 Floor Of Mouth",
+   "협부 점막 Buccal Mucosa",
+   "상하 치조능 Upper Lower Alveolar Ridge",
+   "구후 삼각 Retromolar Trigone",
+   "연구개 Soft Palate",
+   "구개편도 Palatine Tonsil",
+   "[해설자-20홍다운]",
+   "Oral cavity를 구분하는 구조물",
+   ": lips, buccal mucosa, upper&lower alveolar ridge, retromolar trigone, hard palate, anterior 2/3 of tongue, floor of mouth",
+   "(soft palate, palatine tonsil은 oropharynx에 포함됩니다)",
+   "[21 추가 해설]",
+   "- Hard palate: oral cavity에 해당",
+   "- Soft palate: oropharynx에 해당"
+  ],
+  "answer": [
+   "답: ⑤, ⑥"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 223,
+  "section": "두경부 구조와 기능",
+  "tag": "4학년 26-25",
+  "question": [
+   "Oral cavity 를 구분하는 구조물(division)에 속하지 않은 것은?",
+   "① 구강저 Floor Of Mouth",
+   "② 협부 점막 Buccal Mucosa",
+   "③ 상하 치조능 Upper Lower Alveolar Ridge",
+   "④ 연구개 Soft Palate",
+   "⑤ 구후 삼각 Retromolar Trigone",
+   "[21학번]",
+   "구강(oral cavity)의 구분: 입술, 협부 점막, 상하 치조능, 구강저, 경구개, 혀 앞 2/3(가동부), 구후삼각",
+   "연구개, 구개편도, 혀 뒤 1/3(설근부)는 구인두(oropharynx)에 속한다."
+  ],
+  "answer": [
+   "답: ④"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 224,
+  "section": "두경부 구조와 기능",
+  "tag": "3학년 17-38",
+  "question": [
+   "다음 화살표가 가리키는 구조물은 (  ) 에서 생성된 타액이 구강으로 분비되는 ( )의 개구부(orifice)이다. 빈칸에 알맞은 조합을 고르시오",
+   "parotid gland – Stenson’s duct",
+   "parotid gland – Wharton’s duct",
+   "submandibular gland – Wharton’s duct",
+   "Submandibular gland – Stenson’s duct",
+   "Sublingual gland – Stenson’s duct",
+   "가리키는 구조물은 Wharton's duct의 orifice입니다. Wharton's duct는 Submandibular gland에서 생성된 타액이 구강으로 분비되는 길입니다."
+  ],
+  "answer": [
+   "답: ③"
+  ],
+  "images_q": [
+   "img/ent/p0224_1.jpg"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 225,
+  "section": "두경부 구조와 기능",
+  "tag": "2학년 14-11",
+  "question": [
+   "다음이 가리키는 구조물의 이름과 연관된 구조물의 조합으로 옳은 것은?",
+   "① Stenson’s duct / parotid gland",
+   "② Stenson’s duct / submandibular gland",
+   "③ Wharton’s duct / submandibular gland",
+   "④ Wharton’s duct / sublingual gland",
+   "⑤ Bartholin’s duct / sublingual gland",
+   "가리키는 구조물은 Wharton's duct의 orifice입니다. Wharton's duct는 Submandibular gland에서 생성된 타액이 구강으로 분비되는 길입니다."
+  ],
+  "answer": [
+   "답: ③",
+   "Facial n."
+  ],
+  "images_q": [
+   "img/ent/p0225_1.jpg"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 226,
+  "section": "두경부 구조와 기능",
+  "tag": "4학년 26-28(선지 순서만 바뀜), 25-28, 23-28, 22-28, 19-28 ┃ 3학년 18-03, 15-32",
+  "question": [
+   "다음은 좌측 이하선 중앙으로 이하선 천엽절제 후 수술사진이다. 화살표 구조물의 분지가 아닌 것은?",
+   "Cervical branch",
+   "Marginal mandibular branch",
+   "Temporal branch",
+   "Maxillary branch",
+   "Zygomatic branch",
+   "귀 아래에 있는 Facial n.를 가리키고 있습니다.",
+   "Facial n.의 branch는 위에서부터 Temporal, Zygomatic, Buccal, Marginal mandibular, cervical branch가 있습니다.",
+   "따라서 ①②③⑤는 전부 facial n.의 분지이므로, 답은 ④입니다."
+  ],
+  "answer": [
+   "답: ④ / 4학년 26-28 ②"
+  ],
+  "images_q": [
+   "img/ent/p0226_1.jpg",
+   "img/ent/p0226_2.jpg"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 227,
+  "section": "두경부 구조와 기능",
+  "tag": "4학년 14-16",
+  "question": [
+   "다음은 우측 이하선 절제술 사진이다. 화살표의 구조물의 분지로 맞지 않는 것은?",
+   "① Temporal branch",
+   "② Zygomatic branch",
+   "③ Buccal branch",
+   "④ Marginal mandibular branch",
+   "⑤ Lingual branch",
+   "귀 아래의 Facial n. 입니다.",
+   "Facial n.의 branch에는 Temporal, Zygomatic, Buccal, Marginal mandibular, cervical branch가 있습니다."
+  ],
+  "answer": [
+   "답: ⑤"
+  ],
+  "images_q": [
+   "img/ent/p0227_1.jpg"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 228,
+  "section": "두경부 구조와 기능",
+  "tag": "3학년 25-31, 23-31, 22-31, 21-31, 19-33 ┃ 2학년 19-29",
+  "question": [
+   "다음은 좌측 경부 절제술 중 피판 거상 이후 하악골 주변의 사진이다. 사진의 우측이 환자의 머리쪽이다. 화살표가 가리키는 구조물은?",
+   "Temporal branch of facial nerve",
+   "Zygomatic branch of facial nerve",
+   "Buccal branch of facial nerve",
+   "Marginal branch of facial nerve",
+   "Cervical branch of facial nerve",
+   "선지는 모두 Facial nerve branch의 Extracranial br. 입니다.",
+   "하악골 아랫쪽 가장자리를 따라 주행하는 br. 는 marginal mandibular branch입니다."
+  ],
+  "answer": [
+   "답: ④"
+  ],
+  "images_q": [
+   "img/ent/p0228_1.png",
+   "img/ent/p0228_2.jpg"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 229,
+  "section": "두경부 구조와 기능",
+  "tag": "3학년 13-08 ┃ 2학년 26-60(선지 순서만 바뀜), 25-53, 23-35, 17-10, 13-18, 12-2-11, 11-주4",
+  "question": [
+   "좌측 이하선 천엽 절제술후 사진이다. 화살표가 가리키는 구조물은?",
+   "① 되돌이후두신경",
+   "② 시신경",
+   "③ 삼차신경",
+   "④ 설하신경",
+   "⑤ 안면신경",
+   "[해설자-20홍다운]",
+   "Facial n.를 가리키고 있습니다."
+  ],
+  "answer": [
+   "답: ⑤ / 2학년 26-60 ①"
+  ],
+  "images_q": [
+   "img/ent/p0229_1.jpg"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 230,
+  "section": "두경부 구조와 기능",
+  "tag": "2학년 14-13",
+  "question": [
+   "이하선암 수술 후의 사진이다. 다음 구조물은?",
+   "① Temporal branch of facial nerve",
+   "② Zygomatic branch of facial nerve",
+   "③ Buccal branch of facial nerve",
+   "④ Marginal mandibular branch of facial nerve",
+   "⑤ Cervical branch of facial nerve",
+   "Facial n.의 branch 중 mandible아래쪽 margin을 따라 주행하는 branch는 marginal mandibular branch입니다."
+  ],
+  "answer": [
+   "답: ④",
+   "경부절제술"
+  ],
+  "images_q": [
+   "img/ent/p0230_1.jpg",
+   "img/ent/p0230_2.jpg"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 231,
+  "section": "두경부 구조와 기능",
+  "tag": "4 학년 17-21 ┃ 3학년 19-26, 18-12, 17-31 ┃ 2학년 16-25",
+  "question": [
+   "좌측 경부 절제술 수술사진이다. 상기 구조물에 대한 설명으로 옳은 것은?",
+   "① 손상되면 목소리가 변한다.",
+   "② 손상되면 안면마비가 생긴다.",
+   "③ 손상되면 유미액 유출이 된다.",
+   "④ 손상되면 혀의 움직임에 문제가 생긴다.",
+   "⑤ 손상되면 팔은 움직이지 못한다",
+   "Subclavian v.과 internal jugular v.이 만나는 곳 사이에 희끄무레 하게 subclavian v. 으로 들어가는 thoracic duct를 인디하고 있습니다. 이것이 손상되면 유미액(chyme)이 유출됩니다.",
+   "① recurrent laryngeal n. 손상시",
+   "② facial n. 손상시",
+   "④ hypoglossal n. 손상시"
+  ],
+  "answer": [
+   "답: ③"
+  ],
+  "images_q": [
+   "img/ent/p0231_1.jpg",
+   "img/ent/p0231_2.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 232,
+  "section": "두경부 구조와 기능",
+  "tag": "3학년 25-32, 23-32",
+  "question": [
+   "좌측 경부 절제술 후 사진이다. 화살표 구조물이 손상되었을 때 나타날 수 있는 증상은?",
+   "① 목소리 변화",
+   "② 혀의 움직임 장애",
+   "③ 얼굴 움직임 장애",
+   "④ 호흡 곤란",
+   "⑤ 어깨 운동 장애",
+   "internal jugular v. 옆으로 주행하는게 보이는 n.는 spinal accessory n. 입니다.",
+   "목소리변화 -> Recurrent laryngeal nerve",
+   "고음장애 -> ext. branch of superior laryngeal nerve",
+   "혀의 움직임 장애 -> hypoglossal nerve",
+   "얼굴 움직임 장애 -> facial nerve",
+   "호흡곤란 -> Recurrent laryngeal nerve 양측 손상",
+   "어깨운동장애 -> spinal accessory nerve",
+   "Aspiration -> vagus nerve"
+  ],
+  "answer": [
+   "답: 5"
+  ],
+  "images_q": [
+   "img/ent/p0232_1.png",
+   "img/ent/p0232_2.jpg"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 233,
+  "section": "두경부 구조와 기능",
+  "tag": "3학년 20-01",
+  "question": [
+   "우측 경부 절제술 후 사진이다. 화살표가 가리키는 구조는?",
+   "① 안면신경",
+   "② 되돌이후두신경",
+   "③ 척수부신경",
+   "④ 설하신경",
+   "⑤ 미주신경",
+   "internal jugular v. 옆으로 주행하는게 보이는 n.는 spinal accessory n. 입니다."
+  ],
+  "answer": [
+   "답: ③"
+  ],
+  "images_q": [
+   "img/ent/p0233_1.jpg",
+   "img/ent/p0233_2.jpg"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 234,
+  "section": "두경부 구조와 기능",
+  "tag": "3학년 25-30, 23-30, 22-30, 21-30 (보기만 다름) 20-03, 19-31 ┃ 2학년 19-30, 15-24",
+  "question": [
+   "경부 절제술의 과정이다. 화살표가 가리키는 구조물은?",
+   "① Sternocleidomastoid muscle",
+   "② Trapezius muscle",
+   "③ Platysma muscle",
+   "④ Strap muscle",
+   "⑤ Mylohyoid muscle",
+   "① Platysma muscle",
+   "② Sternocleidomastoid muscle",
+   "③ Digastric muscle",
+   "④ Trapezius muscle",
+   "⑤ Sternothyroid muscle",
+   "목의 가장 바깥쪽 platysma m.을 들고있는 사진입니다."
+  ],
+  "answer": [
+   "답: ③, ①"
+  ],
+  "images_q": [
+   "img/ent/p0234_1.jpg",
+   "img/ent/p0234_2.jpg"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 235,
+  "section": "두경부 구조와 기능",
+  "tag": "3학년 19-25, 17-32 ┃ 2학년 16-24",
+  "question": [
+   "경부 절제술 사진이다. 화살표가 가리키는 구조는?",
+   "① 안면신경",
+   "② 미주신경",
+   "③ 청신경",
+   "④ 되돌이후두신경",
+   "⑤ 설하신경",
+   "턱 아래에서 ext.&int. carotid a.를 지나가는 신경은 hypoglossal n. 입니다."
+  ],
+  "answer": [
+   "답: ⑤"
+  ],
+  "images_q": [
+   "img/ent/p0235_1.jpg",
+   "img/ent/p0235_2.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 236,
+  "section": "두경부 구조와 기능",
+  "tag": "3학년 22-32, 21-32, 19-32 ┃ 2학년 19-28",
+  "question": [
+   "다음은 좌측 경부 절제술을 시행한 이후의 수술 사진이다. 화살표 구조물이 손상되었을 때 나타날 수 있는 증상은?",
+   "목소리 변화",
+   "혀의 움직임 장애",
+   "어깨 운동 장애",
+   "호흡 곤란",
+   "안면 운동 장애",
+   "internal jugular v. 옆으로 주행하는게 보이는 n.는 spinal accessory n. 입니다",
+   "① 목소리 변화",
+   "- 고음장애: Sup. Laryngeal n.",
+   "- 쉰 목소리(애성): Recurrent laryngeal n.",
+   "② 혀의 움직임 장애: Hypoglossal n.",
+   "③ 어깨운동장애: Spinal accessory n.",
+   "④ 호흡곤란: recurrent laryngeal n. (bilateral)",
+   "⑤ 안면운동장애: facial n."
+  ],
+  "answer": [
+   "답: ③"
+  ],
+  "images_q": [
+   "img/ent/p0236_1.png",
+   "img/ent/p0236_2.jpg"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 237,
+  "section": "두경부 구조와 기능",
+  "tag": "2학년 17-06",
+  "question": [
+   "다음 구조물이 지배하는 구조와 손상되었을 때 일어나는 증상의 조합으로 옳은 것은?",
+   "미주 신경(CN X) – 애성(hoarseness)",
+   "척수부신경(CN XI) – 어깨 운동 장애",
+   "설하신경(CN XII) – 혀의 감각 저하",
+   "설하신경(CN XII) – 애성(hoarseness)",
+   "척수부신경(CN XI) – 사경(Torticollis)",
+   "① 미주신경이 손상되면 aspiration이 일어납니다. recurrent laryngeal nerve로 분지하기 전 레벨이 손상되면 애성 또한 일어날 수는 있으나, 더 밑의 레벨에서 손상된 경우엔 일어나지 않습니다.",
+   "② 척수부신경(spinal accessory n.)가 손상되면 trapezius m.의 기능에 문제가 생겨 shoulder drop, winged scapula 등 어깨 운동 장애가 생깁니다.",
+   "③, ④ 설하신경(hypoglossal n.)이 손상되면 혀의 운동이 저하됩니다. 혀의 감각을 담당하는 것은 lingual n. 입니다.",
+   "⑤ 척수부신경이 손상되면 어깨운동장애가 나타납니다. 사경은 Trochlear n. (CN Ⅳ) 손상 시 보상성 두부경사로 나타납니다."
+  ],
+  "answer": [
+   "답: ②"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 238,
+  "section": "두경부 구조와 기능",
+  "tag": "2학년 15-03",
+  "question": [
+   "다음 사진에서 화살표가 가르키는 구조물은?",
+   "① Common carotid artery",
+   "② Trachea",
+   "③ External jugular vein",
+   "④ Internal jugular vein",
+   "⑤ Facial vein",
+   "SCM을 젖히고 carotid a. 옆에 보이는 정맥은 int. jugular v. 입니다."
+  ],
+  "answer": [
+   "답: ④"
+  ],
+  "images_q": [
+   "img/ent/p0238_1.png",
+   "img/ent/p0238_2.jpg"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 239,
+  "section": "두경부 구조와 기능",
+  "tag": "2학년 15-22",
+  "question": [
+   "다음 사진에서 화살표가 가르키는 근육과 신경으로 맞는 것은?",
+   "① Sternocleidomastoid muscle, Vagus nerve",
+   "② Sternocleidomastoid muscle, Spinal accessory nerve",
+   "③ Sternocleidomastoid muscle, Facial nerve",
+   "④ Digastric muscle, Spinal accessory nerve",
+   "⑤ Digastric muscle, Vagus nerve",
+   "SCM을 옆으로 당기고 internal jugular v. 옆으로 주행하는 게 보이는 n.는 spinal accessory n. 입니다."
+  ],
+  "answer": [
+   "답: ②"
+  ],
+  "images_q": [
+   "img/ent/p0239_1.jpg",
+   "img/ent/p0239_2.jpg"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 240,
+  "section": "두경부 구조와 기능",
+  "tag": "2학년 12-1-53",
+  "question": [
+   "40세 남자가 화살표부위에 관통상을 입었다. 나타날 수 있는 증상은?",
+   "① 혀 운동장애",
+   "② 맛의 변화",
+   "③ 청력감소",
+   "④ 안면마비",
+   "⑤ 흡인",
+   "Carotid a.와 Jugular v. 사이의 vagus n.를 인디하고 있습니다.",
+   "Vagus n. 손상시 흡인(aspiration)이 일어날 수 있습니다."
+  ],
+  "answer": [
+   "답: ⑤"
+  ],
+  "images_q": [
+   "img/ent/p0240_1.jpg"
+  ],
+  "images_a": []
+ }
+]

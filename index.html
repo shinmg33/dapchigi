@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f6fed">
+  <meta name="description" content="기출문제 9,178개를 연도별로 골라 풀고, 과목을 저장해 오프라인으로 학습하세요.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="답치기">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>답치기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="topbar-row subject-row">
+      <h1>답치기</h1>
+      <div class="subject-tabs" id="subjectTabs" role="tablist" aria-label="과목 선택"></div>
+      <select id="subject" aria-label="과목"></select>
+      <span class="active-subj-pill" id="activeSubjPill"></span>
+      <div class="stats" id="stats"></div>
+      <button id="toggleBar" type="button" class="ghost toggle-bar-btn" aria-expanded="true">▲ 접기</button>
+    </div>
+    <div class="topbar-row">
+      <select id="section" aria-label="단원"></select>
+      <select id="year" aria-label="연도"></select>
+      <select id="yearMode" aria-label="연도 선택 방식" aria-describedby="yearHint">
+        <option value="since">선택 연도 이후 (포함)</option>
+        <option value="exact">선택 연도만</option>
+      </select>
+      <select id="grade" aria-label="학년"></select>
+      <select id="sort" aria-label="정렬">
+        <option value="default">단원 순</option>
+        <option value="qnum">시험 번호 순</option>
+      </select>
+      <div class="segmented" id="view" role="group" aria-label="보기 방식">
+        <button data-view="list">전체 보기</button>
+        <button data-view="single">한 문제씩</button>
+      </div>
+    </div>
+    <div class="topbar-row year-hint" id="yearHint" aria-live="polite"></div>
+    <div class="topbar-row controls">
+      <div class="filters" id="filters">
+        <button data-filter="all" class="active">전체</button>
+        <button data-filter="A">최근 3개년</button>
+        <button data-filter="flag">⚠️ 재검토</button>
+        <button data-filter="unsolved">안 푼 문제</button>
+        <button data-filter="wrong">틀린 문제</button>
+      </div>
+      <input id="search" type="search" placeholder="검색 (질환명, 출처, 선지…)">
+      <label class="toggle"><input type="checkbox" id="reveal"> 답 바로 보기</label>
+      <div class="tool-group" id="hlTools" role="group" aria-label="형광펜 도구">
+        <button type="button" id="hlPen" data-tool="pen" title="텍스트를 드래그해 형광펜 칠하기 (애플펜슬/S펜 지원)">🖍️ 형광펜</button>
+        <button type="button" id="hlColor" class="hl-color" data-color="yellow" title="형광펜 색상 변경 (노랑/초록/분홍)" aria-label="형광펜 색상"></button>
+        <button type="button" id="hlEraser" data-tool="eraser" title="형광펜을 클릭해 지우기">🧹 지우개</button>
+      </div>
+      <button type="button" id="openCanvas" class="canvas-open-btn" title="과목별 암기법 메모 · 사진 붙여넣기">🎨 암기 캔버스</button>
+      <button type="button" id="toggleChat" class="chat-toggle-btn" title="오른쪽 제미나이 AI 튜터 열기/닫기">✨ AI 튜터</button>
+      <button id="reset" class="danger">초기화</button>
+    </div>
+  </header>
+
+  <div class="app-tools" aria-label="설치와 다운로드">
+    <button type="button" id="installApp">앱 설치</button>
+    <button type="button" id="openOffline">과목 다운로드</button>
+    <button type="button" id="applyUpdate" hidden>업데이트 적용</button>
+    <span id="connectionStatus" role="status"></span>
+  </div>
+
+  <section class="cloud-bar" aria-label="기기 간 진도 동기화">
+    <div><strong id="cloudAccount">Google 계정으로 기기 간 진도 연결</strong><small id="syncStatus" role="status">이 기기에 저장 중</small></div>
+    <button type="button" id="cloudLogin">Google로 로그인</button>
+    <button type="button" id="syncNow">지금 동기화</button>
+    <button type="button" id="cloudLogout" hidden>로그아웃</button>
+    <details class="quick-start"><summary>처음 사용하시나요?</summary><p>① 바로 문제를 풀어보세요. ② 같은 Google 계정으로 로그인하면 다른 기기에서도 진도를 이어볼 수 있습니다. ③ 휴대폰에서는 앱 설치 후 필요한 과목을 다운로드하세요.</p><p>풀이 기록·메모·AI 메모·형광펜이 내 계정에 저장됩니다. 암기 캔버스와 AI API 키는 이 기기에만 남습니다. 로그아웃해도 이 기기의 기록은 유지됩니다.</p><p>기존 PC 파일에서 공부했다면 그 파일을 열어 <b>기록 내보내기</b>를 누른 뒤, 이 실행 주소에서 <b>기록 가져오기</b>를 누르세요.</p><button type="button" id="exportStudy">기록 내보내기</button> <button type="button" id="importStudy">기록 가져오기</button><input type="file" id="studyFile" accept="application/json,.json" hidden></details>
+  </section>
+
+  <dialog id="installDialog" class="download-dialog" aria-labelledby="installTitle">
+    <h2 id="installTitle">휴대폰에 답치기 설치</h2>
+    <p><b>Android</b>: Chrome 메뉴에서 <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 선택하세요.</p>
+    <p><b>iPhone / iPad</b>: Safari의 공유 메뉴에서 <b>홈 화면에 추가</b>를 선택하세요.</p>
+    <p>설치 후 앱을 열고 <b>과목 다운로드</b>를 완료하면 인터넷 없이도 해당 과목의 문제·사진·해설을 볼 수 있습니다.</p>
+    <p id="localInstallHint" hidden>파일을 직접 열었다면 <a href="https://shinmg33.github.io/dapchigi/">모바일 실행 주소</a>에서 설치하세요.</p>
+    <form method="dialog"><button>닫기</button></form>
+  </dialog>
+
+  <dialog id="offlineDialog" class="download-dialog" aria-labelledby="offlineTitle">
+    <h2 id="offlineTitle">과목 다운로드</h2>
+    <p>필요한 과목의 사진과 해설까지 이 기기에 저장합니다. 저장이 끝날 때까지 앱을 열어 두세요.</p>
+    <label for="offlineSubject">저장할 과목</label>
+    <select id="offlineSubject"></select>
+    <p id="offlineInfo"></p>
+    <progress id="downloadProgress" max="1" value="0" hidden aria-label="다운로드 진행률"></progress>
+    <p id="downloadStatus" role="status" aria-live="polite"></p>
+    <div class="download-actions">
+      <button type="button" id="downloadSubject">이 과목 저장</button>
+      <button type="button" id="cancelDownload" hidden>중단</button>
+      <button type="button" id="closeOffline">닫기</button>
+    </div>
+    <p class="download-note">풀이 기록은 이 브라우저에 저장됩니다. 기기 저장 공간 정리로 내려받은 자료가 삭제되면 다시 저장해 주세요. AI 튜터는 인터넷 연결이 필요합니다.</p>
+  </dialog>
+
+  <nav class="pager" id="pager" hidden>
+    <button id="prev" type="button" aria-label="이전 문제">◀ 이전</button>
+    <div class="pager-pos">
+      <input id="jump" type="number" min="1" aria-label="문제 위치"> / <span id="total"></span>
+    </div>
+    <button id="next" type="button" aria-label="다음 문제">다음 ▶</button>
+  </nav>
+
+  <main id="list"></main>
+  <p id="empty" class="empty" hidden>조건에 맞는 문제가 없습니다.</p>
+  <p class="hint" id="hint" hidden>← → 이전/다음 · 숫자키 1~9 선지 선택 · 0 = ⑩ · Space 해설 열기/닫기</p>
+
+  <div id="canvasModal" class="canvas-modal" hidden role="dialog" aria-modal="true" aria-labelledby="canvasTitle">
+    <div class="canvas-panel">
+      <div class="canvas-head">
+        <h2 id="canvasTitle">🎨 암기 캔버스</h2>
+        <span id="canvasStatus" class="canvas-status"></span>
+        <button type="button" id="closeCanvas" class="ghost">닫기 (Esc)</button>
+      </div>
+      <div class="canvas-toolbar">
+        <label class="canvas-upload-btn">
+          🖼️ 사진 삽입
+          <input type="file" id="canvasImgInput" accept="image/*" multiple hidden>
+        </label>
+        <span class="canvas-tip">글을 쓰는 중 원하는 위치에 <b>Ctrl+V</b> 붙여넣기 또는 사진 드래그&amp;드롭으로 바로 삽입됩니다 (사진 클릭 시 확대)</span>
+      </div>
+      <div class="canvas-body">
+        <div id="canvasEditor" class="canvas-editor" contenteditable="true" data-placeholder="이 과목의 두문자 암기법, 핵심 요약, 감별 포인트를 자유롭게 작성하고 필요한 위치에 사진을 붙여넣으세요…"></div>
+      </div>
+    </div>
+  </div>
+
+  <aside id="chatPane" class="chat-pane" hidden aria-label="제미나이 AI 튜터">
+    <div id="chatResizer" class="chat-resizer" title="드래그하여 창 너비 조절"></div>
+    <div class="chat-head">
+      <strong>✨ Gemini 튜터</strong>
+      <div class="chat-head-btns">
+        <button type="button" id="chatSettingsBtn" class="ghost" title="API 키 및 모델 설정">⚙️</button>
+        <button type="button" id="chatClearBtn" class="ghost" title="대화 내역 지우기">🗑</button>
+        <button type="button" id="chatCloseBtn" class="ghost" title="닫기">✕</button>
+      </div>
+    </div>
+    <div id="chatSettings" class="chat-settings" hidden>
+      <input type="password" id="geminiKey" placeholder="Gemini API Key 입력 (로컬 저장)">
+      <div class="chat-settings-row">
+        <select id="geminiModel" aria-label="Gemini 모델">
+          <option value="gemini-4-neon">gemini-4-neon (빠름 · 고성능)</option>
+          <option value="gemini-4-argon">gemini-4-argon (추론)</option>
+          <option value="gemini-4-carbon">gemini-4-carbon (최상위)</option>
+          <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+        </select>
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">API 키 발급 ↗</a>
+      </div>
+    </div>
+    <div class="chat-context">
+      <label class="toggle"><input type="checkbox" id="chatIncludeQ" checked> 현재 문제 포함</label>
+      <span id="chatCtxLabel" class="chat-ctx-label"></span>
+    </div>
+    <div class="chat-quick" id="chatQuick">
+      <button type="button" data-q="이 문제의 핵심 개념과 정답 근거를 간결하게 정리해줘.">핵심 정리</button>
+      <button type="button" data-q="각 오답 선지가 왜 틀렸는지 하나씩 짚어줘.">오답 분석</button>
+      <button type="button" data-q="이 내용을 오래 기억할 수 있는 두문자나 암기법을 만들어줘.">암기법 추천</button>
+    </div>
+    <div id="chatMessages" class="chat-messages"></div>
+    <div class="chat-input-row">
+      <textarea id="chatInput" rows="2" placeholder="질문을 입력하세요… (Enter 전송, Shift+Enter 줄바꿈)"></textarea>
+      <button type="button" id="chatSend">전송</button>
+    </div>
+  </aside>
+
+  <div id="lightbox" hidden><img alt=""></div>
+
+  <script src="data.js"></script>
+  <script src="filters.js"></script>
+  <script src="vendor/firebase.js"></script>
+  <script src="cloud-config.js"></script>
+  <script src="sync-core.js"></script>
+  <script src="cloud-sync.js"></script>
+  <script src="app.js"></script>
+  <script src="offline-data.js"></script>
+  <script src="pwa.js"></script>
+</body>
+</html>

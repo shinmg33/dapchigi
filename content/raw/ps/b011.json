@@ -1,0 +1,967 @@
+[
+ {
+  "no": 441,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 23-01",
+  "question": [
+   "다음 중 Hyperlipidemia가 동반되어 있을 가능성이 높은 lesion은? (출제 오류였는지 답이 표시되어 있었음)",
+   "1) / 2) / 3) | 4) / 5)"
+  ],
+  "answer": [
+   "답: 2)",
+   "풀이: 두 번째 사진 - 눈꺼풀 주변의 황색판종, Xanthelasma palpebrarum",
+   "Xanthelasma palpebrarum",
+   "눈꺼풀(특히 내측)에 잘 생김",
+   "연한 황색 혹은 황백색의 편평판",
+   "경계 명확, 통증 없음",
+   "특히 LDL 상승, 고콜레스테롤혈증과 관련",
+   "일부는 정상 지질 수치에서도 발생 가능"
+  ],
+  "images_q": [
+   "img/ps/p0441_1.png",
+   "img/ps/p0441_2.png",
+   "img/ps/p0441_3.png",
+   "img/ps/p0441_4.png",
+   "img/ps/p0441_5.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 442,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 23-02",
+  "question": [
+   "Surgical Site Infection을 예방하는 방법으로 옳은 것은?",
+   "1) 수술 전날 제모를 한다",
+   "2) 수술 전 주변 부위 감염을 치료한다",
+   "3) 예방적 항생제는 수술 후 72시간까지 투여한다",
+   "4) 수술 전 회음부 관리는 생리식염수로 시행한다",
+   "5) 수술실 온도는 섭씨 21도 이하로 유지한다"
+  ],
+  "answer": [
+   "답: 2) 수술 전 주변 부위 감염을 치료한다.",
+   "풀이: 수술 부위 감염(SSI) 예방의 가장 중요한 원칙 중 하나는 수술 부위와 인접한 부위의 감염원을 사전에 제거하는 것입니다.",
+   "치유되지 않은 농양, 상처감염, 피부염, 구강·비강·요로 감염 등이 있으면 수술 전 반드시 치료 및 안정화 후 수술 시행해야 합니다.",
+   "감염된 부위가 수술 부위와 인접할 경우, 병원균이 수술 부위로 확산되어 SSI 발생 위험이 급격히 증가합니다.",
+   "오답 해설",
+   "1) 제모는 수술 직전(수술 당일) 시행, 클리퍼(바리깡) 사용. 면도기는 미세상처 유발로 SSI↑",
+   "3) 1회 투여 또는 24시간 이내 중단이 원칙. 72시간 유지 시 내성 증가",
+   "4) 회음부 수술 시 Povidone-iodine 계열 소독제 사용 권장. 생리식염수는 세정용일 뿐 소독 효과 없음",
+   "5) 저체온은 SSI 위험↑ → 21~24°C 유지, 체온 유지 필수"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 443,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 20-15",
+  "question": [
+   "신경 봉합(primary neurorrhaphy)에 대한 설명으로 옳은 것은?",
+   "1 - 수상 직후보다는 자가재생을 기다린 후 봉합여부를 결정하는 것이 이상적이다.",
+   "2 - 신경봉합 부위에 적절한 tension을 유지하여 healing process를 극대화하도록 한다.",
+   "3 - 감각신경과 운동신경을 교차봉합 해도 기능회복이 가능하다",
+   "4 - 단열된 신경의 방향성(orientation)을 확인은 필요치 않다.",
+   "5 - 신경외막(epineurium) 봉합 만으로도 신경재생이 가능하다."
+  ],
+  "answer": [
+   "답 : 5",
+   "수상 직후 신경 봉합을 시행하는 것이 이상적이다. 신경봉합 부위에 긴장(tension)이 존재하면 봉합부위가 미세하게 분리(separation)되고 이 부위에 반흔이 발생하게 된다. 이 반흔은 신경재생의 방해물로 작용하여 신경봉합을 하였음에도 신경이 재생되지 않는다. 감각신경과 운동신경을 교차봉합을 하면 기능회복이 되지 않으므로 감각신경은 감각신경과 운동신경은 운동신경과 봉합하여야 한다. 단열된 신경의 방향성(orientation)",
+   "을 확인하는 방법은 신경절단면을 비교하여 혈관의 위치와 신경다발(fascicle)의크기와 위치를 확인하여 대칭이 되도록 봉합하거나, Sunderland 신경지도를 참고할 수 있다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 444,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 20-28",
+  "question": [
+   "다음 중 ear의 nerve innervation에 대한 설명으로 옳은 것은?",
+   "1) Auriculotemporal nerve는 cervical plexus branch이다.",
+   "2) Great auricular nerve는 trigeminal nerve branch이다.",
+   "3) Lesser occipital nerve 는 ant. Half auricular surgace 를 지배한다.",
+   "4) Concha 부위는 Arnold nerve가 지배한다.",
+   "5) Ear sensory nerve는 peripheral nerve system의 지배로만 이루어진다."
+  ],
+  "answer": [
+   "답 : 4",
+   "1) Auriculotemporal nerve는 CN5의 mandibular branch",
+   "2),3) great auricular nerve와 lesser occipital nerve는 CN2,3의 Cervical plexus에서 branching하고, 이는 Post. Half를 지배한다.",
+   "4) Vagus nerve 의 auditory branch(Arnold’s nerve)는 concha를 (귀 안쪽 tragus)를 지배",
+   "5) ~~로만 이루어진다… 아니죠.",
+   "CNS systeme도 관여를 합니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 445,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 20-23",
+  "question": [
+   "다음 중 노화 시 발생하는 안면부의 변화는?",
+   "1) Facial width의 증가",
+   "2) Alveolar height의 증가",
+   "3) Maxillary height의 증가",
+   "4) Upper lip complex가 얇아짐",
+   "5) Orbital cavity volume의 감소"
+  ],
+  "answer": [
+   "답 : 1",
+   "1 얼굴의 수직길이가 줄어서 상대적으로 늘어납니다.",
+   "2 이빨이 빠지면 Alveolar도 업어집니다.",
+   "3 골흡수 때문에 height가 감소합니다.",
+   "4 쳐져서 오히려 두꺼워질 수 있습니다.",
+   "5 눈 주위에서 뼈가 resorption되므로 cavity는 증가합니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 446,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 20-08",
+  "question": [
+   "다음 중 eyelid anatomy에 대한 설명으로 맞는 것은?",
+   "① eyelid skin은 thin한 특성으로 인하여 반흔, 구축이 흔하지 않다.",
+   "② orbicularis oculi m.은 orbital와 palpebral portion으로 구분된다.",
+   "③ muller m.은 oculomotor nerve의 지배를 받는다.",
+   "④ tarsal plate는 anterior lamella에 속한다.",
+   "⑤ eyelid skin 바깥쪽에는 meibomian gland opening이 있다."
+  ],
+  "answer": [
+   "답 : 2",
+   "① eyelid skin은 thin하기 때문에 구축, 반흔이 잘 일어납니다.",
+   "③ Muller’s muscle(superior tarsal muscle)을 지배하는 신경은 sympathetic nerve fibers입니다. Sympathetic nerve supply에 문제가 생긴 Horner syndrome과 관련된 눈근육이 바로 Muller’s muscle입니다.",
+   "④ tarsal plate는 posterior lamella에 속합니다.",
+   "⑤ meibomian gland opening은 skin보다 안쪽에 위치해 있습니다.",
+   "[안면해부학 및 수술 전 평가]"
+  ],
+  "images_q": [
+   "img/ps/p0446_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 447,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 23-02, 22 -02,  3학년 성형외과학 본시 23-23, 21 - 06",
+  "question": [
+   "다음 그림에서 설명하는 Porion과 Orbitale를 잇는 안면 계측의 가장 기본이 되는 line은? (그림)",
+   "① Frankfort horizontal line",
+   "② Transverse occlusion line",
+   "③ Vertical nasal line",
+   "④ Pitanguy line",
+   "⑤ Pterygoid vertical line"
+  ],
+  "answer": [
+   "답 : ① Frankfort horizontal line",
+   "천안병원 이다운 교수님이 2021, 2022 두경부학 강의때 강조했던 내용입니다. 예시문제와 선지순서까지 같습니다.",
+   "- Po (Porion, 외이도) & Or (Orbitale, Orbital bone에서 가장 아래쪽) 를 쭉 이은 선",
+   "- 얼굴 계측하거나 환자 사진 찍을 때 카메라가 들어가는 빔이 이 line과 최대한 평행하게 찍는 것이 원칙이다.",
+   "- Na (Nasion) : Frontal bone과 Nasal bone이 경계를 이루는 지점. 이마에서 가장 함몰된 부위 / G(Glabella) : 미간",
+   "다른 거 다 필요 없고 Frankfort horizontal line이 뭐다! 만 알면 된다고 하셨습니다!",
+   "참고로 ③ Vertical nasal line 은 이 세상에 없는 것으로, 교수님이 선지 채우려고 넣으셨답니다.."
+  ],
+  "images_q": [
+   "img/ps/p0447_1.png"
+  ],
+  "images_a": [
+   "img/ps/p0447_2.png",
+   "img/ps/p0447_3.png"
+  ]
+ },
+ {
+  "no": 448,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 21 - 26",
+  "question": [
+   "다음 그림은 Cephalometric analysis 중 Skeletal analysis 이다. 점 A에 해당하는 계측점은 무엇인가?",
+   "① Porion",
+   "② Pogonion",
+   "③ Sella",
+   "④ Menton",
+   "⑤ Gnathion"
+  ],
+  "answer": [
+   "답 : ① Porion",
+   "앞서 강조한 Frankfort horizontal line 의 변형 문제! 22 – 2 해설 참고."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 449,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 26-03, 23-03, 22 – 3, 3학년 성형외과학 본시 23-22,  21 – 3",
+  "question": [
+   "다음 중 뼈에서 기시하는 Osteocutaneous retaining ligament인 것은?",
+   "① Zygomatic, Masseteric",
+   "② Orbital, Masseteric",
+   "③ Mandibular, Masseteric",
+   "④ Zygomatic, Mandibular",
+   "⑤ Zygomatic, Temporal"
+  ],
+  "answer": [
+   "답 : ④ Zygomatic, Mandibular",
+   "22, 23년에 출제됐고 1-4 이다운 교수님 퀴즈로도 출제됐던 짤짤야 문제입니다. 앞글자 따서 ‘오지만’으로 외우면 좋은 거 같습니다.",
+   "Retaining ligaments - Direct lig. : Periosteum (Plane 5)을 dermis (Plane 1)까지 쭉 이어줌 (osteocutaneous)",
+   "① Orbital lig.",
+   "② Zygomatic lig.",
+   "③ Mandibular lig.",
+   "→ Bone 과 Skin 을 연결해주는 구조물이다! 세가지는 반드시 아셔야 해요 ★ 이거는 아셔야 해요 ★"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 450,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 23-16",
+  "question": [
+   "다음 중 face retaining ligament true ligament인 것은?",
+   "Zygomatic ligament",
+   "Superior temporal septum",
+   "Orbital retaining ligament",
+   "Tear trough ligament",
+   "Maxillary ligament"
+  ],
+  "answer": [
+   "답: 1, 3",
+   "풀이: 뼈에 단단히 부착되어 있는 굵은 인대(retaining ligament)",
+   "orbital retaining ligament 2) lateral orbital thickening 3) zygomatic ligament 4) masseteric ligament 5) mandibular ligament",
+   "출처: 박은수 교수님, 1-5 안면거상술 (2025 본과 2학년 섭노)"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0450_1.png",
+   "img/ps/p0450_2.png"
+  ]
+ },
+ {
+  "no": 451,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 23-03, 22 - 03",
+  "question": [
+   "정상교합은 maxilla의 () mesio buccal cusp이 mandible의 () mesio buccal groove에 맞닿아 있는 것이다. ()에 들어갈 것은?",
+   "1) Incisor",
+   "2) Canine",
+   "3) First premolar",
+   "4) First molar",
+   "5) Third molar"
+  ],
+  "answer": [
+   "답 : 4) First molar (2번으로 복원 되어 있지만 잘못 된듯)",
+   "천안병원 이다운 교수님이 2021, 2022 두경부학 강의때 강조했던 내용입니다. First molar를 기준으로 합니다.",
+   "1) Class I (Neutro-occlusion) : 정상. 1st molar가 잘 맞고 불편감이 없는 상태.",
+   "2) Class II (Disto-occlusion) : 위턱(Maxilla)이 아래턱(Mandible)에 비해 앞으로 나온 상태. 위쪽 1st molar가 앞으로 밀리면서 교합이 어긋남. (무턱)",
+   "3) Class III (Mesio-occlusion) : 아래턱이 위턱에 미해 앞으로 나온 상태. 아래쪽 1st molar가 앞으로 밀리면서 교합이 어긋남(주걱턱).",
+   "[악안면골 성형술]"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0451_1.png"
+  ]
+ },
+ {
+  "no": 452,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 22 – 16",
+  "question": [
+   "하악골 구조 중에서 측두근 (temporalis muscle)이 주로 위치하게 되는 구조물은?",
+   "① 관절돌기 ② 근육돌기 ③ 하악지 ④ 하악각 ⑤ 하악몸통"
+  ],
+  "answer": [
+   "답 : ② 근육돌기",
+   "풀이:",
+   "관절돌기(condyle) – Lat./Med. Pterygoid m. 부착점, 가장 많은 하악골 골절 부위",
+   "하악지(ramus) – Angle과 head 사이.",
+   "Mandibular foramen 🡪 Inf. Alveolar v., a., n. 위치",
+   "근육돌기(coronoid process) – Temporalis m. 부착점",
+   "그 외 : 하악각(mandibular angle), 하악몸통(body) 결합곁부(parasymphysis) 접합부(symphysis), 치조돌기(alveolar process), 하악공(mandibular foramen), 턱끝융기(mental protuberance). 턱끝구멍(mental foramen)"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0452_1.png"
+  ]
+ },
+ {
+  "no": 453,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 23-18, 22 – 18",
+  "question": [
+   "Class III malocclusion을 가진 환자에게 필요한 수술은?",
+   "① 턱끝 전진술",
+   "② 하악각 성형술",
+   "③ 하악골 신연골성형술",
+   "④ 하악지 시상분할절골술",
+   "⑤ 관골 증대술",
+   "2학년 두경부학 26-15",
+   "Class III malocclusion을 가진 환자에게 필요한 수술은?",
+   "① 비익기저부 증대술",
+   "② 관골 축소술",
+   "③ 하악전신술",
+   "④ 하악후퇴술",
+   "⑤ 관골 증대술"
+  ],
+  "answer": [
+   "답 : 4)  하악지 시상분할절골술  / 4) 하악후퇴술",
+   "1) Class I (Neutro-occlusion) : 정상. 1st molar가 잘 맞고 불편감이 없는 상태.",
+   "2) Class II (Disto-occlusion) : 위턱(Maxilla)이 아래턱(Mandible)에 비해 앞으로 나온 상태. 위쪽 1st molar가 앞으로 밀리면서 교합이 어긋남. (무턱)",
+   "3) Class III (Mesio-occlusion) : 아래턱이 위턱에 미해 앞으로 나온 상태. 아래쪽 1st molar가 앞으로 밀리면서 교합이 어긋남(주걱턱).",
+   "🡪 수술적 치료는 양악수술을 필요로 하는데, 가장 보편적으로 사용하는 방법은 하악지 시상분할절골술이라고 합니다. (ref. 표준성형외과학)",
+   "Class III malocclusion은 mesio-occlusion, 흔히 ‘주걱턱’이라 불리는 부정교합입니다. 아래턱이 윗턱보다 나와 있으니 아래턱을 넣어야 합니다. 아래턱 양쪽을 세로 방향으로 잘라서 안으로 넣은 다음 고정시키는 하악지 시상분할절골술이 필요합니다.",
+   "* 턱끝 전진술: 아래턱이 뒤로 들어가 있을 때, 자신의 턱뼈를 잘라 앞으로 꺼내고 고정시키는 수술.",
+   "* 하악각 성형술: 사각턱 교정. mandible angle을 깎아서 갸름한 얼굴을 만들고 싶을 때",
+   "* 하악골 신연골성형술: 아래턱이 자라지 못한 경우 (반안면 왜소증)",
+   "* 관골 증대술: 광대뼈를 미용적으로 늘리고 싶거나(특히 서양인) 관골이 덜 자란 경우(롬버그 증후군, 트리처 콜린스 증후군)",
+   "26년도) 보기 기준 정답은 ④ 하악후퇴술입니다. Class III malocclusion(주걱턱)은 mandible이 maxilla보다 앞으로 나온 상태이므로 mandible을 뒤로 넣어야 합니다. 실제 술식은 위 해설의 하악지 시상분할절골술(SSRO, sagittal split ramus osteotomy)로, 절골한 뒤 하악을 후방으로 이동시킵니다. 변제연 교수님 출제예고(Operation for Class III malocclusion) 내용입니다.",
+   "① 비익기저부 증대술(paranasal augmentation): 코 옆 꺼진 부위에 실리콘, Gore-tex 등 보형물을 넣는 미용 목적 수술(‘귀족 수술’)로 교합과 무관합니다.",
+   "② 관골 축소술: 튀어나온 광대뼈를 줄이는 안면윤곽 성형술로 교합과 무관합니다.",
+   "③ 하악전신술: mandible을 앞으로 빼는 수술로, 아래턱이 들어간 Class II(무턱)에 필요합니다. Class III와는 반대 방향입니다.",
+   "⑤ 관골 증대술: 미용 목적이거나 관골이 덜 자란 경우(롬버그 증후군, 트리처 콜린스 증후군)에 시행합니다.",
+   "(1-5 악안면골성형술 서브노트)"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0453_1.png",
+   "img/ps/p0453_2.png"
+  ]
+ },
+ {
+  "no": 454,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 22 – 20",
+  "question": [
+   "골신연골술과 관련이 없는 환자는?",
+   "① 롬버그씨 병 (Romberg disease)",
+   "② 이차성 구순비변형 (Secondary cleft lip & palate)",
+   "③ 크루즌 증후군 (Crouzen syndrome)",
+   "④ 에이펏 증후군 (Apert syndrome)",
+   "⑤ 반안면왜소증 (Hemifacial microsomia)"
+  ],
+  "answer": [
+   "답 : ① 롬버그씨 병 (Romberg disease)",
+   "상악골의 발육부전을 야기 하는 병변에 주로 사용합니다. 참고로 Romberg disease는 한쪽 얼굴의 atrophy로 무너져 내리는? 희귀병이라고 합니다.",
+   "(ref. 2021 두경부학 서브노트 – 악안면골 성형술, 표준성형외과학"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0454_1.png",
+   "img/ps/p0454_2.png"
+  ]
+ },
+ {
+  "no": 455,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 21 – 2",
+  "question": [
+   "다음 A가 가리키는 혈관은?",
+   "① Descending palatine artery",
+   "② Greater palatine artery",
+   "③ Ascending pharyngeal artery",
+   "④ Ascending palatine artery",
+   "⑤ Facial artery"
+  ],
+  "answer": [
+   "답 : ④ Ascending palatine artery",
+   "두경부학 강의 악안면골성형술, 천안병원 김준혁 교수님이 출제하신 것으로 예상되는 문제입니다. 강의 당시 강조점도 아니고, 특별히 설명이 있던 부분도 아니라서 야답 추천 드립니다. 참고로 양악수술시 Nasopalatine artery, Descending palatine artery 모두 끊어지면 무혈성 괴사가 발생하기 때문에 Nasopalatine artery를 보존해야 한다고 합니다. Ref) 2021 본2 두경부 서브노트"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0455_1.png"
+  ]
+ },
+ {
+  "no": 456,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 26-16,  21 – 24",
+  "question": [
+   "다음 혈관 중 Le Fort I osteotomy 를 시행할 때 maxillary sinus 후내측에 존재하는 동맥이 잘린 경우에도 maxilla에 혈류를 유지해 주는 혈관은?",
+   "1) A",
+   "2) B",
+   "3) C",
+   "4) D",
+   "5) E",
+   "1) Greater palatine artery",
+   "2) Nasopalatine artery",
+   "3) Descending palatine artery",
+   "4) Lesser palatine artery",
+   "5) Maxillary artery"
+  ],
+  "answer": [
+   "답: 4번",
+   "Le Fort I 골절(수평골절: transverse fracture)",
+   "Le Fort II 골절(피라밋형 골절: pyramidal fracture)",
+   "Le Fort III 골절(두개안면분리: craniofacial dysjunction)",
+   "21)",
+   "- Le Fort I osteotomy 과정에서 maxilla를 하방 골절시킬 때, maxillary sinus 후내측을 주행하는 주 공급원인 Descending palatine artery가 절단됩니다. 하방 연부조직에서 올라오는ascending palatine artery와 ascending pharyngeal artery가 핵심 혈액 공급원이 되고, soft palate 부위에 형성된 풍부한 혈관 문합 네트워크를 통과한 뒤, lesser palatine artery를 타고 maxilla와 greater palatine artery 쪽으로 피를 공급하게 됩니다."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0456_1.png",
+   "img/ps/p0456_2.png"
+  ]
+ },
+ {
+  "no": 457,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 23-25.",
+  "question": [
+   "32세 남자 환자가 안전벨트를 하지 않은 상태에서 후방 충돌로 대시보드에 얼굴을 부딪힌 후 발생한 안면 통증으로 응급실에 내원하였다. 충돌 후 코피 증상, 치아 교합의 변화, 윗입술의 감각 저하 증상이 발생하였다. 진단명은?",
+   "1) Le fort I fracture",
+   "2) Le fort II fracture",
+   "3) Le fort III fracture",
+   "4) Coronoid process fracture",
+   "5) Condylar process fracture"
+  ],
+  "answer": [
+   "답: 2) Le fort II fracture",
+   "코피는 비강 주변 골절을 시사하며, 치아 교합의 변화는 상악골(maxilla) 골절의 가장 중요한 증상이다.",
+   "윗입술의 감각저하는 상악신경(maxillary nerve)의 분지 중 안와하신경(Infraorbital nerve)의 손상을 시사하는 소견이다.",
+   "안와하신경이 주행하는 안와 하연을 포함하는 골절은 Le fort II fracture이다.",
+   "4번, 5번은 턱관절(하악골) 주변의 골절로, 주로 턱 부위의 통증과 개구 제한을 유발하며, 안면 중앙부 골절인 Le fort fracture와는 구별되는 골절이다.",
+   "Le fort I 골절(수평골절: transverse fracture): 골절선이 상악 치조돌기(alveolar process of maxilla) 위에서 횡으로 골절되어 상악이 상부 안면골로부터 분리된 상태이다.",
+   "Le fort II 골절(피라미드형 골절: pyramidal fracture): 골절선이 상악 외측 어금니(molar)의 치근 끝(teeth apex) 위에서 시작하여 내상방으로 올라가 안와하연의 내측부를 가로질러 비근(nasal radix)을 꼭짓점으로 하는 삼각형 형태로 골절된 것을 말한다.",
+   "Le fort III 골절(두개안면분리: craniofacial dysjunction): 골절선이 양측 관골전두봉합(zygomaticofrontal suture), 안와바닥, 코전두봉합(nasofrontal suture)을 잇는 선을 따라서 골절된 것으로, 결과적으로 안면 부위와 머리 뼈 부위가 분리된 상태를 말한다.",
+   "[비교문항(실습퀴즈)]",
+   "아래의 문항과 동일한 문제 발문이나, 임상양상을 제시한 본 문제와는 다르게 사진이 주어져 있습니다. 윗입술의 감각저하는 Le fort II fracture에서 보다 특이적인 증상이라고 하여, 답이 다른 것이라고 생각합니다."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0457_1.png",
+   "img/ps/p0457_2.png",
+   "img/ps/p0457_3.jpeg"
+  ]
+ },
+ {
+  "no": 458,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 21 – 3",
+  "question": [
+   "다음 중 Cephalometric plane에 포함되지 않는 것은?",
+   "①S-N plane",
+   "②F-H plane",
+   "③Occusal plane",
+   "④Mandibular plane",
+   "⑤Maxillaryplane"
+  ],
+  "answer": [
+   "답: 5",
+   "Cephalometric plane은 안면 계측시 사용하는 주요 계측점들이 이루는 선으로, 주로 양악 수술 전 계측에 중요하게 사용됩니다… 답은 야답..",
+   "[안면연부조직 손상]"
+  ],
+  "images_q": [
+   "img/ps/p0458_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 459,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 22 – 30",
+  "question": [
+   "다음 treatment and surgical techniques에서 ear nerve innervation이 잘못 설명된 것은?",
+   "① Auriculotemporal nerve는 trigeminal nerve br 다.",
+   "② Great auricular nerve는 cervical plexus br 다.",
+   "③ Lesser occipital nerve는 ant. half auricular surface를 지배한다.",
+   "④ Concha 부위는 Arnold nerve가 지배한다.",
+   "⑤ Ear sensory nerve는 central nerve system의 일부가 지배한다."
+  ],
+  "answer": [
+   "답 : ③ Lesser occipital nerve는 ant. half auricular surface를 지배한다.",
+   "2021, 2022 두경부학 성형외과, 연부조직 손상시간에 부천병원 최창용 교수님이 알려주신 예시 시험 문제 입니다.(선지 순서까지 같음)",
+   "Lesser occipital nerve는 post. Half auricular 부근을 지배합니다."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0459_1.png"
+  ]
+ },
+ {
+  "no": 460,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 20-07",
+  "question": [
+   "다음 중 눈꺼풀 처짐에 대한 설명으로 맞는 것은?",
+   "① 눈꺼풀 처짐의 분류상 Horner증후군은 신경성 눈꺼풀 처짐으로 분류된다.",
+   "② 눈꺼풀 처짐의 수술은 가능한 6세 이후에 시행하는 것이 원칙이다.",
+   "③ MRD는 아래눈꺼풀과 위눈꺼풀의 가장자리의 거리로 측정한다.",
+   "④ 정상 MRD 1은 10~12mm 이다.",
+   "⑤ 눈꺼풀 올림근의 기능 측정을 위해 보톡스를 이용한다."
+  ],
+  "answer": [
+   "답 : 1",
+   "1 신경성 눈꺼풀 처짐은 눈돌림신경의 마비로 인한 윗는꺼풀올림근의 마비가발생하는것을 말하고, 너증후군은 눈주위 뵤감신경의 손상이 발생하는 것으로 신경성 눈꺼풀 처짐이 일어난다.",
+   "2 3세이후에 시행합니다.",
+   "3 MRD는 빛의 반사점과 눈꺼풀의 가장자리가 떨어진 거리를 말한다.",
+   "4 4mm 정상",
+   "5 눈꺼풀 올림근의 기능 측정을 위해서는 이마를 잡은 상태에서 환자가 아래를 내려보도록 한 뒤 최대한 눈을 크게 드도록 하여 눈꺼풀테의 이동거리를 파악함으로써 알 수 있다.",
+   "[21 본2]"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0460_1.png"
+  ]
+ },
+ {
+  "no": 461,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 21 – 28",
+  "question": [
+   "얼굴 정면 분석에 대한 설명으로 옳은 것은?",
+   "① 얼굴의 대칭성을 평가하기 위해서 glabella (G’)와 gonion(Go)을 잇는 가상의 선을 긋는다.",
+   "② 양 턱간의 넓이는 양쪽 관골 사이 넓이보다 30% 적은 거이 적절하다.",
+   "③ 얼굴 위쪽 1/3은 vertex에서 glabella 까지 이다.",
+   "④ 얼굴 아래 1/3 부위에서 윗입술 길이(subnasale-stomion superius)는 아래얼굴 길이의 2/3을 차지한다.",
+   "⑤ 안정위에서 상악 치아가 1mm 내로 보이는 것이 이상적인 치아의 노출 정도 이다."
+  ],
+  "answer": [
+   "정답: ②",
+   "풀이 :",
+   "① 대칭성 평가는 glabella(G’), pronasale (Pn), 인중과 위, 아래 입술의 중앙, 연조직에 있어서 progonion (pg)을 잇는 가상의 선을 긋는다.",
+   "③ 얼굴 위쪽 1/3은 hair line(trichoion)에서 glabella 까지 이다.",
+   "④ 얼굴 아래 1/3 부위에서 윗입술 길이(subnasale-stomion superius)는 아래얼굴 길이의 1/3을 차지한다.",
+   "⑤안정위에서 상악 치아가 2mm 정도, 웃을때는 상악치아",
+   "전체와 잇몸이 1~2mm 내로 보이는 것이 이상적인 치아의 노출 정도 이다."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0461_1.png",
+   "img/ps/p0461_2.png",
+   "img/ps/p0461_3.png",
+   "img/ps/p0461_4.png",
+   "img/ps/p0461_5.jpeg"
+  ]
+ },
+ {
+  "no": 462,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 25-15, 23-15, 22-18,  21-18, 20-01",
+  "question": [
+   "Fluid를 흡수하고, necrotic tissue를 autolysis시키는 wound dressing material은?",
+   "① Foam",
+   "② Silicone",
+   "③ Film",
+   "④ Hydrocolloid",
+   "⑤ Hydrogel"
+  ],
+  "answer": [
+   "정답) 4",
+   "풀이)",
+   "Hydrocolloid -> 괴사조직을 녹여주긴 하지만 Fluid 흡수할 수 있다.",
+   "Silicone -> 괴사조직을 못 녹이고 Fluid를 흡수한다.",
+   "Film -> 괴사조직도 못 녹이고 Fluid도 흡수 못한다.",
+   "Foam -> 괴사조직을 못녹이고, Fluid를 흡수한다..",
+   "Hydrogel -> 괴사조직을 녹이고, Fluid를 흡수하지 못함.",
+   "Hydrogel은 autolytic debridement를 할 수 있으나 fluid 흡수가 거의 없다. 즉 수분을 ‘주는’ 드레싱이며, 건조한 상처용이다.",
+   "반면 hydrocolloid는 autolytic debridement를 할 수 있으면서 삼출물(fluid) 흡수가 가능하다. 삼출물을 흡수하면서 젤 형태로 변해 autolysis를 촉진한다. 따라서 소~중등도 삼출물 상처에 사용한다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 463,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 22-26,  21-26, 20-30",
+  "question": [
+   "그림의 이학적 검사를 통해 손상여부를 확인할 수 있는 손가락 건은? 🡪 수부외과",
+   "① Extensor pollicis longus",
+   "② Abductor pollicis longus",
+   "③ Flexor pollicis longus",
+   "④ Extensor carpi radialis longus",
+   "⑤ Flexor carpi radialis"
+  ],
+  "answer": [
+   "정답) 1",
+   "풀이) 엄지손가락의 extension이 되는지를 확인하는 검사로 Extensor pollicis longus 손상 시 이상이 생깁니다",
+   "[22 본4]"
+  ],
+  "images_q": [
+   "img/ps/p0463_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 464,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 22– 21",
+  "question": [
+   "남성에 비해 여성 복부 특징?",
+   "1) thin subcutaneous tissue",
+   "2) oblique muscle diastasis",
+   "3) love handles",
+   "4) positive waistline",
+   "5) wrinkled skin"
+  ],
+  "answer": [
+   "답 : 3",
+   "1) thin subcutaneous tissue: more thick in women",
+   "2) oblique muscle diastasis: more common in men (without skin elasticity), but also common in \"pregnant\" and \"postpartum\" women",
+   "3) love handles: more common in women - increased subcutaneous fat on sides of waist and thighs (men more commonly stores fat around midsection)",
+   "4) positive waistline: higher waistline in men",
+   "5) wrinkled skin: men more severe wrinkles than women (due to loss of testosterone with aging)"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 465,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 26-23, 21 – 4",
+  "question": [
+   "하지 재건(reconstruction) 보다 절단 (amputation) 이 적합한 경우는?",
+   "1) obesity",
+   "2) complete loss of tibial nerve function",
+   "3) smoking",
+   "4) Diabetes",
+   "5) Loss of plantar sensation"
+  ],
+  "answer": [
+   "답: 2",
+   "21) 성인 환자에서 후경골신경(Posterior tibial nerve)의 완전한 해부학적 단절이나 영구적인 기능 상실은 하지 절단의 강력한 적응증으로 간주됩니다. 체중을 지탱해야 하는 발바닥의 감각이 영구적으로 소실되고 Intrinsic muscle 기능이 마비되면 재건을 하더라도 지속적인 Neuropathic ulcer와 Charcot arthropathy이 발생하며 환자는 결국 극심한 고통을 겪으며 보행이 불가능해지므로, 차라리 초기 절단 후 의족을 착용하는 것이 환자의 장기적인 삶의 질에 훨씬 유리합니다.",
+   "• LEAP의 연구 결과 (Bosse et al., 2005): “초기 발바닥 감각 상실은 영구적인 신경 절단이 아니라 일시적인 충격이나 허혈성 변화일 가능성이 높으므로 초기에 발바닥 감각이 없다는 이유만으로 절단을 결정해서는 안 된다”",
+   "17)",
+   "아래 내용 외에 근거를 찾지 못했습니다. 아시는 분은 연락바랍니다.",
+   "[강진성 성형외과학]",
+   "발에 심한 손상이 있는 경우에는 종아리에도 손상이 있는 수가 많다. 특히 골절이 있는 수가 많다. 그 외에도 광범위한 연조직 결손, 뒤꿈치뼈 (calcaneus)의 압박골절(壓迫骨折compression fracture), 개방발목관절골절, 종아리신경 (peroneal nerve) 파손, 발바닥 박탈상처 (depriviation wound) 등이 있는 수가 많다. 종아리에 이와 같은 별개의 손상을 갖고 있는 경우에는 남아있는 조직들을 구제할 방도를 강구해 볼만도 하겠지만 상태가 불량한 경우에는 절단해 버릴 수밖에 없다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 466,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 21 – 5",
+  "question": [
+   "Diabetic foot wound의 주된 원인은?",
+   "1) Atherosclerosis",
+   "2) Arterial occlusive disease",
+   "3) Peripheral neuropathy",
+   "4) Low transcutaneous oxygen pressure",
+   "5) Intimal hyperplasia"
+  ],
+  "answer": [
+   "답: 3",
+   "17) Peripheral neuropathy로 인해 감각이 떨어지면 상처를 입기 더 쉬워집니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 467,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 21 – 7",
+  "question": [
+   "다음 중 하안검의 술 전 검사 중, 하안검을 손으로 아래로 당긴 후 손을 띄면 하안검이 올라가 안구에 붙게 되는 속도를 봐서 순간적으로 붙지 않고 느리면 이완증이 있는 것으로 보는 검사는?",
+   "1) Squinch test",
+   "2) Schirmer test",
+   "3) Pinch test",
+   "4) Distraction test",
+   "5) Snap back test"
+  ],
+  "answer": [
+   "답: 5",
+   "Snap back test에 대한 설명입니다."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0467_1.png"
+  ]
+ },
+ {
+  "no": 468,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 20-30",
+  "question": [
+   "하안검의 수술 전 검사 중, 하안검 중앙 부위를 제 1,2 수지로 잡아당겨지는 정도를 측정하여 수술 후 안검 외반의 발생위험성을 예측할 수 있는 검사법은?",
+   "1 - Squinch test",
+   "2 - Schirmer test",
+   "3 - Pinch test",
+   "4 - distraction test",
+   "5 - snap back test"
+  ],
+  "answer": [
+   "정답 : 4"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0468_1.png",
+   "img/ps/p0468_2.jpeg"
+  ]
+ },
+ {
+  "no": 469,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 21 – 12",
+  "question": [
+   "림프부종을 진단하기 위해 다음과 같은 검사를 시행하였다. 사용하는 형광 염료는?",
+   "1) Technetium-99m",
+   "2) Gadolinium",
+   "3) Iodine",
+   "4) Methylene blue",
+   "5) Indocyanine green"
+  ],
+  "answer": [
+   "답: 5)",
+   "-> 림프계의 영상검사 중 근적외선 형광림프조영술이다.",
+   "형광 염료인 인도시아닌그린(indocyanine green, ICG)을 손발의 지간 피하조직에 주사하고 근적외선 카메라 장비로 영상을 촬영하여 림프관의 기능과 위치를 실시간으로 확인할 수 있다. 단점으로는 적외선이 투과하는 깊이에 제한이 있기 때문에 2 cm보다 깊은 림프관은 확인이 어렵고, 진행된 림프부종에서는 림프관이 진피역류(dermal back flow)에 가려서 보이지 않는 경우가 많다는 것이다. 진료실이나 수술실에서 실시간 영상 촬영이 가능하며 영상 소견으로 림프부종의 진행 정도를 파악하고 수술 방법의 선택과 림프관 정맥 문합의 위치를 정할 수 있어서 수술적 치료를 계획하는 경우 매우 유용한 방법이다 (표준성형외과학 3판 2권 p320)",
+   "Technetium-99m : 림프신티그라피에서 사용, 가돌리늄(Gd-DTPA) : MR림프조영술에서 사용"
+  ],
+  "images_q": [
+   "img/ps/p0469_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 470,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 21 – 15",
+  "question": [
+   "당뇨 환자의 발 재건을 위해 수술 전 혈관 조영술을 시행하였다. 혈관 A 는?",
+   "1) Peroneal artery",
+   "2) Dorsalis pedis artery",
+   "3) Posterior tibial artery",
+   "4) Anterior tibial artery",
+   "5) Lateral tarsal artery"
+  ],
+  "answer": [
+   "정답 : 4)"
+  ],
+  "images_q": [
+   "img/ps/p0470_1.png"
+  ],
+  "images_a": [
+   "img/ps/p0470_2.png"
+  ]
+ },
+ {
+  "no": 471,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 20-02",
+  "question": [
+   "얼굴에 종양이 있어 조직검사를 위한 절개시 흉터를 적게하기 위한 선의 이름은?",
+   "Cox’s lines",
+   "Rubin’s lines",
+   "Straith’s lines",
+   "Bulacio’s lines",
+   "Relaxed skin tension lines"
+  ],
+  "answer": [
+   "정답) 5",
+   "풀이) 야마. RSTL(Borge’s line)이 facial biopsy에 쓰입니다."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0471_1.png"
+  ]
+ },
+ {
+  "no": 472,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 20-03",
+  "question": [
+   "귀 피어싱 시술 후 점점 주변 경계를 넘어서 커지며 가려움증과 간헐적인 통증을 동반하는 종괴에 대한 진단은?",
+   "Lipoma",
+   "Epidermal inclusion cyst",
+   "Dermatofibrosarcoma protuberans",
+   "Hypertrophic scar",
+   "Keloid"
+  ],
+  "answer": [
+   "정답) 5",
+   "풀이) 보통 귀 켈로이드는 피어싱 시술 후 많이 발생하며, 외상 부위를 넘어서 발생하고 통증을 수반하는 경우가 많습니다. 비후성 반흔은 외상 부위를 넘지 않으며 보통 증상이 없습니다. 기억 상 위 문제에 사진이 있었던 걸로 기억하고 구글에 켈로이드 검색하면 바로 나오는 사진과 똑같이 생겼었습니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 473,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 25-02, 23-02, 22-02,  21-02,  20-04, 19-4  2학년 두경부학 26-02",
+  "question": [
+   "Skin cancer중 가장 흔한 것은?",
+   "① Basal cell carcinoma",
+   "② Squamous cell carcinoma",
+   "③ Malignant melanoma",
+   "④ Merkel cell carcinoma",
+   "⑤ Dermatofibrosarcoma protuberans"
+  ],
+  "answer": [
+   "답: 1번",
+   "해설: 가장 흔한 피부암은 기저세포암. 그 중에서도 Noduloulcerative type이 가장 많습니다.",
+   "(Ref. 표준성형외과학 3E 2권, p.33)",
+   "그 다음은 편평세포암, 악성 흑색종."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 474,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 20-05.19-10",
+  "question": [
+   "Malignant melanoma의 특징이 아닌 것은?",
+   "Asymmetry",
+   "Evolution",
+   "Diameter > 6mm",
+   "Border regularity",
+   "Color variation"
+  ],
+  "answer": [
+   "정답) 4",
+   "풀이) ABCDE -> Asymmetry,. Border irregularity, Color variation, Diameter > 6mm, Evolution"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 475,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 20-06",
+  "question": [
+   "악성 흑색종 수술 시 safety margin을 결정하는 인자는?",
+   "병변의 위치",
+   "병변의 크기",
+   "병변의 개수",
+   "병변의 깊이",
+   "림프절 침습 여부"
+  ],
+  "answer": [
+   "정답) 4",
+   "풀이) 병변의 깊이에 따라 절제 범위가 달라집니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 476,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 23-27, 20-07",
+  "question": [
+   "다음의 사진과 같이 두경부의 표피, 진피, 모낭, 땀샘, 기름샘 등에 주로 발생하는 종물의 명칭은?",
+   "Pilomatricoma",
+   "Dermoid cyst",
+   "Seborrheic keratosis",
+   "Nevus sebaceous",
+   "Compound nevus"
+  ],
+  "answer": [
+   "정답) 4",
+   "풀이) 사진이 없습니다….",
+   "pilomatricoma -> 모낭에서 발생하는 종양. 팔, 얼굴, 목 호발",
+   "Dermoid cyst -> 난소와 고환이 주 호발 부위이고 두경부에서는 외측 눈썹 1/3부위가 호발 부위",
+   "Seborrheic keratosis -> 표피에서 발생하는 종양",
+   "Nevus sebaceous -> 피지선. 기름샘에서 발생하는 종양, 두경부에 호발. 정답인 듯 합니다.",
+   "Compound nevus -> epidermal-dermal junction이나 진피에 발생",
+   "<더 자세한 설명>",
+   "1) Pilomatrixoma(모기질종, calcifying epithelioma): 양성 피부 부속기(모낭의 기질세포) 기원 종양. 소아기에 주로 발생하는 낭성 결절성 병변으로 영상 검사상 석회화 병변으로 관찰된다. 매우 얇고 손상되기 쉬운 낭종으로 이루어져 있으므로 재발 방지를 위해 조심스러운 완전 절제가 필요하다.",
+   "2) Epidermal cyst(표피낭종): 양성 표피세포(표피의 각질 형성 세포) 기원 종양. 부드러운 돔 모양으로 피부 밑에서 움직이는 덩어리로 만져지며 때로 표피에 부착된 중앙 모공이 보이기도 한다. 케라틴이 함유된 내용물을 가진 낭종으로 이루어져 있으며 외력이나 염증 등에 의해 파열될 수 있다.",
+   "3) Seborrheic keratosis(지루성 각화증): 양성 표피세포(표피의 각질 형성 세포) 기원 종양. 피부 기저층과 편평상피에서 기원한 양성 피부병변이다.",
+   "4) Nevus sebaceous(피지선 모반): 양성 피부 부속기(표피, 피지선, 땀샘 모낭 등) 기원 종양. 피지선 모반은 종양이라기 보다는 과오종(hamartoma)이라 할 수 있으며 피지선뿐 아니라 표피, 진피, 모근, 땀샘 등에서 발생할 수 있다. 두경부에 호발하며 표피 모반과 유사한 외관을 보인다. 이후 기저세포암 등의 악성 변화를 보일 수 있으므로 완전한 수술적 절제가 필요하다.",
+   "5) Compound nevus(복합모반): 후천성멜라닌세포성모반. 모반이 성숙하면서 중앙부에서는 모반세포가 진피 내로 밀려들어가서 이 부분이 올라오고 두껍게 보인다. 중앙부는 모반세포가 진피 내에 있어 두껍고 주변부는 모반세포가 아직 경계부에 있으면서 편평하기에 복합모반이라 부른다. 흔히 일반적인 점이라고 부르는 것이다.",
+   "#17 Nevus sebaceous(피지선모반) : 두피, 얼굴, 목 등에 호발"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0476_1.jpeg",
+   "img/ps/p0476_2.png",
+   "img/ps/p0476_3.jpeg"
+  ]
+ },
+ {
+  "no": 477,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 20-08",
+  "question": [
+   "Vulva, penis, axilla에 호발하는 종양으로 가려움증과 통증을 동반한 습진과 같은 병변을 가지며 수술적 절제 범위 결정에 있어 다음 제시된 사진과 같은 방법이 유용한 종양은?",
+   "Sebaceous carcinoma",
+   "Trichilemmal carcinoma",
+   "Extramammary paget’s disease",
+   "Basal cell carcinoma",
+   "Merkel cell carcinoma"
+  ],
+  "answer": [
+   "정답) 3",
+   "풀이) 위 사진은 mohs surgery이며, 수술 부위의 보존이 중요할 때 사용합니다.",
+   "Sebaceous carcinoma -> 가장 흔한 호발 부위는 눈꺼풀",
+   "Trichilemmal carcinoma -> 모낭에서 발생하는 종양으로 호발 부위는 햇빛에 많이 노출되는 face나 ear",
+   "Extramammary paget’s disease -> Vulva, penis에 호발,",
+   "Basal cell carcinoma -> 얼굴 부위에 호발",
+   "Merkel cell carcinoma -> 두경부에서 흔함"
+  ],
+  "images_q": [
+   "img/ps/p0477_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 478,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 20-09",
+  "question": [
+   "태어날 때부터 눈썹부위의 만져지는 종괴로 내원한 환아의 종괴 내부에서 Keratin등과 hair shaft들이 관찰될 때 진단명은?",
+   "Neurofibromatosis",
+   "Glomus tumor",
+   "Thyroglossal duct cyst",
+   "Dermoid cyst",
+   "Ganglion cyst"
+  ],
+  "answer": [
+   "정답) 4",
+   "풀이) 유피낭종의 호발부위인 눈썹 외측 1/3입니다. 유피낭종에서는 피부 조직 또는 모낭, 분비샘을 포함하고 있을 수 있으며 혈액, 지방, 뼈, 손톱 등의 조직도 함께 발견되는 경우가 있습니다."
+  ],
+  "images_q": [
+   "img/ps/p0478_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 479,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 21-04, 20-10, 2학년 성형외과학 본시 26-04, 22-04",
+  "question": [
+   "이마의 감각지배에 관여하는 (A) 신경의 이름은?",
+   "Frontal nerve",
+   "Supratrochlear nerve",
+   "Infraorbital nerve",
+   "Zygomaticotemporal nerve",
+   "Supraorbital nerve"
+  ],
+  "answer": [
+   "정답) 5",
+   "풀이) A의 안쪽에 있는게 Supratrochlear n. 입니다",
+   "#17"
+  ],
+  "images_q": [
+   "img/ps/p0479_1.png"
+  ],
+  "images_a": [
+   "img/ps/p0479_2.png"
+  ]
+ },
+ {
+  "no": 480,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 두경부학 25-05",
+  "question": [
+   "Frontal headache의 흔한 trigger nerve는?",
+   "① Auriculotemporal nerve",
+   "② Inferior orbital nerve",
+   "③ Lesser occipital nerve",
+   "④ Supraorbital nerve",
+   "⑤ Zygomaticotemporal nerve"
+  ],
+  "answer": [
+   "답: ④ Supraorbital nerve",
+   "Frontal headache, 이마 통증의 가장 흔한 유발 신경은 눈썹 위를 지나는 Supraorbital nerve입니다. 이 신경은 삼차신경 제1가지인 Ophthalmic division (V1)의 분지로, 이마와 두정부 전방부의 감각을 담당합니다.",
+   "+ Auriculotemporal nerve는 V3의 가지이자 귀앞·관자 부위를 주행하며, 측두부 통증과 관련 있습니다.",
+   "Infraorbital nerve는 V2의 가지이자 안와 아래를 통과하며, 상순·코옆·뺨 통증과 관련 있습니다.",
+   "Lesser occipital nerve는 C2 후지 가지이며 후두부·귀뒤 통증과 관련 있습니다.",
+   "Zygomaticotemporal nerve는 V2의 가지이며 광대~측두부 통증과 관련 있습니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ }
+]

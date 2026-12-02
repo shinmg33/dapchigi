@@ -1,0 +1,589 @@
+[
+ {
+  "no": 41,
+  "stem": "심한 안면부 손상 환자에 대한 응급처치의 우선순위에 해당하지 않는 것은?",
+  "choices": [
+   "thoracic spine stabilization",
+   "airway 확보",
+   "호흡유지",
+   "지혈",
+   "순환혈액량 보충"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 42,
+  "stem": "다음 initial management에 대한 설명 중 틀린 것은?",
+  "choices": [
+   "thoracic spine stabilization",
+   "airway 확보",
+   "호흡유지",
+   "Hemostasis",
+   "Circulating blood supply"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 43,
+  "stem": "다음 중 안면부 조직의 손상빈도가 가장 높은 부위는 어디인가?",
+  "choices": [
+   "입술",
+   "코",
+   "턱",
+   "뺨",
+   "이마"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 44,
+  "stem": "안면 연부조직 손상에 대한 설명이다. 옳지 않은 것은?",
+  "choices": [
+   "응급처치의 기본과정이 우선되고 동반손상과 환부처치가 뒤따라야 한다.",
+   "피부 찰과상 내에 분말상태의 먼지, 기름때, 흙, 아스팔트 등의 이물질은 수상 후 12시간 이내 제거한다.",
+   "안면부의 괴사조직제거술은 괴사가 의심되는 부위까지 최대한 시행해 나중에 올 수 있는 변형을 적게 한다.",
+   "안검 전층의 열상인 경우 회색선을 봉합하여 창연을 바르게 맞춘 다음 결막, 검판, 안륜근과 피부 등 층별로 봉합해 준다.",
+   "이주(tragus)와 상구순 중간점 간을 연결하는 선의 중간 1/3지점에 열상이 있으면 이하선관의 손상을 의심할 수 있다."
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 45,
+  "stem": "안면 연부조직 손상에 대한 설명이다. 옳지 않은 것은? (보기 1,2번만 탈야)",
+  "choices": [
+   "눈썹이 찢어졌을 경우 봉합 시 지표가 되므로 절대로 깎아서는 안된다.",
+   "동공 가운데에서 수직으로 내린 선보다 전방에 있는 안면신경의 분지가 손상되었을 때는 반드시 이어주어야 한다.",
+   "안면부의 괴사조직제거술은 괴사가 의심되는 부위까지 최대한 시행해 나중에 올 수 있는 변형을 적게 한다.",
+   "안검 전층의 열상인 경우 회색선을 봉합하여 창연을 바르게 맞춘 다음 결막, 검판, 안륜근과 피부 등 층별로 봉합해 준다.",
+   "이주(tragus)와 상구순 중간점 간을 연결하는 선의 중간 1/3 지점에 열상이 있으면 이하선관의 손상을 의심할 수 있다."
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 46,
+  "stem": "54세 여자 환자가 국소 마취 하에 하안검의 지방을 일부 제거하면서 하안검성형술을 시행받았다. 수술 몇 시간 후 통증, 안구 돌출, 오른쪽 눈이 잘 안보여 응급실로 내원하였다. 가장 먼저 시행해야 할 것은?",
+  "choices": [
+   "Orbital CT를 찍는다.",
+   "즉시 모든 봉합을 풀고 orbital septum을 연다.",
+   "안구와 그 주변을 가볍게 압박하고, 얼음찜질을 한다.",
+   "Anterior chamber paracentensis를 한다.",
+   "경과관찰한다."
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 47,
+  "stem": "결막을 통한 하안검성형술 시행 시에 안와지방에 접근하기 위해 반드시 절개해야 하는 것은?",
+  "choices": [
+   "Orbital septum",
+   "Lockwood’s ligament",
+   "Inf. rectal sheath",
+   "Capsulopalpebral fascia",
+   "Pretarsal orbicularis muscle"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 48,
+  "stem": "다음은 blepharoplasty 수술 전 시행하는 검사이다. 검사의 이름은?",
+  "choices": [
+   "Malar support",
+   "Schirmer's test",
+   "Snap back lost",
+   "Tear film breakup time",
+   "Visual acuity"
+  ],
+  "answer": [
+   2
+  ],
+  "images": [
+   "img/ps/p0048_1.jpeg"
+  ]
+ },
+ {
+  "no": 49,
+  "stem": "Lacrimal system의 해부 및 치료에 대한 설명 중 옳은 것은?",
+  "choices": [
+   "Upper canaliculi가 주 기능을 담당한다.",
+   "Commom canaliculi 는 100% 존재한다.",
+   "Hasner’s valve 는 middle meatus에 개구한다.",
+   "Nasolacrimal duct의 길이는 약 5cm 이다.",
+   "수술 후 silastic tube 는 4-6주간 유지한다."
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 50,
+  "stem": "눈물의 이동통로이다. 맞는 배열은? / 가. Lacrimal canaliculi / 나. Lacrimal sac / 다. Lacrimal punctum(papilla) / 라. Inferior nasal meatus / 마. Middle nasal meatus",
+  "choices": [
+   "가-다-나-라",
+   "가-나-다-라",
+   "다-나-가-마",
+   "다-가-나-라",
+   "다-가-나-마"
+  ],
+  "answer": [
+   4
+  ],
+  "images": [
+   "img/ps/p0050_1.png"
+  ]
+ },
+ {
+  "no": 51,
+  "stem": "다음 안면신경의 재건 방법 중 지연재건 (delayed reconstruction)에 해당하는 방법은? / 2학년 두경부학 성형외과학 본시 26-13 / 다음 안면신경의 재건 방법 중 지연재건 (delayed reconstruction)에 해당하는 방법은? / ① Nerve repair / ② Nerve graft / ③ Nerve transfer / ④ Cross face nerve graft",
+  "choices": [
+   "Nerve repair",
+   "Nerve graft",
+   "Nerve transfer",
+   "Muscle transfer with nerve graft",
+   "Muscle transfer with nerve graft"
+  ],
+  "answer": [
+   4,
+   5
+  ]
+ },
+ {
+  "no": 52,
+  "stem": "안면신경 복원에서 즉시 또는 조기재건과 지연재건의 선택의 기준이 되는 신경손상 후 해당신경의 지배를 받는 근육의 변성 (degeneration)이 끝나게 되는 시기는?",
+  "choices": [
+   "1개월",
+   "6개월",
+   "1년",
+   "2년"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 53,
+  "stem": "안면신경 마비의 재건에서 muscle transfer를 할 때 근육의 크기와 두께가 적당하여 재건에 가장 많이 사용되는 근육의 이름은?",
+  "choices": [
+   "Triceps muscle (상완삼두근)",
+   "Gracilis muscle (대퇴박근)",
+   "Gastrocnemius muscle (비복근)",
+   "Palmaris longus muscle (장장근)"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 54,
+  "stem": "안면마비 시 재건에 사용할 수 있는 신경은?",
+  "choices": [
+   "Greater auricular nerve",
+   "Masseter nerve",
+   "Mental nerve",
+   "Infraorbital nerve",
+   "Supraorbital nerve"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 55,
+  "stem": "Parotid duct laceration 이 있는 안면부 열상환자에서 주의 깊게 관찰이 필요한 안면 신경 분지는?",
+  "choices": [
+   "Terporal branch",
+   "Zygomatic branch",
+   "Buccal branch",
+   "Marginal mandibular branch",
+   "Cervical branch"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 56,
+  "stem": "안면 근육을 움직이는 5가지 안면 신경 중에 다음 환자에서 평가하고 있는 안면 신경은?",
+  "choices": [
+   "Temporal branch",
+   "Cervical branch",
+   "Marginal mandibular branch",
+   "Inferior alveolar branch",
+   "Buccal branch"
+  ],
+  "answer": [
+   5
+  ],
+  "images": [
+   "img/ps/p0056_1.png"
+  ]
+ },
+ {
+  "no": 57,
+  "stem": "(이마에 주름 잡는 사진) 안면 근육을 움직이는 5가지 안면 신경 중에 다음 환자에서 평가하고 있는 안면 신경은?",
+  "choices": [
+   "Frontal",
+   "Zygomatic",
+   "Marginal mandibular",
+   "Cervical",
+   "Buccal"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 58,
+  "stem": "다음 중 Facial nerve 의 분지가 아닌 것은?",
+  "choices": [
+   "Temporal banch",
+   "Zygomatic branch",
+   "Buccal branch",
+   "Mandibular branch",
+   "Auricular branch"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 59,
+  "stem": "안면 신경 마비의 임상소견으로 맞지 않는 것은?",
+  "choices": [
+   "감각저하(Hypoesthesia)",
+   "토안(lagophthalmos)",
+   "코입술 주름(nasolabial fold)의 상실",
+   "이마 주름의 상실",
+   "눈물흘림(epiphora)"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 60,
+  "stem": "38세 남자가 3년전 발생했던 좌측 안면부 열상으로 인해 지속되는 안면신경 마비로 내원하였다. 이학적 검사상 환자가 웃는 표정을 지을 때 좌측 안면의 마비가 관찰되었다. 이를 치료하기 위한 방법 중 가장 적절한 것은?",
+  "choices": [
+   "nerve repair",
+   "nerve transfer",
+   "cross face nerve graft",
+   "free muscle transfer",
+   "cross face nerve graft & free muscle transfer"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 61,
+  "stem": "50세 남자 환자가 3년 전 좌측 안면부의 열상 후 발생한 사진 상 다음과 같은 증상 주소로 내원 하였다. 이를 치료하기 위한 방법 중 가장 적절한 것은?",
+  "choices": [
+   "nerve repair",
+   "nerve transfer",
+   "cross face nerve graft",
+   "free muscle transfer",
+   "cross face nerve graft & free muscle transfer"
+  ],
+  "answer": [
+   5
+  ],
+  "images": [
+   "img/ps/p0061_1.png"
+  ]
+ },
+ {
+  "no": 62,
+  "stem": "다음 중 편측 안면신경 마비를 교정하기 위한 cross-over technique를 시행할 때 사용할 수 있는 뇌신경은?",
+  "choices": [
+   "Olfactory n.(CNⅠ)",
+   "Oculomotor n.(CN Ⅲ)",
+   "Trochlear n.(CN Ⅸ)",
+   "Vagus n.(CNⅩ)",
+   "Hypoglossal n. (CN Ⅻ)"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 63,
+  "stem": "38세 남자 환자가 3년 전 발생했던 좌측 안면부의 열상으로 인해 지속되는 안면신경 마비로 내원하였다. 이학적 검사상 환자가 웃는 표정을 지을 때 좌측 안면의 마비가 관찰되었다. 이를 치료하기 위한 방법 중 가장 적절한 것은? .",
+  "choices": [
+   "Nerve repair",
+   "Nerve transfer",
+   "Cross face nerve graft",
+   "Free muscle transfer",
+   "Cross face nerve graft & free muscle transfer"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 64,
+  "stem": "안면부 연부조직 손상 시 다음 보기 중 되도록 debridement를 하지 말아야 하는 부위가 아닌 것은?",
+  "choices": [
+   "눈꺼풀",
+   "뺨",
+   "코",
+   "귀",
+   "입술"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 65,
+  "stem": "안면부 외상시 debridement를 가급적 시행하지 않아야 할 부위 중 틀린 것은?",
+  "choices": [
+   "두피",
+   "귀",
+   "코",
+   "입술",
+   "눈꺼풀"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 66,
+  "stem": "가급적 debridement를 하지 말아야 하거나 주의 해야할 부위가 아닌 곳은?",
+  "choices": [
+   "눈꺼풀",
+   "이마",
+   "코",
+   "귀",
+   "입술"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 67,
+  "stem": "안면부 외상시 debridement를 가급적 시행하지 않아야 할 부위의 조합으로 옳은 것은? / 가. 귀 / 나. 코 / 다. 입술 / 라. 눈꺼풀",
+  "choices": [
+   "가, 나, 다",
+   "가, 다",
+   "나, 라",
+   "라",
+   "가, 나, 다, 라"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 68,
+  "stem": "이하선(parotid gland)에 대한 설명 중 옳은 것은?",
+  "choices": [
+   "이하선관은 상악 제1대구치후방에 개구한다.",
+   "이하선관 손상시 안면신경 중 zygomatic branch의 손상이 동반될 수 있다.",
+   "Stensens’s duct는 upper lip과 tragus를 이은 선의 중간 3/1지점에 존재한다.",
+   "이하선관 수상시 봉합 후 실리콘 관을 1개월간 유지한다.",
+   "이하선의 위로 안면신경이 주행한다."
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 69,
+  "stem": "다음 중 안면 연부조직 손상에 대한 설명으로 옳은 것은?",
+  "choices": [
+   "안면부의 괴사조직제거술은 괴사가 의심되는 부위까지 즉각 괴사조직제거술을 시행한다.",
+   "피부 찰과상 내에 분말상태의 먼지, 기름때, 흙, 아스팔트 등의 이물질은 수상 후 12시간 이내 제거한다.",
+   "다량의 혈종도 자연흡수가 가능하므로 충분히 기다린다.",
+   "이주(tragus)와 상구순 중간점 간을 연결하는 선의 내측(medial) 1/3지점에 열상이 있으면 이하선관의 손상을 의심할 수 있다.",
+   "동물이나 사람에 의한 bite wound는 감염의 위험성이 높기 때문에 다친 지 12시간 이내라도 지연봉합을 시행한다."
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 70,
+  "stem": "다음 환자에서 손상이 의심되는 신경의 종류는?",
+  "choices": [
+   "Lt. Marginal mandibular nerve",
+   "Lt. Inferior alveolar nerve",
+   "Rt. Marginal mandibular nerve",
+   "Rt. Inferior alveolar nerve",
+   "Lt. Buccal nerve"
+  ],
+  "answer": [
+   3
+  ],
+  "images": [
+   "img/ps/p0070_1.png"
+  ]
+ },
+ {
+  "no": 71,
+  "stem": "다음 CT의 골절에서 변위를 일으키는 근육은?",
+  "choices": [
+   "Digastric muscle",
+   "Lateral pterygoid muscle",
+   "Masseter muscle",
+   "Medial pterygoid muscle",
+   "Temporalis muscle"
+  ],
+  "answer": [
+   1
+  ],
+  "images": [
+   "img/ps/p0071_1.png"
+  ]
+ },
+ {
+  "no": 72,
+  "stem": "다음 중 관골궁 골절의 비관혈적 정복술(Gillies operation)을 시행할 때 이용하는 layer은?",
+  "choices": [
+   "피하 지방층",
+   "심부측두근막 위층",
+   "심부측두근막 아래층",
+   "근육내층",
+   "근육 아래층"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 73,
+  "stem": "다음 중 안와골절의 합병증에 대한 설명으로 옳은 것은?",
+  "choices": [
+   "복시의 가장 흔한 원인은 뇌신경손상이다.",
+   "안구함몰의 가장 중요한 원인은 fat atrophy이다.",
+   "Retrobulbar hematoma는 drain으로 쉽게 해결된다.",
+   "안구함몰에 의한 pseudoptosis는 발견 즉시 치료해야한다.",
+   "Inferior orbital rim의 후하방 변위로 인해 scleral show가 발생할 수 있다."
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 74,
+  "stem": "안면부 외상 환자의 CT 사진이다. 진단은?",
+  "choices": [
+   "Frontal sinus fracture",
+   "Blow out fracture",
+   "Zygoma fracture",
+   "Nasal bone fracture",
+   "Mandible fracture"
+  ],
+  "answer": [
+   2
+  ],
+  "images": [
+   "img/ps/p0074_1.png"
+  ]
+ },
+ {
+  "no": 75,
+  "stem": "20세 남성이 이태원에서 친구들과 술을 마시다가 다쳐서 응급실에 내원하였다. 성형외과 레지던트 1년차가 환자를 진찰하였을 때, 환자는 복시 및 왼쪽 안와 통증을 호소하였다. 다음은 환자가 내원 후 찍은 CT 소견이다. 레지던트 1년차가 다음으로 해야 하는 것은? / (Lt. orbit 아래에 BOF 명확하게 보였음)",
+  "choices": [
+   "복원안됨",
+   "환자에게 응급 수술이 필요함을 설명한 후, 윗년차 및 교수님들에게 노티를 한다.",
+   "복원안됨",
+   "환자에게 조금 시간을 둔 후에 수술해야 한다고 설명한 후, 경과 관찰을 한다.",
+   "환자에게 괜찮을 것이라고 안심시키고 집으로 돌려보낸다."
+  ],
+  "answer": [
+   2
+  ],
+  "images": [
+   "img/ps/p0075_1.jpeg"
+  ]
+ },
+ {
+  "no": 76,
+  "stem": "다음 오늘 다쳐서 병원에 방문해 안와골절을 진단받은 5세 남아의 사진(A) 및 전산화단층촬영(B)이다. 가장 적합한 조치는?",
+  "choices": [
+   "스테로이드 정맥내 주사",
+   "얼음찜질",
+   "응급수술",
+   "악안면 네이게이션 전산화단층(Naviation CT) 촬영",
+   "만니톨 정맥내 주사"
+  ],
+  "answer": [
+   3
+  ],
+  "images": [
+   "img/ps/p0076_1.png",
+   "img/ps/p0076_2.png"
+  ]
+ },
+ {
+  "no": 77,
+  "stem": "다음 중 Blow-out Fracture의 수술 후 가장 흔하게 발생하는 합병증은?",
+  "choices": [
+   "Diplopia",
+   "Retrobulbar hemorrhage",
+   "Optic nerve entrapment",
+   "Superior orbital fissure syndrome",
+   "Enophthalmos"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 78,
+  "stem": "다음은 안와골절의 합병증에 대한 설명이다. 옳은 것을 고르시오",
+  "choices": [
+   "복시의 가장 흔한 원인은 뇌신경 손상이다",
+   "안구함몰의 가장 중요한 원인은 fat atrophy이다",
+   "Retrobulbar hematoma는 drain으로 쉽게 해결된다",
+   "안구함몰에 의한 pseudoptosis는 발견 즉시 치료해야한다",
+   "Inferior orbital rim의 후하방 변위로 인해 scleral show가 발생할 수 있다"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 79,
+  "stem": "40세 남자 환자, 전신마취 하 우측 안와벽 재건술 시행한지 2시간 후 심한 통증, 안구 돌출, 오른쪽 눈이 잘 안 보인다고 호소하였다. 가장 먼저 시행해야 할 것은?",
+  "choices": [
+   "Lateral canthotomy and contholysis",
+   "Orbital CT",
+   "IV antibiotics",
+   "Anterior chamber paracentesis",
+   "Observation"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 80,
+  "stem": "안면골골절에 대한 내용이다. 틀린 것은?",
+  "choices": [
+   "본래의 해부학적 위치로 환원하고 뼈유합이 될 때까지 확고하게 고정한다.",
+   "조기에 단번의 수술로 복원한다.",
+   "치료시기는 부종이 발생하기 전인 가능한 24시간 이내가 가장 이상적이다.",
+   "3주 이상 지연되면 골절부에 섬유성 유합이 일어나므로 골절정복이 힘들 수 있다.",
+   "소아 환자의 경우 골절부의 유합이 어른보다 늦게 일어난다."
+  ],
+  "answer": [
+   5
+  ]
+ }
+]

@@ -1,0 +1,826 @@
+[
+ {
+  "no": 401,
+  "section": "갑상샘 절제술의 합병증",
+  "tag": "4학년 외과학 본시 21-19",
+  "question": [
+   "40세 남성이 갑상선 전절제술을 받고 synthyroid 100mcg을 투여받고 있다. 수술 후 2일째에 입주위 경련과 손저림을 호소하였다. 적절한 조치는?",
+   "① Synthyroid 증량",
+   "② Synthyroid 감량",
+   "③ 경과관찰",
+   "④ 수액공급",
+   "⑤ Calcium gluconate 정주"
+  ],
+  "answer": [
+   "답: 5.",
+   "#18 부갑상선이 함께 떼지면서 hypocalcemia 증상이 발생한 것으로 갑상선 수술 후 입주위 저림과 양손 마비 등을 호소하면 부갑상샘 기능저하를 의심해야 한다. acute시엔 IV로 calcium gluconate or calcium chloride를, chronic엔 vit. D & oral calcium으로 치료한다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 402,
+  "section": "갑상샘 절제술의 합병증",
+  "tag": "4학년 외과학 본시 16-14, 3학년 외과학 본시 13-1-주6",
+  "question": [
+   "다음 (그림 2)은 45세 여자가 갑상선 암으로 갑상선 전절제술을 받은 후 2일 째 나타난 소견이다. 가장 의심되는 전해질 이상을 고르시오.",
+   "① Hypokalemia",
+   "② Hyperkalemia",
+   "③ Hypocalcemia",
+   "④ Hypernatremia",
+   "⑤ Hypercalcemia"
+  ],
+  "answer": [
+   "답: 3.",
+   "해설: Trousseau sign.",
+   "cf) 얼굴 누르면 facial nerve palsy 오는 게 Chvostek sign"
+  ],
+  "images_q": [
+   "img/su/p0402_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 403,
+  "section": "갑상샘 절제술의 합병증",
+  "tag": "3학년 외과학 본시 15-2-23, 23-01-15, 4학년 외과학 본시 19-14, 22-14, 23-14, 25-14",
+  "question": [
+   "갑상선 유두암으로 갑상선 전절제술을 받은 환자가 목소리가 쉽게 피로하며, 목소리가 예전처럼 안 올라간다고 하여 내원하였다. 다음 중 의심되는 신경 손상은? (조한별)",
+   "① 되돌이 후두 신경(recurrent laryngeal nerve)",
+   "② 갑상선골 신경(thyrohyoid nerve)",
+   "③ 목신경 고리(ansa cervicalis)",
+   "④ 하 후두 신경(inferior laryngeal nerve)",
+   "⑤ 상 후두 신경(superior laryngeal nerve)"
+  ],
+  "answer": [
+   "답: 5.",
+   "해설:",
+   "1) Superior laryngeal nerve (external branch) 손상",
+   "고음 장애 (severe loss in voice quality or strength)",
+   "Voice fatigue",
+   "2) Recurrent laryngeal nerve 손상",
+   "Permanent hoarseness 위험",
+   "동측 성대마비",
+   "Unilateral 손상: hoarseness",
+   "Bilateral 손상: airway obstruction, frequent infection",
+   "출처: KMLE 외과각론",
+   "- recurrent laryngeal nerve 손상 시 : unilateral 손상일 경우 hoarsness /",
+   "bilateral 손상일 경우 airway obstruction 또는 frequent infection (즉각적 기도삽관 필요) – Superior laryngeal nerve 손상 시 : 고음장애"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 404,
+  "section": "갑상샘 절제술의 합병증",
+  "tag": "3학년 외과학 본시 14-1-18",
+  "question": [
+   "50세 여자가 우측 갑상선의 유두상(papillary)암으로 갑상선 절제술을 받았다. 수술 후 고음이 안 나와 불편함을 겪고 있었다. 다음 중 손상 가능성이 있는 신경은?",
+   "① 상 후두 신경(superior laryngeal nerve)",
+   "② 하 후두 신경(inferior laryngeal nerve)",
+   "③ 되돌이 후두 신경(recurrent laryngeal nerve)",
+   "④ 목신경 고리(ansa cervicalis)",
+   "⑤ 갑상선골 신경(thyrohyoid nerve)"
+  ],
+  "answer": [
+   "답: 1."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 405,
+  "section": "갑상샘 절제술의 합병증",
+  "tag": "3학년 외과학 본시 18-1-23",
+  "question": [
+   "갑상선암으로 갑상선절제술을 받은 환자가 수술 후 고음이 나오지 않는 증상을 호소하였다. 다음 보기 중 수술 시에 손상되었을 것으로 생각되는 구조물은?",
+   "미주신경",
+   "되돌이후두신경",
+   "상후두신경 내부가지",
+   "상후두신경 외부가지",
+   "경동맥 주위의 교감신경"
+  ],
+  "answer": [
+   "답: 4."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 406,
+  "section": "갑상샘 절제술의 합병증",
+  "tag": "4학년 외과학 본시 14-18",
+  "question": [
+   "45세 여자가 갑상선 암으로 갑상선전절제술 및 중앙경부림프절곽청술을 받았다. 수술 후 대화에는 문제가 없으나 노래를 부를 때 고음이 나오질 않았다. 다음 그림에서 위의 문제가 발생하지 않도록 수술 중 주의해야 하는 위치는 어디인가? (그림 4)",
+   "① 1",
+   "② 2",
+   "③ 3",
+   "④ 4",
+   "⑤ 5"
+  ],
+  "answer": [
+   "답: 1.",
+   "해설: This nerve is at risk of being severed or entrapped if the superior pole vessels are ligated at too great a distance above the superior pole of the thyroid. 따라서, Superior pole인 1번. – Sabiston p.892"
+  ],
+  "images_q": [
+   "img/su/p0406_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 407,
+  "section": "갑상샘 절제술의 합병증",
+  "tag": "3학년 외과학 본시 19-1-23",
+  "question": [
+   "55세 여자가 좌측 갑상선암으로 갑상선절제술을 받았다. 수술 후 노래를 부를 떄 고음이 안나와 불편함을 겪고 있었다. 다음 중 손상 가능성이 있는 신경은?",
+   "① 목신경고리 (ansa cervicalis)",
+   "② 갑상선골 신경 (thyroid nerve)",
+   "③ 상 후두 신경 (superior laryngeal nerve)",
+   "④ 하 후두 신경 (inferior laryngeal nerve)",
+   "⑤ 되돌이 후두 신경 (recurrent laryngeal nerve)"
+  ],
+  "answer": [
+   "답: 3."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 408,
+  "section": "갑상샘 절제술의 합병증",
+  "tag": "3학년 외과학 본시 19-2-23, 22-01-15",
+  "question": [
+   "45세 여자환자가 갑상선암으로 갑상선절제술을 받았다. 수술 후 평소 대화 시에 목소리는 이상 없었으나 노래를 부를 때 고음이 잘 나오질 않았다. 다음 중 수술 중 손상 받았을 것으로 생각되는 구조물을 고르시오.",
+   "① Vagus nerve",
+   "② Phrenic nerve",
+   "③ Sternothyroid muscle",
+   "④ Recurrent laryngeal nerve",
+   "⑤ superior laryngeal nerve, external branch"
+  ],
+  "answer": [
+   "답: 5.",
+   "해설 :",
+   "고음불가, voice fatigue, 허스키해짐 – Superior laryngeal nerve의 external branch",
+   "애성(Hoarseness) – Recurrent laryngeal nerve 손상",
+   "목소리 소실 – 운 좋게 성대 열린 채로 양쪽 RNL 손상,",
+   "기도 폐쇄 – 운 나쁘게 성대 닫힌 채로 양쪽 RNL 손상",
+   "위 모든 증상 – vagus nerve 손상"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0408_1.png",
+   "img/su/p0408_2.png"
+  ]
+ },
+ {
+  "no": 409,
+  "section": "갑상샘 절제술의 합병증",
+  "tag": "4학년 외과학 본시 16-16",
+  "question": [
+   "52세 여자가 갑상선암으로 수술을 받은 후 평소 대화 시에는 불편함이 없었으나 노래를 부를 때 고음이 나오질 않았다. 다음의 갑상선수술 과정 중 이 신경을 보호하기 위해 주의를 기울여야 하는 곳을 고르시오.",
+   "① Ligament of Berry를 처리하는 과정",
+   "② Inferior thyroid artery를 ligation 하는 과정",
+   "③ Superior thyroid artery를 ligation 하는 과정",
+   "④ Superior parathyroid gland를 thyroid로부터 박리하는 과정",
+   "⑤ Thyroid를 rotation 시켜 Recurrent laryngeal nerve를 찾아 보존하는 과정"
+  ],
+  "answer": [
+   "답: 3.",
+   "#17 superior laryngeal nerve는 Superior thyroid artery와 함께 내려온다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 410,
+  "section": "갑상샘 절제술의 합병증",
+  "tag": "4학년 외과학 본시 17-15, 3학년 외과학 본시 17-2-16",
+  "question": [
+   "50세 여자가 우측 갑상선의 유두상(papillary)암으로 갑상선절제술을 받았다. 수술 후 목소리가 허스키해지고 고음이 안 나와 불편함을 겪고 있었다. 다음 중 손상 가능성이 있는 신경은?",
+   "① 상 후두 신경(superior laryngeal nerve)",
+   "② 하 후두 신경(inferior laryngeal nerve)",
+   "③ 되돌이 후두 신경 (recurrent laryngeal nerve)",
+   "④ 목신경 고리 (ansa cervicalis)",
+   "⑤ 갑상선골 신경 (thyrohyoid nerve)"
+  ],
+  "answer": [
+   "답: 1."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 411,
+  "section": "갑상샘 절제술의 합병증",
+  "tag": "3학년 외과학 본시 13-1-32",
+  "question": [
+   "43세 여자가 우측 갑상선에 유두성(papillary) 암종으로 갑상선 절제술을 받았다. 수술 후 쉰 목소리가 났다. 이에 대한 설명으로 옳은 것의 조합은?",
+   "가. 수개월간 관찰하면서 기다려본다.",
+   "나. 양측 vocal cord palsy일 경우 기관지 절개술을 시행할 수 있다.",
+   "다. Vocal cord를 확인 후 palsy가 관찰될 경우 cordotomy를 시행할 수 있다.",
+   "라. 바로 응급수술을 시행하여 손상된 신경을 봉합한다.",
+   "① 가, 나, 다 ② 가, 다 ③ 나, 라 ④ 라 ⑤ 가, 나, 다, 라"
+  ],
+  "answer": [
+   "답: 1.",
+   "해설: RNL injury로 보입니다. 쉰 목소리가 났으므로 unilateral 혹은 운 좋게 성대가 열린 채로 다친 bilateral RNL일 수 있겠네요. 수술 후 RNL injury가 발생했다면 paresis(단순감각마비)일 가능성이 높아 일단 6개월~12개월 관찰하며, 양측 vocal cord palsy일 경우 airway가 막힐 가능성이 있으므로 기관지절개술 혹은 cordotomy을 시행하 수 있습니다. 다른 조치로는 cord lateralization, laryngeal reinnervation 등이 있겠습니다. – uptodate, Thyroidectomy / uptodate, Hoarseness in adults"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 412,
+  "section": "갑상샘 절제술의 합병증",
+  "tag": "3학년 외과학 21-2-28, 22-02-28",
+  "question": [
+   "갑상선암 진단 후 갑상선 절제를 받았다. 다음 그림에서 가리키는 구조물이 손상되었을 때 올 수 있는 합병증은?",
+   "① 쉰목소리",
+   "② 연하곤란",
+   "③ 호흡곤란",
+   "④ 호너 증후군",
+   "⑤ 고음발성장애"
+  ],
+  "answer": [
+   "답 : 5번",
+   "sup. laryngeal n.의 branch 손상 시 고음 발성 장애 가능"
+  ],
+  "images_q": [
+   "img/su/p0412_1.png"
+  ],
+  "images_a": [
+   "img/su/p0412_2.png"
+  ]
+ },
+ {
+  "no": 413,
+  "section": "갑상샘 절제술의 합병증",
+  "tag": "4학년 외과학 본시 13-10",
+  "question": [
+   "갑상선 전절제술(Total thyroidectomy)을 받고 수 시간 후 호흡곤란, 의식저하, 수술부위 부종이 심하였다. 적절한 처치는?",
+   "① 기관 내 삽관",
+   "② 기관지 절개술",
+   "③ 수술 창상의 즉각적 개방",
+   "④ 혈중 칼슘 농도 측정",
+   "⑤ 흉부 X-선 촬영 및 동맥혈 검사"
+  ],
+  "answer": [
+   "답: 3.",
+   "해설: Postoperative hematoma is a rare but potentially fatal complication of thyroid surgery. If a hematoma develops, it should be evacuated in the operating room. Patients diagnosed with a hematoma should be kept awake and promptly transported to the operating room for evacuation. In the operating room, in most cases the patient's neck should be cleansed with antiseptics, the incision opened, and blood from the hematoma evacuated all prior to intubation, as a large cervical hematoma might make intubation more difficult by compressing the larynx. – uptodate, Thyroidectomy"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 414,
+  "section": "갑상샘 절제술의 합병증",
+  "tag": "3학년 외과학 본시 14-1-17, 4학년 외과학 본시 18-24",
+  "question": [
+   "갑상선절제술 후 발생할 수 있는 합병증에서 응급으로 즉시 처치를 해야 하는 것은?",
+   "① 수술 부위에 생긴 통증",
+   "② 수술 창상에 발생한 감염",
+   "③ 신경 손상으로 인한 목소리 변화",
+   "④ 수술 부위의 출혈로 인한 호흡곤란",
+   "⑤ 저칼슘혈증으로 인한 손발의 저린 감각"
+  ],
+  "answer": [
+   "답: 4.",
+   "#17 출혈로 인한 기도폐쇄 관찰 시 즉시 병실에서 open drainage 해야합니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 415,
+  "section": "갑상샘 절제술의 합병증",
+  "tag": "3학년 외과학 21-1-21, 22-01-21, 23-01-21",
+  "question": [
+   "35세 여자가 우측 유방에 발생한 침윤 유관종으로 유방부분절제술 및 우측 겨드랑이 림프절곽청술을 받았다. 수술 후 어깨뼈가 천사날개 모양으로 변형되었다(winged scapula deformity). 수술 중 손상되었을 것으로 생각되는 신경은?",
+   "Subscapular nerve",
+   "Long thoracic nerve",
+   "Thoracodorsal nerve",
+   "Lateral pectoral nerve",
+   "Intercostobrachial nerve"
+  ],
+  "answer": [
+   "답: 2번",
+   "해설: 완전 짤야!! winged scapula deformity → long thoracic nerve",
+   "* long thoracic nerve (C5,6,7) - serratus anterior m. → winged scapula",
+   "* Intercostobrachial nerve - 위팔 내측 감각저하",
+   "* Thoracodorsal nerve - Latissimus dorsi m. → internal rotation, (팔을 못듦)"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 416,
+  "section": "부신 우연종",
+  "tag": "4학년 외과학 본시 19-15, 22-15, 23-15, 25-15",
+  "question": [
+   "55세 여자 환자가 건강검진을 위해 내원하여 찍은 CT에서 좌측 부신에 약 2cm 가량의 총물이 관찰되었다. 이러한 종물에서 나타나는 가장 혼한 소견은 무엇인가? (조한별)",
+   "① 갈색세포종",
+   "② 쿠싱 증후군",
+   "③ 부신피질암",
+   "④ 무증상",
+   "⑤ 전이성암"
+  ],
+  "answer": [
+   "답: 4.",
+   "해설: 다른 병을 검사하기 위해 찍은 영상 검사상 발견되는 부신 종양을 부신 우연종(adrenal incidentaloma)라고 합니다. 이름에서 알 수 있다시피 무증상(nonfunctioning adenoma)이 가장 흔합니다. 그 뒤에 pheochromocytoma, aderenocrtical carcinoma가 뒤따르고 있습니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 417,
+  "section": "갈색세포종",
+  "tag": "3학년 외과학 본시 15-1-50",
+  "question": [
+   "63세 남자가 갈색세포종을 진단 받고 일주일 후 부신절제수술이 예정되어 있다. 수술 전 투여해야 할 약제는?",
+   "① Corticosteroid",
+   "② Spironolactone",
+   "③ Inderal",
+   "④ Phenoxybenzamine",
+   "⑤ Metyrapone"
+  ],
+  "answer": [
+   "답: 4.",
+   "해설: Phenoxybenzamine은 irreversible non-selective alpha blocker다. A-blocker로 전처치 후에 beta-blocker를 사용할 수 있다. Beta-blocker를 먼저 쓰면 a-adrenergic receptor가 augmentation되어 hypertensive crisis가 일어난다. – Sabiston"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 418,
+  "section": "갈색세포종",
+  "tag": "3학년 외과학 본시 14-2-15, 재시 13-2-2",
+  "question": [
+   "부신 갈색세포종 환자에서 혈압이 170/120mmHg, 맥박이 102회/분, 혀와 피부는 건조하였다. 수술 전 처치로 적절한 것은?",
+   "① Prazosin",
+   "② Propranolol",
+   "③ Phenothiazine",
+   "④ Phenoxybenzamine",
+   "⑤ Calcium channel blocker"
+  ],
+  "answer": [
+   "답: 4."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 419,
+  "section": "갈색세포종",
+  "tag": "4학년 외과학 본시 15-11",
+  "question": [
+   "34세 여자 환자가 고혈압과 심한 두통을 호소하며 내원하였다. 영상 이미지는 사진과 같았다. 이 환자에 대하여 올바르게 설명한 것은?",
+   "① 수술 전 빈맥이 있으면 propranolol로 먼저 조절 후 phenoxybenzamine을 사용한다.",
+   "② 수술 전 혈압 및 맥박이 정상이면 특별한 조치 없이 수술을 시행한다.",
+   "③ 수술 전에 불안감을 해소하기 위해 모르핀을 투여한다.",
+   "④ 수술 전 24시간 소변검사에서 metanephrine이 증가한다.",
+   "⑤ 수술 전 alpha-adrenergic blockade를 적어도 3개월 이상 사용한다."
+  ],
+  "answer": [
+   "답: 4",
+   "#17 1번: a-blocker 먼저 사용 후 b-blocker 사용",
+   "2번: pheochromocytoma로 인해 catecholamine 분비가 증가되어 모든 혈관은 수축된 상태입니다. 수술후 종양이 제거되면 catecholamine 분비가 급감해서 혈관이 갑자기 확장되므로, hypovolemic shock의 위험이 있습니다. 따라서 혈압과 맥박이 정상이라 하더라도, 심지어는 고혈압이 있다 하더라도 소금섭취와 수분섭취를 통해 blood volume을 증가시켜야 합니다.",
+   "3번: morphine은 indirect catecholamine release를 야기하므로 추천되지 않습니다.",
+   "4번: Catecholamine의 과잉 분비를 증명하기 위해서 시행하는 초기검사는 24h urine fractionaed metanephrine 측정입니다. catecholamine의 대사산물인 metanephrine이 소변에서 얼마나 빠졌나 보는 검사입니다. 90%이상의 pheochromocytoma 환자에서 증가한다고 합니다.",
+   "5번: alpha-blocker를 1-2주정도 치료합니다."
+  ],
+  "images_q": [
+   "img/su/p0419_1.jpeg"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 420,
+  "section": "일차성 부갑상샘 항진증",
+  "tag": "3학년 외과학 본시 14-2-14, 재시 13-2-5",
+  "question": [
+   "부갑상선에 관한 설명으로 맞지 않는 것은?",
+   "① 부갑상선의 위치는 다양해서 50~60% 만이 정상 위치에 존재한다.",
+   "② 부갑상선 기능항진증의 약 80%는 single adenoma이다.",
+   "③ 3번째 pharyngeal pouch로부터 하부갑상선이, 4번째 pharyngeal pouch에서 상부갑상선이 발생한다.",
+   "④ Inf. Thyroid artery가 80%를 blood supply한다.",
+   "⑤ PTH와 calcitonin을 분비하여 calcium을 조절한다."
+  ],
+  "answer": [
+   "답: 5.",
+   "해설: Calcitonin은 thyroid의 Parafollicular C cell에서 분비된다. 그래서 MTC에서 calcitonin으로 재발 검사하죠."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 421,
+  "section": "일차성 부갑상샘 항진증",
+  "tag": "3학년 외과학 본시 15-1-24",
+  "question": [
+   "다음 중 부갑상선 기능항진증을 일으키는 원인으로 가장 흔한 것은?",
+   "① Parathyroid carcinoma",
+   "② Parathyroid single adenoma",
+   "③ Parathyroid multiple adenoma",
+   "④ Multiple endocrine neoplasia type I (MEN I)",
+   "⑤ Multiple endocrine neoplasia type II (MEN II)"
+  ],
+  "answer": [
+   "답: 2.",
+   "#17 Parathyoid solitary adenoma가 일차성부갑상샘항진증의 가장 흔한 원인(85%)이다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 422,
+  "section": "일차성 부갑상샘 항진증",
+  "tag": "3학년 외과학 본시 15-2-24",
+  "question": [
+   "50세 여자가 하지에 간헐적으로 통증을 느끼고 힘이 없어 내원하였다. 혈액검사에서 칼슘수치가 12mg/dL로 증가되어 있어 부갑상선호르몬 수치를 확인하니 200pg/mL 이상으로 증가되어 있었다. 경부초음파와 sestamibi scan 검사 소견은 다음 (그림 2)과 같았다. 다음 중 이 환자에서 가장 적절한 처치는 무엇인가?",
+   "① 세침흡입세포검사를 시행한다.",
+   "② 이상이 있는 부갑상선을 제거한다.",
+   "③ 이뇨제를 사용하여 칼슘을 배출시킨다.",
+   "④ 골 흡수를 억제하기 위해 calcitonin을 투여한다.",
+   "⑤ 혈중 칼슘을 빨리 낮추기 위해 즉시 생리식염수를 투여한다."
+  ],
+  "answer": [
+   "답: 2.",
+   "해설: 부갑상샘 기능 항진증은 증상이 있거나 증상이 없어도 Ca>11.2mg/이, BMD T-score<-2.5, 나이<50세, 내과적 치료가 힘들 때, GFR<60일 때 수술합니다. 85%가 single adenoma에 의하는데 이럴 때는 이상이 있는 것만 떼주고 모두 커져있는 hyperplasia일 때는 다 떼주고 하나를 forearm에 이식하거나 3개를 떼고 하나를 부분절제하는 방식을 택할 수 있습니다. -Sabiton, p.929"
+  ],
+  "images_q": [
+   "img/su/p0422_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 423,
+  "section": "일차성 부갑상샘 항진증",
+  "tag": "4학년 외과학 21-29",
+  "question": [
+   "건강하던 45세 여성이 건강검진에서 수치가 이상하다면 내원하였다. 혈액검사상 Calcium 11.2, phosphorus 2.1, PTH 180, T3 1.35, fT4 1.22 였다. 초음파상 다음과 같았다. 적절한 진단은?",
+   "① Solitary parathyroid adenoma",
+   "② Lymphocytic thyroiditis",
+   "③ Papillary thyroid carcinoma",
+   "④ MEN2 syndrome",
+   "⑤ Secondary hyperparathyroidism"
+  ],
+  "answer": [
+   "답: 1.",
+   "해설: 저것 외에도 혈액수치 많았습니다. 소변 검사 포함하여 모두 정상이어서 5번 아니고, 초음파상 단일 종괴 관찰되어 1번입니다.",
+   "#17 [전북 박지은] 부갑상샘 기능항진증입니다. Ca▲(>10.5mg/dL) P▼(<2.5mg/dL), PTH▲(ref. 14 ~ 65 pg/mL) 소견 보입니다. 소변 검사 등에서 이상 소견 없었다고 하니 일차성 부갑상샘 항진증으로 생각되며, 가장 흔한 원인은 solitary parathyroid adenoma입니다."
+  ],
+  "images_q": [
+   "img/su/p0423_1.gif"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 424,
+  "section": "일차성 부갑상샘 항진증",
+  "tag": "4학년 외과학 21-30",
+  "question": [
+   "62세 여성이 1년 반 전부터 발생한 변비, 우울, 피로, 식욕 부진, 구역감 등을 주소로 내원하였다. 혈액검사상 iPTH 765, total Ca 12, ionized calcium 2.58, P 1.7, ALP 11.3이었다. 시행한 초음파와 핵의학검사 결과는 다음과 같다. 적절한 조치는?",
+   "① 응급 normal saline 정주",
+   "② 부갑상선절제술 및 자가이식술",
+   "③ 1년 2회 혈액검사 추적관찰",
+   "④ 우측 하부 부갑상선절제술 및 수술 중 PTH 측정",
+   "⑤ 혈중 칼슘 농도를 낮추는 약물치료"
+  ],
+  "answer": [
+   "답: 4.",
+   "#18. Ca▲(>10.5mg/dL) P▼(<2.5mg/dL), PTH▲(ref. 14 ~ 65 pg/mL)로 부갑상샘항진증이다. 현재 증상이 있으므로 수술해야 한다. 수술 적응증에 해당하지 않는 경우는 매년 Serum Cr., 골밀도 측정하며 2회 ca level 측정하며 f/u한다."
+  ],
+  "images_q": [
+   "img/su/p0424_1.gif",
+   "img/su/p0424_2.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 425,
+  "section": "기타",
+  "tag": "3학년 외과학 본시 13-1-12",
+  "question": [
+   "가족 중 여러명에서 발생하는 종양이 유전성 종양임을 시사하는 소견이 아닌 것은?",
+   "① 양측성 종양",
+   "② 다발성 종양",
+   "③ 높은 연령에서 발생",
+   "④ 흔하게 발생하지 않는 성별에서 발생",
+   "⑤ 정신지체나 특징적인 피부 병변이 있는 경우"
+  ],
+  "answer": [
+   "답: 3."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 426,
+  "section": "탈장",
+  "tag": "3학년 외과학 본시 26-01-??",
+  "question": [
+   "Q. 특이 과거력이 없는 60세 남자가 한 달 전부터 좌측 사타구니에 만져지는 종물을 주소로 내원하였다. 종물은 기침을 하거나 오래 일어서 있으면 튀어나오고 누워있으면 들어가는 양상을 보였으며 최근 일주일 사이에 크기가 증가하였다고 한다. 신체 진찰에서 종물을 눌렀을 때 쉽게 환원되며 정복이 되었고 통증은 없었다. 치료는?",
+   "1. 경과 관찰",
+   "2. 수액 치료",
+   "3. 진통제 투여",
+   "4. 정규 수술",
+   "5. 응급 수술"
+  ],
+  "answer": [
+   "답: 4",
+   "【유사】 3학년 외과학 본시 25-02-27, 유사문제는 “약간의 통증을 호소”했다는 점, 선지 구성이 일부 다름. 정답은 동일.",
+   "해설: 서혜부 탈장의 소견을 보인다. 서혜부 탈장의 치료는 도수 정복 시도 후 수술적 치료(고위 결찰, high ligation)이다.  수개월 이내에 감돈이나 교액으로 이어질 가능성이 높기 때문이다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 427,
+  "section": "탈장",
+  "tag": "3학년 외과학 본시 26-01-??",
+  "question": [
+   "Q. 65세 남자가 우측 서혜부의 돌출되는 종물을 주소로 내원하였다. 이 종물은 서혜관 인대(inguinal ligament) 상부에 위치하며, 누우면 사라지고 기침을 하면 다시 튀어나왔다. 복부골반 CT (computed tomography)에서 하복벽동맥(inferior epigastric artery)의 바깥쪽(lateral)에서 발생한 것을 확인하였다. 진단은?",
+   "1. 음낭수종",
+   "2. 직접 서혜부 탈장",
+   "3. 대퇴 탈장",
+   "4. 폐쇄공 탈장",
+   "5. 간접 서혜부 탈장"
+  ],
+  "answer": [
+   "답: 5번",
+   "해설: inferior epigastric artery의 바깥쪽을 통해 나오는 탈장은 “간접” 서혜부 탈장이다.",
+   "음낭수종은 환원되지 않고 투광검사 양성이다.",
+   "직접 탈장은 하복벽동맥 안쪽(Hesselbach 삼각)에서 생긴다.",
+   "대퇴 탈장은 서혜인대 아래에 생기고 여성에 흔하다.",
+   "폐쇄공 탈장은 고령의 마른 여성에 흔하고 Howship-Romberg sign(고관절을 움직일 때 허벅지 안쪽부터 무릎까지 찌릿한 통증이나 감각이상이 나타나는 현상)이 나타난다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 428,
+  "section": "탈장",
+  "tag": "4학년 외과학 26-1-26. (4학년 본시 19-50, 22-50, 23-50, 25-50과 유사) 80세 남성, 우측 서혜부 종괴, strangulated hernia 의심되는 소견이 제시됨. 손으로 밀어넣어도 들어가지 않음.",
+  "question": [
+   "1) 도수정복 재시도",
+   "2) 수액, 항생제",
+   "3)",
+   "4) 정규 수술",
+   "5) 응급 수술"
+  ],
+  "answer": [
+   "정답 ⑤ 응급 수술",
+   "교액 탈장은 탈장된 장의 혈류가 막혀 허혈과 괴사가 진행 중인 상태이므로 바로 응급 수술을 해야 한다.",
+   "① 도수정복 재시도: 도수정복은 감돈 탈장이면서 교액 소견이 없을 때만 시도한다. 교액이 의심되는 경우에 밀어 넣으면 괴사된 장이 그대로 복강 안으로 들어가 버리거나, 탈장낭째 들어가는 reduction en masse가 생길 수 있어 금기다.",
+   "② 수액, 항생제: 수술 전 준비로 같이 하는 처치일 뿐, 이것만으로는 치료가 되지 않는다.",
+   "③ 복원되지 않은 선지.",
+   "④ 정규 수술: 그냥 들어가는 환원성 탈장에서 시행한다. 교액 탈장에서 정규 수술까지 기다리면 장 괴사와 천공으로 진행한다.",
+   "⑤ 응급 수술: 정답. 수술 중 장의 생존 여부를 확인하고, 괴사가 있으면 장절제를 한다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 429,
+  "section": "탈장",
+  "tag": "4학년 외과학 26-1-33. 82세 여환 좌측 서혜부 통증으로 내원. 대퇴동맥 내측, 서혜부 인대 하측 덩이 만져짐. 진단은?",
+  "question": [
+   "1. 직접 서혜부 탈장",
+   "2. 간접 서혜부 탈장",
+   "3. 대퇴탈장",
+   "4. 폐쇄공탈장",
+   "5. 열공탈장"
+  ],
+  "answer": [
+   "정답 ③ 대퇴탈장",
+   "서혜인대 아래에서, 대퇴정맥의 내측에서 만져지는 종괴는 대퇴관(femoral canal)을 통해 나온 대퇴탈장이다. 고령 여성에서 서혜부 아래쪽 통증과 종괴로 오는 것도 대퇴탈장의 전형적인 양상이다.",
+   "③ 대퇴탈장: 정답. 탈장 입구가 좁아 감돈·교액 위험이 가장 높으므로 증상이 없어도 진단되면 수술한다. Cooper 인대를 이용한 McVay 봉합이나 복강경 메쉬 수술로 대퇴관까지 덮는다.",
+   "① 직접 서혜탈장: 서혜인대 위, 하복벽혈관 내측의 Hesselbach 삼각으로 나온다. 후벽 약화로 생기며 고령 남성에 많다.",
+   "② 간접 서혜탈장: 서혜인대 위, 하복벽혈관 외측의 내서혜륜으로 나온다. 남녀 모두에서 가장 흔한 탈장이다.",
+   "④ 폐쇄공탈장: 마른 고령 여성에 많지만 대퇴 내측 통증(Howship-Romberg 징후)이 특징이고, 깊이 있어 체표에서 종괴가 잘 만져지지 않는다.",
+   "⑤ 열공탈장: 횡격막의 식도열공탈장(hiatal hernia)으로 위치가 전혀 다르다."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0429_1.jpeg"
+  ]
+ },
+ {
+  "no": 430,
+  "section": "탈장",
+  "tag": "4학년 외과학 26-1-52-1. 72세 여자가 우측 서혜부 아래쪽의 종괴와 통증을 주소로 내원하였다. 신체진찰에서 종괴는 서혜인대 아래에 위치하며 대퇴정맥의 내측에서 촉지되었다. 가장 가능성이 높은 진단은?",
+  "question": [
+   "① 직접 서혜탈장",
+   "② 간접 서혜탈장",
+   "③ 대퇴탈장",
+   "④ 폐쇄공탈장",
+   "⑤ 열공탈장"
+  ],
+  "answer": [
+   "정답 ③ 대퇴탈장",
+   "33번 참고 (동일 문제로 추정)"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 431,
+  "section": "탈장",
+  "tag": "3학년 외과학 본시 25-01-19",
+  "question": [
+   "19. 83세 여성이 복통과 구토를 주소로 응급실로 내원하였다. 복부 CT상 대퇴동맥 내측으로 소장이 탈출되어 있었으며, 장의 혈류는 감소되어 있었다. 적절한 조치를 고르시오. (문지영)",
+   "1. 경과관찰 후 정규 복강경 수술을 고려한다.",
+   "2. 즉시 항생제 투여 후 퇴원한다.",
+   "3. 응급 개복 수술을 시행한다.",
+   "4. 통증부위 냉찜질을 시행한다.",
+   "5. 초음파를 시행한다.",
+   "Femoral hernia이고CT에서 장 혈류 감소까지 보였다는 것은 이미 strangulated femoral hernia→ 응급수술 필요"
+  ],
+  "answer": [
+   "답: 3",
+   "Femoral hernia의 경우 공간이 좁고 herniation된 장이 lacunar lig.에 칼처럼 눌리는 형태로 strangulation이 되기쉬워 항상 응급",
+   "이외의 탈장도 다음과 같은 strangulation소견 있으면 응급수술, 이외에는 elective",
+   "*탈장 부위 압통, 피부색 변화, persistent severe pain, 오심구토, 발열, tachycardia"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0431_1.jpeg",
+   "img/su/p0431_2.jpeg",
+   "img/su/p0431_3.png",
+   "img/su/p0431_4.png"
+  ]
+ },
+ {
+  "no": 432,
+  "section": "탈장",
+  "tag": "4학년 외과학 본시 16-49, 18-50",
+  "question": [
+   "탈장에 대한 설명으로 맞는 것은?",
+   "① 여성의 경우 대퇴탈장이 가장 흔하다.",
+   "② 어린이의 탈장에서 후복벽 보강이 필요하다.",
+   "③ 대퇴탈장에서는 감돈 현상이 상대적으로 흔하다.",
+   "④ 탈장은 심하지 않은 경우 수술적 치료가 필요 없다.",
+   "⑤ 남성의 경우 서혜부와 대퇴부에 발생되는 탈장 중 가장 흔한 것은 직접 탈장이다."
+  ],
+  "answer": [
+   "답: 3.",
+   "해설: 남자 여자 모두 indirect inguinal hernia가 가장 흔하며 이는 제대로 닫히지 않은 processus vaginalis를 통해 탈장이 일어나는 것입니다. 하지만 성인에서 Posterior wall이 약해져 Hesselbach triangle(rectus sheath, inferior epigastric vessels, inguinal ligament)로 직접 탈장되는 direct inguinal hernia가 일어날 수 있습니다. 따라서 소아에서는 후복벽 보강이 필요하지 않죠. 여자에서 대퇴탈장이 더 흔하긴 하며(그래도 m/c는 indirect임!) 대퇴탈장에서 감돈 현상이 더 잘 일어나긴 합니다. 탈장의 기본적 치료는 수술적 치료입니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 433,
+  "section": "탈장",
+  "tag": "3학년 외과학 본시 13-1-34, 재시 16-1-34",
+  "question": [
+   "서혜부 탈장에 대한 설명으로 옳지 않은 것을 고르시오.",
+   "① 남성에서 여성보다 흔하며, 간접탈장이 직접탈장보다 흔하다.",
+   "② 대퇴부 탈장은 감돈될 가능성이 많다.",
+   "③ 왼쪽보다 오른쪽에서 더 흔하게 발생한다.",
+   "④ 소아의 서혜부 탈장의 치료 원칙은 나이에 상관없이 수술이다.",
+   "⑤ 남성에서 가장 흔하게 발생하는 탈장은 대퇴 탈장이다."
+  ],
+  "answer": [
+   "답: 5.",
+   "#17 탈장의 역학",
+   "- M>F, Rt.>Lt.",
+   "- Inguinal hernia가 가장 흔하다 (Inguinal hernia 중에서도 indirect>direct)",
+   "- Indirect inguinal hernia가 남,여 모두에서 가장 많은 hernia"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 434,
+  "section": "탈장",
+  "tag": "4학년 외과학 본시 14-6",
+  "question": [
+   "서혜부 탈장의 해부학적 구조물은 고환이 하강하며 복벽구조물이 변화한 것이다. 다음 중 맞지 않는 것은?",
+   "① 탈장낭 – 복막(hernia sac – peritoneum)",
+   "② 고환올림근 – 내복사근(cremaster m. – internal oblique m.)",
+   "③ 내정삭근막 – 배가로근막(internal spermatic fascia – transversalis fascia)",
+   "④ 장치골근막 – 복횡근(ileopubic tract – trasversus abdominis m.)",
+   "⑤ 서혜인대 – 배바깥빗근(inguinal ligament – external oblique m.)"
+  ],
+  "answer": [
+   "답: 4.",
+   "해설: hernia sac은 당연히 복막이겠죠. 고환올림근은 일부 internal oblique muscle에 의해 형성되며 그 안쪽에 있는 Internal spermatic fascia는 internal oblique muscle보다 안쪽에 있는 transversalis fascia가 하강하며 형성됩니다. Iliopubic tract는 transversalis fascia, transverse abdominis의 aponeurosis, 다시 transversalis fascia로 구성되는 공간인데 trasnversalis fascia가 구성한다고 보는 게 맞겠습니다. (transverse abdominis muscle이 있고 muscle의 끝에 붙어있는 aponeurosis가 있겠고, muslce을 앞뒤로 감싸는 fascia가 이어져 aponeurosis의 앞뒤를 감싸는데 이게 완전히 붙지 않아서 공간이 만들어진다는 거죠.) Inguinal ligament는 가장 바깥층이니까 external oblique fascia에 의해 형성되고 Lacunar ligament는 inguinal ligament의 일부가 medial 쪽으로 뻗쳐서 형성됩니다. – Sabiston"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 435,
+  "section": "탈장",
+  "tag": "4학년 외과학 본시 13-27",
+  "question": [
+   "남자의 샅굴탈장에서 볼 수 있는 서혜인대(Inguinal ligament)는 복벽의 어느 층에 해당하는가?",
+   "① 배가로근막(Transversalis fascia)",
+   "② 고환올림근(Cremaster muscle)",
+   "③ 배가로근(Transversus abdominis muscle)",
+   "④ 배속빗근(Internal oblique muscle)",
+   "⑤ 배바깥빗근(External oblique muscle)"
+  ],
+  "answer": [
+   "답: 5."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 436,
+  "section": "탈장",
+  "tag": "3학년 외과학 본시 14-2-40, 4학년 외과학 본시 15-8, 본시 14-7, 본시 13-28",
+  "question": [
+   "샅굴탈장(서혜부탈장)과 넙다리탈장(대퇴탈장)에 대한 설명으로 옳은 것은?",
+   "① 남성의 경우 서혜부와 대퇴부에 발생하는 탈장 중 가장 흔한 것은 직접탈장이다.",
+   "② 여성의 경우 대퇴탈장이 가장 흔하다.",
+   "③ 대퇴탈장에서는 감돈 현상이 상대적으로 흔하다.",
+   "④ 어린이의 탈장에서 후복벽 보강이 필요하다.",
+   "⑤ 탈장은 심하지 않은 경우 수술적 치료가 필요 없다."
+  ],
+  "answer": [
+   "답: 3."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 437,
+  "section": "탈장",
+  "tag": "3학년 외과학 본시 18-1-50, 19-2-50, 21-1-50, 22-01-50, 23-01-50",
+  "question": [
+   "75세 남자 환자가 내원 2시간 전부터 우측 고환의 종괴 및 통증이 있어 응급실로 왔다. 환자는 2년 전부터 우측 서혜부에 종괴가 수시로 나왔다가 가라앉는 증상이 있었으나 아프지 않아 특별한 처치 없이 지냈다고 한다. 내원 당일 무거운 짐을 들어 올린 후 상기 증상이 있었다고 한다. 병원에 내원하여 종괴를 환원하려 하였으나 실패하였다. 처치는?",
+   "경과 관찰",
+   "복대착용",
+   "응급 수술",
+   "항생제 투여",
+   "주사기로 흡인하여 종괴의 내용물 확인"
+  ],
+  "answer": [
+   "답: 3",
+   "해설: Inguinal hernia. 비수술적 정복 시도하였으나 실패, 통증-장의 incarceration. 오래 지속되면 strangulation되어 장이 썩을 수 있기 때문에 수술로 교정."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 438,
+  "section": "탈장",
+  "tag": "4학년 외과학 본시 19-50, 22-50, 23-50, 25-50",
+  "question": [
+   "42세 남자가 내원 당일 오전에 오른쪽 서혜부에 덩이가 있었고 내원 5시간 전부터는 통증이 있어 응급실로 내원하였다. 덩이는 오른쪽 서혜부에서 음낭부위까지 분포하고 있었고 덩이 부위에 심한 압통이 있었다. 환자의 생징후는 혈압 120/80mmHg, 맥박 90회/분, 호흡수 18 회/분, 체온은 38.5℃였다. 복부팽만 소견도 동반되어 있었다. 다음 중 이 환자에게 가장 적절한 처치는? (박다연)",
+   "① 절개 배농",
+   "② 응급 수술",
+   "③ 도수 정복",
+   "④ 항생제 투여",
+   "⑤ 진통제 투여 후 경과 관찰"
+  ],
+  "answer": [
+   "답: 2.",
+   "해설: 통증이 있는 탈장은 감돈(incarceration)이나 교액(strangulation)을 의심해야 합니다.",
+   "교액은 응급 수술을 요하기 때문에 둘의 감별은 굉장히 중요한데, 장 폐색으로 인한 구역/구토, 복부 팽만, 복통, 전신 증상(빈맥, 고열) 등이 감별점이 됩니다. 현재 환자 통증이 발생한지 5시간이 지났고, 체온 상승, 복부 팽만이 있어 교액 탈장 의심 하에 응급 수술이 필요합니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 439,
+  "section": "탈장",
+  "tag": "4학년 외과학 본시 13-26",
+  "question": [
+   "여성에서 가장 흔한 탈장의 종류는?",
+   "① 직접샅굴탈장(직접 서혜부탈장)",
+   "② 대퇴탈장(넙다리탈장)",
+   "③ 간접샅굴탈장(간접 서혜부탈장)",
+   "④ 폐쇄공탈장(Obturator hernia)",
+   "⑤ 스피겔탈장(Spigelian hernia)"
+  ],
+  "answer": [
+   "답: 3."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 440,
+  "section": "탈장",
+  "tag": "3학년 외과학 본시 16-1-50 4학년 외과학 본시 21-46",
+  "question": [
+   "다음 복강경사진의 설명으로 틀린 것은?",
+   "① 우측 서혜부탈장이다.",
+   "② 개방성초상돌기를 따라 발생한다.",
+   "③ 하셀바흐 삼각 외측에서 탈장이 발생한다.",
+   "④ 간접 서혜부탈장이다.",
+   "⑤ 치료는 탈장낭의 단순결찰이다."
+  ],
+  "answer": [
+   "답: 5.",
+   "해설: 사진이 없습니다만… inguinal hernia가 우측에서 더 잘 발생한다는 점에서 맞을 것 같고 2, 3, 4 모두 indirect inguinal hernia에 해당하는 내용입니다. 복강경으로 한다는 것 자체가 tissue repair를 한다는 뜻입니다. TEP와 TAPP 두가지 접근법이 있죠."
+  ],
+  "images_q": [
+   "img/su/p0440_1.jpeg"
+  ],
+  "images_a": []
+ }
+]

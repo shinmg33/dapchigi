@@ -1,0 +1,560 @@
+[
+ {
+  "no": 161,
+  "stem": "창상 치유과정에서 나타나는 세포로 glycoprotein 및 혈관의 투과성을 높여주는 serotonin, 백혈구의 조직 및 세균의 탐식작용을 도와주는 효소 등의 물질을 분비하는 세포는?",
+  "choices": [
+   "PMN cell",
+   "Macrophages",
+   "Lymphocytes",
+   "Fibroblast",
+   "Platelet"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 162,
+  "stem": "다음 중 정상적인 창상치유를 위하여 꼭 필요하며, 부족할 경우 창상지연을 유발하게 되는 것과 관련하여 가장 중요한 세포는?",
+  "choices": [
+   "Macrophage",
+   "Nerutrophil",
+   "Lymphocyte",
+   "Fibrpblast",
+   "Platelet"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 163,
+  "stem": "다음 창상 치유 과정 중 염증단계에서 혈소판에 의한 지혈 후 혈관을 확장시켜 다른 세포의 유입을 돕는 기능을 하는 세포는?",
+  "choices": [
+   "Mast cell",
+   "Neutrophil",
+   "Platelet",
+   "Lymphocyte",
+   "Macrophage"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 164,
+  "stem": "다음 중 내적 및 외적 혈전 생성과정의 마지막 산물로 세포들이 이동 할 수 있는 기질로 작용하여 창사치유에 필요한 요소인 것은?",
+  "choices": [
+   "Thrombin",
+   "Fibrin",
+   "Proteoglycan",
+   "Fibronectin",
+   "Clot"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 165,
+  "stem": "다음 중 교원질(Collagen) 합성에서 세포막의 microtubule을 통해서 세포외로 배출되는 형태는 어느 것인가?",
+  "choices": [
+   "Tripeptide",
+   "Polypeptide chain",
+   "Preprocollagen",
+   "Procollagen",
+   "Collagen"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 166,
+  "stem": "창상 치유 과정에서 skin tensile strength가 정상의 80%에 도달하는 기간은?",
+  "choices": [
+   "2주",
+   "6주",
+   "3개월",
+   "6개월",
+   "1년"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 167,
+  "stem": "다음 콜라겐(collagen) 종류 중 혈관에 있는 콜라겐의 65%를 차지하며 나이가 많아짐에 따라 양이 증가하는 것은?",
+  "choices": [
+   "I",
+   "II",
+   "III",
+   "IV",
+   "V"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 168,
+  "stem": "Fetal wound healing의 특징으로 옳은 것은?",
+  "choices": [
+   "Fetal fibroblast의 migration이 느리다.",
+   "Fetal wound에서 collagen synthesis rate가 작다.",
+   "Inflammatory cell infiltration이 증가되어 있다.",
+   "TGF-β3 등의 growth factor expression이 적다.",
+   "Hyaluronic acid의 양이 많다."
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 169,
+  "stem": "Fetal wound healing의 특징으로 옳은 것은?",
+  "choices": [
+   "Fetal fibroblast의 migration이 느리다.",
+   "Collagen synthesis rate가 작다.",
+   "Inflammatory cell infiltration이 증가되어 있다.",
+   "TGF-β3 등의 growth factor secretion가 많다.",
+   "Hyaluronic acid의 양이 적다."
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 170,
+  "stem": "다음 중 gelatinases로서 만성 창상에서 특징적으로 증가되는 조합은?",
+  "choices": [
+   "MMP1, MMP8",
+   "MMP2, MMP9",
+   "MMP3, MMP11",
+   "MMP7, MMP12",
+   "MMP13, MMP18"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 171,
+  "stem": "개물림 상처감염에 사용되는 일차적 경구 항생제는?",
+  "choices": [
+   "Cephalexin",
+   "Doxycycline",
+   "Clindamycin",
+   "Metronidazole",
+   "Amoxicillin/clavulanate"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 172,
+  "stem": "좌측 윗눈꺼풀 부위의 단순 열상으로 일차봉합술을 시행한 4세 환아의 적합한 발사 시기는?",
+  "choices": [
+   "2일",
+   "4일",
+   "7일",
+   "10일",
+   "14일"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 173,
+  "stem": "Z plasty의 축상 연장길이",
+  "choices": [],
+  "answer": [],
+  "answerText": "30도 = 약 25%, 45도 = 약 50%, 60도 = 약 75%"
+ },
+ {
+  "no": 174,
+  "stem": "20세 여환 2년여전 귓불에 피어싱 시술 후 서서히 커지는 1 x 1.5 cm 크기의 만져지는 붉은 종물을 주소로 내원하였다. 종괴는 가려움증과 간헐적인 통증을 동반하였고 주변 경계를 넘어서 커졌다고 한다. 이 종물의 적합한 진단명은?",
+  "choices": [
+   "Dematofibroma",
+   "Keloid",
+   "Lipoma",
+   "Dermoid cyst",
+   "Dermatofibrosarcoma protuberans (DFSP)"
+  ],
+  "answer": [
+   2
+  ],
+  "images": [
+   "img/ps/p0174_1.png"
+  ]
+ },
+ {
+  "no": 175,
+  "stem": "다음 중 흉터를 평가하는데 있어서 Vancouver Scar Scale의 항목에 포함되지 않는 것을 고르시오.",
+  "choices": [
+   "Pigmentation",
+   "Vascularity",
+   "Pliability",
+   "Length",
+   "Height"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 176,
+  "stem": "다음 중 Vascularity, Pigment, Pliability, Height로 흉터를 평가하는 방법은?",
+  "choices": [
+   "VAS",
+   "Vancouver Scar Scale",
+   "?",
+   "Brook’s scar evaluation scale",
+   "?"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 177,
+  "stem": "비후성 반흔의 치료에서 수화작용(hydration)의 증가를 통한 염증성 cytokine을 감소시키는 원리를 이용한 것은?",
+  "choices": [
+   "pulsed-dye laser",
+   "silicone sheet",
+   "pressure garment",
+   "intralesional corticosteroid",
+   "hydroquinone"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 178,
+  "stem": "다음 중 비후성반흔 및 켈로이드의 비호발부위는?",
+  "choices": [
+   "귀",
+   "등",
+   "전흉부",
+   "손바닥",
+   "상완부"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 179,
+  "stem": "다음 켈로이드와 비후성 반흔의 감별에 있어 비후성 반흔에서 더 많이 나타나는 것은?",
+  "choices": [
+   "수분함량",
+   "DNA함량",
+   "섬유모세포",
+   "점액성 바탕질",
+   "창백하게 염색되는 콜라겐"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 180,
+  "stem": "임상적으로 켈로이드와 비후성 반흔을 구분하는 가장 큰 차이점은?",
+  "choices": [
+   "흉터의 높이",
+   "지속 기간",
+   "흉터의 긴장도",
+   "흉터의 색깔",
+   "수상범위를 넘어서 발생"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 181,
+  "stem": "켈로이드에 관한 설명으로 옳은 것은?",
+  "choices": [
+   "Fibrolast가 증가해 있다.",
+   "비교적 빠르게 발생한다.",
+   "완전 절제하는 경우 재발은 드물다.",
+   "기존 창상 부위를 넘어 정상피부까지 침범한다.",
+   "백인에게서 호발한다."
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 182,
+  "stem": "켈로이드에 관한 설명이다. 옳은 것을 고르시오.",
+  "choices": [
+   "중심부위에 많은 양의 섬유모세포가 증가되어 있다.",
+   "세포사멸사관련 유전자 발현이 증가되어 있다.",
+   "완전절제하는 경우 재발은 드물다.",
+   "정상피부를 침범하지 않는다.",
+   "비후성 반흔에 비하여 구축의 빈도는 드물다."
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 183,
+  "stem": "다음 켈로이드와 비후성 반흔의 감별에 있어 비후성 반흔에서 더 많이 나타나는 것은?",
+  "choices": [
+   "수분함량",
+   "DNA함량",
+   "이물반응",
+   "점액성 바탕질",
+   "창백하게 염색되는 콜라겐"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 184,
+  "stem": "다음 중 조작확장술의 좋은 적응증이 아닌 경우는?",
+  "choices": [
+   "광범위한 반흔",
+   "방사선 치료를 받은 부위",
+   "외상성 두피결손",
+   "압박궤양",
+   "유방 절제 후 재건"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 185,
+  "stem": "다음 중 조직확장술을 이용한 재건 시 가장 흔한 합병증은?",
+  "choices": [
+   "감염",
+   "장액종",
+   "피판괴사",
+   "생리식염수의 누출",
+   "조직확장기의 노출"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 186,
+  "stem": "19. 다음 중 조직확장술을 이용한 재건 시 가장 흔한 합병증은? / 이거 나왔는데 4번 5번이 뭔가 다른 선지로 나옴 4글자... 경계노출? 이런 식으로 나와서 헷갈렸음 5번이랑 제일 비슷한 거 찍고 나옴... / 4학년 성형외과학 본시 21-28 / 조직 확장기 시술 시 시행 후 증가하는 것은? / ① Bone density / ② Bone thickness / ③ Muscle volume / ④ Dermis thickness / ⑤ Epidermis thickness",
+  "choices": [
+   "감염",
+   "장액종",
+   "피판괴사",
+   "생리식염수의 누출",
+   "조직확장기의 노출"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 187,
+  "stem": "Z 성형술의 사용 목적으로 옳지 않은 것은?",
+  "choices": [
+   "선상 반흔 구축의 길이 연장",
+   "조직의 괴사 방지",
+   "반흔의 방향 전환",
+   "직선 반흔의 분산",
+   "조직의 축을 회전"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 188,
+  "stem": "Z-plasty에 대한 설명으로 옳은 것은?",
+  "choices": [
+   "선상 반흔 구축의 길이 연장",
+   "천공지 피판의 일종이다.",
+   "분산 반흔의 직선화",
+   "흉터방향을 피부긴장선의 수직으로 전환",
+   "삼각 피판의 크기가 클수록 피판 뒤틀림이 감소하고 봉합이 수월하다"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 189,
+  "stem": "Z-plasty에 대한 설명이 아닌 것은?",
+  "choices": [
+   "절개선을 근육 수축 방향과 일치하도록 한다.",
+   "Lineal skin contracture을 방지한다.",
+   "절개선이 직선이 되지 않도록 한다.",
+   "Scar의 방향과 axis를 바꾸어 준다.",
+   "None of above"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 190,
+  "stem": "Z-plasty에 대한 내용이다. 옳지 않은 것은?",
+  "choices": [
+   "절개선이 Z자 모양을 만들고 있는 2개의 삼각피판이 그 위치를 서로 바꾸는 술식이다.",
+   "Z성형술이 완료되면 Z자는 90도 회전하여 뒤집힌 상태가 된다.",
+   "중심변의 길이가 길수록, 변사이의 각도가 클수록 구축된 반흔의 길이가 많이 늘어난다.",
+   "Z성형술의 사용 목적은 선상반흔의 길이 단축, 반흔의 직선화, 조직의 축의 회전 등이다.",
+   "Multiple Z-plasty, Half Z-plasty, Double opposing Z-plasty 로 변형되어 사용되기도 한다."
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 191,
+  "stem": "다음 중 Z-plasy의 장점은? / 가. Linear skin contracture 를 방지한다. / 나. 절개선이 직선이 되지 않도록 한다. / 다. Scar 의 방향과 axis를 바꾸어 준다. / 라. 절개선을 근육수축 방향과 일치하도록 한다.",
+  "choices": [
+   "가, 나, 다",
+   "가, 다",
+   "나, 라",
+   "라",
+   "가, 나, 다, 라"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 192,
+  "stem": "음압으로 상처재생할때 적절한 압력은?",
+  "choices": [],
+  "answer": [],
+  "answerText": "125 mmHg"
+ },
+ {
+  "no": 193,
+  "stem": "다음 그림에 해당하는 pressure sore의 NPIAP (National Pressure Injury Advisory Panel) staging은?",
+  "choices": [
+   "Stage 1",
+   "Stage 2",
+   "Stage 3",
+   "Stage 4",
+   "Unstageable"
+  ],
+  "answer": [
+   4
+  ],
+  "images": [
+   "img/ps/p0193_1.png"
+  ]
+ },
+ {
+  "no": 194,
+  "stem": "다음 그림에 해당하는 pressure sore의 NPIAP (National Pressure Injury Advisory Panel) staging은?",
+  "choices": [
+   "Stage 1",
+   "Stage 2",
+   "Stage 3",
+   "Stage 4",
+   "Unstageable"
+  ],
+  "answer": [
+   4
+  ],
+  "images": [
+   "img/ps/p0194_1.png"
+  ]
+ },
+ {
+  "no": 195,
+  "stem": "다음 욕창 환자의 National Pressure Ulcer Advisory Panel(NPUAP) stage는?",
+  "choices": [
+   "StageⅠ",
+   "StageⅡ",
+   "StageⅢ",
+   "StageⅣ",
+   "Unstageable"
+  ],
+  "answer": [
+   2
+  ],
+  "images": [
+   "img/ps/p0195_1.png"
+  ]
+ },
+ {
+  "no": 196,
+  "stem": "다음 중 압력에 의해 가장 쉽게 손상받는 조직은?",
+  "choices": [
+   "근막",
+   "지방",
+   "근육",
+   "신경",
+   "피부"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 197,
+  "stem": "압박궤양에 대한 내용이다. 틀린 것은?",
+  "choices": [
+   "End-capillary arterial pressure(32 mmHg)의 두 배이상 압력으로 2시간 이상 계속적인 압박을 가할 때 발생한다.",
+   "근육은 산소요구량이 피부보다 많기 때문에 허혈에 민감하여 쉽게 궤양이 발생한다.",
+   "압박궤양 재발이 장기적으로 가장 많이 발생하는 합병증으로, 재발의 근본적인 원인을 제거해야 한다.",
+   "좌골욕창(Ischial pressure sore)은 tensor fasciae latae flap, Vastus lateralis flap의 피판술이 사용된다.",
+   "환자가 앉아 있을 때 shear force를 줄이기 위해서 수직으로 앉는 것보다 비스듬히 앉는 것이 조직의 손상을 줄일 수 있다."
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 198,
+  "stem": "압박궤양에 대한 설명 중 맞는 조합은? / 가. 일반적으로 70 mmHg로 2시간 이상 계속적인 압박을 가할 때 발생한다. / 나. 피부보다 심부 근육에서 괴사되는 면적이 광범위하게 일어난다. / 다. 습기, 마찰, 쏠리는 힘등이 요인으로 작용한다. / 라. 술전 환자의 영양상태가 중요하다.",
+  "choices": [
+   "가, 나, 다",
+   "가, 다",
+   "나, 라",
+   "라",
+   "가, 나, 다, 라"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 199,
+  "stem": "압박 궤양의 요인 중 2시간 이상 지속 시 조직의 비가역적 손상이 발생할 수 있는 최소 압력은?",
+  "choices": [
+   "20 mmHg",
+   "30 mmHg",
+   "40 mmHg",
+   "70 mmHg",
+   "100 mmHg"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 200,
+  "stem": "다음은 압박궤양의 치료에 관한 설명이다. 옳지 않은 것을 고르시오.",
+  "choices": [
+   "Pressure modulation이 중요하다.",
+   "영양부족은 반드시 교정되어야 한다.",
+   "Osteomyelitis가 동반되는 경우 적절한 변연절제술(debridement)와 biopsy directed antibiotic therapy가 중요하다.",
+   "음압치료시 압력은 일반적으로 125mmHg로 유지한다.",
+   "피판술을 이용한 압박궤양 치료시 합병증을 예방하기 위하여 최소한의 변연절제술을 시행하는 것이 중요하다."
+  ],
+  "answer": [
+   5
+  ]
+ }
+]

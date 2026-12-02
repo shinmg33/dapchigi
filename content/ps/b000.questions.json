@@ -1,0 +1,585 @@
+[
+ {
+  "no": 1,
+  "stem": "피판술 후 허혈에 내성이 가장 강한 조직은?",
+  "choices": [
+   "skin",
+   "nerve",
+   "muscle",
+   "bone",
+   "intestine"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 2,
+  "stem": "허혈에 가장 내성이 강한 조직은?",
+  "choices": [
+   "skin",
+   "muscle",
+   "nerve",
+   "bone",
+   "intestine"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 3,
+  "stem": "Hemiglossectomy 후 재건에서 가장 선호되는 flap은? / 2학년 두경부학 26-17 / Tongue cancer 제거 수술 후 혀의 1/3 정도의 defect가 있을 때 가장 선호되는 재건 수술 방법은? / ① Pentagonal anterolateral thigh musculocutaneous flap / ② Anterolateral thigh musculocutaneous flap / ③ Anterolateral thigh perforator flap / ④ Radial forearm flap / ⑤ Tensor fascia lata musculocutaneous flap",
+  "choices": [
+   "Radial forearm",
+   "Medial sural a. perforator",
+   "Latissimus dorsi musculocutaneous",
+   "Tensor fascia lata musculocutaneous",
+   "Rectus abdominis musculocutaneous"
+  ],
+  "answer": [
+   1,
+   4
+  ]
+ },
+ {
+  "no": 4,
+  "stem": "Tongue cancer 제거 수술 후 혀의 1/3 정도의 defect가 있을 때 가장 선호되는 재건 수술 방법은?",
+  "choices": [
+   "Pentagonal anterolateral thigh musculocutaneous flap",
+   "Anterolateral thigh musculocutaneous flap",
+   "Anterolateral thigh perforator flap",
+   "Radial forearm flap",
+   "Tensor fascia lata musculocutaneous flap"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 5,
+  "stem": "다음 그림의 피판술의 명칭은?",
+  "choices": [
+   "Dufourmental",
+   "Limberg",
+   "Abbe",
+   "Bilobed",
+   "V-Y advancement"
+  ],
+  "answer": [
+   1
+  ],
+  "images": [
+   "img/ps/p0005_1.png"
+  ]
+ },
+ {
+  "no": 6,
+  "stem": "다음 사진과 같은 피판의 명칭은?",
+  "choices": [
+   "Bilobed",
+   "Hatchet",
+   "Estlander",
+   "Rotation",
+   "Limberg"
+  ],
+  "answer": [
+   5
+  ],
+  "images": [
+   "img/ps/p0006_1.png"
+  ]
+ },
+ {
+  "no": 7,
+  "stem": "다음 그림의 국소피판술의 명칭은? / - 코 부위 시술하는 모습 보여줌, 공식 답은 아니지만 답은 (스포방지, 아래 참고)였다고 합니다.",
+  "choices": [
+   "Dufourmental",
+   "Limberg",
+   "Abbe",
+   "Bilobed",
+   "V-Y advancement"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 8,
+  "stem": "천공지 피판(perforator flap)의 장단점으로 옳은 것은?",
+  "choices": [
+   "1 - perforator vessels의 위치와 크기의 일관성",
+   "2 - 피판 디자인의 다양성",
+   "3 - 근육소실로 인한 기능적 손실",
+   "4 - 수술 후 회복 지연",
+   "5 - 공여부 기능 상실의 증가"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 9,
+  "stem": "다음 중 하악뼈와 주위 연부조직의 결손으로 인해 재건을 시행할 때 가장 적합하여 임상에서 많이 쓰이는 피판은?",
+  "choices": [
+   "Anterolateral thigh free flap",
+   "Fibular osteocutaneous free flap",
+   "Latissimus dorsi free flap",
+   "Superior gluteal artery perforator flap",
+   "Radial forearm free flap"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 10,
+  "stem": "다음과 같은 피판의 명칭은? (그림)",
+  "choices": [
+   "key stone flap",
+   "Limberg flap",
+   "Free flap",
+   "V-Y advancement flap",
+   "Propeller flap"
+  ],
+  "answer": [
+   5
+  ],
+  "images": [
+   "img/ps/p0010_1.png"
+  ]
+ },
+ {
+  "no": 11,
+  "stem": "Large central scalp defect의 재건을 위한 다음 그림과 같은 피판명은? (그림)",
+  "choices": [
+   "key stone flap",
+   "Limberg flap",
+   "Free flap",
+   "V-Y advancement flap",
+   "Propeller flap"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 12,
+  "stem": "유리피판술 (free flap) 수술 시행시 비교적 공여부 합병증이 적고 혈관분포의 변이가 적어 널리 사용되는 피판 술식은?",
+  "choices": [
+   "DIEP (Deep inferior epigastric artery perforator) flap",
+   "Radial forearm free flap",
+   "SCIP (Superficial circumflex iliac artery perforator) free flap",
+   "TDAP (thoracodorsal artery perforator) free flap",
+   "ALT (Anterolateral thigh) free flap"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 13,
+  "stem": "다음은 유리피판술 시행 후 3일째(POD #3) 나타난 소견이다. 가장 의심되는 원인 중 가장 적합한 것은?",
+  "choices": [
+   "감염",
+   "환자의 고혈당",
+   "정맥 기능 부전",
+   "동맥 기능 부전",
+   "지방 괴사"
+  ],
+  "answer": [
+   3
+  ],
+  "images": [
+   "img/ps/p0013_1.png"
+  ]
+ },
+ {
+  "no": 14,
+  "stem": "코 재건 시 사용되는 paramedian forehead flap에 대한 설명으로 옳은 것은?",
+  "choices": [
+   "Flapdivision은 1주일 후에 시행한다.",
+   "Flap pedicle extension은 eyebrow 상방까지만 진행한다.",
+   "Flap distal 1/3은 subgaleal plane으로 거상한다.",
+   "Flap middle 1/3은 주로 subcutaneous plane으로 거상하며 비교적 박리하기 어렵다.",
+   "Flap pedicle은 supra-trochlear vessel에 기반한다."
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 15,
+  "stem": "코를 재건하기 위해 사용되는 피판으로, supratrochlear artery로부터 혈액을 공급받는 다음과 같은 수술 방법은?",
+  "choices": [
+   "Median forehead flap",
+   "Midline forehead flap",
+   "Nasolabial fold flap",
+   "Paramedian forehead flap",
+   "Temporoparietal fascia flap"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 16,
+  "stem": "Nasolabial flap에 대한 설명으로 옳은 것은?",
+  "choices": [
+   "Facial a. 및 angular a.에 의해 혈행 공급을 받는다.",
+   "Lateral cheek excess skin을 이용한 flap 이다.",
+   "Tip이나 dorsum defect coverage에 유용하다.",
+   "Zygomaticus major m.은 flap에 포함시키지는 않는다.",
+   "2cm 이상의 큰 defect coverage에 유용하다."
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 17,
+  "stem": "공여부에서 피판을 완전히 떼내어 그 피판의 동맥과 정맥을 미세혈관 수술로 수혜부 동맥과 정맥에 문합시켜줌으로써 혈액 공급을 받는 피판은?",
+  "choices": [
+   "Mycocutaneous flap",
+   "Local flap",
+   "Distant flap",
+   "Random flap",
+   "Free flap"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 18,
+  "stem": "다음 중 피판의 혈행에 대한 검사 중 주관적 검사인 것은?",
+  "choices": [
+   "Capillary blanching test",
+   "Ultrasound Doppler",
+   "Surface temperature",
+   "Dye test",
+   "pH 검사"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 19,
+  "stem": "피판의 혈행을 확인할 수 있는 주관적 검사법이 아닌 것은?",
+  "choices": [
+   "피판의 색깔",
+   "Capillary refilling",
+   "피판의 온도",
+   "needle로 출혈을 유발해서 출혈 유무 및 출혈의 색깔을 확인한다.",
+   "도플러 혈류측정기"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 20,
+  "stem": "피판의 적응증에 대한 설명 중 옳지 않은 것은?",
+  "choices": [
+   "혈관분포가 빈약한 창상을 덮어야 할 경우",
+   "유아조직이 차오른 곳을 덮어야 할 경우",
+   "돌출된 뼈와 피부사이에 두꺼운 연조직의 메워넣기가 필요한 경우",
+   "피판밑에 있는 조직에 이차수술이 필요한 경우",
+   "안면 구조물을 재건하여야 할 경우"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 21,
+  "stem": "피판의 가장자리는 괴사가 될 가능성이 있는 열상의 종류로 뚜껑문 모양의 반흔이 잘 생기므로 주의가 필요한 손상은?",
+  "choices": [
+   "Contusion",
+   "Abrasion",
+   "Traumatic tattoo",
+   "Avulsive laceration",
+   "Animal bite"
+  ],
+  "answer": [
+   4
+  ],
+  "images": [
+   "img/ps/p0021_1.png",
+   "img/ps/p0021_2.png"
+  ]
+ },
+ {
+  "no": 22,
+  "stem": "유리 피판술의 단점에 해당하는 것은?",
+  "choices": [
+   "여러 단계의 수술이 필요하다",
+   "커다란 피판은 사용이 어렵다",
+   "공여부의 반흔이 미용적으로 나쁘다.",
+   "수혜부의 건강한 혈관이 있어야 수술이 가능하다",
+   "수술 후 피판의 혈류가 유경피판에 비해 우수하지 못하다"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 23,
+  "stem": "다음 그림에서 septocutaneous flap을 시행할 때 혈관경으로 사용할 수 있는 혈관은?",
+  "choices": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "answer": [
+   5
+  ],
+  "images": [
+   "img/ps/p0023_1.png"
+  ]
+ },
+ {
+  "no": 24,
+  "stem": "미세혈관 접합술 이후 시행하는 술기이다. 술기 이름은? (비슷한 사진)",
+  "choices": [
+   "Block test",
+   "Contraction test",
+   "Empty and filling test",
+   "Blood clot test",
+   "?"
+  ],
+  "answer": [
+   3
+  ],
+  "images": [
+   "img/ps/p0024_1.jpeg"
+  ]
+ },
+ {
+  "no": 25,
+  "stem": "미세혈관수술 시 문합할 혈관의 직경 차이가 3:1 이상인 경우 적합한 방법은?",
+  "choices": [
+   "물리적인 확장",
+   "비스듬하게 절단",
+   "작은혈관의 측면 절개",
+   "정맥 이식",
+   "레이져를 이용한 문합"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 26,
+  "stem": "미세혈관 연결술(microvascular anastomosis)에서 연결할 혈관 사이에 간격이 크거나 연결 부위의 과도한 긴장을 예방하기 위해 사용되는 방법은?",
+  "choices": [
+   "End to end anastomosis",
+   "End to side ananstomosis",
+   "Key structure",
+   "Vein graft",
+   "Sleeve anastonosis"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 27,
+  "stem": "미세혈관수술(Microsurgery)에서 정맥 이식(vein graft)을 시행하는 적응은? / 가. 문합할 혈관사이의 간격이 커서 과도한 긴장이 예상될 때 / 나. 혈관 직경의 차이가 클 때 / 다. 해부학적으로 문합이 어려운 부위 / 라. 한 개의 혈관으로부터 여러 개의 혈관을 문합할 경우",
+  "choices": [
+   "가, 나, 다",
+   "가, 다",
+   "나, 라",
+   "라",
+   "가, 나, 다, 라"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 28,
+  "stem": "정맥 이식술의 적응증으로 옳지 않은 것은?",
+  "choices": [
+   "피판의 혈관줄기가 짧아서 이것을 연장해야 할 경우",
+   "긴 혈관 결손이 있는 경우",
+   "해부학적으로 접근하기가 곤란한 곳에 피판의 혈관줄기를 연결해 주어야 할 경우",
+   "혈관 굵기에 차이가 없는 경우",
+   "단일 혈관을 여러 혈관에 연결하고자 할 경우"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 29,
+  "stem": "정맥 이식술에 대한 설명으로 옳은 것은?",
+  "choices": [
+   "1 - 동맥이식에 비해 공여부가 제한되어 있다.",
+   "2 - 혈관 직경의 차이를 해결할 수 없다",
+   "3 - 이식한 정맥의 길이가 길수록 유리하다",
+   "4 - 작은 정맥도 밸브를 갖고 있을 수 있으므로 원래의 혈류방향이 바뀌지 않도록 한다.",
+   "5 - 정맥 이식은 동맥이식보다 혈관 벽이 얇기 때문에 동맥이식보다 수술난이도가 낮다."
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 30,
+  "stem": "미세혈관 수술시 사용하는 헤파린의 작용이 아닌 것은?",
+  "choices": [
+   "Platelet aggregation을 억제한다.",
+   "Antithrombin II를 활성화한다.",
+   "Blood viscosity 를 낮춘다.",
+   "Reperfusion injury 를 낮춘다.",
+   "혈장량을 증가시킨다."
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 31,
+  "stem": "혈관벽의 구조에서 동맥에서 가장 두껍고 주로 민무늬근세포(Smooth muscle cell)로 구성되어 있으며 동맥 봉합시 주로 봉합하게 되는 층은?",
+  "choices": [
+   "Tunica intima",
+   "Endothelium",
+   "Internal elastic lamina",
+   "Tunica media",
+   "Tunica adventitia"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 32,
+  "stem": "하악뼈와 주위 연부조직의 결손으로 인해 재건을 시행할 때 가장 적합하여 임상에서 많이 쓰이는 피판은 무엇인가?",
+  "choices": [
+   "Anterolateral thigh free flap",
+   "fibular osteocutaneous free flap",
+   "latissimus dorsi free flap",
+   "Transverse Rectus Abdominis muscle free flap",
+   "radial foramen free flap"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 33,
+  "stem": "아래턱뼈 재건에 첫번째 방법으로 고려될 수 있는 피판의 종류는?",
+  "choices": [
+   "Fibular free flap",
+   "Radial forearm free flap",
+   "Local transposition flap",
+   "Tibial free flap",
+   "Pedicled TRAM flap"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 34,
+  "stem": "Vascularized bone flap 20cm of bone segment와 large skin paddle을 함께 harvest 할 수 있으며 pedicle diameter 가 1.5-2.5 mm로 size match 가 용이한 flap 은?",
+  "choices": [
+   "Scapular osteomusculocutaneous flap",
+   "Circumflex iliac osteocutaneous flap",
+   "Fibular free flap",
+   "Pectoralis major osteomusculocutaneous flap",
+   "Trapezius osteomusculocutaneous flap"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 35,
+  "stem": "다음 중 혈관화 골이식의 골 종류 중 많은 양의 해면골 채취가 가능하고 해면골 이식만 사용할 경우 윤곽의 불균형이 적은 장점을 가진 것은?",
+  "choices": [
+   "장골",
+   "늑골",
+   "요골",
+   "견갑골",
+   "두개골"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 36,
+  "stem": "골 이식의 생착에 대한 설명으로 옳은 조합은? / 가. Osteoconduction이 잘 일어나기 위해서는 Bone-to-bone contact가 이루어져야 한다. / 나. Cortical bone graft가 cancellous bone graft보다 osteogenesis가 잘 일어난다. / 다. Hydroxyapatitie는 osteoinduction을 일으키지 않는다. / 라. Xenograft는 osteoconduction을 일으키지 않는다.",
+  "choices": [
+   "가, 나, 다",
+   "가, 다",
+   "나, 라",
+   "라",
+   "가, 나, 다, 라"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 37,
+  "stem": "골 이식의 생착률을 높이기 위한 방법 중 옳은 것은?",
+  "choices": [
+   "Graft 주위에 dead space는 없어야 한다.",
+   "Graft의 cancellous portion이 bed의 cortical bone과 맞닿아야 한다.",
+   "Graft는 따뜻하게 42도 이상으로 유지 되는 것이 좋다.",
+   "이식 전 antibiotic wash가 도움이 된다.",
+   "Graft는 실온에 1시간 이상 보관해도 크게 문제 되지 않는다."
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 38,
+  "stem": "다음 중 이상적인 implant조건으로 옳은 것은?",
+  "choices": [
+   "Foreign body reaction과 상관 없다.",
+   "영구적 조직 repair를 억제시킨다",
+   "environment에서 intolerable하다.",
+   "콜라겐 ingrowth를 억제한다.",
+   "Tissue incorporation이 좋아야한다"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 39,
+  "stem": "다음 중 Eyelid reconstruction에 대한 설명 중 옳은 것은?",
+  "choices": [
+   "Eyelid는 layer 별로 봉합이 필요치 않으며, Skin과 Conjuctiva만 맞춰 봉합 해 주면 된다.",
+   "Eyebrow 의 손상 시 모낭의 정상상재균의 오염을 막기위해 면도를 시행해야한다.",
+   "외상으로 절단되 안쪽눈구석힘줄(medial canthal tendon)은 반드시 재건하지 않아도 된다.",
+   "Lower eyelid 의 middle third 손상 시 Lacrimal injury를 의심해야 한다.",
+   "Lacrimal duct 손상 시, 수술 시 삽입한 stent 는 2-3개월 간 유지한다."
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 40,
+  "stem": "심한 안면부 손상 환자에서 응급처치 중 가장 우선시 해야 할 것은?",
+  "choices": [
+   "지혈",
+   "기도확보",
+   "순환 혈액량 보충",
+   "쇼크치료",
+   "동반 손상의 처치"
+  ],
+  "answer": [
+   2
+  ]
+ }
+]

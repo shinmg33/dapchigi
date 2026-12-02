@@ -1,0 +1,1609 @@
+(() => {
+  const CIRCLED = "①②③④⑤⑥⑦⑧⑨⑩";
+  const STORE_KEY = "dapchigi.progress.v1";
+  const PREF_KEY = "dapchigi.prefs.v1";
+  const NOTES_KEY = "dapchigi.notes.v1";
+  const AI_NOTES_KEY = "dapchigi.ainotes.v1";
+  const HL_KEY = "dapchigi.highlights.v1";
+  const HL_COLORS = ["yellow", "green", "pink"];
+
+  const subjects = window.DAPCHIGI?.subjects ?? [];
+  const $ = (sel) => document.querySelector(sel);
+  const el = (tag, attrs = {}, children = []) => {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === "class") node.className = v;
+      else if (k === "html") node.innerHTML = v;
+      else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+      else node.setAttribute(k, v);
+    }
+    for (const c of [].concat(children)) if (c != null) node.append(c);
+    return node;
+  };
+
+  const load = (key, fallback) => {
+    try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+  };
+  const progress = load(STORE_KEY, {});
+  const notes = load(NOTES_KEY, {});
+  const aiNotes = load(AI_NOTES_KEY, {});
+  const highlights = load(HL_KEY, {});
+  const prefs = { subject: subjects[0]?.id, reveal: false, view: window.matchMedia("(max-width: 640px)").matches ? "single" : "list", sort: "default", collapsed: false, hlColor: "yellow", pos: {}, ...load(PREF_KEY, {}) };
+  const saveStudy = (kind, key, value) => {
+    localStorage.setItem(key, JSON.stringify(value));
+    window.DAPCHIGI_SYNC?.capture(kind, value);
+  };
+  const saveProgress = () => saveStudy('progress', STORE_KEY, progress);
+  const saveNotes = () => saveStudy('notes', NOTES_KEY, notes);
+  const saveAiNotes = () => saveStudy('ainotes', AI_NOTES_KEY, aiNotes);
+  const saveHighlights = () => saveStudy('highlights', HL_KEY, highlights);
+  const savePrefs = () => localStorage.setItem(PREF_KEY, JSON.stringify(prefs));
+
+  let filter = "all";
+  let query = "";
+  let section = "";
+  let year = "";
+  let yearMode = prefs.yearMode === "exact" ? "exact" : "since";
+  let gradeFilter = "";
+  let tool = null; // null | "pen" | "eraser"
+  let openMemos = new Set();
+  let openAiEdits = new Set();
+  // Multi-answer items keep their in-progress selection here until graded.
+  let pending = {};
+  // Items whose explanation was opened manually without grading.
+  let peeked = new Set();
+  // One-at-a-time view navigates a snapshot of the filtered list, so grading
+  // a question under "안 푼 문제" doesn't yank it away mid-view.
+  let queue = [];
+  let pos = 0;
+  let openChatForItem = null;
+  let toggleChatPane = () => {};
+
+  const subject = () => subjects.find((s) => s.id === prefs.subject) ?? subjects[0];
+  const record = (no) => progress[subject().id]?.[no];
+  const getNote = (no) => notes[subject().id]?.[no] ?? "";
+  const setNote = (no, val) => {
+    const sid = subject().id;
+    notes[sid] ??= {};
+    if (val.trim()) notes[sid][no] = val;
+    else delete notes[sid][no];
+    saveNotes();
+  };
+  const getAiNote = (no) => aiNotes[subject().id]?.[no] ?? "";
+  const setAiNote = (no, val) => {
+    const sid = subject().id;
+    aiNotes[sid] ??= {};
+    if (val.trim()) aiNotes[sid][no] = val;
+    else delete aiNotes[sid][no];
+    saveAiNotes();
+  };
+  const getHls = (no) => highlights[subject().id]?.[no] ?? [];
+  const setHls = (no, list) => {
+    const sid = subject().id;
+    highlights[sid] ??= {};
+    if (list.length) highlights[sid][no] = list;
+    else delete highlights[sid][no];
+    saveHighlights();
+  };
+  const isSingle = () => prefs.view === "single";
+
+  function setRecord(no, value) {
+    const sid = subject().id;
+    progress[sid] ??= {};
+    if (value) progress[sid][no] = value;
+    else delete progress[sid][no];
+    saveProgress();
+  }
+
+  function examSortKey(item) {
+    const src = item.source || "";
+    const m = src.match(/\/\s*([R주단]?-?\d+|\?)\s*번/);
+    const tok = m ? m[1] : "";
+    const numM = tok.match(/\d+/);
+    const num = numM ? Number(numM[0]) : 99999;
+    const kind = tok.startsWith("R") ? 1 : /^[주단]/.test(tok) ? 2 : numM ? 0 : 3;
+    const grM = src.match(/([1234])\s*학년/);
+    const gr = grM ? Number(grM[1]) : 9;
+    return [kind, num, gr];
+  }
+
+  function sortItems(items) {
+    if (prefs.sort !== "qnum") return items;
+    return [...items].sort((a, b) => {
+      const ka = examSortKey(a), kb = examSortKey(b);
+      for (let i = 0; i < 3; i++) {
+        if (ka[i] !== kb[i]) return ka[i] - kb[i];
+      }
+      return String(a.no).localeCompare(String(b.no), undefined, { numeric: true });
+    });
+  }
+
+  const itemGrade = (item) => {
+    const m = (item.source || "").match(/([1234])\s*학년/);
+    return m ? m[1] : "";
+  };
+
+  function matches(item) {
+    const rec = record(item.no);
+    if (section && item.section !== section) return false;
+    if (!window.DapchigiFilters.matchesYear(item, year, yearMode)) return false;
+    if (gradeFilter && itemGrade(item) !== gradeFilter) return false;
+    if (filter === "A" && item.mode !== "A") return false;
+    if (filter === "flag" && !item.flag) return false;
+    if (filter === "unsolved" && rec) return false;
+    if (filter === "wrong" && !(rec && !rec.ok)) return false;
+    if (!query) return true;
+    const hay = [item.source, item.section, item.stem, ...item.choices, item.bodyHtml, item.headerHtml, item.searchText || "", getNote(item.no), getAiNote(item.no)]
+      .join(" ")
+      .replace(/<[^>]+>/g, "")
+      .toLowerCase();
+    return hay.includes(query);
+  }
+
+  // ---- answering ----
+
+  function grade(item, picked) {
+    const ans = [...item.answer].sort().join(",");
+    const ok = [...picked].sort().join(",") === ans;
+    setRecord(item.no, { picked, ok });
+    delete pending[item.no];
+    rerenderCard(item);
+    renderStats();
+  }
+
+  function pick(item, n) {
+    if (record(item.no) || n < 1 || n > item.choices.length) return;
+    if (item.answer.length === 1) return grade(item, [n]);
+    const cur = new Set(pending[item.no] ?? []);
+    cur.has(n) ? cur.delete(n) : cur.add(n);
+    pending[item.no] = [...cur];
+    rerenderCard(item);
+  }
+
+  function submitMulti(item) {
+    if (item.answer.length && !record(item.no) && pending[item.no]?.length) grade(item, pending[item.no]);
+  }
+
+  function togglePeek(item) {
+    if (record(item.no) || prefs.reveal) return;
+    peeked.has(item.no) ? peeked.delete(item.no) : peeked.add(item.no);
+    rerenderCard(item);
+  }
+
+  function retry(item) {
+    setRecord(item.no, null);
+    peeked.delete(item.no);
+    rerenderCard(item);
+    renderStats();
+  }
+
+  // ---- rendering ----
+
+  function renderChatMd(src) {
+    const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const cleanLatex = (s) => s
+      .replace(/\$\\rightarrow\$|\\rightarrow/g, "→")
+      .replace(/\$\\leftarrow\$|\\leftarrow/g, "←")
+      .replace(/\$\\uparrow\$|\\uparrow/g, "↑")
+      .replace(/\$\\downarrow\$|\\downarrow/g, "↓")
+      .replace(/\$\\ge\$|\\ge\b/g, "≥")
+      .replace(/\$\\le\$|\\le\b/g, "≤")
+      .replace(/\$\\times\$|\\times/g, "×")
+      .replace(/\$([^$\n]{1,40})\$/g, "$1");
+    const inline = (s) => esc(cleanLatex(s))
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/(^|[^\w*])\*(?!\s)(.+?)(?<!\s)\*/g, "$1<em>$2</em>")
+      .replace(/`([^`]+)`/g, "<code>$1</code>");
+
+    const out = [];
+    let listTag = null;
+    const closeList = () => { if (listTag) { out.push(`</${listTag}>`); listTag = null; } };
+
+    for (const raw of (src || "").split(/\r?\n/)) {
+      const line = raw.trim();
+      if (!line) { closeList(); continue; }
+      if (/^---+$/.test(line)) { closeList(); out.push("<hr>"); continue; }
+      const hm = line.match(/^(#{1,4})\s+(.*)$/);
+      if (hm) {
+        closeList();
+        const tag = hm[1].length <= 2 ? "h3" : "h4";
+        out.push(`<${tag}>${inline(hm[2])}</${tag}>`);
+        continue;
+      }
+      if (line.startsWith("> ")) {
+        closeList();
+        out.push(`<blockquote>${inline(line.slice(2))}</blockquote>`);
+        continue;
+      }
+      const ulm = line.match(/^[-*•]\s+(.*)$/);
+      if (ulm) {
+        if (listTag !== "ul") { closeList(); out.push("<ul>"); listTag = "ul"; }
+        out.push(`<li>${inline(ulm[1])}</li>`);
+        continue;
+      }
+      const olm = line.match(/^\d+[.)]\s+(.*)$/);
+      if (olm) {
+        if (listTag !== "ol") { closeList(); out.push("<ol>"); listTag = "ol"; }
+        out.push(`<li>${inline(olm[1])}</li>`);
+        continue;
+      }
+      closeList();
+      out.push(`<p>${inline(line)}</p>`);
+    }
+    closeList();
+    return out.join("");
+  }
+
+  function renderStem(stem) {
+    const parts = stem.split(" / ");
+    if (parts.length === 1 && !stem.includes(" | ")) return el("p", { class: "stem" }, stem);
+    const frag = document.createDocumentFragment();
+    let textBuf = [];
+    let rows = [];
+    const flushText = () => {
+      if (!textBuf.length) return;
+      const p = el("p", { class: "stem" });
+      textBuf.forEach((line, i) => {
+        if (i > 0) p.append(document.createElement("br"));
+        p.append(line);
+      });
+      frag.append(p);
+      textBuf = [];
+    };
+    const flushTable = () => {
+      if (!rows.length) return;
+      const tbl = el("table", { class: "stem-table" });
+      rows.forEach((cells, ri) => {
+        const tr = el("tr");
+        cells.forEach((c) => tr.append(el(ri === 0 ? "th" : "td", {}, c)));
+        tbl.append(tr);
+      });
+      frag.append(el("div", { class: "stem-table-wrap" }, tbl));
+      rows = [];
+    };
+    for (const p of parts) {
+      if (p.includes(" | ")) {
+        flushText();
+        rows.push(p.split(" | ").map((c) => c.trim()));
+      } else {
+        flushTable();
+        textBuf.push(p);
+      }
+    }
+    flushText();
+    flushTable();
+    return frag;
+  }
+
+  function getTextOffsets(root, range) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let pos = 0, start = null, end = null, node;
+    while ((node = walker.nextNode())) {
+      const len = node.nodeValue.length;
+      if (node === range.startContainer) start = pos + range.startOffset;
+      if (node === range.endContainer) { end = pos + range.endOffset; break; }
+      pos += len;
+    }
+    if (start != null && end != null && start > end) [start, end] = [end, start];
+    return start != null && end != null && end > start ? [start, end] : null;
+  }
+
+  function wrapZoneRange(root, start, end, color, idx) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const segs = [];
+    let pos = 0, node;
+    while ((node = walker.nextNode())) {
+      const len = node.nodeValue.length;
+      const nStart = pos, nEnd = pos + len;
+      if (nEnd > start && nStart < end) {
+        segs.push({ node, s: Math.max(0, start - nStart), e: Math.min(len, end - nStart) });
+      }
+      pos = nEnd;
+      if (pos >= end) break;
+    }
+    for (const seg of segs) {
+      let target = seg.node;
+      if (seg.e < target.nodeValue.length) target.splitText(seg.e);
+      if (seg.s > 0) target = target.splitText(seg.s);
+      if (!target.nodeValue) continue;
+      const mark = document.createElement("mark");
+      mark.className = `hl hl-${color}`;
+      mark.dataset.hlIdx = String(idx);
+      target.parentNode.insertBefore(mark, target);
+      mark.appendChild(target);
+    }
+  }
+
+  function applyCardHighlights(card, no) {
+    const list = getHls(no);
+    if (!list.length) return;
+    list.forEach((h, idx) => {
+      const zoneEl = card.querySelector(`[data-hl-zone="${h.zone}"]`);
+      if (zoneEl) wrapZoneRange(zoneEl, h.start, h.end, h.color || "yellow", idx);
+    });
+  }
+
+  function caretFromPoint(x, y) {
+    if (document.caretRangeFromPoint) {
+      const r = document.caretRangeFromPoint(x, y);
+      return r ? { node: r.startContainer, offset: r.startOffset } : null;
+    }
+    if (document.caretPositionFromPoint) {
+      const p = document.caretPositionFromPoint(x, y);
+      return p ? { node: p.offsetNode, offset: p.offset } : null;
+    }
+    return null;
+  }
+
+  function saveZoneHighlight(zoneEl, card, range) {
+    if (!zoneEl || !card || !range || range.collapsed) return;
+    const no = card.id.slice(1);
+    const offs = getTextOffsets(zoneEl, range);
+    if (!offs) return;
+    const list = [...getHls(no), { zone: zoneEl.dataset.hlZone, start: offs[0], end: offs[1], color: prefs.hlColor || "yellow" }];
+    setHls(no, list);
+    const item = subject().items.find((it) => String(it.no) === String(no));
+    if (item) rerenderCard(item);
+  }
+
+  function eraseMarkEl(mark) {
+    const card = mark?.closest?.(".card");
+    if (!mark || !card) return;
+    const no = card.id.slice(1);
+    const idx = Number(mark.dataset.hlIdx);
+    const list = getHls(no).filter((_, i) => i !== idx);
+    setHls(no, list);
+    const item = subject().items.find((it) => String(it.no) === String(no));
+    if (item) rerenderCard(item);
+  }
+
+  function bindHighlightEvents() {
+    const main = $("#list");
+    let penDrag = null;
+
+    const makeRange = (a, b) => {
+      const r = document.createRange();
+      const cmp = a.node === b.node
+        ? a.offset - b.offset
+        : (a.node.compareDocumentPosition(b.node) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+      if (cmp <= 0) { r.setStart(a.node, a.offset); r.setEnd(b.node, b.offset); }
+      else { r.setStart(b.node, b.offset); r.setEnd(a.node, a.offset); }
+      return r;
+    };
+
+    main.addEventListener("pointerdown", (e) => {
+      if (tool !== "pen" || e.pointerType === "mouse") return;
+      const zoneEl = e.target.closest?.("[data-hl-zone]");
+      const card = zoneEl?.closest?.(".card");
+      if (!zoneEl || !card) return;
+      const start = caretFromPoint(e.clientX, e.clientY);
+      if (!start || !zoneEl.contains(start.node)) return;
+      e.preventDefault();
+      penDrag = { id: e.pointerId, zoneEl, card, start, last: start };
+      zoneEl.setPointerCapture?.(e.pointerId);
+    });
+
+    main.addEventListener("pointermove", (e) => {
+      if (!penDrag || e.pointerId !== penDrag.id) return;
+      e.preventDefault();
+      const cur = caretFromPoint(e.clientX, e.clientY);
+      if (!cur || !penDrag.zoneEl.contains(cur.node)) return;
+      penDrag.last = cur;
+      const sel = window.getSelection();
+      if (sel) {
+        sel.removeAllRanges();
+        sel.addRange(makeRange(penDrag.start, cur));
+      }
+    });
+
+    const finishPenDrag = (e) => {
+      if (!penDrag || e.pointerId !== penDrag.id) return;
+      const drag = penDrag;
+      penDrag = null;
+      const cur = caretFromPoint(e.clientX, e.clientY);
+      const end = cur && drag.zoneEl.contains(cur.node) ? cur : drag.last;
+      const range = makeRange(drag.start, end);
+      window.getSelection()?.removeAllRanges();
+      saveZoneHighlight(drag.zoneEl, drag.card, range);
+    };
+    main.addEventListener("pointerup", finishPenDrag);
+    main.addEventListener("pointercancel", () => { penDrag = null; window.getSelection()?.removeAllRanges(); });
+
+    main.addEventListener("mouseup", () => {
+      if (tool !== "pen" || penDrag) return;
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+      const range = sel.getRangeAt(0);
+      const anc = range.commonAncestorContainer.nodeType === 3 ? range.commonAncestorContainer.parentElement : range.commonAncestorContainer;
+      const zoneEl = anc?.closest?.("[data-hl-zone]");
+      const card = zoneEl?.closest?.(".card");
+      sel.removeAllRanges();
+      saveZoneHighlight(zoneEl, card, range);
+    });
+
+    main.addEventListener("pointerup", (e) => {
+      if (tool !== "eraser" || e.pointerType === "mouse") return;
+      const mark = e.target.closest?.("mark.hl");
+      if (!mark) return;
+      e.preventDefault();
+      e.stopPropagation();
+      eraseMarkEl(mark);
+    }, true);
+
+    main.addEventListener("click", (e) => {
+      if (tool !== "eraser") return;
+      const mark = e.target.closest("mark.hl");
+      if (!mark) return;
+      e.preventDefault();
+      e.stopPropagation();
+      eraseMarkEl(mark);
+    }, true);
+  }
+
+  function renderCard(item) {
+    const rec = record(item.no);
+    const multi = item.answer.length > 1;
+    const graded = Boolean(rec);
+    const showAnswer = graded || prefs.reveal || peeked.has(item.no);
+    const selection = pending[item.no] ?? [];
+
+    const card = el("article", {
+      class: "card" + (item.imported ? " imported-card" : "") + (item.photoQuestion ? " photo-card" : "") + (graded ? (rec.ok ? " done-ok" : " done-bad") : ""),
+      id: `q${item.no}`,
+    });
+
+    card.append(
+      el("div", { class: "meta" }, [
+        el("span", { class: "no" }, `${item.imported ? Number(item.no.split("-").pop()) : item.no}번`),
+        el("span", {}, item.source),
+        isSingle() ? el("span", {}, `· ${item.section}`) : null,
+        item.mode === "A" ? el("span", { class: "badge a" }, "최근 3개년") : null,
+        item.flag ? el("span", { class: "badge flag" }, item.imported ? "원문 답 확인" : "⚠️ 기존 답안 재검토") : null,
+        item.imported ? el("span", { class: "badge" }, "PDF 원문") : null,
+        subject().hasPdf
+          ? (() => {
+              const basePdf = item.pdfFile ? `pdf/${item.pdfFile}` : `pdf/${subject().id}.pdf`;
+              const href = item.pdfPage ? `${basePdf}#page=${item.pdfPage}` : basePdf;
+              const title = item.pdfName
+                ? `원문 PDF 열기: ${item.pdfName} (p.${item.pdfPage ?? 1})`
+                : "원문 PDF 해당 페이지 열기";
+              return el("a", {
+                class: "pdf-link",
+                href,
+                target: "_blank",
+                rel: "noopener",
+                title,
+              }, item.pdfPage ? `📄 원문 p.${item.pdfPage}` : "📄 원문 PDF");
+            })()
+          : null,
+      ]),
+      el("div", { class: "stem-zone", "data-hl-zone": "stem" }, renderStem(item.stem)),
+    );
+
+    if (item.images?.length) {
+      card.append(
+        el("div", { class: "images" }, item.images.map((src) =>
+          el("img", { src, alt: `${item.no}번 문제 이미지`, loading: "lazy", onclick: () => openLightbox(src) }),
+        )),
+      );
+    }
+
+    const list = el("ol", { class: "choices" });
+    if (!item.choices.length) {
+      card.append(el("p", { class: "no-choices" }, item.imported
+        ? "원문으로 푼 뒤 해설에서 답을 확인하고 학습 결과를 기록하세요."
+        : "선지가 복원되지 않은 문제입니다. 해설에서 정답을 확인하세요."));
+    }
+    item.choices.forEach((text, i) => {
+      const n = i + 1;
+      const classes = ["choice"];
+      if (showAnswer && item.answer.includes(n)) classes.push("correct");
+      if (graded && !rec.self && rec.picked.includes(n) && !item.answer.includes(n)) classes.push("wrong");
+      if (graded && rec.self && rec.picked.includes(n)) classes.push("selected");
+      if (!graded && selection.includes(n)) classes.push("selected");
+
+      const btn = el("button", { class: classes.join(" "), type: "button", onclick: () => { if (!tool) pick(item, n); } }, [
+        el("span", { class: "num" }, CIRCLED[i] ?? `${n}.`),
+        el("span", { "data-hl-zone": `ch-${i}` }, text),
+      ]);
+      if (graded) btn.disabled = true;
+      list.append(el("li", {}, btn));
+    });
+    card.append(list);
+    if (item.sourceImages?.length) {
+      card.append(el("details", { class: "source-pages" }, [
+        el("summary", {}, "문제 원문 펼치기"),
+        ...item.sourceImages.map(src => el("img", {src, alt: "문제 원문", loading: "lazy", onclick: () => openLightbox(src)})),
+      ]));
+    }
+    if (item.imported && item.choices.length && !item.answer.length) {
+      card.append(el("p", { class: "no-choices" }, "원문 답을 확인해야 하는 문항입니다. 해설 확인 후 직접 결과를 기록할 수 있습니다."));
+    }
+
+    const actions = el("div", { class: "actions" });
+    if (!graded && multi) {
+      actions.append(el("button", { type: "button", onclick: () => submitMulti(item) },
+        `채점 (${item.answer.length}개 고르기)`));
+    }
+    if (!graded && !prefs.reveal) {
+      actions.append(el("button", { type: "button", class: "ghost", onclick: () => togglePeek(item) },
+        peeked.has(item.no) ? "해설 닫기" : "해설 보기"));
+    }
+    if (graded) {
+      actions.append(el("button", { type: "button", class: "ghost", onclick: () => retry(item) }, "다시 풀기"));
+    }
+    if (item.imported && !item.answer.length && showAnswer && !graded) {
+      for (const [ok, label] of [[true, "맞혔어요"], [false, "복습할게요"]]) {
+        actions.append(el("button", { type: "button", class: "ghost", onclick: () => {
+          setRecord(item.no, { picked: pending[item.no] ?? [], ok, self: true });
+          delete pending[item.no];
+          rerenderCard(item);
+          renderStats();
+        } }, label));
+      }
+    }
+    const hasNote = Boolean(getNote(item.no).trim());
+    const memoBtn = el("button", {
+      type: "button",
+      class: "ghost memo-btn" + (hasNote ? " has-note" : ""),
+      onclick: () => {
+        openMemos.has(item.no) ? openMemos.delete(item.no) : openMemos.add(item.no);
+        rerenderCard(item);
+      },
+    }, hasNote ? "📝 메모 있음" : "📝 메모");
+    actions.append(memoBtn);
+    actions.append(el("button", {
+      type: "button",
+      class: "ghost ai-ask-btn",
+      title: "이 문제에 대해 Gemini AI 튜터에게 질문",
+      onclick: () => openChatForItem?.(item.no),
+    }, "✨ AI"));
+    if (graded) {
+      actions.append(el("span", { class: "result " + (rec.ok ? "ok" : "bad") }, rec.self
+        ? (rec.ok ? "자가 확인: 완료" : "자가 확인: 복습 필요") : (rec.ok ? "정답" : "오답")));
+    }
+    card.append(actions);
+
+    if (openMemos.has(item.no) || hasNote) {
+      if (openMemos.has(item.no)) {
+        const statusEl = el("span", {}, hasNote ? "저장됨" : "");
+        const ta = el("textarea", { placeholder: "이 문제에 대한 메모를 입력하세요…" });
+        ta.value = getNote(item.no);
+        ta.addEventListener("input", () => {
+          setNote(item.no, ta.value);
+          const nowHas = Boolean(ta.value.trim());
+          memoBtn.classList.toggle("has-note", nowHas);
+          memoBtn.textContent = nowHas ? "📝 메모 있음" : "📝 메모";
+          statusEl.textContent = nowHas ? "저장됨" : "";
+        });
+        const clearBtn = el("button", {
+          type: "button",
+          class: "ghost",
+          onclick: () => {
+            ta.value = "";
+            setNote(item.no, "");
+            openMemos.delete(item.no);
+            rerenderCard(item);
+          },
+        }, "메모 삭제");
+        card.append(el("div", { class: "memo-box" }, [
+          ta,
+          el("div", { class: "memo-foot" }, [statusEl, clearBtn]),
+        ]));
+      }
+    }
+
+    if (showAnswer) {
+      const expChildren = [
+        el("p", { class: "answer-line", html: item.headerHtml }),
+        el("div", { html: item.bodyHtml }),
+      ];
+      if (item.images_a?.length) {
+        expChildren.push(
+          el("div", { class: "images" }, item.images_a.map((src) =>
+            el("img", { src, alt: `${item.no}번 해설 이미지`, loading: "lazy", onclick: () => openLightbox(src) }),
+          )),
+        );
+      }
+      if (item.sourceAnswerImages?.length) {
+        expChildren.push(el("details", { class: "source-pages" }, [
+          el("summary", {}, "해설 원문 펼치기"),
+          ...item.sourceAnswerImages.map(src => el("img", {src, alt: "해설 원문", loading: "lazy", onclick: () => openLightbox(src)})),
+        ]));
+      }
+      const expWrap = el("div", { class: "explain" }, el("div", { "data-hl-zone": "explain" }, expChildren));
+      const savedAi = getAiNote(item.no);
+      if (savedAi || openAiEdits.has(item.no)) {
+        const isEditing = openAiEdits.has(item.no);
+        const aiBox = el("div", { class: "ai-saved-box" });
+        const headBtns = [];
+        if (isEditing) {
+          const ta = el("textarea", { class: "ai-saved-ta", placeholder: "저장된 AI 해설을 편집하세요…" });
+          ta.value = savedAi;
+          headBtns.push(
+            el("button", {
+              type: "button",
+              onclick: () => {
+                setAiNote(item.no, ta.value);
+                openAiEdits.delete(item.no);
+                rerenderCard(item);
+              },
+            }, "저장"),
+            el("button", {
+              type: "button",
+              class: "ghost",
+              onclick: () => {
+                openAiEdits.delete(item.no);
+                rerenderCard(item);
+              },
+            }, "취소"),
+          );
+          aiBox.append(
+            el("div", { class: "ai-saved-head" }, [el("strong", {}, "✨ 저장된 AI 해설"), el("div", { class: "ai-saved-btns" }, headBtns)]),
+            ta,
+          );
+        } else {
+          headBtns.push(
+            el("button", {
+              type: "button",
+              class: "ghost",
+              onclick: () => {
+                openAiEdits.add(item.no);
+                rerenderCard(item);
+              },
+            }, "편집"),
+            el("button", {
+              type: "button",
+              class: "ghost",
+              onclick: () => {
+                setAiNote(item.no, "");
+                openAiEdits.delete(item.no);
+                rerenderCard(item);
+              },
+            }, "삭제"),
+          );
+          aiBox.append(
+            el("div", { class: "ai-saved-head" }, [el("strong", {}, "✨ 저장된 AI 해설"), el("div", { class: "ai-saved-btns" }, headBtns)]),
+            el("div", { class: "ai-saved-body", html: renderChatMd(savedAi) }),
+          );
+        }
+        expWrap.append(aiBox);
+      }
+      card.append(expWrap);
+    }
+    applyCardHighlights(card, item.no);
+    return card;
+  }
+
+  function rerenderCard(item) {
+    const old = document.getElementById(`q${item.no}`);
+    if (old) old.replaceWith(renderCard(item));
+  }
+
+  function renderList() {
+    const main = $("#list");
+    main.replaceChildren();
+    let lastSection = null;
+    let count = 0;
+    const list = sortItems(subject().items.filter(matches));
+    for (const item of list) {
+      if (prefs.sort !== "qnum" && item.section !== lastSection) {
+        main.append(el("h2", { class: "section-title" }, item.section));
+        lastSection = item.section;
+      }
+      main.append(renderCard(item));
+      count++;
+    }
+    $("#empty").hidden = count > 0;
+  }
+
+  function rebuildQueue() {
+    const keepNo = queue[pos]?.no ?? prefs.pos[subject().id];
+    queue = sortItems(subject().items.filter(matches));
+    const idx = queue.findIndex((it) => it.no === keepNo);
+    pos = idx >= 0 ? idx : 0;
+  }
+
+  function renderSingle() {
+    const main = $("#list");
+    main.replaceChildren();
+    const item = queue[pos];
+    $("#empty").hidden = Boolean(item);
+    $("#total").textContent = queue.length;
+    $("#jump").value = item ? pos + 1 : 0;
+    $("#jump").max = queue.length;
+    $("#prev").disabled = pos <= 0;
+    $("#next").disabled = pos >= queue.length - 1;
+    if (!item) return;
+    main.append(renderCard(item));
+    prefs.pos[subject().id] = item.no;
+    savePrefs();
+  }
+
+  function render() {
+    const single = isSingle();
+    document.body.classList.toggle("single", single);
+    $("#pager").hidden = !single;
+    $("#hint").hidden = !single;
+    for (const b of $("#view").children) b.classList.toggle("active", b.dataset.view === prefs.view);
+    if (single) {
+      rebuildQueue();
+      renderSingle();
+    } else {
+      renderList();
+    }
+    renderStats();
+  }
+
+  function go(delta) {
+    const next = Math.min(Math.max(pos + delta, 0), queue.length - 1);
+    if (next === pos || next < 0) return;
+    pos = next;
+    renderSingle();
+    window.scrollTo({ top: 0 });
+  }
+
+  function shortTitle(title) {
+    return title.replace(/\s*\(.*?\)\s*$/, "").trim() || title;
+  }
+
+  function renderSubjectTabs() {
+    const tabs = $("#subjectTabs");
+    if (!tabs) return;
+    const curId = subject().id;
+    tabs.replaceChildren(
+      ...subjects.map((s) => {
+        const solved = Object.keys(progress[s.id] ?? {}).length;
+        const total = s.items.length;
+        const countLabel = solved ? `${solved}/${total}` : `${total}`;
+        return el(
+          "button",
+          {
+            type: "button",
+            role: "tab",
+            "aria-selected": String(s.id === curId),
+            class: "subject-tab" + (s.id === curId ? " active" : ""),
+            title: s.title,
+            onclick: () => selectSubject(s.id),
+          },
+          [
+            el("span", {}, shortTitle(s.title)),
+            el("span", { class: "tab-count" }, countLabel),
+          ],
+        );
+      }),
+    );
+  }
+
+  function selectSubject(id) {
+    if (!subjects.some((s) => s.id === id)) return;
+    if (prefs.subject === id && $("#subject").value === id) return;
+    prefs.subject = id;
+    $("#subject").value = id;
+    pending = {};
+    peeked = new Set();
+    queue = [];
+    section = "";
+    year = "";
+    gradeFilter = "";
+    savePrefs();
+    document.title = `답치기 · ${shortTitle(subject().title)}`;
+    const pill = $("#activeSubjPill");
+    if (pill) pill.textContent = shortTitle(subject().title);
+    fillSections();
+    fillYears();
+    fillGrades();
+    render();
+    window.scrollTo({ top: 0 });
+  }
+
+  function renderStats() {
+    const items = subject().items;
+    const recs = items.map((it) => record(it.no)).filter(Boolean);
+    const ok = recs.filter((r) => r.ok).length;
+    const pct = recs.length ? Math.round((ok / recs.length) * 100) : 0;
+    $("#stats").innerHTML =
+      `푼 문제 <b>${recs.length}</b>/${items.length} · 정답 <b>${ok}</b> (${pct}%)`;
+    const count = items.filter(matches).length;
+    const range = year ? `${year}년${yearMode === "since" ? " 이후 (선택 연도 포함)" : "만"}` : "전체 연도";
+    $("#yearHint").textContent = `${range} · 현재 조건 ${count}문제 · 대표 출제 연도 기준${year ? " · 연도 미상 제외" : ""}`;
+    renderSubjectTabs();
+  }
+
+  function openLightbox(src) {
+    const box = $("#lightbox");
+    box.querySelector("img").src = src;
+    box.hidden = false;
+  }
+
+  function resetAll() {
+    if (!confirm(`"${subject().title}"\n\n풀이 기록, 필터, 검색을 모두 지우고 첫 문제로 돌아갈까요?`)) return;
+    delete progress[subject().id];
+    saveProgress();
+    pending = {};
+    peeked = new Set();
+    filter = "all";
+    query = "";
+    section = "";
+    year = "";
+    yearMode = "since";
+    gradeFilter = "";
+    prefs.yearMode = yearMode;
+    $("#section").value = "";
+    $("#year").value = "";
+    $("#yearMode").value = yearMode;
+    $("#grade").value = "";
+    fillYears();
+    $("#search").value = "";
+    for (const b of $("#filters").children) b.classList.toggle("active", b.dataset.filter === "all");
+    prefs.reveal = false;
+    prefs.sort = "default";
+    $("#reveal").checked = false;
+    $("#sort").value = "default";
+    delete prefs.pos[subject().id];
+    queue = [];
+    pos = 0;
+    savePrefs();
+    render();
+    window.scrollTo({ top: 0 });
+  }
+
+  // ---- events ----
+
+  function onKey(e) {
+    if (e.key === "Escape") {
+      if (!$("#lightbox").hidden) { $("#lightbox").hidden = true; return; }
+      if (!$("#canvasModal").hidden) { $("#canvasModal").hidden = true; return; }
+      if (!$("#chatPane").hidden) { toggleChatPane(false); return; }
+      return;
+    }
+    if (!$("#canvasModal").hidden) return;
+    if (!isSingle() || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target.closest("input, select, textarea, [contenteditable]")) return;
+    const item = queue[pos];
+    if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+    else if (!item) return;
+    else if (/^[0-9]$/.test(e.key)) pick(item, e.key === "0" ? 10 : Number(e.key));
+    else if (e.key === "Enter") submitMulti(item);
+    else if (e.key === " ") { e.preventDefault(); togglePeek(item); }
+  }
+
+  function bindSwipe() {
+    let x0 = null, y0 = null;
+    const main = $("#list");
+    main.addEventListener("touchstart", (e) => {
+      if (tool) return;
+      x0 = e.touches[0].clientX;
+      y0 = e.touches[0].clientY;
+    }, { passive: true });
+    main.addEventListener("touchend", (e) => {
+      if (!isSingle() || x0 == null || tool) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      const dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 60 && Math.abs(dy) < 50) go(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
+
+  function fillSections() {
+    const sel = $("#section");
+    const names = [...new Set(subject().items.map((it) => it.section))];
+    sel.replaceChildren(
+      el("option", { value: "" }, `전체 단원 (${subject().items.length})`),
+      ...names.map((name) => {
+        const n = subject().items.filter((it) => it.section === name).length;
+        return el("option", { value: name }, `${name} (${n})`);
+      }),
+    );
+    sel.value = names.includes(section) ? section : "";
+    section = sel.value;
+  }
+
+  function fillYears() {
+    const sel = $("#year");
+    const years = [...new Set(subject().items.map((it) => it.year).filter(Boolean))].sort((a, b) => b - a);
+    sel.replaceChildren(
+      el("option", { value: "" }, "전체 연도"),
+      ...years.map((y) => {
+        const n = subject().items.filter((it) => window.DapchigiFilters.matchesYear(it, y, yearMode)).length;
+        return el("option", { value: String(y) }, `${y}년${yearMode === "since" ? " 이후" : ""} (${n})`);
+      }),
+    );
+    sel.value = years.includes(Number(year)) ? year : "";
+    year = sel.value;
+  }
+
+  function fillGrades() {
+    const sel = $("#grade");
+    if (!sel) return;
+    const grades = [...new Set(subject().items.map(itemGrade).filter(Boolean))].sort();
+    sel.replaceChildren(
+      el("option", { value: "" }, "전체 학년"),
+      ...grades.map((g) => {
+        const n = subject().items.filter((it) => itemGrade(it) === g).length;
+        return el("option", { value: g }, `${g}학년 (${n})`);
+      }),
+    );
+    sel.value = grades.includes(gradeFilter) ? gradeFilter : "";
+    gradeFilter = sel.value;
+  }
+
+  function init() {
+    if (!subjects.length) {
+      $("#list").textContent = "data.js가 없습니다. py build.py 를 먼저 실행하세요.";
+      return;
+    }
+    const urlSubj = new URLSearchParams(location.search).get("subject");
+    if (urlSubj && subjects.some((s) => s.id === urlSubj)) prefs.subject = urlSubj;
+    const sel = $("#subject");
+    for (const s of subjects) sel.append(el("option", { value: s.id }, `${s.title} (${s.items.length})`));
+    sel.value = subject().id;
+    sel.hidden = subjects.length <= 6;
+    sel.addEventListener("change", () => selectSubject(sel.value));
+    document.title = `답치기 · ${shortTitle(subject().title)}`;
+    const pill = $("#activeSubjPill");
+    if (pill) pill.textContent = shortTitle(subject().title);
+
+    const topbar = $("#topbar");
+    const toggleBtn = $("#toggleBar");
+    const applyCollapse = () => {
+      const c = Boolean(prefs.collapsed);
+      topbar?.classList.toggle("collapsed", c);
+      if (toggleBtn) {
+        toggleBtn.textContent = c ? "▼ 펼치기" : "▲ 접기";
+        toggleBtn.setAttribute("aria-expanded", String(!c));
+      }
+    };
+    applyCollapse();
+    toggleBtn?.addEventListener("click", () => {
+      prefs.collapsed = !prefs.collapsed;
+      savePrefs();
+      applyCollapse();
+    });
+
+    fillSections();
+    fillYears();
+    fillGrades();
+    $("#section").addEventListener("change", (e) => {
+      section = e.target.value;
+      render();
+      window.scrollTo({ top: 0 });
+    });
+    $("#year").addEventListener("change", (e) => {
+      year = e.target.value;
+      render();
+      window.scrollTo({ top: 0 });
+    });
+    $("#yearMode").value = yearMode;
+    $("#yearMode").addEventListener("change", (e) => {
+      yearMode = e.target.value === "exact" ? "exact" : "since";
+      prefs.yearMode = yearMode;
+      savePrefs();
+      fillYears();
+      render();
+      window.scrollTo({ top: 0 });
+    });
+    $("#grade")?.addEventListener("change", (e) => {
+      gradeFilter = e.target.value;
+      render();
+      window.scrollTo({ top: 0 });
+    });
+    const sortSel = $("#sort");
+    sortSel.value = prefs.sort || "default";
+    sortSel.addEventListener("change", () => {
+      prefs.sort = sortSel.value;
+      savePrefs();
+      render();
+      window.scrollTo({ top: 0 });
+    });
+
+    $("#view").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-view]");
+      if (!btn || btn.dataset.view === prefs.view) return;
+      prefs.view = btn.dataset.view;
+      savePrefs();
+      render();
+      window.scrollTo({ top: 0 });
+    });
+
+    const reveal = $("#reveal");
+    reveal.checked = prefs.reveal;
+    reveal.addEventListener("change", () => { prefs.reveal = reveal.checked; savePrefs(); render(); });
+
+    $("#filters").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-filter]");
+      if (!btn) return;
+      filter = btn.dataset.filter;
+      for (const b of $("#filters").children) b.classList.toggle("active", b === btn);
+      render();
+    });
+
+    $("#search").addEventListener("input", (e) => { query = e.target.value.trim().toLowerCase(); render(); });
+
+    $("#prev").addEventListener("click", () => go(-1));
+    $("#next").addEventListener("click", () => go(1));
+    $("#jump").addEventListener("change", (e) => {
+      const n = Number(e.target.value);
+      if (n >= 1 && n <= queue.length) { pos = n - 1; renderSingle(); }
+      else e.target.value = pos + 1;
+    });
+
+    $("#reset").addEventListener("click", resetAll);
+    $("#lightbox").addEventListener("click", () => { $("#lightbox").hidden = true; });
+    document.addEventListener("keydown", onKey);
+    bindSwipe();
+    bindHighlightEvents();
+    const canvasApi = bindSubjectCanvas();
+    bindGeminiChat(canvasApi);
+
+    const syncTools = () => {
+      $("#hlPen")?.classList.toggle("active", tool === "pen");
+      $("#hlEraser")?.classList.toggle("active", tool === "eraser");
+      document.body.classList.toggle("tool-pen", tool === "pen");
+      document.body.classList.toggle("tool-eraser", tool === "eraser");
+      const colBtn = $("#hlColor");
+      if (colBtn) colBtn.dataset.color = prefs.hlColor || "yellow";
+    };
+    syncTools();
+    $("#hlPen")?.addEventListener("click", () => { tool = tool === "pen" ? null : "pen"; syncTools(); });
+    $("#hlEraser")?.addEventListener("click", () => { tool = tool === "eraser" ? null : "eraser"; syncTools(); });
+    $("#hlColor")?.addEventListener("click", () => {
+      const idx = HL_COLORS.indexOf(prefs.hlColor || "yellow");
+      prefs.hlColor = HL_COLORS[(idx + 1) % HL_COLORS.length];
+      tool = "pen";
+      savePrefs();
+      syncTools();
+    });
+
+    render();
+  }
+
+  function bindSubjectCanvas() {
+    const DB_NAME = "dapchigi.canvas.v1";
+    const STORE = "canvases";
+    const FB_KEY = "dapchigi.canvas.fallback.v1";
+    let dbPromise = null;
+    const openDB = () => {
+      if (dbPromise) return dbPromise;
+      dbPromise = new Promise((resolve) => {
+        if (!window.indexedDB) { resolve(null); return; }
+        try {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = () => { req.result.createObjectStore(STORE, { keyPath: "sid" }); };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch { resolve(null); }
+      });
+      return dbPromise;
+    };
+
+    const loadCanvas = async (sid) => {
+      const db = await openDB();
+      if (db) {
+        const res = await new Promise((resolve) => {
+          const tx = db.transaction(STORE, "readonly");
+          const rq = tx.objectStore(STORE).get(sid);
+          rq.onsuccess = () => resolve(rq.result || null);
+          rq.onerror = () => resolve(null);
+        });
+        if (res) return res;
+      }
+      try { return JSON.parse(localStorage.getItem(FB_KEY) || "{}")[sid] || { sid, note: "", images: [], drawing: "" }; }
+      catch { return { sid, note: "", images: [], drawing: "" }; }
+    };
+
+    const saveCanvas = async (data) => {
+      const db = await openDB();
+      if (db) {
+        await new Promise((resolve) => {
+          const tx = db.transaction(STORE, "readwrite");
+          tx.objectStore(STORE).put(data);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        });
+      } else {
+        try {
+          const all = JSON.parse(localStorage.getItem(FB_KEY) || "{}");
+          all[data.sid] = data;
+          localStorage.setItem(FB_KEY, JSON.stringify(all));
+        } catch {}
+      }
+    };
+
+    const compressImage = (file) => new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 1400;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const c = document.createElement("canvas");
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          resolve(c.toDataURL("image/jpeg", 0.85));
+        };
+        img.onerror = () => resolve(null);
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    const modal = $("#canvasModal");
+    const editor = $("#canvasEditor");
+    const statusEl = $("#canvasStatus");
+    let cur = { sid: "", html: "" };
+    let saveTimer = null;
+
+    const hasContent = (d) => Boolean(
+      (d.html && (d.html.includes("<img") || d.html.replace(/<[^>]*>/g, "").trim())) ||
+      (d.note && d.note.trim()) ||
+      d.images?.length
+    );
+
+    const migrateLegacy = (d) => {
+      if (d.html !== undefined) return d.html;
+      const parts = [];
+      if (d.note && d.note.trim()) {
+        const div = document.createElement("div");
+        div.textContent = d.note;
+        parts.push(div.innerHTML.replace(/\n/g, "<br>"));
+      }
+      for (const src of d.images || []) {
+        parts.push(`<img src="${src}" alt="첨부 이미지">`);
+      }
+      return parts.join("<br>");
+    };
+
+    const refreshBadge = async () => {
+      const d = await loadCanvas(subject().id);
+      $("#openCanvas")?.classList.toggle("has-canvas", hasContent(d));
+    };
+
+    const persist = async () => {
+      cur.html = editor.innerHTML;
+      statusEl.textContent = "저장 중…";
+      await saveCanvas(cur);
+      statusEl.textContent = "자동 저장됨";
+      $("#openCanvas")?.classList.toggle("has-canvas", hasContent(cur));
+    };
+
+    const scheduleSave = () => {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(persist, 250);
+    };
+
+    const insertImageAtCaret = (dataUrl) => {
+      editor.focus();
+      const img = document.createElement("img");
+      img.src = dataUrl;
+      img.alt = "첨부 이미지";
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount && editor.contains(sel.anchorNode)) {
+        const range = sel.getRangeAt(0);
+        range.deleteContents();
+        const br = document.createElement("br");
+        range.insertNode(br);
+        range.insertNode(img);
+        range.setStartAfter(br);
+        range.collapse(true);
+        sel.removeAllRanges();
+        sel.addRange(range);
+      } else {
+        editor.append(img, document.createElement("br"));
+      }
+      persist();
+    };
+
+    const addFiles = async (files) => {
+      const imgs = [...files].filter((f) => f.type.startsWith("image/"));
+      if (!imgs.length) return;
+      for (const f of imgs) {
+        const dataUrl = await compressImage(f);
+        if (dataUrl) insertImageAtCaret(dataUrl);
+      }
+    };
+
+    const openModal = async () => {
+      const s = subject();
+      const loaded = await loadCanvas(s.id);
+      cur = { sid: s.id, html: migrateLegacy(loaded) };
+      $("#canvasTitle").textContent = `🎨 ${s.title} — 암기 캔버스`;
+      editor.innerHTML = cur.html || "";
+      statusEl.textContent = hasContent(cur) ? "불러옴" : "";
+      modal.hidden = false;
+      editor.focus();
+    };
+
+    $("#openCanvas")?.addEventListener("click", openModal);
+    $("#closeCanvas")?.addEventListener("click", () => { modal.hidden = true; });
+    modal?.addEventListener("click", (e) => { if (e.target === modal) modal.hidden = true; });
+
+    editor?.addEventListener("input", scheduleSave);
+    editor?.addEventListener("click", (e) => {
+      if (e.target.tagName === "IMG") openLightbox(e.target.src);
+    });
+
+    $("#canvasImgInput")?.addEventListener("change", (e) => {
+      addFiles(e.target.files);
+      e.target.value = "";
+    });
+
+    editor?.addEventListener("paste", (e) => {
+      const files = [...(e.clipboardData?.items || [])]
+        .filter((it) => it.type.startsWith("image/"))
+        .map((it) => it.getAsFile())
+        .filter(Boolean);
+      if (files.length) {
+        e.preventDefault();
+        addFiles(files);
+        return;
+      }
+      // Paste plain text cleanly without external page styles
+      const text = e.clipboardData?.getData("text/plain");
+      if (text != null && !e.clipboardData?.types?.includes("Files")) {
+        e.preventDefault();
+        document.execCommand("insertText", false, text);
+      }
+    });
+
+    editor?.addEventListener("dragover", (e) => { e.preventDefault(); editor.classList.add("dragover"); });
+    editor?.addEventListener("dragleave", () => editor.classList.remove("dragover"));
+    editor?.addEventListener("drop", (e) => {
+      if (!e.dataTransfer?.files?.length) return;
+      e.preventDefault();
+      editor.classList.remove("dragover");
+      addFiles(e.dataTransfer.files);
+    });
+
+    // Update badge on subject change
+    $("#subjectTabs")?.addEventListener("click", () => setTimeout(refreshBadge, 0));
+    $("#subject")?.addEventListener("change", () => setTimeout(refreshBadge, 0));
+    refreshBadge();
+
+    return {
+      appendHtml: async (snippet) => {
+        const s = subject();
+        const loaded = await loadCanvas(s.id);
+        const existing = migrateLegacy(loaded);
+        const nextHtml = existing ? `${existing}<hr>${snippet}` : snippet;
+        await saveCanvas({ sid: s.id, html: nextHtml });
+        if (!modal.hidden) editor.innerHTML = nextHtml;
+        refreshBadge();
+      },
+    };
+  }
+
+  function bindGeminiChat(canvasApi) {
+    const GEMINI_STORE = "dapchigi.gemini.v1";
+    const pane = $("#chatPane");
+    const settingsEl = $("#chatSettings");
+    const keyInput = $("#geminiKey");
+    const modelSel = $("#geminiModel");
+    const includeQ = $("#chatIncludeQ");
+    const ctxLabel = $("#chatCtxLabel");
+    const msgList = $("#chatMessages");
+    const input = $("#chatInput");
+    const sendBtn = $("#chatSend");
+
+    let cfg = (() => {
+      try { return JSON.parse(localStorage.getItem(GEMINI_STORE) || "{}"); }
+      catch { return {}; }
+    })();
+    if (!cfg.model || cfg.model.startsWith("gemini-2.")) cfg.model = "gemini-4-neon";
+    if (cfg.width) document.documentElement.style.setProperty("--chat-w", `${cfg.width}px`);
+    if (keyInput) keyInput.value = cfg.key || "";
+    if (modelSel) modelSel.value = cfg.model;
+
+    const refreshModels = async () => {
+      if (!cfg.key || !modelSel) return;
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(cfg.key)}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const list = (data.models || [])
+          .filter((m) => m.supportedGenerationMethods?.includes("generateContent"))
+          .map((m) => m.name.replace(/^models\//, ""))
+          .filter((id) => /^gemini-/.test(id) && !/(embedding|tts|image|live|aqa)/.test(id))
+          .reverse();
+        if (!list.length) return;
+        modelSel.replaceChildren(...list.map((id) => el("option", { value: id }, id)));
+        if (!list.includes(cfg.model)) cfg.model = list[0];
+        modelSel.value = cfg.model;
+        saveCfg();
+      } catch {}
+    };
+
+    let targetNo = null;
+    let history = [];
+    let busy = false;
+
+    const saveCfg = () => {
+      try { localStorage.setItem(GEMINI_STORE, JSON.stringify(cfg)); } catch {}
+    };
+
+    const currentItem = () => {
+      const s = subject();
+      if (targetNo != null) {
+        const found = s.items.find((it) => String(it.no) === String(targetNo));
+        if (found) return found;
+      }
+      if (isSingle() && queue[pos]) return queue[pos];
+      return null;
+    };
+
+    const refreshCtx = () => {
+      const it = currentItem();
+      ctxLabel.textContent = it ? `${it.no}번 · ${subject().title}` : subject().title;
+    };
+
+    toggleChatPane = (force) => {
+      const show = force !== undefined ? force : pane.hidden;
+      pane.hidden = !show;
+      document.body.classList.toggle("chat-open", show);
+      $("#toggleChat")?.classList.toggle("active", show);
+      if (show) {
+        if (!cfg.key) settingsEl.hidden = false;
+        refreshCtx();
+      }
+    };
+
+    openChatForItem = (no) => {
+      targetNo = no;
+      toggleChatPane(true);
+      refreshCtx();
+      input.focus();
+    };
+
+    $("#toggleChat")?.addEventListener("click", () => toggleChatPane());
+    $("#chatCloseBtn")?.addEventListener("click", () => toggleChatPane(false));
+    $("#chatSettingsBtn")?.addEventListener("click", () => { settingsEl.hidden = !settingsEl.hidden; });
+    $("#chatClearBtn")?.addEventListener("click", () => {
+      history = [];
+      msgList.replaceChildren();
+    });
+
+    keyInput?.addEventListener("input", () => {
+      cfg.key = keyInput.value.trim();
+      saveCfg();
+    });
+    keyInput?.addEventListener("change", refreshModels);
+    if (cfg.key) refreshModels();
+    modelSel?.addEventListener("change", () => {
+      cfg.model = modelSel.value;
+      saveCfg();
+    });
+
+    const attachCanvasBtn = (box, text, itemNo) => {
+      const footBtns = [];
+      if (itemNo != null) {
+        const expSaveBtn = el("button", {
+          type: "button",
+          onclick: () => {
+            const prev = getAiNote(itemNo);
+            const next = prev ? `${prev}\n\n---\n\n${text}` : text;
+            setAiNote(itemNo, next);
+            const it = subject().items.find((x) => String(x.no) === String(itemNo));
+            if (it) {
+              if (!record(it.no) && !prefs.reveal) peeked.add(it.no);
+              rerenderCard(it);
+            }
+            expSaveBtn.textContent = "✓ 해설에 저장됨";
+            expSaveBtn.disabled = true;
+          },
+        }, "📌 해설에 저장");
+        footBtns.push(expSaveBtn);
+      }
+      const saveBtn = el("button", {
+        type: "button",
+        onclick: async () => {
+          await canvasApi?.appendHtml?.(renderChatMd(text));
+          saveBtn.textContent = "✓ 캔버스에 저장됨";
+          saveBtn.disabled = true;
+        },
+      }, "🎨 캔버스에 추가");
+      footBtns.push(saveBtn);
+      box.append(el("div", { class: "chat-msg-foot" }, footBtns));
+    };
+
+    const addMsg = (role, text, isErr = false, withCanvasBtn = true, itemNo = null) => {
+      const box = el("div", { class: `chat-msg ${role}` + (isErr ? " err" : "") }, text);
+      if (role === "bot" && !isErr && withCanvasBtn) attachCanvasBtn(box, text, itemNo);
+      msgList.append(box);
+      msgList.scrollTop = msgList.scrollHeight;
+      return box;
+    };
+
+    const buildContextBlock = () => {
+      const s = subject();
+      const it = includeQ.checked ? currentItem() : null;
+      if (!it) return `[현재 과목] ${s.title}`;
+      const choices = (it.choices || []).map((c, i) => `${CIRCLED[i] ?? (i + 1) + "."} ${c}`).join("\n");
+      const ans = (it.answer || []).map((n) => CIRCLED[n - 1] ?? n).join(", ");
+      const tmp = document.createElement("div");
+      tmp.innerHTML = it.bodyHtml || "";
+      const exp = tmp.textContent.trim();
+      const memo = getNote(it.no);
+      return [
+        `[과목] ${s.title}`,
+        `[문항] ${it.no}번 (${it.source || ""}) · 단원: ${it.section || ""}`,
+        `[문제]\n${it.stem}`,
+        choices ? `[선지]\n${choices}` : "",
+        ans ? `[정답] ${ans}` : "",
+        exp ? `[기존 해설]\n${exp}` : "",
+        memo ? `[학생 메모]\n${memo}` : "",
+      ].filter(Boolean).join("\n\n");
+    };
+
+    const sendMessage = async (promptText) => {
+      const q = (promptText ?? input.value).trim();
+      if (!q || busy) return;
+      if (!cfg.key) {
+        settingsEl.hidden = false;
+        addMsg("bot", "먼저 ⚙️ 설정에 Gemini API Key를 입력해 주세요.", true);
+        keyInput.focus();
+        return;
+      }
+      if (promptText == null) input.value = "";
+      const activeNo = currentItem()?.no ?? null;
+      addMsg("user", q);
+      const pendingEl = addMsg("bot", "생각 중…", false, false, activeNo);
+      busy = true;
+      sendBtn.disabled = true;
+      const ac = new AbortController();
+      const timer = setTimeout(() => ac.abort(new Error("응답 시간 초과 (45초)")), 45000);
+
+      const callModel = async (modelId, contents) => {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(cfg.key)}`;
+        const res = await fetch(url, {
+          method: "POST",
+          signal: ac.signal,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: {
+              parts: [{ text: "당신은 대한민국 의과대학 내신 및 의사국가시험(KMLE) 전문 의학 교육 튜터입니다. 한국어로 명확하고 구조적으로 설명하고, 요청 시 핵심 감별 포인트와 두문자 암기법을 제시하세요. LaTeX 수식($...$, \\rightarrow 등) 대신 일반 유니코드 기호(→, ↑, ↓, ≥, ≤)를 사용하세요." }],
+            },
+            contents,
+          }),
+        });
+        if (!res.ok) {
+          const errData = await res.json().catch(() => null);
+          const msg = errData?.error?.message || `HTTP ${res.status}`;
+          const err = new Error(msg);
+          err.status = res.status;
+          throw err;
+        }
+        let text = "";
+        const reader = res.body?.getReader();
+        if (reader) {
+          const dec = new TextDecoder();
+          let buf = "";
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            buf += dec.decode(value, { stream: true });
+            const lines = buf.split("\n");
+            buf = lines.pop() ?? "";
+            for (const line of lines) {
+              if (!line.startsWith("data:")) continue;
+              const rawJson = line.slice(5).trim();
+              if (!rawJson || rawJson === "[DONE]") continue;
+              try {
+                const chunk = JSON.parse(rawJson);
+                const partTxt = chunk?.candidates?.[0]?.content?.parts
+                  ?.filter((p) => !p.thought && p.text)
+                  .map((p) => p.text)
+                  .join("") || "";
+                if (partTxt) {
+                  text += partTxt;
+                  pendingEl.innerHTML = renderChatMd(text);
+                  msgList.scrollTop = msgList.scrollHeight;
+                }
+              } catch {}
+            }
+          }
+        } else {
+          const data = await res.json();
+          text = data?.candidates?.[0]?.content?.parts?.filter((p) => !p.thought && p.text).map((p) => p.text).join("\n") || "";
+        }
+        return text;
+      };
+
+      try {
+        const ctx = buildContextBlock();
+        const contents = [
+          ...history.slice(-8),
+          { role: "user", parts: [{ text: `${ctx}\n\n[질문]\n${q}` }] },
+        ];
+        const optionModels = [...(modelSel?.options || [])].map((o) => o.value);
+        const candidates = [cfg.model];
+        for (const m of ["gemini-3.8-flash", "gemini-3.5-flash-lite", ...optionModels]) {
+          if (m && !candidates.includes(m)) candidates.push(m);
+        }
+
+        let reply = "";
+        let usedModel = cfg.model;
+        let lastErr = null;
+        for (const m of candidates.slice(0, 3)) {
+          try {
+            if (m !== cfg.model) pendingEl.textContent = `${cfg.model} 혼잡 → ${m}로 전환 중…`;
+            reply = await callModel(m, contents);
+            usedModel = m;
+            lastErr = null;
+            break;
+          } catch (e) {
+            lastErr = e;
+            const retryable = e.status === 503 || e.status === 429 || e.status === 404 || /high demand|overloaded|quota|not found/i.test(e.message || "");
+            if (!retryable || ac.signal.aborted) break;
+          }
+        }
+        if (lastErr) throw lastErr;
+
+        reply = reply.trim() || "(응답 없음)";
+        const prefix = usedModel !== cfg.model ? `> *${usedModel}로 자동 전환됨*\n\n` : "";
+        pendingEl.innerHTML = renderChatMd(prefix + reply);
+        attachCanvasBtn(pendingEl, reply, activeNo);
+        history.push({ role: "user", parts: [{ text: q }] });
+        history.push({ role: "model", parts: [{ text: reply }] });
+      } catch (err) {
+        pendingEl.remove();
+        addMsg("bot", `오류: ${err?.message || err}`, true);
+      } finally {
+        clearTimeout(timer);
+        busy = false;
+        sendBtn.disabled = false;
+      }
+    };
+
+    sendBtn?.addEventListener("click", () => sendMessage());
+    input?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+    $("#chatQuick")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-q]");
+      if (btn) sendMessage(btn.dataset.q);
+    });
+    $("#prev")?.addEventListener("click", () => { targetNo = null; setTimeout(refreshCtx, 0); });
+    $("#next")?.addEventListener("click", () => { targetNo = null; setTimeout(refreshCtx, 0); });
+    $("#subjectTabs")?.addEventListener("click", () => { targetNo = null; setTimeout(refreshCtx, 0); });
+    $("#subject")?.addEventListener("change", () => { targetNo = null; setTimeout(refreshCtx, 0); });
+
+    const resizer = $("#chatResizer");
+    let resizing = null;
+    resizer?.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      resizing = e.pointerId;
+      resizer.classList.add("active");
+      resizer.setPointerCapture?.(e.pointerId);
+    });
+    resizer?.addEventListener("pointermove", (e) => {
+      if (resizing !== e.pointerId) return;
+      const w = Math.max(340, Math.min(Math.round(window.innerWidth * 0.75), window.innerWidth - e.clientX));
+      cfg.width = w;
+      document.documentElement.style.setProperty("--chat-w", `${w}px`);
+    });
+    const endResize = (e) => {
+      if (resizing !== e.pointerId) return;
+      resizing = null;
+      resizer.classList.remove("active");
+      saveCfg();
+    };
+    resizer?.addEventListener("pointerup", endResize);
+    resizer?.addEventListener("pointercancel", endResize);
+  }
+
+  window.addEventListener('dapchigi:remote', event => {
+    for (const [kind, target] of Object.entries({progress, notes, ainotes: aiNotes, highlights})) {
+      for (const key of Object.keys(target)) delete target[key];
+      Object.assign(target, event.detail[kind] || {});
+    }
+    // Do not replace a textarea while the user is typing a memo.
+    if (!document.activeElement?.matches('textarea, [contenteditable="true"]')) render();
+    else renderStats();
+  });
+  init();
+})();

@@ -1,0 +1,840 @@
+[
+ {
+  "no": 241,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 10-18, 2학년 성형외과학 재시 12-2-14",
+  "question": [
+   "피부의 전암성 병변(Premalignant skin lesion)으로 맞는 조합은?",
+   "가. 광선각화증 (Actinic keratosis)",
+   "나. 백반 (Leukoplasia)",
+   "다. 각화극세포종 (Keratoacanthoma)",
+   "라. 색소성건피증 (Xeroderma pigmentosum)",
+   "① 가, 나, 다",
+   "② 가, 다",
+   "③ 나, 라",
+   "④ 라",
+   "⑤ 가, 나, 다, 라"
+  ],
+  "answer": [
+   "답: 5번"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 242,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 15-20, 본시 14-14, 본시 12-1-25",
+  "question": [
+   "55세 여자환자로 40년전 안면부 화상으로 인해 피부이식술(skin graft) 시행한 과거력이 있는 상태로 1년전부터 피부이식부의 궤양, 출혈이 자주 발생하여 내원하였다. 이 환자에서 발생할 수 있는 피부암 중 가장 흔한 것은?",
+   "① 기저세포암(basal cell ca.)",
+   "② 편평상피세포암(squamous cell ca.)",
+   "③ 악성흑생종(malignant melanoma)",
+   "④ 육종(sarcoma)",
+   "⑤ 선암(adenocarcinoma)"
+  ],
+  "answer": [
+   "답: 2번",
+   "화상으로 피부이식을 한 경우 면억억제치료를 했을 것이기 때문에 이로 인해 발생할 수 있는 피부암 중 가장 흔한 것은 SCC입니다"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 243,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 16-29, 2학년 성형외과학 본시 16-17, 재시 16-16",
+  "question": [
+   "SCC(Squamous cell carcinoma)에 대한 설명으로 옳은 것은?",
+   "① Elevated, indurated lesion으로 나타나며, ulceration을 동반한다.",
+   "② Marjolin’s ulcer, stasis ulcer, radiation dermatitis와 연관이 있다.",
+   "③ Viral infection과 연관되어 발생할 수 있다.",
+   "④ 악취가 나는 것이 BCC와 감별점이 될 수 있다.",
+   "⑤ 초기 병변은 radiotherapy로 치료할 수 있다."
+  ],
+  "answer": [
+   "답: 3번",
+   "HPV는 SCC를 일으킬 수 있습니다"
+  ],
+  "images_q": [
+   "img/ps/p0243_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 244,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 12-1-3",
+  "question": [
+   "다음 병변은 사춘기 이후에 피부암으로 변화할 수 있는 가능성이 있어 수술적인 절제를 필요로 한다. 진단은?",
+   "① Nevus sebaceous",
+   "② Giant pihmentes nevus",
+   "③ Molluscum contagiosum",
+   "④ Seborrheic keratosis",
+   "⑤ Verruca vulgaris"
+  ],
+  "answer": [
+   "답: 1번",
+   "전형적인 피지선모반(Nevus sebaceous) 사진으로 25%에서 종양으로 변화할 수 있으며 주로 양성종양이나 1%에서 악성종양이 될 수 있습니다."
+  ],
+  "images_q": [
+   "img/ps/p0244_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 245,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 본시 16-3, 15-23, 2학년 성형외과학 본시 15-2, 본시 14-21, 본시 13-17, 본시 12-1-24",
+  "question": [
+   "Malignant melanoma 분류방법중 예후(prognosis)와 밀접한 상관관계 있는 예후인자는?",
+   "① Clinical classification",
+   "② Clark classification",
+   "③ Breslow classification",
+   "④ Radiologic classification",
+   "⑤ Morphologic classification"
+  ],
+  "answer": [
+   "답: 3번",
+   "Breslow classification은 deep / ulceration / mitotic rate / margin 등을 통해 예후를 평가합니다"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 246,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 12-1-23",
+  "question": [
+   "다음 중 malignant melanoma 로 transformation 을 할 수 있는 병변이 아닌 것은?",
+   "① Nevus of Ota",
+   "② Halo Nevus",
+   "③ Spindle cell nevus",
+   "④ Dysplastio nevus",
+   "⑤ Ginat hairy nevus"
+  ],
+  "answer": [
+   "답: 2번",
+   "악성으로 변할수 있는 병변으로는 lentigo maligna, congenital nevomelanocytic nevus, cellular blue nevus, nevus of Ota, nevus of Ito, spindle cell nevus, dysplastic nevus, giant hairy nevus가 있습니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 247,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 15-16, 본시 12-1-7",
+  "question": [
+   "다음 중 땀샘(sweat gland)에서 기원하는 종양이 아닌 것은?",
+   "① Pilomatrixoma",
+   "② Eccrine poroma",
+   "③ Hidradenoma papilliferum",
+   "④ Cylindroma",
+   "⑤ Syringoma"
+  ],
+  "answer": [
+   "답: 1번",
+   "1번은 모낭의 종양이며, 나머지는 땀샘기원 종양입니다",
+   "[두경부 종양]"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 248,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 18-18",
+  "question": [
+   "Trigeminal nerve의 첫번째와 두번째 분지 영역에서 발생하는 blue nevus 질환으로 melanocyte가 dermis layer에 증식한다. 치료는 Q-switched ruby laser로 할 수 있는 이 질환은 무엇인가?",
+   "1) Epidermal cyst",
+   "2) Nevus of Ota",
+   "3) Nevus of Ito",
+   "4) Lipoma",
+   "5) Xanthoma"
+  ],
+  "answer": [
+   "답: 5번"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 249,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 22-25, 21-19,14-10 3학년 성형외과학 본시 12-12, 2학년 성형외과학 본시 14-10",
+  "question": [
+   "Parotid gland tumor 중 가장 흔한 양성 종양은?",
+   "① Warthin’s tumor",
+   "② Plemorphic adenoma",
+   "③ Capillary hemangioma",
+   "④ Monomorphic adenoma",
+   "⑤ Lipoma"
+  ],
+  "answer": [
+   "답: 2번",
+   "가장 흔한 양성종양은 pleomorphic adenoma, 그 다음은 warthin tumor/ 악성종양은 mucoepidermoid carcinoma이며",
+   "성인에서 가장 흔한 양성종양은 pleomorphic adenoma, 소아에서 가장 흔한 양성종양은 Hemangioma입니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 250,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 23-25",
+  "question": [
+   "Parotid gland tumor 중 가장 흔한 악성 종양은?",
+   "Pleomorphic adenoma",
+   "Warthin's tumor",
+   "Mucoepidermoid carcinoma",
+   "Adenoid cyst",
+   "Squamous cell carcinoma"
+  ],
+  "answer": [
+   "답: 3) Mucoepidermoid carcinoma",
+   "풀이: Parotid gland",
+   "양성 종양 중 가장 흔한 것은 Pleomorphic adenoma",
+   "악성 종양 중 가장 흔한 것은 Mucoepidermoid carcinoma"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 251,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 21-18",
+  "question": [
+   "구강암이 가장 호발하는 부위는?",
+   "① 구강기저부",
+   "② 혀",
+   "③ 하악치은부",
+   "④ 협부점막",
+   "⑤ 구순"
+  ],
+  "answer": [
+   "답: 5번",
+   "두경부암의 역학",
+   "1. 병리학적",
+   "1) Squamous cell carcinoma m/c",
+   "2) Adenocarcinoma 2nd m/c",
+   "2. Oral cavity cancer",
+   "- Lip : 피부암을 제외하면, 두경부암 중 가장 많다. 주로 lower lip에 발생하며, 주요한 유발인자는 UVB와 흡연",
+   "- Oral tongue : Intra oral site에서 가장 많다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 252,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 본시 16-1, 15-14, 본시 13-11, 4학년 성형외과학 본시 17-20, 14-9, 본시 12-21, 2학년 성형외과학 본시 12-2-6",
+  "question": [
+   "이하선에 발생하는 가장 흔한 양성 종양과 악성 종양을 바르게 짝지은 것을 고르시오.",
+   "① Plemorphic adenoma-Squamous cell carcinoma",
+   "② Plemorphic adenoma-mucoepidermoid carcinoma",
+   "③ Warthin’s tumor- Squamous cell carcinoma",
+   "④ Warthin’s tumor- mucoepidermoid carcinoma",
+   "⑤ Hemangioma- Squamous cell carcinoma"
+  ],
+  "answer": [
+   "답: 2번",
+   "위의 해설 참고"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 253,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 16-3, 13-3, 2학년 성형외과학 본시 11-10",
+  "question": [
+   "이하샘 종양(parotid gland tumor) 중 성인과 소아에서 각각 가장 흔한 양성 종양을 바르게 연결한 것은?",
+   "① Wartin’s tumor- AV malformation",
+   "② Adenocystic adenoma-Pyogenic granuloma",
+   "③ Squamous cell cancer-Sebaceous cyst",
+   "④ Pleomorphic adenoma-Hemangioma",
+   "⑤ Basal cel cancer-Lipoma"
+  ],
+  "answer": [
+   "답: 4번",
+   "위의 해설 참고"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 254,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 15-12",
+  "question": [
+   "다음 중 Salivary gland에 두 번째로 호발하는 양성 종양은?",
+   "① Monomorphic adenoma",
+   "② Warthin’s tumor",
+   "③ Pleomorphic adenoma",
+   "④ Hemangioma",
+   "⑤ Squamous cell carcinoma"
+  ],
+  "answer": [
+   "답: 2번"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 255,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 16-18, 13-18, 2학년 성형외과학 본시 16-18, 14-16",
+  "question": [
+   "5세 남아가 목 중앙에 직경 1cm 크기의 종괴가 만져저 병원에 내원하였다. 혀를 내밀면 상방으로 움직였다. 다음 중 적절한 진단은?",
+   "① Goiter",
+   "② Cystic hygroma",
+   "③ Branchial cyst cleft",
+   "④ Thyroglossal duct cyst",
+   "⑤ Ectopic throid"
+  ],
+  "answer": [
+   "답: 4번",
+   "혀를 내밀거나 침을 삼킬 때 위아래로 움직이는 둥글고 단단한 혹이 만져진다면 thyroglossal duct cyst를 의심할 수 있으며 1%에서 악성가능성이 있어 수술적 제거가 원칙입니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 256,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 10-13",
+  "question": [
+   "두경부 종양에 대한 설명으로 맞는 것은?",
+   "가. 구강, 혀 및 성문에 발생하는 암은 조기에 발견된다.",
+   "나. 잘 치유되지 않는 백색반이나 궤양은 암을 의심한다.",
+   "다. 편평상피세포암이 가장 흔하다.",
+   "라. 병기 1, 2기에서는 수술과 방사선 치료가 비슷한 효과를 가져온다.",
+   "① 가, 나, 다",
+   "② 가, 다",
+   "③ 나, 라",
+   "④ 라",
+   "⑤ 가, 나, 다, 라"
+  ],
+  "answer": [
+   "답: 5번",
+   "모두 맞는 설명입니다"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 257,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 10-6, 2학년 성형외과학 재시 12-2-7",
+  "question": [
+   "타액선 종양의 수술과 관계되는 설명이다. 올바른 조합은?",
+   "가. 타액선 종양의 80%이상이 이하선에서 발생한다",
+   "나. 이하선 종양의 80%는 다형성 선종(pleomorphic adenoma) 이다.",
+   "다. 이하선 종양 수술 시 안면신경 손상에 주의하여야 한다.",
+   "라. 이하선의 악성종양에서 통증과 안면신경마비가 있을 경우 예후가 좋다.",
+   "① 가, 나, 다",
+   "② 가, 다",
+   "③ 나, 라",
+   "④ 라",
+   "⑤ 가, 나, 다, 라"
+  ],
+  "answer": [
+   "답: 1번",
+   "라. 안면신경 마비의 경우 종양이 신경까지 침범한 것을 의미하므로 예후가 좋지 않습니다",
+   "나머지는 맞는 설명입니다"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 258,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 20-13",
+  "question": [
+   "다음 중 두경부암의 치료 시 기능적 경부곽청술(functional radical neck dissection)에서 보존되는 구조물은?",
+   "① 악하선",
+   "② 이하선",
+   "③ 경부신경총의 피부분지",
+   "④ 흉쇄유돌근",
+   "⑤ 견갑선골근"
+  ],
+  "answer": [
+   "답: 4번",
+   "기능적 경부곽청술에서 보존되는 구조물",
+   "- internal jugular vein: 내경정맥",
+   "- sternocleidomastoid muscle: 흉쇄유돌근",
+   "- spinal accessory nerve; 척수부신경",
+   "- common carotid artery",
+   "섭노: 11-2 두경부 재건 성형술(구강 및 구개인두 재건)"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 259,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 20-14",
+  "question": [
+   "다음 중 이하선에 발생하는 가장 흔한 양성 종양과 악성 종양을 바르게 짝지은 것은?",
+   "① Warthin’s tumor – mucoepidermoid carcinoma",
+   "② Pleomorphic adenoma – squamous cell carcinoma",
+   "③ Warthin’s tumor – squamous cell carcinoma",
+   "④ Pleomorphic adenoma – mucoepidermoid carcinoma",
+   "⑤ Hemangioma – squamous cell carcinoma"
+  ],
+  "answer": [
+   "답: 4번",
+   "이하선에 발생하는 가장 흔한",
+   "양성 종양: pleomorphic adenoma",
+   "악성 종양: mucoepidermoid carcinoma",
+   "섭노: 11-2 두경부 재건 성형술(구강 및 구개인두 재건)",
+   "[경부곽청술]"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 260,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 본시 12-13",
+  "question": [
+   "전통적 경부곽청소술(classical radical neck dissection)시 보존해야 할 구조물은?",
+   "① 미주신경(Vagus nerve)",
+   "② 척수부신경(Spinal accessory nerve)",
+   "③ 흉쇄유돌근(Sternocleidomastoid muscle)",
+   "④ 내경정맥(Internal jugular vein)",
+   "⑤ 악하선(Submaxillary gland)"
+  ],
+  "answer": [
+   "답: 1번",
+   "Carotid a. vagus n. phrenic n. brachial plexus, lingual n. hypolossal n. 를 보존해야합니다"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 261,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 17-21",
+  "question": [
+   "두경부암의 치료시 기능적 경부곽청술 (functional radical neck dissection)에서 보존되는 구조물은?",
+   "1) 악하선",
+   "2) 이하선",
+   "3) 경부신경총의 피부분지",
+   "4) 흉쇄유돌근",
+   "5) 견갑선골근"
+  ],
+  "answer": [
+   "답: 4번",
+   "기능적 경부곽청술에서 보존되는 구조물",
+   "- Internal jugular vein : 내경정맥",
+   "- Sternocleoidomastoid muscle (SCM) : 흉쇄유돌근",
+   "- Spinal accessory nerve : 척수부신경",
+   "- Common carotid artery"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 262,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 12-2-7",
+  "question": [
+   "기능적 경부 곽청술 시행시 보존하는 구조물이 아닌 것은?",
+   "① Internal jugular vein",
+   "② Sternocleidomastoid muscle",
+   "③ Omohyoid muscle",
+   "④ Spinal accessory nerve",
+   "⑤ Common carotid artery"
+  ],
+  "answer": [
+   "답: 3번",
+   "기능적 경부 곽청술은 전통적인 방법에 비해 spinal accessory n.와 int. jugular v., SCM m.까지 보존합니다",
+   "화상"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 263,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 25-01, 21-07",
+  "question": [
+   "다음 엄지손가락 부위 화상의 정확한 분류는?",
+   "① 1도 화상",
+   "② 표재성 2도 화상",
+   "③ 심재성 2도 화상",
+   "④ 3도 화상",
+   "⑤ 4도 화상"
+  ],
+  "answer": [
+   "답: ???",
+   "그림 복원 X 아래의 표로 대체하겠습니다.",
+   "Ref. 표준성형외과학 3E 2권, p.100"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0263_1.png"
+  ]
+ },
+ {
+  "no": 264,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 21-08",
+  "question": [
+   "47세 여자가 오른쪽 팔에 화상을 입었다며 응급실에 왔다. 식당 종업원이 팔에 뜨거운 국을 쏟았으며 화상 부위에 통증이 심하다고 한다. 혈압 120/60 mmHg, 맥박 72회/분, 호흡 22회/분, 체온 36.7°C이다. 상처는 붉었으나 누르면 일시적으로 창백해진다. 혈액검사 결과는 다음과 같다. 오른쪽 팔 사진이다. 치료는?",
+   "혈색소: 12.5 g/dL, 백혈구 8,500/mm, 혈소판 265,000/mm3",
+   "① 냉찜질",
+   "② 폐쇄드레싱",
+   "③ 괴사딱지절개술",
+   "④ 근막절개술",
+   "⑤ 피부이식수술"
+  ],
+  "answer": [
+   "답: 2번",
+   "마찬가지로 사진이 없네요..",
+   "통증이 심하다, 상처는 붉었으나 누르면 일시적으로 창백해진다 -> 표재성 2도 화상으로 추측..",
+   "2도 화상은 삼출액이 많은 초기에 항생제 연고 도포와 바세린 거즈 및 화상거즈를 사용한 고식적인 드레싱을 매일 시행하며 삼출액이 줄어듦에 따라 드레싱 간격을 늘려간다.",
+   "화상의 진행을 막기 위해 상처에 남아있는 열기를 제거해주는 것이 도움이 되는데, 이를 위해 화상 부위를 15~25도의 물로 식혀주는 것이 좋다. 그러나 10도 이하의 냉수를 사용하는 것은 저체온증이나 과도한 혈관 수축을 유발해 생존 및 창상 회복에 악영향을 미칠 수 있다.",
+   "3, 4, 5는 깊은 2도 화상이나 3도 화상에서 시행",
+   "Ref. 표준성형외과학 3E 2권, 화상",
+   "응급의료인을 위한 화상환자의 응급처치 및 이송지침, 대한화상학회"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 265,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 21-10",
+  "question": [
+   "화상 손상의 3구역에 대한 그림이다. (A) Zone of hyperemia에 해당하는 설명으로 맞는 것은?",
+   "① 비가역적으로 세포가 손상된 부분이다.",
+   "② 조직이 괴사된 부위를 말한다.",
+   "③ 염증에 의한 혈관확장으로 울혈이 보이는 지역으로 창상 치유가 시작되는 부위이다.",
+   "④ 조직 관류(tissue perfusion)가 감소된 부위이다.",
+   "⑤ 창상 환경에 따라 생존할 수도 있고 경우에 따라 응고 괴사로 빠질 수도 있다."
+  ],
+  "answer": [
+   "답: 3번",
+   "1, 2: zone of coagulation",
+   "4, 5: zone of stasis"
+  ],
+  "images_q": [
+   "img/ps/p0265_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 266,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 17-19, 14-19, 본시 12-5 2학년 성형외과학 본시 12-1-13, 재시 12-2-13",
+  "question": [
+   "화상의 깊이에 따른 분류이다. 옳은 것은?",
+   "① 1도 화상은 물집(blister, bullae)이 생긴다.",
+   "② 2도 화상은 통증이 없다.",
+   "③ 심재성 2도 화상은 흉터를 남기지 않는다.",
+   "④ 3도 화상은 통증이 심하며, 수술적 치료를 피하고 보존적으로 치료한다.",
+   "⑤ 마른 가죽 같은 가피와 혈전이 관찰되는 혈관은 3도 화상에서 나타난다."
+  ],
+  "answer": [
+   "답: 5번",
+   "물집은 2도화상부터 나타나며, 심재성 2도화상부터는 흉터가 생기며, 3도 화상부터는 통증이 느껴지지 않고 가피가 나타납니다"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 267,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 17-25, 3학년 성형외과학 본시 15-12, 본시 13-8, 2학년 성형외과학 본시 13-21",
+  "question": [
+   "화상의 병리학적 소견에 대해 설명한 것 중 틀린 것은?",
+   "① Zone of coagulation 의 손상은 irreversible 하다.",
+   "② Zone of hyperemia 는 vasoconstriction 이 일어나며 잘 회복된다.",
+   "③ Zone of stasis 에서는 blood flow의 장애가 있다.",
+   "④ Zone of stasis 는 recovery 양상이 다양하게 나타난다",
+   "⑤ 화상의 중등도는 노출된 온도와 시간에 영향을 받는다."
+  ],
+  "answer": [
+   "답: 2번",
+   "Vasodilation이 일어납니다"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 268,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 14-8, 본시 13-10",
+  "question": [
+   "Burn injury의 pathophysiology 에 대한 설명으로 맞는 것은?",
+   "① Contact 지점으로부터 순서대로 zone of stasis, coagulation, hyperemia로 구분된다.",
+   "② Zone of stasis 는 irreversible 한 damage 를 보인다.",
+   "③ Zone of stasis 는 blood flow 의 장애를 보인다.",
+   "④ Zone of coagulation 은 적절한 resuscitation 에 의해 injured cell 이 회복가능하다.",
+   "⑤ Zone of hyperemia 는 vasoconstriction 을 보인다."
+  ],
+  "answer": [
+   "답: 3번",
+   "① Contact 지점으로부터 순서대로 zone of coagulation, stasis, hyperemia로 구분된다.",
+   "②④ Zone of stasis 는 recovery가 가능한 damage를 보입니다. Irreversible한 damage는 zone of coagulation에서 나타납니다"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 269,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 12-1-12",
+  "question": [
+   "다음 중 화상 손상의 3지역에 대한 내용이다. 옳은 것은?",
+   "① 정체대(zone of stasis)는 비가역적 세포 손상 부위이다.",
+   "② 응고대(zone of necrosis)는 24-48시간 내에 특별한 처치 없이는 세포 괴사가 진행되는 지역이다.",
+   "③ 울혈대(zone of hyperemia)는 감염이나 염증 반응이 없으면 수일 후 회복된다",
+   "④ 창상 전환은 응고대에서 정체대로 전환되는 것이다.",
+   "⑤ 화상 손상의 3 구역에서 회복이 빠른 부위는 응고대이다."
+  ],
+  "answer": [
+   "답: 3번",
+   "화상 손상의 회복 순서는 울혈대(zone of hyperemia, 수일 후 회복) – 정체대(zone of stasis, 24~48시간) – 응고대(zone of coagulation, 비가역적) 입니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 270,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 11-11",
+  "question": [
+   "다음 중 화상 손상의 3지역 (three zone of injury) 에 해당되는 것을 고르시오.",
+   "가. Zone of coagulation or tissue necrosis",
+   "나. Zone fo stasis or tissue injury",
+   "다. Zone of hyperemia",
+   "라. Zone of epithelization",
+   "① 가, 나, 다",
+   "② 가, 다",
+   "③ 나, 라",
+   "④ 라",
+   "⑤ 가, 나, 다, 라"
+  ],
+  "answer": [
+   "답: 1번",
+   "위의 해설 참고"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 271,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 14-7, 본시 13-19",
+  "question": [
+   "화상을 입은 환자에 대한 치료의 원칙에 대한 설명으로 맞는 것은?",
+   "① 안면부 재건 이후에 수족부에 대한 재건을 시행한다.",
+   "② 수술 시 최소한의 화상 조직을 제거한 후 이식술을 시행한다.",
+   "③ 화상에 대한 치료는 7일 이내 치료를 목적으로 한다.",
+   "④ 이식술 고려 시 aesthetic unit에 근거하여 충분히 깊게 절제한다.",
+   "⑤ 화상 후 눈꺼풀에 대한 재건 시 조합을 위해 위, 아래 눈꺼풀을 동시에 재건한다."
+  ],
+  "answer": [
+   "답: 4번",
+   "치료 원칙으로는 화상 조직을 최대한 제거한 후 한달 정도 안에 자연적으로 healing 되지 않으면 이식술을 고려하며, 이식은 대게 더 심한 쪽부터 수술합니다"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 272,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 13-20",
+  "question": [
+   "두경부 화상환자에 대한 처치로 맞는 것은?",
+   "① 화학물질에 의한 안구 화상은 생리 식염수로 세척해야 한다.",
+   "② 두경부 화상환자의 graft 수술 시 eyelid를 우선적으로 고려해야 한다.",
+   "③ Full thickness burn 은 7-10일 이내 healing되지 않으면 graft를 고려한다.",
+   "④ 두경부 화상환자의 수술 시 aesthetic unit 포함된 모든 조직을 충분히 깊게 절제 한다.",
+   "⑤ 퇴원 후 첫 한달에 재건을 시행한다."
+  ],
+  "answer": [
+   "답: 1번",
+   "Eyelid는 가장 나중에 고려하며, 전층화상은 자연치유되는데 3주이상 걸리므로 첫 한 달에 재건을 시행한다는 것은 틀린 말입니다(17’). 이식술 시 모든 조직을 깊게 절개할 필요는 없습니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 273,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 13-22",
+  "question": [
+   "2년 전 얼굴에 화염화상을 수상한 45세 남자환자가 눈을 뜨고 자는 증상을 주소로 내원하였다. 이하적 검사 상 lower eyelid 의 ectropion 이 진단외었다. 이 환자의 칠에 대한 설명 중 틀린 것은?",
+   "① Intrinsic or extrinsic contracture의 결과 발생하며 정확한 진단이 중요하다.",
+   "② 치료의 목표는 정면을 주시 할 떄 corneoscleral limbus 의 아래쪽 margin을 cover 하는 것이다.",
+   "③ 수술 시 절개성은 cilliary margin 의 1-2mm 아래쪽에 위치한다.",
+   "④ 대부분의 lower eyelid ectropion 의 원인은 orbicularis occuli의 구축에 기인하므로 수술 시 제거하는 것이 좋다.",
+   "⑤ 피부 이식은 안면부 미적 단위를 감안하여 수술을 시행한다."
+  ],
+  "answer": [
+   "답: 4번",
+   "답에 대한 근거를 못 찾았습니다"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 274,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 14-19",
+  "question": [
+   "화상 후 발생한 비후성 반흔의 치료에 관한 설명으로 옳지 않은 것은?",
+   "① 압박요법의 치료 압력은 모세혈과 압력인 25mmHg 이하로 한다.",
+   "② 실리콘겔 시트 (silicone gel sheet)는 비후성 반흔의 발생 후에는 효과가 없다.",
+   "③ 조기비후반흔 (early scar hypertrophy)은 보존적 치료가 중요하다.",
+   "④ 손등은 조기피부이식술과 splint로 효과적으로 비후를 예방할 수 있다.",
+   "⑤ 성숙한 비후성 반흔일지라도 보존적 치료가 수술적 치료보다 우선된다."
+  ],
+  "answer": [
+   "답: 1번",
+   "답에 대한 근거를 못 찾았습니다"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 275,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 10-2, 2학년 성형외과학 본시 12-2-12",
+  "question": [
+   "화상에 의한 조직괴사 정도를 좌우하는 가장 중요한 인자는?",
+   "가. 화상의 부위",
+   "나. 온도",
+   "다. 나이",
+   "라. 노출 시간",
+   "① 가, 나, 다",
+   "② 가, 다",
+   "③ 나, 라",
+   "④ 라",
+   "⑤ 가, 나, 다, 라"
+  ],
+  "answer": [
+   "답: 3번",
+   "온도와 노출시간이 가장 중요합니다",
+   "선천기형"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 276,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 26-?",
+  "question": [
+   "연구개를 올려 역류하는 것을 막는 근육은?"
+  ],
+  "answer": [
+   "답 : 입천장올림근 (Levator veli palatini muscle)",
+   "풀이: 구개열 수술 시 가장 중요하게 복원해야 하는 근육으로 수축 시 연구개를 상후방으로 끌어올려 인두 후벽에 밀착시켜 음식물을 삼킬 때 코로 역류하는 것을 막고 정상적인 비음 없는 발음을 가능하게 합니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 277,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 23-08, 22-9",
+  "question": [
+   "태어난지 1주일된 신생아에게 glossoptosis retrognathia mild airway obstruction 이 관찰되었다. 우선처치는?",
+   "① Nasopharyngeal airway",
+   "② Prone positioning",
+   "③ CPAP",
+   "④ Tongue to lip adhesion",
+   "⑤ Mandibular distraction"
+  ],
+  "answer": [
+   "답: 2번",
+   "Pierre Robin syndrome은 신생아에서 glossoptosis, retrognathia, posterior cleft palate의 세가지 main feature를 보입니다.(posterior cleft palate가 복원 과정에서 빠진 게 아닐 지……)",
+   "이 경우 airway obstruction이 mild할 경우 prone positioning으로 눕혀놓는 자세교정요법, moderate할 경우 nasopharyngeal airway나 CPAP를 사용하고, severe할 경우 tongue to lip adhesion, mandibular distraction과 같은 surgery를 시행합니다.",
+   "Pierre Robin sequence의 기도폐쇄는 혀가 후방으로 떨어져 기도를 막는 것이 주된 기전으로, 신생아에서 Glossoptosis, Retrognathia, U-shaped posterior cleft palate의 삼징을 보입니다. (문항에선 Cleft palate가 언급되지 않았지만, 실제로는 흔히 동반된다고 합니다.)",
+   "기도 폐쇄가 Mild할 경우 체위 변화만으로도 호흡이 개선될 수 있어 Prone positioning과 같은 자세 교정 요법을 먼저 시행합니다. 한편 Moderate할 경우 Nasopharyngeal airway나 CPAP을 고려하고, Severe할 경우 Tongue-to-lip adhesion이나 Mandibular distraction 등 수술적 치료를 시행합니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 278,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 23-11, 21-14",
+  "question": [
+   "다음 그림 모식도의 구개열 수술방법은?",
+   "① V-Y pushback",
+   "② Von Langenbeck",
+   "③ Intravelar veloplasty",
+   "④ Two-flap palatoplasty",
+   "⑤ Double opposing Z-plasty"
+  ],
+  "answer": [
+   "답: 5번",
+   "수술 과정 자체는 잘 알 필요 없고 (레지던트도 잘 모르는 수준), 주로는 Two-flap palatoplasty, Double-opposing Z-plasty, Intravelar veloplasty 정도만 알고 있으면 될 것 같습니다.",
+   "그림을 보고 뭔지만 알면 될 것 같습니다. 각 순서대로 Two-flap palatoplasty, Double-opposing Z-plasty, Intravelar veloplasty 입니다."
+  ],
+  "images_q": [
+   "img/ps/p0278_1.jpeg"
+  ],
+  "images_a": [
+   "img/ps/p0278_2.png",
+   "img/ps/p0278_3.png",
+   "img/ps/p0278_4.png"
+  ]
+ },
+ {
+  "no": 279,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 23-13, 21-16, 20-09",
+  "question": [
+   "4세 환아가 태어날 때부터 눈썹부위 만져지는 종괴로 내원하였다. 종괴 내부에서는 Keratin등과 hair shaft 들이 관찰되었다. 가장 적합한 진단명은?",
+   "① Dermoid cyst",
+   "② Ganglion cyst",
+   "③ Glomus tumor",
+   "④ Thyroglossal duct cyst",
+   "⑤ Epidermal cyst"
+  ],
+  "answer": [
+   "답 : 1번",
+   "풀이: Dermoid cyst는 난소와 고환이 주 호발 부위이고, 두경부에서는 외측 눈썹 1/3 부위가 호발 부위입니다.",
+   "본 문항의 그림에서도 유피낭종의 호발 부위인 눈썹 외측 1/3에 종괴가 나타나고 있고, 유피낭종에서는 피부 조직 또는 모낭, 분비샘을 포함하고 있을 수 있으며 혈액, 지방, 뼈, 손톱 등의 조직도 함께 발견되는 경우가 있습니다."
+  ],
+  "images_q": [
+   "img/ps/p0279_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 280,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 12-18, 2학년 성형외과학 본시 15-13, 본시 12-2-22",
+  "question": [
+   "Cleft palate 환아에서 중이염으로 청력저하가 오는 주된 원인은 근육의 기능저하로 인한 Eustachian tube 개구부에 개폐불능으로 인한 fluid  collection 이다. 다음 중 어느 근육의 기능저하에 의한 것인가?",
+   "① Tensor veli palatine muscle",
+   "② Palatopharyngeus muscle",
+   "③ Uvula muscle",
+   "④ Palatoglossis muscle",
+   "⑤ Levator veli palatine muscle",
+   "다: 1번",
+   "유스타키온관의 구강 쪽 입구는 tensor veli palatin m.이 관여합니다",
+   "3학년 성형외과학 본시 12-11",
+   "다음 중 연구개를 뒤쪽으로 상승 및 수축시키며, 구개인두밸브에서 가장 중요한 역할을 하는 근육은?",
+   "① Tensor veli palatine muscle",
+   "② Levator veli palatine muscle",
+   "③ Uvula muscle",
+   "④ Palatoglossus muscle",
+   "⑤ Palatopharyngeus muscle"
+  ],
+  "answer": [
+   "답: 2번",
+   "Levator veli palatine m.은 발성 시 코로 들어가는 공기를 막아서 내는 발음(파열음)에 중요합니다. Ex) 코카콜라 -> 오아오아"
+  ],
+  "images_q": [],
+  "images_a": []
+ }
+]

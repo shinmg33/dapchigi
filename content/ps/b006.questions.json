@@ -1,0 +1,563 @@
+[
+ {
+  "no": 241,
+  "stem": "피부의 전암성 병변(Premalignant skin lesion)으로 맞는 조합은? / 가. 광선각화증 (Actinic keratosis) / 나. 백반 (Leukoplasia) / 다. 각화극세포종 (Keratoacanthoma) / 라. 색소성건피증 (Xeroderma pigmentosum)",
+  "choices": [
+   "가, 나, 다",
+   "가, 다",
+   "나, 라",
+   "라",
+   "가, 나, 다, 라"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 242,
+  "stem": "55세 여자환자로 40년전 안면부 화상으로 인해 피부이식술(skin graft) 시행한 과거력이 있는 상태로 1년전부터 피부이식부의 궤양, 출혈이 자주 발생하여 내원하였다. 이 환자에서 발생할 수 있는 피부암 중 가장 흔한 것은?",
+  "choices": [
+   "기저세포암(basal cell ca.)",
+   "편평상피세포암(squamous cell ca.)",
+   "악성흑생종(malignant melanoma)",
+   "육종(sarcoma)",
+   "선암(adenocarcinoma)"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 243,
+  "stem": "SCC(Squamous cell carcinoma)에 대한 설명으로 옳은 것은?",
+  "choices": [
+   "Elevated, indurated lesion으로 나타나며, ulceration을 동반한다.",
+   "Marjolin’s ulcer, stasis ulcer, radiation dermatitis와 연관이 있다.",
+   "Viral infection과 연관되어 발생할 수 있다.",
+   "악취가 나는 것이 BCC와 감별점이 될 수 있다.",
+   "초기 병변은 radiotherapy로 치료할 수 있다."
+  ],
+  "answer": [
+   3
+  ],
+  "images": [
+   "img/ps/p0243_1.png"
+  ]
+ },
+ {
+  "no": 244,
+  "stem": "다음 병변은 사춘기 이후에 피부암으로 변화할 수 있는 가능성이 있어 수술적인 절제를 필요로 한다. 진단은?",
+  "choices": [
+   "Nevus sebaceous",
+   "Giant pihmentes nevus",
+   "Molluscum contagiosum",
+   "Seborrheic keratosis",
+   "Verruca vulgaris"
+  ],
+  "answer": [
+   1
+  ],
+  "images": [
+   "img/ps/p0244_1.png"
+  ]
+ },
+ {
+  "no": 245,
+  "stem": "Malignant melanoma 분류방법중 예후(prognosis)와 밀접한 상관관계 있는 예후인자는?",
+  "choices": [
+   "Clinical classification",
+   "Clark classification",
+   "Breslow classification",
+   "Radiologic classification",
+   "Morphologic classification"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 246,
+  "stem": "다음 중 malignant melanoma 로 transformation 을 할 수 있는 병변이 아닌 것은?",
+  "choices": [
+   "Nevus of Ota",
+   "Halo Nevus",
+   "Spindle cell nevus",
+   "Dysplastio nevus",
+   "Ginat hairy nevus"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 247,
+  "stem": "다음 중 땀샘(sweat gland)에서 기원하는 종양이 아닌 것은?",
+  "choices": [
+   "Pilomatrixoma",
+   "Eccrine poroma",
+   "Hidradenoma papilliferum",
+   "Cylindroma",
+   "Syringoma"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 248,
+  "stem": "Trigeminal nerve의 첫번째와 두번째 분지 영역에서 발생하는 blue nevus 질환으로 melanocyte가 dermis layer에 증식한다. 치료는 Q-switched ruby laser로 할 수 있는 이 질환은 무엇인가?",
+  "choices": [
+   "Epidermal cyst",
+   "Nevus of Ota",
+   "Nevus of Ito",
+   "Lipoma",
+   "Xanthoma"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 249,
+  "stem": "Parotid gland tumor 중 가장 흔한 양성 종양은?",
+  "choices": [
+   "Warthin’s tumor",
+   "Plemorphic adenoma",
+   "Capillary hemangioma",
+   "Monomorphic adenoma",
+   "Lipoma"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 250,
+  "stem": "Parotid gland tumor 중 가장 흔한 악성 종양은?",
+  "choices": [
+   "Pleomorphic adenoma",
+   "Warthin's tumor",
+   "Mucoepidermoid carcinoma",
+   "Adenoid cyst",
+   "Squamous cell carcinoma"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 251,
+  "stem": "구강암이 가장 호발하는 부위는?",
+  "choices": [
+   "구강기저부",
+   "혀",
+   "하악치은부",
+   "협부점막",
+   "구순"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 252,
+  "stem": "이하선에 발생하는 가장 흔한 양성 종양과 악성 종양을 바르게 짝지은 것을 고르시오.",
+  "choices": [
+   "Plemorphic adenoma-Squamous cell carcinoma",
+   "Plemorphic adenoma-mucoepidermoid carcinoma",
+   "Warthin’s tumor- Squamous cell carcinoma",
+   "Warthin’s tumor- mucoepidermoid carcinoma",
+   "Hemangioma- Squamous cell carcinoma"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 253,
+  "stem": "이하샘 종양(parotid gland tumor) 중 성인과 소아에서 각각 가장 흔한 양성 종양을 바르게 연결한 것은?",
+  "choices": [
+   "Wartin’s tumor- AV malformation",
+   "Adenocystic adenoma-Pyogenic granuloma",
+   "Squamous cell cancer-Sebaceous cyst",
+   "Pleomorphic adenoma-Hemangioma",
+   "Basal cel cancer-Lipoma"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 254,
+  "stem": "다음 중 Salivary gland에 두 번째로 호발하는 양성 종양은?",
+  "choices": [
+   "Monomorphic adenoma",
+   "Warthin’s tumor",
+   "Pleomorphic adenoma",
+   "Hemangioma",
+   "Squamous cell carcinoma"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 255,
+  "stem": "5세 남아가 목 중앙에 직경 1cm 크기의 종괴가 만져저 병원에 내원하였다. 혀를 내밀면 상방으로 움직였다. 다음 중 적절한 진단은?",
+  "choices": [
+   "Goiter",
+   "Cystic hygroma",
+   "Branchial cyst cleft",
+   "Thyroglossal duct cyst",
+   "Ectopic throid"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 256,
+  "stem": "두경부 종양에 대한 설명으로 맞는 것은? / 가. 구강, 혀 및 성문에 발생하는 암은 조기에 발견된다. / 나. 잘 치유되지 않는 백색반이나 궤양은 암을 의심한다. / 다. 편평상피세포암이 가장 흔하다. / 라. 병기 1, 2기에서는 수술과 방사선 치료가 비슷한 효과를 가져온다.",
+  "choices": [
+   "가, 나, 다",
+   "가, 다",
+   "나, 라",
+   "라",
+   "가, 나, 다, 라"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 257,
+  "stem": "타액선 종양의 수술과 관계되는 설명이다. 올바른 조합은? / 가. 타액선 종양의 80%이상이 이하선에서 발생한다 / 나. 이하선 종양의 80%는 다형성 선종(pleomorphic adenoma) 이다. / 다. 이하선 종양 수술 시 안면신경 손상에 주의하여야 한다. / 라. 이하선의 악성종양에서 통증과 안면신경마비가 있을 경우 예후가 좋다.",
+  "choices": [
+   "가, 나, 다",
+   "가, 다",
+   "나, 라",
+   "라",
+   "가, 나, 다, 라"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 258,
+  "stem": "다음 중 두경부암의 치료 시 기능적 경부곽청술(functional radical neck dissection)에서 보존되는 구조물은?",
+  "choices": [
+   "악하선",
+   "이하선",
+   "경부신경총의 피부분지",
+   "흉쇄유돌근",
+   "견갑선골근"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 259,
+  "stem": "다음 중 이하선에 발생하는 가장 흔한 양성 종양과 악성 종양을 바르게 짝지은 것은?",
+  "choices": [
+   "Warthin’s tumor – mucoepidermoid carcinoma",
+   "Pleomorphic adenoma – squamous cell carcinoma",
+   "Warthin’s tumor – squamous cell carcinoma",
+   "Pleomorphic adenoma – mucoepidermoid carcinoma",
+   "Hemangioma – squamous cell carcinoma"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 260,
+  "stem": "전통적 경부곽청소술(classical radical neck dissection)시 보존해야 할 구조물은?",
+  "choices": [
+   "미주신경(Vagus nerve)",
+   "척수부신경(Spinal accessory nerve)",
+   "흉쇄유돌근(Sternocleidomastoid muscle)",
+   "내경정맥(Internal jugular vein)",
+   "악하선(Submaxillary gland)"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 261,
+  "stem": "두경부암의 치료시 기능적 경부곽청술 (functional radical neck dissection)에서 보존되는 구조물은?",
+  "choices": [
+   "악하선",
+   "이하선",
+   "경부신경총의 피부분지",
+   "흉쇄유돌근",
+   "견갑선골근"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 262,
+  "stem": "기능적 경부 곽청술 시행시 보존하는 구조물이 아닌 것은?",
+  "choices": [
+   "Internal jugular vein",
+   "Sternocleidomastoid muscle",
+   "Omohyoid muscle",
+   "Spinal accessory nerve",
+   "Common carotid artery"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 263,
+  "stem": "다음 엄지손가락 부위 화상의 정확한 분류는?",
+  "choices": [],
+  "answer": [],
+  "answerText": "???"
+ },
+ {
+  "no": 264,
+  "stem": "47세 여자가 오른쪽 팔에 화상을 입었다며 응급실에 왔다. 식당 종업원이 팔에 뜨거운 국을 쏟았으며 화상 부위에 통증이 심하다고 한다. 혈압 120/60 mmHg, 맥박 72회/분, 호흡 22회/분, 체온 36.7°C이다. 상처는 붉었으나 누르면 일시적으로 창백해진다. 혈액검사 결과는 다음과 같다. 오른쪽 팔 사진이다. 치료는? / 혈색소: 12.5 g/dL, 백혈구 8,500/mm, 혈소판 265,000/mm3",
+  "choices": [
+   "냉찜질",
+   "폐쇄드레싱",
+   "괴사딱지절개술",
+   "근막절개술",
+   "피부이식수술"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 265,
+  "stem": "화상 손상의 3구역에 대한 그림이다. (A) Zone of hyperemia에 해당하는 설명으로 맞는 것은?",
+  "choices": [
+   "비가역적으로 세포가 손상된 부분이다.",
+   "조직이 괴사된 부위를 말한다.",
+   "염증에 의한 혈관확장으로 울혈이 보이는 지역으로 창상 치유가 시작되는 부위이다.",
+   "조직 관류(tissue perfusion)가 감소된 부위이다.",
+   "창상 환경에 따라 생존할 수도 있고 경우에 따라 응고 괴사로 빠질 수도 있다."
+  ],
+  "answer": [
+   3
+  ],
+  "images": [
+   "img/ps/p0265_1.png"
+  ]
+ },
+ {
+  "no": 266,
+  "stem": "화상의 깊이에 따른 분류이다. 옳은 것은?",
+  "choices": [
+   "1도 화상은 물집(blister, bullae)이 생긴다.",
+   "2도 화상은 통증이 없다.",
+   "심재성 2도 화상은 흉터를 남기지 않는다.",
+   "3도 화상은 통증이 심하며, 수술적 치료를 피하고 보존적으로 치료한다.",
+   "마른 가죽 같은 가피와 혈전이 관찰되는 혈관은 3도 화상에서 나타난다."
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 267,
+  "stem": "화상의 병리학적 소견에 대해 설명한 것 중 틀린 것은?",
+  "choices": [
+   "Zone of coagulation 의 손상은 irreversible 하다.",
+   "Zone of hyperemia 는 vasoconstriction 이 일어나며 잘 회복된다.",
+   "Zone of stasis 에서는 blood flow의 장애가 있다.",
+   "Zone of stasis 는 recovery 양상이 다양하게 나타난다",
+   "화상의 중등도는 노출된 온도와 시간에 영향을 받는다."
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 268,
+  "stem": "Burn injury의 pathophysiology 에 대한 설명으로 맞는 것은?",
+  "choices": [
+   "Contact 지점으로부터 순서대로 zone of stasis, coagulation, hyperemia로 구분된다.",
+   "Zone of stasis 는 irreversible 한 damage 를 보인다.",
+   "Zone of stasis 는 blood flow 의 장애를 보인다.",
+   "Zone of coagulation 은 적절한 resuscitation 에 의해 injured cell 이 회복가능하다.",
+   "Zone of hyperemia 는 vasoconstriction 을 보인다."
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 269,
+  "stem": "다음 중 화상 손상의 3지역에 대한 내용이다. 옳은 것은?",
+  "choices": [
+   "정체대(zone of stasis)는 비가역적 세포 손상 부위이다.",
+   "응고대(zone of necrosis)는 24-48시간 내에 특별한 처치 없이는 세포 괴사가 진행되는 지역이다.",
+   "울혈대(zone of hyperemia)는 감염이나 염증 반응이 없으면 수일 후 회복된다",
+   "창상 전환은 응고대에서 정체대로 전환되는 것이다.",
+   "화상 손상의 3 구역에서 회복이 빠른 부위는 응고대이다."
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 270,
+  "stem": "다음 중 화상 손상의 3지역 (three zone of injury) 에 해당되는 것을 고르시오. / 가. Zone of coagulation or tissue necrosis / 나. Zone fo stasis or tissue injury / 다. Zone of hyperemia / 라. Zone of epithelization",
+  "choices": [
+   "가, 나, 다",
+   "가, 다",
+   "나, 라",
+   "라",
+   "가, 나, 다, 라"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 271,
+  "stem": "화상을 입은 환자에 대한 치료의 원칙에 대한 설명으로 맞는 것은?",
+  "choices": [
+   "안면부 재건 이후에 수족부에 대한 재건을 시행한다.",
+   "수술 시 최소한의 화상 조직을 제거한 후 이식술을 시행한다.",
+   "화상에 대한 치료는 7일 이내 치료를 목적으로 한다.",
+   "이식술 고려 시 aesthetic unit에 근거하여 충분히 깊게 절제한다.",
+   "화상 후 눈꺼풀에 대한 재건 시 조합을 위해 위, 아래 눈꺼풀을 동시에 재건한다."
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 272,
+  "stem": "두경부 화상환자에 대한 처치로 맞는 것은?",
+  "choices": [
+   "화학물질에 의한 안구 화상은 생리 식염수로 세척해야 한다.",
+   "두경부 화상환자의 graft 수술 시 eyelid를 우선적으로 고려해야 한다.",
+   "Full thickness burn 은 7-10일 이내 healing되지 않으면 graft를 고려한다.",
+   "두경부 화상환자의 수술 시 aesthetic unit 포함된 모든 조직을 충분히 깊게 절제 한다.",
+   "퇴원 후 첫 한달에 재건을 시행한다."
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 273,
+  "stem": "2년 전 얼굴에 화염화상을 수상한 45세 남자환자가 눈을 뜨고 자는 증상을 주소로 내원하였다. 이하적 검사 상 lower eyelid 의 ectropion 이 진단외었다. 이 환자의 칠에 대한 설명 중 틀린 것은?",
+  "choices": [
+   "Intrinsic or extrinsic contracture의 결과 발생하며 정확한 진단이 중요하다.",
+   "치료의 목표는 정면을 주시 할 떄 corneoscleral limbus 의 아래쪽 margin을 cover 하는 것이다.",
+   "수술 시 절개성은 cilliary margin 의 1-2mm 아래쪽에 위치한다.",
+   "대부분의 lower eyelid ectropion 의 원인은 orbicularis occuli의 구축에 기인하므로 수술 시 제거하는 것이 좋다.",
+   "피부 이식은 안면부 미적 단위를 감안하여 수술을 시행한다."
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 274,
+  "stem": "화상 후 발생한 비후성 반흔의 치료에 관한 설명으로 옳지 않은 것은?",
+  "choices": [
+   "압박요법의 치료 압력은 모세혈과 압력인 25mmHg 이하로 한다.",
+   "실리콘겔 시트 (silicone gel sheet)는 비후성 반흔의 발생 후에는 효과가 없다.",
+   "조기비후반흔 (early scar hypertrophy)은 보존적 치료가 중요하다.",
+   "손등은 조기피부이식술과 splint로 효과적으로 비후를 예방할 수 있다.",
+   "성숙한 비후성 반흔일지라도 보존적 치료가 수술적 치료보다 우선된다."
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 275,
+  "stem": "화상에 의한 조직괴사 정도를 좌우하는 가장 중요한 인자는? / 가. 화상의 부위 / 나. 온도 / 다. 나이 / 라. 노출 시간",
+  "choices": [
+   "가, 나, 다",
+   "가, 다",
+   "나, 라",
+   "라",
+   "가, 나, 다, 라"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 276,
+  "stem": "연구개를 올려 역류하는 것을 막는 근육은?",
+  "choices": [],
+  "answer": [],
+  "answerText": "입천장올림근 (Levator veli palatini muscle)"
+ },
+ {
+  "no": 277,
+  "stem": "태어난지 1주일된 신생아에게 glossoptosis retrognathia mild airway obstruction 이 관찰되었다. 우선처치는?",
+  "choices": [
+   "Nasopharyngeal airway",
+   "Prone positioning",
+   "CPAP",
+   "Tongue to lip adhesion",
+   "Mandibular distraction"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 278,
+  "stem": "다음 그림 모식도의 구개열 수술방법은?",
+  "choices": [
+   "V-Y pushback",
+   "Von Langenbeck",
+   "Intravelar veloplasty",
+   "Two-flap palatoplasty",
+   "Double opposing Z-plasty"
+  ],
+  "answer": [
+   5
+  ],
+  "images": [
+   "img/ps/p0278_1.jpeg"
+  ]
+ },
+ {
+  "no": 279,
+  "stem": "4세 환아가 태어날 때부터 눈썹부위 만져지는 종괴로 내원하였다. 종괴 내부에서는 Keratin등과 hair shaft 들이 관찰되었다. 가장 적합한 진단명은?",
+  "choices": [
+   "Dermoid cyst",
+   "Ganglion cyst",
+   "Glomus tumor",
+   "Thyroglossal duct cyst",
+   "Epidermal cyst"
+  ],
+  "answer": [
+   1
+  ],
+  "images": [
+   "img/ps/p0279_1.png"
+  ]
+ },
+ {
+  "no": 280,
+  "stem": "Cleft palate 환아에서 중이염으로 청력저하가 오는 주된 원인은 근육의 기능저하로 인한 Eustachian tube 개구부에 개폐불능으로 인한 fluid  collection 이다. 다음 중 어느 근육의 기능저하에 의한 것인가? / 다: 1번 / 유스타키온관의 구강 쪽 입구는 tensor veli palatin m.이 관여합니다 / 3학년 성형외과학 본시 12-11 / 다음 중 연구개를 뒤쪽으로 상승 및 수축시키며, 구개인두밸브에서 가장 중요한 역할을 하는 근육은? / ① Tensor veli palatine muscle / ② Levator veli palatine muscle / ③ Uvula muscle / ④ Palatoglossus muscle / ⑤ Palatopharyngeus muscle",
+  "choices": [
+   "Tensor veli palatine muscle",
+   "Palatopharyngeus muscle",
+   "Uvula muscle",
+   "Palatoglossis muscle",
+   "Levator veli palatine muscle"
+  ],
+  "answer": [
+   2
+  ]
+ }
+]

@@ -1,0 +1,900 @@
+[
+ {
+  "no": 201,
+  "section": "화상",
+  "tag": "3학년 외과학 본시 26-01-??, 15-1-2, 25-01-21",
+  "question": [
+   "화상 환자의 수액요법 시행 시 투여한 수액량의 적절성을 평가하는 가장 중요한 기준은?",
+   "① 혈청 BUN",
+   "② 체중증가",
+   "⑤ 혈청 Na",
+   "⑥ 소변 Osmolarity23-23-01-",
+   "⑤ 시간당 소변량"
+  ],
+  "answer": [
+   "답: 5.",
+   "해설: Therefore, monitoring of the resuscitation is crucial to ensure acceptable outcome. This is easily monitored in burned patients with normal renal function by following the volume of urine output, which should be at 0.5 mL/hr in adults and",
+   "1.0 mL/kg/hr in children. -Sabiston p.514"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 202,
+  "section": "화상",
+  "tag": "3학년 외과학 본시 26-01-??, 25-01-45 / 4학년 외과학 본시 26-01-05",
+  "question": [
+   "Q. 37세 여자가 요리하던 중 허벅지에 뜨거운 물을 쏟으며 화상을 입었다. 전신활력징후는 안정적이었으나 매우 심한 통증을 호소하고 있었다. 화상 부위는 약 5x5cm이었으며 가장자리에 물집이 잡혀 있었다. 가운데 부위는 물집이 벗겨져 있었으며 빨간색을 띄고 있었고 촉진하였을 때 일시적으로 희게 하였다. 다음 화상의 분류 중 어느 것에 해당하는가?",
+   "① 1도 화상",
+   "② 표재성 2도 화상",
+   "③ 심재성 2도 화상",
+   "④ 3도 화상",
+   "⑤ 4도 화상"
+  ],
+  "answer": [
+   "답: 2번",
+   "해설: 물집, 심한 통증, 붉고 축축한 바닥, 압박 시 일시적으로 희게 변함, 심한 통증은 표재성 2도 화상의 특징이다.",
+   "[손상 깊이에 따른 화상의 분류]",
+   "출처: 2027 KMLE 외과 총론 217p"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0202_1.png",
+   "img/su/p0202_2.png"
+  ]
+ },
+ {
+  "no": 203,
+  "section": "화상",
+  "tag": "2학년 임상의학입문 21-8",
+  "question": [
+   "사진과 같은 화상에 대한 설명 중 옳은것은?",
+   "물집이 생기기도 한다.",
+   "국소적 완화요법으로 치료한다.",
+   "Epidermis+dermis 침범한 화상이다.",
+   "바늘로 찌르는 것 같은 통증을 일으킨다.",
+   "Hair follicle and sweet gland에서 재생이 일어난다."
+  ],
+  "answer": [
+   "답:2)",
+   "풀이:1도 화상입니다. 1도 화상에 관한 설명을 골라주면 됩니다.",
+   "물집이 생기는건 2도 화상의 특징입니다.",
+   "정답",
+   "Dermis layer까지 침범하는걸 superficial한 2도화상입니다.",
+   "강의록에서 deep 2도화상에서 pin prick pain을 일으킨다고 하네요.",
+   "Deep 2도 화상에서 hair foolicle and sweet gl.에서 재생이 일어난다고 합니다."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0203_1.png"
+  ]
+ },
+ {
+  "no": 204,
+  "section": "화상",
+  "tag": "3학년 외과학 21-1-6, 22-02-44",
+  "question": [
+   "화상 전문병원 이송 안해도 되는 것?",
+   "① 3 도 화상",
+   "② 개방성 골절 외상 동반",
+   "③ 우측 상지에 2 도 화상",
+   "④ 전기화상",
+   "⑤ 머리카락과 콧털이 그을린 흔적 있는 환자"
+  ],
+  "answer": [
+   "답3)",
+   "해설:",
+   "#19. 화상전문병원에서 이송이 필요한 major burn의 종류",
+   "- 3도 화상 이상 (any full-thickness burn)",
+   "- 골절 등 다른 trauma가 동반된 화상",
+   "- 번개 화상을 포함한 전기화상 / 화학화상 / 흡입화상",
+   "- 전체 체표면적의 10% 이상을 침범하는 2도 화상",
+   "- 얼굴, 손, 발, 성기, 회음부, 주요 관절부위 피부",
+   "- 내과적 질환이 동반된 경우",
+   "③ 우측 상지는 전체 체표면적의 9%로 기준을 충족하지 않음"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 205,
+  "section": "화상",
+  "tag": "4학년 외과학 21-27",
+  "question": [
+   "23세 남자가 오른팔, (오른)다리, 몸통의 앞면 뒷면 전체에 심부 2도 화상을 입어 응급실로 왔다. 체중은 60Kg이다. 8시간 동안 공급할 수액의 양은?"
+  ],
+  "answer": [
+   "답: 7560ml (?)",
+   "7580ml (17 답 수정)",
+   "해설 [전북 김민지]",
+   "오른팔: 9 /오른다리 : 18 / 몸통의 앞면, 뒷면 모두 : 36 = 64 %  4 * 64 * 60 = 15360",
+   "8시간 동안은 1/2 주입해야 함.  15360 / 2 = 7580ml",
+   "#18 Parkland 공식(화상당한 사람의 첫 8시간동안 줘야 할 수액의 양)",
+   "4x체중(kg)x화상면적(rule of 9)x1/2 입니다. 외워서 계산하세요.",
+   "* 화상 넓이",
+   "* Parkland formula (2도 이상의 화상부터 적용) 4ml/kg/% TBSA burn",
+   "즉, 4ml * kg * TBSA burn의 총 % = 총 수액 양",
+   "1/2 : 수상 후 첫 8시간동안에 투여",
+   "나머지 1/2 : 8시간 이후 24시간 동안 투여",
+   "<참고>",
+   "* 화상의 치료",
+   "1) 초기평가",
+   "기도확인-호흡확인-순환확인",
+   "흡입화상 의심되는 경우 Facial mask로 100% 산소 공급",
+   "2) wound care",
+   "상처 보호가 최우선!",
+   "통증 조절을 위해 narcotic injection IM or SQ 하면 안됩니다. 금기입니다.",
+   "Dressing : occlusive dressing 이 원칙입니다.",
+   "3) 소생술",
+   "정맥로 확보 : 화상입지 않은 부위에서 확보해야 하나 적당한 혈관 없으면 화상부위에서도 가능합니다.",
+   "수액 : Parkland formula 에 따라",
+   "NG TUBE : 25% 환자에서 ileus 오기 때문",
+   "파상풍 prophylaxis"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0205_1.jpeg",
+   "img/su/p0205_2.png"
+  ]
+ },
+ {
+  "no": 206,
+  "section": "화상",
+  "tag": "3학년 외과학 본시 14-2-10",
+  "question": [
+   "성인에서 우측 상지 전체와 우측 하지 전면부에 2도 화상을 입은 경우 ‘rule of nine’에 의한 화상범위는?",
+   "① 9%",
+   "② 13.5%",
+   "③ 18%",
+   "④ 22.5%",
+   "⑤ 27%"
+  ],
+  "answer": [
+   "답: 3.",
+   "해설: 상지 9, 하지 18, 두부 9, 전복부 18, 배부 18, 회음부 1.",
+   "#17"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0206_1.png"
+  ]
+ },
+ {
+  "no": 207,
+  "section": "화상",
+  "tag": "3학년 외과학 본시 17-2-7, 20-2-07",
+  "question": [
+   "60kg의 40세 남자가 좌측 상, 하지 전체에 2도 화상을 입고 내원하였다. 이 환자의 rule of nine에 근거한 화상의 범위와 첫 8시간 동안 적절한 수액처치에 대해 옳은 것은?",
+   "① 18%, Normal saline. 2160 mL",
+   "② 18%, Lactated Ringer's solution, 2160 mL",
+   "③ 22.5%, Lactated Ringer's solution, 2700 mL",
+   "④ 27%, Normal saline, 3240 mL",
+   "⑤ 27%, Lactated Ringer's solution, 3240 mL"
+  ],
+  "answer": [
+   "답: 5.",
+   "해설: 9+18=27, 27%*4ml/Kg*60Kg=6,480mL, 첫 8시간 동안은 절반인 3,240mL, 나중 16시간 동안 나머지 절반 투여. 대량 수액요법이기 때문에 acidosis 일으킬 수 있는 N/S보다는 Hartmann solution.",
+   "#18 화상환자의 수액은 ringer lactate sol.입니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 208,
+  "section": "화상",
+  "tag": "3학년 외과학 재시 16-1-1, 4학년 외과학 본시 19-08",
+  "question": [
+   "체중이 60 kg 인 50세 남자가 등 전체와 왼쪽 팔 전체에 3도 화상을 입고 응급실로 내원하였다. Parkland 공식에 의해 첫 8시간 동안 투여해야 할 용액의 종류와 양을 고르시오.",
+   "① Colloid, 1620 mL",
+   "② Colloid, 3240 mL",
+   "③ Colloid, 6480 mL",
+   "④ Crystalloid, 3240 mL",
+   "⑤ Crystalloid, 6480 mL"
+  ],
+  "answer": [
+   "답: 4.",
+   "#17 해설 : 첫 24시간 내에는 crystalloid가 효과적이며 이때 capillary는 leaky하므로 colloid용액은 사용하지 않습니다. 24시간 이후에는 colloid를 사용해서 효과적으로 plasma vol.을 늘릴 수 있습니다.----kmle2022",
+   "#18 they used various volumes of intravascular fluid to determine the optimal amount in terms of cardiac output and extracellular volume in a canine burn model, and this was applied to the clinical realm with the Parkland formula. Plasma volume changes were not related to the type of resuscitation fluid in the first 24 hours, but thereafter, colloid solutions increased plasma volume by the amount infused. From these findings, they concluded that colloid solutions should not be used in the first 24 hours until capillary permeability returned closer to normal.-Sabiston 21판"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 209,
+  "section": "화상",
+  "tag": "3학년 외과학 본시 18-1-06",
+  "question": [
+   "35세 남자가 몸통 앞면, 우측 팔 전체와 우측 다리 전면부에 3도 화상을 입고 응급실로 후송되었다. 환자의 체중이 70 kg 일 때 이 환자에서 첫 8시간 동안 투여해야 할 Ringer’s lactate solution의 총량은?",
+   "2520 mL",
+   "5040 mL",
+   "7560 mL",
+   "10080 mL",
+   "12600 mL"
+  ],
+  "answer": [
+   "답: 2."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 210,
+  "section": "화상",
+  "tag": "4학년 외과학 본시 16-9",
+  "question": [
+   "체중 60 kg의 환자가 우측 상지 및 우측 하지에 각각 심부 2도 및 3도 화상을 입고 응급실로 내원하였다. 이 환자에서 처음 8시간동안 투여해야 할 수액량과 수액종류는?",
+   "① Normal saline, 3200 mL",
+   "② Normal saline, 6400 mL",
+   "③ 5% dextrose solution, 6400 mL",
+   "④ Lactated Ringer’s solution, 3200 mL",
+   "⑤ Lactated Ringer’s solution, 6400 mL"
+  ],
+  "answer": [
+   "답: 4."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 211,
+  "section": "화상",
+  "tag": "3학년 외과학 본시 13-1-21",
+  "question": [
+   "체중 60 kg의 환자가 우측 상지와 우측 하지에 2도 화상을 입었을 때 Parkland법에 의한 수액요법 시 첫 8시간 동안 투여할 수액의 종류와 용량은?",
+   "① 생리 식염수 6480mL",
+   "② 5% 포도당 용액 3240mL",
+   "③ 5% 포도당 용액 6480mL",
+   "④ Lactated Ringer’s 용액 3240mL",
+   "⑤ Lactated Ringer’s 용액 6480mL"
+  ],
+  "answer": [
+   "답: 4."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 212,
+  "section": "화상",
+  "tag": "4학년 외과학 본시 17-5",
+  "question": [
+   "30세 남자가 뜨거운 물이 좌측 상지 전체와 좌측 하지 전체에 2도 이상의 화상을 입고 응급실로 내원하였다. 환자의 키는 180cm, 몸무게는 70kg이었다. Parkland 공식에 의하면 이 환자에게 첫 8시간 투여해야 할 Lactated Ringer’s solution의 양은 얼마인가?",
+   "① 1890",
+   "② 3780",
+   "③ 4200",
+   "④ 5040",
+   "⑤ 8400"
+  ],
+  "answer": [
+   "답: 2."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 213,
+  "section": "화상",
+  "tag": "3학년 외과학 본시 15-1-2, 25-01-21",
+  "question": [
+   "화상 환자의 수액요법 시행 시 투여한 수액량의 적절성을 평가하는 가장 중요한 기준은? (문지영)",
+   "① 혈청 BUN",
+   "② 체중증가",
+   "③ 혈청 Na",
+   "④ 소변 Osmolarity",
+   "⑤ 시간당 소변량"
+  ],
+  "answer": [
+   "답: 5.",
+   "해설: Therefore, monitoring of the resuscitation is crucial to ensure acceptable outcome. This is easily monitored in burned patients with normal renal function by following the volume of urine output, which should be at 0.5 mL/hr in adults and 1.0 mL/kg/hr in children. -Sabiston p.514",
+   "#18 동일. 외과에서 수액 잘들어가고있는지 보는 지표는 Urine output입니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 214,
+  "section": "화상",
+  "tag": "3학년 외과학 본시 19-2-04, 22-01-01, 23-01-01",
+  "question": [
+   "광범위 화상에 대한 위장관계의 변화 중 증가하는 방향으로 변화하는 것은 무엇인가?",
+   "① 점막의 증식",
+   "② 포도당과 아미노산의 흡수",
+   "③ 장투과성",
+   "④ 장관의 혈류",
+   "⑤ 융모층의 리파아제(lipase)의 활성"
+  ],
+  "answer": [
+   "답: 3.",
+   "해설: The gastrointestinal response to burn is highlighted by mucosal atrophy, changes in digestive absorption, and increased intestinal permeability. Burn also causes reduced uptake of glucose and amino acids, decreased absorption",
+   "of fatty acids, and reduction in brush border lipase activity. -Sabiston p. 511"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 215,
+  "section": "화상",
+  "tag": "3학년 외과학 본시 15-2-11",
+  "question": [
+   "체중 80kg인 40세 남자가 자동차 화재로 몸통 앞면과 오른팔에 3도 화상 및 기도에 흡입화상을 입어 병원에 왔다. 의사는 이 환자에게 기도확보, 수액요법 및 화상부위 소독을 시행하였다. 이 환자에서 수액치료를 할 때 고려해야 할 항목 중 가장 부적절한 것을 고르시오.",
+   "① 체중 80kg",
+   "② 관절 부위의 화상",
+   "③ 화상 부위 및 손상 깊이",
+   "④ 흡입 화상",
+   "⑤ 소변량",
+   "#17 답: 2"
+  ],
+  "answer": [
+   "해설 : 체중과 화상 부위 및 손상 깊이는 수액량에 직접적인 관련. 소변량은 적절한 수액 치료의 지표. 흡입 화상에서 비흡입 화상보다 더 많은 양의 수액치료가 필요했다는 연구가 있었음 – Schwartz p.231"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 216,
+  "section": "화상",
+  "tag": "3학년 외과학 22-02, 21-1-01 4학년 외과학 19-09, 22-09, 23-09, 25-09",
+  "question": [
+   "45세 남자가 우측 하지에 화상을 입어 응급실로 내원하였다. 화상 부위의 피부는 얼룩덜룩해 보이고 창백해 보였으며 바늘로 찌르는 듯한 느낌의 통증은 남아 있었다. 발가락 색깔은 어두운 푸른색으로 변했고 발등 동맥의 맥박은 느껴지지 않았다. 이 환자에게 적절한 처치는 무엇인지 고르시오. (조한별)",
+   "① 근막절개술(fasciotomy)을 시행한다.",
+   "② 괴사딱지절개술(escharotomy)를 시행한다.",
+   "③ 괴사된 조직을 제거하고 항생제 연고를 도포한다.",
+   "④ 동맥조영술을 시행하여 막힌 혈관을 확인한 후 혈전용해제를 투여한다.",
+   "⑤ 패혈증으로의 진행을 막기 위해 괴사된 다리를 절단한 후 전신 항생제를 투여한다."
+  ],
+  "answer": [
+   "답: 2.",
+   "해설:",
+   "적응증을 보시면 아시겠지만 근막절개술은 첫번째로 고려할 만한 술기가 아닙니다. 보통 4도 화상에 하는 처치고 괴사딱지절개술보다 더 깊은 곳을 째기 때문에 출혈도 더 많이 납니다.",
+   "<괴사딱지절개술의 적응증>",
+   "1) 상처보다 말단부의 청색증 발생, capillary filling 장애, deep tissue pain, 피부온도 저하",
+   "2) paresthesia",
+   "3) Ultrasonic flow meter 측정 시 혈류가 없거나 점차 감소, distal pulse 소실",
+   "4) Tissue pressure 40mmHg 이상",
+   "<근막절개술의 적응증>",
+   "1) 괴사딱지 절개술 후 생기는 reactive hyperemia",
+   "2) 근막 밑의 edema가 심할 때",
+   "3) Muscle compartment pressure가 증가할 때",
+   "KMLE, p.205에 유사한 문제가 있습니다.",
+   "14. 36세 주부가 화재로 오른다리 전체에 2도 화상을 입었다. 발등의 맥박은 촉지되지 않았다. 가장 적절한 조치는?",
+   "1) 하지 절단 2) 근막절개술 3) 동맥조영술 4) 괴사딱지절개술 5) 죽은조직제거술",
+   "답: 4.",
+   "해설: 발등의 맥박이 만져지지 않으므로 괴사딱지절개술의 적응증이 됩니다. 근육 구획 내 압력도 알 수 없고 무엇보다 근육을 침범하지 않은 2도 화상이므로 근막절개술을 시행하기에는 아직 이른 감이 있습니다. (KMLE 해설)"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 217,
+  "section": "화상",
+  "tag": "4학년 외과학 21-20",
+  "question": [
+   "57세 남자가 쓰레기 소각 중 우측 팔 전체에 4도 화상을 입어 응급실로 내원하였다. 5시간 뒤 우측 팔의 동맥이 촉지되지 않았고 도플러에서도 혈류가 관찰되지 않았다. 적절한 조치는?",
+   "① 근막절개술(fasciotomy)을 시행한다.",
+   "② 괴사딱지절개술(escharotomy)를 시행한다.",
+   "③ 괴사된 조직을 제거하고 항생제 연고를 도포한다.",
+   "④ 동맥조영술을 시행하여 막힌 혈관을 확인한 후 혈전용해제를 투여한다.",
+   "⑤ 패혈증으로의 진행을 막기 위해 괴사된 다리를 절단한 후 전신 항생제를 투여한다."
+  ],
+  "answer": [
+   "답: 1.",
+   "해설: #17 [광전 정세휘] 화상 후 청색증, 사지의 numbness, tingling, 말단의 통증이 발생하고 distal pulse 소실, 도플러 혈류 소실 등이 나타나면 원래 먼저 괴사딱지절개술을 하지만, 위와 같이 4도화상인 경우에는 근막절개술의 적응증이 된다.",
+   "근막절개술 적응증: 괴사딱지절개술 후 reactive hyperemia, 근막 밑 심한 edema, muscle compartment pressure 증가할 때 등"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 218,
+  "section": "화상",
+  "tag": "4학년 외과학 21-08",
+  "question": [
+   "43세 남자가 고압전선에 감전되어 응급실에 실려왔다. V/S은 120/70-77-21-37.5-95%였다. 오른 손바닥과 발가락 사이에 전기접촉점이 있었으며 소변은 갈색이었다. 적절한 처치는?",
+   "① 심전도 감시",
+   "② Mannitol",
+   "③ 5% DW",
+   "④ HES",
+   "⑤ 하트만 용액"
+  ],
+  "answer": [
+   "답: 5.",
+   "해설: 전기화상에서 myoglobinuria가 보일 경우 근육 손상에 의한 구획 증후군을 예방하기 위해 vigorous hydration 및bicarbonate, mannitol이 필요합니다. 바로 만니톨을 쓰기보다는 하트만 용액을 통한 신손상 방지가 필요할 것으로 보입니다. 다만 uptodate에서 hyperkalemia에 대한 우려로 인해 normal saline을 권고하고 있어 2번의 가능성도 있습니다.",
+   "https://m.blog.naver.com/daytoday_life/221367172990 참조",
+   "#17 [광전 조찬영] Parkland formula에 따라 성인에서는 Ringer’s lactate solution without dextrose로 투여합니다. 하지만 High voltage electrical burn, Associated mechanical soft tissue injury, 충분한 수액을 줬는데도 oliguria가 계속되는 광범위한 화상환자의 경우 myoglobin이나 hemoglobin에 의한 콩팥 손상을 막기 위해 수액을 더 많이 줘서 혈장량을 늘리고(목표 소변량 2mL/kg), 소변 알칼리화(NaHCO3), 그래도 안되면 mannitol을 주고 plasma expansion을 합니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 219,
+  "section": "화상",
+  "tag": "3학년 외과학 본시 23-02-10",
+  "question": [
+   "10. 체중 80kg의 35세 남자가 총체표면적의 40% 화상을 입고 응급실에 내원하였다. 초기 수액투여속도는?",
+   "① 300ml/hr",
+   "② 400ml/hr",
+   "③ 500ml/hr",
+   "④ 600ml/hr",
+   "⑤ 700ml/hr"
+  ],
+  "answer": [
+   "답: 5",
+   "화상환자에서는 Ringer’s lactate solution을 Parkland formula 로 계산한 만큼 투여",
+   "초기수액량(성인)=4ml*체중 kg* 화상체표면적 %-> 이 중 절반은 처음 8시간 내, 나머지 절반은 그 다음 16시간 내 투여",
+   "4 × 80 kg × 40 = 12,800 mL ,첫 8시간에 절반 = 6,400 mL, 시간당 수액 속도 = 6,400 ÷ 8 = 800 mL/hr로 계산이 되지만 답에 800이 없습니다.. 가장 가까운 700으로 선택하는 것이 맞아보입니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 220,
+  "section": "뱀 물림",
+  "tag": "3학년 외과학 21-2-40, 22-02-40",
+  "question": [
+   "27세 여성 독사에 물린 후 오른쪽 pain, drowsy, 부종 심했다 항베놈과 같이 할 수 있는 것?",
+   "피부 절개 2. 얼음찜질 3. 고정 + 안정 4. 물린 부위 감압 5. 흡인"
+  ],
+  "answer": [
+   "답: 3)",
+   "해설: # 뱀 물림 (외과총론)",
+   "- 상처세척, 심장 높이로 상처부위 올리고 움직이지 않기",
+   "- 금기 : 냉찜질, 흡인, 압박, 절개"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 221,
+  "section": "뱀 물림",
+  "tag": "3학년 외과학 본시 15-2-12",
+  "question": [
+   "뱀에 물린 후 antivenom을 준 후 24시간이 지났는데 dyspnea, 전신쇠약, 의식혼미가 있었다. 처치 중 맞는 것은?",
+   "① Epinephrine을 투여한다.",
+   "② Antivenom을 추가로 투여한다.",
+   "③ Heparin 5000U를 10분 간 투여한다.",
+   "④ Tourniquet이 너무 꽉 조이지 않았는지 확인한다.",
+   "⑤ Cryotherapy"
+  ],
+  "answer": [
+   "답: 2.",
+   "해설: Antivenom은 6~8시간마다 줘야 한다. antivenom으로 인한 부작용에는 anaphylaxis, acute allergic reaction, serum-sickness가 있다. Anaphylaxis는 투여 직후에, acute allergy는 1시간 안에, serum-sickness는 5~7일에 발생한다.",
+   "어느 것 하나도 시간적, 임상적으로 맞지 않는다.",
+   "위 증상은 한 번 주고 안 준 건지는 모르겠지만, Antivenom이 부족해서 독소로 인한 증상(심한 부종, 저혈압, 호흡 부전 등)이 나타나는 것이다. <교과서에는 설명이 부족해서 https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4767202/ 참조>",
+   "#17 Epinephrine은 antivenom으로 인해 anaphylaxis같은 부작용이 나타났을 때 투여하며, 뱀 독소로 인해 coagulopathy가 발생하므로 Heparin은 주면 안 된다. Tourniquet, cryotherapy는 금기이다.",
+   "#18",
+   "-sabiston 21판"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0221_1.png"
+  ]
+ },
+ {
+  "no": 222,
+  "section": "뱀 물림",
+  "tag": "4학년 외과학 본시 15-1",
+  "question": [
+   "독사에 물렸을 때, 바로 시행할 처치로 바른 것은?",
+   "① 냉각요법",
+   "② 절개 및 흡인",
+   "③ 압박",
+   "④ 심장 높이에서 고정",
+   "⑤ 물린 부위의 전기 소작"
+  ],
+  "answer": [
+   "답: 4.",
+   "해설: X-CUT ASPIRATION, CONSTRICTOR BAND, Freshly killed bird dressing Partial or radical excision of wounds, Electrical stimulation, Steroids, Ice—ligature cryotherapy, Heat, Fasciotomy (prophylactic), Tourniquet 모두 효과가 없다고 증명돼 금기임. -Sabiston p. 534",
+   "#17 현장에서 취할 조치 : 상처 세척, 심장 높이로 상처부위 올리고 움직이지 않기 ---kmle217"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 223,
+  "section": "뱀 물림",
+  "tag": "3학년 외과학 본시 18-1-05, 4학년 외과학 본시 19-10",
+  "question": [
+   "30세 남자가 등산을 하던 도중 뱀에 물렸다. 뱀은 머리는 삼각형에 가까운 모양으로 보였다. 이 환자에서 적절한 처치법으로 옳은 것은?",
+   "Heparin 5000U을 10분간 IV로 투여한다.",
+   "독 흡수를 막기 위해 한랭요법(cryotherapy)을 시행한다.",
+   "독 흡수를 막기 위해 흡입을 시행한다.",
+   "파상풍 치료는 필수적이다.",
+   "교상부위를 부목으로 고정할 필요는 없다."
+  ],
+  "answer": [
+   "답: 4.",
+   "해설: 한랭요법과 흡입은 금기입니다. 삼각형에 가까운 모양의 머리라고 하니 살모사, 즉 독사에 물린 것이 의심되는데, 이 때 가장 위험한 것이 DIC입니다. 그런데 heparinization을 하다뇨… 교상부위는 심장 위치에 고정하는 것이 좋기 때문에 가능하면 부목을 대는 것이 좋습니다. -Sabiston p. 534"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 224,
+  "section": "뱀 물림",
+  "tag": "3학년 외과학 재시 16-1-3",
+  "question": [
+   "독사에 물렸을 때의 처치에 대해서 옳지 않은 것은?",
+   "① 최대한 빨리 세척을 한다.",
+   "② 심장 높이로 위치를 고정한다.",
+   "③ 뱀이 물린 위치의 절개 및 흡인은 옳지 않다.",
+   "④ 산모의 경우는 antivenom을 사용하지 않는다.",
+   "⑤ 독에 의한 증상이 의심될 경우엔 antivenom을 투여한다."
+  ],
+  "answer": [
+   "답: 4.",
+   "산모의 경우에도 antivenom을 사용한다. -Sabiston p.535",
+   "#18 antivenom은 임산부에서 contraindication이 되지않는다.-사비스톤 21판"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 225,
+  "section": "뱀 물림",
+  "tag": "3학년 외과학 본시 19-1-12, 20-2-02 21-1-?",
+  "question": [
+   "독사에 물렸을 때의 처치에 대해서 옳지 않은 것은?",
+   "① 상처를 심장 높이 위치로 고정한다.",
+   "② 최대한 빨리 세척을 한다.",
+   "③ 독의 확산을 막기 위해 심장에 가까운 쪽을 세게 묶는다.",
+   "④ 산모의 경우는 antivenom을 사용한다.",
+   "⑤ 뱀이 물린 위치의 절개 및 흡인을 빨리 시행한다."
+  ],
+  "answer": [
+   "답: 5.",
+   "#17 해설 : 절개 및 흡인은 금기입니다. 혈류를 차단하는 tourniquet 역시 금기이지만, 림프 flow를 감소시킬 정도, 정맥울혈이 발생하지 않을 정도로 물린 사지전체를 상처부위부터 bandage로 감아 독소의 systemic spread를 최소화 합니다. ---kmle218",
+   "#18 작년기출"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 226,
+  "section": "뱀 물림",
+  "tag": "4학년 외과학 본시 17-2",
+  "question": [
+   "45세 남자가 6시간 전 벌초를 하다가 손을 뱀에 물려 응급실에 왔다. 뱀에 물린 자국이 있었으며 손등에 부기가 있었다. 혈압 120/80mmHg, 맥박 80회/분, 호흡 18회/분, 체온 36.5도였고 소변량은 시간당 70ml 였다. 적절한 치료는?",
+   "① 항뱀독소 (antivenom) 주사",
+   "② 팔에 압박띠 (tourniquet) 착용",
+   "③ 상처 소독 후 관찰",
+   "④ 물린 부 얼음찜질",
+   "⑤ 물린 부위 절개와 흡인"
+  ],
+  "answer": [
+   "답: 3.",
+   "해설: v/s stable하고 국소증상만 있는 경우에는 상처 소독만 하고 관찰할 수 있다. 하루 정도는 면밀한 관찰이 필요.",
+   "#17 antivenom 치료를 하는 경우는 ①독사에 물린 증거가 있고 병원 도착 후 임상양상이 진행하는 경우 or ② 심각한 중독증상 (심한 부종, 저혈압, 호흡 부전 등)을 보이는 모든 환자 입니다.---kmle218",
+   "[전북 최현빈]"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 227,
+  "section": "뱀 물림",
+  "tag": "3학년 외과학 본시 19-1-12, 20-2-02",
+  "question": [
+   "독사에 물렸을 때의 처치에 대해서 옳지 않은 것은?",
+   "① 상처를 심장 높이 위치로 고정한다.",
+   "② 최대한 빨리 세척을 한다.",
+   "③ 독의 확산을 막기 위해 심장에 가까운 쪽을 세게 묶는다.",
+   "④ 산모의 경우는 antivenom을 사용한다.",
+   "⑤ 뱀이 물린 위치의 절개 및 흡인을 빨리 시행한다."
+  ],
+  "answer": [
+   "답: 5."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 228,
+  "section": "뱀 물림",
+  "tag": "4학년 외과학 본시 17-2",
+  "question": [
+   "45세 남자가 6시간 전 벌초를 하다가 손을 뱀에 물려 응급실에 왔다. 뱀에 물린 자국이 있었으며 손등에 부기가 있었다. 혈압 120/80mmHg, 맥박 80회/분, 호흡 18회/분, 체온 36.5도였고 소변량은 시간당 70ml 였다. 적절한 치료는?",
+   "① 항뱀독소 (antivenom) 주사",
+   "② 팔에 압박띠 (tourniquet) 착용",
+   "③ 상처 소독 후 관찰",
+   "④ 물린 부 얼음찜질",
+   "⑤ 물린 부위 절개와 흡인"
+  ],
+  "answer": [
+   "답: 3.",
+   "해설: v/s stable하고 국소증상만 있는 경우에는 상처 소독만 하고 관찰할 수 있다. 하루 정도는 면밀한 관찰이 필요."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 229,
+  "section": "뱀 물림",
+  "tag": "3학년 외과학 본시 23-02-29",
+  "question": [
+   "교상에 대한 내용 중 옳은 것은?",
+   "① 독사에게 물리면 독의 확산 막기 위해 피가 통할 정도로 세게 묶는다.",
+   "②",
+   "③ 손에 물린 교상 치료 최우선 목표는 최대한 심미적 기능을 보존하는 것이다.",
+   "④ 포유류 교상은 감염으로 인해 1차 문합을 할 수 없다",
+   "⑤ 포유류 교상 중 가장 흔한 종류는 고양이에 의한 교상이다.",
+   "A: 1번",
+   "과거에 행해졌던 지혈대를 사용한 독 확산 예방은 금기되어 있습니다. 주로 림프계를 통한 독확산을 막기 위함이었지만, 현재의학에서는 물린 부위를 심장보다 낮게, 움직이지 않게 고정, 오히려 묶고 있던 것을 느슨하게 플어주며, 빠르게 병원으로 이송하는 것을 원칙으로 합니다.",
+   "3학년 외과학 본시 17-2-8",
+   "38세 남자가 폭력을 행사하다가 손에 상처를 입고 내원하였다. 과거력 및 현 병력에서 특이사항 없었으며, 우측 metacarpal area에 multiple laceration, 유리조각으로 의심되는 foreign body가 관찰되었으며, 우측 손등 부위에 사람의 것으로 여겨지는 bite wound가 있었고 wound내 blood clot이 고여 있었다. 환자는 음주 상태로 유리창을 깬 후 말리던 사람의 안면부를 가격하고 멱살을 잡던 중 손을 물렸다고 하였다. 상기 환자의 처치로 적절한 것은?",
+   "① 가장 먼저 betadine soaking 치료가 필요하다.",
+   "② Foreign body 제거 후 즉시 primary repair 가능하다.",
+   "③ Human bite는 wound infection의 low risk로 분류되며 1세대 cephalosporin이 추천된다.",
+   "④ Human bite 가해자가 HIV 양성인 경우 HIV prophylaxis가필요하다.",
+   "⑤ 1주일 후 상처를 재평가하여 이차적 감염을 확인한다."
+  ],
+  "answer": [
+   "답: 4.",
+   "해설: Cat, human bite는 high risk에 해당합니다. 어디에 물렸는지 단독으로 결정하지는 않지만 일반적으로 high risk에 해당하면 delayed closure를 합니다. 가장 먼저 해야 할 것은 창상 세척입니다(high pressure N/S irrigation). 창상 주변의 정상 조직은 베타딘 혹은 클로로헥시딘을 이용하여 세척합니다. 베타딘 soaking은 베타딘 용액으로 적신 거즈를 수상 부위에 넣고 있는 것으로 창상 치유를 지연시키므로 하지 않습니다. 모든 교상은 2차 감염을 배제하기 위해 수상 1~2일 이내에 재평가해야 합니다. 또, dog bite나 low risk human bite(깊게 물리지 않았고, 손이나 발이 아니고 등등..)의 경우에는 예방적 항생제를 사용하지 않지만, 본 환자처험 손에 교상을 입은 경우 필요하며 amoxicillin-clavulanate가 1st line입니다. – Sabiston p. 536, HIV에 대해서는 교과서에서 찾을 수 없었습니다.  In the clinical evaluation for human bites, possible exposure of both the person bitten and the person who inflicted the bite must be considered. If a bite results in blood exposure to either person involved, postexposure follow-up should be provided. -미국질병통제센터(CDC) 발췌입니다. 환자 wound so blood clot이 있는 것으로 보아 blood exposure가 있음을 추정할 수 있습니다.",
+   "#18",
+   "가장먼저 해야할 것은 wound cleansing입니다. N/S or tap water irrigation + 상처주위 베타딘(포비돈)or클로로헥시딘 소독입니다. Betadine soaking은 창상치유지연 뿐만 아니라 이득이 없습니다.",
+   "사비스톤에서는 High risk bite wound의 경우 delayed primary repair를 권고합니다. High risk wound는 low risk 제외한 모든 경우인데, Low risk는 얼굴, 두피 ,입에 생긴상처/크기가 크고 완전 세척 가능한 상처 입니다. 이 이외엔 전부 high risk로 취급해도 됩니다. High risk wound의 대표적인 예로는 손, 손목, 발에 생긴 bite, 주요 관절 침범, puncture wound, crushing injury가 있습니다. 해당 상처는 손에 생긴 human bite 이므로 high risk에 해당하고, 이물질 제거 후 즉시가 아닌 Delayed primary repair(3~5일 뒤에 봉합)이 필요합니다. Low risk wound에서 얼굴의 경우 24시간 이내에 발견됐을경우 즉시 primary repair를, 다른부위는 12시간 이내 발견시 즉시 primary repair ix입니다.",
+   "고양이, 사람에게 물린 경우는 high risk wound입니다. 고양이의 경우 어디를 물리든, 사람의 경우 손에 물리면 prophylactic abx의 Ix가 되며 1st line은 Amoxicillin-Clavulanate입니다.",
+   "Although HIV transmission from human bites is rare, seroconversion is possible when a person with an open wound, either from a bite or a preexisting injury, is exposed to saliva containing HIV positive blood. In this scenario, baseline and 6-month postexposure HIV testing is performed, and prophylactic treatment with anti-HIV drugs is considered.-sabiston",
+   "2차 감염은 1-2일 이후에 재평가되어야합니다. All bite injuries are reevaluated in 1 or 2 days to rule out secondary infection.-sabiston"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 230,
+  "section": "동물 물림",
+  "tag": "3학년 외과학 본시 19-2-05 / 4학년 외과학 본시 16-5",
+  "question": [
+   "다음은 포유류에 의한 교상에 대한 설명이다. 틀린 내용을 고르시오.",
+   "① 상처 관리 중 가장 중요한 것은 빠른 상처 세척이다.",
+   "② 손에 물린 교상 치료의 최우선 목표는 최대한 기능을 살리는 것이다.",
+   "③ 포유류 교상에서 가장 많은 부분을 차지하는 것은 개에 의한 교상이다.",
+   "④ 포유류 교상은 감염의 위험 때문에 반드시 지연성 1차 문합이나 2차 문합을 한다.",
+   "⑤ 광견병 의심 동물에게 물렸을 때 세척과 povidone-iodine solution에 세척을 한다."
+  ],
+  "answer": [
+   "답: 4.",
+   "해설: 광견병 의심 동물에게 물렸다면 betadine을 이용한 세척을 병행해야 합니다. 개에 의한 교상이고 손발이 아니고 상처가 깨끗하여 Low risk의 경우에는 즉시 일차성 문합할 수 있습니다.",
+   "#17 광견병 의심 동물에게 물렸다면 soap and water로 세척을 하고, povidone-iodine solution과 같은 virucidal agent로 irrigation 해야 합니다. 24시간내 발생한 head and neck bite나 6~12시간내 발생한 arm, leg, trunk의 low-risk wound에는 즉시 일차성 문합할 수 있습니다. – Sabiston 20th p.536, 538",
+   "#18",
+   "Most important는 Early wound cleansing",
+   "Hand wound bite에서 delayed primary closure의 이유가 Hand function 때문입니다.",
+   "개물림이 8-90%이나, 대부분 superficial하기 때문에 prophylactic abx를 루틴하게 쓰진 않습니다. 다만 깊게 물렸다면 써야합니다",
+   "High risk라면 delayed, 아니면 primary입니다. 특히 얼굴에 물리고 12시간 이내라면 미용적 효과 때문에 primary closure해야함",
+   "일단 물렸으면 wound cleansing은 시행해야합니다. 광견병의 경우 물린 동물을 10일간 관찰해야하는데, 동물에 이상이 없으면 f/u, 이상증세 보이면 Rabies IVIG+vaccine이 필요합니다. 만약 동물을 관찰할 수 없는경우(도망간 경우)에도 Rabies IVIG+Vaccine을 씁니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 231,
+  "section": "동물 물림",
+  "tag": "3학년 외과학 본시 22-01-09, 23-01-10",
+  "question": [
+   "교상에 대한 설명으로 틀린 것은?",
+   "포유류 교상 중 가장 흔한 종류는 개에 의한 교상이다.",
+   "독을 가진 동물에게 물렸을 때는 심장과 가까운 쪽에 피가 정도로 세게 묶는다.",
+   "포유류 교상은 감염의 위험이 있지만, 일차 유합을 하는 경우도 있다.",
+   "손에 물린 교상 치료의 최우선 목표는 최대한 기능을 살리는 것이다.",
+   "독사에 의한 교상의 치료는 십자절개창을 낸 후 배액을 한다."
+  ],
+  "answer": [
+   "답: 5번",
+   "- 포유류에 의한 교상 빈도는 개>고양이>사람 순입니다.",
+   "- 포유류 교상의 치료는 Location, Type of wound, Species, Patient에 의해 결정되는 Risk group에 따라 달라집니다. 고위험군이나, 물린지 24시간이 지난 상처는 세척 후 드레싱을 한뒤 delayed primary repair를 진행하고, 저위험군에 해당하고, 물린지 6~12시간 이내의 상처는 일차유합이 가능합니다. 고위험군 중 하나인 hand bite에서 delayed primary repair를 진행하는 이유가 손의 기능을 최대한 살리기 위해서입니다.",
+   "- 독을 가진 동물에게 물렸을 경우, 현장에서의 조치로는 상처 세척, 상처를 심장높이로 고정이 있습니다. 냉찜질, 흡인, 압박대는 금기입니다. Non-necrotizing bite의 경우 림프 flow를 감소시킬 정도, 정맥울혈이 발생하지 않을 정도로만 물린 사지전체를 상처부위부터 bandage로 감아 systemic spread를 최소화합니다.",
+   "+ 2번 보기의 경우 좀 애매하고 복원된 보기의 표현도 좀 이상한데 과거 야마에서 ‘심장에 가까운 쪽을 세게 묶는다’는 표현이 맞는 것으로 되어있고, 일단 독사에 물린 경우 소독이나 십자절개 등은 잘못된 조치인 것은 확실하므로 답은 5번으로 보입니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 232,
+  "section": "동물 물림",
+  "tag": "3학년 외과학 본시 13-1-11",
+  "question": [
+   "70세 여자가 유기견에게 오른쪽 종아리를 물려서 왔다. 16시간 전에 물렸다고 하였다. 물린 부위에 깊은 이빨 자국과 4cm의 열상이 있었으며 부종과 약간의 혈종이 관찰되었다. 조치는?",
+   "① 소독 후 일차봉합",
+   "② 0.9% 식염수 세척 후 일차봉합",
+   "③ 일차 봉합 후 항생제 연고 도포",
+   "④ 지혈제 도포 3일 이후 봉합여부 결정",
+   "⑤ 0.9% 식염수 세척 3일 이후 봉합 여부 결정"
+  ],
+  "answer": [
+   "답: 5.",
+   "해설: 가장 중요한 세척은 반드시 해야 합니다. 깊은 이빨 자국과 혈종은 high risk에 해당하므로 일차봉합보다는 3일 이후 이차 감염을 배제하는 것이 적절하겠습니다.",
+   "#17 가장 중요한 세척은 반드시 해야 합니다. 깊은 이빨 자국과 혈종은 high risk에 해당하므로 우선 moist dressing으로 덮고 3~5일 이후 delayed primary closure를 해서 이차 감염을 배제하는 것이 적절합니다. – Sabiston 20th p.536",
+   "#18 wound cleansing->m/i, Deep 하게 물린 bite wound기 떄문에 high risk->Delayed primary closure해야함. Delayed란 3-5일 후를 이야기함. 덧붙여 Amoxicillin/Clavulanate도 써야함."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 233,
+  "section": "막시류 쏘임",
+  "tag": "3학년 외과학 본시 13-1-10",
+  "question": [
+   "60세 남자가 벌초작업 중 말벌에 오른 손등을 쏘인 후 5시간 후에 병원에 왔다. 손등이 약간 부어있었고, 가렵지만 통증은 심하지 않다고 하였다. 혈압 120/80mmHg, 맥박 90회/분, 호흡 18회/분, 체온 37.2도 였다. 조치는?",
+   "① 얼음 찜질",
+   "② 항생제 투여",
+   "③ 쏘인 부위 십자절개",
+   "④ 에피네프린 정맥주사",
+   "⑤ 독 면역요법(venom immunotherapy)"
+  ],
+  "answer": [
+   "답: 1.",
+   "해설: 벌에 쏘였을 때는 뱀에 물렸을 때와 다릅니다. 쏘인 부위를 세척해야 하고 얼음찜질을 합니다. 혹은 리도카인을 통해 혈관을 수축시켜 통증을 감소시킬 수 있습니다. 가려움을 줄이기 위해 항히스타민제를 국소 혹은 경구복용할 수 있습니다. 증상이 심해지면 사지를 올리고, 진통제와 스테로이드 투여를 통해 치료할 수 있고, 아나필락시스가 있으면 에피네프린, 다음에 벌에 또 쏘여서 아나필락시스가 재발하고 skin prick test에서 양성이라면 면역요법이 효과적입니다. – Sabiston p.542"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 234,
+  "section": "콩팥이식",
+  "tag": "3학년 외과학 본시 26-01-??",
+  "question": [
+   "Q. 면역억제제인 타크로리무스(Tacrolimus, FK506)의 주요 작용 기전은?",
+   "1. 인포신 억제",
+   "2. 칼시뉴린(Calcineurin) 억제",
+   "3. mTOR(mammalian target of rapamycin) 억제",
+   "4. 퓨린(Purine) 합성 억제",
+   "5. Pyrimidine 합성 억제"
+  ],
+  "answer": [
+   "답: 2번 (칼시뉴린 억제)",
+   "해설",
+   "Tacrolimus는 세포 내 단백질 FKBP-12에 결합하고, 이 복합체가 calcineurin의 phosphatase 활성을 억제한다. Calcineurin이 막히면 NFAT(nuclear factor of activated T-cells)가 활성화되지 못해 IL-2 등 lymphokine의 transcription이 감소하고 T cell 활성이 억제된다.",
+   "선지별",
+   "1. \"인포신\"은 의미 불명. Tacrolimus가 결합하는 것은 immunophilin 계열인 FKBP-12이나, 억제 표적은 immunophilin이 아니라 calcineurin이다.",
+   "3. mTOR 억제는 sirolimus(rapamycin), everolimus 계열이다. (일반 약리 지식 — 이 문제 관련 정리본·교과서 해설은 확인하지 못함)",
+   "4. Purine 합성 억제는 azathioprine, MMF 계열이다 (정리본 4학년 외과학 본시 14-5 해설: \"Purine antagonist는 azathioprine와 MMF\").",
+   "5. Pyrimidine 합성 억제 약제(예: leflunomide 등)는 이식 면역억제 표준 약제가 아니다.",
+   "참고) cyclosporine도 calcineurin inhibitor이다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 235,
+  "section": "콩팥이식",
+  "tag": "4학년 외과학 26-1-14. 1970년대 후반 토양곰팡이에서 추출한 ( )은 11개의 아미노산 cyclo peptide로 구성되어 있으며, IL-2를 억제하여 림프구의 작용을 줄이고, 이식 후 면역억제제로 성적이 우수하다. ( )는?",
+  "question": [
+   "1. Azathioprine",
+   "2. Prednisolone",
+   "3. Cyclosporine",
+   "4. Sirolimus",
+   "5. Mycophenolate"
+  ],
+  "answer": [
+   "정답 ③",
+   "Cyclosporine은 토양곰팡이 유래의 환형 펩타이드로, IL-2 합성을 억제하는 calcineurin inhibitor이다. 이미 IL-2가 만들어진 뒤에는 효과가 없어 유지요법에 쓰고 구조요법으로는 부적절하다. Azathioprine과 Mycophenolate은 purine antagonist, Sirolimus는 macrolide로 mTOR을 억제한다. Prednisolone은 환형 펩타이드가 아니다. 신장이식 후 면역억제제로 Cyclosporine A+steroid+azathioprine 3제요법 조합을 사용하며 Severe AA에서도 면역억제요법에서 ATG+cyclosporine A+eltrombopag을 사용한다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 236,
+  "section": "콩팥이식",
+  "tag": "4학년 외과학 26-1-45. 1970년대 이 면역억제제의 등장으로 획기적으로 이식률 높아짐 무슨 곰팡이유리",
+  "question": [],
+  "answer": [
+   "정답 Cyclosporine",
+   "14번, 52-2번과 같은 문제로 추정됩니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 237,
+  "section": "콩팥이식",
+  "tag": "4학년 외과학 26-1-52-2. 장기이식의 성공률을 획기적으로 향상시키며 현대 장기이식 시대를 연 약물에 대한 설명이다. 이 약물은 calcineurin을 억제하여 IL-2 전사를 감소시키고 T세포 활성화를 억제한다. (얘보다 좀더 구구절절 설명. 무슨 곰팡이에서 추출? 이런 얘기랑..) 해당 약물은?",
+  "question": [
+   "① Azathioprine",
+   "② Cyclosporine",
+   "③ Basiliximab",
+   "④ Sirolimus",
+   "⑤ Mycophenolate mofetil"
+  ],
+  "answer": [
+   "정답 ② Cyclosporine",
+   "Cyclosporine은 1970년대 토양 곰팡이(Tolypocladium inflatum)에서 추출한 11개 아미노산의 고리형 펩타이드다. 세포 안에서 cyclophilin과 결합해 calcineurin을 억제하고, 그 결과 IL-2 전사가 줄어 T세포 활성화가 억제된다. 1980년대 초 임상에 도입되면서 이식 장기 생존율이 크게 향상되었다.",
+   "② Cyclosporine: 정답. 부작용은 신독성, 고혈압, 고지혈증, 다모증, 잇몸 비대, 떨림.",
+   "① Azathioprine: 퓨린 대사 길항제로 DNA 합성을 막아 림프구 증식을 억제한다. 골수 억제가 주된 부작용이며, allopurinol과 같이 쓰면 독성이 크게 증가한다.",
+   "③ Basiliximab: IL-2 수용체 α사슬(CD25)에 대한 단클론항체로 유도요법에 쓴다.",
+   "④ Sirolimus: FKBP12와 결합해 mTOR를 억제한다. IL-2 생성이 아니라 IL-2 신호 이후 단계를 막는다. 신독성이 적은 대신 상처 치유 지연, 고지혈증, 단백뇨가 있다.",
+   "⑤ Mycophenolate mofetil: IMPDH를 억제해 림프구의 de novo 퓨린 합성을 막는다. 위장관 부작용과 골수 억제가 있다.",
+   "Tacrolimus도 calcineurin 억제제지만 cyclophilin이 아닌 FKBP12와 결합한다. Cyclosporine보다 효과가 강해 현재 1차 약제로 많이 쓰며, 이식 후 당뇨와 신경독성(떨림)이 더 흔하다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 238,
+  "section": "콩팥이식",
+  "tag": "4학년 외과학 26-1-52-3. 56세 남자가 신장이식 후 tacrolimus, prednisolone, mycophenolate mofetil을 복용 중이다. 이식 2주 후 혈청 크레아티닌이 2.3으로 증가하여 시행한 이식신장 Doppler에서 resistive index 0.82로 저항이 증가한 것이 확인되었고, 혈장 tacrolimus trough level은 25.4 ng/mL였다. 가장 적절한 처치는?",
+  "question": [
+   "① 급성 세포성 거부반응으로 판단하여 조속히 고용량 스테로이드 충격요법을 시행한다.",
+   "② 급성 체액성?(항체매개) 거부반응이 의심되므로 혈장교환술을 시행한다.",
+   "③ 면밀히 경과관찰한다. (?)",
+   "④ Tacrolimus를 중단하고 sirolimus로 변경한다.",
+   "⑤ Tacrolimus를 중단?감량?하고 혈액 수치(Cr 이런 거) 확인한다.",
+   "> 어쨌든 답은 5 같았음 중단인지 감량인지 헷갈리지만..."
+  ],
+  "answer": [
+   "정답 ⑤ Tacrolimus 감량(또는 일시 중단) 후 혈중 농도와 크레아티닌 재확인",
+   "이식 초기 tacrolimus 목표 trough 농도는 대략 8–12 ng/mL인데, 25.4 ng/mL는 이를 크게 넘는다. Calcineurin 억제제는 신장의 수입세동맥을 수축시켜 사구체 여과율을 떨어뜨리므로, 크레아티닌 상승과 도플러상 저항지수(RI) 증가가 약물 독성으로 설명된다. 따라서 먼저 용량을 줄이고 농도와 크레아티닌이 회복되는지 확인한다. 농도가 정상화되어도 크레아티닌이 좋아지지 않으면 거부반응을 배제하기 위해 이식신 조직검사를 시행한다.",
+   "① 급성 세포성 거부반응도 크레아티닌 상승과 RI 증가를 보일 수 있지만, 확진은 조직검사로 해야 한다. 독성 농도가 확인된 상황에서 근거 없이 고용량 스테로이드를 주는 것은 적절하지 않다.",
+   "② 항체매개 거부반응은 조직검사와 공여자 특이 항체(DSA) 확인이 먼저다.",
+   "③ 독성 농도에서 경과관찰만 하면 신기능 손상이 계속된다.",
+   "④ Sirolimus는 이식 초기에 상처 치유 지연, 림프류 등의 문제가 있어 첫 처치로 바꾸는 약이 아니며, 우선 용량 조절로 충분하다.",
+   "RI 증가는 비특이적 소견으로 약물 독성, 거부반응, 급성 세뇨관 괴사, 요로 폐쇄 등에서 모두 나타날 수 있다.",
+   "Tacrolimus 부작용: 신독성, 신경독성(떨림), 이식 후 당뇨, 고칼륨혈증, 저마그네슘혈증, 고혈압."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 239,
+  "section": "콩팥이식",
+  "tag": "3학년 외과학 본시 25-01-27",
+  "question": [
+   "27. 신장이식예정자 반드시 치료해야할 것 (문지영)",
+   "1. H.plori 감염이 동반된 위축성 위염",
+   "2. 무증상 담석",
+   "3. 무증상 다낭신",
+   "4.  20%이하의 관상동맥 협착",
+   "5. 총장골동맥(common femoral a.) index 0.5미만"
+  ],
+  "answer": [
+   "답: 5",
+   "신장이식(renal transplantation)은",
+   "동맥문합이 필수이기 때문에,",
+   "장골동맥(iliac artery)이 심하게 좁아져 있으면 이식 자체가 불가능하거나",
+   "이식 후 즉각적인 이식신 허혈·혈전 형성·이식 실패가 생김.",
+   "1) H. pylori + 위축성 위염 → 상황에 따라 치료 가능하지만 ‘필수는 아님’",
+   "신장이식 전 전체적으로 H. pylori는 치료하는 경우 많지만이식 금기 아님",
+   "elective하게 치료 가능",
+   "2) 무증상 담석 → 반드시 치료 하는건 아님 예외적으로 담낭절제술 하는 경우는 16번에 표로 정리해둠",
+   "3) 무증상 다낭신(Polycystic kidney) → 반드시 치료 X",
+   "아주 큰 경우, 감염 반복, 공간 차지 시 이식 전 nephrectomy 고려",
+   "하지만 무증상 다낭신 자체는 이식 금기 아님",
+   "4) 20% 이하 관상동맥 협착 → 치료 불필요",
+   "20%는 mild stenosis",
+   "신장이식 전 반드시 치료해야 하는 정도는 보통 중증 CAD(>70%), unstable, symptomatic CAD",
+   "cf. 신장이식 전 반드시 교정해야 하는 질환",
+   "범주 | 질환 / 상태 | 이유 | 조치",
+   "혈관계 | 말초동맥질환(PAD) — Common iliac / femoral artery index < 0.5 | 동맥문합 불가 → 이식신 허혈/혈전 위험 ↑ | Stent / angioplasty / bypass 로 먼저 교정",
+   "심혈관계 | 중증 CAD (>70% stenosis), symptomatic CAD, unstable angina | 이식 수술 중 심근경색 위험 | PCI / CABG 후 이식",
+   "심부전, EF 매우 낮음 | 이식 중 혈역학 불안정 위험 ↑ | HF 최적치료 또는 금기 판단 |",
+   "감염 | 활동성 감염(active infection) 전체 | 면역억제 시작 → sepsis 위험 ↑ | 감염 완전 치료 후 이식",
+   "| 치료되지 않은 결핵 | 면역억제류 시작 시 disseminated TB 위험 | 항결핵 치료 시작 후 안정화 시 이식",
+   "| 무치료 HBV/HCV 고바이러스혈증 | 면역억제 → viremia 폭증, 간부전 | 항바이러스 치료 후 이식",
+   "악성 종양 | 치료되지 않은 활동성 암 | 면역억제가 암 진행 촉진 | 치료 후 일정 관해기간 유지",
+   "요로계 | 요로폐쇄, 전립선 비대에 의한 배뇨 장애 | 이식신의 소변 배출 불가 → 수술 실패 | 폐쇄 치료(PNU, TURP 등) 후",
+   "복부상황 | 심한 복부구획증후군, 복막염 | 수술 중 장기혈류 저하·패혈 위험 | 복막염 치료 후",
+   "타 장기 문제 | 치료되지 않은 심한 폐질환 (severe COPD, pulmonary hypertension) | 마취 위험도 ↑ | 최적화 후"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 240,
+  "section": "콩팥이식",
+  "tag": "3학년 외과학 본시 14-2-16",
+  "question": [
+   "30세 남자가 만성신부전으로 콩팥이식 수술을 하던 중 이식콩팥으로 혈관 문합 및 혈류 개통 직후 이식된 콩팥이 청색으로 변하면서 물렁물렁해졌다. 이식 콩팥의 동맥혈류는 정상이었다. 처치는?",
+   "① 정맥면역그로불린을 투여한다.",
+   "② 수혈을 실시한다.",
+   "③ 이식콩팥을 제거한다.",
+   "④ 따뜻한 식염수로 세척하면서 기다린다.",
+   "⑤ 문합을 제거하고 다시 시행한다."
+  ],
+  "answer": [
+   "답: 3.",
+   "해설: #17 이식 수술 중 이식신이 갑자기 물렁해지고 커지고 색깔이 파래지면서 소변이 안나오면 (송단교수님 강의록) Hyperacute rejection입니다. 이미 항체가 존재하는 경우로 답이 없습니다. 이식 콩팥을 제거합니다. 이식관련 내용은 사비스톤에 거의 없다시피 합니다. Schwartz에서 조금 찾을 수 있습니다..만 거의 작년 송단 교수님 강의파일과 김나영 선배님 정리파일을 참조합니다. 그래도 많이 부족합니다. 양해 바랍니다.",
+   "#18 Hyperacute rejection의 치료는 이식신제거입니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ }
+]

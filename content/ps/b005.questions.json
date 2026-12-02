@@ -1,0 +1,577 @@
+[
+ {
+  "no": 201,
+  "stem": "욕창의 수술적 치료에 대한 내용이다. 틀린 것은?",
+  "choices": [
+   "연부조직 석회화 및 주위반흔, 점액낭을 포함한 궤양을 제거한다.",
+   "감염된 골을 제거하고, 돌출된 골을 다듬어 준다.",
+   "세심한 지혈과 창상배액이 필요하다.",
+   "창상의 봉합은 건강한 조직을 이용해 닫아주고 적당한 쿠션과 내구성이 있어야 한다.",
+   "욕창은 진단 즉시 수술을 시행해야 한다."
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 202,
+  "stem": "욕창의 수술적 치료에 대한 내용이다. 틀린 것은?",
+  "choices": [
+   "연부조직 석회화 및 주위반흔, 점액낭을 포함한 궤양을 제거한다.",
+   "감염된 골을 제거하고, 돌출된 골을 다듬어 준다.",
+   "세심한 지혈과 창상배액이 필요하다.",
+   "창상의 봉합은 건강한 조직을 이용해 닫아주고 적당한 쿠션과 내구성이 있어야 한다.",
+   "천골부(sacrum) 욕창의 수술 방법은 주로 tensor fascia lata flap, vastus lateralis flap이다."
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 203,
+  "stem": "욕창 관리로 옳은 것은?",
+  "choices": [
+   "Heterogenic bone deformity 있어도 자르지 않는다.",
+   "뼈 튀어나온 부분에 padding 한다.",
+   "복원안됨",
+   "복원안됨",
+   "복원안됨"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 204,
+  "stem": "다음 중 천골부 압박궤양(sacral ulcer)의 수술방법은?",
+  "choices": [
+   "V-Y gluteus maximus flap",
+   "V-Y hamstring flap",
+   "Tensor fascia lata flap",
+   "Rectus abdominis flap",
+   "Vastus lateralis flap"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 205,
+  "stem": "다음 음압요법(NPWT) 중 창상치유에서 가장 적합한 음압으로 생각되어 기본적으로 사용 되는 음압은?",
+  "choices": [
+   "-20 mmHg",
+   "-50 mmHg",
+   "-75 mmHg",
+   "-125 mmHg",
+   "-200 mmHg"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 206,
+  "stem": "다음 음압요법(NPWT)의 가장 좋은 적응증이 되는 것은?",
+  "choices": [
+   "수술 후 피하조직 혈종과 감염으로 벌어진 상처",
+   "가피로 덮여 있는 천골부 욕창",
+   "오래된 화상 흉터의 잘 치유되지 않는 마졸린 궤양(Marjolin’s ulcer)",
+   "하퇴부에 진행된 골수염과 동반된 상처",
+   "대동맥이 노출된 경부 연부조직 결손"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 207,
+  "stem": "10년전 진단받은 당뇨병으로 경구복용약 치료 중인 45세 남자환자가 발열과 함께 다음과 같은 소견으로 응급실에 내원하여 시행한 혈액검사 결과이다. 적합한 다음 조치는? / WBC : 20,500/mm3 / BUN/Cr : 15.0/1.3 mg/dL / C-reactive protein : 19.95 mg/dL / ESR 120 mm/hr",
+  "choices": [
+   "응급 변연절제술",
+   "응급 투석",
+   "보존적 치료",
+   "경구 항생제 치료",
+   "CT angiography 검사"
+  ],
+  "answer": [
+   1
+  ],
+  "images": [
+   "img/ps/p0207_1.png"
+  ]
+ },
+ {
+  "no": 208,
+  "stem": "다음 중 피부 이식시 이차수축에 관여하는 세포는?",
+  "choices": [
+   "섬유모세포(Fibroblast)",
+   "호중구(Neutrophil)",
+   "대식구(Macrophage)",
+   "각질세포(Keratinocyte)",
+   "근섬유세포(Myofibroblast)"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 209,
+  "stem": "이란성 쌍생아간의 이식은 조직 이식의 유전학적 분류에서 어느 것에 해당하는가?",
+  "choices": [
+   "자가이식(Autograft)",
+   "동종이식(Allograft)",
+   "동계이식(Isograft)",
+   "이종이식(Xenograft)",
+   "우성이식(Syngenesion-transplantation)"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 210,
+  "stem": "다음 중 유전적으로 같은 개체, 즉 일란성 쌍생아간의 이식은 조직 이식의 우전학적 분류에서 어느 것에 해당하는가?",
+  "choices": [
+   "자가이식(Autograft)",
+   "동종이식(Allograft)",
+   "동계이식(Isograft)",
+   "이종이식(Xenograft)",
+   "우성이식(Syngenesion-transplantation)"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 211,
+  "stem": "다음 중 이식 피부의 감각 중 가장 먼저 회복 되는 것은?",
+  "choices": [
+   "통감(pain)",
+   "촉감(touch)",
+   "열감(heat)",
+   "한감(cold)",
+   "재질 분별력(tactile discrimination)"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 212,
+  "stem": "다음 중 이식 피부의 감각 중 가장 나중에 회복 되는 것은?",
+  "choices": [
+   "통감(pain)",
+   "촉감(touch)",
+   "열감(heat)",
+   "한감(cold)",
+   "재질 분별력(tactile discrimination)"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 213,
+  "stem": "다음 중 피부이식을 시행 후 감염시 피부 전체를 잃을 수 있는 세균은?",
+  "choices": [
+   "대장균(Escherichia coli)",
+   "탄저균(Bacillus anthracis)",
+   "포도상구균(Staphylococcus aureus)",
+   "보툴리누스균(Clostridium Botulinum)",
+   "A군 베타 용혈성 연쇄구균(group A β-hemolytic streptococcus)"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 214,
+  "stem": "피부이식의 생착(take)을 위하여 갖추어야 할 조건이다. 옳지 않은 것은?",
+  "choices": [
+   "수혜부 바닥의 혈관분포가 좋아야 한다.",
+   "이식된 피부 밑에 혈종이 형성되면 보통 0.5mm의 혈종을 모세혈관이 관통하는데 12시간이 소요되므로 혈종이 형성되면 정상적인 생착을 방해한다.",
+   "방사선 조사 부위, 오래된 육아조직, 만성궤양, 지방 등은 혈관분포가 빈약하기 떄문에 수혜부로서 부적합하다.",
+   "이식한 피부와 수혜부가 적절한 장력을 가지고 접착되어야 한다.",
+   "골막의 없는 골, 연골막이 없는 연골, 신경외막이 없는 신경에도 감염이 없으면 잘 생착된다."
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 215,
+  "stem": "다음은 부분층 피부이식술에 관한 설명이다. 옳은 것을 고르시오",
+  "choices": [
+   "혈관형성은 이식 후 72시간이 지나야 시작된다.",
+   "피부이식편은 채취 후 1개월까지 보관이 가능하다",
+   "음압 드레싱은 피부이식편 고정에 효과적이지 않다",
+   "수술 후 3일 이내 빠른 드레싱 교체가 피부이식편의 생착률을 농핀다",
+   "피부이식편은 이식 후 2~3개월이 지나면 모발이 자라기 시작한다"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 216,
+  "stem": "드레싱 및 제제에 대한 설명으로 옳은 것은?",
+  "choices": [
+   "1 - 창상부위에 세균 침범 가능성 여부는 중요치 않다",
+   "2 - 마른 창상이 습윤 환경보다 창상치유 속도를 촉진한다.",
+   "3 - gauze 드레싱은 세포기능 활성을 유도한다.",
+   "4 - 건조한 창상에서 삼출물 흡수 능력은 필요치 않다.",
+   "5 - gauze 드레싱은 섬유 사이가 좁아 세균의 침입을 막는 효과가 있다."
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 217,
+  "stem": "괴사된 조직의 autolytic debridement를 유도하는 드레싱은?",
+  "choices": [
+   "Film",
+   "Foam",
+   "Alginate",
+   "Hydrofiber",
+   "Hydrocolloid"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 218,
+  "stem": "피부이식수술에 대한 설명 중 옳은 조합은? / 가. Primary contraction은 부분층 피부가 전층 피부보다 더 심하다. / 나. 유전학적 분류 중 Isograft는 동종에서 유전적으로 다른 개체간의 이식을 말한다. / 다. 부분층 피부이식한 경우가 전층 피부이식보다 감각회복의 속도가 빠르다. / 라. 전층 피부이식한 경우가 부분층 피부이식보다 과색소침착이 더 심하다.",
+  "choices": [],
+  "answer": [],
+  "answerText": "없음"
+ },
+ {
+  "no": 219,
+  "stem": "조직의 결손을 재건하기 위한 수술 방법 중 다음 그림의 기구를 이용하는 수술 방법은?",
+  "choices": [
+   "STSG (Split thickness skin graft)",
+   "FTSG (Full thickness skin graft)",
+   "Local flap",
+   "Free flap",
+   "Perforator flap"
+  ],
+  "answer": [
+   1
+  ],
+  "images": [
+   "img/ps/p0219_1.png",
+   "img/ps/p0219_2.png"
+  ]
+ },
+ {
+  "no": 220,
+  "stem": "다음 중 전층피부이식(full thickness skin graft, FTSG) 의 설명으로 옳은 조합은? / 가. Primary contracture가 STSG보다 심하다. / 나. 관절 부위의 이식은 금기이다. / 다. Secondary contracture 는 STSG보다 덜하다. / 라. 상안검의 피부결손에는 STSG가 더 유용하다.",
+  "choices": [
+   "가, 나, 다",
+   "가, 다",
+   "나, 라",
+   "라",
+   "가, 나, 다, 라"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 221,
+  "stem": "다음 중 전층 피부이식의 donor site로 가장 적합한 것은?",
+  "choices": [
+   "1 - 대퇴부",
+   "2 - 둔부",
+   "3 - 서혜부",
+   "4 - 복부",
+   "5 - 두피"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 222,
+  "stem": "FTSG(full thickness skin graft)의 donor site 중 얼굴과 color & texture match가 가장 좋은 곳은?",
+  "choices": [
+   "Retroauricular area",
+   "Inguinal area",
+   "Antecubital area",
+   "Gluteal area",
+   "Lateal thigh"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 223,
+  "stem": "복합조직이식술에 대한 설명 중 가장 옳은 것은?",
+  "choices": [
+   "비익이나 비배부에 중증도의 분층 결손시 주로 사용된다.",
+   "어린이에게 이식한 복합조직이식은 잘 생착되나 성장에 비례해서 성장하지 못한다.",
+   "복합조직이식의 생존율을 높이기 위해 피부층보다 연골층을 더 넓게 만든다.",
+   "이식조직은 수혜부 혈관접촉면으로부터 1.5cm까지 재혈관화가 잘 이루어진다.",
+   "이식 후 dead white, pale pink, cyanotic color, healthy pink 순으로 색이 변한다."
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 224,
+  "stem": "악성 흑색종의 특징 중 옳지 않은 것은?",
+  "choices": [
+   "Asymmetry of lesion shape",
+   "Border irregularity",
+   "Color homogenous",
+   "Diameter greater than 6mm",
+   "Evolution in size, shape or color"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 225,
+  "stem": "햇빛에 많이 노출되는 환자에게서 발생하며 침습성 편평세포암으로 진행할 수 있는 병변은?",
+  "choices": [
+   "Nevus sebaceous",
+   "Actinic keratosis",
+   "Seborrheic keratosis",
+   "Lentigo simplex",
+   "Histiocytoma"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 226,
+  "stem": "다음 중 sarcoma reconstruction에서 상지에 비해 하지에서 더 중요하게 고려하는 점은?",
+  "choices": [
+   "신경회복이 더 빠르다.",
+   "감염가능성이 낮다.",
+   "술 후 모양이 중요하다.",
+   "기립성 정맥압이 큰 영향을 미친다.",
+   "체중지지보다 운동 범위가 중요하다."
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 227,
+  "stem": "Malignant melanoma의 특징이 아닌 것은?",
+  "choices": [
+   "Asymmetry",
+   "Border regularity",
+   "Color variegation",
+   "Diameter > 6mm",
+   "Evolution"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 228,
+  "stem": "Malignant melanoma의 임상적인 특징이 아닌 것은?",
+  "choices": [
+   "Asymmetry",
+   "Border irregularity",
+   "Color change",
+   "Diameter > 6mm",
+   "Early metastasis"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 229,
+  "stem": "악성 흑색종 수술 시 safety margin을 결정하는 인자는?",
+  "choices": [
+   "병변의 크기",
+   "병변의 깊이",
+   "림프절 침습 여부",
+   "병변의 개수",
+   "병변의 위치"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 230,
+  "stem": "Basal cell carcinoma 중 m/c type?",
+  "choices": [
+   "Noduloulcerative",
+   "Pigmented",
+   "Morpheaform",
+   "Superficial",
+   "Infilitrative"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 231,
+  "stem": "다음은 얼굴에 종양이 있어 조직검사시 흉터를 적게하기 위한 주름을 나타낸 그림이다. 무엇을 말하는 것인가?",
+  "choices": [
+   "Rubin’s lines",
+   "Bulacio’s lines",
+   "Cox’s lines",
+   "Relaxed skin tention lines",
+   "Straith’s lines"
+  ],
+  "answer": [
+   4
+  ],
+  "images": [
+   "img/ps/p0231_1.png"
+  ]
+ },
+ {
+  "no": 232,
+  "stem": "7세 환아가 양측 수부와 얼굴에 다발성의 피부 질환을 가지고 내원하였다. 진단명은?",
+  "choices": [
+   "Verruca Vulgaris",
+   "Vurruca plana",
+   "Filiform wart",
+   "Verruca Plataris",
+   "Accuminate wart"
+  ],
+  "answer": [
+   1
+  ],
+  "images": [
+   "img/ps/p0232_1.png"
+  ]
+ },
+ {
+  "no": 233,
+  "stem": "다음 환자의 진단은?",
+  "choices": [
+   "Squamous cell carcinoma",
+   "Basal cell carcinoma",
+   "Malignant melanoma",
+   "Paget’s disease",
+   "Actinic keratosis"
+  ],
+  "answer": [
+   4
+  ],
+  "images": [
+   "img/ps/p0233_1.png"
+  ]
+ },
+ {
+  "no": 234,
+  "stem": "표피낭종(epidermal cyst)에 대한 설명으로 옳은 것은?",
+  "choices": [
+   "1 - 부드러운 돔 모양으로 골 조직에 유착된 덩어리로 만져진다.",
+   "2 - 내피 전체가 적절하게 제거되지 않는 경우 재발하기 매우 쉬우므로 수술적 절제가 필요하다",
+   "3 - 큰 병변의 경우 내용물만 제거 후 항생제를 포함한 보존적 치료를 시행하기도 한다.",
+   "4 - 거대 낭종의 형태는 악성 변화를 하지 않는다",
+   "5 - 피부 부속기 기원의 종양으로 외력이나 염증에 의해 파열될 수 있다"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 235,
+  "stem": "다음 환자의 진단은?",
+  "choices": [
+   "Epidermal cyst",
+   "Pilar cyst",
+   "Dermoid cyst",
+   "Milia",
+   "Xanthoma"
+  ],
+  "answer": [
+   1
+  ],
+  "images": [
+   "img/ps/p0235_1.png"
+  ]
+ },
+ {
+  "no": 236,
+  "stem": "다음 환자 임상사진과 병리 소견상의 진단은?",
+  "choices": [
+   "전염성 연속증",
+   "다발성 편평사마귀",
+   "다발성 피지선 모반",
+   "다발성 선천성 거대 모반",
+   "유방외 파젯병"
+  ],
+  "answer": [
+   1
+  ],
+  "images": [
+   "img/ps/p0236_1.png"
+  ]
+ },
+ {
+  "no": 237,
+  "stem": "Skin에서 premalignant lesion가 아닌 것?",
+  "choices": [
+   "Actinic keratoses",
+   "Leukoplakia",
+   "Xeroderma pigmentosum",
+   "Bowen Disease",
+   "Melanoma"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 238,
+  "stem": "(원문 문제 본문 미복원 - 이미지·선지 참조)",
+  "choices": [
+   "Actinic keratosis",
+   "Bowen’s disease",
+   "Seborrheic keratosis",
+   "Keratocanthoma",
+   "Xeroderma pigmentosum"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 239,
+  "stem": "전암성 피부 병변이 아닌 것은?",
+  "choices": [
+   "Actinic keratosis",
+   "Bowen’s disease",
+   "Dermatofibroma",
+   "Xeroderma pigmentosum",
+   "Keratoacanthoma"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 240,
+  "stem": "전암성 피부 병변이 아닌 것은?",
+  "choices": [
+   "Actinic keratosis",
+   "Bowen’s disease",
+   "Xanthelasma",
+   "Xeroderma pigmentosum",
+   "Keratoacanthoma"
+  ],
+  "answer": [
+   3
+  ]
+ }
+]

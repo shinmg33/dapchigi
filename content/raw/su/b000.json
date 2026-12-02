@@ -1,0 +1,869 @@
+[
+ {
+  "no": 1,
+  "section": "수액",
+  "tag": "3학년 외과학 본시 25-01-30",
+  "question": [
+   "30. Perfusion이 떨어지면 혈액량 유지 위해 수액치료 시행한다. 장기적인 volume 조절에 도움이 되지 않는 것은? (문지영)",
+   "1. 5% dextrose",
+   "2. Normal saline",
+   "3. Plasma solution",
+   "4. 5% albumin",
+   "5. 3% saline"
+  ],
+  "answer": [
+   "답: 1",
+   "선택지 | 장기적 volume 유지 가능? | 이유",
+   "1. 5% Dextrose = D5W | X | 체내 들어가면 포도당은 빠르게 세포로 흡수되고 남는 물(H₂O)은 순수한 자유수(free water) 로 취급됨 / 이 free water는 전신 체액 구획(TBW) 에 골고루 퍼져버림 / IV space(혈관 내) : 약 10% / Interstitial : 25% / Intracellular : 65% / 즉, 혈관 내(volume expansion)가 거의 없음",
+   "2. Normal saline | 가능 | 혈관내 공간에 오래 머무르는 crystalloid",
+   "3. Plasma solution (Plasma-Lyte 등) | 가능 | NS보다 더 physiologic, volume expansion 효과",
+   "4. 5% albumin | 매우 효과적 | colloid → 혈관내 삼투력 ↑ → volume 유지 가장 강함",
+   "5. 3% saline | 가능 | 고삼투액 → 혈관내 물 끌어들임, volume 유지 ↑",
+   "[프론테스테리온 한효준]"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 2,
+  "section": "수액",
+  "tag": "3학년 외과학 본시 14-2-1, 4학년 외과학 본시 16-3",
+  "question": [
+   "수술 중 과도한 수액 공급 시 수술 후 가장 먼저 나타나는 것은?",
+   "① 다뇨증",
+   "② 사지부종",
+   "③ 체중증가",
+   "④ 의식혼탁",
+   "⑤ 운동시 호흡곤란"
+  ],
+  "answer": [
+   "답: 3.",
+   "해설: Volume excess is a common disorder in the postoperative period. The administration of isotonic fluids in excess of actual needs may result in excess volume expansion. This may be due to the overestimation of third-space losses or to ongoing GI losses that are difficult to measure accurately. The earliest sign of volume overload is weight gain. – Schwartz’s principle of surgery 10th edition, p.80",
+   "[14-15] 더운 여름날 과도하게 운동하여 탈수에 빠진 상태로 내원하였다. 내원 당시 안면에 홍조를 보이며 미열이 있고 의식은 약간 몽롱해 보였다. 맥박은 100회/분, 혈압은 90/60이었다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 3,
+  "section": "수액",
+  "tag": "3학년 외과학 본시 13-1-14",
+  "question": [
+   "당장 수액요법을 시행한다면 선택될 수액 종류는?",
+   "① Hartmann’s solution",
+   "② 5% dextrose (5% DW)",
+   "③ Normal saline",
+   "④ Half saline",
+   "⑤ 5% dextrose saline (5% DS)"
+  ],
+  "answer": [
+   "답: 4.",
+   "해설: 과도하게 운동하여 탈수  고나트륨혈증입니다. 의식저하가 발생했으니 half saline으로 교정해야 합니다.",
+   "#17급격한 수분손실(일사병…)이 원인이 되어 hypernatremia가 발생할 수 있고, 이는 half saline으로 서서히 교정한다. -2020 본2 임상의학입문 7-7 쇽(prof. 김형철)"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 4,
+  "section": "수액",
+  "tag": "3학년 외과학 본시 13-1-15",
+  "question": [
+   "환자는 시간 당 30cc의 소변량이 기록되었다. 신장기능 및 상태를 파악하기에 가장 좋은 검사법은?",
+   "① U/P Na ratio (Urine plasma sodium ratio)",
+   "② BUN/Creatinine",
+   "③ Urine specific gravity",
+   "④ Hb/Hct",
+   "⑤ Urine nitirite"
+  ],
+  "answer": [
+   "답: 1.(공식 답)",
+   "해설: 일단 소변량이 0.5cc/kg/hr미만인 shock입니다. U/P Na ratio는 plasma renin activity를 대변할 수 있다고 합니다... renin도 신장에서 분비하니 신장기능을 파악할 수 있다는 것일까요… 아니면 proximal tubule의 reabsorption 기능을 대변한다는 것일까요… 찾아도 나오질 않네요… BUN/Cr은 상승하기야 AKI의 원인을 감별하는 표지자가 되긴 합니다만… 신장이 어느 정도로 손상됐는지 알기는 무리일 것 같습니다. 이게 BUN to creatinine ratio를 의미하는 게 아니라 하더라도 hypovolemia에서 BUN, Cr은 당연히 상승하니 신장기능은 파악하기 어렵습니다. 요비중도 hypovolemia에서 당연히 증가하니 같은 개념일 것 같습니다. Hb/Hct는 실혈량의 표지자이지만 급성 실혈에서는 정상일 수도 있습니다. Urine nitrite는 요로감염의 표지자입니다.",
+   "#17 urine plasma sodium ratio를 FENa(fractional excretion of sodium)과 비슷한 개념으로 생각해도 무방할 것 같습니다. 2020 본2 신장요로생식학 강의록에 따르면, FENa는 AKI의 원인 감별에 도움을 줍니다. 문제의 환자는 급격한 수분 손실로 인해 소변량이 감소하였고, 이는 prerenal한 원인이므로 FENa가 1%보다 작게 계산될 것입니다. 이를 계산해서 신장의 상태와 기능을 알 수 있습니다. (이해를 돕기 위해 저의 개인적인 풀이를 쓴 것이니 참고만 해 주세요…ㅠㅠ)"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 5,
+  "section": "수액",
+  "tag": "4학년 외과학 본시 13-21",
+  "question": [
+   "수술 후 금식 중인 정상 성인에서 하루 동안의 수액 공급량과 만성 신부전 환자의 수액 공급량은",
+   "① 정상 성인(2500 mL), 만성 신부전 환자(0 mL)",
+   "② 정상 성인(2500 mL), 만성 신부전 환자(500 mL)",
+   "③ 정상 성인(2500 mL), 만성 신부전 환자(1000 mL)",
+   "④ 정상 성인(3000 mL), 만성 신부전 환자(1500 mL)",
+   "⑤ 정상 성인(3000 mL), 만성 신부전 환자(2000 mL)"
+  ],
+  "answer": [
+   "답: 3.",
+   "해설: 정상 성인…을 도대체 체중 몇으로 봐야 할지는 모르겠지만 60~70Kg라고 본다면 maintenance fluid rate는 100~110ml/hr가 되므로 하루 수액 공급량은 2500ml 가량이 될 것입니다. 하루 소변량이 70kg 성인에서 1500ml라고 하니(Sabiston p.102) 만성 신부전 환자에서는 그만큼을 뺀 1000ml를 줘야겠습니다.",
+   "#17 정상 성인의 하루 수분 손실량은 2500ml(소변 1500+대변100+insensible(피부)900)이다. 그러므로 수술 후 금식하는 경우 하루 2500ml의 수분을 공급해야 한다. 그러나 소변이 나오지 않는 환자의 경우 (ex)CRF) 1000ml(2500-1500)만 공급하면 된다. -2020 본2 임상의학입문 7-7 쇽(prof. 김형철)"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 6,
+  "section": "수액",
+  "tag": "3학년 외과학 본시 13-1-주3",
+  "question": [
+   "8세 된 남아(체중 25kg)가 appendicitis로 수술을 받았다. 수술 후 NPO하고 있었고 fever는 없었다. 이 환자에게 투여할 1일 수액량은 얼마인가?",
+   "(10Kg*4ml + 10kg*2ml + 5kg*1ml)*24hr=1560ml",
+   "#17 2020 본2 임상의학입문 7-4 수액 및 전해질(prof. 배상호)",
+   "4학년 외과학 본시 15-R-2",
+   "출혈 등 저혈량 쇼크의 위험이 있는 환자에서 일차적으로 투여할 수 있는 수액으로 crystalloid와 colloid가 있으며 crystalloid는 혈장 내 잔류량이 낮아 colloid가 혈장량의 유지에 도움이 될 것으로 생각되어 선호하나 실제적인 효과 및 부작용에서 더 우월한 결과를 보이지는 못하고 있다. 임상에서 흔히 사용하는 Crystalloid에는 Normal saline, Hartman solution 등이 있다. 혈장량 유지를 위해 Crystalloid 대신 사용할 수 있는 Colloid 용액에 해당하는 것을 답가지 중에 선택하시오. (2가지)",
+   "1. Lactated Ringer solution IV   5. Sodium bicarbonate IV",
+   "2. 0.45% NaCl IV    6. Kayexalate IV",
+   "3. Hydroxyethyl starch   7. Calcium gluconate IV",
+   "4. 5% albumin 500mL IV   8. 5% dextrose with regular insulin IV"
+  ],
+  "answer": [
+   "답: 3, 4. + Dextran",
+   "#17 2020 본2 임상의학입문 6-6 외과 중환자 치료(prof. 하태순) 참고하시면 colloid 예시로 HES와 albumin 두가지 소개되어 있습니다. +)crystalloid 예시로는 normal saline, Hartman solution, plasma solution 있습니다."
+  ],
+  "images_q": [
+   "img/su/p0006_1.jpg"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 7,
+  "section": "수액",
+  "tag": "4학년 외과학 본시 17-1",
+  "question": [
+   "혈장 증대 효과가 가장 큰 수액의 종류는 무엇인가?",
+   "① 0.9 % 생리식염수",
+   "② 5 % 알부민",
+   "③ 20 % 알부민",
+   "④ 하트만액",
+   "⑤ 6% Hydroxyethyl starch"
+  ],
+  "answer": [
+   "답: 3.",
+   "해설: Albumin=colloid=Intravascular volume↑",
+   "#17 albumin이 특히 용량 대비 볼륨을 많이 올려주어서 아주 좋다.- 2020 본2 임상의학입문 6-6 외과 중환자 치료"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 8,
+  "section": "수액",
+  "tag": "4학년 외과학 본시 18-2",
+  "question": [
+   "특이 과거력이 없는 53세 남자환자가 팽대부암으로 췌십이지장절제술을 받았댜 이 환자에서의 수액요법에 대한 설명으로 맞는 것을 고르시오.",
+   "① 수술 전에 발견된 전해질 이상은 가능한 수술 중에 교정하는 것이 좋다.",
+   "② 수술 중 급성 줄혈이 발생할 경 우 줄헐량의 1-1.5배의 교질용액으로 보충한다.",
+   "③ 수술 중 불감성 소실이나 제 3구역으로의 소실은 장상절개 크기, 조직 손상의 정도, 절제의 범위 등에 따라 달라진다",
+   "④ 수술 중 불감성 소실이나 제 3구역으로의 소실은 알부민으로 보중한다.",
+   "⑤ 일반적으로 췌십이지장젤제술의 경 우 약 1-3ml/kg/h 정도가 제 3구역으로 소실된다"
+  ],
+  "answer": [
+   "답: 3.",
+   "해설: 1. 당연히 수술 전에 교정하는 게 좋겠죠.",
+   "2. 출혈량의 3배의 정질용액(crystalloid)으로 교정합니다.",
+   "4, 5. 역시 정질용액입니다. 췌십이지장절제술 같은 대절개 수술은 9-11ml/kg/hr가 소실되므로 이 정도를 수술 중에 보충해야 합니다. 소절개(1-3ml/kg/hr)에는 탈장교정술, 중절개(3-7ml/kg/hr)에는 에스결장절제술이 있습니다. -출처 배상호 교수님 강의록 #17 2020 본2 임상의학입문 7-4 수액 및 전해질(prof. 배상호) 참고 /추가적으로, 3rd space loss는 lactated Ringer’s solution으로 보충한다고 합니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 9,
+  "section": "수액",
+  "tag": "3학년 외과학 19-2-10",
+  "question": [
+   "45세 남자가 급성 장간막 폐색으로 응급 수술을 받았고, 남은 소장의 길이는 40cm 정도로 소장루( jejunostomy)를 조성하였다. 수술 후 7일째 하루에 장루로 1,800cc 정도 배액되고 있다. 이 환자에서 보충 수액으로 적절한 것은?",
+   "① 0.9% 생리식염수",
+   "② 10% 포도당",
+   "③ 5% 알부민",
+   "④ 하트만액",
+   "⑤ 0.45% 생리식염수"
+  ],
+  "answer": [
+   "답: 4.",
+   "해설: Replacement fluid는 전해질 불균형 교정이 목적이므로 배액되는 enteric fluid의 종류에 따라 개별화된 수액요법이 필요합니다. 이 환자는 소장루를 통해 이자액이 배액되어 중탄산염의 소실이 많기 때문에 H/S(Hartmann’s solution) +NaHCO3를 줍니다. +) 위 배액 시에는 HCl과 K의 소실이 많으므로 D5W+NaCl+KCl을, 대장 배액 시에는 H/S+KCl을 줍니다.    -16 이신애 풀이"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 10,
+  "section": "수액",
+  "tag": "3학년 외과학 19-1-01",
+  "question": [
+   "45세 남자 환자가 위암으로 위전절제술을 받았다. 환자의 수술 전 체중은 80Kg 이었으며, 특이 기저 질환이 없는 환자로 수술 후 1일째 환자의 혈압은 120/80mmHg, 맥박 100회/min, 호흡수 20회/min이었고 중심정맥압은 4cmH2O로 측정되었다. 환자의 배액관을 통해서는 장액양상(serous nature)의 배액이 24시간동안 80mL 배액 되었고, 양측 폐야 청진음은 특이 소견 없었다. 5시간 동안 관찰 결과 시간당 소변량은 10mL 전후로 측정되었으며 검사실 검사 소견은 다음과 같았다. 이 환자에 대한 적절한 치료는 무엇인가?",
+   "혈색소 11.0g/dL 백혈구8,500/mm3   혈중요소질소 58.1mg/dl   혈청크레아티닌 1.28mg/dl",
+   "혈청나트륨 148mEq/L  소변 크레아티닌 1.20mg/dL   소변 나트륨 10mEq/L",
+   "① 이뇨제(furosemide) 10mg을 정주한다.",
+   "② 수액 주입량을 늘린다.",
+   "③ 응급 수혈을 시행하면서 복부 전산화 단층촬영을 시행한다.",
+   "④ 완전비경구적 영양 요법(total parenteral nutrition)을 시행한다.",
+   "⑤ 수술 후 정상적인 반응이므로 관찰한다."
+  ],
+  "answer": [
+   "답: 2.",
+   "해설: 수술 후 혈압은 괜찮지만 맥박이 100회로 upper margin이고 CVP가 4cmH20로 낮다(정상 5-10cmH2O). 또한, 소변이 시간당 10ml로 80Kg 체중인 환자는 40ml/hr로 나와야 하는데 매우 적다. 따라서 hypovolemia 상태라는 것을 알 수 있다. 따라서 수액량을 늘려야 한다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 11,
+  "section": "수액",
+  "tag": "3학년 외과학 19-1-02",
+  "question": [
+   "68세 남자 환자가 좌측결장암 천공으로 응급 대장 절제술을 받은 후 중환자실에 입실하였다. 입실 후 혈압은 60/40mmHg, 맥박 118회/분 이었고 동맥혈 가스 분석에서 pH 7.28, hematocrit 41%, lactate 4.9mmol/L 이었다. 이환자에게 투여 할 가장 적절한 수액은?",
+   "① Hydroxyethylstarch 함유 용액",
+   "② 생리 식염수",
+   "③ 균형 정질용액(balanced crystalloid)",
+   "④ 적혈구 농축액",
+   "⑤ 20% 알부민액"
+  ],
+  "answer": [
+   "답: 3.",
+   "해설: BP 60/40, 맥박 118회/분, 결장암 천공으로 대장 절제술을 받았으므로 hypovolemic shock이다. Hematocrit은 비교적 정상이어서 출혈보다는 장액 소실이 원인임을 알 수 있다. Lactic acidosis도 동반되어 있고 원인이 장액 소실이기 때문에 균형정질용액=Hartmann’s solution을 투여한다. HES는 lactic acidosis를 악화시킬 우려가 있다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 12,
+  "section": "수액",
+  "tag": "2학년 임상의학입문 20-88, 4학년 외과학 20-?",
+  "question": [
+   "70세 남자가 직장암으로 복강경하 저위전방절제술(low anterior resection)을 시행받았다. 환자는 수술 후 5일째 39도의 고열 및 갑작스런 복통을 호소하였고, 혈압 69/48mmHg, 맥박 152회/분, 호흡 34회/분, 배액관(J-P drain)으로 대변과 고름이 섞여 나왔다. 혈액검사는 다음과 같았다. 환자에게 필요한 적절한 수액은?",
+   "혈색소 12.3g/dL, 백혈구 23,900/mm3, 혈소판 101,00/mm3, 총단백질 6.8g/dL, 알부민 2.1g/dL, 총빌리루빈 1.0mg/dL, 직접 빌리루빈 0.3mg/dL, 알칼리인산분해효소 23U/L, AST 32U/L, ALT 23U/L, BUN 62.2mg/dL, Cr 3.4mg/dL, pH7.21, PaCO2 23mmHg, PaO2 70mmHg, bicarbonate 12.1mmol/L, base excess -11.3, lactic acid 4.5mmol/L",
+   "① 0.9% 생리식염수",
+   "② 10% 포도당",
+   "③ 하이드록시에틸전분(colloid, hydroxyethyl starch)",
+   "④ 0.45% 생리식염수",
+   "⑤ 플라즈마 솔루션 (plasma solution)"
+  ],
+  "answer": [
+   "답: 5.",
+   "해설: 플라즈마 솔루션은 Hartmann’s solution 보다 더 혈장성분과 유사하게 만들어진 수액입니다. 역시 balanced crystalloid의 일종이고 1) 칼슘이 없어 혈액제제와 같이 투여 가능(하트만은 칼슘이 있어 혈액제제와 함께 투여X), 2) Mg이 포함돼 있어 각종 세포막의 유지와 효소 활성에 도움이 됨, 3) Lactate가 없고 acetate와 gluconate만 있어 간에 무리를 주지 않음, 4) chloride가 상대적으로 적어 acidosis 시에도 사용 가능. 하다는 장점이 있습니다. 끝판왕이라고 보면 되겠네요.",
+   "#17 위의 세 문제를 보시면 모두 ‘수술 후 hypovolemia 상태에서 이후 해야 할 처치’에 관한 문제입니다. 실제 시험에서 만나면 어려울 수 있겠지만 문제의 패턴을 기억하고 있으면 정확한 지식이 없더라도 답을 유추해 볼 수 있을 것 같아요."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 13,
+  "section": "수액",
+  "tag": "4학년 외과학 본시 21-35.",
+  "question": [
+   "43세 남자가 고압선에 감전되어 응급실에 실려왔다. V/S 80/50-130-33-39.5-95% 였다.",
+   "혈액검사: Hb 11.7, WBC 28,300, PLT 75,000, Total protein/Alb 7.2/2.5, T. bil 3.1-direct bilirubin 1.8, ALP 18.4, OT/PT 220/170, BUN/Cr 27.1/1.2, Na/K 145/4.3",
+   "ABGA: 7.15-37-84-17.4, BE -5.3, lactic acid 4.5mM",
+   "가장 적절한 수액의 종류는?",
+   "① Plasma solution",
+   "② 0.9% Normal saline",
+   "③ 5% dextrose water",
+   "④ HES",
+   "⑤ pRBC"
+  ],
+  "answer": [
+   "답: 1",
+   "해설 #17 [전북 최현빈] 화상 환자에서는 normal saline보다 Lactated Ringer’s solution을 선호한다. 화상에서는 다량의 수액이 필요한데, 이 때 Cl-가 많은 normal saline을 사용하면 다량의 Cl-가 체내로 유입되면서 신장에서 HCO3- 재흡수가 억제되고 hyperchloremic acidosis가 유발되게 되고 이로 인해 AKI가 악화된다. 따라서 normal saline보다 Cl-가 적은 Lactated Ringer’s solution을 선호한다. 보기에 있는 Plasma solution이 Lactated Ringer’s solution과 마찬가지로 Cl-가 적기 때문에 normal saline보다 더 적합하다.",
+   "또한, Lactated Ringer’s solution에는 Plasma solution과 다르게 lactate가 포함되어 있는데, 현재 환자 lactate 4.5로 높은 상태이기 때문에 Plasma solution이 더 적합하다고 볼 수 있다. 참고로, lactate는 acetate, gluconate에 비해 간대사에 더 의존하는 물질이기 때문에 OT/PT가 높은 현재 상황에서는 Plasma solution이 더 적합하다고도 생각할 수 있다."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0013_1.png",
+   "img/su/p0013_2.png"
+  ]
+ },
+ {
+  "no": 14,
+  "section": "수액",
+  "tag": "3학년 외과학 본시 21-2-41, 22-02-41",
+  "question": [
+   "27세 오토바이 운전자, 오토바이 타다가 미끄러져 응급실 옴. 오른쪽 흉통 호소중이며 환자 졸려함. 혈압 60/40, hb 8.2 간효소 증가, 복부 팽만 (+) 반발압통 (-). Ct상 간이랑 우측 신장 사이에 2cm 정도 어두운 음영 관찰됨. 모든 수액을 줄 수 있다고 가정했을 때 환자에게 투여해야할 가장 적절한 수액은?",
+   "1. 5% dextrose",
+   "2. 5% 알부민",
+   "3. Packed RBC",
+   "4. N/S",
+   "5. Lactated Ringer"
+  ],
+  "answer": [
+   "답: 5번",
+   "해설: # 교통사고, 멘탈 drowsy, 혈압 감소, retroperitoneal bleeding 등등 -> hemorrhagic shock",
+   "특히 혈압이 감소되었으므로 class 3 / 4",
+   "따라서 crystalloid+blood 줘야하는데 보통 lactated ringer solution(Hartmann solution)을 사용함",
+   "1. 세포내로 들어가기 때문에 혈장량 증대의 효과가 적음",
+   "2. colloid여서 적합하지 않음",
+   "3. hemoglobin 7이하일 때",
+   "4. 등장성이지만 5번보다 Cl- 함량이 높아 대사성 산증 유발 혹은 악화 위험이 더 크다"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0014_1.png"
+  ]
+ },
+ {
+  "no": 15,
+  "section": "수액",
+  "tag": "2학년 임상의학입문 21-99",
+  "question": [
+   "52세 남자가 작업 중 3미터 높이에서 떨어져 수상 후 응급실에 내원하였다. 환자는 다소 불안감을 호소하고 있었으며, 혈압 83/40 mmHg, 맥박 114회/분, 호흡 33회/분 체온 37.5도, 경피 산소포화도는 94%로 확인되었다. 시행한 검사 상 환자는 골반골절이 확인되었으며, 혈액검사는 다음과 같았다. 환자에게 필요한 적절한 수액은?",
+   "혈색소 10.7g/dL, 백혈구 18,300/mm^3, 혈소판 15.000/mm^3, 총 단백질 7.2g/dL, 알부민 3.3g/dL",
+   "총 빌리루빈 2.0mg/dL, 직접 빌리루빈 0.8mg/dL, ALP 184U/L, AST 99 U/L, ALT 87 U/L",
+   "혈액요소질소 27.1mg/dL, 크레아티닌 1.0mg/dL",
+   "Na 137mEq/L, K 3.7mEq/L",
+   "pH 7.34, PaCO2 37mmHg bicarbonate 20.3, lactate 4.5mmol/L",
+   "0.9% 생리식염수",
+   "20% 알부민",
+   "0.45% 생리식염수",
+   "농축적혈구",
+   "하이드록시에틸전분"
+  ],
+  "answer": [
+   "답: 1번",
+   "해설:",
+   "외상 후 BP 저하, PR 증가, RR 증가, 불안감 호소를 보아 shock을 의심할 수 있습니다. 이때 hemorrhagic과 non-hemorrhagic을 구별해야 하는데, Hb 10.7을 보아 출혈보다는 중증 외상으로 체내 plasma volume이 부족한 것을 알 수 있습니다. 따라서 crystalloid인 NS을 줄 수 있습니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 16,
+  "section": "전해질",
+  "tag": "3학년 외과학 본시 25-01-42",
+  "question": [
+   "42. 다음은 고칼륨혈증이 있을 때 칼륨 수치를 낮추는 방법들이다. 이 중 칼륨을 실제로 체내에서 감소시키지 않는 것은?",
+   "Calcium gluconate 정맥 주사",
+   "이뇨제 (푸로세미드)",
+   "Kalimate 관장",
+   "인슐린과 포도당 주입",
+   "혈액 투석"
+  ],
+  "answer": [
+   "답: 1",
+   "[해설자: 20  조은정]",
+   "풀이: Calcium gluconate 정맥 주사는 심장세포막의 안정성을 높여(=흥분성을 낮춰) 부정맥을 예방하는 응급 일시적 조치로 K 농도를 낮추지 않습니다.",
+   "고칼륨혈증의 치료",
+   "1.Plasma K⁺ > 6.0 mEq/L 또는 EKG 변화 시",
+   "-Calcium gluconate: 세포막의 흥분성을 낮추는 효과",
+   "2.K⁺의 intracellular shifting을 촉진",
+   "-Insulin + Glucose (인슐린과 포도당 투여)",
+   "-β₂-adrenergic agonist (알부테롤)",
+   "3.K⁺의 배설 촉진 (Elimination from ECF)",
+   "-Sodium polystyrene sulfonate (Kalimate): 장관에서 칼륨을 흡착해 배출",
+   "-K⁺-wasting diuretics: Loop diuretics, Thiazide",
+   "3. Definitive treatment",
+   "-투석"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0016_1.png"
+  ]
+ },
+ {
+  "no": 17,
+  "section": "전해질",
+  "tag": "3학년 외과학 본시 15-1-1, 본시 14-2-2",
+  "question": [
+   "42세 남자가 외상성 잘록창자 천공으로 수술을 받았다. 환자는 수술 후 3일 동안 5% 포도당 용액(5% D/W)으로 수액 치료를 받던 중 졸음과 두통을 호소하다가 의식이 저하되었다. 가장 의심되는 전해질 상태는?",
+   "① 고나트륨혈증",
+   "② 저나트륨혈증",
+   "③ 고칼슘혈증",
+   "④ 저칼슘혈증",
+   "⑤ 고마그네슘혈증"
+  ],
+  "answer": [
+   "답: 2.",
+   "해설: 잘록창자 천공으로 인해 장액이 새면 Na, K 등이 부족해질 수 있고 포도당 용액으로만 수액치료했으니 저나트륨혈증 및 저칼륨혈증이 발생했을 가능성이 높습니다. 의식저하의 증상을 보이므로 저나트륨혈증입니다.",
+   "#17 저나트륨혈증(<135) 증상 : N/V, headache, seizure, coma…/치료 : hypovolemic hyponatremia일 경우 normal saline 치료가 원칙. 신경학적 증상 있을 정도로 심하면 hypertonic saline(3%)",
+   "고나트륨혈증(>145) 증상 : 다뇨, 구갈, 의식혼탁, 위약…/치료 : half saline으로 서서히 교정",
+   "위 문제에서는 장액이 소실된 상태에서 의식 저하 보이므로 저나트륨혈증을 고르면 되겠습니다.-kmle 신장-수분 및 전해질 대사장애"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 18,
+  "section": "전해질",
+  "tag": "3학년 외과학 본시 13-1-1",
+  "question": [
+   "40세 남자가 콩팥이식을 받은 후, 소변량이 줄어 경과관찰 중 수술 후 3일 째 심한 호흡곤란과 함께 의식이 흐려졌다. 심전도에서 P파가 소실되었고 광범위하게 불분명한 QRS(broad slurring of QRS)가 관찰되었다. 혈액검사 결과는 다음과 같았다. 우선 조치는?",
+   "백혈구 3,700/mm3, 혈색소 10.0g/dL, 혈소판 139,000/mm3, Na+ 134mEq/L, K+ 7.2mEq/L",
+   "① 도파민 정맥주사",
+   "② 글루콘산칼슘(calcium gluconate) 정맥주사",
+   "③ 글루코코르티코이드 정맥주사",
+   "④ 중탄산염(bicarbonate) 정맥주사",
+   "⑤ 칼륨 결합수지(potassium binding resin) 투여"
+  ],
+  "answer": [
+   "답: 2.",
+   "해설: 콩팥이식 후 콩팥기능이 빠르게 회복되지 못한다면 고칼륨혈증이 발생하겠죠. 호흡곤란, QRS의 이상이 있으므로 severe hyperkalemia이고 응급으로 IV calcium gluconate를 투여해야 합니다.",
+   "#17 고칼륨혈증(>5.5) 증상 : high peaked T waves, widened QRS complex, depressed ST segment/ 치료 : 대표적으로 calcium gluconate 투여(IV)",
+   "저칼륨혈증(<3.5) 증상 : 근무력감, ecg상 low voltage, T wave flattening, ST depression, prominent U wave/ 치료 : oral replacement(KCl)가 주된 치료 – KMLE 신장-수분 및 전해질 대사장애"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 19,
+  "section": "전해질",
+  "tag": "4학년 외과학 본시 16-2",
+  "question": [
+   "EKG에서 P파가 소실된 Hyperkalemia에서 우선 해야 할 치료는?",
+   "① 포도당",
+   "② 칼슘염",
+   "③ 글루카곤",
+   "④ 중탄산염",
+   "⑤ 염화마그네슘"
+  ],
+  "answer": [
+   "답: 2."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 20,
+  "section": "전해질",
+  "tag": "4학년 외과학 본시 15-R-1",
+  "question": [
+   "응급실 내원한 만성 신부전 환자의 Serum potassium 농도가 6.5 mmol/L 이면서 심전도의 변화를 보일 경우 Cardiac arrest를 막기 위해 Potassium 농도를 낮추어야 하는데 이 때 사용하는 수액을 고르시오. (3가지)",
+   "1. Lactated Ringer solution IV   5. Sodium bicarbonate IV",
+   "2. 0.45% NaCl IV    6. Kayexalate IV",
+   "3. Hydroxyethyl starch   7. Calcium gluconate IV",
+   "4. 5% albumin 500mL IV   8. 5% dextrose with regular insulin IV"
+  ],
+  "answer": [
+   "답: 5, 7, 8",
+   "해설: Potassium을 세포 안으로 끌고 들어가는 역할을 해주는 것은 insulin, beta agonist, bicarconate(alkalosis)가 있고 calcium gluconate는 심근의 전위를 안정화시켜 부정맥을 예방합니다. 6.5mmol/L이고 심전도 변화를 보이므로 calcium gluconate를 투여해야 합니다.",
+   "#17 응급 처치 : calcium gluconate/ 근본 처치(세포 내로 칼륨 이동시키기) : insulin+glucose or D50W, beta2 adrenergic agonist(albuterol), bicarbonate -KMLE 신장-수분 및 전해질 대사장애"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 21,
+  "section": "전해질",
+  "tag": "3학년 외과학 본시 18-1-09",
+  "question": [
+   "우리 몸을 이루는 수분과 전해질에 대한 설명 중 맞는 것을 고르시오.",
+   "우리 몸의 세포 내액은 전체 몸무게의 60% 정도를 차지하며, 남성에서 더 적은 비율을 가진다.",
+   "세포 외액에 있는 주된 양이온은 potassium(K) 이온이다.",
+   "세포 내액과 외액의 물질 균형은 반드시 에너지를 필요로 한다.",
+   "수분 배출의 대부분은 소변을 통해서 이루어진다.",
+   "세포 내액과 외액에 존재하는 주된 전해질은 비슷한 종류와 양을 지니면서 균형을 유지한다."
+  ],
+  "answer": [
+   "답: 4.",
+   "해설: 외과총론 KMLE p 30",
+   "1. 남성에서 더 많은 비율",
+   "2. 세포 외액에 있는 주된 양이온은 sodium",
+   "3. 확산은 에너지를 필요로 하지 않음",
+   "4. 맞는 설명",
+   "5. 양이 다르다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 22,
+  "section": "전해질",
+  "tag": "4학년 외과학 18-01",
+  "question": [
+   "83세 여자 환자가 요양원에서 잦은 복통으로 장기간 금식을 한 후 탈수를 주소로 입원하였다 입원 당일부터 중심정맥관을 삽입 후 종 정맥영양을 시행하였다 3일 뒤 환자는 심한 부정맥이 발생하여 검사를 시행하였다 검사 결과로 옳은 것은?",
+   "① 비타민 K 혈중 농도 저하",
+   "② 저마그네슘혈증",
+   "③ 고칼륨혈증",
+   "④ 고인산혈증",
+   "⑤ 비타민 B1 혈중 농도 상승"
+  ],
+  "answer": [
+   "답: 3."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 23,
+  "section": "전해질",
+  "tag": "2학년 임상의학입문 21-20",
+  "question": [
+   "우리 몸을 이루는 수분과 전해질에 대한 설명이다. 옳은 것은?",
+   "우리 몸의 세포 내액은 전체 몸무게의 60% 정도를 차지하며, 남성에서 더 적은 비율을 가진다.",
+   "세포 외액에 있는 주된 양이온은 potassium(K) 이온이다.",
+   "세포 내액과 외액의 물질 균형은 반드시 에너지를 필요로 한다.",
+   "수분 배출의 대부분은 소변을 통해서 이루어진다.",
+   "세포 내액과 외액에 존재하는 주된 전해질은 비슷한 종류와 양을 지니면서 균형을 유지한다."
+  ],
+  "answer": [
+   "답: 4번",
+   "해설:",
+   "Total body water가 전체 몸무게의 60%이며, 여성에서 더 적은 비율을 가집니다.",
+   "세포 외액의 주된 양이온은 소듐입니다.",
+   "세포 내액과 외액의 물질 균형은 삼투 확산, 정수압 등의 passive transport, Na/K pump 등의 active transport 모두 가능합니다.",
+   "수분 배출은 소변 800~1500ml, invisible loss 600~900ml, 대변 250ml로 소변이 가장 큽니다.",
+   "세포 내액과 외액에 존재하는 전해질은 매우 비슷하지만 양이 다릅니다."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0023_1.png",
+   "img/su/p0023_2.png",
+   "img/su/p0023_3.gif"
+  ]
+ },
+ {
+  "no": 24,
+  "section": "전해질",
+  "tag": "2학년 임상의학입문 21-78",
+  "question": [
+   "심한 저칼륨혈증(Hypokalemia)의 심전도에서 특징적인 것은 무엇인가?",
+   "심실 세동",
+   "U자형 파",
+   "P파의 결손",
+   "T파의 돌출",
+   "PR구간의 연장"
+  ],
+  "answer": [
+   "답: 2번",
+   "해설:",
+   "정상 칼륨 수치는 4~5입니다. 저칼륨혈증에서는 low voltage T wave flattening, ST depression, prominent U wave 등이 보입니다. 2번을 제외한 나머지는 고칼륨혈증에서 보입니다.",
+   "해설: CT상 골반강의 구조들이 보인다. CT상 좌측 결장암이 의심된다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 25,
+  "section": "전해질",
+  "tag": "3학년 외과학 본시 23-02-18",
+  "question": [
+   "심한 저나트륨혈증에서 교정 0.25mEq로 이하로 천천히 교정한다. 어떤 합병증을 예방하기 위함인가?",
+   "① 횡문근융해증",
+   "② AKI",
+   "③ 호흡성 알칼리증",
+   "④ Torsade de pointes",
+   "⑤ central pontine demyelination"
+  ],
+  "answer": [
+   "정답: 5",
+   "해설: Osmotic Demyelination Syndrome (=Central Pontine Myelinolysis)은 만성 Hypo Na를 빠르게 교정할시 방생하는 신경학적 손상이다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 26,
+  "section": "쇼크",
+  "tag": "3학년 외과학 본시 25-01-14",
+  "question": [
+   "14. 55세 남자 환자가 외과 수술 3일 뒤 복통을 호소하며, 활력징후는 혈압 78/48, 맥박 135, 체온 39.2, 호흡수 26이었다. 환자는 따뜻하고 홍조를 띄었고 맥박은 잘 촉지되었으며 혈액검사 결과는 다음과 같다. 쇼크의 종류는? (조한의)",
+   "WBC 19,500",
+   "젖산 5.8",
+   "crp 120",
+   "PLT 100,000",
+   "1. 출혈성 쇼크",
+   "2. 심인성 쇼크",
+   "3. 신경성 쇼크",
+   "4. 패혈성 쇼크",
+   "5. 폐색전증 쇼크"
+  ],
+  "answer": [
+   "답: 4번",
+   "qSOFA : SBP<100, RR>22, GCS<15 에서 앞에 두 항목을 만족하므로 sepsis의심",
+   "의식저하, SBP<100, RR>20 , 발열, leukocytosis, lactic acidosis -> septic shock",
+   "[오답 분석]",
+   "출혈성 쇼크: 저체온, 창백이 핵심  해당 환자는 발열 + 홍조",
+   "심인성 쇼크: 차갑고 축축함  해당 환자는 warm skin",
+   "신경성 쇼크: 저혈압 + 서맥 + 발열 없음  해당 환자는 빈맥, 발열 동반",
+   "정답",
+   "폐색전증 쇼크: 흉통, 호흡곤란 호소, 피부 차갑고 축축  해당 환자 X"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 27,
+  "section": "쇼크",
+  "tag": "3학년 외과학 본시 13-1-16, 4학년 외과학 본시 13-22",
+  "question": [
+   "허혈성 쇽 환자에게 가장 먼저 투여해야 할 수액은?",
+   "① 전혈",
+   "② Albumin",
+   "③ Fresh frozen plasma",
+   "④ Ringer’s lactate solution",
+   "⑤ 5% dextrose/saline solution"
+  ],
+  "answer": [
+   "답: 4.",
+   "해설: Hypovolemic shock에서 핵심 : 혈장량의 회복, 지혈.",
+   "Dextose는 세포내로 들어가기 때문에 혈장량 증대의 효과가 적다. Albumin은 이론적으로는 혈장량을 최대로 늘려주지만 실제로는 효과에 차이가 없고 비싸서 일차로는 사용하지 않음. 전혈이나 FFP는 부족한 혈액성분을 보충하기 위한 것이지 혈장량을 늘리기 위해 투여하지 않음. 보통 Ringer’s Lactate solution=Hartmann’s solution을 많이 사용하는데, N/S보다 이를 선호하는 이유는 보통 쇼크나 외상, 화상이라면 다량의 수액을 투여해야 하는데 하트만용액이 생리식염수보다 cl- 함량이 적어 대사선 산증 유발 혹은 악화 위험이 더 낮기 때문."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 28,
+  "section": "쇼크",
+  "tag": "3학년 외과학 재시 13-2-4",
+  "question": [
+   "허혈성 쇼크 환자에서 가장 먼저 투여해야 할 수액은?",
+   "① Harmann’s solution",
+   "② Whole blood",
+   "③ 5% D/W",
+   "④ 5% D/S",
+   "⑤ Albumin"
+  ],
+  "answer": [
+   "답: 1."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 29,
+  "section": "쇼크",
+  "tag": "3학년 외과학 본시 18-1-01",
+  "question": [
+   "다음 항목 중 쇼크에 대한 정의로 가장 합당한 것은?",
+   "저혈압",
+   "저산소증",
+   "조직으로의 저관류",
+   "젖산혈증",
+   "감염"
+  ],
+  "answer": [
+   "답: 3.",
+   "해설: 쇼크는 조직으로 가는 혈류의 부적절한 관류로 인하여 조직으로의 산소 공급이 불충분하여 조직의 저산소증을 유발시키는 상태를 말합니다. 단순히 저산소증의 상태를 의미하는게 아니에요! 보통 저혈압을 수반하긴 하지만 그걸로 정의하긴 힘들겠죠.",
+   "#17 hypovolemic, septic, cardiac 등의 원인으로 조직으로의 관류가 감소하고, 그로 인해 조직의 저산소증이 일어납니다. 산소 호흡을 하지 못해서 혈중 젖산 농도가 상승할 수 있습니다. 1,2,4번은 쇽에서 나타날 수 있는 증상(?)정도로 생각하면 되겠습니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 30,
+  "section": "쇼크",
+  "tag": "4학년 외과학 본시 14-R-1",
+  "question": [
+   "65세 여자가 혈변을 주소로 내원하였다. 내원 시 환자의 의식은 명료하였으나 혈압은 100/70 mmHg 이었다. 폐동맥 쐐기압이 12 mmHg, cardiac index가 2.0일 때 우선적인 처치는? (2가지)",
+   "1. 기관내 삽관     4. Normal saline IV",
+   "2. Chest X-ray     5. 혈액 배양",
+   "3. 이뇨제 투여     6. 중심정맥로 확보"
+  ],
+  "answer": [
+   "답: 4, 6.",
+   "해설: 혈변에 의한 저혈량 쇼크. PCWP<18mmHg, cardiac index <2.2를 통해 증명됨. 따라서 수액을 공급하는 것으로 치료함. 혈압이 lower margin이므로 다량의 수액을 빠르게 투여해야 할 것으로 예상되므로 중심정맥로를 확보할 수 있겠다.",
+   "#17 cardiac index는 cardiac output을 반영하는 지표"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 31,
+  "section": "쇼크",
+  "tag": "3학년 외과학 본시 15-2-1",
+  "question": [
+   "전신염증반응 증후군(SIRS, Systemic inflammatory response syndrome)의 정의에 관한 사항이다. 해당되지 않는 사항은?",
+   "① 시간당 소변량 10cc 이하",
+   "② 맥박수 분당 110회 이상",
+   "③ 호흡수 20회 이상이며 PaCO2 32mmHg 이하",
+   "④ 체온 38도 이상, 혹은 36도 이하",
+   "⑤ 백혈구 12,000개 이상 혹은 band form 10%이상"
+  ],
+  "answer": [
+   "답: 1.",
+   "해설: SIRS : HR>90, RR>20 or PaCO2<32mmHg, BT<36℃ or >38℃, WBC<4,000/uL or >12,000/uL or Band form cells>10%",
+   "#17 해설에 있는 4가지 criteria중 2개 이상을 만족하면 SIRS라고 할 수 있다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 32,
+  "section": "쇼크",
+  "tag": "4학년 외과학 본시 17-3",
+  "question": [
+   "70세 남자환자가 sigmoid colon perforation에 의한 generalized peritonitis로 Hartmann’s operation을 받았다. 수술 3일째 환자의 생징후는 혈압 80/50mmHG, 맥박 110회/분, 호흡수 24회/분, 체온 38도였다. 이에 이 환자에 대한 치료로 적절하지 않은 것은?",
+   "① 최소 30ml/kg의 cystalloid fluid의 보충이 필요하다.",
+   "② 최소한의 관류압을 유지하기 위해 혈압상승제의 사용이 필요하다.",
+   "③ 항생제는 혈액배양검사 결과가 나오기 전까지는 사용하지 않는다.",
+   "④ 필요시 수혈 등도 고려해볼 수 있다",
+   "⑤ 스테로이드나 면역글로불린 치료도 적용할 수 있다."
+  ],
+  "answer": [
+   "답: 3.",
+   "해설: Generalized peritonitis로 인한 septic shock입니다. Septic shock은 infection  전신혈관의 비정상적 확장  유효혈장량의 감소  저산소증  장기부전의 병리기전을 가지므로 2가지 치료의 keystone이 있습니다. 바로 광범위 항생제 치료와 수액치료를 통한 혈장량 회복입니다. 항생제 투여는 혈액 배양 등의 원인으로 미뤄져서는 안 됩니다. 최소 30ml/Kg의 정질용액을 투여하며 lactate와 MAP를 측정하는데 MAP=60으로 <65입니다. 따라서 승압제의 사용이 즉시 필요한 상황입니다. Lactate는 지속적으로 측정하여 clearance를 계산해 치료 여부를 확인합니다. Urine output과 함께 주요한 치료 지표가 됩니다. 스테로이드는 루틴으로 추천되지는 않지만 적절한 승압제 사용에도 반응하지 않을 경우 승압제에 반응률을 높여줄 수 있습니다. IVIG 등은 숙주의 면역을 증강하는 효과를 가져 infection control을 도와줄 수 있습니다. – Schwartz p.126 #17 MAP 계산 : ((2xDBP)+SBP)/3  (정상 범위는 70-110mmHg)"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 33,
+  "section": "쇼크",
+  "tag": "3학년 외과학 본시 21-2-41",
+  "question": [
+   "교통사고 난 27세 남자환자, 오른쪽 흉통 및 옆구리 통증 호소. 복부에 외상 있음. BP 80/60, PR 110, Hb 8.2이다. FAST에서 retroperitoneal bleeding보인다. 줘야 할 수액은? 혈액 수치 등 나와 있고 모든 수액을 줄 수 있을 때 가장 좋은 수액은??",
+   "1) Lactated Ringer solution IV",
+   "2) 0.45% NaCl IV",
+   "3) Hydroxyethyl starch",
+   "4) 5% albumin 500mL IV",
+   "5) Kayexalate IV(?)"
+  ],
+  "answer": [
+   "답: 1번",
+   "해설: #18 (18 임상의학입문 4-3 배상호 교수님 강의 참고)",
+   "교통사고와 retroperitoneal bleeding, 그리고 상승된 PR와 저하된 BP를 보았을 때 Hemorrhagic shock이 의심됩니다. 이러한 출혈성 쇼크의 치료는 혈액량 복구, 출혈 관리, 소변량 유지 등이 있습니다. 이때 주어야 할 수액은 표에서 볼 수 있듯이 crystalloid + blood입니다. Colloid는 효과는 비슷하지만 가격이 비싸 잘 사용되지 않습니다. Dextrose는 세포내로 들어가기 때문에 혈장량 증대의 효과가 적습니다. 보통 Ringer’s Lactate solution=Hartmann’s solution을 많이 사용하는데, N/S보다 이를 선호하는 이유는 보통 쇼크나 외상, 화상이라면 다량의 수액을 투여해야 하는데 Ringer 용액이 생리식염수보다 cl- 함량이 적어 대사선 산증 유발 혹은 악화 위험이 더 낮기 때문입니다. 강의록 상에서도 줄 수 있는 것은 등장성의 Lactated Ringer’s solution, Normal saline 2개이므로 해당되는 1번이 정답입니다. 0.45% NaCl IV는 저장성, Hydroxyethyl starch와 5% albumin 500mL IV는 colloid, Kayexalate는 hyperkalemia를 교정하기 위해 쓰는 약물입니다."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0033_1.png"
+  ]
+ },
+ {
+  "no": 34,
+  "section": "쇼크",
+  "tag": "3학년 외과학 본시 21-2-48, 22-02-48",
+  "question": [
+   "59세 남성, 췌장두부암으로 Whipple operation 시행하였음. 수술 6일 후 38.5도의 열과 복통을 호소하였다. BP 70/44, PR 130, RR 34이다. JP drain으로 담즙이 배액되었을 때, 가장 먼저 해야할 처치는?",
+   "① 개복수술",
+   "② 항생제 변경",
+   "③ 복부 CT",
+   "④ 혈관수축제",
+   "⑤ 수액"
+  ],
+  "answer": [
+   "답: 5번",
+   "해설: # 수술 후 발열, 복통, 혈압 감소, 맥박 및 호흡 증가",
+   "- JP drain으로 담즙이 배액되었다 = 복강 내 담즙 유출 -> 감염 가능성",
+   "- qSOFA : SBP<100, RR>22, GCS<15 에서 앞에 두 항목을 만족하므로 sepsis의심",
+   "-> 체액배양하며 fluid 보충해주어야 함",
+   "(물론 광범위 항생제도 투여해야 하지만 가장!! 먼저 해야하는 건 fluid 보충!)"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 35,
+  "section": "쇼크",
+  "tag": "2학년 임상의학입문 21-11",
+  "question": [
+   "다음 중 Shock의 치료성과를 가장 잘 판단할 수 있는 요소는?",
+   "Blood pressure",
+   "CVP",
+   "Urinary outflow",
+   "Pulse rate",
+   "Hb & Hct"
+  ],
+  "answer": [
+   "답: 3번",
+   "해설:",
+   "Shock 환자의 주된 치료는 수액이며 그를 가장 잘 반영하는 지표가 소변량입니다. 소변량은 성인에서 0.5cc/kg/h 이상 유지해야합니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 36,
+  "section": "쇼크",
+  "tag": "2학년 감염 21-4",
+  "question": [
+   "Septic shock시 초기 소생술의 목표는?",
+   "CVP 8~12mmHg",
+   "MAP 40mmHg",
+   "GCS >= 7",
+   "Hour urine < 0.5mg/kg",
+   "SVC O2 saturation 60%"
+  ],
+  "answer": [
+   "답: 1번",
+   "해설:",
+   "위에 4가지가 가장 대표적인 일차적 목표입니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 37,
+  "section": "쇼크",
+  "tag": "2학년 감염 21-35",
+  "question": [
+   "다음 중 Quick SOFA score에 포함되는 상태는?",
+   "RR < 20",
+   "RR >= 22",
+   "Alert mentation",
+   "SBP > 120",
+   "DBP > 100"
+  ],
+  "answer": [
+   "답: 2번",
+   "해설:",
+   "qSOFA는 SBP <= 10, RR >= 22, GCS < 15 총 3점 중 2점 이상일 시 sepsis를 의심할 수 있습니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 38,
+  "section": "쇼크",
+  "tag": "2학년 응급의학과 21-25",
+  "question": [
+   "38세 남자가 운전하다가 고속도로 가드레일에 충돌하여 경추부 등과 가슴 통증을 호소하며 호흡곤란, 어지러움을 동반한 상태로 본원 응급실로 내원하였다. 환자는 만취 상태로 정확한 신체 검진이 어려운 상태이다. 내원 당시 혈압 80/60, 심박수 60회/분 체온 36.5도, 산소포화도 88%, 호흡수 22회/분이었으며 전신상태는 급성병색, 전반적인 홍조를 띠며 건조한 피부를 보였다. 초기 수액처치로 생리식염수 2L를 정맥주사하였으나 호전되지 않는 양상을 보였다. 환자의 적절한 진단과 옳은 처치는?",
+   "Obstructive shock - norepinephrine continuous infusion",
+   "Obstructive shock – needle thoracostomy",
+   "Distributive shock – needle thoracostomy",
+   "Hypovolemic shock – transfusion",
+   "Distributive shock – norepinephrine continuous infusion"
+  ],
+  "answer": [
+   "답: 5번",
+   "해설:",
+   "Distributive shock에 속하는 neurogenic shock입니다. 교감신경이 기능하지 못하여 피부가 따뜻하고 건조한 것이 특징입니다. 치료로는 volume이 부족한 것이 아니므로 vasopressor를 사용합니다(vasopressor는 꼭 적절한 volume을 만든 이후 사용해야 합니다). 모든 shock에서 first line은 norepinephrine입니다."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0038_1.png"
+  ]
+ },
+ {
+  "no": 39,
+  "section": "쇼크",
+  "tag": "2학년 응급의학과 21-28",
+  "question": [
+   "54세 남자환자 공사 현장에서 작업하다가 5미터 가량의 사다리에서 바닥으로 추락하였다. 등과 골반으로 바닥에 바로 부딪히면서 극심한 허리와 골반 통증을 주소로 내원하였다. 응급실 도착 당시 혈압 70/40, 맥박수 140회/분, 호흡수 20회/분, 체온 35.2도 확인되었다. 환자에게 취해야 할 수액 처치로 가장 적절한 것을 고르시오.",
+   "정질액 1리터 주입",
+   "정질액 3리터 주입",
+   "교질액 1리터 주입",
+   "교질액 3리터주입",
+   "노르에피네프린 주입"
+  ],
+  "answer": [
+   "답: 1번",
+   "해설:",
+   "정질액 = crystalloid, 교질액 = colloid",
+   "정질액 최소한 30mL/kg을 초기에 주입해줘야 하는데 환자 몸무게가 나와있지 않으므로 보통은 교수님에 따라 2L 또는 1L로 알고 있으라 했습니다. 애매하긴 하지만 3L는 아니므로 1번이 맞습니다…"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 40,
+  "section": "쇼크",
+  "tag": "2학년 응급의학과 21-41",
+  "question": [
+   "65세 남자, 자발호흡이 없어 인공호흡기를 이용해 호흡이 조절되고 있는 패혈증성 쇼크 환자에서 초기 2L 생리식염수 수액 처리 후 수동다리들기 검사를 시행하였더니 혈압이 20mmHg 증가하고 pulse pressure variation 10% 이상 감소하였다. 다음 중 옳은 처치는?",
+   "노르에피네프린 점적 정맥 투여",
+   "수혈",
+   "도부타민 점적 정맥 투여",
+   "생리식염수 300cc 정맥 덩이주사",
+   "항생제 변경"
+  ],
+  "answer": [
+   "답: 4번",
+   "해설:",
+   "환자의 다리를 45도 들어 올리면 약 300ml 가량의 혈액이 말초에서 심장으로 유입됩니다. 이때 BP나 PPV가 커지면 fluid responsive하다고 판단합니다."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0040_1.png"
+  ]
+ }
+]

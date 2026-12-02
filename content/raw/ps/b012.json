@@ -1,0 +1,554 @@
+[
+ {
+  "no": 481,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 두경부학 26-12, 3학년 성형외과학 22-15, 21-15, 20-11, 4학년 성형외과학 20-1",
+  "question": [
+   "고혈압 환자가 상안검 성형술 시행 2시간 후 수술부위의 심한 통증과 갑작스런 시력감소를 호소할 때 처치는?",
+   "Observation",
+   "Ocular massage",
+   "Mannitol",
+   "Anti-hypertensives",
+   "Lateral canthotomy",
+   "2학년 보기)",
+   "① 고혈압약 투여",
+   "② 만니톨 투여",
+   "③ 안구 압박 마사지",
+   "④ 경과관찰",
+   "⑤ 외안각 절개술"
+  ],
+  "answer": [
+   "정답) 5",
+   "18 풀이) 상안검 성형술 후에 통증, 시력소실의 증상을 호소하므로 retrobulbar hematoma를 의심할 수 있습니다.  고혈압은 가장 흔한 원인 중 하나입니다. 따라서 빠른 감압을 위해 지체없이 lateral canthotomy, inferior cantholysis 를 시행해야 합니다. 내과적 치료로는 안압 및 부종 감소를 위해 베타블로커인 timolol eye drop, mannitol, corticosteroid 를  주어야 합니다. 이러한 내과적 치료가 surgical management를 지연시키면 절대 안됩니다. 따라서 mannitol 보다는  lateral canthotomy가 적절한 답이 될 것 같습니다.",
+   "이전 풀이) https://pubmed.ncbi.nlm.nih.gov/21239669/ 논문을 보시면 위 증상의 가장 흔한 원인은 고혈압이고, 치료로는 Steroid나 canthotomy로 orbital decompression을 합니다. 따라서 답은 5번 인 것 같습니다.",
+   "해당 논문에서 관련 내용입니다.",
+   "The most common symptoms in affected patients were pain and pressure. Development of symptoms was reported to occur within the first 24 hours, with two peaks: intraoperative to one postoperative hour, and six to 12 postoperative hours. Hypertension was the most common risk factor for postoperative visual loss. Retrobulbar hemorrhage was reported to be the main cause of blindness. The most common management technique reported was orbital decompression, followed by steroids and canthotomy.",
+   "교과서에서 관련 내용",
+   "‘위눈꺼풀성형술의 일시적인 합병증은 수술직후에 생기는 합병증으로 대개 별 문제없이 나아지는 경우가 대부분이지만, 혈종이 특이 문제가 되므로 지혈을 잘해주는 것이 중요하다’ –표준성형외과학 3판",
+   "두 내용을 종합해볼때 환자에서Retrobulbar hemorrhage로 인한 혈종으로 intraocular pressure증가되고 시력감소와 통증이 생겼을 가능성이 높습니다. 문제에서 risk factor로 고혈압을 준 것도 이를 뒷받침하는 것 같습니다. 따라서 치료로 orbital decompression 위해 lateral canthotomy와 스테로이드 쓸 수 있겠습니다. 더 좋은 의견 있으시면 꼭 연락주세요."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 482,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 23-12, 유사:  22-15, 21-15, 20-11, 4학년 성형외과학 20-1",
+  "question": [
+   "64세 고혈압 과거력이 있는 환자가 안검 하수 교정을 위해 상안검 성형술을 받았다. 수술이 끝나고 2시간 후에 수술 부위의 심한 통증과 갑작스러운 시력 감소를 호소할 때 가장 적절한 처치는?",
+   "1) 고혈압약 투여",
+   "2) 만니톨 투여",
+   "3) 안구 압박 마사지",
+   "4) 경과관찰",
+   "5) 외안각 절개술"
+  ],
+  "answer": [
+   "답: 5) 외안각 절개술",
+   "풀이: 상안검 성형술 후 심한 통증과 시력 저하가 나타나면 Retrobulbar hematoma에 의한 안압 상승 및 시신경 압박을 가장 먼저 의심해야 합니다. 문제에서 제시된 고혈압이 대표적인 위험인자에 해당합니다.",
+   "치료 원칙으로는 빠른 감압이 가장 중요하기 때문에, 지체 없이 Lateral canthotomy + Inferior cantholysis를 시행해야 합니다. 내과적 치료(Timolol 점안, Mannitol, Corticosteroid)는 안압 및 부종 감소에 도움은 되지만 이것이 수술적 감압을 지연시키면 안 되므로 만니톨보다는 외안각 절개술이 우선됩니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 483,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 본시 17-18",
+  "question": [
+   "고혈압의 과거력이 있는 45세 여자 환자가 상안검 성형술을 시행 받은 날 저녁에 갑작스런 안구통증과 시력소실을 주소로 내원하였다. 검진상 안와 주변에 부종이 관찰되었다. 상기 환자에게 취할 수 있는 조치로 옳은 조합을 고르시오.",
+   "가. 빠른 봉합사 제거가 도움이 된다.",
+   "나. Systemic corticosteroid therapy를 시행한다.",
+   "다. Head elevation position을 유지한다.",
+   "라. 항응고제 사용이 도움이 된다.",
+   "①     가, 나, 다",
+   "②     가, 다",
+   "③     나, 라",
+   "④     라",
+   "⑤     가, 나, 다, 라"
+  ],
+  "answer": [
+   "답: 1번",
+   "해설: 상안검 성형술 후에 통증, 시력소실의 증상을 호소하므로 retrobulbar hematoma를 의심할 수 있습니다. 고혈압은 가장 흔한 원인 중 하나입니다. 치료로는 orbital decompression을 해야 합니다. 따라서 항응고제 사용을 제외한 가, 나, 다가 맞습니다."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0483_1.png"
+  ]
+ },
+ {
+  "no": 484,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 23-08, 21-10, 20-12, 19-13, 2학년 성형이과학 본시 21-09",
+  "question": [
+   "Silicone을 이용한 augmentation rhinoplasty시 가장 흔한 합병증은?",
+   "Capsular contracture",
+   "Implant deviation",
+   "Implant exposure",
+   "Implant infection",
+   "Implant fracture"
+  ],
+  "answer": [
+   "답: 2",
+   "풀이:  출혈, 감염, 부종 등도 가능하지만 deformities & deviation이 m/c입니다. 실리콘이 정가운데에 위치하지 않고 돌아가는 경우입니다."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0484_1.png"
+  ]
+ },
+ {
+  "no": 485,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 20-13",
+  "question": [
+   "안면부 외상 환자의 CT사진이다. 진단은?",
+   "Mandible fracture",
+   "Frontal sinus fracture",
+   "Nasal bone fracture",
+   "Blow out fracture",
+   "Zygoma fracture"
+  ],
+  "answer": [
+   "정답) 4",
+   "풀이) 안와 부위에 골절이 보입니다."
+  ],
+  "images_q": [
+   "img/ps/p0485_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 486,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 21-12, 20-14",
+  "question": [
+   "전 안면골 골절(Panfacial fracture)의 수술시 가장 중요하게 고려해야 할 점은?",
+   "안면부 길이의 정상적 복원",
+   "상악골의 해부학적 복원",
+   "양측 관골부의 균형",
+   "정상적인 교합의 회복",
+   "안와골 용적의 회복"
+  ],
+  "answer": [
+   "정답) 4",
+   "풀이) 야마, 정상적인 교합의 회복이 가장 중요합니다"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 487,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 20-15",
+  "question": [
+   "안와파열골절(Blow out fracture)의 수술 적응증은?",
+   "결막하 출혈",
+   "심한 부종",
+   "안와용적 변화",
+   "각막 손상 동반",
+   "안와 외벽 골절"
+  ],
+  "answer": [
+   "정답) 3",
+   "풀이) 표준성형외과학 1권 p.311",
+   "표2-3-2 안와 바깥 파열 골절의 수술 적응증",
+   "1. 강제견인검사(Forced duction examination)와 CT에서 증명된 EOM incarceration에 의해 복시가 나타나는 경우",
+   "2. 안구함몰(Enophthalmos)을 동반하는 광범위한 골절이 방사선학적으로 증거가 명확한 경우",
+   "3. 안와용적변화(Orbital volume change)에 의해 발생한 안구 함몰, 안구 돌출 또는 뚜렷한 안구 위치 변화가 있는 경우",
+   "4. 시력저하가 스테로이드 약물 치료에 반응하지 않아 optic canal decompression이 필요한 경우",
+   "5. Medial이나Lateral wall에눌려 심한 안와 용적 감소와 안와 내압 증가가 발생하는 “blow-in” 안와 골절인 경우"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 488,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 20-16",
+  "question": [
+   "관골 골절(Zygoma fracture)중 관골궁의 함몰 골절만 있을 때 사용하는 다음 수술법의 이름은?",
+   "Dingman 술식",
+   "내시경을 이용한 술식",
+   "Gilles 방법",
+   "Keen 방법",
+   "K-wire방법"
+  ],
+  "answer": [
+   "정답) 3",
+   "풀이) 야마, 귀 위쪽 두피에 절개를 가하여 심부측두근막하방을 통하여 관골궁까지 접근시켜서 골정복을 하는 방법을 말합니다"
+  ],
+  "images_q": [
+   "img/ps/p0488_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 489,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 두경부학 26-18, 3학년 성형외과학 20-17",
+  "question": [
+   "다음과 같은 안면마비 재건을 위한 유리근이식술에 가장 흔하게 사용되는 근육은?",
+   "Serratus anterior",
+   "Gracilis",
+   "Temporalis",
+   "Ractus abdominis",
+   "Pectoralis minor"
+  ],
+  "answer": [
+   "정답) 2",
+   "풀이) 안면마비 재건에는 주로 Gracilis나, 광배근을 사용합니다",
+   "#17",
+   "유리근이식술에서 박근(gracilis muscle), 소흉근(pectoralis minor muscle), 광배근(latissimus dorsi muscle), 복직근(rectus abdominis muscle) 등과 같이 다양한 근육의 이용이 소개되었으나 그 중에서 박근이 가장 흔히 이용된다",
+   "-표준성형외과학 3판",
+   "[26-18 보완]",
+   "Gracilis는 얇아서 얼굴에 이식해도 부자연스럽지 않고, 혈관경·운동신경과 함께 채취해 free flap으로 옮깁니다. (1-6 안면마비 서브노트)",
+   "② Pectoralis minor ③ Rectus abdominis: 유리근이식에 쓸 수는 있으나 gracilis보다 드뭅니다. (위 표준성형외과학 인용)"
+  ],
+  "images_q": [
+   "img/ps/p0489_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 490,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 23-16, 21-20, 20-18",
+  "question": [
+   "구개열 환아의 첫 수술 시기로 적당한 때는?",
+   "8세",
+   "36개월",
+   "12개월",
+   "6개월",
+   "3개월"
+  ],
+  "answer": [
+   "정답) 3",
+   "풀이) 구순열 -> 3개월, 구개열 -> 12개월에 수술합니다"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0490_1.png",
+   "img/ps/p0490_2.png"
+  ]
+ },
+ {
+  "no": 491,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 20-19",
+  "question": [
+   "다음 그림의 구개열 수술방법은?",
+   "Two-flap palatoplasty",
+   "Von Langenback",
+   "Double opposing Z-plasty",
+   "Intravelar veloplasty",
+   "V-Y pushback"
+  ],
+  "answer": [
+   "정답) 4",
+   "풀이) 사진 상 IVVP인듯합니다. (본2 두경부학 6-3 두경부의 선천성 기형 참조.)",
+   "#17",
+   "Straighy line closure + Intravelar veloplasty"
+  ],
+  "images_q": [
+   "img/ps/p0491_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 492,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 20-20",
+  "question": [
+   "다음과 같은 소이증(Microtia)환자의 귀재건에 가장 흔하게 사용되는 자가연골은?",
+   "후두연골",
+   "반대쪽 귀연골",
+   "관절연골",
+   "갈비연골",
+   "코연골"
+  ],
+  "answer": [
+   "정답) 4",
+   "풀이) 갈비연골을 가장 많이 사용합니다."
+  ],
+  "images_q": [
+   "img/ps/p0492_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 493,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 20-21",
+  "question": [
+   "Parotid gland tumor중 가장 흔한 것은?",
+   "① Pleomorphic adenoma",
+   "② Acinic cell carcinoma",
+   "③ Mucoepidermoid carcinoma",
+   "④ Squamous cell carcinoma",
+   "⑤ Warthin’s tumor"
+  ],
+  "answer": [
+   "정답) 1",
+   "풀이) 야마,",
+   "가장 흔한 양성 종양은 pleomorphic adenoma, 두번째로 흔한 양성 종양은 warthin's tumor, 가장 흔한 악성 종양은 mucoepidermoid carcinoma, 성인에서 가장 흔한 양성 종양은 pleomorphic adenoma, 소아에서 가장 흔한 양성 종양은 Hemangioma입니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 494,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 23-24, 20-22",
+  "question": [
+   "Parotid gland tumor수술에서 parotid duct와 동반하여 주행하여 수술시 손상을 주의해야 하는 안면신경의 분지는?",
+   "① Temporal branch",
+   "② Marginal mandibular branch",
+   "③ Buccal branch",
+   "④ Zygomatic branch",
+   "⑤ Cervical branch"
+  ],
+  "answer": [
+   "정답) 3",
+   "풀이) Facial nerve의 buccal branch가 주행을 하므로 수술 시 손상에 주의합니다. Parotid duct는 Parotid gland의 전방부에서 나와 Masseter muscle의 표면을 가로질러 주행한다. Facial nerve의 buccal branch는 parotid duct와 함께 주행하며 볼 부위의 표정 근육에 운동 기능을 제공한다."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0494_1.jpeg",
+   "img/ps/p0494_2.jpeg"
+  ]
+ },
+ {
+  "no": 495,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 20-23",
+  "question": [
+   "Breast implant-associated anaplastic large cell lymphoma (BIA-ALCL)의 대표적인 임상증상은?",
+   "① Periprosthetic fluid collection",
+   "② Intermittent pain",
+   "③ Serous nipple discharge",
+   "④ Palpable mass",
+   "⑤ Capsular contracture"
+  ],
+  "answer": [
+   "정답) 1",
+   "풀이) 대표적인 임상증상은 swelling과 fluid collection입니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 496,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 20-24",
+  "question": [
+   "유방재건에 가장 흔하게 이용되는 근육 중 하나로 주변의 풍부한 지방층과 함께 유경 또는 유리 피판의 형태로 활용되는 것은?",
+   "① Rectus abdominis",
+   "② Pectoralis major",
+   "③ Vastus lateralis",
+   "④ Gracilis",
+   "⑤ Latissimus dorsi"
+  ],
+  "answer": [
+   "정답) 1",
+   "풀이)",
+   "유방재건에 사용되는 대표적 flap은 Latissimus dorsi flap, Rectus abdominis flap",
+   "주로 TRAM (Trans Rectus Abdominis Muscle) : 유경(pedicle)/유리(free)가 있는데,  유경 피판이 gold standard"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 497,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 23-17, 22-23, 21-23, 20-25",
+  "question": [
+   "유방확대술에 쓰이는 절개 방법 중 넓은 시야를 확보할 수 있고 정확한 유방하 주름을 만들 수 있는 장점이 있는 것은?",
+   "① Periareolar incision",
+   "② Transumbilical incision",
+   "③ Transaxillary incision",
+   "④ Radical incision",
+   "⑤ Inframammary incision"
+  ],
+  "answer": [
+   "정답) 5",
+   "풀이) 수술 부위와 절개 부위가 가깝고, 절개 부위가 커 시야가 넓고 정확한 유방 하 주름을 만들 수 있습니다"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0497_1.png"
+  ]
+ },
+ {
+  "no": 498,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 25-17, 23-18",
+  "question": [
+   "유방확대술 후 발생하는 후기 합병증 중 하나로, Baker grade에 따라 단계가 올라갈수록 보형물이 비쳐보이고 단단하게 만져지거나 변형, 통증까지 일으킬 수 있는 합병증은?",
+   "1) 이중주름",
+   "2) 피막구축",
+   "3) 지연 장액종",
+   "4) 보형물 파열",
+   "5) 유두 감각 변화"
+  ],
+  "answer": [
+   "답: 2) 피막구축",
+   "피막구축(capsular contracture)은 유방확대술 후 보형물을 둘러싸는 섬유성 피막이 과도하게 비후되고 수축하면서 발생하는 후기 합병증으로, 이로 인해 보형물이 압박되어 유방이 단단해지고, 변형되거나 통증이 생길 수 있습니다.",
+   "임상적으로는 Baker grade I~IV로 분류하며, 등급이 올라갈수록 단단함과 통증이 심해집니다.",
+   "참고)"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0498_1.png"
+  ]
+ },
+ {
+  "no": 499,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 22-24,  21-24, 20-26, 4학년 성형외과학 22-30",
+  "question": [
+   "유방확대술 후 발생하는 후기 합병증 중 가장 흔한 재수술의 원인은?",
+   "① 보형물 파열",
+   "② 유두 감각 변화",
+   "③ 피막구축",
+   "④ 지연 장액종",
+   "⑤ 이중주름"
+  ],
+  "answer": [
+   "정답) 3",
+   "풀이) 재수술의 원인으로는 피막구축이 절반이상을 차지하고 있다고 합니다",
+   "#17",
+   "초기합병증: 유두감각변화, 장액종, 혈종, 감염, 몬도씨 병",
+   "후기 합병증: 피막구축(m/c재수술 원인), 위치이상, 지연 장액종 및 ALCL",
+   "-표준성형외과학 3판"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 500,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 23-27, 22-30,  3학년 성형외과학 22-24, 21-24, 20-26",
+  "question": [
+   "보형물을 이용한 유방 확대 수술 이후 2차 수술을 받게 되는 가장 흔한 원인은?",
+   "1) implant malposition",
+   "2) rippling",
+   "3) capsular contracture",
+   "4) implant rupture",
+   "5) implant infection"
+  ],
+  "answer": [
+   "답: 3) Capsular contracure(피막 구축)",
+   "유방 확대술 후 가장 흔한 재수술의 원인이다. 대개 수술 4~6주 후 보형물 주변의 흉 조직, 즉 피막이 뚜렷해지면 대부분 1년 내 안정화된다. 보형물을 넣기 위해 공간을 만들 때 정상적으로 일어나는 상처의 회복 과정에서 공간을 없애려는 경향이 있는데 이 과정에 문제가 생겨 더 심하게 나타날 경우 피막 구축이 나타난다.",
+   "- Implant malposition(위치 이상): 원인으로는 피막구축, 이중주름, 보형물 누수 및 파열, 지연 장액종, 보형물의 회전 등이 있다. 흔한 재수술의 원인이나 피막 구축보다 발생 빈도가 낮다.",
+   "- Rippling(이중주름): 보형물의 주름이 피부 위로 보이는 현상",
+   "- Implant rupture(보형물 파열): 장기간 보형물을 유지했을 때 발생할 수 있는 합병증이지만, 피막 구축보다 발생 빈도가 낮다.",
+   "- Implant infection(보형물 감염): 수술 직후 발생하는 합병증이지만, 피막 구축보다 발생 빈도가 낮다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 501,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 20-27",
+  "question": [
+   "다음 유방암 환자의 수술 전후 사진을 보고 예상되는 유방 재건 수술의 방법은?",
+   "① DIEP (Deep inferior epigastric artery perforator) flap",
+   "② PAP (profunda femoris artery perforator) flap",
+   "③ Tissue expander",
+   "④ SGAP (Superior gluteal artery perforator) flap",
+   "⑤ LD (Latissimus dorsi muscle) flap"
+  ],
+  "answer": [
+   "정답) 1",
+   "풀이) DIEP (Deep inferior epigastric artery perforator) flap를 할 때 하복부에 사진과 같이 incision을 합니다."
+  ],
+  "images_q": [
+   "img/ps/p0501_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 502,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 22-25,  21-25, 20-28",
+  "question": [
+   "음압치료 (Negative pressure wound therapy)시 창상치유에 가장 적합한 음압은?",
+   "① -200mmHg",
+   "② -30mmHg",
+   "③ -75mmHg",
+   "④ -50mmHg",
+   "⑤ -125mmHg"
+  ],
+  "answer": [
+   "정답) 5",
+   "풀이) 야마. 음압요법이란 음압 환경으로 상처를 자극해 육아조직 형성을 촉진하는 것으로, -50~-200mmHg의 음압을 걸어주는 치료로 이상적인 수치는 -125mmHg입니다"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 503,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 본시 22-08",
+  "question": [
+   "3년전 자궁경부암을 진단받고 수술 및 방사선 치료를 시행했던 환자가 그 직후부터 발생한 좌측 다리부종을 호소하며 내원하여 시행한 검사 결과이다. 해당 검사명은?",
+   "① CT angiography",
+   "② Lymphoscintigraphy",
+   "③ MR lymphangiography",
+   "④ ICG lymphography",
+   "⑤ Duplex ultrasound"
+  ],
+  "answer": [
+   "정답) 2",
+   "좌측 MR lymphangiography, 우측  ICG lymphography"
+  ],
+  "images_q": [
+   "img/ps/p0503_1.png"
+  ],
+  "images_a": [
+   "img/ps/p0503_2.jpeg",
+   "img/ps/p0503_3.jpeg"
+  ]
+ },
+ {
+  "no": 504,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 25-04, 20-29",
+  "question": [
+   "Lymphedema를 진단하는 가장 필수적인 검사는?",
+   "① X-ray",
+   "② CT",
+   "③ MRI",
+   "④ USG",
+   "⑤ Lymphoscintigraphy"
+  ],
+  "answer": [
+   "정답) 5",
+   "풀이) 림프 부종 진단에는 발다리 둘레 측정법, 림프관조영술 등이 이용됩니다"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 505,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 23-19, 22-26, 21-26, 20-30",
+  "question": [
+   "그림의 이학적 검사를 통해 손상여부를 확인할 수 있는 손가락 건은?",
+   "① Extensor pollicis longus",
+   "② Flexor carpi radialis",
+   "③ Flexor pollicis longus",
+   "④ Abductor pollicis longus",
+   "⑤ Extensor carpi radialis longus"
+  ],
+  "answer": [
+   "정답) 1",
+   "풀이) 엄지손가락의 extension이 되는지를 확인하는 검사로 Extensor pollicis longus 손상 시 이상이 생깁니다"
+  ],
+  "images_q": [
+   "img/ps/p0505_1.png"
+  ],
+  "images_a": []
+ }
+]

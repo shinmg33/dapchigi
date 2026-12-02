@@ -1,0 +1,235 @@
+[
+ {
+  "no": 41,
+  "stem": "신증후군(nephrotic syndrome)과 신염증후군(nephritic syndrome)에 해당하는 질환을 각각 2 개 이상씩 쓰시오.(약자 허용 안됨) / (1) 신증후군 / (2) 신염증후군 / 올해(2023) 문아림 교수님의 강의록 기준으로 분류할 경우 다음과 같습니다. / Nephrotic syndrome / Minimal change disease(MCD) / Focal segmental glomerulosclerosis(FSGS) / Membranous nephropathy(MN) → 문아림 교수님께서 Membranous nephropathy에서는 염증이나 증식 소견이 없기 때문에 Membranous glomerulonephritis(MGN) 보다는 Membranous nephropathy의 용어가 더 적절하다고 하셨습니다. / Lupus nephritis / Asymptomatic or Gross hematuria / IgA nephropathy / Thin basement membrane disease(TBMD) / Alport’s disease / Nephritic syndrome and/or RPGN / Acute post-infectious glomerulonephritis(APIGN) (=Post-streptococcal glomerulonephritis, PSGN) / Membranoproliferative glomerulonephritis(MPGN) / Crescentic glomerulonephritis / Lupus nephritis / Acute tubulointerstitial nephritis(ATIN) / 아래 분류는 기존 복원에 달려 있는 분류입니다. / (1) 신증후군 / - Minimal Change Dz. (MCD) / - Focal Segmental Glomerulosclerosis (FSGS) / - Membranous Glomerulonephritis (MGN) / - Membranoproliferative Glomerulonephritis (MPGN) / (2) 신염증후군 / - Post-streptococcal Glomerulonephritis (PSGN) / - IgA nephropathy / - Goodpasture syndrome / - ANCA small-vessel vasculitis / - immune complex GN (Lupus nephritis, HS purpura) / Pap smear / Kilocyte ; cell nucleus 커져있고, 중앙에서 멀어져있는 모양. / LSIL vs HSIL / LSIL | HSIL / Self limited, lower rate of progression | Potential to progress or invasion / Flat or exophytic | Flat / Productive viral particles | Lower amount of virus / Diploid, polyploid | Aneuploid / Koilocytosis, no basal atypia | Proligerating basal type-atypical cell, koilo +/- / Any type of HPV, 85% HR | >90% HR HPV / Biomarker : p16, Ki-67, ProEx C, HPV L1, HPV 16/18 mRNA, Telomerase/TERC, HPV genotyping / Endometroisis ; 병변 갈색, chocolate cyst라고 불리기도함. 심한 월경통, 성교통, 골반통 있음. 30-40%는 불임 호소 / Adenomyosis ; endometrial tissue가 uterine wall 안으로 파고든 것. 불규칙 과다 월경, 월경통, 골반통 / Endometrial cancer ; / Type 1 – PTEN, MLH1, KRAS 등, fungating mass / Type 2 – TP53, aneuploidy 등 / Ovarian cyst / Serous tumor ; Low grade는 serous borderline tumor에서 발전한 형태로 KRAS, BRAF, ERBB2 oncogene, wild type TP53 관련, high grade는 serous tubal intraepithelial carcinoma(STIC)관련, TP53 mutation, BRCA1,2 관련한것도 이것. / Serous cystadenoma/cystadenofibroma : smooth glistening cyst wall with no epithelial thickening or with small papillary projection / cysts lined by columnar epithelium which has abundant cilia, microscopic papillae / serous borderline tumor ; increase number of papillary projection / increased complexity of the stromal papillae, stratification of the epithelium, mild nuclear atypia / serous carcinoma ; larger areas of solid or papillary tumor mass, tumor irregularity, fixation or nodularity of capsule / more complex growth patterns and widespread infiltration or frank effacement of the underlying stroma, marked nuclear arypia, including pleomorphism, atypical mitotic figures, and multinucleation, concentric calcification(psammoma bodies) / mucinous tumor ; KRAS 관련. Multiloculated tumors filled with sticky gelatinous fluid rich in glycoproteins / Stromal invasion 있어야 carcinoma로 봄. A lining of tall, columnar epithelial cells with apical mucin / Endometrial ovarian tumor ; solid and cystic areas of growth, bilateral 40% / endometrial origin / Tumors of myometrium (현미경적 / 육안적 소견) / Leiomyoma ; well-differentiated, regular, spindle-shaped smooth muscle cells associated with hyalinization / submucosal, intramural, subserosal location that display a fir white appearance on sectinging / Leiomyosarcoma ; irregular in size and have hyperchromatic nuclei, numerous mitotic figures / a large hemorrhagic tumor mass / *15: 복원 없음 / 3학년 병리학 23-05 / 5. ICD-0에 따른 serous borderline tumor의 histology grade는? / ① 0 / ② 1",
+  "choices": [
+   "Acute nephritis syndromes",
+   "RPGN (Rapidly Progressive GN)",
+   "2",
+   "3"
+  ],
+  "answer": [
+   2
+  ],
+  "images": [
+   "img/path/p0041_1.jpeg"
+  ]
+ },
+ {
+  "no": 42,
+  "stem": "부인과 세포검진(pap smear)에서 specimen adequacy를 평가하는데 어떤 경우에 unsatisfactory for evaluation로 평가되는지 예를 들어 보시오 / - Scant cellularity: <8000-12000 well-visualized squamous cell / - Obscuring factors: >75% of cells unable or otherwise unable to be processed by laboratory / 3학년 병리학 14-02 / 자궁경부세포검사에서 Low grade squamous intraepithelial lesion(LSIL)과 High grade squamous intraepithelial lesion(HSIL)을 구별해 주는 것이 중요합니다. 그 이유에 대해 간단하게 기술하시오. / - LSIL: productive HPV infection과 관련 있음. 직접 invasive carcinoma로 진행하지 않고 대개 알아서 사라짐. 아주 일부만 HSIL로 이행함. 그렇기 때문에 전암성 병변에서와 같은 치료를 시행하지 않고, HPV 양성인 경우 질확대경 실시, HPV 음성인 경우 1년 뒤 재검. / - HSIL: HPV에 의한 progressive deregulation of the cell cycle이 나타나서 세포증식이 증가하고, 상피의 성숙은 감소하거나 멈춤. LSIL에 비해 viral replication은 적음. Derangement of the cell cycle이 비가역적으로 진행할 수 있고 이는 완전히 악성으로 변할 수 있다. / → high risk for progression to carcinoma로 여겨져서 excisional treatment, ablative treatment 등의 치료가 필요하다. / 3학년 병리학 14-03 / 다음 두 가지 질환을 감별 진단하는 기준에 대하여 기술하시오. / (Leiomyoma vs Leiomyosarcoma) / - nuclear atypia / - mitotic index: 10/10HPF 이상 / - others: tumor necrosis, vascular invasion, infiltrative growth / 3학년 병리학(부천) 23-08 / Leiomyoma와 Leiomyosarcoma를 구분하는 데 가장 적합하지 않은 것은?",
+  "choices": [
+   "Cellularity",
+   "Necrosis",
+   "Atypia",
+   "Mitotic index"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 43,
+  "stem": "Ovary endometriosis 가 있을 때 동반 가능성이 높은 암을 고르시오. (범위 여성생식) / 해설 / Ovarian endometriosis에서 발생할 수 있는 대표 암종은 2가지입니다. / 1) Clear cell carcinoma, 2) Endometrioid carcinoma / 자궁내막증은 에스트로겐 의존성 만성 염증 질환으로, 반복적인 출혈과 철(Fe) 축적로 인한 산화적 스트레스(oxidative stress)가 핵심 기전 역할을 합니다. 산화 스트레스는 DNA 손상 및 돌연변이 위험을 높여 악성 변이를 유도합니다. / 특히 자궁내막증 내 생성된 자유 철과 활성산소(ROS)는 ARID1A, PIK3CA 같은 종양 억제 유전자의 돌연변이를 증가시키고, 염증 반응 및 유전자 경로 변이를 통한 종양 발생을 촉진합니다. / ARID1A 유전자 돌연변이는 Clear cell carcinoma(투명세포암)에서 매우 흔하며 분자생물학적으로 자궁내막증과 Clear cell carcinoma가 밀접한 연관을 갖는 근거가 됩니다. 따라서 답은 ④ Clear cell carcinoma",
+  "choices": [
+   "High grade serous carcinoma",
+   "Low grade serous carcinoma",
+   "Mucinous carcinoma",
+   "Clear cell carcinoma"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 44,
+  "stem": "Type 2 endometrioid cancer의 pathogenesis에 중요한 유전자는?",
+  "choices": [
+   "PTEN",
+   "TP53",
+   "PIK3CA",
+   "ARID1A"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 45,
+  "stem": "난소종양에서 epithelial tumor가 가장 흔하게 발생합니다. Serous tumor, mucinous tumor, endometrioid tumor 등이 있으며 이들 각 종양은 benign, borderline, malignant로 분류합니다. 각 종양이 보이는 양성과 악성의 일반적인 육안소견에 대하여 간단하게 기술하시오. / - benign : smooth glistening cyst wall with no epithelial thickening or with small papillary projections / - malignant : Larger areas of solid or papillary tumor mass, tumor irregularity, fixation or nodularity of the capsule / - benign : smooth surface with multiple cystic spaces, variable amounts of solid areas (구글링) / mucinous contents를 가지고 있다는 것 외엔 serous tumor와 구분하기 힘듦. (로빈스) / - malignant : 원발성 종양은 대개 일측성이며, > 10 cm, smooth capsule, 낭성&고형 성분이 난소에 골고루 존재함. discrete nodularity 없음. (구글링) / serosa penetration and solid areas of growth (로빈스) / - benign(=endometrioid adenofibroma): fibrous 성분으로 차있어서 firm. 그 사이사이에 cystic area가 존재해서 단면이 honeycomb appearance를 보임. (구글링) / - malignant : Cystic, solid, hemorrhagic / Papillary formations are absent or inconspicuous / 5% bilateral / Mean 11 cm, range 3-22 cm / 3학년 병리학 14-05 / 자궁 경부 조직검사에서 H&E 염색 슬라이드에서 정확한 진단이 어려울 때 면역조직화학염색 등의 ancillary test를 하게 됩니다. Cervical intraepithelial lesion이 의심될 때 도움이 되는 면역조직화학염색 두 가지를 쓰시오. / p16, Ki-67 / 3학년 병리학 19-08 / 어떤 여성 몇년째 임신이 되지않아 내원. 월경통이 평소에 심했고 복강경상 자궁과 기타 부속기에 출혈이 관찰 (객). / 보기) endometrioid cyst 뭐 그런거 / 문제가 뭐였을까요… / 전혀 감이 안 오네요. / 3학년 병리학 19-09 / 여성이 질염으로 왔나 뭐 증상있어서 검사를했나 쨌든 질쪽 검사에서 슬라이드 보여주면서 원인은? (객) / (슬라이드 파랑색에 핵이 두갠가 세갠가) / 1) CMV / 2) EBV / 3) HPV",
+  "choices": [],
+  "answer": [],
+  "answerText": "해설: 파랑색 핵이 두 갠가 세 갠가 라면 EBV 밖에 없어보이네요. / 답: 2) 3) / 18) 기출문제 흐름상 갑자기 EBV 관련은 아닐 ",
+  "images": [
+   "img/path/p0045_1.jpg",
+   "img/path/p0045_2.jpg"
+  ]
+ },
+ {
+  "no": 46,
+  "stem": "★다음은 invasive breast carcinoma의 면역조직화학염색 결과이다. 이 결과에 따른 breast carcinoma의 아형(subtype)은? / ER: Negative            PR: Negative             HER2: Negative / CK5/6: Positive          EGFR: Positive            Ki67: Positive(>30%)",
+  "choices": [],
+  "answer": [],
+  "answerText": "해설:"
+ },
+ {
+  "no": 47,
+  "stem": "다음은 breast에 대한 조직학적 설명이다. 빈칸을 채워 넣으시오. (약자 금지, full term으로 쓸 것) / Breast에서 duct의 말단부는 소엽(lobule)과 함께 유방의 실질적인 기능적 단위(functional unit)인 / 을 이루며 대부분의 병리가 이곳에서 발생한다. 유관과 소엽은 두 종류의 세포로 구성되는데, 내강(lumen)에 연해 있는 epithelial cell과 이를 둘러싼                        이다.",
+  "choices": [],
+  "answer": [],
+  "answerText": "terminal duct lobular unit/myoepithelial cell"
+ },
+ {
+  "no": 48,
+  "stem": "다음은 breast에 대한 조직학적 설명이다. 틀린 것은?",
+  "choices": [],
+  "answer": [],
+  "answerText": "해설: Breast duct를 이루는 세포는 luminal cell과 myoepithelial cell이다."
+ },
+ {
+  "no": 49,
+  "stem": "다음 중 정상 유방 조직에 대한 설명으로 틀린 것은?",
+  "choices": [],
+  "answer": [],
+  "answerText": "해설:"
+ },
+ {
+  "no": 50,
+  "stem": "다음 중 breast cancer에 대한 설명으로 옳은 것은?",
+  "choices": [],
+  "answer": [],
+  "answerText": "해설: 아래 문제와 함께 참고"
+ },
+ {
+  "no": 51,
+  "stem": "다음 보기 중 유방암의 조직학적 등급을 선정하는 요소인 것을 모두 고르시오 / 가. 내강을 가진 세관 (tubule) 및 샘 (gland) 형성 정도 / 나. 침윤성 암의 크기 / 다. 유사분열(mitosis)의 수 / 라. 혈관 및 림프혈관의 침범 여부",
+  "choices": [],
+  "answer": [],
+  "answerText": "해설:"
+ },
+ {
+  "no": 52,
+  "stem": "다음은 invasive breast carcinoma의 면역조직화학염색에 대한 설명이다. 옳은 것은?",
+  "choices": [],
+  "answer": [],
+  "answerText": "해설:"
+ },
+ {
+  "no": 53,
+  "stem": "PTC(Papillary thyroid carcinoma)에 대한 것으로 옳은 것은?",
+  "choices": [],
+  "answer": [],
+  "answerText": "해설: PTC는 전체 갑상선 암의 70~80% 를 차지할 정도로 흔하고 10년 생존률 90% 이상으로 예후가 양호한 종양이라고 합니다."
+ },
+ {
+  "no": 54,
+  "stem": "다음은 thyroid의 papillary carcinoma에 대한 설명이다. 옳은 것은?",
+  "choices": [
+   "약 80%의 papillary carcinoma에서 p53 돌연변이가 발견된다.",
+   "종양을 둘러싼 capsule의 존재 유무 및 capsule의 침범 여부로 진단할 수 있다.",
+   "세침흡인검사의 경우 BRAF 돌연변이 검사를 통하여 진단에 도움을 받을 수 있다.",
+   "다핵거대세포가 관찰되는 것이 특징이다."
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 55,
+  "stem": "갑상선세침흡인 세포검사에서 관찰되는 papillary carcinoma의 특징적인 세포학적 소견에 대하여 기술하시오. / 3학년 병리학 14-06 / 이 유전자는 염색체 7번에 위치하며, 갑상선 유두암(thyroid papillary carcinoma)의 30-80%에서 이 유전자의 돌연변이가 발견되는 것으로 알려져 있다. 갑상선 결절의 세침흡인 검체에서 이 유전자의 돌연변이 검사를 통하여 악성 유두암종을 감별하는데 도움을 받을 수 있다. 이 유전자는 무엇인가?",
+  "choices": [],
+  "answer": [],
+  "answerText": "BRAF"
+ },
+ {
+  "no": 56,
+  "stem": "malignant lymphoma와 acute leukemia를 비교하여 설명하시오 / 간단하게 설명하면 급성 백혈병은 골수의 hematopoietic cell 에 문제가 생긴 것(immature myeloid/lymphoid precursor 의 골수 내 이상 증식) 악성 림프종은 B림프구, T림프구, NK 세포 등에서 기원하는 악성 세포가 lymph node, tonsil, spleen 등을 침범한 것입니다. / WHO 분류에서도 Leukemia/Lymphoma 로 병용표기 된 것이 있는데 침범하는 장기에 따른 구분이 맞는 것 같습니다. / 정확한 차이를 아시는 분은 제보 부탁드립니다. / 3학년 병리학 19-21 / 악성림프종을 진단하는데 4가지 방법이 있다. 그중 하나는 유전자배열검사인데 그에 속한 검사 종류를 쓰시오. 또한 나머지 세가지 방법도 쓰시오 / 유전자 배열 검사: PCR, FISH, karyotype, NGS / 나머지 3가지 방법: Flow cytometry, Immunohistochemistry, excisional biopsy / NCCN 가이드라인 참고했습니다. 이상한 내용 붙여넣은 것일 수 있으니 좀 아니다 싶으면 알려주세요. / 3학년 병리학 19-11 / MSI(microsatellite instability)를 그래프 비스무리한걸로 확인하게 해주고, 그거 관련 문제 (대장암 파트. 교수님 티칭 때 말씀하셨어서 슬라이드에 있을 것 같음)",
+  "choices": [],
+  "answer": [],
+  "answerText": "해설: 대장암파트, MSI 관련이면 HNPCC 를 말하는 것 같습니다."
+ },
+ {
+  "no": 57,
+  "stem": "Lynch syndrome 관련된 유전자 변이를 고르시오.",
+  "choices": [
+   "EGFR",
+   "미복원",
+   "미복원",
+   "MSI",
+   "미복원"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 58,
+  "stem": "크론병과 UC의 구별점 2가지 이상 (주) / 위 표에서 microscopic feature 적당한 것을 2개 골라 쓰면 답입니다. / 예시) UC 에 비해 CD 는 marked lymphoid reaction 을 보이고(UC 는 Neutrophilic 이라고 하네요) / UC에 비해 CD 는 장벽의 전층을 침범하고 Fibrosis, serositis가 잘 발생하고 / CD 는 non-caseating granuloma 를 형성한다고 합니다. / 또 CD의 Ulcer 는 deep, linear 하게 생기는 경향이 있습니다. / *현미경적 특징은 아닌 것 같은데 pseudopolyp은 UC 의 superficial 한 ulcer 의 중간에서 regenerating island of mucosa 가 마치 polyp 처럼 보여서 pseudopolyp이라고 부른다고 합니다. / 3학년 병리과학 19-10 / GIST에 대한 것으로 옳은 것은?",
+  "choices": [],
+  "answer": [],
+  "answerText": "해설:",
+  "images": [
+   "img/path/p0058_1.png"
+  ]
+ },
+ {
+  "no": 59,
+  "stem": "GIST의 risk를 구분하는 데 있어 중요한 기준 2가지는? / size, mitotic rate / 3학년 병리학 15-01 / 65세 남자가 heartburn 증상을 주소로 내원하여 내시경 검사를 시행하였다. Z-line 2 cm 상방에 erythematous mucosa가 관찰되어 조직검사를 시행하였다. 위의 사진은 환자의 조직 소견이다. (사진-복원X) / A. Squamous cell carcinoma / B Laceration (Mallory-Weiss syndrome) / C. Achalasia / D. Diverticular formation / E. Adenocarcinoma / 1) Barrett esophagus / 2) Esophageal mucosa의 intestinal metaplasia / 3) E",
+  "choices": [],
+  "answer": [],
+  "answerText": "해설: [바렛식도]"
+ },
+ {
+  "no": 60,
+  "stem": "Total colectomy를 시행 받은 26세 남자이다. 다음 중 어떤 gene의 mutation이 있을 확률이 가장 높은가? (사진-복원X) / A. KRAS / B. MLH1 / C. APC / D. p53 / E. NOD2",
+  "choices": [],
+  "answer": [],
+  "answerText": "해설:"
+ },
+ {
+  "no": 61,
+  "stem": "간에서 발생하는 악성 종양 3가지 (주) / HCC, Metastatic cancer, Hepatic angiosarcoma, cholangiocarcinoma / 3학년 병리학 15-03 / DM, dyslipidemia로 진단 받았으며, 음주력은 없는 환자가 간 조직검사를 시행하였다. (사진-복원X) / A. inflammation / B. cirrhosis / C. apoptosis / D. steatosis / E. cholestasis / 1) D / 2) H&E or Masson trichrome stain ??? / 3) ?",
+  "choices": [],
+  "answer": [],
+  "answerText": "해설: DM, Dyslipidemia (+/+), 음주력 (-)"
+ },
+ {
+  "no": 62,
+  "stem": "Hepatocellular carcinoma는 특징적으로 영상 검사상 arterial phase에서 전형적으로 hyperenhance되는 소견을 보인다. 이러한 변화는 hepatocellular carcinoma의 angiogenesis alteration과 관련 있는데, 가장 특징적인 조직학적 소견을 간단히 기술하시오. / Increased unpaired arterioles (arterial flow↑, enhanced arterial phase) / Decreased portal vein (portal flow↓, portal washout) / 3학년 병리학 15-06 / 간염이나 간경변의 과거력이 없는 젊은 가임기 여성에서 생길 수 있는 간종양 및 간종양성 병변을 2가지 적으시오. / Hepatic hemangioma (간 양성종양 중 m/c) / Hepatic adenoma (특히 경구피임약 먹는 여성) / Focual nodular hyperplasia (이것도 여성에서 많이 생기는 양성종양) / 3학년 병리학 15-04 / 다음 중 WHO grade 3에 해당하는 뇌종양을 고르시오.",
+  "choices": [],
+  "answer": [],
+  "answerText": "해설:"
+ },
+ {
+  "no": 63,
+  "stem": "다음 전립샘 샘암(prostatic adenocarcinoma)에서 보이는 특징으로 틀린 것을 고르시오.",
+  "choices": [],
+  "answer": [],
+  "answerText": "해설:"
+ },
+ {
+  "no": 64,
+  "stem": "병리의사의 역할로 맞는 것은? / ㄱ. 생검 결과 악성인지 양성인지 결정한다. / ㄴ. 예후에 영향을 끼치는 모든 조직학적 소견에 대해 설명한다. / ㄷ. 최종 병기를 결정한다. / ㄹ. 맞춤 치료",
+  "choices": [],
+  "answer": [],
+  "answerText": "해설) ㄱ, ㄴ"
+ },
+ {
+  "no": 65,
+  "stem": "다음 중 추후 치료 방침 결정에 가장 영향이 적은 것은?",
+  "choices": [],
+  "answer": [],
+  "answerText": "해설:"
+ },
+ {
+  "no": 66,
+  "stem": "Patterns of tissue necrosis에 대하여 기술하시오. / 조직의 형태는 비교적 잘 유지됩니다. / 이 때 세균에 의해 가스 형성이 동반된 경우 gas gangrene 라고 부른다고 하네요. / 2020년도 병리학 기말고사 대체 레포트 / 2020 임상실습문제 (고은석) / 폐의 제자리 선암종(Pulmonary adenocarcinoma in situ)의 조직학적 진단 기준을 기술하시오. / 1) Tumor 크기 3cm 이하 / 2) solitary tumor / 3) pure lepidic growth / 4) No stromal, vascular, or pleural invasion / 5) No histologic patterns of invasive adenocarcinoma / 6) No spread through air spaces / 2020 임상실습문제 (김희경) / 1. 분자적 진단 방법이 적용되는 예 들을 나열하고 설명하시오. (6가지) / 1) Diagnosis of malignant neoplasm: T&B cell tumor(monoclonal) vs. reactive lymphoid proliferation(polyclonal), detection of translocation(leukemia, lymphoma) / 2) Prognosis of malignant neoplasm: neuroblastoma – NMYC gene amplification & 1p deletion / 3) Detection of minimal residual disease: after treatment of leukemia/lymphoma / 4) Diagnosis of hereditary predisposition to cancer: BRCA1,2, RET proto-oncogene / 5) Guiding therapy with oncoprotein-directed drugs: PML-RARA fusion gene-APL, BCR-ABL fusion gene-CML, ALL / 6) Identifying mechanism of drug resistance: liquid biopsy / 2. 종양의 molecular profile을 보기 위한 DNA microarray 법을 그림을 통해 설명하시오. / *DNA칩: 글라스에 유전자를 암호화하는 cDNA나 올리고 Oligo-DNA를 질서정연하게 배열한 것. cDNA는 mRNA를 역전사효소로 DNA로 바꾼 DNA고, oligo DNA는 화학적으로 합성한 짧은 길이의 DNA 조각. / 1) DNA칩 제작을 위해 cDNA 또는 oligo-DNA를 정교하게 배열 / 2) 정상세포(Reference RNA)와 암세포(Test RNA)로부터 각각 mRNA 추출 / 3) 역전사를 통해 cDNA로 바꿔주는 과정에서 특정 염기에 표지자를 부착 / ex) 정상세포는 녹색, 암세포는 붉은색 / 4) 미리 제작해둔 DNA칩에 cDNA를 흩뿌려서 hybridization시킴. / (각각의 cDNA는 각자 자신의 상보적인 서열과 결합) / 5) 이후 발현되는 색깔을 관찰하면 녹색, 적색, 노란색(녹색+적색)으로 나타남. 녹색은 정상세포에서만 발현되는 유전자, 적색은 암세포에서만, 노란색은 정상세포와 암세포 둘 다에서 발현되는 유전자 / 염기서열을 알고 있는 DNA 분자(probe)를 유리 슬라이드와 같은 고체 표면에 부착하여 배열한 것으로, 형광 표지된 표적 DNA 검체와 보합을 이룰 때 나타내는 형광 강도를 측정하여 수치화한 데이터를 얻는 데 사용한다. / 한 개의 칩에 수만개의 DNA 탐침을 넣어서 많은 양의 정보를 얻을 수 있으므로, 방대한 염기서열 정보를 기반으로 유전자의 기능과 구조를 유전체 수준에서 규명하기 위한 연구에 필수적이다. / 2020 임상실습문제 (진수지) / 1. Thyroid의 papillary carcinoma의 molecular pathogenesis에 대하여 간단히 기술하시오. / (Robbins 9th chapter 24, p.1094-1095 참조하여 자유롭게 요약) / 번역이 매끄럽지 않고 잘못 해석한 부분도 있을 수 있으니 밑에 추가한 로빈스 원문을 보는 것이 더 정확하고 이해가 잘 될 수도 있어요ㅠㅠ.. / Papilary carcinoma는 대부분 RET 또는 NTRKI receptor tyrosine kinase를 암호화하는 유전자, 또는 MAPK pathway의 serine/threonine kinase BRAF의 gain of function 돌연변이를 가진다. / - RET 유전자: 염색체 10q11 위치에 존재하며, 갑상선의 follicular cell에서는 정상적으로는 발현되지 않는 receptor tyrosine kinase를 암호화한다. Papillary cancer에서는 10번 염색체의 완간 역위나 10번과 17번 염색체 사이의 상호전좌로 인해 RET 유전자의 tyrosine kinase 영역이 갑상선 상피세포에서 구성적으로 발현되는 전사조절의 통제 하에 놓이게 된다. 이 새로운 fusion gene인 RET/PTC은 papillary thyroid cancer의 20%~40%에서 존재한다. 이처럼 RET과 융합하는 유전자는 15개가 넘지만 PTC1과 PTC2가 산발성 갑상선암에서 가장 자주 관찰된다. 비슷하게 1q21에 있는 NTRKI 유전자의 완간 역위나 전좌는 갑상선암의 5~10%에서 발견되며, 구성적으로 발현되는 NTRPI 단백질을 생성한다. / - BRAF는 MAP kinase pathway 중간의 신호전달 요소를 암호화한다. Ptc의 1/3에서 1/2은 BRAF의 gain of function 돌연변이를 가지며, 주로 600번 코돈의 발린에서 글루탐산으로의 변이다(BRAFV600E). 갑상선암에서 BRAF 돌연변이는 원격 전이나 갑상선외 침윤 등 안좋은 예후인자와 연관되어 있다. 비슷한 BRAF 돌연변이가 악성 흑색종이나 털세포백혈병, 일부 대장암에서도 발견되며, 이런 여러가지 암들이 서로 비슷한 기전을 공유하고 있을 가능성을 시사한다. / RET 또는 NTRK1 유전자의 염색체 재배열과 BRAF 돌연변이는 MAP kinase 신호 전달 체계에 중복되게 영향을 미치기 때문에 일반적으로 상호 배타적인 사건이다. RET/PTC 재배열과 BRAF 점 돌연변이는 follicular adenoma나 carcinoma에서는 관찰되지 않는다. / 원문 / Papillary Carcinomas. Most papillary carcinomas have gain-of-function mutations involving the genes encoding the RET or NTRK1 receptor tyrosine kinases, or in the serine/threonine kinase BRAF, which you will recall lies in the MAPK pathway (Fig. 24-18). / • The RET gene is located on chromosome 10q11, and the receptor tyrosine kinase it encodes is normally not expressed in thyroid follicular cells. In papillary cancers, either a paracentric inversion of chromosome 10 or a reciprocal translocation between chromosomes 10 and 17 places the tyrosine kinase domain of RET under the transcriptional control of genes that are constitutively expressed in the thyroid epithelium. The novel fusion genes that are so formed are known as RET/PTC (RET/papillary thyroid carcinoma) and are present in approximately 20% to 40% of papillary thyroid cancers. There are more than 15 fusion partners of RET, and two - designated as PTC1 and PTC2—are most commonly observed in sporadic papillary cancers. The frequency of RET/PTC rearrangements is significantly higher in papillary cancers arising in the backdrop of radiation exposure. The RET/PTC rearrangements produce genes that encode fusion proteins with constitutive tyrosine kinase activity. Similarly, paracentric inversions or translocations of NTRK1 on chromosome 1q21 are present in 5% to 10% of papillary thyroid cancers. These genetic events also produce constitutively active NTRK1 fusion proteins. / • BRAF encodes an intermediate signaling component in the MAP kinase pathway. One third to one half of papillary thyroid carcinomas harbor a gain-of-function mutation in the BRAF gene, which is most commonly a / valine-to-glutamate change in codon 600 (BRAFV600E). The presence of BRAF mutations in papillary carcinomas correlates with adverse prognostic factors like metastatic disease and extrathyroidal extension. As discussed in other chapters, a similar BRAF mutation is found in some other cancers as well, including melanomas, and a subset of colon cancers, suggesting that diverse tumors may share a similar pathway to malignancy. / Because chromosomal rearrangements of the RET or NTRK1 genes and mutations of BRAF have redundant effects on MAP kinase signaling, it is not surprising that they are usually (but not always) mutually exclusive events. The histologic variants of papillary carcinoma demonstrate some unique characteristics vis-a-vis the / frequency or nature of BRAF mutation (see later). Of further interest, RET/PTC rearrangements and BRAF point mutations are not observed in follicular adenomas or carcinomas. / 2. Thyroid papillary carcinoma의 조직학적 특징에 대하여 기술하시오. / Papillary carcinoma는 단일 병변으로 존재할 수도 있고 multifocal하게 존재할 수도 있다. 일부는 경계가 명확하고 심지어 캡슐에 싸여 있을 수도 있지만, 다른 것들은 주변 실질을 침투하고 경계가 불명확할 수 있다. 종양은 섬유화나 석회화 영역을 포함할 수 있으며 종종 낭성이다. 절단면에서 가끔 papillary foci가 보여 진단에 도움이 된다. 아래는 papillary neoplasm의 현미경적 특징들이다. / - Papillary carcinoma는 단층 또는 다층의 cuboidal epithelium으로 덮인 섬유혈관 줄기를 가진 branching papillae를 가지고 있을 수 있다. 대부분 암종에서 papillae를 덮고 있는 상피는 잘 분화되고 균일하며 질서정연한 직육면체 세포로 구성되어 있지만, 반대로 세포와 핵 형태에서 상당한 변이를 보이는 상당히 anaplastic한 상피도 가능하다. Papillary carcinoma의 papillae는 hyperplasia에서와는 다르게 더 복잡한 형태이며 더 치밀한 섬유혈관 코어를 갖는다. / - Papillary carcinoma 세포의 핵은 세밀하게 분산된 염색질을 가지기 때문에 투명하거나 비어있는 것 같다고 하여 ground-glass 또는 Orphan Annie eye nuclei라고 불린다. 또한, 세포질의 함입에 의한 intranuclear inclusion(\"pseudo-inclusions\") 또는 intranuclear grooves의 형태를 취할 수 있다. 유두암의 진단은 papillae 구조가 없는 경우에도 이러한 핵의 특징을 기반으로 할 수 있다. / - psammoma body라고 하는 동심원의 형태로 석회화된 구조가 종종 존재하며, 일반적으로 papillae의 코어 내에 있다. 이러한 구조는 follicular/medullary carcinoma에서는 거의 발견되지 않으므로 세침 흡인 물질에 존재할 경우 병변이 유두암임을 나타내는 강력한 징후이다. / - 종양에 의한 림프관 침범이 종종 존재하지만 혈관의 침범은 특히 작은 병변에서 비교적 드물다. 인접한 경부 림프절로의 전이는 절반 정도에서 발생한다. / 이 밑으로는 papillary carcinoma의 전반적인 특징이 아닌 여러 histologic variants들과 각각의 특징에 관한 내용이 있었습니다. 이것까지 알아야 할까 싶지만.. 더 공부하실 분은 아래 원문의 줄 바꾸고 There are~ 부분부터 보시면 됩니다.. / Papillary carcinomas may be solitary or multifocal. Some tumors are well circumscribed and even encapsulated; others infiltrate the adjacent parenchyma and have ill-defined margins. The tumors may contain areas of fibrosis and calcification and are often cystic. The cut surface sometimes reveals papillary foci that point to the diagnosis. The microscopic hallmarks of papillary neoplasms include the following: / • Papillary carcinomas may contain branching papillae having a fibrovascular stalk covered by a single to multiple layers of cuboidal epithelial cells. In most neoplasms, the epithelium covering the papillae consists of well-differentiated, uniform, orderly cuboidal cells, but at the other extreme are those with fairly anaplastic epithelium showing considerable variation in cell and nuclear morphology. When present, the papillae of papillary carcinoma differ from those seen in areas of hyperplasia in being more complex and having dense fibrovascular cores. / • The nuclei of papillary carcinoma cells contain finely dispersed chromatin, which imparts an optically clear or / empty appearance, giving rise to the designation groundglass or Orphan Annie eye nuclei. In addition, invaginations of the cytoplasm may give the appearance of intranuclear inclusions (“pseudo-inclusions”) or intranuclear grooves. The diagnosis of papillary carcinoma can be made based on these nuclear features, even in the absence of papillary architecture. / • Concentrically calcified structures termed psammoma bodies are often present, usually within the cores of papillae. These structures are almost never found in follicular and medullary carcinomas, and so, when present in fine-needle aspiration material, they are a strong indication that the lesion is a papillary carcinoma. / • Foci of lymphatic invasion by tumor are often present, but involvement of blood vessels is relatively uncommon, particularly in smaller lesions. Metastases to adjacent cervical lymph nodes occur in up to half of cases. / There are over a dozen histologic variants of papillary carcinoma that can mimic other thyroid lesions or harbor distinct prognostic implications; most are beyond the scope of this book. The most common variant, and the one most liable to misdiagnosis, is the follicular variant, which has the characteristic nuclear features of papillary carcinoma and an almost totally follicular architecture. Follicular variant papillary carcinomas can be either encapsulated or poorly circumscribed and infiltrative. The encapsulated follicular variant of papillary carcinoma has a generally favorable prognosis, while the poorly circumscribed and infiltrative lesions need to be treated more aggressively. The genetic alterations in the follicular variant, especially the encapsulated tumors, demonstrate several distinctions from conventional papillary carcinomas, including a lower frequency of RET/PTC rearrangements, a lower frequency and different spectrum of BRAF mutations, and a significantly higher frequency of RAS mutations. When considered in conjunction with their higher propensity for angioinvasion and lower incidence of lymph node metastases, it has become evident that at least a subset of the encapsulated follicular variant display biological features that are more comparable to minimally invasive follicular carcinomas (see later) than conventional papillary carcinomas. / The tall-cell variant has tall columnar cells with intensely eosinophilic cytoplasm lining the papillary structures. These tumors tend to occur in older individuals and have higher frequencies of vascular invasion, extrathyroidal extension, and cervical and distant metastases than conventional papillary thyroid carcinoma. Tall-cell variant papillary carcinomas harbor BRAF mutations in most (55% to 100%) cases, and often have RET/PTC translocations as well. The occurrence of these two aberrations together may synergistically enhance MAPK signaling, contributing to the aggressive behavior of this variant. / An unusual diffuse sclerosing variant of papillary carcinoma occurs in younger individuals, including children. The tumor has a prominent papillary growth pattern intermixed with solid areas containing nests of squamous metaplasia. As the name suggests, there is extensive, diffuse fibrosis throughout the thyroid gland, often associated with a prominent lymphocytic infiltrate, simulating Hashimoto thyroiditis. Lymph node metastases are present in almost all cases. The diffuse sclerosing variant carcinomas lack BRAF mutations, but RET/PTC translocations are found in approximately half the cases. / Finally, the papillary microcarcinoma is defined as an otherwise conventional papillary carcinoma less than 1 cm in size. These lesions most commonly come to attention as an incidental finding in patients undergoing surgery, and may be precursors of typical papillary carcinomas.",
+  "choices": [],
+  "answer": [],
+  "answerText": "원문 참조",
+  "images": [
+   "img/path/p0066_1.png",
+   "img/path/p0066_2.png"
+  ]
+ }
+]

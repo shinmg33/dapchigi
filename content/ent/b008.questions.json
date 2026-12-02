@@ -1,0 +1,72 @@
+[
+ {
+  "no": 321,
+  "stem": "치성 심경부감염 (odontogenic deep neck infection)의 치료 중 항생제의 선택에 관한 설명으로 옳은 것은?",
+  "choices": [
+   "배농이 제대로 될 경우 항생제 치료는 필요 없다.",
+   "포도상구균(Staphylococcus)에 효과가 있는 것을 일차적으로 선택해야 한다.",
+   "혐기성균에 대한 광범위 항생제는 대부분의 경우 필요하지 않다.",
+   "치원성 감염이 의심되면 경험에 근거한 광범위 항생제를 일단 투여한다.",
+   "혐기성균에 대한 항생제를 선택하는 경우 연쇄구균(Streptococcus)에 유용한 항생제의 선택은 필요하지 않다."
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 322,
+  "stem": "다음 중 연관이통(referred otalgia)과 관련된 신경으로 맞는 것은?",
+  "choices": [
+   "부신경(Accessory nerve)",
+   "청신경(Cochlear nerve)",
+   "전정신경(Vestibular nerve)",
+   "설인신경(Glossopharyngeal nerve)",
+   "설하신경(Hypoglossal nerve)"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 323,
+  "stem": "연관이통(referred otalgia or secondary otalgia)의 원인으로 볼 수 없는 것은?",
+  "choices": [
+   "Temporomandibular joint arthritis",
+   "Tonsillitis",
+   "Dental caries",
+   "Barotrauma",
+   "Sinusitis"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 324,
+  "stem": "안와 골절의 수술 적응증 중 응급으로 수술해야 하는 경우는?",
+  "choices": [
+   "외안근의 감금 (EOM incarceration)으로 안구 운동 제한이 있는 경우",
+   "복시가 발생한 경우",
+   "안구 함몰을 동반하는 광범위한 골절이 있는 경우",
+   "안구돌출이 있는 경우",
+   "'Blow-in' 안와 골절의 경우"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 325,
+  "stem": "다음 중 Blow-out Fracture의 수술 후 가장 흔하게 발생하는 합병증은?",
+  "choices": [
+   "Diplopia",
+   "Retrobulbar hemorrhage",
+   "Optic nerve entrapment",
+   "Superior orbital fissure syndrome",
+   "Enophthalmos"
+  ],
+  "answer": [
+   1
+  ]
+ }
+]

@@ -1,0 +1,875 @@
+[
+ {
+  "no": 41,
+  "section": "쇼크",
+  "tag": "2학년 응급의학과 21-46",
+  "question": [
+   "중증 외상 환자로 출혈성 쇼크가 있는 환자에서 적절한 수액 처치로 관류를 유지하는 것은 초기 처치에서 중요하다. 근본적인 수술 또는 시술 전 초기 수액 및 수혈 치료를 시행할 때 적절한 타겟 혈압은?(뇌출혈 및 심현관계 이상 없음)",
+   "SBP 70~80",
+   "SBP 80~90",
+   "SBP 90~100",
+   "SBP 100~110",
+   "SBP 110~120"
+  ],
+  "answer": [
+   "답: 2번",
+   "해설:",
+   "SBP가 70정도로 낮거나 의식 저하가 있다면 SBP 목표를 외상 시 80~90, 두부손상 또는 심혈관계 질환시에는 90~95까지만 목표로 합니다. 혈압이 높으면 환자의 출혈 또는 쇼크의 원인이 제대로 조절되지 않는 상태에서 지혈이 되기 전까지 출혈 조장이 가능하기 때문입니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 42,
+  "section": "쇼크",
+  "tag": "2학년 응급의학과 21-53",
+  "question": [
+   "80세 여자 환자가 폐렴으로 인한 패혈증성 쇼크로 수액처치와 항생제를 사용하여 치료하고 있다. 다음 중 환자가 효과적인 치료가 되고 있음을 설명하는 지표는?",
+   "중심 정맥 산소포화도가 70%에서 50%로 감소하였다.",
+   "Lactate가 5mmol/L에서 2mmol/L로 감소하였다.",
+   "MAP이 90에서 65으로 감소하였다.",
+   "시간당 소변량이 100에서 10으로 감소하였다.",
+   "Capillary refill time이 2초에서 3초로 증가하였다."
+  ],
+  "answer": [
+   "답: 2번",
+   "해설:",
+   "Lactate는 무산소 대사활동이 많아져서 상승합니다 .1.6~2.5까지 상승하기도 합니다. 0.5에서 1.0이 정상수치입니다. Capillary refill time은 lactate를 반영한다고도 합니다. 2초 안에 정상으로 돌아와야 정상입니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 43,
+  "section": "쇼크",
+  "tag": "2학년 응급의학과 21-55",
+  "question": [
+   "70kg 남자가 추락 후 복통으로 왔다. 복부 초음파에서 복강내 출혈이 확인되었다. 혈압 80/60. 맥박 130 호흡수 20이다. 예상 출혈량은?",
+   "200ml",
+   "500ml",
+   "1000ml",
+   "1500ml",
+   "2500ml"
+  ],
+  "answer": [
+   "답: 4번",
+   "해설:",
+   "혈압이 저하되었으므로 70kg*60%*40%=1500ml가 가장 적절합니다."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0043_1.png"
+  ]
+ },
+ {
+  "no": 44,
+  "section": "쇼크",
+  "tag": "2학년 응급의학과 21-64",
+  "question": [
+   "70세 남자 환자가 요로감염으로 인한 패혈증으로 응급실로 전원되었다. 다음 중 패혈증성 쇼크를 진단할 수 있는 근거는?",
+   "체온이 36도 이하이거나 38도 이상이면서 분당 심박동수가 100회 이상인 경우",
+   "승압제를 사용하여야 평균동맥압이 65mmHg가 유지되고 분당 호흡수가 20회 이상인 경우",
+   "체온이 36도 이하거나 38도 이상하면서 GCS이 13점 이하인 경우",
+   "승압제를 사용하여야 평균동맥압이 65mmHg가 유지되고 초기 lactate가 2mmol/L 이상인 경우",
+   "체온이 36도 이하이거나 38도 이상이면서 초기 lactate가 2mmol/L 이상인 경우"
+  ],
+  "answer": [
+   "답: 4번",
+   "해설:",
+   "지속적인 저혈압이 있어 승압제를 통해 MAP를 65mmHg 이상을 유지하는 것이 필요할 때",
+   "Lactate level > 2mmol/L이 적절한 수액공급에도 지속될 때",
+   "두 가지 경우 septic shock으로 진단합니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 45,
+  "section": "쇼크",
+  "tag": "3학년 외과학 본시 23-02-19",
+  "question": [
+   "septic shock에서 초기치료(3시간 이내)로 적절하지 않은 것은?",
+   "① blood culture",
+   "② lactic acid 측정",
+   "③ 예방적 항생제",
+   "④ 수액 kg 당 30cc 투여",
+   "⑤ dobutamine 투여"
+  ],
+  "answer": [
+   "정답: 5",
+   "해설:",
+   "Septic shock 치료: 수액소생술(Normal saline/Balanced crystalloid), 경험적 항생제, 항생제 투여전 Blood curture, Lactate 검사, 승압제 사용 등"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 46,
+  "section": "수혈 부작용",
+  "tag": "3학년 외과학 본시 15-1-4",
+  "question": [
+   "24세 남자가 무단횡단하다 교통사고로 응급실로 왔다. 환자는 간열상에 의한 혈복강으로 응급수술을 시작했고, 수술 전 출혈이 심해 1시간 동안 3단위의 농축 적혈구를 수혈 받았다. 수술 후 이 환자에게 발생할 수 있는 합병증 중 잘못 기술된 것을 고르시오.",
+   "① 응고장애",
+   "② 저체온증",
+   "③ 혈소판증가증",
+   "④ 저칼륨증",
+   "⑤ 산염기 평형 장애"
+  ],
+  "answer": [
+   "답: 3.",
+   "해설: The changes in the red blood cells that occur during storage include reduction of intracellular ADP and 2,3-diphosphoglycerate (2,3- DPG), which alters the oxygen dissociation curve of hemoglobin, resulting in a decrease in oxygen transport. Stored RBCs progressively becomes acidodic with elevated levels of lactate, potassium, and ammonia.(p.96) Massive blood transfusion is a well-known cause of thrombocytopenia. Bleeding following massive transfusion can occur due to hypothermia, dilutional coagulopathy, platelet dysfunction, fibrinolysis, or hypofibrinogenemia (p.104) – Schwartz’s principle of surgery 10th edition. 정리하면, 감소하는 것 : ADP, 2,3-DPG, PLT, 혈소판기능, 체온, 피브리노겐 / 증가하는 것 : lactate, potassium, ammonia",
+   "#17 대량 수혈의 합병증 : dilutional thrombocytopenia(coagulopathy), citrate toxicity(hypocalcemia), 산염기 평형 장애, 차가운 혈액 제제 대량 수혈로 인한 저체온증, hyperkalemia -2020 본2 마취통증의학 4. 수액 및 수혈요법",
+   "4번 저칼륨혈증은…아래 문제에 보기 1번이 틀린 것으로 봐서 저칼슘혈증을 잘못 표기한 것이 아닐까..생각해봤는데..정확히 아시는 분은 연락 부탁드려요 ㅠㅠ"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 47,
+  "section": "수혈 부작용",
+  "tag": "3학년 외과학 19-2-02",
+  "question": [
+   "43세 남자환자가 기중기에 깔려 수상 후 응급실에 내원하였다. 검사에서 골반 뼈의 골절로 인한 후복강의 다량의 출혈이 발생하여 총 12unit의 적혈구를 수혈을 진행하면서 색전술을 시행 후 중환자실로 입원하여 보존적 치료를 시행하였다. 환자에게 나타날 수 있는 올바른 소견은?",
+   "① 저칼륨혈증",
+   "② 고칼슘혈증",
+   "③ 혈소판 감소증",
+   "④ 2,3-DPG 증가",
+   "⑤ 헤모글로빈의 산소 친화도 감소"
+  ],
+  "answer": [
+   "답: 3.",
+   "해설: 2,3 DPG는 헤모글로빈의 산소 친화도를 감소시킴. 따라서 2,3 DPG의 감소는 헤모글로빈의 산소 친화도를 증가시킴"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 48,
+  "section": "수혈 부작용",
+  "tag": "3학년 외과학 본시 14-2-3",
+  "question": [
+   "24세 남자가 오토바이를 타고 가다가 교통사고가 발생하여 응급실로 왔다. 환자는 간열상에 의한 혈복증으로 응급수술을 시행 받았다. 수술",
+   "동안 환자는 15단위의 농축적혈구, 4단위의 신선냉동혈장의 수혈, 8L의 링거젖산용액을 투여받았다. 이 환자에서 생길 수 있는 변화로 가장",
+   "거리가 먼 것은?",
+   "① 폐부종",
+   "② 2,3-DPG 증가",
+   "③ 저체온증",
+   "④ 저칼륨혈증",
+   "⑤ 혈소판감소증"
+  ],
+  "answer": [
+   "답: 2, 4.",
+   "#17 PLT나 FFP, pRBC를 수혈받았을 때 TRALI(transfusion related acute lung injury)라는 부작용이 나타날 수 있고, 이 때 나타나는 증상 중 하나가 폐부종입니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 49,
+  "section": "수혈 부작용",
+  "tag": "4학년 외과학 18-01",
+  "question": [
+   "83세 여자 환자가 요양원에서 잦은 복통으로 장기간 금식을 한 후 탈수를 주소로 입원하였다 입원 당일부터 중심정맥관을 삽입 후 종 정맥영양을 시행하였다 3일 뒤 환자는 심한 부정맥이 발생하여 검사를 시행하였다 검사 결과로 옳은 것은?",
+   "① 비타민 K 혈중 농도 저하",
+   "② 저마그네슘혈증",
+   "③ 고칼륨혈증",
+   "④ 고인산혈증",
+   "⑤ 비타민 B1 혈중 농도 상승"
+  ],
+  "answer": [
+   "답: 3."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 50,
+  "section": "수혈 부작용",
+  "tag": "3학년 외과학 본시 15-1-5, 본시 15-2-2",
+  "question": [
+   "33세 남자가 혈복강으로 수술 도중 출혈량이 많아 수혈을 시행하였다. 수술을 시작한 지 시간이 경과한 후에 수술 부위에서 삼출성 출혈, oozing이 보이고 혈압이 떨어지고 적색뇨가 나타났다. 다음 중 이 환자에 대한 진단 및 적절한 조치는?",
+   "① Subacute transfusion reaction – 즉시 수혈 중지",
+   "② Acute transfusion reaction – 즉시 수혈 중지 및 수액 공급량을 증가",
+   "③ Delayed transfusion reaction – 즉시 수혈 중지",
+   "④ Subacute transfusion reaction – 수혈 중지 후 혈액형 교차시험 시행",
+   "⑤ Delayed transfusion reaction – 마취약제를 변경한다."
+  ],
+  "answer": [
+   "답: 2.",
+   "해설: If the patient is awake, the most common symptoms of acute transfusion reactions are pain at the site of transfusion, facial flushing, and back and chest pain. Associated symptoms include fever, respiratory distress, hypotension, and tachycardia. In anesthetized patients, diffuse bleeding and hypotension are the hallmarks. A high index of suspicion is needed to make the diagnosis. The laboratory criteria for a transfusion reaction are hemoglobinuria and serologic criteria that show incompatibility of the donor and recipient blood. A positive Coombs’ test indicates transfused cells coated with patient antibody and is diagnostic. – Schwartz’s principle of surgery 10th edition, p.101.",
+   "If an immediate hemolytic transfusion reaction is suspected, the transfusion should be stopped immediately, and a sample of the recipient’s blood drawn and sent along with the suspected unit to the blood bank for comparison with the pretransfusion samples. Urine output should be monitored and adequate hydration maintained to prevent precipitation of hemoglobin within the tubules. Delayed hemolytic transfusion reactions do not usually require specific intervention - Schwartz’s principle of surgery 10th edition, p.101.",
+   "정리하면 저혈압, 적색뇨(hemoglobinuria)가 발생했으므로 acute transfusion reaction으로 진단할 수 있고 즉시 수혈 중지하고 hemoglobin이 세뇨관에 침착해 obstruction을 유발하는 것을 방지하기 위해 수액량을 늘려야 한다. 지연 반응은 수혈 후 3~13일 후 발생하며 황달, 발열, 빈혈 등으로 나타나며 경미한 경우에는 별 다른 조치가 필요없다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 51,
+  "section": "수혈 부작용",
+  "tag": "3학년 외과학 본시 13-1-20",
+  "question": [
+   "간경화를 가진 환자에서 응급수술 중 다량의 출혈이 발생하여 Packed RBC를 투여하였다. 수술 중 갑작스럽게 환자의 혈압이 저하되고 수술창에서 미만성 출혈, 혈뇨 소견이 보였다. 다음 중 가장 먼저 고려해야 하는 것은?",
+   "① Anaphylaxis",
+   "② Mismatched transfusion",
+   "③ 문맥압 항진증의 부행순환",
+   "④ 간경화에 의한 coagulopathy",
+   "⑤ 기계적 자극에 의한 fibrinolysis 활성"
+  ],
+  "answer": [
+   "답: 2.",
+   "해설: Acute 내지 immediate hemolytic transfusion reaction의 원인은 혈액형이 맞지 않는 것이다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 52,
+  "section": "수혈 부작용",
+  "tag": "3학년 외과학 본시 21-2-43, 22-02-43",
+  "question": [
+   "적혈구 수혈을 시작해야 하는 Hb 수치는?",
+   "11 이하 ② 10 이하 ③ 9 이하 ④ 8 이하 ⑤ 7 이하"
+  ],
+  "answer": [
+   "답: 5번",
+   "해설: # 혈액제제 투여의 가이드라인 (외과총론)",
+   "- 농출 적혈구 : hemoglobin 7 미만 / 10 미만 + 흉통, 호흡곤란, 피로, 기립성 저혈압 등 동반 시",
+   "- 백혈구감소적혈구 : 비용혈성 발열 수혈 반응 예방",
+   "- 혈소판 : 최근 수치 10000 미만 시 예방적 치료, 출혈 있는 환자에서 10000~20000, 외상 등 심한 급성 출혈 있으면서 50000 미만"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 53,
+  "section": "수혈 부작용",
+  "tag": "2학년 진단검사의학 21-6",
+  "question": [
+   "산전검사를 진행하지 않은 여성이 만삭아를 분만하였는데, 신생아의 황달이 의심되었다. 신생아 혈액샘플로 시행한 검사에서 A, RhD 양성이었으며 DAT가 양성이었다. 진단을 위해 고려할만한 검사로 가장 적절한 것은 고르시오",
+   "환아의 DAT, C3 검사",
+   "엄마의 ABO 혈액형검사",
+   "엄마 혈액으로 DAT 검사",
+   "아빠의 ABO RhD 혈액형검사",
+   "환아의 ABO genotyping"
+  ],
+  "answer": [
+   "답: 2번",
+   "해설:",
+   "DAT는 direct antiglobulin test로 쿰즈검사의 하나입니다. DAT가 양성이라는 뜻은 환자의 RBC에 항체가 붙어있음을 의미합니다. 따라서 신생아의 혈액에 태반을 통해 엄마의 anti-A가 들어왔을 가능성이 있기 때문에 이런 상황이 가능한 엄마의 혈액형이 B, O형인지를 판단하기 위해 엄마의 ABO 혈액형검사를 시행해야합니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 54,
+  "section": "대량 수혈",
+  "tag": "3학년 외과학 본시 26-01-??",
+  "question": [
+   "Q. 34세 남자가 공사현장에서 3미터 높이에서 낙상 후 비장 열상으로 응급 비장 절제술을 받고 중환자실에서 경과 관찰 중이다. 수술 상처와 중심 정맥 천자 부위에서 혈액이 배어 나오고 있다. 혈압 104/68 mmHg, 맥박 127회/분, 호흡 20회/분, 체온 36.5 ℃이다. 배는 팽만되어 있고 압통은 있지만 반동압통은 없다. 배액관으로도 혈성 배액이 계속 나온다. 혈액검사 결과는 다음과 같다. 조치는?",
+   "백혈구 8,300/mm³, 혈색소 10.3 g/dL, 혈소판 28,000/mm³",
+   "프로트롬빈시간(INR) 1.3, 활성화부분트롬보플라스틴시간 37초 (참고치, 26.3~39.4), 섬유소원 243 mg/dL (참고치, 200~400)",
+   "1. 농축적혈구",
+   "2. 혈소판수혈",
+   "3. 비타민K주사",
+   "4. 동결침전제제",
+   "5. 신선동결혈장"
+  ],
+  "answer": [
+   "답: 2번",
+   "해설: PT/INR, aPTT, 섬유소원은 정상이고 혈소판만 28,000으로 감소해 있다. 수술 부위, 중심정맥관 자리, 배액관의 출혈은 혈소판 감소가 원인이다. 활동성 출혈 시 혈소판 50,000 이상 유지가 목표다.",
+   "농축적혈구의 적응증(① Hb < 7g/dL, ② Hb < 8g/dL + 심혈관계 질환, ③ >30% 이상의 급성 실혈)에 해당하지 않음.",
+   "정답",
+   "와파린 복용이나 비타민K 결핍 시 사용한다. PT가 정상이다.",
+   "섬유소원 결핍(<100~150 mg/dL) 시 사용한다. 섬유소원은 정상이다.",
+   "응고인자 결핍(PT/aPTT 연장) 시 사용한다. PT/aPTT가 정상이다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 55,
+  "section": "대량 수혈",
+  "tag": "3학년 외과학 본시 25-01-34",
+  "question": [
+   "34. 대량 수혈 환자에서 적혈구, 신선동결혈장, 혈소판의 적절한 비율은?",
+   "3:2:1",
+   "3:1:1",
+   "1:1:1",
+   "1:1:5",
+   "2:2:5"
+  ],
+  "answer": [
+   "답) 3",
+   "[검토: 20 조은정]",
+   "대량수혈에서 적혈구:신선동결혈장:혈소판을 1:1:1로 투여하면 소모성 응고장애를 줄이고 지혈을 더 빨리 달성하는 것으로 입증되었다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 56,
+  "section": "대량 수혈",
+  "tag": "3학년 외과학 재시 16-1-6",
+  "question": [
+   "다음 중 대량수혈(massive transfusion)의 정의로 옳은 것은?",
+   "① 24시간 동안 환자의 전 혈액량이 저장혈(stored RBC) 대치되었을 경우",
+   "② 24시간 동안 15units 이상의 저장혈이 수혈되었을 경우",
+   "③ 48시간 동안 환자의 전 혈액량이 저장혈(stored RBC) 대치되었을 경우",
+   "④ 48시간 동안 15units 이상의 저장혈이 수혈되었을 경우"
+  ],
+  "answer": [
+   "답: 1.",
+   "해설: 대량수혈의 정의 : administration of 10 U of packed red blood cells given over a 24-hour period or Whole blood volume is replaced by transfusion or 4~5 U of pRBC in 1 hour. + >50% of plasma volume over 3 hours or bleeding >150ml/min",
+   "#17 정리하자면 24시간 동안 10unit 이상의 저장혈이 수혈되었을 경우, 24시간 동안 환자의 전 혈액량이 저장혈로 대치되었을 경우, 1시간 동안 4~5 unit의 저장혈이 수혈되었을 경우를 대량수혈이라고 한다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 57,
+  "section": "대량 수혈",
+  "tag": "4학년 외과학 본시 16-7",
+  "question": [
+   "45세 남자 환자가 교통사고로 발생한 다발성 외상에 의한 출혈과다로 내원하여 대량 수혈이 필요한 상황이다. 다음 중 대량 수혈에 의한 부작용을 막기 위한 예방적 조치로 옳지 않은 것은?",
+   "① 농축 적혈구 : 신선냉동혈장 : 혈소판 농축액의 수혈 비율은 2:1:1로 한다.",
+   "② 저체온증에 의한 대사성 산증이 발생할 수 있기 때문에 열 교환기를 준비한다.",
+   "③ 소모성 응고장애와 혈소판 감소증을 예방하기 위해 출혈부위를 신속히 지혈한다.",
+   "④ 수축기 혈압을 80~100 mmHg 정도로 유지하여 지혈이 될 때까지 허용성 저혈압 소생을 시행한다.",
+   "⑤ 희석성 응고장애와 혈소판 감소증을 예방하기 위해 등장성 정질액(isotonic crystalloid)은 제한적으로 사용한다."
+  ],
+  "answer": [
+   "답: 1.",
+   "해설: Adult Massive Transfusion Guideline: 1. The Massive Transfusion Guideline (MTG) should be initiated as soon as it is anticipated that a patient will require massive transfusion (≥10 U RBCs in 24 h). The Blood Bank should strive to deliver plasma, platelets, and RBCs in a 1:1:1 ratio. To be effective and minimize further dilutional coagulopathy, the 1:1:1 ratio must be initiated early, ideally with the first 2 units of transfused RBCs. Crystalloid infusion should be minimized. - Schwartz’s principle of surgery 10th edition, p.100.",
+   "Our current approach—namely, allowing permissive hypotension, minimizing crystalloid resuscitation, using HTS, and aggressively using blood and blood products – Sabiston, p.73",
+   "[프론테스테리온 한효준]"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 58,
+  "section": "영양",
+  "tag": "3학년 외과학 본시 15-1-6",
+  "question": [
+   "75세 남자가 수일 전부터 경구섭취가 불가능하여 병원에 왔다. 환자의 신체계측 결과 키 160cm, 몸무게 42kg이었다. 이 환자의 영양 선별검사와 영양 평가를 위해 사용할 수 있는 지표 중 가장 부적절한 것을 고르시오.",
+   "① 몸무게 변화",
+   "② SGA(Subjective global assessment)",
+   "③ 경구 섭취를 못한 기간",
+   "④ 피부두겹두께(skinfold thickness)",
+   "⑤ 트랜스페린(transferrin)"
+  ],
+  "answer": [
+   "답: 3.",
+   "해설: Anthropometric data (i.e., weight change, skinfold thickness, and arm circumference muscle area) and biochemical determinations (i.e., creatinine excretion, albumin level, prealbumin level, retinol-binding protein, total lymphocyte count, and transferrin level) -  Schwartz’s principle of surgery 10th edition, p.51.",
+   "Clinical history, Oxygen consumption, determination of respiratory quotient, Body composition analysis: Dual-energy x-ray absorptiometry, Measurement of nitrogen balance, Measurements of immunologic function -Sabiston p.107(추가할 것만 씀)",
+   "즉, 몸무게 변화, 피부두겹두께, 상완둘레, Cr excretion, albumin, prealbumin, total lymphocyte count, transferrin, retino-binding protein",
+   "#17 SGA(Subjective global assessment)는 환자로부터 history taking/physical examination한 정보를 바탕으로 영양 상태를 평가하는 하나의 방법입니다.",
+   "사용되는 정보로는 체중 변화, 식사량, 2주 이상 지속된 GI symptom, functional capacity, subcutaneous fat의 소실 정도, 근육 소실량, ankle/sacral edema, 그리고 ascite가 있습니다.",
+   "이외에는 체중, 키, 삼두근 피부 주름 두께(피하 지방량 측정 목적), 상완위 근육 둘레, albumin, prealbumin, transferrin, 질소 평형 측정, 면역 기능의 측정, 피부 지연 과민 반응, 생체 전기 교류 저항, 표지 이온의 교환, 중성자 활성화 분석, mri, ct image, 등을 추가적으로 이용하여 영양 평가가 이루어집니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 59,
+  "section": "영양",
+  "tag": "4학년 외과학 본시 13-42",
+  "question": [
+   "35세 남자 환자가 짧은 창자증후군으로 입원하여 경정맥영양을 시행하려고 한다. 환자의 혈액 검사를 통해 영양상태를 평가할 수 있는 지표가 아닌 것을 고르시오.",
+   "① 알부민",
+   "② 호중구수",
+   "③ 레티놀 결합 단백",
+   "④ 프리알부민",
+   "⑤ C반응성 단백"
+  ],
+  "answer": [
+   "답: 2.",
+   "해설: 호중구 수가 아닌 림프구 수",
+   "#17 보통은 혈액 검사를 통해 prealbumin, albumin, transferrin을 특정하여 영양 상태를 평가하고, c-reactive protein의 경우 급성기 단백질의 상승을 통해 영양 결핍 상태를 예측하는데 도움을 준다고 합니다.",
+   "환자의 영양 상태가 특정 항원에 대한 신체의 면역 반응정도와 관련이 있다는 점에서 영양 상태 평가에 활용이 되는데, 이때는 혈액 내 면역 반응에 관여하는 림프구의 수를 측정함으로써 영양 상태를 측정할 수 있고, 2000/mm3이상인 경우 정상으로 판단합니다.",
+   "혈청 레티놀 결합단백질은 반감기가 10-12시간으로 단백질과 열량 공급의 변화를 민감하게 평가할 수 있습니다. 정상 범위는 3-7mg/dL입니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 60,
+  "section": "영양",
+  "tag": "4학년 외과학 본시 17-10",
+  "question": [
+   "수술 전 후 환자의 영양 상태의 관리에 대한 설명 중 맞는 것은?",
+   "① 6개훨 이상 5%의 체중감소가 있는 환자는 수술 전 영양공급이 필요하다",
+   "② 영양상태가 좋아도 수술 후 5-10일 이내에 정상적인 식이가 안되면 영양공급이 필요하다.",
+   "③ 영양상태 평가 요소는 체중 감소, 동반질환, 정신상태가 있다.",
+   "④ 심한 영양실조가 동반된 환자에게는 수술 전보다 수술 후 영양공급이 중요하다.",
+   "⑤ 영양 공급 적절성 평가에 이용되는 표지자는 알부민, 트랜스페린 (transferrin), 혈액 요소질소(blood urine nitrogen)이다."
+  ],
+  "answer": [
+   "답: 2.",
+   "해설: 6개월 이상 10~15% 이상의 체중감소, 한달 내 5% 이상 체중감소.",
+   "정신상태는 해당하지 않음. 수술 전 영양공급이 더 중요함. BUN이 아닌 nitrogen balance(Nitrogen intake-nitrogen loss(urinary urea nitrogen+4)).",
+   "그 외의 수술 전 영양 공급 기준: 심각한 영양실조, 만성질환, 수술 중 500ml 이상의 실혈 예상, 체중이 IBW의 20% 미만 혹은 BMI 18.5 미만, FTT 소아, 염증/간질환/신질환이 없는데 혈청 알부민<3mg/dL, transferrin<200mg/dL, 7-10일 내에 칼로리 요구량을 맞추지 못할 것으로 예상, 심한 화상/패혈증/췌장염 등 catabolic disease – sabiston p.111"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 61,
+  "section": "영양",
+  "tag": "3학년 외과학 본시 17-2-9",
+  "question": [
+   "수술 전후 환자의 영양 상태의 관리에 대한 설명 중 맞는 것은?",
+   "① 심한 영양실조가 동반된 환자에게는 수술 전 보다 수술후 영양공급이 중요하다.",
+   "② 영양 공급의 적절성 평가에 이용되는 표지자는 알부민, 트랜스페린 (transferrin), 혈액 요소질소 (blood ureanitrogen)이다.",
+   "③ 신체질량 지수 (BMI) 가 20.0 kg/m2 이하인 환자에게 수술 전 영양 공급을 시행한다.",
+   "④ 영양상태 평가 요소는 체중감소, 동반질환, 정신상태가 있다.",
+   "⑤ 1개월 내 3%의 체중감소가 있는 환자는 수술 전 영양공급이 필요하다."
+  ],
+  "answer": [
+   "답: 3….?",
+   "해설: 엄격하게 봐서는 없는데… 이거 말고는 없네요",
+   "#17 BUN이 아닌 Urinary urea nitrogen을 측정하기 때문에 화상, 설사, 구토 등 소변 외로 배출되는 질소량이 많은 경우 제한점이 될 수 있음.",
+   "BMI는 일반적으로 18.5kg/m2 미만 일 때 영양 공급이 반드시 필요하다고 하지만, MUST(Malnutrition universal screening tool)을 참고하면, BMI<20.0일 때 1점, <18.5일 때 2점을 부여한다고 나와있어서 답이 될 수도 있을 것 같습니다."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0061_1.png"
+  ]
+ },
+ {
+  "no": 62,
+  "section": "금식시 대사적응",
+  "tag": "3학년 외과학 본시 15-1-7",
+  "question": [
+   "외상이나 패혈증, 수술 후와 같은 상태에서 포도당 신합성(gluconeogenesis)을 위해 근육이 분해되면서 발생하는 아미노산을 고르시오.",
+   "① Glycine",
+   "② Leucine",
+   "③ Glutamine",
+   "④ Arginine",
+   "⑤ Valine"
+  ],
+  "answer": [
+   "답: 3.",
+   "해설: 수술 후: 간의 포도당 생성 증가, 근육의 단백 분해로 alanine, glutamine 제공, 지방 분해로 free fatty acid 제공"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 63,
+  "section": "금식시 대사적응",
+  "tag": "4학년 외과학 본시 13-R-4",
+  "question": [
+   "외상이나 패혈증, 수술 후와 같은 상태에서 근육 등의 말초 기관 내에서 발생하는 이화작용에 관여하는 대표적인 물질을 두 가지 고르시오.",
+   "1. 글루타민    5. 알라닌",
+   "2. 히스티딘    6. 프롤린",
+   "3. 시스테인    7. 발린",
+   "4. 이소류신    8. 티로신"
+  ],
+  "answer": [
+   "답: 1, 5"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 64,
+  "section": "금식시 대사적응",
+  "tag": "4학년 외과학 본시 13-40",
+  "question": [
+   "70 kg의 건강한 남자 환자가 금식을 하는 동안 포도당을 의무적으로 사용하는 세포의 대사를 위해 하루에 최소 180 g의 포도당이 공급되어야 한다. 이 때 포도당을 의무적으로 사용하는 세포가 아닌 것을 고르시오.",
+   "① 간세포",
+   "② 적혈구",
+   "③ 백혈구",
+   "④ 신경세포",
+   "⑤ 신 수질"
+  ],
+  "answer": [
+   "답: 1.",
+   "해설: 간세포는 글리코겐을 저장하고 있으므로 금식 중 글리코겐을 분해하여 먹고 살고, 제공할 수 있으며, 근육으로부터 유래한 Glutamine, Alanine을 이용해 포도당을 합성하기도 한다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 65,
+  "section": "금식시 대사적응",
+  "tag": "3학년 외과학 본시 18-1-02",
+  "question": [
+   "단백질의 기본 구성단위인 아미노산 중에서 체내에서 합성이 불가능하기 때문에 생리기능을 위해 반드시 섭취를 해야만 하는 아미노산을 필수 아미노산이라고 한다. 다음 중 필수 아미노산이 아닌 것은?",
+   "Methionine",
+   "Threonine",
+   "Phenylalanine",
+   "Alanine",
+   "Lysine"
+  ],
+  "answer": [
+   "답: 4.",
+   "해설: 필수 아미노산은 Isoleucine, Leucine, Methionine, Phenylalanine, Threonine, Tryptophan, Valine, Lysine(소아는 Histidine포함)이다. 하지만 이를 다 외우지 않더라도 근육 분해를 통해 얻을 수 있는 Glutamine과 alanine, 그리고 Glutamine에 NH기만 붙이면 생성되는 GLutamate까지는 필수 아미노산이 아니라고 생각할 수 있다.",
+   "#17"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0065_1.png"
+  ]
+ },
+ {
+  "no": 66,
+  "section": "금식시 대사적응",
+  "tag": "2학년 임상의학입문 21-18",
+  "question": [
+   "만성신부전환자로 소변량이 하루에 200cc에 불과한 환자로서 현재 금식 중이다. 하루 동안 공급해야 할 수분의 최소한의 양은?",
+   "0cc",
+   "200cc",
+   "500cc",
+   "1000cc",
+   "1200cc"
+  ],
+  "answer": [
+   "답: 5번",
+   "해설:",
+   "정상 성인의 하루 수분 손실량은 2500ml(소변 1500ml + 대변 100ml + insensible 900ml) 입니다. 소변량이 200cc라면 200 + 100 + 900 = 1200cc를 최소한 공급해야합니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 67,
+  "section": "경정맥 고영양법",
+  "tag": "3학년 외과학 재시 13-2-1",
+  "question": [
+   "경구 섭취가 어려운 환자에서 경정맥 고영양법(total parenteral nutrition, TPN)은 환자에게 필요한 영양을 공급하는 치료법이다. 다음 중 TPN의 치료적 효과가 입증된 질환을 고르시오",
+   "① 신경성 식욕부진증",
+   "② 크론병에 의해 반복적인 장 절제술 후 발생한 짧은 창자 증후군(Short bowel syndrome)",
+   "③ 진행성 위암",
+   "④ 직장암으로 방사선 치료 후 발생한 심한 방사선 장염",
+   "⑤ 패혈증"
+  ],
+  "answer": [
+   "답: 2.",
+   "해설:",
+   "#17  Primary therapy로서의 효과가 입증된 질환에는 위와 같은 질환들이 있습니다.",
+   "효과가 입증된 질환: 화상, 간부전, 신부전, Short bowel syndrome, Enterocutaneous fistula(장피 누공)",
+   "효과가 입증되지 않은 질환: Crohn’s dz., 신경성 식욕부진증",
+   "Supportive therapy의 효과가 입증된 질환에는",
+   ": 급성 방사선 장염, Acute chemotherapy toxicity(항암제 부작용), 지속되는 장폐색, major surgery이후 발생하는 체중 감소 등이 있습니다.",
+   "심장 수술 전, Prolonged respiratory support, Large wound losses에는 효과가 입증되지 않았습니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 68,
+  "section": "경정맥 고영양법",
+  "tag": "4학년 외과학 본시 13-41",
+  "question": [
+   "총 정맥영양(TPN)을 투여했을 경우 치료 효과가 입증된 경우를 고르시오.",
+   "① 위암 4기로 음식 섭취가 감소한 63세 환자",
+   "② 허혈성 대장염으로 지속적인 설사를 하는 54세 환자",
+   "③ 인공판막 수술이 예정되어 있는 72세 환자",
+   "④ 3일 간 경구로 영양공급을 투여받지 못한 80세 환자",
+   "⑤ 소장절제술 시행 후 장피누공이 발생한 35세 환자"
+  ],
+  "answer": [
+   "답: 5."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 69,
+  "section": "경정맥 고영양법",
+  "tag": "3학년 외과학 본시 14-2-5",
+  "question": [
+   "다음 환자 중 총 정맥 영양이 일차적 치료 목적으로 효과가 있다고 입증된 경우가 아닌 것은?",
+   "① 위암 환자에서 수술 후 합병증으로 장피누공이 발생한 경우",
+   "② 30% 이상의 3도 화상 환자",
+   "③ 70세 고령의 환자가 3일 간 지속적인 금식을 했을 경우",
+   "④ 장기능 부전으로 짧은 창자증후군을 가진 영아",
+   "⑤ 급성 세뇨관 괴사"
+  ],
+  "answer": [
+   "답: 3."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 70,
+  "section": "경정맥 고영양법",
+  "tag": "3학년 외과학 본시 15-2-3",
+  "question": [
+   "69세 남자가 수술 후 유착에 의한 장폐색으로 금식 및 경정맥영양법 등의 보전적 치료를 시행하고 있다. 감염의 증거는 없었다. 키 175cm, 체중 70kg으로 유지되고 있었다. 이 환자에게 투여 중인 경정맥영양성분 중 과도한 것은?",
+   "총 수액량 2,100mL (30mL/kg/day)",
+   "총 열량 2,100kcal (30kcal/kg/day)",
+   "포도당 247g (3.5g/kg/day, glucose 열량 – 3.4kcal/g) 지방 93g (1.3g/kg/day)",
+   "단백질 105g (1.5g/kg/day)",
+   "① 총 수액량",
+   "② 총 열량",
+   "③ 포도당",
+   "④ 지방",
+   "⑤ 단백질"
+  ],
+  "answer": [
+   "답: 4.",
+   "해설: TPN formula는 lipid를 섞지 않고 amino acids과 dextrose만 주는 방식과 lipid, amino acids, dextrose를 모두 주는 방식으로 나눌 수 있습니다. 일단 총 열량과 수액량은 30Cal/Kg/day, 30ml/kg/day로 주는 것이 적절합니다. Lipid를 주지 않을 때는 아미노산 20%, dextrose 80%가 적절한 열량 분배이고, lipid를 줄 때는 lipid 20%, 아미노산 20%, 탄수화물 60%가 적절합니다. 총 열량 2,100Cal 중 20%는 420Cal가 적정 지방 열량인데 현재 93g/day로 지방 열량이 837Cal이므로 과도합니다.",
+   "#17 탄수화물 4kcal, 단백질 4kcal, 지방 9kcal"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 71,
+  "section": "경정맥 고영양법",
+  "tag": "3학년 외과학 본시 13-1-2",
+  "question": [
+   "55세 남자가 대량 장절제 후 짧은창자증후군(short bowel syndrome)으로 4개월 간 완전 비경구 영양요법을 받고있는 중이다. 채혈 후 피가 잘 멈추지 않았다. 혈액검사상 결과는 다음과 같다. 결핍이 의심되는 것은?",
+   "혈색소 12.5g/dL, 백혈구 5,500/mm3, 혈소판 210,000/mm3, 알부민 3.7g/dL, 총 빌리루빈 1.0mg/dL, 알칼리 인산분해효소(ALP) 90U/L, 아스파르테이트 아미노전달효소(AST) 22U/L, 알라닌 아미노전달효소(ALT) 16U/L, 프로트롬빈시간 30.5초 (참고치, 12.7~15.4), 활성화부분트롬보플라스틴 시간 34.5초 (참고치, 26.3~39.4)",
+   "① 철",
+   "② 트롬빈",
+   "③ 제 5인자(factor V)",
+   "④ 비타민 K",
+   "⑤ 섬유소원(fibrinogen)"
+  ],
+  "answer": [
+   "답: 4.",
+   "해설: 오랜 TPN으로 인해 vitamin K deficiency가 발생했습니다. TPN formula에는 vit K가 없기 때문입니다. vitK는 factor 2, 7, 9, 10과 연관돼있고 이 중 factor 7은 extrinsic pathway, 즉 이상 시 PT를 연장시킵니다. 혈소판 수는 정상이지만 PT가 상당히 연장돼있고 aPTT가 연장될락말락하네요. Vit K 결핍이 가장 의심됩니다. 항응고제 복용에 의해서도 이런 소견이 나타날 수 있습니다.",
+   "#17 PT 연장, APTT 정상  의심되는 원인: 간질환, 비타민 K 결핍증, 제 Ⅶ응고 인자 결핍, 만성화 된 경미한 DIC, 항응고제(와파린 치료)"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 72,
+  "section": "장관 영양",
+  "tag": "3학년 외과학 26-01-??",
+  "question": [
+   "Q. 경장영양을 할 수 있는 경우는?",
+   "1. 상부위장관 출혈",
+   "2. 많은 양의 영양을 제공하고 싶을 경우",
+   "3. 기계적 환기",
+   "4. 소장 괴사의 증거",
+   "5. 복부구획증후군"
+  ],
+  "answer": [
+   "답: 3번",
+   "【유사】 3학년 외과학 21-1-05, 22-01-05, 23-01-05, 25-01-22",
+   "해설:",
+   "1, 4, 5번: 경장영양의 금기에 해당. (무의미한 분량 증가를 방지하기 위해 유사문제20 해설 참고 부탁드립니다)",
+   "2번: 경장영양만으로는 목표 열량에 도달하기 어려운 경우가 많아 경정맥영양을 병행한다.",
+   "3번: 혈역학적으로 안정된 기계호흡 환자는 조기 경장영양이 권장된다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 73,
+  "section": "장관 영양",
+  "tag": "4학년 외과학 26-1-44. (3학년 21-1-05, 22-01-05, 23-01-05, 25-01-22와 유사 – 기계환기는 경장영양 금기 아님) 수술후 기계삽관 환자 즉시 경장투여/가스나오면 경장투여/경정맥투여",
+  "question": [],
+  "answer": [
+   "정답 즉시(조기) 경장영양",
+   "혈역학적으로 안정된 중환자는 기계환기 중이라도 24–48시간 이내에 경장영양을 시작한다. 장 점막 위축을 막고, 세균 전위와 감염 합병증을 줄인다. 가스가 나오거나 장음이 들릴 때까지 기다릴 필요는 없으며, 경정맥영양은 경장영양이 불가능하거나 부족할 때 쓴다.",
+   "경장영양 적응증 | 경장영양 금기증",
+   "위장관 기능은 있지만 입으로 충분히 먹을 수 없는 경우 (대략 5–7일 이상 충분한 섭취가 어려울 것으로 예상될 때) / 중환자, 기계환기 환자, 큰 수술 후 환자 / 연하곤란(뇌졸중, 두경부암 등), 의식 저하 / 영양불량이 있거나 영양 요구량이 큰 경우(화상, 중증 외상) | 기계적 장폐색, 장 허혈 / 조절되지 않는 쇼크 (승압제 용량이 높거나 계속 올라가는 상태) / 위장관 천공, 범발성 복막염 / 활동성 위장관 출혈 / 고배출 장루·장피부루 (영양관이 누공보다 원위부에 위치할 수 없는 경우) / 조절되지 않는 구토, 설사"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 74,
+  "section": "장관 영양",
+  "tag": "4학년 외과학 26-1-69. (3학년 19-1-06과 유사) 복막염?? 으로 하트만 수술 받은 158kg 40kg",
+  "question": [
+   "수술 후 혈압 안정화돼서 노르에피네프린 등 감량",
+   "딱히 문제 x",
+   "1. 정맥 영양",
+   "2. 조기경정영양",
+   "3. 7일후 경장영양",
+   "4. 장루로 가스나오면 경장영양"
+  ],
+  "answer": [
+   "정답 ② 조기 경장영양",
+   "수술 후 혈압이 안정되어 승압제를 줄이고 있고 다른 문제가 없으므로, 24–48시간 이내에 저용량으로 경장영양을 시작한다조기 경장영양은 장 점막 위축과 세균 전위를 막아 감염 합병증을 줄인다. 키 158 cm, 몸무게 40 kg은 BMI 약 16의 영양불량 환자라 조기 영양 공급이 더욱 중요하다.",
+   "경장영양 적응증 | 경장영양 금기증",
+   "위장관 기능은 있지만 입으로 충분히 먹을 수 없는 경우 (대략 5–7일 이상 충분한 섭취가 어려울 것으로 예상될 때) / 중환자, 기계환기 환자, 큰 수술 후 환자 / 연하곤란(뇌졸중, 두경부암 등), 의식 저하 / 영양불량이 있거나 영양 요구량이 큰 경우(화상, 중증 외상) | 기계적 장폐색, 장 허혈 / 조절되지 않는 쇼크 (승압제 용량이 높거나 계속 올라가는 상태) / 위장관 천공, 범발성 복막염 / 활동성 위장관 출혈 / 고배출 장루·장피부루 (영양관이 누공보다 원위부에 위치할 수 없는 경우) / 조절되지 않는 구토, 설사",
+   "① 경정맥영양은 경장영양이 금기이거나 경장영양만으로 요구량을 채우지 못할 때 쓴다. 장을 쓸 수 있는데 처음부터 경정맥영양을 하지는 않는다.",
+   "③ 7일을 기다리는 것은 영양 상태가 좋은 환자에서 경정맥영양 시작을 미룰 때의 기준이지, 경장영양을 미루는 기준이 아니다.",
+   "④ 장루로 가스가 나오거나 장음이 들릴 때까지 기다릴 필요는 없다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 75,
+  "section": "장관 영양",
+  "tag": "3학년 외과학 본시 25-01-22",
+  "question": [
+   "22. 경장영양을 할 수 있는 경우는? (문지영)",
+   "1. 상부위장관 출혈",
+   "2. 많은 양의 영양을 제공하고 싶을 경우",
+   "3. 기계적 환기",
+   "4. 소장 괴사의 증거",
+   "5. 복부구획증후군"
+  ],
+  "answer": [
+   "답 : 3",
+   "1) 상부위장관 출혈 → x (상대적 금기 또는 일시적 중단)",
+   "대량 출혈 시 NPO 필요, 안정화 전에는 경장영양을 피함",
+   "2) 많은 양의 영양 제공 필요 → x",
+   "많은 양을 빠르게 공급하고 싶을 때는 정맥영양(Parenteral nutrition) 이 더 용이",
+   "3) 기계적 환기(mechanical ventilation) → 답",
+   "기계환기 중 경장영양은 매우 흔하며 오히려 권장됨",
+   "4) 소장 괴사 증거 →  절대적 금기",
+   "mesenteric ischemia, necrosis 은 금ㄱ;",
+   "5) 복부구획증후군 → 금기",
+   "복압 상승 → 장관 혈류 감소-> 장 허혈 위험 증가 → EN 금기",
+   "복압 정상화될 때까지 NPO + 감압 치료",
+   "*상대금기/절대금기"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0075_1.png",
+   "img/su/p0075_2.png"
+  ]
+ },
+ {
+  "no": 76,
+  "section": "장관 영양",
+  "tag": "4학년 외과학 본시 14-R-2",
+  "question": [
+   "50세 남자가 심한 복통을 주소로 내원하였다. 영상학적 검사에서 free air가 관찰되었고 이에 응급수술을 시행하였다. 수술은 소장 절제술을 시행하였고 조직 검사 결과 크론병으로 진단되었다. 수술 이후 조기 경구 영양을 시행한다면 이 환자에게서 얻을 수 있는 장점은? (3가지)",
+   "1. 비용이 저렴하다.    4. 점막 면역 증강",
+   "2. 간기능 저하    5. 병원 감염 빈도 감소",
+   "3. 장 점막의 기능 저하   6. 흡인의 위험이 줄어든다"
+  ],
+  "answer": [
+   "답: 1, 4, 5.",
+   "해설: Early enteral nutrition의 이점: 비용이 싸다, TPN에서 발생하는 주사 관련 감염이 없다, 장 정상 상재균 유지를 돕는다, 장점막 투과도가 빠른 시일 내에 정상화된다, 창상 감염이 감소한다.",
+   "다음 같은 경우에는 EN의 이점이 적다: permanent neurological disorder, oropharyngeal dysfunction, short-bowel syndrome, BM transplantation     - Schwartzs’ principle of surgery 10th edition, p.52 정리",
+   "#17",
+   "소화관 영양의 장점: 비용 저렴/ 간기능 보호&유지/ 장 점막 기능 유지/ 점막 면역 증강(IgA에 의해 매개)",
+   "소화관 영양의 단점: Solute overload로 인한 설사, 탈수, 전해질 불균형, 고혈당, hyperosmolar nonketonic com/ Catheter malposition으로 인한 장천공/ 흡인"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 77,
+  "section": "장관 영양",
+  "tag": "4학년 외과학 19-03, 22-03, 23-03, 25-03",
+  "question": [
+   "고혈압으로 아스피린을 포함한 약물을 약 20년 동안복용중인 82세 여자가 내원 하루 전 시작된 급성 복통으 로 응급실에 내원하여 시행한 복부 컴퓨터 단층촬영에서 상장간막동맥 혈전증 소견으로 응급수술을 받았다. 수술 소견 상 근위부 공장 약 30cm만 제외한 소장 전체와 상행결장 일부분이 괴사되어 있었고, 근위부 공장 30cm을제외한 소장 전체와 우측결장 절제술을 시행한 후 공장과 횡행결장을 문합하였다. 다음 중 수술 후 올바른 영양 공급은? (조한별)",
+   "① 중심정맥관을 통한 정맥영양",
+   "② 코위 경관급식을 이용한 경장영양",
+   "③ 경피적 위조루술을 이용한 경장영양",
+   "④ 경피적 공장조루술을 이용한 경장영양",
+   "⑤ 포도당을 포함한 수액 요법과 일반식이"
+  ],
+  "answer": [
+   "답: 1.",
+   "해설: 소장 전체와 우측 결장을 절제했으므로 상당한 short bowel syndrome이 발생할 것임을 추정할 수 있다.",
+   "#17",
+   "Primary therapy로 TPN",
+   "1)효과가 입증된 질환: 화상, 간부전, 신부전, Short bowel syndrome, Enterocutaneous fistula(장피 누공)",
+   "2)효과가 입증되지 않은 질환: Crohn’s dz., 신경성 식욕부진증"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 78,
+  "section": "장관 영양",
+  "tag": "3학년 외과학 19-1-06",
+  "question": [
+   "70세 남자가 최근 6개월 간 10kg 가량 체중감소를 보이며, 반복적인 구토로 최근 1개월간 식이 진행을 못하여 시행한 검사에서 위암으로 진단을 받아 위절제술을 받았다. 수술 후 2일째 문합부 누출로 인한 복막염으로 재수술 후 중환자실에 입실하였다. 다음 환자의 영양 공급과 관련하여 적절하지 않은 것은?",
+   "① 문합부 누출이 있었으므로 1주일간 금식을 시행한다.",
+   "② 경장영양이 어려운 경우에는 정맥영양을 시작한다.",
+   "③ 환자의 입실 전 영양상태를 평가한다.",
+   "④ 혈역학적으로 안정화된 이후 경장영양을 시작한다.",
+   "⑤ 첫 시작시에는 기본농도로 시작한다."
+  ],
+  "answer": [
+   "답: 4.",
+   "해설: 수술 전 적절한 영양공급이 안 된 상태로 수술 후 적절한 영양 공급이 필수적으로 보이지만, 환자 복막염으로 수술받은 상태입니다. 경구영양을 했다가는 문합부가 다시 터질 위험성이 있습니다. 복막염만으로도 경장영양의 금기입니다. 그래서 정맥영양이 필요할 것으로 보입니다."
+  ],
+  "images_q": [
+   "img/su/p0078_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 79,
+  "section": "장관 영양",
+  "tag": "3학년 외과학 21-1-05, 22-01-05, 23-01-05",
+  "question": [
+   "경장영양 금기가 아닌 것은?",
+   "상부위장관 출혈",
+   "배액량이 많은 장피누공",
+   "기계적 환기",
+   "소장 괴사의 증거",
+   "복부구획증후군"
+  ],
+  "answer": [
+   "답 : 3번?",
+   "해설 : 소화관 영양의 금기 (KMLE 참고)",
+   "조절되지 않는 구토, 설사",
+   "마비성 장폐색, distal high-output intestinal fistula, GI obstruction, ischemia, 범발성 복막염",
+   "severe shock, hemodynavically instability, GI hemorrhage, severe short bowel syndrome",
+   "GI tract으로 접근 불가능할 경우",
+   "Need is expected for <7 days (7일 내로 full oral diet가 불가능할 경우 이용한다.)",
+   "#18. [프론테스테리온 윤소형] 경장 영양은 주로 L-tube를 통해 GI tract에 영양을 공급하는 방법으로, parenteral보다 우선적인 고려 대상이 됩니다. 하지만 아래의 경우들에서는 경장 영양을 사용할 수 없습니다.",
+   "선지 중 정확하게 언급이 되어있는 선지는 intestinal fistula밖에 없는 것 같습니다.",
+   "출혈은 단순 출혈이라면 경장 영양의 금기증이 되지 않습니다. 하지만 severe한 GI bleeding일 경우 경장 영양의 금기증에 해당합니다. 기계적 호흡 장치는 경장 영양의 금기증에 해당한다는 말을 교과서와 본2강의록에서 찾지 못했습니다. Nasogastric tube는 어려울 것 같기는 하나, gastrotomy tube나 jejunostomy tube를 사용하지 못할 이유는 없는 것 같기도 합니다. 소장 구획 증후군은 복강 구획 증후군이 잘못 복원된 것 같은데, 복강 구획 증후군은 복부의 압력이 상승하여 장기를 압박하게 되면 각 장기에 혈액을 공급하지 못해 기능 손상이 나타나는 것을 말합니다. 아무래도 이럴 경우, severe한 GI malabsorption이 나타날 가능성이 높다고 생각해, 그렇게 생각하면 경장 영양의 금기증에 해당할 수도 있을 것 같습니다.",
+   "#20 [메아 김유진, 야쿠 유현수]",
+   "해설: 경장영양(Enteral Nutrition, EN)은 위장관 기능이 유지되는 경우, 정맥영양보다 감염률이 낮고 비용 효과적이며 생리적으로도 우수한 영양공급 방법입니다. 따라서 EN의 절대적 금기사항은 “위장관이 기능을 하지 못하는 경우”이며, 기계적 환기(mechanical ventilation)는 오히려 EN의 상대적 적응증에 해당합니다.",
+   "경장영양은 코를 통하는 경우(비위관, 비십이지장관, 비공장관), 복부를 통하는 경우(위루, 공장루)가 있습니다. 금기증은 다음과 같습니다.",
+   "금기증",
+   "1. 소화관의 구조적 장애",
+   "-장폐색, 장허혈, 장피부누공",
+   "2. 소화관의 기능적 장애",
+   "-난치성 구토 혹은 설사",
+   "-중증 흡수장애 등",
+   "3. 기타",
+   "-복막염, 위장관 출혈, vasopressor 사용, 급성 췌장염, 중증 응고장애 등",
+   "모두 해당되지만 3번 기계적 환기는 금기증에 해당되지 않습니다."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0079_1.png"
+  ]
+ },
+ {
+  "no": 80,
+  "section": "장관 영양",
+  "tag": "4학년 외과학 본시 21-25",
+  "question": [
+   "경장영양의 금기에 해당하는 것은?",
+   "① 위장관 출혈",
+   "② ECMO 삽입 상태",
+   "③ 장음이 들리지 않는 환자",
+   "④ 개복상태 (open abdomen)",
+   "⑤ 엎드려 있는 상태"
+  ],
+  "answer": [
+   "답: 1.",
+   "해설 : #17 [전북 김민지]",
+   "* 소화관 영양의 금기 (KMLE 참고)",
+   "1) 조절되지 않는 구토, 설사",
+   "2) 마비성 장폐색, distal high-output intestinal fistula, GI obstruction, ischemia, 범발성 복막염",
+   "3) severe shock, hemodynavically instability, GI hemorrhage, severe short bowel syndrome",
+   "4) GI tract으로 접근 불가능할 경우",
+   "5) Need is expected for <7 days (7일 내로 full oral diet가 불가능할 경우 이용한다.)",
+   "위장관계에 이상이 있을 때 하지 않는다고 생각하면 편하다고 합니다.",
+   "영양법 중 항상 소화관 영양법을 먼저 고려해야 합니다. 가급적 소화관 영양법을 시도하고 그렇지 못하는 경우에 경정맥 영양법을 시행하게 됩니다. 그 경우는 다음과 같습니다.",
+   "* Absolute indications for TPN",
+   "Short bowel syndrome",
+   "Small bowel obstruction",
+   "Active gastrointestinal bleeding",
+   "Pseudo-obstruction with complete intolerance to food",
+   "High-output (defined as > 500ml/day) enteric-cutaneous fistulas (unless a feeding tube can be passed distal to the fistula)"
+  ],
+  "images_q": [],
+  "images_a": []
+ }
+]

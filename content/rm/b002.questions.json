@@ -1,0 +1,567 @@
+[
+ {
+  "no": 81,
+  "stem": "마미신경총이 손상된 신경인성 장 환자에서 수지자극이나 직장내 좌약의 사용이 도움이 되지 않았다. 이와 관련되어 소실된 반사는?",
+  "choices": [
+   "대장반사 (rectorectal reflex)",
+   "방어반사 (guarding reflex)",
+   "위결장반사 (gastro-colic reflex)",
+   "직장결장반사 (recto-colic reflex)",
+   "직장항문억제반사 (recto-anal inhibitory reflex)"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 82,
+  "stem": "마미신경총이 손상된 신경인성 장 환자에서 수지자극이나 직장내 좌약의 사용이 도움이 되지 않았다. 이와 관련되어 소실된 반사는?",
+  "choices": [
+   "대장반사 (rectorectal reflex)",
+   "위결장반사 (gastro-colic reflex)",
+   "방어반사 (guarding reflex)",
+   "직장항문억제반사 (recto-anal inhibitory reflex)",
+   "직장결장반사 (recto-colic reflex)"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 83,
+  "stem": "45세 여자 환자가 1달 전부터 악화된 우측 하지 근위약과 방사통을 주소로 내원하였다. 하지 심부건 반사가 감소되었으며 Babinski 검사 음성소견이었다. 요추 단순 영상검사에서 요추 5번과 천추 1번 사이의 퇴행성 소견을 보였다. 가장 의심되는 질환은?",
+  "choices": [
+   "말초신경병",
+   "루게릭병",
+   "흉추 척수병증",
+   "뇌졸중",
+   "요추 신경근병증"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 84,
+  "stem": "Case 1 환자의 ISNCSCI 평가 sheet를 보고 이 환자의 ASIA Impairment Scale (AIS)로 적절한 것을 고르시오. / (2번 문제: Motor level(right), Motor level(left), Neurological level(NLI)을 순서대로 맞게 조합된 것을 고르시오.)",
+  "choices": [],
+  "answer": [],
+  "answerText": "ISNCSCI 평가 기준 참조 (그림 미복원)",
+  "images": [
+   "img/rm/p0084_1.png"
+  ]
+ },
+ {
+  "no": "84-2",
+  "stem": "45세 남자가 1년 전부터 발생한 양측 상지의 근력저하를 호소하였다. 점차 진행하는 양상으로 진찰 시에 상지의 심부건반사는 증가되어 있었고 수부내재근의 위축(atrophy) 및 연축(fasciculation)이 관찰되었다. 감각장애는 없었으며 최근 1달 전부터는 음식 섭취 시에 사레가 자주 걸린다 하였다. 적절한 진단은?",
+  "choices": [
+   "근육병증",
+   "다발성 경화증",
+   "다발성 말초신경병",
+   "부신백질 디스트로피",
+   "근위축성 외측백색질기둥 경화증"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 85,
+  "stem": "65세 여자 환자가 진행하는 양하지 근위약과 손저림, 어둔한 손동작을 주소로 내원하였다. 하지만 심부건 반사가 증가되었으며, Hoffman 검사 양성 소견이었다. 경추 단순 영상검사 상 다음과 같을 때 진단은?",
+  "choices": [
+   "뇌졸중",
+   "수근관 증후군",
+   "경추 척수병증",
+   "경추 신경근병증",
+   "루게릭병"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": "85-2",
+  "stem": "65세 여자 환자가 진행하는 양하지 근위약과 손저림과 어둔한 손동작을 주소로 내원하였다. 하지 심부건 반사가 증가되었으며 fasciculation 소견은 관찰되지 않았다. 진단은?",
+  "choices": [
+   "뇌졸증",
+   "수근관증후군",
+   "경추신경근병증",
+   "경추증성 경추병증",
+   "ALS"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 86,
+  "stem": "척수손상 환자의 신경학적 평가(ISNCSCI) 결과이다. Sensory(right), Sensory(left), Motor(right), Motor(left)로 맞는 것은? / <sensory> - Rt. t2까지 2/2 t3 2/1 나머지 1/1 - Lt. t4까지 2/2 t5 2/1 t10까지 1/1 t11 1/0 나머지 0/0 / <motor> - Rt. C5~T1 5 L2~S1 0 - Lt. C5~T1 5 L2~S1 0 / Deep anal pressure n/y",
+  "choices": [
+   "T2 T4 T1 T1",
+   "T2 T4 T2 T4",
+   "?",
+   "?",
+   "?"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 87,
+  "stem": "51세 남자 환자, 3개월 전 발생한 척수손상 환자의 신경학적 평가(ISNCSCI, International Standards for Neurological Classification of Spinal Cord Injury) 결과이다. 다음 중 맞는 것은? / Sensory / | Right | Left / | Light touch | Pin prick | Light touch | Pin prick / C2 | 2 | 2 | 2 | 2 / C3 | 2 | 2 | 2 | 2 / C4 | 2 | 2 | 2 | 2 / C5 | 2 | 2 | 2 | 2 / C6 | 2 | 2 | 1 | 1 / C7 | 2 | 1 | 1 | 0 / C8 | 0 | 0 | 0 | 0 / Motor / | Right | Left / C5 | 5 | 5 / C6 | 5 | 5 / C7 | 5 | 5 / C8 | 4 | 4 / T1 | 2 | 4 / L2 | 0 | 1 / L3 | 0 | 0 / Sensory level : C7/C5, Motor level : C8/C7, Neurological level of injury(NLI) : C6 / Sensory level : C7/C6, Motor level : C8/C8, Neurological level of injury(NLI) : C5 / Sensory level : C6/C5, Motor level : C8/C7, Neurological level of injury(NLI) : C5 / Sensory level : C6/C5, Motor level : C8/C8, Neurological level of injury(NLI) : C6 / Sensory level : C6/C5, Motor level : C8/C7, Neurological level of injury(NLI) : C6",
+  "choices": [],
+  "answer": [],
+  "answerText": "없음"
+ },
+ {
+  "no": 88,
+  "stem": "교통사고로 경추가 골절된 척수손상환자의 이학적 검사 결과가 다음과 같았다. ASIA scale에 따른 신경손상 부위를 옳게 표시한 것은? / | 우측/좌측 | 우측/좌측",
+  "choices": [
+   "| C8/C8 (운동) | C5/C6 (감각)",
+   "| C8/C8 (운동) | C6/C7 (감각)",
+   "| C6/C7 (운동) | C5/C6 (감각)",
+   "| C6/C7 (운동) | C6/C7 (감각)",
+   "| C5/C6 (운동) | C5/C6 (감각)"
+  ],
+  "answer": [
+   3
+  ],
+  "images": [
+   "img/rm/p0088_1.png"
+  ]
+ },
+ {
+  "no": 89,
+  "stem": "47세 남자 환자, 3개월 전 발생한 척수손상 환자의 신경학적 평가 (ISNCSCI, International Standards for Neurological Classification of Spinal Cord Injury) 결과이다. 다음 중 맞는 것은? / Sensory / | Right | Left / | Light touch | Pin prick | Light touch | Pin prick / C2 | 2 | 2 | 2 | 2 / C3 | 2 | 2 | 2 | 2 / C4 | 2 | 2 | 2 | 2 / C5 | 2 | 2 | 2 | 2 / C6 | 2 | 2 | 1 | 1 / C7 | 2 | 1 | 1 | 0 / C8 | 0 | 0 | 0 | 0 / Motor / | Right | Left / C5 | 5 | 5 / C6 | 5 | 5 / C7 | 5 | 3 / C8 | 4 | 4 / T1 | 2 | 2 / L2 | 0 | 0 / L3 | 0 | 0",
+  "choices": [
+   "Sensory level : C7/C5 Motor level : C8/C7 Neurological level of Injury(NLI) : C6",
+   "Sensory level : C7/C6 Motor level : C8/C8 Neurological level of Injury(NLI) : C5",
+   "Sensory level : C6/C5 Motor level : C8/C7 Neurological level of Injury(NLI) : C5",
+   "Sensory level : C6/C5 Motor level : C8/C8 Neurological level of Injury(NLI) : C6",
+   "Sensory level : C6/C5 Motor level : C8/C7 Neurological level of Injury(NLI) : C6"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 90,
+  "stem": "다음 환자에서 미국 척수 손상 학회(ASIA)가 제시한 손상 신경 레벨과 장해 척도에 대한 설명 중 옳은 것은? (환자의 양측 상지의 운동 및 감각검사는 정상이었다. 자발적 항문 수축은 없었으나, 항문 주위에 통각은 일부 남아 있었다. 그림 2)",
+  "choices": [
+   "L1 ASIA B",
+   "L1 ASIA C",
+   "L1 ASIA D",
+   "L2 ASIA B",
+   "L2 ASIA C"
+  ],
+  "answer": [
+   2
+  ],
+  "images": [
+   "img/rm/p0090_1.png",
+   "img/rm/p0090_2.png"
+  ]
+ },
+ {
+  "no": 91,
+  "stem": "Pinprick의 수준은? (우/좌)",
+  "choices": [
+   "C5/C5",
+   "C6/C6",
+   "C7/C7",
+   "C8/C8",
+   "T1/T1"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 92,
+  "stem": "Light touch의 수준은? (우/좌)",
+  "choices": [
+   "C5/C5",
+   "C6/C6",
+   "C7/C7",
+   "C8/C8",
+   "T1/T1"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 93,
+  "stem": "ASIA scale은?",
+  "choices": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 94,
+  "stem": "운동 수준은?",
+  "choices": [
+   "C5/C5",
+   "C6/C6",
+   "C6/C7",
+   "C7/C7",
+   "C8/C8"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 95,
+  "stem": "Pinprick 의 수준은? (우/좌)",
+  "choices": [
+   "C5/C5",
+   "C6/C6",
+   "C7/C7",
+   "C8/C8",
+   "T1/T1"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 96,
+  "stem": "Light touch 의 수준은? (우/좌)",
+  "choices": [
+   "C5/C5",
+   "C6/C6",
+   "C7/C7",
+   "C8/C8",
+   "T1/T1"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 97,
+  "stem": "ASIA scale 은?",
+  "choices": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 98,
+  "stem": "운동 수준은?",
+  "choices": [
+   "C6/C5",
+   "C7/C5",
+   "C8/C6",
+   "C8/C7",
+   "T1/C7"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 99,
+  "stem": "1 년 전 C7/C7(sensory) C7/C7(motor) spinal cord injury ASI-A를 받은 25 세의 기타 질환이 없이 건강한 남자 환자가 가능한 activity 중 맞는 설명은?",
+  "choices": [
+   "혼자서 땅바닥에서 휠체어로 올라올 수 있다.",
+   "혼자서 catheterization을 이용해 배뇨를 할 수 있다.",
+   "혼자서 설 수 있다.",
+   "혼자서 휠체어로 언덕 경사로를 오를 수 있다.",
+   "Ankle-foot orthosis를 착용하고 혼자서 걸을 수 있다."
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 100,
+  "stem": "그림(휠라이 wheelie)은 척수손상 환자의 재활치료 시 시행하는 훈련법이다. 무엇을 위한 것인가?",
+  "choices": [
+   "삼두박근의 근력을 강화시키기 위한 훈련법이다.",
+   "고혈압을 막아주는 자세법이다.",
+   "다리의 부종을 완화시키기 위한 훈련법이다.",
+   "욕창방지를 위한 훈련법이다.",
+   "문턱을 넘기위한 훈련법이다."
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 101,
+  "stem": "수상 후 1년 된 제5흉수 마비(T5 level spinal cord injury) 환자가 두통과 식은땀을 흘리며 얼굴이 붉어지는 증상을 주소로 응급실로 내원하였다. BP는 200/120 mmHg였다. 이 증상의 원인 중 가장 의심해야 할 진단명과 그에 대한 처치법으로 맞는 것은?",
+  "choices": [
+   "Intracranial hemorrhage – brain MRI",
+   "Autonomic dysreflexia – bladder emptying",
+   "Urinary tract infection – antibiotics",
+   "Autonomic dysreflexia – ice pack",
+   "Intracranial hemorrhage – brain CT"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 102,
+  "stem": "수상 후 1년 된 제5흉수 마비(T5 level spinal cord injury) (21년도는 제 3 흉수 마비) 환자가 두통과 식은땀을 흘리며 얼굴이 붉어지는 증상을 주소로 응급실로 내원하였다. BP는 200/120 mmHg였다. 이 증상의 원인 중 가장 의심해야 할 진단명과 그에 대한 처치법으로 맞는 것은? / Fracture – x-ray (21년도는 Intracranial hemorrhage – brain MRI) / Autonomic dysreflexia – bladder emptying / Urinary tract infection - antibiotics / Autonomic dysreflexia – ice pack / Intracranial hemorrhage – brain CT",
+  "choices": [],
+  "answer": [],
+  "answerText": "22-28, 20-12 ② Autonomic dysreflexia – bladder emptying   19-29 ④ Autonomic dysr"
+ },
+ {
+  "no": 103,
+  "stem": "2 개월 전 제 7 경수 손상을 받은 35 세의 사지마비 환자가 tilt table standing 시 갑자기 어지러움을 호소하며 시야가 흐려진다고 하였다. 다음 중 틀린 설명은?",
+  "choices": [
+   "충분한 염분섭취가 도움이 된다.",
+   "탄력스타킹이나 복대를 착용한다.",
+   "환자의 혈압을 측정해 본다.",
+   "환자의 다리를 높이고 머리를 낮춘다.",
+   "소변을 배뇨를 시킨다."
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 104,
+  "stem": "척수손상으로 인한 하지완전마비 환자가 수상 후 3 개월이 경과한 상태에서 아침 기상 직 후 좌측 하지에 부종을 호소하였다. 우측 대퇴부 둘레는 21cm, 좌측 대퇴부의 둘레는 31cm였다. 다음 중 맞는 것은?",
+  "choices": [
+   "Heterptopic ossification을 의심하여 baclofen을 투여한다.",
+   "골절을 우선적으로 의심하여 femur AP, lateral, oblique 단순촬영을 실시한다.",
+   "환자의 호흡이 가빠지면서 열이나면 폐렴을 의심하고 바로 항생제를 투여한다.",
+   "즉시 pneumatic compression을 시행한다.",
+   "일단 하지의 움직임을 피하고 침상안정을 시킨다."
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 105,
+  "stem": "70세 뇌경색 환자가 중환자실 치료 이후 천골 부위에 욕창이 발생하였다. 기저부의 80%가 노란색 딱지 (sludge)로 덮여 있고 삼출물의 양이 많은 stage에 해당하는 욕창으로 진단하였다. 환자의 적절한 드레싱 방법은?",
+  "choices": [
+   "hydrocolloid",
+   "transparent film",
+   "foam",
+   "wet to wet gauze",
+   "wet to dry gauze"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 106,
+  "stem": "척수 손상환자에서 천추 부위에 3x3cm의 욕창이 발생하였다. 욕창에서는 삼출물과 심하게 썩는 냄새가 났다. 다음 처치 중 옳은 것은?",
+  "choices": [
+   "면봉(Swab)을 이용한 균배양검사를 시행하여 감염여부를 확인한다.",
+   "혈청 총단백질양이 최근 영양상태를 파악하는 민감한 지표이다.",
+   "Duoderm을 이용하여 치료한다.",
+   "골수염 진단에 MRI가 유용하다.",
+   "대변이 욕창에 닿는 것을 방지하기 위하여 도넛 모양의 방석을 처방한다.",
+   "항생제는 내성균 생성을 유발할 수 있으므로 사용하지 않는다."
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 107,
+  "stem": "척수 손상환자에서 천추 부위에 3x3cm의 욕창이 발생하였다. 욕창에서는 삼출물과 심하게 썩는 냄새가 났다. 다음 처치 중 옳은 것은?",
+  "choices": [
+   "항생제는 내성균 생성을 유발할 수 있으므로 사용하지 않는다.",
+   "혈청 총단백질양이 최근 영양상태를 파악하는 민감한 지표이다.",
+   "Duoderm을 이용하여 치료한다.",
+   "골수염 진단에 MRI가 유용하다.",
+   "대변이 욕창에 닿는 것을 방지하기 위하여 도넛 모양의 방석을 처방한다."
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 108,
+  "stem": "다음 중 욕창의 호발부위가 아닌 곳은?",
+  "choices": [
+   "Sacrum",
+   "Calcaneus",
+   "Wrist",
+   "Greater trochanter",
+   "Occiput"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 109,
+  "stem": "완전척추손상에서 흉수 6 번을 기준으로 상부와 하부 손상 시 발생률에 뚜렷한 차이를 보이는 것 2 가지는?",
+  "choices": [],
+  "answer": [],
+  "answerText": "9. 변온증, 10. 자율신경 반사부전"
+ },
+ {
+  "no": 110,
+  "stem": "편측 하지에 국소 열감 및 부종이 있는 경우 가능한 진단 2 가지는?",
+  "choices": [],
+  "answer": [],
+  "answerText": "2. 골절, 8. 이소성 골화증"
+ },
+ {
+  "no": 111,
+  "stem": "2개월 전 낙상으로 인해 발생한 제7경수 마비(C5 level spinal cord injury) 환자가 스스로 소변을 보지 못하여, 도뇨관을 유지한 상태로 5일간 배뇨일지를 기록하였다. 배뇨장애의 진단과 평가를 위해 객관적으로 방광의 상태를 평가할 수 있는 검사 방법은?",
+  "choices": [
+   "잔뇨측정",
+   "요세균검사",
+   "방광경검사",
+   "요역동학검사",
+   "신장/방광초음파"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 112,
+  "stem": "젊은 남자가 태권도 수련 중 머리 위로 앞차기를 한 후 발생한 우측 둔부의 통증을 호소하였다. 신체검사에서 좌골조면(ischial tuberosity)의 압통을 보였고, 복와위(prone)에서 저항에 대하여 능동적 슬관절 굴곡 또는 능동적 고관절 신전 시 통증을 호소하였다. 원인 구조물은?",
+  "choices": [
+   "hamstring muscle",
+   "piriformis muscle",
+   "trochanteric bursa",
+   "iliotibial band",
+   "gluteus maximus muscle"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 113,
+  "stem": "척추관협착증에서 하지 파행(claudication)이 악화되는 상황은?",
+  "choices": [
+   "상체를 앞쪽으로 기울일 때",
+   "쪼그려 앉을 때",
+   "자전거 검사 시행할 때 (21년도는 자전거를 탈때)",
+   "언덕을 내려갈 때",
+   "걸음을 멈춰 설 때"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 114,
+  "stem": "다음중 요추의 굴곡 시에 통증을 일으키는 질환은?",
+  "choices": [
+   "Facet syndrome",
+   "Spinal stenosis",
+   "Spondylolysis",
+   "Spondylolisthesis",
+   "Internal derangement of disc"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 115,
+  "stem": "다음 중 요통환자를 위한 견인치료(traction) 효과와 관계 없는 것은?",
+  "choices": [
+   "추간공(intervertebral foramen)의 확대",
+   "후 관절(facet joint)의 분리",
+   "척추주의 인대의 신장",
+   "척추주의 근육의 긴장도 증가",
+   "척추간 공간(intervertebral space)확대"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 116,
+  "stem": "경추부 견인 치료방법에 관한 설명으로 옳은 것은?",
+  "choices": [
+   "누운 자세보다 앉은 자세에서 경추의 제어가 용이하며 환자가 편안하다.",
+   "척추 동맥질환이 있을 때 시행해서는 안 된다.",
+   "견인 효과를 위해서는 최소한 10 파운드의 견인력이 필요하다.",
+   "견인은 10 도 이상 경추를 신전 시킨 상태에서 시행하는 것이 좋다.",
+   "가장 많은 견인력을 가하기 위해서 지속적 견인이 사용된다."
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 117,
+  "stem": "골다공증 치료를 위한 약제 중 골 형성 촉진 작용은 하는 것은?",
+  "choices": [
+   "Raloxifen",
+   "Calcitonin",
+   "Teriparatide",
+   "Denosumab",
+   "Bisphosphonate"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 118,
+  "stem": "근골격계 통증 가운데 red-flag sign 시사하는 증후로 가능성이 가장 낮은 것은?",
+  "choices": [
+   "지속되는 고열",
+   "치료에도 불구하고 통증이 심해질 경우",
+   "체중의 감소",
+   "이전의 암병력",
+   "통증의 위치가 변하는 경우"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 119,
+  "stem": "11세 여아가 전 척추단순영상 검사에서 35도(Cobb angle)의 흉요추측만증을 보였으며, apex는 T4였다. 적절한 치료 계획은?",
+  "choices": [
+   "수술적 치료",
+   "Boston brace",
+   "Philadelphia brace",
+   "보조기 착용하지 않고 경과 관찰",
+   "Milwaukee brace"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 120,
+  "stem": "11세 여아가 전 척추단순영상 검사에서 35도(Cobb angle)의 흉요추측만증을 보였으며, apex는 T4였다. 적절한 치료 계획은? / PS: T4가 아니라 T10이었다는 말도 있었습니다.",
+  "choices": [
+   "수술적 치료",
+   "Boston brace",
+   "Philadelphia brace",
+   "보조기 착용하지 않고 경과 관찰",
+   "Milwaukee brace"
+  ],
+  "answer": [
+   5,
+   2
+  ]
+ }
+]

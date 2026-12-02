@@ -1,0 +1,964 @@
+[
+ {
+  "no": 881,
+  "section": "췌장 낭성 종양",
+  "tag": "4학년 외과학 본시 16-39",
+  "question": [
+   "다음 췌장의 낭성 종양에 관한 설명으로 옳은 것은?",
+   "① 비교적 드문 종양으로 전체 췌장종양의 1% 만을 차지한다.",
+   "② 가성낭종과의 감별이 중요하고 남성에서 호발한다.",
+   "③ 진단방법의 발전으로 수술 전 낭성질환의 감별이 쉬워졌다.",
+   "④ 장액성 낭성종양은 남성 질환 중 예후가 가장 나쁘다.",
+   "⑤ 크기가 3 cm 보다 작은 점액성 낭성종양은 경과 관찰한다"
+  ],
+  "answer": [
+   "답: 3.",
+   "해설: 사비스톤에 그대로 써있습니다. 우리나라에서 IPMN은 남성에서 호발하긴 하지만 기본적으로 낭성 종양은 여성에서 호발합니다. 췌장 종양 중 췌장암 다음으로 두번째로 흔하며, 진단방법의 발전으로 수술 전 낭성질환의 감별이 쉬워져서 외과의들이 이를 잘 알아야 한다고 하고 있습니다. 예후가 가장 나쁜 건 점액성이고 얘는 그냥 절제합니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 882,
+  "section": "췌장 낭성 종양",
+  "tag": "4학년 외과학 본시 19-46, 22-46, 23-46, 25-46",
+  "question": [
+   "24세 여자가 특별한 증상은 없으나 건강 검진상 발견된 췌장의 종괴로 왔다. 복강경 원위부 췌장절제술을 시행하였다. 사진 16-1에서와 같이 CT소견상 낭벽 주위에 석회화가 동반되어 있고, 절제 표본(사진 16-2)에서 출혈성 괴사부분이 관찰되며, 조직 검사(사진 16-3)에서 비교적 균일한 크기의 세포로 구성되어 있으며 둥근핵과 호산성의 과립성 세포질을 가지고 있었다. 진단은? (박다연)",
+   "① 장액낭종",
+   "② 점액낭종",
+   "③ 고형가유두상종양",
+   "④ 췌관내유두상점액종",
+   "⑤ 췌장신경내분비종양"
+  ],
+  "answer": [
+   "답: 3.",
+   "해설: 위에 표에 정리되어 있긴 합니다만, 중요한 것 위주로 다시 정리해보겠습니다",
+   "SCN : 예후 좋음, 절제 증상 없는 한 안 함. 췌장 어디든. 여러 개 작은 낭종으로 구성돼있어 벌집모양을 이루는 경우가 많음. 그러나 안에 출혈을 동반하는 경우도 많음. 조직학적으로 cuboidal cells.",
+   "MCN : 예후 가장 안 좋음, 절제 그냥 함. 췌장 체부와 미부. 보통 하나, 두 개의 방으로 구성됨. 석회화 가능. 조직학적으로 ovarian-like stroma(spindle cells).",
+   "IPMN : 5-70대 남성 호발, 예후 안 좋음. 주췌관은 췌장 두부, 분지췌관은 미부. 절제는 주췌관/분지췌관에 따라 달라지며 주췌관은 그냥 절제, 분지췌관은 3cm 이상, mural nodule의 존재, 주췌관의 7mm 이상 확장일 때 절제. Mucin 분비가 엄청나서 내시경에서 mucus가 AOV로 새어나오는 게 야마 사진. 조직학적으로 columnar cell.",
+   "SPT : 예후 안 좋음, 절제 그냥 함. 췌장 두부 또는 미부. 여러 개 방으로 구성된 경우가 많음, 석회화, 출혈을 잘 동반함. 조직학적으로 round cell with eosinophilic cytoplasm, papillae 형성.",
+   "소화기내과에서는 EUS-FNA 결과도 중요하게 생각하는데 소화기내과 공부할 때 하시면 되겠습니다…",
+   "본 증례에서는 석회화, 출혈, 조직학적으로 papilla와 round cell with eosinophilic cytoplasm을 통해 SPT임을 알 수 있습니다."
+  ],
+  "images_q": [
+   "img/su/p0882_1.png",
+   "img/su/p0882_2.jpeg",
+   "img/su/p0882_3.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 883,
+  "section": "췌장 낭성 종양",
+  "tag": "3학년 외과학 재시 16-1-26",
+  "question": [
+   "다음의 췌장의 낭성 종양 중 췌관 내 유두상 점액 종양에 관한 설명 중 맞는 것은?",
+   "① 형태학적으로 주췌관형과 분지췌관형으로 나눈다.",
+   "② 다른 낭성 종양에 비해 복통을 포함한 췌장염 증상이 호발한다.",
+   "③ 성장이 빨라 예후가 좋지 못하다.",
+   "④ 30-40대 여성에서 호발하며 췌 미부에 많이 발생한다.",
+   "⑤ 예방적 췌전절제술이 치료 성적 향상에 도움을 준다."
+  ],
+  "answer": [
+   "답: 2.",
+   "해설: 형태학적이 아니라 주췌관과의 연결성으로 판단합니다. 50~70대의 남성, 췌두부에 호발. 예방적 췌전절제술을 할 만큼 나쁜 놈이 아닙니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 884,
+  "section": "췌장 낭성 종양",
+  "tag": "3학년 외과학 본시 19-2-46",
+  "question": [
+   "60세 남자환자 과거력에서 특이 소견 없는 분으로 만성 소화불량과 상복부 통증으로 내원하여 검사를 시행하였다. 내시경 검사와 MRI 소견은 사진 13-1, 13-2와 같았다. 수술이 바로 필요한 경우는?",
+   "① 주췌관의 너비 5-9mm",
+   "② 조영증강이 없는 벽내결절(mural nodule)",
+   "③ 췌두부에 낭성병변을 동반한 폐쇄성 황달",
+   "④ 분지췌관의 낭성병변의 크기가 2cm",
+   "⑤ 림프절 종대를 동반한 췌장염"
+  ],
+  "answer": [
+   "답: 3.",
+   "해설: 환자의 증상, 내시경 소견, MRI 소견 결과 IPMN(intraductal papillary mucinous neoplasm)이 의심된다. IPMN의 surgery indication에는 absolute와 relative가 있으며 absolute에 황달이 포함되어 있다. 나머지 보기는 다음과 같다.",
+   "① 주췌관의 너비 10mm 이상이면 absolute, 5-9mm는 relative",
+   "② relative indication",
+   "④ 낭성병변의 크기가 3cm 이상이면 relative indication",
+   "⑤ IPMN으로 인한 림프절 종대 및 췌장염은 relative indication",
+   "- 2019 1학기 소화기학 8-4, KMLE 외과 각론 췌장 파트 p. 347       -16 김영아 풀이",
+   "위의 풀이와 약간 다른 내용의 적응증이 기술되어 있는데, 그야말로 바로 수술해야 하는 경우로 보입니다. 차상우 교수님 강의록에 따른 수술 적응증은 치료하기 위해서는 경과관찰하지 못하고 수술해야 하는 경우로 생각하시면 되겠습니다."
+  ],
+  "images_q": [
+   "img/su/p0884_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 885,
+  "section": "췌장 낭성 종양",
+  "tag": "4학년 외과학 본시 14-24, 본시 13-19",
+  "question": [
+   "다음은 췌장에서 발생하는 질환에 대한 수술 적응증 및 시기에 대한 설명이다. 잘못 된 것은?",
+   "① IPMN에서 branch type은 보통 직경 3cm 이상일 때 수술을 고려한다.",
+   "② IPMN에서 주췌관형은 암발생 빈도가 높아 발견 즉시 수술을 고려한다.",
+   "③ 췌장가성낭종은 직경 5cm 이상으로 6주 이상 지속될 때 수술을 고려한다.",
+   "④ 급성 췌장염에서 괴사성 췌장염으로 진단되면 즉시 수술하여 괴사조직을 제거해야 한다.",
+   "⑤ 만성 췌장염에서 췌십이지장절제술을 하기도 한다."
+  ],
+  "answer": [
+   "답: 4.",
+   "#17 : 즉시 수술이 아니라 앞에서 언급한 것처럼 환자 vital stable하면 보존적 치료 후 2-3주 후에 수술해도 된다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 886,
+  "section": "췌장 낭성 종양",
+  "tag": "3학년 외과학 22-02, 21-2-06",
+  "question": [
+   "6. 다음 중 췌관내 유두상 점액 종양(intraductal papillary mucinous neoplasm, IPMN) 에 대한 설명중 옳은것은?",
+   "1) IPMN이 전체 췌장을 미만성으로 침범한 경우 췌전절제술을 고려해야 하는데, 췌전절제술을 시행하더라도 당뇨와 소화기능 장애는 드문 경우에서 나타나기 때문에 전신 상태가 양호한 경우에는 종양의 완전 절제를 위해 우선적으로 고려한다.",
+   "2) 2012년과 2017년 세계췌장학회에서 발표된 가이드라인에 따르면, IPMN에서 a. 황달과 같은 증상이 있는 경우, b. 벽내결절이 10mm 이상인 경우, c. 주췌관 확장이 5mm 이상인 경우에는 high risk stigmata라고 하여 적극적인 절제를 우선하도록 권고하고 있다.",
+   "3) IPMN은 과도한 점액질의 분비로 인하여 췌액의 흐름을 막아 반복적인 췌장염을 일으킨다.",
+   "4) IPMN의 병태생리학적 특징상 실제 종양의 위치와 췌관의 확장부위가 반드시 일치한다.",
+   "5) High risk stigmata까지는 아니지만 종양의 악성위험도가 높아질 수 있는 경우를 worrisome feature라고 정의하며, cyst > 5cm, enhancing mural nodule < 10mm, thickened or enhancing cyst walls 등의 소견이 있다."
+  ],
+  "answer": [
+   "답 : 3번",
+   "해설:",
+   "1번) 우선 부분 절제술이 1차 치료입니다.",
+   "2번) High risk stigmata: (1) IPMN으로 인한 Obstructive jaundice (2) 주췌관 확장 10mm 이상 (3) Enhancing mural modules 5mm 이상",
+   "3번) 맞습니다.",
+   "5번) IPMN은 형태학적으로 침범한 관에 따라 branch duct, main duct, mixed IPMN으로 나누기에 틀린 것 같아요.",
+   "2,4번) 사비스톤 표에 따르면 worrisome feature는 cyst > 3cm , enhancing mural nodule <5mm입니다."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0886_1.png"
+  ]
+ },
+ {
+  "no": 887,
+  "section": "췌장 낭성 종양",
+  "tag": "2학년 소화기학 본시 20-100",
+  "question": [],
+  "answer": [
+   "답: 3",
+   "해설: 수술 적응증은 MD-IPMN이거나 3cm 이상의 BD-IPMN일 때 수술이라고합니다. (본2-김형철 교수님 수업)",
+   "이 표를 다시 보면 mural nodule이 있는 경우 그냥 수술 하는 거 같아요. 따라서 나,다"
+  ],
+  "images_q": [
+   "img/su/p0887_1.png"
+  ],
+  "images_a": [
+   "img/su/p0887_2.png"
+  ]
+ },
+ {
+  "no": 888,
+  "section": "비장절제술",
+  "tag": "3학년 외과학 본시 13-1-61",
+  "question": [
+   "외상으로 비장절제술을 받은지 6개월 된 5세 환아가 갑작스런 고열, 오한, 구토로 내원하였다. 입원 후 갑자기 심한 저혈압, 혼수 상태가 나타났다. 이 환자 혈액배양에서 가장 흔하게 나타나는 균주는?",
+   "① E.coli",
+   "② Klebsiella pneumoniae",
+   "③ Staphylococcus aureus",
+   "④ Pseudomonas aeruginosa",
+   "⑤ Streptococcus pneumoniae"
+  ],
+  "answer": [
+   "답: 5.",
+   "해설: OPSI=Overwhelming post-splenectomy infection. 원인균주는 S. pneumoniae, N. meningitidis, H. influenzae b. 그래서 예방적으로 백신. – Sabiston p.1567"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 889,
+  "section": "비장절제술",
+  "tag": "3학년 외과학 재시 16-1-30",
+  "question": [
+   "다음 중 복강경 비장절제술(splenectomy)의 가장 흔한 적응증은?",
+   "① ITP (Idiopathic Thrombocytopenic Purpura)",
+   "② Hereditary spherocytosis",
+   "③ Lymphoma",
+   "④ Splenic cyst",
+   "⑤ Splenic abscess"
+  ],
+  "answer": [
+   "답: 1.",
+   "해설: 외웁시다.",
+   "#17 ITP >> Spherocytosis >> Lymphoma >> Others including benign tumor",
+   "Reference : https://ls.amegroups.com/article/view/5747/html"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 890,
+  "section": "비장절제술",
+  "tag": "3학년 외과학 본시 14-1-39",
+  "question": [
+   "43세 여자가 고열, 복통으로 응급실에 내원하여 시행한 CT소견(그림 6)이다. 다음 질환에 관한 설명으로 옳은 것은?",
+   "① Non-parasitic spleen cyst로 의심된다.",
+   "② 응급 배액술 및 항생제 치료를 시작한다.",
+   "③ 보존적 치료로 90% 이상 회복 가능하다.",
+   "④ 50% 이상에서 calcified rim을 동반한다.",
+   "⑤ 응급 비장 절제술을 시행한다."
+  ],
+  "answer": [
+   "답: 5.",
+   "해설: Splenic cyst가 아닌 splenic abscess로 의심되며, 대부분 endocarditis, OM, IV drug use로 인해 이차적으로 발생. 치료는 unilocular하냐 multilocular하냐에 따라 달라지며, 어른의 1/3은 multi, 소아의 1/3은 uni.인데 본 환자는 성인임에도 multi네요. Splenectomy와 anti로 치료합니다. Unilocular하면 배액술과 항생제 치료로 좋아집니다. -Sabiston p. 1564",
+   "#17 : 고열, 복통의 증상으로 보아 abscess가 더 의심되지만 splenic cyst나 abscess나 둘 다 비장절제술의 적응증이다"
+  ],
+  "images_q": [
+   "img/su/p0890_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 891,
+  "section": "비장절제술",
+  "tag": "3학년 외과학 본시 19-2-47",
+  "question": [
+   "70세 남자 환자 과거력에서 심내막염으로 약물치료 중인 분으로 하루 전 발생한 열을 동반한 좌상복부 불편감과 흉통을 주소로 내원하였다. 내원하여 시행한 CT 소견은 사진 14와 같았다. 가장 적절한 치료는?",
+   "① 항생제 투여",
+   "② 항생제 투여 및 경피 배농술",
+   "③ 항생제 투여 및 비장절제술",
+   "④ 비장 부분절제술",
+   "⑤ 복강경 농양배농술"
+  ],
+  "answer": [
+   "답: 3.",
+   "해설: multilocular splenic abscess이므로 절제합니다."
+  ],
+  "images_q": [
+   "img/su/p0891_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 892,
+  "section": "비장절제술",
+  "tag": "3학년 외과학 22-02, 21-2-05",
+  "question": [
+   "68세 남자, 3개월전 경운기 전복사고로 가슴과 옆구리 통증으로 내원 후 보존적 치료받고 퇴원하였다. 내원 1주일전부터 숨만 쉬어도 발생하는 좌상복부 통증으로 내원하였다. 혈액검사와 활력징후는 특이소견 없었다. 복부 CT소견은 다음과 같았다. 치료는?  (3학년 19-2-47과 같은 CT소견)",
+   "1. 경과 관찰 2. 항생제 치료 3. 경피적 배액 4. 비장 절제술 5. 원위부 췌장절제술"
+  ],
+  "answer": [
+   "답 : 4번",
+   "해설: CT가 19년도 문제와 같다면 multilocular splenic abscess인데 splenic abscess는 대부분 다른 장기에서의 감염이 혈행전파되어 발생하지만 prior trauma, 악성종양, polycythemia vera, hemoblobinopathies, AIDS 등에서도 발생할 수 있습니다. 감염이 혈행전파된 케이스가 아니기 때문에 혈액검사와 활력징후가 정상인 것으로 생각됩니다. Unilocular는 경피적 배액과 항생제, multilocular는 비장 절제술과 항생제로 치료합니다. Abscess 사진만 봐도 풀 수 있지만, 원인을 바꿔서 출제했으니 다른 원인들도 눈에 발라두면 좋겠네요."
+  ],
+  "images_q": [
+   "img/su/p0892_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 893,
+  "section": "비장절제술",
+  "tag": "3학년 외과학 본시 23-02-35",
+  "question": [
+   "비장절제술 받은 소아, 갑자기 열나고 의식 없어지고 바이탈 흔들림. 원인균 가장 유력한 것?",
+   "① E. coli",
+   "② S. pneumoniae",
+   "③ Klebsiella pneumoniae",
+   "④ Pseudomonas aeruginosa",
+   "⑤ Staphylococcus aureus",
+   "A:2번",
+   "OPSI는 주로 S.pneumoniae, N.meingitidis, H. influenzae에 의해서 일어납니다.",
+   "OPSI는 비장 절제 이후 일어날 수 있는, 급성 패혈증입니다.",
+   "4학년 외과학 본시 16-48, 15-12",
+   "72세 남자 환자 양쪽 하지의 간헐적 파행(claudication)과 발의 통증이 있어 병원에 왔다. Ankle-Brachial Index는 0.7/0.7이었으며, 흉통은 없고 흉부 X-선 검사와 심전도는 정상이다. 하지 혈관조영 컴퓨터촬영 소견(그림 2)이다. 진단은?",
+   "① 버거씨병",
+   "② 심부정맥혈전증",
+   "③ 대퇴동맥폐색증",
+   "④ 급성동맥색전증",
+   "⑤ 대동맥류"
+  ],
+  "answer": [
+   "답: 3.",
+   "해설: ABI의 양측성 감소와 혈관조영술 상 양측의 대퇴동맥의 폐쇄가 보이네요. 의심의 여지가 없습니다… 급성동맥 색전증은 보통 단측으로 올 뿐더러 환자는 MI나 MS, A.fib의 증거가 없네요."
+  ],
+  "images_q": [
+   "img/su/p0893_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 894,
+  "section": "동맥경화성 만성 동맥폐색질환",
+  "tag": "4학년 외과학 본시 13-37",
+  "question": [
+   "고혈압, 당뇨가 있는 만성 하지동맥 폐색증 환자에 관한 설명 중 틀린 것은?",
+   "① Ankle brachial index는 1.3 이상 상승한다.",
+   "② Ankle brachial index는 0.9 이하로 감소한다.",
+   "③ 허혈성 궤양이 없어도 휴식 시 동통 호소 시 혈관우회술을 시행한다.",
+   "④ 당뇨 환자에서 more aggressive sudden ischemia를 보인다.",
+   "⑤ Ulceration과 necrosis 발생하면 감염의 우려가 있어 우선 necrosis 된 부위를 제거한 후 혈관우회술을 시행한다."
+  ],
+  "answer": [
+   "답: 4.",
+   "해설: ABI는 1.1이 정상이고 0.9 미만이 비정상이라고 알고 계시겠지만, 당뇨나 만성 신부전 환자에서는 1.3이상도 tibial a.의 경화가 심해 눌리지 않아 발생하는 비정상 소견입니다. 즉, 당뇨나 만성 신부전 환자에서는 1.3 이상으로 상승하는 것도 가능하다는 거죠. Rest pain은 critical limb ischemia를 의미하는 소견으로 intervention 없이는 limb loss될 가능성을 높이는 요소입니다. Ulcer로 인한 necrosis가 발생하면 일단 debride하고 revascularization을 고려할 수 있습니다. 당뇨병에서는 감각이 떨어지기 때문에 통증을 덜 느껴서 처음 왔을 때 진행된 상태일 수 있습니다. 따라서 갑작스런 허혈을 보인다는 말은 틀린 것 같습니다. 정확한 표현을 찾지는 못했지만 다른 것들이 맞는 것 같습니다… - Sabiston p. 1756-1759"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 895,
+  "section": "동맥경화성 만성 동맥폐색질환",
+  "tag": "4학년 외과학 21-13",
+  "question": [
+   "59세 남성이 오래 걸으면 다리가 아프다고 내원하여 촬영한 영상이다. 적절한 치료 계획은?",
+   "① 대동맥-대퇴동맥 우회술",
+   "② 혈전용해제",
+   "③ 항응고제",
+   "④ 항혈소판제",
+   "⑤ 스타틴"
+  ],
+  "answer": [
+   "답: 4.",
+   "해설:",
+   "17) [광전 장재영] 문제 지문이나 영상이 완벽하진 않습니다만, 주어진 지문만으로도 선지를 고르는 데는 문제가 없습니다.",
+   "하지 파행의 중증도 판정에 가장 널리 쓰이는 Fontaine/Rutherford category에 따르면, Rutherford category 0~3까지는 medical therapy를, 4 이상은 critical limb ischemia로 open or endovascular therapy를 권고하고 있습니다.",
+   "Rutherford Category 4 는 안정 시에도 통증이 있는 것이므로, 환자가 호소하는 증상으로 보았을 때 category 3 이하임을 알 수 있습니다. 따라서 동맥경화의 내과적 치료인 항혈소판제가 답이 되겠습니다.",
+   "PAOD에서 critical limb ischemia가 아니면 재관류치료보다는 항혈소판제 치료가 우선된다는 개념으로 푸는 문제였습니다"
+  ],
+  "images_q": [
+   "img/su/p0895_1.jpeg"
+  ],
+  "images_a": [
+   "img/su/p0895_2.jpeg"
+  ]
+ },
+ {
+  "no": 896,
+  "section": "비동맥경화성 동맥질환",
+  "tag": "4학년 외과학 26-1-24. 버거씨병 야마 (문제 미복원)",
+  "question": [
+   "[버거씨병(Thromboangiitis obliterans)]",
+   "혈관 염증으로 혈관이 좁아져 혈액 공급이 감소해 허혈이 나타나는 질환으로, 40세 미만 젊은 흡연자 남성에서 많이 나타난다. Triad는 간헐적 파행증+레이노현상+이동성 표재성 혈전정맥염(migratory superficial thrombophlebitis)로, 혈관 조영술에서 corkscrew collateral vessels가 보이는 것이 특징이다. 금연 이외에는 진행을 막을 수 있는 특별한 치료가 없고, 레이노현상에 DHP CCB, 감염 동반시 항생제 치료해볼 수 있다. 질환이 진행될 경우 결국 amputation이 필요하다.",
+   "3학년 외과학 본시 19-1-49, 4학년 외과학 본시 18-49",
+   "40세 남자 환자 한 달 전부터 발생한 우측 발의 간헐적 통증을 주소로 내원하였다. 과거력에서 15 pack/year 흡연력 외에 다른 질환은 없었다. 간헐적 파행은 없었으며, 진찰 소견에서 우측 발은 창백해 보이나 침대 아래로 내리면 붉어졌다. 발에 상처는 없으나 발톱이 두꺼워져 있었다. 발목상완지수는 우측에서 0.7, 좌측은 1.1 이었다. 도플러 초음파 검사에서 우측 전경골동맥에서 측정한 파형은 단상성(monophasic)이며 색도플러 검사에서 “dot sign”이 보엿다. 정확한 진단을 위해 혈관조영촬영(사진 13)을 시행하였다. 치료는?",
+   "① 금연",
+   "② 풍선혈관확장술",
+   "③ 스텐트 삽입술",
+   "④ 자가혈관 우회술",
+   "⑤ 인조혈관 우회술",
+   "딥: 1."
+  ],
+  "answer": [
+   "해설: 버거씨병입니다. 45세 이전의 흡연력이 있는 남자에서 distal limb ischemia와 localized digital gangrene을 보입니다. 팔꿈치나 무릎 위로 proximal arterial lesion은 없고 동맥경화증의 risk factor도 없는 것이 특징입니다. Polyarteritis nodosa vasculitis의 형태로, rest pain, ulceration을 호소합니다. 체적기록법(plethysmography)에서 사지의 말단에서 폐쇄성 동맥 파형을 보입니다. 동맥혈관조영술은 무릎 밑 동맥의 이상과 발등 동맥의 미만성 폐쇄로 인한 tortous, corkscrew collateral 을 보여주고 이는 진단적 소견입니다. 치료로는 금연을 하면 관해가 일어납니다. 손가락 궤양은 적극적인 창상 관리로 나을 수 있지만, 하지 질환의 1/3 가량은 결국 절단합니다. Critical limb ischemia(rest pain)에서 해부학적으로 적합하다면 혈관우회술이나 혈관내 시술을 고려해야 하지만 distal-to proximal 양상의 질병 진행이 있으면 하면 안 됩니다. 현재로서는 약물치료는 없습니다.",
+   "본 증례에서, 45세 이전의 흡연력이 있는 남성이 발의 통증과 창백한 발, 두꺼워진 발톱이 보입니다. ABI에서는 0.9 미만이고, 도플러에서 무릎 아래의 전경골 동맥에서 monophasic, dot sign이 관찰됩니다. Triphasic pattern을 보이는 것이 정상인 도플러에서 monophasic pattern은 75% 이상의 심각한 협착을 의미하고 Dot sign은 corkscrew collateral의 혈류가 정상으로 보이는 것입니다. 혈관조영술에서도 Rt. anterior tibial a.의 폐색으로 인한 원위부에 corkscrew collateral이 관찰됩니다. 버거씨병으로 진단하고 금연치료를 할 수 있겠습니다. Rest pain은 없고 중력에 의해 혈류가 좋아지면 붉은색이 돌아오는 것으로 봐서 아직 critical limb ischemia는 아닌 것으로 보이고 따라서 수술적 치료를 할 단계는 아닙니다. -Sabiston p. 1780"
+  ],
+  "images_q": [
+   "img/su/p0896_1.png",
+   "img/su/p0896_2.jpeg"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 897,
+  "section": "비동맥경화성 동맥질환",
+  "tag": "4학년 외과학 21-17. 3학년 외과학 본시 23-02-20, 25-01-31",
+  "question": [
+   "34세 남성이 6개월 전부터 보행시 좌측 장딴지에 통증을 호소하여 내원하였다. 1개월 전부터 좌측 엄지발가락은 까매져있었다고 한다. 17갑년의 흡연력이 있고 ABI는 우측 0.91, 좌측 0.43이다. 혈관조영술 상 다음과 같을 때 적절한 진단은?",
+   "(조은정)",
+   "① Thromboangiitis obliterans",
+   "② Peripheral arterial occlusive disease",
+   "③ Deep vein thrombosis",
+   "④ Acute limb ischemia",
+   "⑤ Critical limb ischemia"
+  ],
+  "answer": [
+   "답: 1.",
+   "해설: [광전 정세휘] Corkscrew collaterals 가 혈관조영술에서 보이고 있고(pathognomic), 흡연하는 젊은 남성(20-35세)임을 고려했을 때 상/하지의 원위부의 small& medium sized a. v. 을 침범하는 염증성 폐쇄 질환인 버거씨병, Thromboangiitis obliterans를 생각해 볼 수 있다. 참고로 uptodate에 의하면 PAOD와의 감별점으로 말초혈관질환의 risk facotr인 고혈압이나 고콜레스테롤혈증을 생각해볼 수 있다.",
+   "#20",
+   "해설: 17갑년 흡연력이 있고, 엄지발가락이 꺼매지며, Thromboangiitis obliterans(Buerger’s disease)의 특징적인 Angiography 소견인 smooth, tapering segmental lesion이 보입니다."
+  ],
+  "images_q": [
+   "img/su/p0897_1.jpeg"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 898,
+  "section": "비동맥경화성 동맥질환",
+  "tag": "3학년 외과학 본시 23-02-37",
+  "question": [
+   "34세 남성, 과거력으로 HTN DM CKD, 죄상완에 인조혈관으로 투석 중이다. 1주 전부터의 투석부위의 열감, 고름, 발열, 오한, 의식은 명료하며, 생징후는 정상. 처치는?",
+   "① 절개배농",
+   "② 배액",
+   "③ 혈관결찰",
+   "④ 인조혈관 교체",
+   "⑤ 인조혈관 제거",
+   "A:5번",
+   "인조혈관으로 인한 감염입니다.",
+   "배액은 감염된 인조혈관제거 없이는 효과적이지 못합니다. 따라서 먼저 완전 제거를 통해 감염조절을 하고, 그 이후에 다시 인조혈관을 삽입하는 것이 맞습니다.",
+   "3학년 외과학 본시 25-01-46",
+   "46. 59세 남자가 걷다가 갑작스러운 우측 종아리 통증과 뻣뻣해지는 느낌을 느껴 내원하였다. 발을 보니 좌측에 비해 창백하였고 족배동맥(발등동맥) 맥박이 느껴지지 않았다. 혈압은 150/89 mmHg, 맥박은 100회/분 체온은 36.6°C 이었다. 환자에서 촬영한 심전도검사와 컴퓨터단층혈관조영 사진은 다음과 같았다. 진단은?",
+   "버거씨 병",
+   "레이노병",
+   "베흐체트",
+   "급성동맥폐쇄증",
+   "결절다발동맥염"
+  ],
+  "answer": [
+   "답: 4번",
+   "[검토: 20 조은정]",
+   "EKG를 보면 Afib을 관찰할 수 있고, Angio 상에서 Rt. Popliteal a. 부위 혈류가 관찰되지 않는 소견이 있습니다. 즉 Afib에 의해 혈전이 발생하여 해당 부위를 막은 것을 유추할 수 있고,",
+   "*급성 동맥 폐쇄의 증상 (6P): pain, pallor, paresthesia, paralysis, pulselessness, poikilothermia (=cold sensation)",
+   "환자는 6P 중pain, pallor, paralysis, pulselessness를 호소하고 있습니다."
+  ],
+  "images_q": [
+   "img/su/p0898_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 899,
+  "section": "급성 동맥 폐쇄",
+  "tag": "3학년 외과학 21-2-01",
+  "question": [
+   "남자가 2시간 전 갑자기 일측 하지 통증을 호소했다. 오금동맥 맥박도 안 느껴지고 발목을 굽혀보라 했더니 겨우 굽혔다. 치료는?",
+   "1. 생활습관교정",
+   "2. 항혈전제 복용",
+   "3. –",
+   "4. 혈관개통술",
+   "5. 감시하 운동치료",
+   "해설",
+   "하지 쪽 말초혈관이 막혀서 발생하는 말초동맥폐쇄성질환(Peripheral arterial occlusive disease, PAOD)입니다. 말초동맥폐쇄성질환에는 동맥경화성폐색(Arteriosclerosis oliterans, ASO)와 급성 동맥 페색(Acute arterial occlusion)이 있습니다. 두 질환의 차이점은 ‘증상이 만성적으로 나타나느냐, 급성으로 나타나느냐’입니다. 이 환자는 증상이 갑자기 발생했으므로 급성 동맥 폐색(Acute arterial occlusion)입니다. Acute Limb Ischemia 이라고도 합니다.",
+   "급성동맥폐색의 증상은 6P(Pain, Pallor, Pulselessness, Paresthesia, Paralysis, Poikilothermia)라고 합니다. 이 문제에서 환자는 통증을 호소하고, 맥박이 안 느껴지고, 발목도 겨우 굽혔습니다.",
+   "급성동맥폐색의 치료에는 내과적 치료와 수술적 치료가 있습니다. 내과적 치료에는 항혈전제(헤파린 등)이 있고 수술적 치료에는 색전제거술/혈전제거술이 있습니다.",
+   "이 환자의 경우 발목을 겨우 굽힐 수 있는 정도, 즉 moderate muscle weakness를 보이므로stage2b에 해당합니다. 따라서 즉각적인 재관류수술이 필요한 응급상황입니다.",
+   "KMLE에 있는 응급처치 과정에서 가장 먼저 systemic heparinization을 한다고 나와 있어서 2번 항혈전제 복용과 헷갈렸는데 ‘복용’이라고 굳이 주어진 걸로 보아 수술을 하는 게 더 적절하다고 보입니다. 만약 ‘전신적 항응고요법’이라고 주어졌으면 그게 답일수도 있겠지만 그렇게까지 지엽적으로 나오지는 않을 것 같습니다.",
+   "그리고 확실하지는 않지만 보통 급성 동맥 폐쇄의 치료 문제에서 항혈전제와 재관류술이 같이 선지로 나오면 재관류술이 더 근본적인 치료라고 합니다."
+  ],
+  "answer": [
+   "답: 4번"
+  ],
+  "images_q": [
+   "img/su/p0899_1.png",
+   "img/su/p0899_2.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 900,
+  "section": "급성 동맥 폐쇄",
+  "tag": "3학년 외과학 본시 14-2-43",
+  "question": [
+   "45세 여자가 2시간 전 갑자기 발생한 오른쪽 다리 통증으로 병원에 왔다. 평소 심방세동으로 약을 복용 중이었다. 맥박은 불규칙하였고, 심장끝(apex)에서 이완기 심잡음이 들렸다. 오른쪽 오금동맥(Popliteal artery)의 맥박은 촉지되지 않았다. 다리 통증의 원인은?",
+   "① 심부정맥 혈전증",
+   "② 정맥류",
+   "③ 타카야수 동맥염",
+   "④ 폐쇄혈전혈관염",
+   "⑤ 동맥 혈전색전증"
+  ],
+  "answer": [
+   "답: 5.",
+   "해설: 편측성, 급성, MS, A.fib. Popliteal a.에 pulse도 없네요.",
+   "#17 acute onset, present cardiac disease는 thrombotic 보다는 embolic 한 질환을 시사합니다. 또한, Apex의 diastolic murmur는 MS 혹은 MR 을 시사하는 데 이로 인해 동맥에 embolism이 생겼을 가능성이 높습니다.",
+   "*1번 심부정맥 혈전증 = DVT",
+   "*4번 폐쇄혈전혈관염 = Thromboangiitis obliterans = 버거씨병"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 901,
+  "section": "급성 동맥 폐쇄",
+  "tag": "3학년 외과학 본시 22-01-48, 23-01-48",
+  "question": [
+   "59세 남자. 좌측 종아리 아파 내원. 창백해지고 동맥 촉지 안 됨. 심전도랑 동맥 막힌 사진 줌.",
+   "급성대퇴동맥혈전증",
+   "DVT",
+   "버거씨병",
+   "PAOD",
+   "복원 안됨"
+  ],
+  "answer": [
+   "답 1번",
+   "1번 급성동맥폐쇄",
+   "1. 원인: 색전증(기저심장질환이 있는 경우-atherosclerotic, rheumatic heart dz., 심근경색, 만성심부전, 심방세동), 혈전증, 외상",
+   "2. 증상: 6P sign(pain통증, pallor창백함, paresthesia이상감각, paralysis마비, pulselessness맥박없음, poikilothermi변온증)",
+   "2번 DVT는 Vein이니 동맥과의 상관성 X",
+   "3번 버거씨병(=Thromboangiitis obliterans, 말초동맥과 정맥의 폐색 일으키는 염증성 질환, 흡연과 관련(오래 흡연한 사람에서 발생하는 원인이 뚜렷하지 않은 폐색성 질환. 만성적으로 발생하기 때문에 급성과 감별할 수 있겠습니다)",
+   "4번 paod(peripheral arterial occulusive disease)는 버거씨병과 Arteriosclerosis obliterans를 포함하는 상위개념인 것 같습니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 902,
+  "section": "급성 동맥 폐쇄",
+  "tag": "3학년 외과학 본시 23-02-31",
+  "question": [
+   "66세 남자환자 걷다가 우측 종아리 통증이 발생하였다. 족비동맥이 안 만져졌고 좌측 다리에 비해 창백했다. 혈압 150/89 맥박 100 심전도와 컴퓨터단층조영술 검사 결과는 다음과 같다(사진- 심전도는 a fib , angio는 우측 popliteal a 시작부위? 정도에서 occlusion 있었음). 진단은?",
+   "①",
+   "②",
+   "③ 레이노병",
+   "④ 버거씨병",
+   "⑤ 급성동맥폐쇄증",
+   "A: 5번",
+   "갑작스러운 하지 통증, 족배동맥 맥박 소실, 창백 / a-fib소견과 angiography에서 popliteal a.의 폐색이 관찰됩니다.",
+   "임상적 6P 징후: Pain, pallor, pulseless, paresthesia, paralysis, poikilothermia 3개 이상이면 강력하게 시사합니다.",
+   "Emboli의 원인으로 가장 흔한 A-fib이나 최근 심장 수술 또한 단서가 될 수 있습니다.",
+   "3학년 외과학 본시 25-01-38",
+   "38.  69세 여자 환자로 4일 전부터 좌측 다리가 붓는 증상을 호소하였다. 4년 전 3기 위암으로 위전절제술 받았으며, 2주 전에 넘어져서 허리 통증으로 누워지냈다. 발등동맥 맥박은 잘 촉진된다. 대퇴정맥 초음파 하였고 사진과 같은 소견을 보였다. 병변은 눌렀을 때 잘 눌러지지 않았다. 진단은?",
+   "하지 구축",
+   "만성 동맥폐쇄",
+   "만성 동맥기능부전",
+   "급성 동맥폐쇄"
+  ],
+  "answer": [
+   "답: 5. 심부정맥혈전증",
+   "[해설자: 20 조은정]",
+   "문제 읽기만 해도 최근 침상 안정, 암 병력, 다리 부음 → DVT가 굉장히 의심되는 상황이고,",
+   "이런 경우에는 바로 Duplex ultrasound실시해서 눌러도 들어가지 않는 것을 확인하면 확진할 수 있습니다. 추가로, Wells criteria 3점 이상이면 DVT high risk입니다. 외과 기출에 criteria가 나온 적은 없지만, 표 보시면서 어떤 risk factor가 있는지 보고 넘어가시면 좋을 것 같습니다."
+  ],
+  "images_q": [
+   "img/su/p0902_1.png"
+  ],
+  "images_a": [
+   "img/su/p0902_2.jpeg",
+   "img/su/p0902_3.jpeg"
+  ]
+ },
+ {
+  "no": 903,
+  "section": "심부정맥혈전증",
+  "tag": "4학년 외과학 본시 13-39",
+  "question": [
+   "60세 여자 환자가 외상성 장천공과 골반 골절로 수술 후 침상 안정 중이다. 수술 후 3일 째부터 Tachypnea와 Chest pain을 호소하여 시행한 aBGA 상 PaO2 70 mmHg 이며 ECG 상에서 T wave inversion, RBBB 소견 관찰되어 ventilation-perfusion scan 시행 시 intermediate probability 소견이 나왔다. 우측 하지 부종이 있어 도플러 초음파 시행 상 대퇴정맥의 Compression이 안되었다. 다음의 조치로 가장 알맞지 않는 것은?",
+   "① 즉시 Thromboylytic therapy 시작한다.",
+   "② Antiembolic stocking",
+   "③ Pulmonary embolism computed tomography 시행",
+   "④ Low molecular weighted heparin 투여",
+   "⑤ Vitamin K antagonist 병행 투여"
+  ],
+  "answer": [
+   "답: 1.",
+   "해설: Pul. Embolism이 매우 의심됩니다. 진단을 해야겠죠. Wells criteria를 먼저 봅니다. 그냥 봐도 high risk죠? 따로 안 세겠습니다. High risk에서 1st는 pulmonary CTA인데 이걸 안 했다면 V/Q scan을 합니다. 아마 오래 걸려서 안했나 보네요. 그런데 여기서 intermediate probability 소견이 나왔네요. 이러면 추가 검사를 해야 하는데… Pulmonary CTA가 베스트긴 한데 환자 상태를 봤을 때 그럴 여유가 없어 보이죠. 재빠르게 DVT를 확인했습니다. DVT가 있군요. PE라고 진단 내려도 무방하겠습니다. Hypotension이나 RV hypokinesia가 없는 한 anticoagulation을 하죠. Anticoagulation으로는 heparin과 warfarin을 사용합니다. Vit K antagonist가 와파린이죠. 와파린은 효과가 나타나는 데 시간이 걸리기 때문에 병행 투여할 수 있겠습니다. 추가 emboli를 막기 위해 stocking을 사용할 수 있겠고, 혹시나 싶어서 확진을 위해 CT를 찍을 수 있겠습니다. 현재 환자 v/s이 흔들리지 않으므로 thrombolysis를 할 이유는 없습니다. 수술한 지 3일 됐으니 상대적 금기이기도 하네요.",
+   "*혈전용해술의 절대금기 = 뇌출혈 과거력, 1년 내 허혈성 뇌졸중 혹은 뇌혈관 질환, 심한 고혈압(>180/>110), 대동맥 박리가 의심될 때, 활동성 내출혈(GI bleeding 같은… 월경은 제외)",
+   "#17 Recent surgery는 thrombolytic therapy의 absolute contraindication에 해당합니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 904,
+  "section": "심부정맥혈전증",
+  "tag": "3학년 외과학 본시 18-1-49, 19-2-49",
+  "question": [
+   "58세 남자 환자가 대장암으로 우반결장 절제술을 받은 후 7일째부터 좌측 하지 부종 및 통증을 호소하였다. 과거력상 대장암 외에 특이 사항은 없었고, 종아리 부위에 압통 및 열감이 느껴졌으며, 족배동맥의 맥박은 잘 촉진되었다. 종아리 둘레를 측정하였을 때 반대편에 비해 3cm차이가 났다. 혈액 검사상 WBC 10000/Ul, ESR 30 ml/hr 이었고, D-dimer 5000으로 상승되어 있었다. 이 환자에서 가장 먼저 시행할 수 있는 진단방법으로 적합한 것은?",
+   "정맥 조영 검사",
+   "교류저항 혈량측정법",
+   "이중 주사 도플러 초음파 검사",
+   "혈중 섬유소원 측정",
+   "하지 정맥 컴퓨터 촬영"
+  ],
+  "answer": [
+   "답: 3.",
+   "해설: Dorsalis pedis a.의 pulse는 있는데, 종아리 부종, 압통, 열감, 최근 수술 과거력, 결정적으로 D-dimer가 5000까지 떠있으면 DVT를 의심하는 게 상식적이죠. 이중 주사 도플러로 확진합니다.",
+   "#17 수술 받은 지 7일 째 이므로 venous stasis 또한 생각해야합니다. DVT 진단으로 정맥 조영술 또한 가능하지만 duplex ultrasound의 정확도가 90% 이기 때문에 처음의 선별 검사 및 확진에 이용됩니다. 그러므로 가장 먼저 시행해야 하는 것은 이중 주사 도플러 초음파 검사입니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 905,
+  "section": "심부정맥혈전증",
+  "tag": "4학년 외과학 본시 21-38",
+  "question": [
+   "진단은?"
+  ],
+  "answer": [
+   "답: DVT",
+   "해설: #17 [전북 최현빈] 조영증강 CT에서 rt. femoral v.에 조영증강되지 않는 부분이 관찰되고, 이는 thrombus와 일치하는 소견이다. 도플러 초음파에서 femoral v.에 혈류가 관찰되지 않고, 탐색자로 compression해도 collapse되지 않는 소견이 관찰된다. 정상적이라면 탐색자로 compression 했을 때 femoral v.은 collapse되고 femoral a.는 collapse되지 않는다."
+  ],
+  "images_q": [
+   "img/su/p0905_1.jpeg",
+   "img/su/p0905_2.jpeg"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 906,
+  "section": "대동맥류",
+  "tag": "4학년 외과학 26-1-34. (3학년 25-02-03과 유사 – 기출은 4.8cm로 답이 금연) 복부대동맥류 6.0cm->EVAR",
+  "question": [],
+  "answer": [
+   "정답 EVAR (endovascular aneurysm repair, 혈관내 대동맥류 복원술)",
+   "복부대동맥류는 지름이 남성 5.5 cm 이상, 여성 5.0 cm 이상이면 파열 위험이 수술 위험보다 커지므로 교정술을 한다. 6.0 cm는 이 기준을 넘으므로 수술 대상이다. 해부학적으로 적합하면 수술 전후 사망률이 낮은 EVAR를 우선 고려한다.",
+   "수술 적응증: 남성 5.5 cm 이상, 여성 5.0 cm 이상 / 1년에 1 cm 이상 커지는 경우 / 증상이 있는 경우(복통, 요통, 압통). 파열 시에는 크기와 무관하게 응급 수술.",
+   "위험인자: 흡연(가장 강력), 고령, 남성, 가족력. 당뇨는 오히려 위험을 낮추는 인자로 알려져 있다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 907,
+  "section": "대동맥류",
+  "tag": "3학년 외과학 본시 26-01-??",
+  "question": [
+   "Q. 75세 남자가 건강검진 상 우연히 발견된 복부의 종괴를 주소로 내원하였다. 35년간 하루한갑 흡연한 과거력이 있으며, 술은 보통 일주일에 소주 두세 병 정도를 마신다고 한다. 복부 진찰에서 배꼽과 명치 사이에서 박동성 종괴(pulsatile mass)가 촉진되었으며 압통이나 반발 압통은 없었다. 환자는 대수롭지 않게 생각하고 지내왔다고 한다. 이어진 복부전산화 단층촬영 검사에서 사진과 같은 이상이 발견되었으며, 병변의 최대 직경은 4.8cm로 측정되었다. 현재 환자의 진단 상태에 대한 다음 설명중 틀린 내용은?",
+   "1. 금연이 직접적인 도움이 된다.",
+   "2. 빠른 수술적 치료를 고려해야 한다.",
+   "3. 해당 질환에 대한 수술적 치료법은 인조혈관 치환술(graft interposition)이 있다.",
+   "4. 가장 치명적인 합병증은 파열(rupture)이다.",
+   "5. 위험인자로는 고령, 남성, 고지혈증, 죽상동맥경화증(atherosclerosis) 등이 있다."
+  ],
+  "answer": [
+   "답: 2번",
+   "【유사】 3학년 외과학 본시 25-02-03문제에서 나이(72세->75세), 필요한 치료는 -> 설명중 틀린 내용은? 으로 바뀜.",
+   "해설: 무증상 복부대동맥류는 지름 5.5cm 이상(여성 5.0cm 이상), 빠른 성장(6개월에 0.5cm 이상 또는 1년에 1cm 이상), 증상이 있을 때 수술한다. 4.8cm는 추적관찰하며 위험인자를 관리한다.",
+   "흡연은 가장 강력한 위험인자이므로 금연이 성장 억제에 도움이 된다.",
+   "수술 기준 미만이므로 틀린 설명이다.",
+   "맞는 설명. 복부대동맥류의 수술 방법: ① 동맥자루절제 및 인조혈관치환술, ② 혈관 내 스텐트 그라프트 삽입술",
+   "가장 심각한 합병증은 rupture이며, 그 이외 합병증으로 distal embolization, thrombosis, Inflammatory aneurysm, infection, consumptive coagulopathy가 있다. (출처: 2027 KMLE 외과 각론 405p)",
+   "맞는 설명이다.",
+   "복부대동맥류의 위험인자:",
+   "(1) 흡연력, 고령, 남성, 가족력, atherosclerotic cardiovascular disease(strong risk factors)",
+   "(2) 고혈압, 고지혈증, 백인, inherited vascular connective tissue disorder(additional risk factors)",
+   "(출처: 2027 KMLE 외과 각론 403p)"
+  ],
+  "images_q": [
+   "img/su/p0907_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 908,
+  "section": "대동맥류",
+  "tag": "3학년 외과학 본시 25-01-28",
+  "question": [
+   "28. 70세 남자환자 무증상이었고 복부에 박동감있는 종괴 있음. 30갑년 흡연력, 고혈압, 당뇨 있음. 활력징후 BP 120/80, HR 82회 등 안정적. WBC 7600 Hb 12 PLT 20만 정도로 이상 없음. 복부 CT 사진 보고 진단은? (문지영)",
+   "1) 상장간막동맥 혈전증",
+   "2) 상장간막동맥 ~~",
+   "3) 복부대동맥류",
+   "4) 복부대동맥박리",
+   "5) 장골동맥 폐쇄"
+  ],
+  "answer": [
+   "정답 : 3",
+   "진단: AAA(Abdominal Aortic Aneurysm)",
+   "박동성 + 아래 CT소견",
+   "- 대동맥이 동그랗게 5–6 cm 이상 확장",
+   "- 주변에 intraluminal thrombus(벽 쪽 흰색/회색 layering)"
+  ],
+  "images_q": [
+   "img/su/p0908_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 909,
+  "section": "대동맥류",
+  "tag": "4학년 외과학 본시 13-38",
+  "question": [
+   "65세 남자환자 복부에 만져지는 박동성 종괴를 주소로 내원하였다. 과거력 상 고혈압이 있으며 흡연자였다. 다음의 처치 중 가장 적절한 치료는?",
+   "① 크기와 상관없이 혈압 조절 및 금연만으로도 충분히 치료가 가능하다.",
+   "② 컴퓨터 촬영을 시행하여 대동맥류가 5.5-6.5 cm 이면 1년 후 재검한다.",
+   "③ 대동맥류는 혈전의 위험이 있어 즉시 항혈전제를 투여한다.",
+   "④ 컴퓨터 촬영을 시행하여 대동맥류가 5.5 cm 이상이면 수술을 계획한다.",
+   "⑤ 크기와 상관없이 파열의 위험이 있어 stent를 삽입한다."
+  ],
+  "answer": [
+   "답: 4.",
+   "해설: 대동맥류의 수술 적응증 = 증상이 있을 때, 빠르게 커질 때(6개월간 0.5cm 이상), 크기>5.5cm",
+   "#17",
+   "3. 항혈전제는 시술 이후 혈전 예방 목적으로 투여합니다. Proximal neck length가 10mm미만,",
+   "5. proximal neck length가 10mm 미만, distal fixation length가 15mm 미만으로 짧을 경우 stent graft가 힘듭니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 910,
+  "section": "대동맥류",
+  "tag": "4학년 외과학 본시 17-49, 19-48, 22-48, 23-48, 25-48",
+  "question": [
+   "남자 환자가 건강검진 중 우연히 4CM 크기의 복부 종괴가 발견되었다. 환자는 평소 건강하였고, 고혈압(+), 고지혈증(+), 지난 40년간 하루 한 갑씩 담배를 피어왔다. 관상동맥질환의 과거력은 없었다. 30년 급성 충수돌기절제술의 병력 이외에 수술 받은 병력은 없다. 현재 칼슘 길항제와 스타틴을 복용 중에 있다. 환자의 복부 CT소견은 사진 15와 같다. 다음 환자의 치료로 맞는 것은? (박다연)",
+   "① 복부 대동맥류 수슬",
+   "② 금연 몇 경과관찰",
+   "③ 복부 대동맥류 혈관내치료",
+   "④ 치료가 필요 없다.",
+   "⑤ 아스피린 등의 항응고제 투여"
+  ],
+  "answer": [
+   "답: 2.",
+   "해설 : 위치는 descending aorta이고, 증상이 없고 크기 또한 5.5cm 미만 이므로 수술 적응증에 해댱하지 않습니다. 금연은 당연하고 6개월 후에 0.5cm 이상 커졌는지 확인해야 하므로 경과관찰 합니다."
+  ],
+  "images_q": [
+   "img/su/p0910_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 911,
+  "section": "대동맥류",
+  "tag": "3학년 외과학 본시 23-02-30",
+  "question": [
+   "Aneurysm 4.8cm. 이 환자에게 시행한 치료는?",
+   "① 금연",
+   "② 금주",
+   "③ EVAR",
+   "④ 대동맥치환술",
+   "⑤",
+   "A:1번",
+   "4.8cm AAA는 수술 적응증인 남성 5.5cm/여성 5.0cm에 미치지 못합니다. 따라서 3,4번은 제외입니다. 술은 AAA에 직접적인 연관성이 낮습니다. 따라서 금연이 정답입니다.",
+   "흡연은 AAA형성과 성장, 파열 위험을 모두 증가시키는 위험인자입니다. 경과 관찰을 하면서, 금연을 권장해야합니다.",
+   "3학년 외과학 26-01-??",
+   "Q. 다음 질환의 환자들이 동시에 응급실 내원함. 가장 먼저 수술해야 되는 상황은?",
+   "1. Midgut volvulus",
+   "2. Infantile hypertrophic pyloric stenosis(IHPS)",
+   "3. Esophageal atresia with trachea-esophageal fistula",
+   "4. Omphalocele",
+   "5. Congenital diaphragmatic hernia"
+  ],
+  "answer": [
+   "답: 1번",
+   "【동일】 3학년 외과학 본시 22-01-34, 23-01-34",
+   "답: 1번",
+   "1. cause of surgical abdomen(KMLE: 잠시라도 늦어지면 안 되는 초응급!!!!! 질환입니다.)",
+   "2. 응급수술 아님. IHPS는 내과적 응급질환으로 탈수 및 산염기, 전해질 교정이 중요",
+   "3. 수술은 환자가 안정된 후(emergency care for 안정: infant warmer, route for IV therapy, Abx.등)",
+   "4. 적어도 수 개월 지나서 안정화 된 후 수술",
+   "5. 아기가 안정된 후에 수술(일주일 정도 후에)",
+   "#20 답: 1",
+   "해설: Midgut volvulus, Esophageal atresia with trachea-esophageal fistula, Omphalocele, Congenital diaphragmatic hernia 모두 응급수술이 필요한 질환으로 분류되어 있습니다. 그 중 가장 응급은 midgut volvulus입니다.",
+   "① cause of surgical abdomen(KMLE: 잠시라도 늦어지면 안 되는 초응급!!!!! 질환입니다.)",
+   "② IHPS는 내과적 응급질환으로 탈수 및 산염기, 전해질 교정이 중요합니다.",
+   "③ 수술은 환자가 안정된 후 시행(emergency care: infant warmer, route for IV therapy 등)",
+   "④ 적어도 수 개월 지나서 안정화된 후 수술",
+   "⑤ 아기가 안정된 후에 수술(일주일 정도 후에)",
+   "Ref. 소아외과 강의록 (prof. 이철구)"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 912,
+  "section": "창자 꼬임",
+  "tag": "4학년 외과학 26-1-22. 3세 여아 담즙성 구토 + double-bubble sign 사진 일때 수술법",
+  "question": [
+   "* Double-bubble sign: proximal small bowel obstruction을 의미하며, duldenal web, annular pancreas, midgut volvulus, malrotation(4개 모두 duodenal atresia 유발 가능), duodenal atresia를 의심할 수 있다.",
+   "[Midgut volvulus]",
+   "malrotation 환자에서 언제든지 갑자기 발생할 수 있으며, 간헐적이거나 주기적인 담즙성 구토와 장폐색 소견이 나타난다. 교액성 장폐쇄로 담즙구토, 토혈, 복부팽만, 압통, 혈변, 쇼크 등의 증상을 보인다. 2시간 이내 초응급수술이 필요하며, 무증상 malrotation인 경우도 수술적 교정이 원칙이다. Ladd 술식(ladd band 절제 후 염전된 장을 반시계 방향으로 정복, 소장을 오른쪽 대장을 왼쪽 복강에 배치) 사용하고, 완전히 괴사한 경우는 염전만 정복 후 배를 닫아 24시간 후 다시 개복수술한다. Duodenal atresia와는 UGI contrast study로 십이지장과 공장의 위치를 확인해 감별하며, 초음파 상 SMA/SMV위치가 역전된 소견과 whirlpool sign을 관찰할 수 있다.",
+   "* 선천성 십이지장 폐쇄: 산전 양수과다와 함께 산전 초음파 상 double bubble 확인할 수 있으며, 출생 첫날 담즙성 구토를 보인다. 다운증후군이 약 25~30% 동반되며, annular pancreas, malrotation, 선천심장기형 등이 동반될 수 있다. 십이지장-십이지장 문합술(duodenoduodenostomy)로 치료한다. 3세 여아인 점을 고려했을 때 가능성이 떨어진다.",
+   "3학년 외과학 본시 22-01-34, 23-01-34",
+   "다음 질환의 환자들이 동시에 응급실에 내원하였다. 가장 먼저 수술해야 하는 상황은?",
+   "Midgut volvulus",
+   "Infantile hypertrophic pyloric stenosis (IHPS)",
+   "Esophageal atresia with trachea-esophageal fistula",
+   "Omphalocele",
+   "Congenital diaphragmatic hernia"
+  ],
+  "answer": [
+   "답: 1번",
+   "1. cause of surgical abdomen(KMLE: 잠시라도 늦어지면 안 되는 초응급!!!!! 질환입니다.)",
+   "2. 응급수술 아님. IHPS는 내과적 응급질환으로 탈수 및 산염기, 전해질 교정이 중요",
+   "3. 수술은 환자가 안정된 후(emergency care for 안정: infant warmer, route for IV therapy, Abx.등)",
+   "4. 적어도 수 개월 지나서 안정화 된 후 수술",
+   "5. 아기가 안정된 후에 수술(일주일 정도 후에)",
+   "#20 답: 1",
+   "해설: Midgut volvulus, Esophageal atresia with trachea-esophageal fistula, Omphalocele, Congenital diaphragmatic hernia 모두 응급수술이 필요한 질환으로 분류되어 있습니다. 그 중 가장 응급은 midgut volvulus입니다.",
+   "① cause of surgical abdomen(KMLE: 잠시라도 늦어지면 안 되는 초응급!!!!! 질환입니다.)",
+   "② IHPS는 내과적 응급질환으로 탈수 및 산염기, 전해질 교정이 중요합니다.",
+   "③ 수술은 환자가 안정된 후 시행(emergency care: infant warmer, route for IV therapy 등)",
+   "④ 적어도 수 개월 지나서 안정화된 후 수술",
+   "⑤ 아기가 안정된 후에 수술(일주일 정도 후에)",
+   "Ref. 소아외과 강의록 (prof. 이철구)"
+  ],
+  "images_q": [
+   "img/su/p0912_1.png",
+   "img/su/p0912_2.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 913,
+  "section": "선천성 경부 종괴",
+  "tag": "3학년 외과학 본시 26-01-??",
+  "question": [
+   "Q. 5세 남아가 1개월 전부터 우연히 목에 덩이가 만져져서 병원에 왔다. 덩이는 목의 중간선에 위치하고 있고, 침을 삼키거나 혀를 내밀면 덩이가 상방으로 움직인다. 남아의 수술 전 사진이다. 진단은?",
+   "1. 기운목(torticollis)",
+   "2. 낭림프관종(cystic hygroma)",
+   "3. 피부모양기형낭종(dermoid cyst)",
+   "4. 갑상혀관낭(thyroglossal duct cyst)",
+   "5. 둘째 아가미틈잔유물(second branchial cleft remnant)"
+  ],
+  "answer": [
+   "답: 4번",
+   "해설: 2019 국시 문제에서 4세->5세로 바뀐 것 이외에는 모든 것이 동일한 문제.",
+   "1개월 전부터 우연히 목에 덩이가 만져져 내원한 4세 남아이다.",
+   "목의 midline에 위치하며 침을 삼킬때 덩이가 움직인다고 한다.",
+   "이러한 특징을 가지면서 목의 midline에 있는 가장 흔한 질환은 thyroglossal duct이다.",
+   "Tip",
+   "소아의 경부 종괴는 위치에 따른 감별진단을 잘 알아두어야 한다.",
+   "측면, SCM 앞쪽 → branchial cleft cyst → 보존적 치료 or 분비물 나오고 염증생기면 수술적 절제",
+   "측면, SCM 뒤쪽 → cystic hygroma → surgical excision",
+   "Midline → thyroglossal cyst 또는 dermoid cyst",
+   "→ 침삼키거나 혀 내밀때 따라 움직이면 thyroglossal cyst. (midline에서 가장 흔하다) → thyroid scan 후 sistrunk op.(hyoid bone의 central portion까지 제거)",
+   "→ 천천히 자라고 고정된 mass면 dermoid cyst",
+   "기운목: 병변쪽으로 머리가 기울고 턱은 반대편 어깨로 기울게 됨.",
+   "낭림프관종: 후경삼각에 생기는 말랑한 다방성 종괴로 투광검사 양성",
+   "피부모양기형낭종: hyoid bone을 통과하지 않아 침을 삼킬 때 같이 움직이지 않음.",
+   "둘째 아가미틈 잔유물: 목빗근의 앞쪽 가장자리를 따라 하부 1 /3에 존재"
+  ],
+  "images_q": [
+   "img/su/p0913_1.png"
+  ],
+  "images_a": [
+   "img/su/p0913_2.png"
+  ]
+ },
+ {
+  "no": 914,
+  "section": "선천성 경부 종괴",
+  "tag": "3학년 외과학 본시 13-1-74",
+  "question": [
+   "소아 환자에서 목 정중선(middle)에 잘 생기는 질환의 올바른 조합은?",
+   "가. Cystic hygroma",
+   "나. Thyroglossal duct cyst",
+   "다. 2nd branchial cleft",
+   "라. Dermoid cyst",
+   "① 가, 나, 다 ② 가, 다 ③ 나, 라 ④ 라 ⑤ 가, 나, 다, 라"
+  ],
+  "answer": [
+   "답: 3.",
+   "해설: 정중선에 생겼을 때 이 둘을 잘 감별해야 합니다. Cystic hygroma는 lymphatic malformation으로 인해 발생하며 뒷목 쪽에 발생합니다. 감염될 여지가 있고 커지면 airway를 누를 수 있어 수술적 치료가 원칙입니다만 주위에 중요한 구조물이 많아 조심해야 합니다. Thyroglossal duct cyst는 incisive foramen부터 thyroid가 점차 내려오게 되는데 이것이 완전히 퇴행하지 않고 남는 것입니다. 그러니 정중선에 생기겠죠. 수술적으로 치료하며 hyoid부터 incisive foramen까지 tract를 완전히 절제하는 것이 원칙입니다. 2nd branchial cleft는 branchial cleft 중 가장 흔하며 유아에서 SCM의 앞경계, 즉 가쪽 목에 발생합니다. 하지만 1st branchial cleft는 preauricular region, 즉 가쪽이 흔합니다. Dermoid cyst는 hair, teeth, skin gland를 포함할 수 있으며 수술합니다.",
+   "#17 cystic hygroma는 post. Neck region, axilla에 자주 발생 합니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 915,
+  "section": "선천성 경부 종괴",
+  "tag": "4학년 외과학 본시 13-33",
+  "question": [
+   "소아의 경부 질환에 대한 설명이다. 다음 중 잘못 된 설명을 고르시오.",
+   "① Lymphangioma는 여러 부위에 생길 수 있지만 가장 흔한 호발 부위는 Posterior neck 이다.",
+   "② 갑상선골낭종(Thyroglossal duct cyst)를 수술 시행할 때 낭종 부위만 절제하면 된다.",
+   "③ 새열낭종 기형 중 가장 흔한 것은 2번째 새열 낭종이다.",
+   "④ 첫 번째 새열낭종 잔류물은 preauricular 부위가 호발 부위이다.",
+   "⑤ 사경(Torticolis)의 치료는 대부분 보존적 치료를 시행한다."
+  ],
+  "answer": [
+   "답: 2.",
+   "#17",
+   "1. lymphangioma는 post. Neck (75%), axilla (20%), 후복막강, 종격동, 골반, 서혜부 등에 호발 합니다.",
+   "2. Thyroglossal duct cyst 는 cyst를 foramen cecum까지 연결된 duct와 함께 제거해야 하며 infection 재발을 막기 위해 hyoid bone의 central portion을 같이 제거합니다.",
+   "4. 1st branchial remnants는 귀의 앞, 뒤나 mandible 근처의 목의 윗부분에 존재합니다.",
+   "5. torticolis는 6개월 까지는 치료하지 않아도 50~70퍼가 정상화됩니다. 10%는 12개월까지도 돌아오지 않으나 예측이 불가능합니다. 따라서 12개월까지는 물리치료 등을 적극적으로 시행하고 이후에도 호전이 없으면 수술합니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 916,
+  "section": "선천성 경부 종괴",
+  "tag": "2학년 소화기학 본시 12-26",
+  "question": [
+   "1. 소화기학 본시 12-16 (출제교수: 배상호) / 재시 14-27 (출제교수: 손명원)",
+   "소아의 경부 질환에 대한 설명이다. 틀린 것을 고르시오.",
+   "① 림프관종(lymphangioma)의 호발부위는 posterior neck이다.",
+   "② 갑상설골낭종(thyroglossal duct cyst)을 수술 시행 할 때 낭종부위만 절제하면 된다.",
+   "③ 새열낭종(branchial cleft cyst) 기형 중 가장 흔한 것은 2번째 새열낭종이다.",
+   "④ 첫 번째 새열낭종 잔유물은 preauricular 부위가 호발 부위이다.",
+   "⑤ 사경(torticollis)의 치료는 대부분 보존적 치료를 시행한다.",
+   "1. Cystic hygroma(lymphangioma)",
+   "① 목 뒤쪽에서 75%, axilla쪽에서 20% 발생 / ② 치료: complete surgical excision / : sclerotherapy |",
+   "2. Thyroglossal duct cyst",
+   "① hyoid bone(설골)의 중앙부를 관통하여 하강 / ② 치료: sistrunk operation / (mass와 설골의 중앙 1/3 절제) | 해당 사진은 6살난 환자의 사진으로, 오른쪽 그림과 같이 종양의 base까지 제거해주는 게 원칙",
+   "3. Branchial cleft remnants(선천기형인 neck의 visible defect)",
+   "① second branchial remnant가 M/C / : SCM의 ant. Border를 따라 위치한다 |",
+   "4. Torticollis",
+   "① 머리는 이환된 근육으로 기울고, 반대방향으로 돌아가 있다 / ② 치료: conservative tx (대부분 물리치료만 시행) / : muscle division의 수술은 드물게 시행 | 머리가 contracted m. 반대로 돌죠?"
+  ],
+  "answer": [
+   "답: 답: ②",
+   "Hyoid bone의 중앙 1/3도 재발방지를 위하여 자른다."
+  ],
+  "images_q": [
+   "img/su/p0916_1.png",
+   "img/su/p0916_2.png",
+   "img/su/p0916_3.png",
+   "img/su/p0916_4.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 917,
+  "section": "식도폐쇄증",
+  "tag": "3학년 외과학 본시 15-2-49",
+  "question": [
+   "출생 후 5시간이 지난 신생아가 입과 코를 통해 과다한 타액분비를 보이며, 첫 수유시 기침, 구토가 발생하였으며, 청색증과 호흡곤란이 관찰되었다. 이 환아에서 확진을 위한 진단 방법은?",
+   "① 단순 흉부 X-ray",
+   "② 단순 복부 X-ray",
+   "③ 복부 초음파검사",
+   "④ 복부 컴퓨터 단층촬영",
+   "⑤ 비위관 삽입 후 흉부 X-ray"
+  ],
+  "answer": [
+   "답: 5.",
+   "해설: TEF 혹은 식도 폐쇄증이 의심되네요. TEF 내에 식도 폐쇄증이 포함되긴 합니다만… 뭐 어찌됐든 진단은 비위간 삽입 후 흉부 X-ray로 내려가지 못하고 말려올라오는 관으로 진단합니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 918,
+  "section": "식도폐쇄증",
+  "tag": "2학년 소화기학 본시 19-36",
+  "question": [],
+  "answer": [
+   "답: 3번"
+  ],
+  "images_q": [
+   "img/su/p0918_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 919,
+  "section": "식도폐쇄증",
+  "tag": "2학년 소화기학 재시 14-26",
+  "question": [
+   "선천성 식도 폐쇄증(tracheoesophageal fistula)에 대한 설명이다. 틀린 것을 고르시오.",
+   "① 경비 catheter를 삽입 시 coil-up sign이 나타난다.",
+   "② 소화관의 가스가 보이지 않는 것은 C형과 D형이다.",
+   "③ 재건술시 식도를 대체하는 기관은 소장, 위, 대장이다.",
+   "④ 기관-식도루를 발견하기에 가장 정확한 검사는 기관지경 검사이다.",
+   "⑤ C형에서 원위부 기관-식도루의 위치는 전형적으로 carina에서 1 cm 위에 존재한다."
+  ],
+  "answer": [
+   "답: ②",
+   "A,B 형이다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 920,
+  "section": "비대날문협착증",
+  "tag": "3학년 외과학 본시 13-1-76",
+  "question": [
+   "1개월 된 남아가 수유시 담즙이 섞이지 않은 분출 구토를 했다. 복부에서 덩어리(mass)는 만져지지 않았다. 우선 시행할 진단 방법은?",
+   "① 복부 초음파(USG)",
+   "② 바륨 위장관조영술",
+   "③ 복부 컴퓨터단층촬영(CT)",
+   "④ 복부 자기공명촬영술(MRI)",
+   "⑤ 진단적 개복술"
+  ],
+  "answer": [
+   "답: 1.",
+   "#17 유문부 근육층의 두께가 4mm 이상 또는 유문부의 길이가 14mm 이상인 경우 확진"
+  ],
+  "images_q": [],
+  "images_a": []
+ }
+]

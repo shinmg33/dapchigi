@@ -1,0 +1,517 @@
+[
+  {
+    "no": "photo-001",
+    "section": "천안 병리학 사진",
+    "source": "2023, 2025 천안 병리 사진 / 1번",
+    "year": 2025,
+    "years": [
+      2023,
+      2025
+    ],
+    "mode": "A",
+    "flag": false,
+    "imported": true,
+    "pdfFile": "path_cheonan2.pdf",
+    "pdfName": "천안 병리학 사진",
+    "pdfPage": 2,
+    "stem": "1.\n사진에서 동그라미 친 부위는?\n(23, 25)",
+    "choices": [],
+    "answer": [],
+    "answerText": "원문 해설에서 확인",
+    "manualReview": true,
+    "headerHtml": "<strong>원문 사진 해설</strong>",
+    "bodyHtml": "<p>PDF에 기재된 장기·진단명·해설을 확인하세요.</p>",
+    "searchText": "1.\n사진에서 동그라미 친 부위는?\n(23, 25)\n\n정답: mitosis or mitotic figure\n염색체 응축, 핵막 소실 등을 관찰할 수 있습\n니다. 정상적으로 증식하는 조직에서도 관찰\n되는 모습이지만 악성에서 많이 관찰될 경우 \n공격성이 높음을 보여줍니다. mitosis는pro, \nmeta, ana, telo 4가지 과정으로 진행됩니다.\n",
+    "images": [
+      "img/imported/path_cheonan2/photo-001-q-2.jpg"
+    ],
+    "images_a": [
+      "img/imported/path_cheonan2/photo-001-a-3.jpg"
+    ],
+    "photoQuestion": true
+  },
+  {
+    "no": "photo-002",
+    "section": "천안 병리학 사진",
+    "source": "2021, 2022, 2023 천안 병리 사진 / 2번",
+    "year": 2023,
+    "years": [
+      2021,
+      2022,
+      2023
+    ],
+    "mode": "B",
+    "flag": false,
+    "imported": true,
+    "pdfFile": "path_cheonan2.pdf",
+    "pdfName": "천안 병리학 사진",
+    "pdfPage": 4,
+    "stem": "2.\n장기는?\n진단명은?\n이 질환과 가장 연관된 유전자는?(22,23)",
+    "choices": [],
+    "answer": [],
+    "answerText": "원문 해설에서 확인",
+    "manualReview": true,
+    "headerHtml": "<strong>원문 사진 해설</strong>",
+    "bodyHtml": "<p>PDF에 기재된 장기·진단명·해설을 확인하세요.</p>",
+    "searchText": "2.\n장기는?\n진단명은?\n이 질환과 가장 연관된 유전자는?(22,23) \n\n장기: Kidney\n진단명 :Clear cell renal cell carcinoma\n연관된 유전자: VHL\n핵이 소실된 세포와 핵이 뚜렷하게 관찰되는 세포가 함\n께 보이는 것이 특징입니다\nClear cell type 이라고 해서 cytoplasm이 꼭clear\n한 것이 아니기 때문에 핵이 소실된 세포와 핵이 뚜렷\n한 세포가 함께 보이는 특징으로 기억해 주세요.\n세포질의 풍부한 lipid가 염색 과정 중 제거되어 clear \ncell으로 보이게 됩니다.\n핵이 소실된 부분\n핵이 뚜렷\n2021, 2022, 2023\n",
+    "images": [
+      "img/imported/path_cheonan2/photo-002-q-4.jpg"
+    ],
+    "images_a": [
+      "img/imported/path_cheonan2/photo-002-a-5.jpg"
+    ],
+    "photoQuestion": true
+  },
+  {
+    "no": "photo-003",
+    "section": "천안 병리학 사진",
+    "source": "2021, 2022 천안 병리 사진 / 3번",
+    "year": 2022,
+    "years": [
+      2021,
+      2022
+    ],
+    "mode": "B",
+    "flag": false,
+    "imported": true,
+    "pdfFile": "path_cheonan2.pdf",
+    "pdfName": "천안 병리학 사진",
+    "pdfPage": 6,
+    "stem": "3.\n장기는? 진단명은? \n다음 중 이 질환과 가장 연관된 요소는? \n(22)\n1) 흡연\n2) 음주\n3) 결핵\n4) 석면\n5) 육류섭취",
+    "choices": [],
+    "answer": [],
+    "answerText": "원문 해설에서 확인",
+    "manualReview": true,
+    "headerHtml": "<strong>원문 사진 해설</strong>",
+    "bodyHtml": "<p>PDF에 기재된 장기·진단명·해설을 확인하세요.</p>",
+    "searchText": "3.\n장기는? 진단명은? \n다음 중 이 질환과 가장 연관된 요소는? \n(22)\n1) 흡연\n2) 음주\n3) 결핵\n4) 석면\n5) 육류섭취\n\n장기: Lung\n진단명: Squamous cell carcinoma\n연관된 요소: 흡연\nKeratinization은 squamous cell로 부터 때처럼 \n떨어져 나온 형태 (핵이 없이 매끈매끈!) \nSCC의 특징적인 형태인 Intercellular bridge가 \n관찰됩니다\n= 세포와 세포 사이를 연결 하는 구조 \n(다음 페이지 참고!) \nSquamous cell\nKeratinized \narea\nIntercellular \nbridge\n2021, 2022\nkeratin pearl도 \nkeratinizing SCC에서\n는 특징적인데문제 \n사진에선 뚜렷하지 않\n아 아래에 keratin \npearl 사진 첨부하겠\n습니다\n\n⬇Intercellular bridge를 구글링한 사진입니다. \n세포 사이에 좍좍 줄같이 생긴 구조들이 보이시죵\n                                                                              전자현미경으로 보면 이런 모습이라 합니다. \n",
+    "images": [
+      "img/imported/path_cheonan2/photo-003-q-6.jpg"
+    ],
+    "images_a": [
+      "img/imported/path_cheonan2/photo-003-a-7.jpg",
+      "img/imported/path_cheonan2/photo-003-a-8.jpg"
+    ],
+    "photoQuestion": true
+  },
+  {
+    "no": "photo-004",
+    "section": "천안 병리학 사진",
+    "source": "2021, 2023 천안 병리 사진 / 4번",
+    "year": 2023,
+    "years": [
+      2021,
+      2023
+    ],
+    "mode": "B",
+    "flag": false,
+    "imported": true,
+    "pdfFile": "path_cheonan2.pdf",
+    "pdfName": "천안 병리학 사진",
+    "pdfPage": 9,
+    "stem": "4.\n장기는? 진단명은?\n이 사진의 종양의 발생에서 가장 처음 생기\n는 유전자 변이는? (23)",
+    "choices": [],
+    "answer": [],
+    "answerText": "원문 해설에서 확인",
+    "manualReview": true,
+    "headerHtml": "<strong>원문 사진 해설</strong>",
+    "bodyHtml": "<p>PDF에 기재된 장기·진단명·해설을 확인하세요.</p>",
+    "searchText": "4.\n장기는? 진단명은?\n이 사진의 종양의 발생에서 가장 처음 생기\n는 유전자 변이는? (23) \n\n- Gland 구조, \n- Anaplasia: 화살표 부위에서 loss of polarity를 확\n인 할 수 있고, 전반적으로 핵이 진하고 nucleoli가 \nprominent 한 소견\nGland 에서 발생한 암이 아니라 gland 구조를 형성\n하는 종양을 adenoma, adenocarcinoma라 지칭하\n는 것에 주의\n* Anaplasia: loss of polarity, 핵이 진해짐, N/C ratio \n증가, abnormal mitosis, prominent nucleoli 등\n장기: Colon\n진단명: Adenocarcinoma\n유전자변이: APC\n2021,2023\n",
+    "images": [
+      "img/imported/path_cheonan2/photo-004-q-9.jpg"
+    ],
+    "images_a": [
+      "img/imported/path_cheonan2/photo-004-a-10.jpg"
+    ],
+    "photoQuestion": true
+  },
+  {
+    "no": "photo-005",
+    "section": "천안 병리학 사진",
+    "source": "2021, 2022, 2023 천안 병리 사진 / 5번",
+    "year": 2023,
+    "years": [
+      2021,
+      2022,
+      2023
+    ],
+    "mode": "B",
+    "flag": false,
+    "imported": true,
+    "pdfFile": "path_cheonan2.pdf",
+    "pdfName": "천안 병리학 사진",
+    "pdfPage": 11,
+    "stem": "5.\n장기는? 진단명은? \n이 환자에게 시행한 수술은? (22)\n이 환자의 Bormann type은? \n(22,23)",
+    "choices": [],
+    "answer": [],
+    "answerText": "원문 해설에서 확인",
+    "manualReview": true,
+    "headerHtml": "<strong>원문 사진 해설</strong>",
+    "bodyHtml": "<p>PDF에 기재된 장기·진단명·해설을 확인하세요.</p>",
+    "searchText": "5.\n장기는? 진단명은? \n이 환자에게 시행한 수술은? (22)\n이 환자의 Bormann type은? \n(22,23)\n\n장기 : Stomach\n진단명: Adenocarcinoma\n시행한 수술: Subtotal gastrectomy (?)\nBormann type: Type 3(?); Borrmann은 우선 육안적으로 보는 거기 떄문에 애매할 \n수 있지만 I(돌출만), II(궤양, 돌출된 부분의 경계가 명확), III(궤양, 경계 불명확), IV(전체적으\n로 악성)으로 구분할 수 있습니다. 일단 type 3가 가장 흔하기도 해서 모르겠으면 type 3로 \n보면 될 거 같습니다.\n너무 고배율이라 슬라이드를 보고 stomach임을 알기 쉽지 않습니다\n… gross의 모습도 잘 봐 두면 좋을 것 같습니다\n동그라미 = anaplasia를 보이는 \n악성세포가 gland를 형성한 모습\nà Adenocarcinoma\n확인되는 anaplasia : \nloss of polarity,\nHigh N/C ratio, \nprominent nucleoli\n22년 문항에 대한 해설은 많이 길어서\n여기에 담기 쉽지 않네요..\n22년 기출풀이 파일을 \n참고해 주시기 바랍니다. \nLoss of polarity가 \n잘 보이는 부분\nProminent nucleoli\n2021, 2022, 2023\n",
+    "images": [
+      "img/imported/path_cheonan2/photo-005-q-11.jpg"
+    ],
+    "images_a": [
+      "img/imported/path_cheonan2/photo-005-a-12.jpg"
+    ],
+    "photoQuestion": true
+  },
+  {
+    "no": "photo-006",
+    "section": "천안 병리학 사진",
+    "source": "2021 천안 병리 사진 / 6번",
+    "year": 2021,
+    "years": [
+      2021
+    ],
+    "mode": "B",
+    "flag": false,
+    "imported": true,
+    "pdfFile": "path_cheonan2.pdf",
+    "pdfName": "천안 병리학 사진",
+    "pdfPage": 13,
+    "stem": "6.",
+    "choices": [],
+    "answer": [],
+    "answerText": "원문 해설에서 확인",
+    "manualReview": true,
+    "headerHtml": "<strong>원문 사진 해설</strong>",
+    "bodyHtml": "<p>PDF에 기재된 장기·진단명·해설을 확인하세요.</p>",
+    "searchText": "6.\n\n장기: Distal femur\n진단명: Osteosarcoma\n악성 종양 세포가 엉성한 osteoid 를 형성하고 있는 모습 \n= malignant osteoid\n빨간 동그라미\n= malignant osteoid\n파란 동그라미\nOsteoid 주위를 둘러싸는 \nosteoblast의 pleomorphism 확인됨 \n- Normal osteoblast 보다 \nEosinophilic 한 cytoplasm\n-\nMitosis의 이상, prominent   \nnucleoli, High N/C ratio 의    \nanaplasia\n2021\n",
+    "images": [
+      "img/imported/path_cheonan2/photo-006-q-13.jpg"
+    ],
+    "images_a": [
+      "img/imported/path_cheonan2/photo-006-a-14.jpg"
+    ],
+    "photoQuestion": true
+  },
+  {
+    "no": "photo-007",
+    "section": "천안 병리학 사진",
+    "source": "2023 천안 병리 사진 / 7번",
+    "year": 2023,
+    "years": [
+      2023
+    ],
+    "mode": "B",
+    "flag": false,
+    "imported": true,
+    "pdfFile": "path_cheonan2.pdf",
+    "pdfName": "천안 병리학 사진",
+    "pdfPage": 15,
+    "stem": "장기는?\n진단명은?\n다음 종양은 어떤 세포에서 기원하는가? (23)\n문제\n7.",
+    "choices": [],
+    "answer": [],
+    "answerText": "원문 해설에서 확인",
+    "manualReview": true,
+    "headerHtml": "<strong>원문 사진 해설</strong>",
+    "bodyHtml": "<p>PDF에 기재된 장기·진단명·해설을 확인하세요.</p>",
+    "searchText": "장기는?\n진단명은?\n다음 종양은 어떤 세포에서 기원하는가? (23)\n문제\n7.\n\n장기 : Uterus\n진단명: Leiomyoma\n•\nInterlacing bundle of smooth m.\n⇒           이런 식으로 smooth m. cell의 \n다발들이 서로 교차하는 듯한\n형태를 보이는 것이 특징\n•\nUniform in size and shape (spindle cell)\n•\nOval or cigar shaped nuclei\n육안적 특징: 소용돌이 모양 종괴(whorled \nappearance)\n",
+    "images": [
+      "img/imported/path_cheonan2/photo-007-q-15.jpg"
+    ],
+    "images_a": [
+      "img/imported/path_cheonan2/photo-007-a-16.jpg"
+    ],
+    "photoQuestion": true
+  },
+  {
+    "no": "photo-008",
+    "section": "천안 병리학 사진",
+    "source": "2021 천안 병리 사진 / 8번",
+    "year": 2021,
+    "years": [
+      2021
+    ],
+    "mode": "B",
+    "flag": false,
+    "imported": true,
+    "pdfFile": "path_cheonan2.pdf",
+    "pdfName": "천안 병리학 사진",
+    "pdfPage": 17,
+    "stem": "장기는?\n진단명은?\n문제\n8.",
+    "choices": [],
+    "answer": [],
+    "answerText": "원문 해설에서 확인",
+    "manualReview": true,
+    "headerHtml": "<strong>원문 사진 해설</strong>",
+    "bodyHtml": "<p>PDF에 기재된 장기·진단명·해설을 확인하세요.</p>",
+    "searchText": "장기는?\n진단명은?\n문제\n8.\n\n장기 : Liver\n진단명: Hepatocellular carcinoma\n•\nAnaplasia 소견을 보임\n핵 진해짐, 핵 다형성, N/C ratio 증가\nDensity 증가, 세포크기 불규칙, \n핵 내 세포질 봉입체 등\n2021\n\n* 핵 내 세포질 봉입체\n오른쪽 사진에서는 잘 보이지 않지만\n좀 더 확대해서 보면 아래와 같은 inclusion이 \n보이기도 합니다. \n\n1. 위쪽 normal liver\n•\n분홍색의 다각형 hepatocyte들이 규칙적으로 배열됨.\n•\n세포 사이에 하얗게 보이는 sinusoidal spaces가 잘 구별됨.\n•\n1-2층의 trabecula\n2. 아래쪽 HCC\n•\n세포들이 촘촘하게 밀집\n•\n핵 크기와 형태가 다양하고 N/C ratio가 증가한 세포들이 관찰됨.\n•\n여러 층으로 두꺼워진 trabecula\n",
+    "images": [
+      "img/imported/path_cheonan2/photo-008-q-17.jpg"
+    ],
+    "images_a": [
+      "img/imported/path_cheonan2/photo-008-a-18.jpg",
+      "img/imported/path_cheonan2/photo-008-a-19.jpg",
+      "img/imported/path_cheonan2/photo-008-a-20.jpg"
+    ],
+    "photoQuestion": true
+  },
+  {
+    "no": "photo-009",
+    "section": "천안 병리학 사진",
+    "source": "2022, 2023 천안 병리 사진 / 9번",
+    "year": 2023,
+    "years": [
+      2022,
+      2023
+    ],
+    "mode": "B",
+    "flag": false,
+    "imported": true,
+    "pdfFile": "path_cheonan2.pdf",
+    "pdfName": "천안 병리학 사진",
+    "pdfPage": 21,
+    "stem": "장기는?\n진단명은?\n문제\n9.\n질환과 가장 연관된 것은? (22,23)\n1) 흡연  2) HPV  3) 호르몬대치요법",
+    "choices": [],
+    "answer": [],
+    "answerText": "원문 해설에서 확인",
+    "manualReview": true,
+    "headerHtml": "<strong>원문 사진 해설</strong>",
+    "bodyHtml": "<p>PDF에 기재된 장기·진단명·해설을 확인하세요.</p>",
+    "searchText": "장기는?\n진단명은?\n문제\n9.\n질환과 가장 연관된 것은? (22,23)\n1) 흡연  2) HPV  3) 호르몬대치요법\n\n장기 : Uterine cervix\n진단명: Squamous cell carcinoma\n질환과 가장 연관된 것: HPV 16, 18 \n•\nUnderlying cervical stroma를 침범한 \nmalignant squamous epithelium의 \nnests와 tongues로 이루어져 있음 \n•\nNon-keratinizing type\n•\n성접촉으로 전파되며, HPV가 병인\n(특히 HPV 16 & HPV 18)\nCervical stroma invasion\nNest\n2022,2023\n",
+    "images": [
+      "img/imported/path_cheonan2/photo-009-q-21.jpg"
+    ],
+    "images_a": [
+      "img/imported/path_cheonan2/photo-009-a-22.jpg"
+    ],
+    "photoQuestion": true
+  },
+  {
+    "no": "photo-010",
+    "section": "천안 병리학 사진",
+    "source": "2021 천안 병리 사진 / 10번",
+    "year": 2021,
+    "years": [
+      2021
+    ],
+    "mode": "B",
+    "flag": false,
+    "imported": true,
+    "pdfFile": "path_cheonan2.pdf",
+    "pdfName": "천안 병리학 사진",
+    "pdfPage": 23,
+    "stem": "장기는?\n진단명은?\n문제\n10.",
+    "choices": [],
+    "answer": [],
+    "answerText": "원문 해설에서 확인",
+    "manualReview": true,
+    "headerHtml": "<strong>원문 사진 해설</strong>",
+    "bodyHtml": "<p>PDF에 기재된 장기·진단명·해설을 확인하세요.</p>",
+    "searchText": "장기는?\n진단명은?\n문제\n10.\n\n장기 : Breast\n진단명: Invasive ductal carcinoma\nDesmoplasia 보임 : Tumor \ncell 주변의 심한 fibrosis\n•\nAnaplasia 소견 - 핵 진해짐, \nN/C ratio 증가등\n•\nTubular formation of \npleomorphic tumor cells\n2021\n",
+    "images": [
+      "img/imported/path_cheonan2/photo-010-q-23.jpg"
+    ],
+    "images_a": [
+      "img/imported/path_cheonan2/photo-010-a-24.jpg"
+    ],
+    "photoQuestion": true
+  },
+  {
+    "no": "photo-011",
+    "section": "천안 병리학 사진",
+    "source": "2021 천안 병리 사진 / 11번",
+    "year": 2021,
+    "years": [
+      2021
+    ],
+    "mode": "B",
+    "flag": false,
+    "imported": true,
+    "pdfFile": "path_cheonan2.pdf",
+    "pdfName": "천안 병리학 사진",
+    "pdfPage": 25,
+    "stem": "장기는?\n진단명은?\n문제\n11.",
+    "choices": [],
+    "answer": [],
+    "answerText": "원문 해설에서 확인",
+    "manualReview": true,
+    "headerHtml": "<strong>원문 사진 해설</strong>",
+    "bodyHtml": "<p>PDF에 기재된 장기·진단명·해설을 확인하세요.</p>",
+    "searchText": "장기는?\n진단명은?\n문제\n11.\n\n장기 : Ovary\n진단명: Serous carcinoma\n⇒ Gross 소견\nCystic papillary tumor가 보임\n•\nComplex growth pattern\n•\nMarked nuclear atypia, atypical \nmitoses, multinucleation\n•\nInfiltration or frank effacement of \nunderlying stroma (stroma를 침윤하고 \n있는 샘 구조 관찰됨)\n2021\n",
+    "images": [
+      "img/imported/path_cheonan2/photo-011-q-25.jpg"
+    ],
+    "images_a": [
+      "img/imported/path_cheonan2/photo-011-a-26.jpg"
+    ],
+    "photoQuestion": true
+  },
+  {
+    "no": "photo-012",
+    "section": "천안 병리학 사진",
+    "source": "2021 천안 병리 사진 / 12번",
+    "year": 2021,
+    "years": [
+      2021
+    ],
+    "mode": "B",
+    "flag": false,
+    "imported": true,
+    "pdfFile": "path_cheonan2.pdf",
+    "pdfName": "천안 병리학 사진",
+    "pdfPage": 27,
+    "stem": "장기?\n진단명?\n12.",
+    "choices": [],
+    "answer": [],
+    "answerText": "원문 해설에서 확인",
+    "manualReview": true,
+    "headerHtml": "<strong>원문 사진 해설</strong>",
+    "bodyHtml": "<p>PDF에 기재된 장기·진단명·해설을 확인하세요.</p>",
+    "searchText": "장기?\n진단명?\n12.\n\n장기 : thyroid\n진단명: papillary carcinoma       à Papillary structure 가 특징적\n+ 추가특징\nnuclear groove (커피콩 모양의 핵)\nintranuclear pseudoinclusion (핵막이 접히고 세포\n질이 함입되어 핵 안에 다른 주머니가 들어있는 것\n처럼 보임)\norphan Annie eye\n2021\n",
+    "images": [
+      "img/imported/path_cheonan2/photo-012-q-27.jpg"
+    ],
+    "images_a": [
+      "img/imported/path_cheonan2/photo-012-a-28.jpg"
+    ],
+    "photoQuestion": true
+  },
+  {
+    "no": "photo-013",
+    "section": "천안 병리학 사진",
+    "source": "2022 천안 병리 사진 / 13번",
+    "year": 2022,
+    "years": [
+      2022
+    ],
+    "mode": "B",
+    "flag": false,
+    "imported": true,
+    "pdfFile": "path_cheonan2.pdf",
+    "pdfName": "천안 병리학 사진",
+    "pdfPage": 29,
+    "stem": "장기는?\n진단명은?\n다음으로 해야 할 검사는?(22)\n13.",
+    "choices": [],
+    "answer": [],
+    "answerText": "원문 해설에서 확인",
+    "manualReview": true,
+    "headerHtml": "<strong>원문 사진 해설</strong>",
+    "bodyHtml": "<p>PDF에 기재된 장기·진단명·해설을 확인하세요.</p>",
+    "searchText": "장기는?\n진단명은?\n다음으로 해야 할 검사는?(22)\n13.\n\n장기 : lung\n진단명 : (pulmonary) tuberculosis\n다음으로 해야 할 검사: AFB smear & culture\nCaseous necrosis : 치즈 모양 괴사\n2022\n",
+    "images": [
+      "img/imported/path_cheonan2/photo-013-q-29.jpg"
+    ],
+    "images_a": [
+      "img/imported/path_cheonan2/photo-013-a-30.jpg"
+    ],
+    "photoQuestion": true
+  },
+  {
+    "no": "photo-014",
+    "section": "천안 병리학 사진",
+    "source": "연도 미상 천안 병리 사진 / 14번",
+    "year": null,
+    "years": [],
+    "mode": "B",
+    "flag": false,
+    "imported": true,
+    "pdfFile": "path_cheonan2.pdf",
+    "pdfName": "천안 병리학 사진",
+    "pdfPage": 31,
+    "stem": "장기는?\n진단명은?\n14.",
+    "choices": [],
+    "answer": [],
+    "answerText": "원문 해설에서 확인",
+    "manualReview": true,
+    "headerHtml": "<strong>원문 사진 해설</strong>",
+    "bodyHtml": "<p>PDF에 기재된 장기·진단명·해설을 확인하세요.</p>",
+    "searchText": "장기는?\n진단명은?\n14.\n\n장기 : lung\n진단명 : (pulmonary) tuberculosis\nCaseous necrosis\nalveolus\n",
+    "images": [
+      "img/imported/path_cheonan2/photo-014-q-31.jpg"
+    ],
+    "images_a": [
+      "img/imported/path_cheonan2/photo-014-a-32.jpg"
+    ],
+    "photoQuestion": true
+  },
+  {
+    "no": "photo-015",
+    "section": "천안 병리학 사진",
+    "source": "연도 미상 천안 병리 사진 / 15번",
+    "year": null,
+    "years": [],
+    "mode": "B",
+    "flag": false,
+    "imported": true,
+    "pdfFile": "path_cheonan2.pdf",
+    "pdfName": "천안 병리학 사진",
+    "pdfPage": 33,
+    "stem": "장기는?\n진단명\n은?\n15.",
+    "choices": [],
+    "answer": [],
+    "answerText": "원문 해설에서 확인",
+    "manualReview": true,
+    "headerHtml": "<strong>원문 사진 해설</strong>",
+    "bodyHtml": "<p>PDF에 기재된 장기·진단명·해설을 확인하세요.</p>",
+    "searchText": "장기는?\n진단명\n은?\n15.\n\n장기 : lung\n진단명 : (pulmonary) tuberculosis\nMultinucleated \ngiant cell \n(monocyte, \nmacrophage가 \n뭉쳐서 형성)\nCaseous\nnecrosis\n",
+    "images": [
+      "img/imported/path_cheonan2/photo-015-q-33.jpg"
+    ],
+    "images_a": [
+      "img/imported/path_cheonan2/photo-015-a-34.jpg"
+    ],
+    "photoQuestion": true
+  },
+  {
+    "no": "photo-016",
+    "section": "천안 병리학 사진",
+    "source": "2021 천안 병리 사진 / 16번",
+    "year": 2021,
+    "years": [
+      2021
+    ],
+    "mode": "B",
+    "flag": false,
+    "imported": true,
+    "pdfFile": "path_cheonan2.pdf",
+    "pdfName": "천안 병리학 사진",
+    "pdfPage": 35,
+    "stem": "장기는? 진단명은?\n위 그림은 상기 진단의 균을 검출하기 위한 \nspecial stain이다. 이름이 무엇인가?\n16.",
+    "choices": [],
+    "answer": [],
+    "answerText": "원문 해설에서 확인",
+    "manualReview": true,
+    "headerHtml": "<strong>원문 사진 해설</strong>",
+    "bodyHtml": "<p>PDF에 기재된 장기·진단명·해설을 확인하세요.</p>",
+    "searchText": "장기는? 진단명은?\n위 그림은 상기 진단의 균을 검출하기 위한 \nspecial stain이다. 이름이 무엇인가?\n16.\n\n장기 : lung 진단명 : tuberculosis\n위 그림은 상기 진단의 균을 검출하기 위한 special stain이다. \n이름이 무엇인가?: AFB stain\n: 조직은 푸른색으로, Mycobacterium은 진한 분홍색으로 염색\nCaseous necrosis\nalveolus\n2021\n",
+    "images": [
+      "img/imported/path_cheonan2/photo-016-q-35.jpg"
+    ],
+    "images_a": [
+      "img/imported/path_cheonan2/photo-016-a-36.jpg"
+    ],
+    "photoQuestion": true
+  },
+  {
+    "no": "photo-017",
+    "section": "천안 병리학 사진",
+    "source": "연도 미상 천안 병리 사진 / 17번",
+    "year": null,
+    "years": [],
+    "mode": "B",
+    "flag": false,
+    "imported": true,
+    "pdfFile": "path_cheonan2.pdf",
+    "pdfName": "천안 병리학 사진",
+    "pdfPage": 37,
+    "stem": "장기는? 진단명은?\n위 그림은 상기 진단의 균을 검출하기 위\n한 special stain이다. 이름이 무엇인가?\n17.",
+    "choices": [],
+    "answer": [],
+    "answerText": "원문 해설에서 확인",
+    "manualReview": true,
+    "headerHtml": "<strong>원문 사진 해설</strong>",
+    "bodyHtml": "<p>PDF에 기재된 장기·진단명·해설을 확인하세요.</p>",
+    "searchText": "장기는? 진단명은?\n위 그림은 상기 진단의 균을 검출하기 위\n한 special stain이다. 이름이 무엇인가?\n17.\n\n장기 : lung 진단명 : tuberculosis\n위 그림은 상기 진단의 균을 검출하기 위한 special stain이다. \n이름이 무엇인가? : AFB stain\n:조직은 푸른색으로, Mycobacterium은 진한 분홍색으로 염색\n",
+    "images": [
+      "img/imported/path_cheonan2/photo-017-q-37.jpg"
+    ],
+    "images_a": [
+      "img/imported/path_cheonan2/photo-017-a-38.jpg"
+    ],
+    "photoQuestion": true
+  }
+]

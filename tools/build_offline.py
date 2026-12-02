@@ -1,0 +1,33 @@
+"""Create deterministic offline image manifests; never package original PDFs."""
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def main():
+    data = json.loads((ROOT / 'data.js').read_text(encoding='utf-8').removeprefix('window.DAPCHIGI = ').rstrip(';\n'))
+    assets, subjects = {}, {}
+    digest = hashlib.sha256()
+    for name in ['index.html', 'style.css', 'data.js', 'filters.js', 'app.js', 'pwa.js', 'sw.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'vendor/firebase.js', 'cloud-config.js', 'sync-core.js', 'cloud-sync.js']:
+        digest.update((ROOT / name).read_bytes())
+    for subject in data['subjects']:
+        paths = sorted({path for item in subject['items'] for field in ['images', 'images_a', 'sourceImages', 'sourceAnswerImages'] for path in item.get(field, [])})
+        total = 0
+        for path in paths:
+            file = (ROOT / path).resolve()
+            if not (file.is_relative_to(ROOT / 'img') or file.is_relative_to(ROOT / 'assets/img')) or file.suffix.lower() == '.pdf':
+                raise ValueError(f'Unexpected offline image path: {path}')
+            body = file.read_bytes()
+            assets[path] = hashlib.sha256(body).hexdigest()[:16]
+            total += len(body)
+        subjects[subject['id']] = {'title': subject['title'], 'count': len(subject['items']), 'bytes': total, 'files': paths}
+    digest.update(json.dumps(assets, sort_keys=True).encode())
+    manifest = {'version': digest.hexdigest()[:16], 'subjects': subjects, 'assets': assets}
+    (ROOT / 'offline-data.js').write_text('globalThis.DAPCHIGI_OFFLINE = ' + json.dumps(manifest, ensure_ascii=False) + ';\n', encoding='utf-8')
+    print(f"Offline manifest: {len(subjects)} subjects, {len(assets)} images, version {manifest['version']}")
+
+
+if __name__ == '__main__':
+    main()

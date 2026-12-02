@@ -1,0 +1,996 @@
+[
+  {
+    "no": "pdf-0001",
+    "section": "천안 병리학",
+    "source": "3학년 천안 25-5",
+    "year": 2025,
+    "years": [
+      2025
+    ],
+    "mode": "A",
+    "flag": false,
+    "imported": true,
+    "pdfFile": "path_cheonan1.pdf",
+    "pdfName": "천안 병리학",
+    "pdfPage": 1,
+    "stem": "면역조직화학염색 중 폐선암종세포핵에 특이적으로 발현하여 전이성 샘암종의 원발진단에 유용한\n표지자는?",
+    "choices": [
+      "ER",
+      "MLH1",
+      "P16",
+      "P53",
+      "TTF1"
+    ],
+    "answer": [
+      5
+    ],
+    "answerText": "5",
+    "images": [],
+    "images_a": [
+      "img/imported/path_cheonan1/pdf-0001-a-figure-1-1.jpg"
+    ],
+    "manualReview": false,
+    "headerHtml": "<strong>원문 기재 답: 5</strong>",
+    "sourceImages": [
+      "img/imported/path_cheonan1/pdf-0001-q-1.jpg"
+    ],
+    "sourceAnswerImages": [
+      "img/imported/path_cheonan1/pdf-0001-a-1.jpg",
+      "img/imported/path_cheonan1/pdf-0001-a-2.jpg"
+    ],
+    "structured": true,
+    "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">----풀이----\n정답: 5\n풀이: 폐선암종의 대표적인 IHC 표지자는 TTF-1, napsin A, CK7 세 가지입니다. 이중 핵에 염색되\n는 것은 TTF-1입니다.\nMarker\nStaining\nTTF-1\nNuclear\nNapsin A Cytoplasmic\nCK7\nCytoplasmic\n참고)\nlung adenocarcinoma: TTF-1(+), napsin A(+), CK7(+)\nlung SCC: p40(+), p63(+), CK5/6(+)\nSCLC: synaptophysin(+), chromogranin(+), INSM1(+), TTF-1 often (+)</div>",
+    "searchText": "면역조직화학염색 중 폐선암종세포핵에 특이적으로 발현하여 전이성 샘암종의 원발진단에 유용한\n표지자는?\n①\nER\n②\nMLH1\n③\nP16\n④\nP53\n⑤\nTTF1\n----풀이----\n정답: 5\n풀이: 폐선암종의 대표적인 IHC 표지자는 TTF-1, napsin A, CK7 세 가지입니다. 이중 핵에 염색되\n는 것은 TTF-1입니다.\nMarker\nStaining\nTTF-1\nNuclear\nNapsin A Cytoplasmic\nCK7\nCytoplasmic\n참고)\nlung adenocarcinoma: TTF-1(+), napsin A(+), CK7(+)\nlung SCC: p40(+), p63(+), CK5/6(+)\nSCLC: synaptophysin(+), chromogranin(+), INSM1(+), TTF-1 often (+)"
+  },
+  {
+    "no": "pdf-0002",
+    "section": "천안 병리학",
+    "source": "3학년 천안 25-6",
+    "year": 2025,
+    "years": [
+      2025
+    ],
+    "mode": "A",
+    "flag": true,
+    "imported": true,
+    "pdfFile": "path_cheonan1.pdf",
+    "pdfName": "천안 병리학",
+    "pdfPage": 2,
+    "stem": "염색법 중에서 세포핵은 dark blue? 세포질은 orange 또는 green-blue인 염색법?",
+    "choices": [],
+    "answer": [],
+    "answerText": "Pap stain",
+    "images": [],
+    "images_a": [],
+    "manualReview": true,
+    "headerHtml": "<strong>원문 기재 답: Pap stain</strong>",
+    "sourceImages": [
+      "img/imported/path_cheonan1/pdf-0002-q-2.jpg"
+    ],
+    "sourceAnswerImages": [
+      "img/imported/path_cheonan1/pdf-0002-a-2.jpg"
+    ],
+    "structured": true,
+    "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">----풀이----\n정답: Pap stain\n해설:\n•\nNucleus: Dark blue ~ purple (hematoxylin)\n•\nCytoplasm: Orange (Orange G) 또는 green-blue (EA stain)</div>",
+    "searchText": "염색법 중에서 세포핵은 dark blue? 세포질은 orange 또는 green-blue인 염색법?\n----풀이----\n정답: Pap stain\n해설:\n•\nNucleus: Dark blue ~ purple (hematoxylin)\n•\nCytoplasm: Orange (Orange G) 또는 green-blue (EA stain)"
+  },
+  {
+    "no": "pdf-0003",
+    "section": "천안 병리학",
+    "source": "3학년 천안 25-7",
+    "year": 2025,
+    "years": [
+      2025
+    ],
+    "mode": "A",
+    "flag": true,
+    "imported": true,
+    "pdfFile": "path_cheonan1.pdf",
+    "pdfName": "천안 병리학",
+    "pdfPage": 2,
+    "stem": "TB사진 관련된 면역반응기전?\n①\n감작된 t cell 활성화와 대식세포 모집 활성화",
+    "choices": [],
+    "answer": [],
+    "answerText": "1",
+    "images": [],
+    "images_a": [],
+    "manualReview": true,
+    "headerHtml": "<strong>원문 기재 답: 1</strong>",
+    "sourceImages": [
+      "img/imported/path_cheonan1/pdf-0003-q-2.jpg"
+    ],
+    "sourceAnswerImages": [
+      "img/imported/path_cheonan1/pdf-0003-a-2.jpg",
+      "img/imported/path_cheonan1/pdf-0003-a-3.jpg"
+    ],
+    "structured": true,
+    "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">----풀이----\n정답: 1\n해설: 결핵은 type IV hypersensitivity reaction(delayed-type hypersensitivity)에 의해 granulomatous\ninflammation을 일으키는 것이 특징입니다. granuloma는 대개 감염성이면 necrosis가 있는\ncaseous granuloma고 비감염성이면 necrosis가 없는 noncaseous granuloma입니다. granuloma는\n조직학적으로 중심부에 epithelioid histiocytes와 multinucleated giant cells이 모여있고 괴사가 동\n반될 수 있으며 주변부는 lymphocytes로 둘러싸진 구조를 보입니다. type IV HSR의 대표적인 다른\n예시로는 contact dermatitis, DRESS, GVHD 등이 있습니다.</div>",
+    "searchText": "TB사진 관련된 면역반응기전?\n①\n감작된 t cell 활성화와 대식세포 모집 활성화\n----풀이----\n정답: 1\n해설: 결핵은 type IV hypersensitivity reaction(delayed-type hypersensitivity)에 의해 granulomatous\ninflammation을 일으키는 것이 특징입니다. granuloma는 대개 감염성이면 necrosis가 있는\ncaseous granuloma고 비감염성이면 necrosis가 없는 noncaseous granuloma입니다. granuloma는\n조직학적으로 중심부에 epithelioid histiocytes와 multinucleated giant cells이 모여있고 괴사가 동\n반될 수 있으며 주변부는 lymphocytes로 둘러싸진 구조를 보입니다. type IV HSR의 대표적인 다른\n예시로는 contact dermatitis, DRESS, GVHD 등이 있습니다."
+  },
+  {
+    "no": "pdf-0004",
+    "section": "천안 병리학",
+    "source": "3학년 천안 25-10",
+    "year": 2025,
+    "years": [
+      2025
+    ],
+    "mode": "A",
+    "flag": false,
+    "imported": true,
+    "pdfFile": "path_cheonan1.pdf",
+    "pdfName": "천안 병리학",
+    "pdfPage": 3,
+    "stem": "타원형의 세포로 마차살 모양의 핵(cartwheel) 과 핵 주위의 밝은구역(perinuclear Halo)를 특징으\n로 하는 세포는?",
+    "choices": [
+      "Macrophage",
+      "Lymphocyte",
+      "Eosinophil",
+      "Neutrophil",
+      "plasma cell"
+    ],
+    "answer": [
+      5
+    ],
+    "answerText": "⑤ plasma cell",
+    "images": [],
+    "images_a": [],
+    "manualReview": false,
+    "headerHtml": "<strong>원문 기재 답: ⑤ plasma cell</strong>",
+    "sourceImages": [
+      "img/imported/path_cheonan1/pdf-0004-q-3.jpg"
+    ],
+    "sourceAnswerImages": [
+      "img/imported/path_cheonan1/pdf-0004-a-3.jpg",
+      "img/imported/path_cheonan1/pdf-0004-a-4.jpg"
+    ],
+    "structured": true,
+    "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">----풀이----\n정답: ⑤ plasma cell\n- plasma cell 의 특징\n!\n형태: 타원형 세포, 한쪽으로 치우친(eccentric 한) 핵\n!\nCartwheel: 염색질이 핵막 주변에 방사상으로 응집된 형태\n!\nPerinuclear halo: 면역글로불린 합성을 위해 발달한 골지체가 염색되지 않아 핵 옆이\n하얗게 보이는 소견\n- 오답 선지\n① Macrophage: 콩팥(말발굽) 모양의 핵, 세포질 내 탐식한 물질 관찰됨\n② Lymphocyte: 작고 둥근 형태, 진하게 염색되는 둥근 핵과 매우 좁은 세포질\n③ Eosinophil: 두 엽(bilobed)으로 나뉜 핵, 세포질 내 붉은색(호산성) 굵은 과립\n④ Neutrophil: 3~5 엽으로 분절된 다형핵, 미세한 세포질 과립</div>",
+    "searchText": "타원형의 세포로 마차살 모양의 핵(cartwheel) 과 핵 주위의 밝은구역(perinuclear Halo)를 특징으\n로 하는 세포는?\n①\nMacrophage\n②\nLymphocyte\n③\nEosinophil\n④\nNeutrophil\n⑤\nplasma cell\n----풀이----\n정답: ⑤ plasma cell\n- plasma cell 의 특징\n!\n형태: 타원형 세포, 한쪽으로 치우친(eccentric 한) 핵\n!\nCartwheel: 염색질이 핵막 주변에 방사상으로 응집된 형태\n!\nPerinuclear halo: 면역글로불린 합성을 위해 발달한 골지체가 염색되지 않아 핵 옆이\n하얗게 보이는 소견\n- 오답 선지\n① Macrophage: 콩팥(말발굽) 모양의 핵, 세포질 내 탐식한 물질 관찰됨\n② Lymphocyte: 작고 둥근 형태, 진하게 염색되는 둥근 핵과 매우 좁은 세포질\n③ Eosinophil: 두 엽(bilobed)으로 나뉜 핵, 세포질 내 붉은색(호산성) 굵은 과립\n④ Neutrophil: 3~5 엽으로 분절된 다형핵, 미세한 세포질 과립"
+  },
+  {
+    "no": "pdf-0005",
+    "section": "천안 병리학",
+    "source": "3학년 천안 25-17",
+    "year": 2025,
+    "years": [
+      2025
+    ],
+    "mode": "A",
+    "flag": false,
+    "imported": true,
+    "pdfFile": "path_cheonan1.pdf",
+    "pdfName": "천안 병리학",
+    "pdfPage": 4,
+    "stem": "폐암의 표적치료제 중 EGFR-TKI와 관련된 EGFR mutation 중 가장 흔한 것은?",
+    "choices": [
+      "EGFR exon 19 deletion",
+      "EGFR exon 20 T790M mutation",
+      "EGFR exon 20 insertion",
+      "EGFR exon 21 L858R mutation",
+      "EGFR amplification"
+    ],
+    "answer": [
+      1
+    ],
+    "answerText": "① EGFR exon 19 deletion",
+    "images": [],
+    "images_a": [],
+    "manualReview": false,
+    "headerHtml": "<strong>원문 기재 답: ① EGFR exon 19 deletion</strong>",
+    "sourceImages": [
+      "img/imported/path_cheonan1/pdf-0005-q-4.jpg"
+    ],
+    "sourceAnswerImages": [
+      "img/imported/path_cheonan1/pdf-0005-a-4.jpg",
+      "img/imported/path_cheonan1/pdf-0005-a-5.jpg"
+    ],
+    "structured": true,
+    "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">----풀이----\n정답: ① EGFR exon 19 deletion\n- 해설\n!\n비소세포폐암의 대표적 EGFR-TKI 감수성 변이는 Exon 19 deletion 과 Exon 21\nL858R 로, 전체 EGFR 변이의 약 85~90%를 차지합니다. 그 중에서도Exon 19 deletion 가\nM/C 로 약 50%에 해당합니다.\n!\n빈도 순위: Exon 19 deletion(약 45~50%) &gt; Exon 21 L858R(약 35~40%) &gt; 그 외\n- 오답 선지\n② EGFR exon 20 T790M mutation: 1·2 세대 EGFR-TKI 사용 후 발생하는 가장 흔한 획득 내성\n변이(3 세대 TKI 인 Osimertinib 적응증)\n③ EGFR exon 20 insertion: 기존 1·2·3 세대 EGFR-TKI 에 저항성을 보이는 비전형 변이(약 4~10%)\n④ EGFR exon 21 L858R mutation: 두 번째로 흔한 감수성 변이\n⑤ EGFR amplification: 유전자 복제 수 증가로, TKI 치료 반응 예측의 핵심 돌연변이 지표 X</div>",
+    "searchText": "폐암의 표적치료제 중 EGFR-TKI와 관련된 EGFR mutation 중 가장 흔한 것은?\n①\nEGFR exon 19 deletion\n②\nEGFR exon 20 T790M mutation\n③\nEGFR exon 20 insertion\n④\nEGFR exon 21 L858R mutation\n⑤\nEGFR amplification\n----풀이----\n정답: ① EGFR exon 19 deletion\n- 해설\n!\n비소세포폐암의 대표적 EGFR-TKI 감수성 변이는 Exon 19 deletion 과 Exon 21\nL858R 로, 전체 EGFR 변이의 약 85~90%를 차지합니다. 그 중에서도Exon 19 deletion 가\nM/C 로 약 50%에 해당합니다.\n!\n빈도 순위: Exon 19 deletion(약 45~50%) > Exon 21 L858R(약 35~40%) > 그 외\n- 오답 선지\n② EGFR exon 20 T790M mutation: 1·2 세대 EGFR-TKI 사용 후 발생하는 가장 흔한 획득 내성\n변이(3 세대 TKI 인 Osimertinib 적응증)\n③ EGFR exon 20 insertion: 기존 1·2·3 세대 EGFR-TKI 에 저항성을 보이는 비전형 변이(약 4~10%)\n④ EGFR exon 21 L858R mutation: 두 번째로 흔한 감수성 변이\n⑤ EGFR amplification: 유전자 복제 수 증가로, TKI 치료 반응 예측의 핵심 돌연변이 지표 X"
+  },
+  {
+    "no": "pdf-0006",
+    "section": "천안 병리학",
+    "source": "3학년 천안 23-1",
+    "year": 2023,
+    "years": [
+      2023
+    ],
+    "mode": "B",
+    "flag": false,
+    "imported": true,
+    "pdfFile": "path_cheonan1.pdf",
+    "pdfName": "천안 병리학",
+    "pdfPage": 5,
+    "stem": "대표적으로 사용되는 헤마톡실린-에오신 염색법에서 hematoxylin으로 인해 보라색으로 염\n색되는 부위는?",
+    "choices": [
+      "핵",
+      "3) 4) 5) 미복원"
+    ],
+    "answer": [
+      1
+    ],
+    "answerText": "1) 핵",
+    "images": [],
+    "images_a": [],
+    "manualReview": false,
+    "headerHtml": "<strong>원문 기재 답: 1) 핵</strong>",
+    "sourceImages": [
+      "img/imported/path_cheonan1/pdf-0006-q-5.jpg"
+    ],
+    "sourceAnswerImages": [
+      "img/imported/path_cheonan1/pdf-0006-a-5.jpg"
+    ],
+    "structured": true,
+    "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">----풀이----\n답: 1) 핵\n# 병리진단에 주로 사용되는 염색법\n1) Hematoxylin &amp; Eosin (H&amp;E stain): 가장 기본적이고 routine한 염색법. 수용성\nü\nHematoxylin: 색깔은 보라색. 염기성 시약이므로 염색약 분자의 (+)로 하전된 부분이 조직 내\n(-)로 하전된 산성 부분과 결합. 세포의 핵을 염색한다.\nü\nEosin: 색깔은 분홍색. 산성 시약. 염색약 분자 (-) \u0000 조직 (+). 세포질과 세포 밖 물질을\n염색한다.\n2) Histochemical stain (Special stain)\nü\n특정 구조물 유무를 확인할 때 사용\nü\n염색약과 구조물 사이의 화학적 결합 이용\nü\n예) AFB(결핵균), PAS(점액, 진균), GMS(진균)\n3) Immunohistochemical stain (IHC stain)\nü\n특정 구조물 유무를 확인할 때 사용\nü\n염색약과 구조물 사이의 면역학적 결합(Ag-Ab) 이용\nü\n예) Cytokeratin(CK) – 상피세포, CD20 - B 림프구, Estrogen receptor(ER) – 유방암 세포 내 ER\n4) In situ hybridization (ISH)\nü\n예) FISH\nü\n특정 DNA 나 RNA 의 유무를 확인할 때 사용\nü\n시약 DNA 와 검체 DNA 의 결합 이용 예) EBV\nReference: 본1 병리학 병리학 소개 강의 자료\nCf) Congo red stain: 주로 amyloidosis 진단에 이용\n19 comment) 3학년 천안 15~21-2 변형으로 추정됩니다.</div>",
+    "searchText": "대표적으로 사용되는 헤마톡실린-에오신 염색법에서 hematoxylin으로 인해 보라색으로 염\n색되는 부위는?\n1) 핵\n2) 3) 4) 5) 미복원\n----풀이----\n답: 1) 핵\n# 병리진단에 주로 사용되는 염색법\n1) Hematoxylin & Eosin (H&E stain): 가장 기본적이고 routine한 염색법. 수용성\nü\nHematoxylin: 색깔은 보라색. 염기성 시약이므로 염색약 분자의 (+)로 하전된 부분이 조직 내\n(-)로 하전된 산성 부분과 결합. 세포의 핵을 염색한다.\nü\nEosin: 색깔은 분홍색. 산성 시약. 염색약 분자 (-) \u0000 조직 (+). 세포질과 세포 밖 물질을\n염색한다.\n2) Histochemical stain (Special stain)\nü\n특정 구조물 유무를 확인할 때 사용\nü\n염색약과 구조물 사이의 화학적 결합 이용\nü\n예) AFB(결핵균), PAS(점액, 진균), GMS(진균)\n3) Immunohistochemical stain (IHC stain)\nü\n특정 구조물 유무를 확인할 때 사용\nü\n염색약과 구조물 사이의 면역학적 결합(Ag-Ab) 이용\nü\n예) Cytokeratin(CK) – 상피세포, CD20 - B 림프구, Estrogen receptor(ER) – 유방암 세포 내 ER\n4) In situ hybridization (ISH)\nü\n예) FISH\nü\n특정 DNA 나 RNA 의 유무를 확인할 때 사용\nü\n시약 DNA 와 검체 DNA 의 결합 이용 예) EBV\nReference: 본1 병리학 병리학 소개 강의 자료\nCf) Congo red stain: 주로 amyloidosis 진단에 이용\n19 comment) 3학년 천안 15~21-2 변형으로 추정됩니다."
+  },
+  {
+    "no": "pdf-0007",
+    "section": "천안 병리학",
+    "source": "3학년 천안 23-2, 22-4",
+    "year": 2023,
+    "years": [
+      2022,
+      2023
+    ],
+    "mode": "B",
+    "flag": false,
+    "imported": true,
+    "pdfFile": "path_cheonan1.pdf",
+    "pdfName": "천안 병리학",
+    "pdfPage": 5,
+    "stem": "병리과의 현미경적 진단 과정 중 이루어지는 추가 검사 중 항원-항체 반응을 이용한 검사\n법으로 종양의 기원을 밝히거나 종양의 아형을 규명할 때 사용하는 대표적인 방법은 무엇\n인가?",
+    "choices": [
+      "H&E stain",
+      "Congo stain",
+      "면역조직화학염색",
+      "전자현미경 검사",
+      "중합효소연쇄반응검사"
+    ],
+    "answer": [
+      3
+    ],
+    "answerText": "3) 면역조직화학염색",
+    "images": [],
+    "images_a": [],
+    "manualReview": false,
+    "headerHtml": "<strong>원문 기재 답: 3) 면역조직화학염색</strong>",
+    "sourceImages": [
+      "img/imported/path_cheonan1/pdf-0007-q-5.jpg",
+      "img/imported/path_cheonan1/pdf-0007-q-6.jpg"
+    ],
+    "sourceAnswerImages": [
+      "img/imported/path_cheonan1/pdf-0007-a-6.jpg"
+    ],
+    "structured": true,
+    "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">----풀이----\n답: 3) 면역조직화학염색\n# 병리진단에 주로 사용되는 염색법\n1) Hematoxylin &amp; Eosin (H&amp;E stain): 가장 기본적이고 routine한 염색법. 수용성\nü\nHematoxylin: 색깔은 보라색. 염기성 시약이므로 염색약 분자의 (+)로 하전된 부분이 조직 내\n(-)로 하전된 산성 부분과 결합. 세포의 핵을 염색한다.\nü\nEosin: 색깔은 분홍색. 산성 시약. 염색약 분자 (-) \u0000 조직 (+). 세포질과 세포 밖 물질을\n염색한다.\n2) Histochemical stain (Special stain)\nü\n특정 구조물 유무를 확인할 때 사용\nü\n염색약과 구조물 사이의 화학적 결합 이용\nü\n예) AFB(결핵균), PAS(점액, 진균), GMS(진균)\n3) Immunohistochemical stain (IHC stain)\nü\n특정 구조물 유무를 확인할 때 사용\nü\n염색약과 구조물 사이의 면역학적 결합(Ag-Ab) 이용\nü\n예) Cytokeratin(CK) – 상피세포, CD20 - B 림프구, Estrogen receptor(ER) – 유방암 세포 내 ER\n4) In situ hybridization (ISH)\nü\n예) FISH\nü\n특정 DNA 나 RNA 의 유무를 확인할 때 사용\nü\n시약 DNA 와 검체 DNA 의 결합 이용 예) EBV\nReference: 본1 병리학 병리학 소개 강의 자료\nCf) Congo red stain: 주로 amyloidosis 진단에 이용</div>",
+    "searchText": "병리과의 현미경적 진단 과정 중 이루어지는 추가 검사 중 항원-항체 반응을 이용한 검사\n법으로 종양의 기원을 밝히거나 종양의 아형을 규명할 때 사용하는 대표적인 방법은 무엇\n인가?\n1) H&E stain\n2) Congo stain\n3) 면역조직화학염색\n4) 전자현미경 검사\n5) 중합효소연쇄반응검사\n----풀이----\n답: 3) 면역조직화학염색\n# 병리진단에 주로 사용되는 염색법\n1) Hematoxylin & Eosin (H&E stain): 가장 기본적이고 routine한 염색법. 수용성\nü\nHematoxylin: 색깔은 보라색. 염기성 시약이므로 염색약 분자의 (+)로 하전된 부분이 조직 내\n(-)로 하전된 산성 부분과 결합. 세포의 핵을 염색한다.\nü\nEosin: 색깔은 분홍색. 산성 시약. 염색약 분자 (-) \u0000 조직 (+). 세포질과 세포 밖 물질을\n염색한다.\n2) Histochemical stain (Special stain)\nü\n특정 구조물 유무를 확인할 때 사용\nü\n염색약과 구조물 사이의 화학적 결합 이용\nü\n예) AFB(결핵균), PAS(점액, 진균), GMS(진균)\n3) Immunohistochemical stain (IHC stain)\nü\n특정 구조물 유무를 확인할 때 사용\nü\n염색약과 구조물 사이의 면역학적 결합(Ag-Ab) 이용\nü\n예) Cytokeratin(CK) – 상피세포, CD20 - B 림프구, Estrogen receptor(ER) – 유방암 세포 내 ER\n4) In situ hybridization (ISH)\nü\n예) FISH\nü\n특정 DNA 나 RNA 의 유무를 확인할 때 사용\nü\n시약 DNA 와 검체 DNA 의 결합 이용 예) EBV\nReference: 본1 병리학 병리학 소개 강의 자료\nCf) Congo red stain: 주로 amyloidosis 진단에 이용"
+  },
+  {
+    "no": "pdf-0008",
+    "section": "천안 병리학",
+    "source": "3학년 천안 23-3.",
+    "year": 2023,
+    "years": [
+      2023
+    ],
+    "mode": "B",
+    "flag": true,
+    "imported": true,
+    "pdfFile": "path_cheonan1.pdf",
+    "pdfName": "천안 병리학",
+    "pdfPage": 6,
+    "stem": "조직을 고정할 때 쓰는 용액의 이름은?",
+    "choices": [
+      "10퍼센트 중성 포르말린",
+      "90% (?) 알코올"
+    ],
+    "answer": [],
+    "answerText": "1) 10퍼센트 중성 포르말린",
+    "images": [],
+    "images_a": [
+      "img/imported/path_cheonan1/pdf-0008-a-figure-7-1.jpg"
+    ],
+    "manualReview": true,
+    "headerHtml": "<strong>원문 기재 답: 1) 10퍼센트 중성 포르말린</strong>",
+    "sourceImages": [
+      "img/imported/path_cheonan1/pdf-0008-q-6.jpg",
+      "img/imported/path_cheonan1/pdf-0008-q-7.jpg"
+    ],
+    "sourceAnswerImages": [
+      "img/imported/path_cheonan1/pdf-0008-a-7.jpg"
+    ],
+    "structured": true,
+    "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">----풀이----\n답: 1) 10퍼센트 중성 포르말린\n예전에 고정-탈수-투명화-포매-절단-염색-봉입 배웠었죠.\n먼저 세포 보존시킬 때 포르말린 써서 고정시킵니다.\n이후 에탄올로 탈수, 자일렌으로 투명화, 파라핀으로 포매 시켜야죠.\n파라핀 블록 얇게 썰어서 절단, 이후 염색, 그리고 커버글라스로 봉입 해야죠\n19 comment) 3학년 천안 15~21-3 문제가 객관식으로 바뀐 형태입니다.\n21 comment) 10% 중성 포르말린은 원액 formalin(40% formaldehyde)를 10배 희석한 것이\n라고 합니다. 포르말린은 단백질 교차결합을 통해 조직의 자가분해를 방지하여 고정시킵니다.</div>",
+    "searchText": "조직을 고정할 때 쓰는 용액의 이름은?\n1) 10퍼센트 중성 포르말린\n2) 90% (?) 알코올\n----풀이----\n답: 1) 10퍼센트 중성 포르말린\n예전에 고정-탈수-투명화-포매-절단-염색-봉입 배웠었죠.\n먼저 세포 보존시킬 때 포르말린 써서 고정시킵니다.\n이후 에탄올로 탈수, 자일렌으로 투명화, 파라핀으로 포매 시켜야죠.\n파라핀 블록 얇게 썰어서 절단, 이후 염색, 그리고 커버글라스로 봉입 해야죠\n19 comment) 3학년 천안 15~21-3 문제가 객관식으로 바뀐 형태입니다.\n21 comment) 10% 중성 포르말린은 원액 formalin(40% formaldehyde)를 10배 희석한 것이\n라고 합니다. 포르말린은 단백질 교차결합을 통해 조직의 자가분해를 방지하여 고정시킵니다."
+  },
+  {
+    "no": "pdf-0009",
+    "section": "천안 병리학",
+    "source": "3학년 천안 23-10.",
+    "year": 2023,
+    "years": [
+      2023
+    ],
+    "mode": "B",
+    "flag": true,
+    "imported": true,
+    "pdfFile": "path_cheonan1.pdf",
+    "pdfName": "천안 병리학",
+    "pdfPage": 7,
+    "stem": "PCR 원리에 대해 설명하고 이 검사 방법은 무엇인가?\n(DNA 특정 부분 일부분만 선택하여 온도 조절 기법 이용해 합성, 증폭하는 내용이 있었음)",
+    "choices": [],
+    "answer": [],
+    "answerText": "PCR",
+    "images": [],
+    "images_a": [
+      "img/imported/path_cheonan1/pdf-0009-a-figure-8-1.jpg"
+    ],
+    "manualReview": true,
+    "headerHtml": "<strong>원문 기재 답: PCR</strong>",
+    "sourceImages": [
+      "img/imported/path_cheonan1/pdf-0009-q-7.jpg"
+    ],
+    "sourceAnswerImages": [
+      "img/imported/path_cheonan1/pdf-0009-a-7.jpg",
+      "img/imported/path_cheonan1/pdf-0009-a-8.jpg"
+    ],
+    "structured": true,
+    "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">----풀이----\n답: PCR\n정확한 문제가 복원되지 않았습니다. 아래 내용 참고하셔서 답으로 PCR을 골라내는 문제였던 것 같습니다.\n# Fluorescence in Situ Hybridization (FISH)\nRef. 혈액종양학 서브노트\n20 풀이) 생화학 때 자세히 배웠지만 혹시 까먹은 분들을 위해 약간 설명 드리자면..\n일단 PCR의 목적은 세포 내에 있는 DNA와 RNA를 보고 싶은 거에요.\n근데 세포 안에서 그대로 보자니 너무 그 DNA 또는 RNA의 양이 적으니까, 2의 N제곱으로 대량\n증폭시켜서 눈에 띄도록 하자는 겁니다.\n(이를 테면 p53의 RNA의 양을 보자고 할 때, 세포 안에서 그대로 p53의 RNA를 재면 너무 적게\n나와서 기계가 탐지할 수가 없어요. 이걸 DNA로 바꿔서 2의 30제곱만큼 양을 늘리고 DNA에 형\n광물질 달아두면 이제 기계가 탐지할 수 있을만큼 눈에 띄겠죠?)\n21 comment) RNA를 보려면 RNA를 reverse transcriptase를 통해 cDNA를 합성하는 RT-PCR을 하\n여야 하고 그 양을 정량적으로 확인하려면 RT-qPCR을 하여야 합니다.</div>",
+    "searchText": "PCR 원리에 대해 설명하고 이 검사 방법은 무엇인가?\n(DNA 특정 부분 일부분만 선택하여 온도 조절 기법 이용해 합성, 증폭하는 내용이 있었음)\n----풀이----\n답: PCR\n정확한 문제가 복원되지 않았습니다. 아래 내용 참고하셔서 답으로 PCR을 골라내는 문제였던 것 같습니다.\n# Fluorescence in Situ Hybridization (FISH)\nRef. 혈액종양학 서브노트\n20 풀이) 생화학 때 자세히 배웠지만 혹시 까먹은 분들을 위해 약간 설명 드리자면..\n일단 PCR의 목적은 세포 내에 있는 DNA와 RNA를 보고 싶은 거에요.\n근데 세포 안에서 그대로 보자니 너무 그 DNA 또는 RNA의 양이 적으니까, 2의 N제곱으로 대량\n증폭시켜서 눈에 띄도록 하자는 겁니다.\n(이를 테면 p53의 RNA의 양을 보자고 할 때, 세포 안에서 그대로 p53의 RNA를 재면 너무 적게\n나와서 기계가 탐지할 수가 없어요. 이걸 DNA로 바꿔서 2의 30제곱만큼 양을 늘리고 DNA에 형\n광물질 달아두면 이제 기계가 탐지할 수 있을만큼 눈에 띄겠죠?)\n21 comment) RNA를 보려면 RNA를 reverse transcriptase를 통해 cDNA를 합성하는 RT-PCR을 하\n여야 하고 그 양을 정량적으로 확인하려면 RT-qPCR을 하여야 합니다."
+  },
+  {
+    "no": "pdf-0010",
+    "section": "천안 병리학",
+    "source": "3학년 천안 23-11.",
+    "year": 2023,
+    "years": [
+      2023
+    ],
+    "mode": "B",
+    "flag": false,
+    "imported": true,
+    "pdfFile": "path_cheonan1.pdf",
+    "pdfName": "천안 병리학",
+    "pdfPage": 8,
+    "stem": "이 검사는 형광물질 probe를 이용하는 방법으로 미세 결실 전위 등을 보기에 매우 유용하다.\nNeuroblastoma MYC증폭, ALK 재배열하는 방법과 관련된 이 검사는 무엇인가?",
+    "choices": [
+      "PCR",
+      "Sanger",
+      "NGS",
+      "FISH",
+      "IHC"
+    ],
+    "answer": [
+      4
+    ],
+    "answerText": "4) FISH",
+    "images": [],
+    "images_a": [
+      "img/imported/path_cheonan1/pdf-0010-a-figure-9-1.jpg"
+    ],
+    "manualReview": false,
+    "headerHtml": "<strong>원문 기재 답: 4) FISH</strong>",
+    "sourceImages": [
+      "img/imported/path_cheonan1/pdf-0010-q-8.jpg"
+    ],
+    "sourceAnswerImages": [
+      "img/imported/path_cheonan1/pdf-0010-a-8.jpg",
+      "img/imported/path_cheonan1/pdf-0010-a-9.jpg"
+    ],
+    "structured": true,
+    "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">답: 4) FISH\n형광물질 Probe를 이용하고, 미세 결실 전위, MYC증폭/ALK 재배열과 관련된 검사는 FISH입니다.\n# Fluorescence in Situ Hybridization (FISH)\nFISH uses DNA probes that recognize sequences specific to particular chromosomal regions.\nFISH can be performed on prenatal samples, peripheral blood cells, touch preparations from cancer biopsies,\nand even fixed archival tissue sections. It is used to detect numeric abnormalities of chromosomes\n(aneuploidy), subtle microdeletions and complex translocations that are not demonstrable by routine\nkaryotyping, and gene amplification (e.g., HER2 in breast cancer or NMYC amplification in neuroblastomas).\nIt is also used in certain circumstances when rapid diagnosis is essential (e.g., when deciding to treat a\npatient with suspected acute promyelocytic leukemia with retinoic acid, which is effective only when a\nparticular chromosomal translocation involving the retinoic acid receptor gene is present in the tumor cells.\n참고)\nDiGeorge Syndrome의 microdeletion을 FISH로 검사한 결과입니다.\nRef. Robbins &amp; Cotran Pathologic basis of Diseases 10th edition</div>",
+    "searchText": "이 검사는 형광물질 probe를 이용하는 방법으로 미세 결실 전위 등을 보기에 매우 유용하다.\nNeuroblastoma MYC증폭, ALK 재배열하는 방법과 관련된 이 검사는 무엇인가?\n1) PCR\n2) Sanger\n3) NGS\n4) FISH\n5) IHC\n답: 4) FISH\n형광물질 Probe를 이용하고, 미세 결실 전위, MYC증폭/ALK 재배열과 관련된 검사는 FISH입니다.\n# Fluorescence in Situ Hybridization (FISH)\nFISH uses DNA probes that recognize sequences specific to particular chromosomal regions.\nFISH can be performed on prenatal samples, peripheral blood cells, touch preparations from cancer biopsies,\nand even fixed archival tissue sections. It is used to detect numeric abnormalities of chromosomes\n(aneuploidy), subtle microdeletions and complex translocations that are not demonstrable by routine\nkaryotyping, and gene amplification (e.g., HER2 in breast cancer or NMYC amplification in neuroblastomas).\nIt is also used in certain circumstances when rapid diagnosis is essential (e.g., when deciding to treat a\npatient with suspected acute promyelocytic leukemia with retinoic acid, which is effective only when a\nparticular chromosomal translocation involving the retinoic acid receptor gene is present in the tumor cells.\n참고)\nDiGeorge Syndrome의 microdeletion을 FISH로 검사한 결과입니다.\nRef. Robbins & Cotran Pathologic basis of Diseases 10th edition"
+  },
+  {
+    "no": "pdf-0011",
+    "section": "천안 병리학",
+    "source": "3학년 천안 23-12",
+    "year": 2023,
+    "years": [
+      2023
+    ],
+    "mode": "B",
+    "flag": false,
+    "imported": true,
+    "pdfFile": "path_cheonan1.pdf",
+    "pdfName": "천안 병리학",
+    "pdfPage": 9,
+    "stem": "다음은 진행성 비소세포성 폐암에 FISH를 시행한 것이다. 이 중 tyrosine kinase inhibitor(TKI)\n인 crizotinib을 사용할 수 있는 적응증은 무엇인가?\n<보기>\na: 빨간색 초록색 점의 개수는 동일하고 세포 내에서 붙어 있음\nb. 빨간색과 초록색 점의 개수는 동일하나 둘이 따로 떨어져 있음\nc. 빨간색 점만 많음",
+    "choices": [
+      "a",
+      "a,b",
+      "b",
+      "b,c",
+      "c"
+    ],
+    "answer": [
+      4
+    ],
+    "answerText": "4 b,c",
+    "images": [
+      "img/imported/path_cheonan1/pdf-0011-q-figure-9-1.jpg",
+      "img/imported/path_cheonan1/pdf-0011-q-figure-9-2.jpg"
+    ],
+    "images_a": [],
+    "manualReview": false,
+    "headerHtml": "<strong>원문 기재 답: 4 b,c</strong>",
+    "sourceImages": [
+      "img/imported/path_cheonan1/pdf-0011-q-9.jpg",
+      "img/imported/path_cheonan1/pdf-0011-q-10.jpg"
+    ],
+    "sourceAnswerImages": [
+      "img/imported/path_cheonan1/pdf-0011-a-10.jpg"
+    ],
+    "structured": true,
+    "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">답 4 b,c\n# ALK Break-Apart FISH\nFISH 검사에서 ALK 재배열을 보는 방법은 주로 &quot;ALK Break-Apart FISH Probe Kit&quot;를 사용하여 시행합니다.\n검사 과정은 파라핀 블록 검체에서 형광제자리부합법(FISH)을 통해 ALK 유전자의 재배열 여부를 직접 유\n전자 수준에서 확인하는 방식입니다.\n구체적으로, 검사 시 ALK 유전자 영역에 두 가지 색상(예: 빨간색과 녹색)의 프로브가 결합되어 관찰됩니\n다. 정상일 경우 두 신호가 붙어 있으나(중첩 신호), ALK 재배열이 있을 경우 두 신호가 떨어져 나타나는\n&quot;Break-Apart&quot; 패턴이 관찰됩니다. 검사 시 고배율 현미경(약 1000배)으로 100개 이상의 종양세포를 관찰\n하여 재배열 유무를 평가합니다. 일반적으로 일정 비율 이상의 세포에서 신호 분리가 확인되면 ALK 재배\n열 양성으로 판정합니다.\na.\n빨강-초록이 붙어있는 fusion (정상) -&gt; 음성\nb.\n빨강-초록이 분리되어있는 split -&gt; 양성\nc.\n빨강(3’ ALK)만 다수로 보이는 5’ 소실 패턴-&gt; 양성\n따라서 b,c가 crizotinib 사용 적응증입니다.\nReference 대한진단검사의학회\n21 comment) 빨간색과 초록색이 중첩되면 노란색으로 보입니다.</div>",
+    "searchText": "다음은 진행성 비소세포성 폐암에 FISH를 시행한 것이다. 이 중 tyrosine kinase inhibitor(TKI)\n인 crizotinib을 사용할 수 있는 적응증은 무엇인가?\n<보기>\na: 빨간색 초록색 점의 개수는 동일하고 세포 내에서 붙어 있음\nb. 빨간색과 초록색 점의 개수는 동일하나 둘이 따로 떨어져 있음\nc. 빨간색 점만 많음\n1) a\n2) a,b\n3) b\n4) b,c\n5) c\n답 4 b,c\n# ALK Break-Apart FISH\nFISH 검사에서 ALK 재배열을 보는 방법은 주로 \"ALK Break-Apart FISH Probe Kit\"를 사용하여 시행합니다.\n검사 과정은 파라핀 블록 검체에서 형광제자리부합법(FISH)을 통해 ALK 유전자의 재배열 여부를 직접 유\n전자 수준에서 확인하는 방식입니다.\n구체적으로, 검사 시 ALK 유전자 영역에 두 가지 색상(예: 빨간색과 녹색)의 프로브가 결합되어 관찰됩니\n다. 정상일 경우 두 신호가 붙어 있으나(중첩 신호), ALK 재배열이 있을 경우 두 신호가 떨어져 나타나는\n\"Break-Apart\" 패턴이 관찰됩니다. 검사 시 고배율 현미경(약 1000배)으로 100개 이상의 종양세포를 관찰\n하여 재배열 유무를 평가합니다. 일반적으로 일정 비율 이상의 세포에서 신호 분리가 확인되면 ALK 재배\n열 양성으로 판정합니다.\na.\n빨강-초록이 붙어있는 fusion (정상) -> 음성\nb.\n빨강-초록이 분리되어있는 split -> 양성\nc.\n빨강(3’ ALK)만 다수로 보이는 5’ 소실 패턴-> 양성\n따라서 b,c가 crizotinib 사용 적응증입니다.\nReference 대한진단검사의학회\n21 comment) 빨간색과 초록색이 중첩되면 노란색으로 보입니다."
+  },
+  {
+    "no": "pdf-0012",
+    "section": "천안 병리학",
+    "source": "3학년 천안 23-15",
+    "year": 2023,
+    "years": [
+      2023
+    ],
+    "mode": "B",
+    "flag": true,
+    "imported": true,
+    "pdfFile": "path_cheonan1.pdf",
+    "pdfName": "천안 병리학",
+    "pdfPage": 10,
+    "stem": "암세포의 특징으로 옳지 않은 것은?\n1)핵 크기 증가\n2)분열 증가\n3)주변조직침윤\n4)원격 전이\n5)명확한 경계",
+    "choices": [],
+    "answer": [],
+    "answerText": "5) 명확한 경계",
+    "images": [],
+    "images_a": [],
+    "manualReview": true,
+    "headerHtml": "<strong>원문 기재 답: 5) 명확한 경계</strong>",
+    "sourceImages": [
+      "img/imported/path_cheonan1/pdf-0012-q-10.jpg",
+      "img/imported/path_cheonan1/pdf-0012-q-11.jpg"
+    ],
+    "sourceAnswerImages": [
+      "img/imported/path_cheonan1/pdf-0012-a-11.jpg"
+    ],
+    "structured": true,
+    "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">답: 5) 명확한 경계\n# Anaplasia: 악성종양의 현미경적 소견, loss of differentiation\n1) Pleomorphism\n2) Abnormal nuclear morphology\n-\nHigh N/C ratio\n-\nHyperchromasia\n-\nLarge nucleoli\n3) Mitosis: frequent &amp; atypical mitosis\n4) Loss of polarity\n5) Necrosis\n# Cellular/Molecular Hallmarks of cancer\n1) Self-sufficiency in growth signals\n2) Insensitivity to growth-inhibitory signals\n3) Altered cellular metabolism (지속적인 증식을 위한 특징적인 cellular metabolism을 가짐)\n4) Evasion of apoptosis\n5) Limitless replicative potential\n6) Sustained angiogenesis\n7) Ability to invade and metastasis\n8) Ability to evade the host immune response\nReference: 2023 본1-2 병리학 neoplasia 서브노트</div>",
+    "searchText": "암세포의 특징으로 옳지 않은 것은?\n1)핵 크기 증가\n2)분열 증가\n3)주변조직침윤\n4)원격 전이\n5)명확한 경계\n답: 5) 명확한 경계\n# Anaplasia: 악성종양의 현미경적 소견, loss of differentiation\n1) Pleomorphism\n2) Abnormal nuclear morphology\n-\nHigh N/C ratio\n-\nHyperchromasia\n-\nLarge nucleoli\n3) Mitosis: frequent & atypical mitosis\n4) Loss of polarity\n5) Necrosis\n# Cellular/Molecular Hallmarks of cancer\n1) Self-sufficiency in growth signals\n2) Insensitivity to growth-inhibitory signals\n3) Altered cellular metabolism (지속적인 증식을 위한 특징적인 cellular metabolism을 가짐)\n4) Evasion of apoptosis\n5) Limitless replicative potential\n6) Sustained angiogenesis\n7) Ability to invade and metastasis\n8) Ability to evade the host immune response\nReference: 2023 본1-2 병리학 neoplasia 서브노트"
+  },
+  {
+    "no": "pdf-0013",
+    "section": "천안 병리학",
+    "source": "3학년 천안 25-1, 23-16",
+    "year": 2025,
+    "years": [
+      2023,
+      2025
+    ],
+    "mode": "A",
+    "flag": true,
+    "imported": true,
+    "pdfFile": "path_cheonan1.pdf",
+    "pdfName": "천안 병리학",
+    "pdfPage": 11,
+    "stem": "(병리사진에서 특정 세포들에 동그라미 표시 되어있고) 이것은 무엇인가?\n(확실하지는 않으나 보라색으로 염색된 동그란 핵이 두개가 붙어 있는 모습으로 Mitosis 같았다\n고 합니다. )",
+    "choices": [
+      "Mitosis",
+      "Neutrophil",
+      "Plasma cell"
+    ],
+    "answer": [],
+    "answerText": "1 Mitosis?",
+    "images": [
+      "img/imported/path_cheonan1/pdf-0013-q-figure-11-1.jpg"
+    ],
+    "images_a": [
+      "img/imported/path_cheonan1/pdf-0013-a-figure-12-1.jpg",
+      "img/imported/path_cheonan1/pdf-0013-a-figure-12-2.jpg",
+      "img/imported/path_cheonan1/pdf-0013-a-figure-12-3.jpg"
+    ],
+    "manualReview": true,
+    "headerHtml": "<strong>원문 기재 답: 1 Mitosis?</strong>",
+    "sourceImages": [
+      "img/imported/path_cheonan1/pdf-0013-q-11.jpg"
+    ],
+    "sourceAnswerImages": [
+      "img/imported/path_cheonan1/pdf-0013-a-11.jpg",
+      "img/imported/path_cheonan1/pdf-0013-a-12.jpg"
+    ],
+    "structured": true,
+    "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">답: 1 Mitosis?\n아래는 적혈구의 mitosis 현미경 사진입니다.\n정상 백혈구들의 현미경 사진들입니다.\nReference 위에는 researchgate, 아래는 진단검사의학과 본4 실습 김보현교수님 티칭 자료\n21 comment) 천안 25-1과 유사 문제로 보입니다. 사진문제 파일을 참고해주세요.</div>",
+    "searchText": "(병리사진에서 특정 세포들에 동그라미 표시 되어있고) 이것은 무엇인가?\n(확실하지는 않으나 보라색으로 염색된 동그란 핵이 두개가 붙어 있는 모습으로 Mitosis 같았다\n고 합니다. )\n1) Mitosis\n2) Neutrophil\n3) Plasma cell\n답: 1 Mitosis?\n아래는 적혈구의 mitosis 현미경 사진입니다.\n정상 백혈구들의 현미경 사진들입니다.\nReference 위에는 researchgate, 아래는 진단검사의학과 본4 실습 김보현교수님 티칭 자료\n21 comment) 천안 25-1과 유사 문제로 보입니다. 사진문제 파일을 참고해주세요."
+  },
+  {
+    "no": "pdf-0014",
+    "section": "천안 병리학",
+    "source": "3학년 천안 23-17",
+    "year": 2023,
+    "years": [
+      2023
+    ],
+    "mode": "B",
+    "flag": true,
+    "imported": true,
+    "pdfFile": "path_cheonan1.pdf",
+    "pdfName": "천안 병리학",
+    "pdfPage": 12,
+    "stem": "병리 검사 중 수술 중 응급조직병리검사로 절제연을 평가하고 sentinel lymph node에 암 있는\n지 확인하는 검사는 무엇인가?\n1)세포도말검사\n2)면역조직화학검사\n3)동결절편검사\n4)분자병리검사\n5)세침흡인세포검사",
+    "choices": [],
+    "answer": [],
+    "answerText": "3 동결절편검사",
+    "images": [],
+    "images_a": [],
+    "manualReview": true,
+    "headerHtml": "<strong>원문 기재 답: 3 동결절편검사</strong>",
+    "sourceImages": [
+      "img/imported/path_cheonan1/pdf-0014-q-12.jpg"
+    ],
+    "sourceAnswerImages": [
+      "img/imported/path_cheonan1/pdf-0014-a-12.jpg",
+      "img/imported/path_cheonan1/pdf-0014-a-13.jpg",
+      "img/imported/path_cheonan1/pdf-0014-a-14.jpg"
+    ],
+    "structured": true,
+    "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">답: 3 동결절편검사\n# 병리검사종류\n1) 세포도말검사\nü\n주로 체액(자궁경부세포검사, 객담 등)에서 세포를 직접 도말해 보는 검사\n2) 면역조직화학검사\nü\n특정 항원을 항체로 염색하여 세포 기원, 표지자 확인할 때 사용\n3) 동결절편검사\nü\n수술 중 응급 조직병리 검사로, 20분 내에 검체를 특수용액으로 빠르게 염색 가능, 세포 내 얼\n음 결정이 생기고, 조직이 찢기는 등 해상도가 떨어져 오진 가능하므로 꼭 필요한 경우에만 활\n용\n4)\n분자병리검사\nü\nPCR, FISH, NGS 등 분자 수준 검사\n5) 세침 흡인 세포 검사(Fine needle aspiration cytology)\nü\n깊숙한 병변을 주사 바늘로 찔러 뽑아낸 세포를 이용\nü\n예) 갑상선 결절, 유방 결절, 피하 림프절\nReference: 본1 병리학 병리학 소개 강의 자료\n번호 미 분류 문제\n세포병리검사가 아닌 것을 고르시오.\n①\n흉막액흡인세포도말\n②\n가래세척액세포도말\n③\n자궁경부세포도말\n④\n갑상선세침흡인\n⑤\n경직장전립선생검\n답: 5 경직장전립선생검\n5번은 세포 진단이 아닌, 조직 진단(Histopathologic diagnosis)에 속합니다.\n# 세포 진단(Cytologic diagnosis)\n1) 탈락 세포 검사(Exfoliative cell cytology)\nü\n자연적으로 떨어져 나오는 세포 또는 표면을 살짝 긁었을 때 떨어져 나오는 세포 이용\nü\n예) 객담, Cervicovaginal smear\n2) 체액 세포 검사(Body fluid cytology)\nü\n체액을 용기에 받거나 주사기로 뽑아서 세포만 모아서 이용\nü\n예) 소변, 흉수(늑막액), 복수(복막액), 뇌척수액\n3) 세침 흡인 세포 검사(Fine needle aspiration cytology)\nü\n깊숙한 병변을 주사 바늘로 찔러 뽑아낸 세포를 이용\nü\n예) 갑상선 결절, 유방 결절, 피하 림프절\nReference: 본1 병리학 병리학 소개 강의 자료\n21 comment) 개별 세포를 관찰하면 세포병리 검사이고 조직 구조가 유지된 채로 세포를 확인할 수 있\n으면 조직검사입니다. Pap에서는 문지르면서 세포를 떼어내고 FNA에서는 빨아들여서 세포를 떼어내기\n때문에 조직이 유지되지 않습니다. 그러나 CNB, excisional biopsy 등에서는 조직 형태가 유지된 채로 세\n포를 관찰할 수 있습니다. 그래서 cytology는 histology와 달리 carcinoma in situ와 invasive carcinoma를\n구분할 수 없습니다.</div>",
+    "searchText": "병리 검사 중 수술 중 응급조직병리검사로 절제연을 평가하고 sentinel lymph node에 암 있는\n지 확인하는 검사는 무엇인가?\n1)세포도말검사\n2)면역조직화학검사\n3)동결절편검사\n4)분자병리검사\n5)세침흡인세포검사\n답: 3 동결절편검사\n# 병리검사종류\n1) 세포도말검사\nü\n주로 체액(자궁경부세포검사, 객담 등)에서 세포를 직접 도말해 보는 검사\n2) 면역조직화학검사\nü\n특정 항원을 항체로 염색하여 세포 기원, 표지자 확인할 때 사용\n3) 동결절편검사\nü\n수술 중 응급 조직병리 검사로, 20분 내에 검체를 특수용액으로 빠르게 염색 가능, 세포 내 얼\n음 결정이 생기고, 조직이 찢기는 등 해상도가 떨어져 오진 가능하므로 꼭 필요한 경우에만 활\n용\n4)\n분자병리검사\nü\nPCR, FISH, NGS 등 분자 수준 검사\n5) 세침 흡인 세포 검사(Fine needle aspiration cytology)\nü\n깊숙한 병변을 주사 바늘로 찔러 뽑아낸 세포를 이용\nü\n예) 갑상선 결절, 유방 결절, 피하 림프절\nReference: 본1 병리학 병리학 소개 강의 자료\n번호 미 분류 문제\n세포병리검사가 아닌 것을 고르시오.\n①\n흉막액흡인세포도말\n②\n가래세척액세포도말\n③\n자궁경부세포도말\n④\n갑상선세침흡인\n⑤\n경직장전립선생검\n답: 5 경직장전립선생검\n5번은 세포 진단이 아닌, 조직 진단(Histopathologic diagnosis)에 속합니다.\n# 세포 진단(Cytologic diagnosis)\n1) 탈락 세포 검사(Exfoliative cell cytology)\nü\n자연적으로 떨어져 나오는 세포 또는 표면을 살짝 긁었을 때 떨어져 나오는 세포 이용\nü\n예) 객담, Cervicovaginal smear\n2) 체액 세포 검사(Body fluid cytology)\nü\n체액을 용기에 받거나 주사기로 뽑아서 세포만 모아서 이용\nü\n예) 소변, 흉수(늑막액), 복수(복막액), 뇌척수액\n3) 세침 흡인 세포 검사(Fine needle aspiration cytology)\nü\n깊숙한 병변을 주사 바늘로 찔러 뽑아낸 세포를 이용\nü\n예) 갑상선 결절, 유방 결절, 피하 림프절\nReference: 본1 병리학 병리학 소개 강의 자료\n21 comment) 개별 세포를 관찰하면 세포병리 검사이고 조직 구조가 유지된 채로 세포를 확인할 수 있\n으면 조직검사입니다. Pap에서는 문지르면서 세포를 떼어내고 FNA에서는 빨아들여서 세포를 떼어내기\n때문에 조직이 유지되지 않습니다. 그러나 CNB, excisional biopsy 등에서는 조직 형태가 유지된 채로 세\n포를 관찰할 수 있습니다. 그래서 cytology는 histology와 달리 carcinoma in situ와 invasive carcinoma를\n구분할 수 없습니다."
+  },
+  {
+    "no": "pdf-0015",
+    "section": "천안 병리학",
+    "source": "3학년 천안 22-1",
+    "year": 2022,
+    "years": [
+      2022
+    ],
+    "mode": "B",
+    "flag": false,
+    "imported": true,
+    "pdfFile": "path_cheonan1.pdf",
+    "pdfName": "천안 병리학",
+    "pdfPage": 14,
+    "stem": "검체 고정에 가장 흔히 사용되는 약물은?",
+    "choices": [
+      "포르말린",
+      "파라핀",
+      "100% 알코올"
+    ],
+    "answer": [
+      1
+    ],
+    "answerText": "1",
+    "images": [],
+    "images_a": [],
+    "manualReview": false,
+    "headerHtml": "<strong>원문 기재 답: 1</strong>",
+    "sourceImages": [
+      "img/imported/path_cheonan1/pdf-0015-q-14.jpg"
+    ],
+    "sourceAnswerImages": [
+      "img/imported/path_cheonan1/pdf-0015-a-14.jpg"
+    ],
+    "structured": true,
+    "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">답: 1\n# 고정\n- 검체를 생전의 상태 그대로 정지시키는 방법\n- 검체 채취 즉시 고정한다.\n- 고정액\n1) 조직: 10% 중성 포르말린\n2) 세포 도말: 95% 알코올\n- 고정 속도: 1시간에 1mm 속도로 침투\nReference: 본1 병리학 병리학 소개 강의 자료</div>",
+    "searchText": "검체 고정에 가장 흔히 사용되는 약물은?\n①\n포르말린\n②\n파라핀\n③\n100% 알코올\n답: 1\n# 고정\n- 검체를 생전의 상태 그대로 정지시키는 방법\n- 검체 채취 즉시 고정한다.\n- 고정액\n1) 조직: 10% 중성 포르말린\n2) 세포 도말: 95% 알코올\n- 고정 속도: 1시간에 1mm 속도로 침투\nReference: 본1 병리학 병리학 소개 강의 자료"
+  },
+  {
+    "no": "pdf-0016",
+    "section": "천안 병리학",
+    "source": "3학년 천안 22-2",
+    "year": 2022,
+    "years": [
+      2022
+    ],
+    "mode": "B",
+    "flag": true,
+    "imported": true,
+    "pdfFile": "path_cheonan1.pdf",
+    "pdfName": "천안 병리학",
+    "pdfPage": 14,
+    "stem": "조직을 다루는 순서는?\n[육안검사 – 포르말린 고정 – 파라핀블록 – H&E 염색]\n순서를 섞어서 선지 구성됨",
+    "choices": [],
+    "answer": [],
+    "answerText": "이 육안검사 – 포르말린 고정- 파라핀 블록 – H&E 염색으로 복원되었습니다. 그러나 부천 PK 기출문항에",
+    "images": [],
+    "images_a": [
+      "img/imported/path_cheonan1/pdf-0016-a-figure-14-1.jpg",
+      "img/imported/path_cheonan1/pdf-0016-a-figure-15-1.jpg"
+    ],
+    "manualReview": true,
+    "headerHtml": "<strong>원문 기재 답: 이 육안검사 – 포르말린 고정- 파라핀 블록 – H&amp;E 염색으로 복원되었습니다. 그러나 부천 PK 기출문항에</strong>",
+    "sourceImages": [
+      "img/imported/path_cheonan1/pdf-0016-q-14.jpg"
+    ],
+    "sourceAnswerImages": [
+      "img/imported/path_cheonan1/pdf-0016-a-14.jpg",
+      "img/imported/path_cheonan1/pdf-0016-a-15.jpg",
+      "img/imported/path_cheonan1/pdf-0016-a-16.jpg"
+    ],
+    "structured": true,
+    "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">--풀이---\n답이 육안검사 – 포르말린 고정- 파라핀 블록 – H&amp;E 염색으로 복원되었습니다. 그러나 부천 PK 기출문항에\n따르면 고정 \u0000 육안검사 \u0000 파라핀블록 \u0000 염색 순인 것 같습니다. 저희가 직접 gross 실습을 할 때에도 포르\n말린에 고정된 검체를 육안검색 합니다. 다만 이번 병리 섭노는 전원 부천 PK이기 때문에 천안에서 어떻게\n실습했는지는 모르겠습니다. 우선 복원된 대로 답을 기재했지만, 천안 실습과정에서 다른 순서로 실습하셨다\n면 알려주시기 바랍니다.\n본 1 병리학 강의자료(prof. 조현득)에서 해당 부분의 내용은 다음과 같습니다. 아마 이에 근거해서 답이 복\n원된 것 같습니다.\n# 병리조직 진단의 과정\n1) 검체 확인\n①\n검체 확인\n②\n검체 접수\n③\n병리번호 부여\n2) 육안 검사\n①\n임상정보 검토\n②\n검체 확인\n③\n병변 검색, 측정, 기록 및 촬영\n④\n고정 안 된 검체는 고정\n⑤\n절편(cutting)\n⑥\nCapsule 에 삽입\n3) 슬라이드 제작\n①\n파라핀 침투(침투 기계 이용) - 12 시간 소요\n②\n포매(Embedding)\n③\n파라핀 블록 완성\n④\n박절(4um)\n⑤\n염색(H&amp;E 등)\n4) 판독(진단)\n①\n임상 정보 검토\n②\n슬라이드 관찰\n③\n필요시 추가 검사\n④\n진단 결정\n⑤\n진단 보고(전산, 인쇄)\nReference: 본1 병리학 병리학 소개 강의 자료\n참고로 전남대병원에서는 조직검사 과정에 대해 다음과 같이 소개하고 있습니다.\n이에 따르면 부천 답안처럼 고정 \u0000 육안검사 순서가 맞겠지만 구글 뒤지다 보면 사설업체에서는 바꿔서 기\n재해 둔 경우도 있어서 확실하진 않아요.. 정확한 답 아시는 천안 PK 분들 강연우에게 알려주세요. 수정하겠\n습니다.</div>",
+    "searchText": "조직을 다루는 순서는?\n[육안검사 – 포르말린 고정 – 파라핀블록 – H&E 염색]\n순서를 섞어서 선지 구성됨\n--풀이---\n답이 육안검사 – 포르말린 고정- 파라핀 블록 – H&E 염색으로 복원되었습니다. 그러나 부천 PK 기출문항에\n따르면 고정 \u0000 육안검사 \u0000 파라핀블록 \u0000 염색 순인 것 같습니다. 저희가 직접 gross 실습을 할 때에도 포르\n말린에 고정된 검체를 육안검색 합니다. 다만 이번 병리 섭노는 전원 부천 PK이기 때문에 천안에서 어떻게\n실습했는지는 모르겠습니다. 우선 복원된 대로 답을 기재했지만, 천안 실습과정에서 다른 순서로 실습하셨다\n면 알려주시기 바랍니다.\n본 1 병리학 강의자료(prof. 조현득)에서 해당 부분의 내용은 다음과 같습니다. 아마 이에 근거해서 답이 복\n원된 것 같습니다.\n# 병리조직 진단의 과정\n1) 검체 확인\n①\n검체 확인\n②\n검체 접수\n③\n병리번호 부여\n2) 육안 검사\n①\n임상정보 검토\n②\n검체 확인\n③\n병변 검색, 측정, 기록 및 촬영\n④\n고정 안 된 검체는 고정\n⑤\n절편(cutting)\n⑥\nCapsule 에 삽입\n3) 슬라이드 제작\n①\n파라핀 침투(침투 기계 이용) - 12 시간 소요\n②\n포매(Embedding)\n③\n파라핀 블록 완성\n④\n박절(4um)\n⑤\n염색(H&E 등)\n4) 판독(진단)\n①\n임상 정보 검토\n②\n슬라이드 관찰\n③\n필요시 추가 검사\n④\n진단 결정\n⑤\n진단 보고(전산, 인쇄)\nReference: 본1 병리학 병리학 소개 강의 자료\n참고로 전남대병원에서는 조직검사 과정에 대해 다음과 같이 소개하고 있습니다.\n이에 따르면 부천 답안처럼 고정 \u0000 육안검사 순서가 맞겠지만 구글 뒤지다 보면 사설업체에서는 바꿔서 기\n재해 둔 경우도 있어서 확실하진 않아요.. 정확한 답 아시는 천안 PK 분들 강연우에게 알려주세요. 수정하겠\n습니다."
+  },
+  {
+    "no": "pdf-0017",
+    "section": "천안 병리학",
+    "source": "3학년 천안 22-3",
+    "year": 2022,
+    "years": [
+      2022
+    ],
+    "mode": "B",
+    "flag": true,
+    "imported": true,
+    "pdfFile": "path_cheonan1.pdf",
+    "pdfName": "천안 병리학",
+    "pdfPage": 16,
+    "stem": "세포병리검사가 아닌 것을 고르시오.\n⑥\n흉막액흡인세포도말\n⑦\n가래세척액세포도말\n⑧\n자궁경부세포도말\n⑨\n갑상선세침흡인\n⑩\n경직장전립선생검",
+    "choices": [],
+    "answer": [],
+    "answerText": "5",
+    "images": [],
+    "images_a": [],
+    "manualReview": true,
+    "headerHtml": "<strong>원문 기재 답: 5</strong>",
+    "sourceImages": [
+      "img/imported/path_cheonan1/pdf-0017-q-16.jpg"
+    ],
+    "sourceAnswerImages": [
+      "img/imported/path_cheonan1/pdf-0017-a-16.jpg"
+    ],
+    "structured": true,
+    "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">답: 5\n5번은 세포 진단이 아닌, 조직 진단(Histopathologic diagnosis)에 속합니다.\n# 세포 진단(Cytologic diagnosis)\n1) 탈락 세포 검사(Exfoliative cell cytology)\nü\n자연적으로 떨어져 나오는 세포 또는 표면을 살짝 긁었을 때 떨어져 나오는 세포 이용\nü\n예) 객담, Cervicovaginal smear\n2) 체액 세포 검사(Body fluid cytology)\nü\n체액을 용기에 받거나 주사기로 뽑아서 세포만 모아서 이용\nü\n예) 소변, 흉수(늑막액), 복수(복막액), 뇌척수액\n3) 세침 흡인 세포 검사(Fine needle aspiration cytology)\nü\n깊숙한 병변을 주사 바늘로 찔러 뽑아낸 세포를 이용\nü\n예) 갑상선 결절, 유방 결절, 피하 림프절\nReference: 본1 병리학 병리학 소개 강의 자료</div>",
+    "searchText": "세포병리검사가 아닌 것을 고르시오.\n⑥\n흉막액흡인세포도말\n⑦\n가래세척액세포도말\n⑧\n자궁경부세포도말\n⑨\n갑상선세침흡인\n⑩\n경직장전립선생검\n답: 5\n5번은 세포 진단이 아닌, 조직 진단(Histopathologic diagnosis)에 속합니다.\n# 세포 진단(Cytologic diagnosis)\n1) 탈락 세포 검사(Exfoliative cell cytology)\nü\n자연적으로 떨어져 나오는 세포 또는 표면을 살짝 긁었을 때 떨어져 나오는 세포 이용\nü\n예) 객담, Cervicovaginal smear\n2) 체액 세포 검사(Body fluid cytology)\nü\n체액을 용기에 받거나 주사기로 뽑아서 세포만 모아서 이용\nü\n예) 소변, 흉수(늑막액), 복수(복막액), 뇌척수액\n3) 세침 흡인 세포 검사(Fine needle aspiration cytology)\nü\n깊숙한 병변을 주사 바늘로 찔러 뽑아낸 세포를 이용\nü\n예) 갑상선 결절, 유방 결절, 피하 림프절\nReference: 본1 병리학 병리학 소개 강의 자료"
+  },
+  {
+    "no": "pdf-0018",
+    "section": "천안 병리학",
+    "source": "3학년 천안 22-4",
+    "year": 2022,
+    "years": [
+      2022
+    ],
+    "mode": "B",
+    "flag": false,
+    "imported": true,
+    "pdfFile": "path_cheonan1.pdf",
+    "pdfName": "천안 병리학",
+    "pdfPage": 16,
+    "stem": "병리과의 현미경적 진단 과정 중 이루어지는 추가검사 중 항원-항체 반응을 이용한 검사법으로 종양의 기원\n을 밝히거나 종양의 아형을 규명할 때 사용하는 대표적인 방법은 무엇인가?",
+    "choices": [
+      "H&E stain",
+      "Congo stain",
+      "면역화학조직염색",
+      "전자현미경 검사",
+      "중합효소연쇄반응검사"
+    ],
+    "answer": [
+      3
+    ],
+    "answerText": "3",
+    "images": [],
+    "images_a": [],
+    "manualReview": false,
+    "headerHtml": "<strong>원문 기재 답: 3</strong>",
+    "sourceImages": [
+      "img/imported/path_cheonan1/pdf-0018-q-16.jpg"
+    ],
+    "sourceAnswerImages": [
+      "img/imported/path_cheonan1/pdf-0018-a-16.jpg",
+      "img/imported/path_cheonan1/pdf-0018-a-17.jpg"
+    ],
+    "structured": true,
+    "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">--풀이---\n답: 3\n# 병리진단에 주로 사용되는 염색법\n1) Hematoxylin &amp; Eosin (H&amp;E stain): 가장 기본적이고 routine한 염색법. 수용성\nü\nHematoxylin: 색깔은 보라색. 염기성 시약이므로 염색약 분자의 (+)로 하전된 부분이 조직 내\n(-)로 하전된 산성 부분과 결합. 세포의 핵을 염색한다.\nü\nEosin: 색깔은 분홍색. 산성 시약. 염색약 분자 (-) \u0000 조직 (+). 세포질과 세포 밖 물질을\n염색한다.\n2) Histochemical stain (Special stain)\nü\n특정 구조물 유무를 확인할 때 사용\nü\n염색약과 구조물 사이의 화학적 결합 이용\nü\n예) AFB(결핵균), PAS(점액, 진균), GMS(진균)\n3) Immunohistochemical stain (IHC stain)\nü\n특정 구조물 유무를 확인할 때 사용\nü\n염색약과 구조물 사이의 면역학적 결합(Ag-Ab) 이용\nü\n예) Cytokeratin(CK) – 상피세포, CD20 - B 림프구, Estrogen receptor(ER) – 유방암 세포 내 ER\n4) In situ hybridization (ISH)\nü\n예) FISH\nü\n특정 DNA 나 RNA 의 유무를 확인할 때 사용\nü\n시약 DNA 와 검체 DNA 의 결합 이용 예) EBV\nReference: 본1 병리학 병리학 소개 강의 자료\nCf) Congo red stain: 주로 amyloidosis 진단에 이용</div>",
+    "searchText": "병리과의 현미경적 진단 과정 중 이루어지는 추가검사 중 항원-항체 반응을 이용한 검사법으로 종양의 기원\n을 밝히거나 종양의 아형을 규명할 때 사용하는 대표적인 방법은 무엇인가?\n①\nH&E stain\n②\nCongo stain\n③\n면역화학조직염색\n④\n전자현미경 검사\n⑤\n중합효소연쇄반응검사\n--풀이---\n답: 3\n# 병리진단에 주로 사용되는 염색법\n1) Hematoxylin & Eosin (H&E stain): 가장 기본적이고 routine한 염색법. 수용성\nü\nHematoxylin: 색깔은 보라색. 염기성 시약이므로 염색약 분자의 (+)로 하전된 부분이 조직 내\n(-)로 하전된 산성 부분과 결합. 세포의 핵을 염색한다.\nü\nEosin: 색깔은 분홍색. 산성 시약. 염색약 분자 (-) \u0000 조직 (+). 세포질과 세포 밖 물질을\n염색한다.\n2) Histochemical stain (Special stain)\nü\n특정 구조물 유무를 확인할 때 사용\nü\n염색약과 구조물 사이의 화학적 결합 이용\nü\n예) AFB(결핵균), PAS(점액, 진균), GMS(진균)\n3) Immunohistochemical stain (IHC stain)\nü\n특정 구조물 유무를 확인할 때 사용\nü\n염색약과 구조물 사이의 면역학적 결합(Ag-Ab) 이용\nü\n예) Cytokeratin(CK) – 상피세포, CD20 - B 림프구, Estrogen receptor(ER) – 유방암 세포 내 ER\n4) In situ hybridization (ISH)\nü\n예) FISH\nü\n특정 DNA 나 RNA 의 유무를 확인할 때 사용\nü\n시약 DNA 와 검체 DNA 의 결합 이용 예) EBV\nReference: 본1 병리학 병리학 소개 강의 자료\nCf) Congo red stain: 주로 amyloidosis 진단에 이용"
+  },
+  {
+    "no": "pdf-0019",
+    "section": "천안 병리학",
+    "source": "3학년 천안 15~21-1.",
+    "year": 2021,
+    "years": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021
+    ],
+    "mode": "B",
+    "flag": true,
+    "imported": true,
+    "pdfFile": "path_cheonan1.pdf",
+    "pdfName": "천안 병리학",
+    "pdfPage": 17,
+    "stem": "병리학은 크게 4가지 분야로 나뉠 수 있다. 각 분야의 이름은?",
+    "choices": [],
+    "answer": [],
+    "answerText": "원문 해설에서 확인",
+    "images": [],
+    "images_a": [],
+    "manualReview": true,
+    "headerHtml": "<strong>원문 기재 답: 원문 해설에서 확인</strong>",
+    "sourceImages": [
+      "img/imported/path_cheonan1/pdf-0019-q-17.jpg"
+    ],
+    "sourceAnswerImages": [
+      "img/imported/path_cheonan1/pdf-0019-a-17.jpg"
+    ],
+    "structured": true,
+    "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">외과병리, 세포병리, 분자병리, 면역병리</div>",
+    "searchText": "병리학은 크게 4가지 분야로 나뉠 수 있다. 각 분야의 이름은?\n외과병리, 세포병리, 분자병리, 면역병리"
+  },
+  {
+    "no": "pdf-0020",
+    "section": "천안 병리학",
+    "source": "3학년 천안 15~21-2",
+    "year": 2021,
+    "years": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021
+    ],
+    "mode": "B",
+    "flag": true,
+    "imported": true,
+    "pdfFile": "path_cheonan1.pdf",
+    "pdfName": "천안 병리학",
+    "pdfPage": 17,
+    "stem": "hematoxylin & eosin은 병리 진단에 사용되는 대표적인 염색법이다. 각 염색약이 세포와 핵을 무슨 색으로\n염색하는지 쓰시오.",
+    "choices": [],
+    "answer": [],
+    "answerText": "원문 해설에서 확인",
+    "images": [],
+    "images_a": [],
+    "manualReview": true,
+    "headerHtml": "<strong>원문 기재 답: 원문 해설에서 확인</strong>",
+    "sourceImages": [
+      "img/imported/path_cheonan1/pdf-0020-q-17.jpg"
+    ],
+    "sourceAnswerImages": [
+      "img/imported/path_cheonan1/pdf-0020-a-17.jpg",
+      "img/imported/path_cheonan1/pdf-0020-a-18.jpg"
+    ],
+    "structured": true,
+    "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">헤마톡실린 è 핵 è 보라색\n에오신 è 세포 è 분홍색</div>",
+    "searchText": "hematoxylin & eosin은 병리 진단에 사용되는 대표적인 염색법이다. 각 염색약이 세포와 핵을 무슨 색으로\n염색하는지 쓰시오.\n헤마톡실린 è 핵 è 보라색\n에오신 è 세포 è 분홍색"
+  },
+  {
+    "no": "pdf-0021",
+    "section": "천안 병리학",
+    "source": "3학년 천안 15~21-3",
+    "year": 2021,
+    "years": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021
+    ],
+    "mode": "B",
+    "flag": true,
+    "imported": true,
+    "pdfFile": "path_cheonan1.pdf",
+    "pdfName": "천안 병리학",
+    "pdfPage": 18,
+    "stem": "병리과에서는 수술이나 시술로 인체에서 적출한 장기나 조직의 autolysis를 막기 위해, 가능한 한 빨리, 어\n떠한 용액에 담궈 고정을 한다. 발암물질이기도 한 이 용액의 이름은 무엇인가?",
+    "choices": [],
+    "answer": [],
+    "answerText": "원문 해설에서 확인",
+    "images": [],
+    "images_a": [],
+    "manualReview": true,
+    "headerHtml": "<strong>원문 기재 답: 원문 해설에서 확인</strong>",
+    "sourceImages": [
+      "img/imported/path_cheonan1/pdf-0021-q-18.jpg"
+    ],
+    "sourceAnswerImages": [
+      "img/imported/path_cheonan1/pdf-0021-a-18.jpg"
+    ],
+    "structured": true,
+    "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">10% 중성 포르말린(buffered neutral formalin)</div>",
+    "searchText": "병리과에서는 수술이나 시술로 인체에서 적출한 장기나 조직의 autolysis를 막기 위해, 가능한 한 빨리, 어\n떠한 용액에 담궈 고정을 한다. 발암물질이기도 한 이 용액의 이름은 무엇인가?\n10% 중성 포르말린(buffered neutral formalin)"
+  },
+  {
+    "no": "pdf-0022",
+    "section": "천안 병리학",
+    "source": "3학년 천안 15~21-4",
+    "year": 2021,
+    "years": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021
+    ],
+    "mode": "B",
+    "flag": true,
+    "imported": true,
+    "pdfFile": "path_cheonan1.pdf",
+    "pdfName": "천안 병리학",
+    "pdfPage": 18,
+    "stem": "검체를 칼로 cutting 하여, 슬라이드를 제작할 때, 양초의 성분과 같은 어떠한 물질로 단단하게 만들어,\nmicrotome이라고 하는 기계를 이용하여, 2 µm 두께로 얇게 깎아서 제작한다. 이 블록을 무슨 블록이라고\n하는가?",
+    "choices": [],
+    "answer": [],
+    "answerText": "원문 해설에서 확인",
+    "images": [],
+    "images_a": [],
+    "manualReview": true,
+    "headerHtml": "<strong>원문 기재 답: 원문 해설에서 확인</strong>",
+    "sourceImages": [
+      "img/imported/path_cheonan1/pdf-0022-q-18.jpg"
+    ],
+    "sourceAnswerImages": [
+      "img/imported/path_cheonan1/pdf-0022-a-18.jpg"
+    ],
+    "structured": true,
+    "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">파라핀 블록(paraffin block)</div>",
+    "searchText": "검체를 칼로 cutting 하여, 슬라이드를 제작할 때, 양초의 성분과 같은 어떠한 물질로 단단하게 만들어,\nmicrotome이라고 하는 기계를 이용하여, 2 µm 두께로 얇게 깎아서 제작한다. 이 블록을 무슨 블록이라고\n하는가?\n파라핀 블록(paraffin block)"
+  },
+  {
+    "no": "pdf-0023",
+    "section": "천안 병리학",
+    "source": "3학년 천안 15~21-5",
+    "year": 2021,
+    "years": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021
+    ],
+    "mode": "B",
+    "flag": true,
+    "imported": true,
+    "pdfFile": "path_cheonan1.pdf",
+    "pdfName": "천안 병리학",
+    "pdfPage": 18,
+    "stem": "외과의사는 수술 도중에 종양의 절연면에 종양이 있는지 여부를 알기 위해, 병리과에 검체를 보내 이것을\n시행한다. 영하 20도의 온도에서 급속히 얼려, 종양의 유무를 알려주는 이것을 무엇이라고 하는가?",
+    "choices": [],
+    "answer": [],
+    "answerText": "원문 해설에서 확인",
+    "images": [],
+    "images_a": [],
+    "manualReview": true,
+    "headerHtml": "<strong>원문 기재 답: 원문 해설에서 확인</strong>",
+    "sourceImages": [
+      "img/imported/path_cheonan1/pdf-0023-q-18.jpg"
+    ],
+    "sourceAnswerImages": [
+      "img/imported/path_cheonan1/pdf-0023-a-18.jpg"
+    ],
+    "structured": true,
+    "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">냉동절편검사(frozen diagnosis)</div>",
+    "searchText": "외과의사는 수술 도중에 종양의 절연면에 종양이 있는지 여부를 알기 위해, 병리과에 검체를 보내 이것을\n시행한다. 영하 20도의 온도에서 급속히 얼려, 종양의 유무를 알려주는 이것을 무엇이라고 하는가?\n냉동절편검사(frozen diagnosis)"
+  },
+  {
+    "no": "pdf-0024",
+    "section": "천안 병리학",
+    "source": "3학년 천안 15~21-6",
+    "year": 2021,
+    "years": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021
+    ],
+    "mode": "B",
+    "flag": true,
+    "imported": true,
+    "pdfFile": "path_cheonan1.pdf",
+    "pdfName": "천안 병리학",
+    "pdfPage": 18,
+    "stem": "갑상선 결절의 진단 시 고식적인 병리 검사와 함께 함으로 갑상선암의 진단 정확성을 높이며 환자의 예후를\n예측하는 인자로 사용되는 돌연변이의 이름은?",
+    "choices": [],
+    "answer": [],
+    "answerText": "원문 해설에서 확인",
+    "images": [],
+    "images_a": [],
+    "manualReview": true,
+    "headerHtml": "<strong>원문 기재 답: 원문 해설에서 확인</strong>",
+    "sourceImages": [
+      "img/imported/path_cheonan1/pdf-0024-q-18.jpg"
+    ],
+    "sourceAnswerImages": [
+      "img/imported/path_cheonan1/pdf-0024-a-18.jpg",
+      "img/imported/path_cheonan1/pdf-0024-a-19.jpg"
+    ],
+    "structured": true,
+    "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">BRAF mutation</div>",
+    "searchText": "갑상선 결절의 진단 시 고식적인 병리 검사와 함께 함으로 갑상선암의 진단 정확성을 높이며 환자의 예후를\n예측하는 인자로 사용되는 돌연변이의 이름은?\nBRAF mutation"
+  },
+  {
+    "no": "pdf-0025",
+    "section": "천안 병리학",
+    "source": "3학년 천안 15~21-7",
+    "year": 2021,
+    "years": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021
+    ],
+    "mode": "B",
+    "flag": true,
+    "imported": true,
+    "pdfFile": "path_cheonan1.pdf",
+    "pdfName": "천안 병리학",
+    "pdfPage": 19,
+    "stem": "비소세포폐암의 진단 시 tyrosine kinase inhibitor (TKI, gefitinib or erlotinib)의 치료 반응성을 예측하여 개\n별화된 맞춤 치료를 구현하는 데 사용되는 돌연변이의 이름은?",
+    "choices": [],
+    "answer": [],
+    "answerText": "원문 해설에서 확인",
+    "images": [],
+    "images_a": [],
+    "manualReview": true,
+    "headerHtml": "<strong>원문 기재 답: 원문 해설에서 확인</strong>",
+    "sourceImages": [
+      "img/imported/path_cheonan1/pdf-0025-q-19.jpg"
+    ],
+    "sourceAnswerImages": [
+      "img/imported/path_cheonan1/pdf-0025-a-19.jpg"
+    ],
+    "structured": true,
+    "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">EGFR mutation</div>",
+    "searchText": "비소세포폐암의 진단 시 tyrosine kinase inhibitor (TKI, gefitinib or erlotinib)의 치료 반응성을 예측하여 개\n별화된 맞춤 치료를 구현하는 데 사용되는 돌연변이의 이름은?\nEGFR mutation"
+  },
+  {
+    "no": "pdf-0026",
+    "section": "천안 병리학",
+    "source": "3학년 천안 15~21-8",
+    "year": 2021,
+    "years": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021
+    ],
+    "mode": "B",
+    "flag": true,
+    "imported": true,
+    "pdfFile": "path_cheonan1.pdf",
+    "pdfName": "천안 병리학",
+    "pdfPage": 19,
+    "stem": "과거에는 해부병리과라고 불렸던 과가 지금 현재는 무슨 과로 불리고 있는지 과의 정확한 이름을 쓰시오\n------------------\n예시) 과거 현재\n임상병리과 진단검사의학과\n소아과 소아청소년과\n방사선과 영상의학과\n산업의학과 직업환경의학과\n정신과 정신건강의학과\n------------------",
+    "choices": [],
+    "answer": [],
+    "answerText": "병리과",
+    "images": [],
+    "images_a": [],
+    "manualReview": true,
+    "headerHtml": "<strong>원문 기재 답: 병리과</strong>",
+    "sourceImages": [
+      "img/imported/path_cheonan1/pdf-0026-q-19.jpg"
+    ],
+    "sourceAnswerImages": [
+      "img/imported/path_cheonan1/pdf-0026-a-19.jpg"
+    ],
+    "structured": true,
+    "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">정답 : 병리과</div>",
+    "searchText": "과거에는 해부병리과라고 불렸던 과가 지금 현재는 무슨 과로 불리고 있는지 과의 정확한 이름을 쓰시오\n------------------\n예시) 과거 현재\n임상병리과 진단검사의학과\n소아과 소아청소년과\n방사선과 영상의학과\n산업의학과 직업환경의학과\n정신과 정신건강의학과\n------------------\n정답 : 병리과"
+  }
+]

@@ -1,0 +1,949 @@
+[
+ {
+  "no": 121,
+  "section": "측두골 골절",
+  "tag": "4 학년 13-18 ┃ 2 학년 12-2-22",
+  "question": [
+   "21 세 남자환자가 교통사고 이후 발생한 우측의 혈성이루 및 난청을 증상으로 응급실에 방문하였다. 신체검진에서 우측 고막은 외이도에 가득 찬 피떡(blood clot)으로 관찰이 불가능했으며, tuning fork를 이용한 weber test 상 우측으로 편위되었다. 양측의 안면신경은 정상이었다. 내원하여 시행한 측두골컴퓨터단층촬영 결과는 다음과 같았다(사진 8). 가장 적절한 진단 및 동반된 난청의 조합은?",
+   "① 우측 측두골 종골절(longitudinal fracture), 전음성 난청",
+   "② 우측 측두골 횡골절(transverse fracture), 전음성 난청",
+   "③ 우측 측두골 종골절(longitudinal fracture), 감각신경성 난청",
+   "④ 우측 측두골 횡골절(transverse fracture), 감각신경성 난청",
+   "⑤ 우측 측두골 혼합골절(mixed fracture), 감각신경성 난청",
+   "CT에서 우측 측두골의 longitudinal fracture line이 보입니다.",
+   "교통사고는 측두골 골절의 가장 흔한 원인입니다.",
+   "우측에 난청이 있는데, Weber test에서 우측(병변측)으로 편위되었다는 것은 BC가 잘들린다는 것이므로 전음성 난청임을 알 수 있습니다. 따라서 ①이 답입니다. 참고로 longitudinal fracture에서는 전음성난청이 흔하고, transverse fracture에서는 감각신경성 난청이 흔합니다."
+  ],
+  "answer": [
+   "답: ①"
+  ],
+  "images_q": [
+   "img/ent/p0121_1.jpg"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 122,
+  "section": "측두골 골절",
+  "tag": "3 학년 15-28",
+  "question": [
+   "25 세 남자 환자가 교통사고로 응급실로 내원하여 촬영한 측두골 CT 사진이 다음과 같을때 환자에 설명할 내용으로 적절한 것은?",
+   "① 좌측 측두골의 longitudinal fracture line 이 관찰된다.",
+   "② 상태 안정후 caloric test에서 100% canal paresis 가 동반된 안면마비 발생 시 수술이 필요하다.",
+   "③ 다른 종류의 측두골 골절에 비해서 CSF leakage의 발생 가능성이 매우 높다.",
+   "④ 다른 종류의 측두골 골절에 비해서 감각신경성 난청의 발생 가능성이 매우 높다.",
+   "⑤ 좌측 측두골의 골절과 vestibule의 bony dehiscence 가 관찰된다.",
+   "좌측 측두골에 longitudinal fracture line이 보입니다. 교통사고는 측두골 골절의 가장 흔한 원인입니다.",
+   "측두골 골절은 크게 longitudinal fracture와 transverse fracture로 나눌 수 있습니다.",
+   "Longitudinal fracture (70~90%): 외이도 손상, 전음성 난청 흔히 동반.",
+   "Transverse fracture (10~30%): 안면신경 마비, 감각신경성 난청 흔히 동반",
+   "[21 해설]"
+  ],
+  "answer": [
+   "답: ①",
+   "② 외상성 안면마비의 수술 여부는 안면신경 자체의 상태로 정한다.",
+   "즉시 발생한 완전마비",
+   "ENoG(전기신경전도검사)에서 정상측 대비 90% 이상 변성 (보통 손상 후 2주 이내에 측정)",
+   "CT에서 안면신경관이 직접 끊기거나 뼛조각이 찌르는 경우",
+   "Caloric test는 전정기능을 보는 검사로 100% canal paresis는 그쪽 전정기능이 완전히 소실됐다는 뜻이다. 내이를 지나는 골절(주로 transverse)을 시사할 뿐 안면신경 수술의 기준은 아니다.",
+   "[기존 해설]",
+   "① 좌측 측두골에 longitudinal fracture line이 보입니다.",
+   "② 잘 모르겠습니다.. 측두골 외상으로 인한 안면마비는 대개 steroid 등의 보존적 치료로 자연회복이 되므로, 경과관찰 하는 경우가 많지만, 전기신경학적 검사에서 정상측 대비 90~95% 이상의 변성을 보이면 수술의 적응증으로 삼기도 합니다. 이 내용을 물어보신 것 같긴 한데 Caloric test가 이러한 전기 신경학적 검사를 대신해서 사용될 수 있는 것인지? 찾아봤는데 잘 모르겠네요.",
+   "③ CSF leakage는 중이 내의 CSF가 새는 것이므로 transverse fracture에서 더 흔히 발생합니다.",
+   "④ 감각신경성 난청은 transverse fracture에서 더 흔히 발생합니다.",
+   "⑤ Dehiscence란 상처가 벌어져 각 면의 변연이 서로 맞닿지 않는 상태를 말합니다. 현재 환자에서는 보이지 않습니다.",
+   "답: ①? ②?"
+  ],
+  "images_q": [
+   "img/ent/p0122_1.jpg",
+   "img/ent/p0122_2.jpg"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 123,
+  "section": "비강과 부비동의 해부학",
+  "tag": "4학년 25-05, 23-05/ 2학년 26-44, 25-37, 23-16",
+  "question": [
+   "다음 중 코끝의 모양을 결정하는 구조물은?",
+   "1. nasal bone",
+   "2. upper lateral cartilage",
+   "3. lower lateral cartilage",
+   "4. columella",
+   "5. nasal septum",
+   "[해설자 20-홍다운]",
+   "하외측비연골(alar cartilage)는 비첨을 구성하는 한 쌍의 연골로서 코끝을 지지하는데 중요한 역할을 한다.",
+   "-이비인후과학(비과) 교과서",
+   "[21 추가 해설]",
+   "Lower lateral cartilage (=Alar cartilage) | - 코끝의 모양(Nasal tip shape)을 직접적으로 결정하는 핵심 구조물 / - Medial crus와 Lateral crus)으로 구성되어 Columella의 일부를 형성하고 비공(Nostril)과 비첨부(Nasal tip)의 윤곽 및 곡선을 만듦",
+   "Nasal Septum | - 코의 중심에서 좌우 비강을 나누며, 외비 전체와 코끝의 위치 및 높이를 지지하는 기둥 역할",
+   "Upper lateral cartilage | - 콧등 중부(Middle vault)를 형성하며, 비중격과 함께 내측 비밸브(Internal nasal valve)의 각도를 이루어 비강 호흡 저항을 조절",
+   "Nasal bone | 외비 상부 1/3을 이루는 골성 지지 구조물"
+  ],
+  "answer": [
+   "답: ③"
+  ],
+  "images_q": [
+   "img/ent/p0123_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 124,
+  "section": "비강과 부비동의 해부학",
+  "tag": "2학년 26-39(선지 순서만 바뀜), 25-32, 23-13, 22-13, 21-13",
+  "question": [
+   "다음은 부비동염 진단 시 가장 기본적으로 사용되는 부비동 영상검사이다. 시행된 영상의 이름과 화살표가 가리키는 2), 3) 구조물의 이름의 조합으로 옳은 것은?",
+   "① Caldwell view – Ethmoid sinus – Frontal sinus",
+   "② Caldwell view – Sphenoid sinus – Ethmoid sinus",
+   "③ Water’s view – Frontal sinus – Maxillary sinus",
+   "④ Water’s view – Sphenoid sinus – Maxillary sinus",
+   "⑤ Caldwell view – Ethmoid sinus – Sphenoid sinus",
+   "[해설자 20-이우경]",
+   "Water's, Caldwell view 둘다 부비동염 진단에 사용될 수 있으나, 부비동 영상검사 중 가장 기본은 Water’s view입니다.",
+   "(더 잘 보이는 sinus가 다릅니다. 주어진 사진은 maxillary sinus가 뚜렷하게 보이는 Water's view입니다.)",
+   "Water's view (Occipitonasal view)",
+   ": 상악동(maxillary sinus)을 전면에서 가장 잘 평가할 수 있는 영상으로, 전사골동과 전두동의 저부도 잘 관찰할 수 있다.",
+   "Caldwell view (Posteroanterior view)",
+   ": 전면에서 전두동(frontal sinus)과 사골동(ethmoid sinus)을 가장 잘 평가할 수 있는 영상이다.",
+   "(Ref. 이비인후과 교과서)"
+  ],
+  "answer": [
+   "답: ③ / 2학년 26-39 ①"
+  ],
+  "images_q": [
+   "img/ent/p0124_1.png",
+   "img/ent/p0124_2.png",
+   "img/ent/p0124_3.png",
+   "img/ent/p0124_4.jpg"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 125,
+  "section": "비강과 부비동의 해부학",
+  "tag": "4학년 26-08, 23-12 ┃ 3학년 25-12, 23-12, 22-12, 21-12 ┃ 2학년 25-35, 23-18, 22-18, 21-18",
+  "question": [
+   "각 부비동은 개구부의 위치에 따라서 전군(anterior group)과 후군(posterior group)으로 구분되는데, 다음 중 상비도나 최상비도로 개구하는 부비동을 고르시오.",
+   "① 이마뼈굴 (frontal sinus)",
+   "② 위턱굴 (maxillary sinus)",
+   "③ 전벌집굴 (anterior ethmoidal cells)",
+   "④ 나비굴 (sphenoid sinus)",
+   "⑤ 해당없음",
+   "[해설자-20이우경]",
+   "Anterior group (중비도로 개구) : frontal sinus, anterior ethmoidal cells, maxillary sinus",
+   "Posterior group (상비도, 최상비도로 개구) : posterior ethmoidal cells, sphenoid sinus"
+  ],
+  "answer": [
+   "답: ④"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 126,
+  "section": "비강과 부비동의 해부학",
+  "tag": "4학년 23-09, 17-14, 13-05, 11-07 ┃ 3학년 19-13, 16-05, 13-14 ┃ 2학년 25-38, 23-19, 15-23, 14-21, 12-2-04, 11-12",
+  "question": [
+   "다음은 비강 측벽의 cadaver 사진이다. 별표로 표시한 구조물의 명칭은 무엇인가?",
+   "① Middle turbinate",
+   "② Uncinate process",
+   "③ Infundibulum",
+   "④ Bulla ethmoidalis",
+   "⑤ Hiatus semilunaris",
+   "[해설자-20홍다운]",
+   "Middle turbinate를 제끼고 위에 보이는 구조를 묻고 있다. Ethmoid bulla(bulla ethmoidalis)이다.",
+   "cf) nasal wall의 Lat.에 위치하고 있는 구조물.",
+   "uncinate process: OMU 중에서 가장 밖에 위치하므로, 내시경 볼 때 가장 먼저 보이고, sinusitis 수술시에도 가장 먼저 제거하는 Bony 구조물.",
+   "bulla ethmoidalis: UP 다음으로 나오는 Bony 구조물.",
+   "infundibulum: UP와 BE 사이의 3차원적인 공간.",
+   "middle turbinate: BE 다음으로 나오는 제일 안쪽에 있는 구조물",
+   "[21 추가 해설]",
+   "- 젖히고 있는 구조물 : middle turbinate, 젖혔을 때 보이는 둥근 융기 : Bulla ethmoidalis",
+   "중비갑개 / (Middle turbinate) | : 중비도를 덮고 있는 주요 해부학적 표지. 내측으로 이동시키면 중비도 외측벽의 Uncinate process, Bulla ethmoidalis 등을 관찰할 수 있음",
+   "사골포 (Bulla ethmoidalis = Ethmoid bulla) | : 전체 Anterior ethmoidal cells 가장 크고 일정하게 발달하는 cell. 중비도 외측벽에서 구형(둥근 볼록한 형태)으로 가장 눈에 띄게 튀어나와 있는 구조물",
+   "구상돌기 / (Uncinate process) | : Bulla ethmoidalis 의 전하방에 위치하는 배출 경로를 형성하는 얇은 낫 모양의 뼈 구조물",
+   "반월열공 (Hiatus semilunaris): | : Uncinate process와 Bulla ethmoidalis 사이에 형성되는 반달 모양의 틈새 공간",
+   "사골누두 (Ethmoidal infundibulum) | : Uncinate process와 안화 내측벽 사이의 깔때기 모양 3차원 공간"
+  ],
+  "answer": [
+   "답: ④"
+  ],
+  "images_q": [
+   "img/ent/p0126_1.jpg",
+   "img/ent/p0126_2.png",
+   "img/ent/p0126_3.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 127,
+  "section": "비강과 부비동의 해부학",
+  "tag": "4학년 26-07(선지 순서만 바뀜), 25-07, 23-07, 22-07, 19-07, 17-10 ┃ 3학년 25-07, 23-07, 22-07, 21-07, 20-31 ┃ 2학년 22-20, 21-19, 16-04",
+  "question": [
+   "다음은 부비동 전산화단층촬영의 사진이다. 화살표가 가리키는 구조물의 이름은?",
+   "① 하비갑개 (inferior turbinate)",
+   "② 중비갑개 (middle turbinate)",
+   "③ 상비갑개 (superior turbinate)",
+   "④ 갈고리돌기 (uncinate process)",
+   "⑤ 전두동 (frontal sinus)",
+   "[해설자-20홍다운]"
+  ],
+  "answer": [
+   "답: ③"
+  ],
+  "images_q": [
+   "img/ent/p0127_1.jpg",
+   "img/ent/p0127_2.png",
+   "img/ent/p0127_3.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 128,
+  "section": "비강과 부비동의 해부학",
+  "tag": "4학년 14-01, 13-06 │ 3 학년 16-2 │ 2학년 재시 14-11",
+  "question": [
+   "부비동을 anterior group과 posterior group으로 분리할 때 맞게 연결되어 있는 것은?",
+   "① anterior ethmoid, sphenoid, maxillary / posterior ethmoid, frontal",
+   "② frontal, maxillary, sphenoid / anterior ethmoid, posterior ethmoid",
+   "③ frontal, maxillary / anterior ethmoid, posterior ethmoid, sphenoid",
+   "④ frontal, maxillary, anterior ethmoid / posterior ethmoid, sphenoid",
+   "⑤ anterior ethmoid, frontal / posterior ethmoid, maxillary, sphenoid",
+   "Anterior group (중비도로 개구) : frontal sinus, anterior ethmoidal cells, maxillary sinus",
+   "Posterior group (상비도, 최상비도로 개구) : posterior ethmoidal cells, sphenoid sinus"
+  ],
+  "answer": [
+   "답: ④"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 129,
+  "section": "비강과 부비동의 해부학",
+  "tag": "3학년 19-14, 17-26",
+  "question": [
+   "다음은 좌측 비강 내시경 사진이다. 별표로 가리키는 구조물의 이름은?",
+   "Middle turbinate",
+   "Uncinate process",
+   "infundibulum",
+   "bulla ethmoidalis",
+   "hiatus semilunaris",
+   "1. middle turbinate는 별표의 구조물입니다.",
+   "2. 왼쪽의 벽은 Nasal septum 입니다.",
+   "3. 별표 옆에 구조물은 inferior turbinate 입니다.",
+   "이외 infundibulum과 bulla ethmoidalis, hiatus semilunaris 3가지는 모두 middle turbinate까지 nasal scope를 밀고 들어가야 보이는 구조물입니다."
+  ],
+  "answer": [
+   "답: ①"
+  ],
+  "images_q": [
+   "img/ent/p0129_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 130,
+  "section": "비강과 부비동의 해부학",
+  "tag": "2학년 26-45",
+  "question": [
+   "다음은 우측 비강 내시경 사진이다. 별표로 표시한 구조물의 명칭은 무엇인가? (사진)",
+   "① middle turbinate",
+   "② uncinate process",
+   "③ infundibulum",
+   "④ bulla ethmoidalis",
+   "⑤ inferior turbinate",
+   "우측 비강의 내시경 사진이다. 사진 오른쪽의 평평한 벽이 nasal septum, 왼쪽이 lateral nasal wall이다.",
+   "별표는 lateral wall에서 가장 앞쪽(내시경에 가장 가까운 곳)에 있는 크고 둥근 구조물이다 → inferior turbinate의 앞머리",
+   "사진 가운데 위쪽 깊은 곳에 보이는 또 하나의 turbinate가 middle turbinate다."
+  ],
+  "answer": [
+   "답: ⑤"
+  ],
+  "images_q": [
+   "img/ent/p0130_1.jpg"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 131,
+  "section": "비강과 부비동의 해부학",
+  "tag": "3학년 19-24, 18-29",
+  "question": [
+   "45세 여자환자가 좌측의 진균성 접형동염을 진단받고 부비동 내시경수술을 받기로 하였다. 수술 과정에서 접형동을 찾을 때 다음 중 가장 중요한 해부학적 지표는?",
+   "사골누두봉소",
+   "하비갑개",
+   "중비갑개",
+   "상비갑개",
+   "비제봉소",
+   "접형동의 자연공을 찾는데 가장 좋은 지표는?",
+   "갈고리돌기 (uncinated process)",
+   "후사골봉소 (posterior ethmoid cell)",
+   "상비갑개 (superior turbinate)",
+   "중비갑개 (middle turbinate)",
+   "하비갑개 (inferior turbinate)"
+  ],
+  "answer": [
+   "답: ④, ③"
+  ],
+  "images_q": [
+   "img/ent/p0131_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 132,
+  "section": "비강과 부비동의 해부학",
+  "tag": "3학년 17-18, 2학년 19-24, 17-28",
+  "question": [
+   "다음 중 사골동(ethmoid sinus)을 전사골동과 후사골동을 구분하는 구조물은?",
+   "① inferior turbinate",
+   "② middle turbinate",
+   "③ superior turbinate",
+   "④ infundibulum",
+   "⑤ uncinated process"
+  ],
+  "answer": [
+   "풀이) 중비갑개기판(basal or ground lamella of the middle turbinate)을 중심으로 전하부의 전사골봉소군과 후상부의 후사골봉소군으로 나뉘며, 전사골군은 중비도로, 후사골군은 상비도로 배출됩니다.",
+   "The most important one is the basal lamellae of the middle turbinate which separates the ethmoid into anterior and posterior groups (이를 third lamella라고 부릅니다. )",
+   "답) 2"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 133,
+  "section": "비강과 부비동의 해부학",
+  "tag": "3학년 15-02",
+  "question": [
+   "접형동(sphenoid sinus)은 주위에 중요한 해부학 구조가 존재해 수술 시 주의를 요한다. 다음 중 접형동 주변을 주행하는 해부학적 구조가 아닌 것은?",
+   "① 시신경(optic nerve)",
+   "② 내경동맥(internal carotid artery)",
+   "③ 안면신경(facial nerve)",
+   "④ 상악신경(maxillary nerve)",
+   "⑤ 모두맞다."
+  ],
+  "answer": [
+   "답) 3",
+   "풀이)",
+   "."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ent/p0133_1.png"
+  ]
+ },
+ {
+  "no": 134,
+  "section": "비강과 부비동의 해부학",
+  "tag": "4학년 11-주3",
+  "question": [
+   "간헐적인 비출혈을 주소로 내원한 10세 남아의 비강 내시경 소견이다. 어느 쪽 비강이며 1, 2, 3번 구조물의 이름은 무엇인가? 그리고 출혈부위의 명칭을 기재하시오.",
+   "3번이 Septum인데, septum이 좌측에 있으므로 우측 비강임을 알 수 있습니다.",
+   "1번 아래쪽에 inf.turbinate가 살짝 보이므로, 1번은 middle turbinate, 그 위에 보이는 2번은 sup. turbinate가 되겠습니다.",
+   "비출혈은 Kiesselbach's plexus에서 호발합니다."
+  ],
+  "answer": [
+   "답: 우측비강, 1 – Middle turbinate, 2 – Sup. Turbinate, 3 – Nasal septum, 출혈부위 – Kiesselbach plexus"
+  ],
+  "images_q": [
+   "img/ent/p0134_1.jpg",
+   "img/ent/p0134_2.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 135,
+  "section": "비강과 부비동의 해부학",
+  "tag": "2학년 22-16, 21-16, 20-16",
+  "question": [
+   "코의 중심에 위치하면서 비강 호흡과 외비의 지지에 중요한 역할을 하는 구조물은?",
+   "① Nasal bone",
+   "② lower lateral cartilage",
+   "③ Septum",
+   "④ middle turbinate",
+   "⑤ radix",
+   "① Nasal bone은 upper 1/3의 외비를 지지하는 역할을 하지만 비강 호흡에는 거의 영향을 끼치지 않는다.",
+   "② Lower lateral cartilage는 코의 양 외측에 위치한다. 비강 호흡과 외비의 지지에도 어느정도의 역할을 하나 부수적인 역할이다.",
+   "③ Nasal septum 은 코의 중심에서 양측 nasal cavity를 나누는 역할을 할 뿐만 아니라 lower 2/3의 외비를 지지하는 기둥 역할을 한다. 또한 양측 nostril 로 들어가는 공기의 양을 적절히 나누는 역할도 하는데, septum이 심하게 휘는 경우 비강 내 airflow 가 막히면서 비강 호흡이 어려워질 수 있다.",
+   "④ Middle turbinate는 비강 내 외측에 존재하며 호흡에는 부수적인 역할을 한다.",
+   "⑤ Radix는 surface anatomy에서 dorsum 이 시작하는 가장 낮은 기시부를 지칭한다."
+  ],
+  "answer": [
+   "답: ③"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ent/p0135_1.png"
+  ]
+ },
+ {
+  "no": 136,
+  "section": "비강과 부비동의 해부학",
+  "tag": "3학년 13-16",
+  "question": [
+   "다음은 비강 측벽의 동맥 분포를 나타낸 그림이다. 1에서 4번 중 내경  동맥(internal carotid artery)에서 분지되어 나오는 동맥이 맞게 연결된 항목은 무엇인가?"
+  ],
+  "answer": [
+   "풀이)",
+   "문제에서 1번은 anterior ethmoid artery, 2번은 superior labial artery, 3번은 sphenopalatine artery, 4번은 posterior ethmoid artery입니다. Ethmoid arteries는 ophthalmic artery의 분지로, ophthalmic artery는 internal carotid artery의 분지입니다.",
+   "Superior labial artery는 external carotid artery의 분지인 facial artery의 분지로, sphenopalatine artery 또한 external carotid artery의 분지인 maxillary artery의 분지입니다.",
+   "답) 1,4"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ent/p0136_1.jpg"
+  ]
+ },
+ {
+  "no": 137,
+  "section": "비강과 부비동의 해부학",
+  "tag": "2학년 12-74",
+  "question": [
+   "점막의 부종이나 비용종(polyp) 등에 의해 개구비도단위(Ostiomeatal unit, OMU)가 막히게 되면 부비동의 배액에 장애가 생겨 부비동염이 생길 수 있다. 다음 중 개구비도단위를 구성하는 구조가 아닌 것은?",
+   "Middle turbinate",
+   "Uncinated process",
+   "Infundibulum",
+   "Superior turbinate",
+   "Ethmoid bulla"
+  ],
+  "answer": [
+   "해설 : OMU : ethmoid bulla, maxillary sinus ostium, middle meatus, uncinate process, hiatus semilunaris, ethmoid infundibulum, suprabullar recess, suprabullar air cell, MT,",
+   "답 : 4번"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ent/p0137_1.gif"
+  ]
+ },
+ {
+  "no": 138,
+  "section": "비출혈",
+  "tag": "4학년 26-01, 25-01, 23-01, 3학년 이비인후과학 25-01, 23-01, 22-01, 21-01",
+  "question": [
+   "다음 중 비출혈에 대한 설명으로 옳은 것은?",
+   "① 전방부 비출혈일때 동맥 색전술을 이용하여 전사골동맥(anterior ethmoidal artery)를 색전하는 것이 효과적이다.",
+   "② 비출혈의 90%는 비중격의 전하부에서 나타난다.",
+   "③ 전방부 비출혈일 때 동맥 색전술을 이용하여 전사골동맥(anterior ethmoidal artery)를 색전하는 것이 효과적이다.",
+   "④ 국소적 비출혈의 원인 중 가장 흔한 것은 동맥경화이다.",
+   "⑤ 약물복용력은 비출혈과 관계 없으므로 문진할 필요가 없다.",
+   "[해설자-20홍다운]"
+  ],
+  "answer": [
+   "답: 2번",
+   "①, ③ 동맥색전술은 보통 후방 비출혈에서 많이 사용되는 치료법입니다.",
+   "② 비출혈의 90% 이상은 비중격 전하부의 Kiesselbach plexus에서 발생합니다.",
+   "④ 국소 비출혈의 가장 흔한 원인은 코후빔입니다.",
+   "⑤ 와파린, 헤파린, NSAID 등에 의해 비출혈이 발생할 수 있으므로 꼭 문진해야합니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 139,
+  "section": "비출혈",
+  "tag": "2학년 26-40(선지 순서만 바뀜), 25-33, 23-14, 22-14, 21-14",
+  "question": [
+   "72세 남자 환자가 비출혈을 주소로 내원하였다. 환자는 기저질환으로 당뇨와 심근경색으로 스텐트 시술을 한 과거력이 있으며 현재 clopidogrel 복용중이다. 출혈량은 500 cc 이상이었으며, 비내시경 검사상 비강이 좁고 출혈 부위가 보이지 않았으나 출혈은 지속되었다. Angiography 상 출혈 부위가 anterior ethmoidal artery로 확인되었다. 이 환자에 대한 처치로 알맞지 않은 것은?",
+   "① 항혈전제는 가능하면 단기간 중단한다.",
+   "② Angiographic embolization 시술을 시행한다.",
+   "③ 비강 내 패킹을 하고 진통제, 항생제, 항히스타민제를 투여한다.",
+   "④ CBC를 시행하여 헤모글로빈 수치를 확인한다.",
+   "⑤ 지혈이 되더라도 환자 상태 안정될 때까지 입원하여 경과관찰하는 것이 좋다.",
+   "[해설자 20-이우경]",
+   "① 항혈전제 등 약물도 출혈의 원인이 되므로 가능하면 중단해야 합니다.",
+   "② ant. ethmoidal a.는 ophthalmic a.에서 분지되어 embolization 시 망막 허혈로 인한 시력 저하 위험이 있으므로 angiographic embolization은 시행하지 않습니다. 출혈이 지속되는 경우 endoscopic cauterization/ligation을 일차적으로 시행하고, 실패 시 외과적 결찰을 고려할 수 있습니다.",
+   "Vascular lesions of the anterior cranial fossa can receive significant blood supply from the anterior ethmoidal artery. Embolization of this blood supply exposes the parent vessel, the ophthalmic artery, to possible embolic complications, which can lead to loss of vision. (https://pubmed.ncbi.nlm.nih.gov/15794837/)",
+   "③ 지혈이 잘 되지 않는 경우 비강 내 패킹할 수 있습니다. 광범위 항생제, 진통제 사용 가능하지만, 아스피린 포함 약제는 피해야 합니다.",
+   "④, ⑤ 500cc 이상의 출혈이 있으므로 당연히 CBC를 시행하여 Hb 수치를 확인해야 하며, 고령이고 항혈전제 복용력이 있는 환자이므로 지혈이 되더라도 안정될 때까지 입원하여 경과관찰하는 것이 좋을 것 같습니다."
+  ],
+  "answer": [
+   "답: ② / 2학년 26-40 ①"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 140,
+  "section": "비출혈",
+  "tag": "4학년 22-02, 19-02 ┃ 3학년 20-26, 18-28",
+  "question": [
+   "4세 소아가 잦은 우측 코피를 주소로 내원하였다. 현재 출혈은 없는 상태였으며 비강 내시경 검사에서 우측 비중격 앞쪽에 crust 만 관찰되었다. 가장 흔한 원인과 출혈부위는?",
+   "코 후빔 – woodruff’s plexus",
+   "부비동염 – kiesselbach’s plexus",
+   "알레르기 비염 - woodruff’s plexus",
+   "코 후빔 - kiesselbach’s plexus",
+   "알레르기 비염 - kiesselbach’s plexus",
+   "비출혈의 가장 흔한 원인은 코후빔이며, Kiesselbach plexus에서 주로 출혈이 일어납니다."
+  ],
+  "answer": [
+   "답: ④"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 141,
+  "section": "비출혈",
+  "tag": "4학년 14-3 ┃ 3학년 16-1 ┃ 2학년 13-7, 14-23, 12-2-2, 12-1-71",
+  "question": [
+   "비출혈에 관한 설명 중 옳은 것은?",
+   "① 비출혈의 가장 흔한 원인은 고혈압이다.",
+   "② 전비출혈(anterior epistaxis)은 젊은 성인층에 흔하고 후비출혈(posterior epistaxis)은 장년, 노인층에 호발한다.",
+   "③ 모든 비출혈은 혈관조영술(angiography)로 위치를 확인한다",
+   "④ 가장 흔한 호발부위는 비중격 후방의 접형구개동맥(sphenopalatine a.)에 의한다.",
+   "⑤ 전비출혈(anterior epistaxis)은 혈관색전술이 기본치료이다.",
+   "① 비출혈의 가장 흔한 원인은 기계적외상(코후빔)입니다.",
+   "② 맞습니다.",
+   "③ 비출혈은 비경을 통한 비강검사로 위치를 확인합니다.",
+   "④ 비출혈의 90% 이상은 비중격 전하부의 Kiesselbach plexus에서 발생합니다. (Sphenopalatine a.가 Kiesselbach plexus를 구성하긴 하지만 비중격 후방이라는 말이 틀렸습니다.)",
+   "⑤ 국소 압박 또는 소작을 실시하고 출혈이 멎지 않으면 Packing하는 게 기본 치료입니다."
+  ],
+  "answer": [
+   "답: ②"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 142,
+  "section": "비출혈",
+  "tag": "3학년 20-25",
+  "question": [
+   "다음 중 비출혈에 대한 설명으로 옳은 것은?",
+   "① 비출혈의 90%는 비중격의 전하부에서 나타난다.",
+   "② 전방부 비출혈일 때 동맥색전술을 이용하여 전사골동맥(anterior ethmoidal artery)를 색전하는 것이 효과적이다.",
+   "③ 국소적 비출혈의 원인 중 가장 흔한 것은 동맥경화이다.",
+   "④ 모든 비출혈은 혈관조영술(angiography)로 위치를 확인한다.",
+   "⑤ 약물복용력은 비출혈과 관계가 없으므로 문진 할 필요가 없다.",
+   "① 비출혈의 90% 이상은 비중격 전하부의 Kiesselbach plexus에서 발생합니다.",
+   "② 동맥색전술은 보통 후방 비출혈에서 많이 사용되는 치료법입니다.",
+   "③ 국소 비출혈의 가장 흔한 원인은 코후빔 입니다.",
+   "④ 비출혈은 비경을 통한 비강검사로 위치를 확인합니다.",
+   "⑤ 와파린, 헤파린, NSAID 등에 의해 비출혈이 발생할 수 있으므로 꼭 문진해야합니다."
+  ],
+  "answer": [
+   "답: ①"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 143,
+  "section": "비출혈",
+  "tag": "3학년 16-08 ┃ 2학년 15-02",
+  "question": [
+   "소아에서 발생하는 비출혈의 가장 흔한 원인은 무엇인가?",
+   "① 종양",
+   "② 부비동염",
+   "③ 코 후빔",
+   "④ 혈액 질환",
+   "⑤ 편도염",
+   "비출혈은 나이에 따라서 양상이 살짝 다릅니다.",
+   "Young age: 반복되는 소량의 출혈, 주로 전방출혈(kiesselbach area), 코후빔이 m/c 원인",
+   "Old age: 한번이지만 심한 출혈, 주로 후방출혈(woodruff area), 고혈압, 동맥경화 동반이 잦음."
+  ],
+  "answer": [
+   "답: ③"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 144,
+  "section": "비출혈",
+  "tag": "3학년 15-05",
+  "question": [
+   "14세의 남자 환아가 비폐색 및 반복되는 비출혈을 주소로 내원하였다. 비내시경 검사 상 좌측 비강에 고형성 종괴가 발견되어 시행한 MRI 소견은 다음 그림과 같았다. 환자는 술전색전술(embolization)을 시행하고 비내시경을 통한 절제술을 시행 받았다. 다음 중 가장 가능성이 높은 진단명은?",
+   "① Juvenile nasopharyngeal angiofibroma",
+   "② Inverted papilloma",
+   "③ Ossifying fibroma",
+   "④ Rhabdomyosarcoma",
+   "⑤ Fibrous dysplasia"
+  ],
+  "answer": [
+   "풀이) 참조 : 이비인후과학",
+   "MRI를 봤을 때 코 한측에만 종괴가 생겨 일측성 코막힘을 가지는 걸 볼 수 있습니다.",
+   "혈관 섬유종은 주로 사춘기 남자에게 호발하며, 증상으로는 반복적인 비출혈과 일측성 코막힘을 호소합니다. 치료로는 수술적 완전절제로, Feeding vessel을 embolization 한 이후 수술적 절제를 진행합니다.",
+   "2. 반전성 유두종의 경우 MRI에서 종양의 조직학적 배열에 의해 cerebriform-columnar pattern이 관찰되어야 합니다.",
+   "3. 골화성 섬유종의 경우 약 75%서 하악골에서 발생하며, 증상의 경우 위치와 크기에 따라 두통, 얼굴 통증, 안구돌출 수막염, 부비동염 등을 보이지만 비출혈은 보이지 않습니다.",
+   "4. rhabdomyosarcoma는 15세 미만의 소아에서 호발하므로 의심가능하나, 악성종양이므로 치료과정에서 약물치료 및 방사선 치료가 병용되어야 합니다.",
+   "5. Fibrous dysplasia의 경우 증상으로 안면변형, 병적골절, 뇌신경마비 등을 보입니다.",
+   "답) 1"
+  ],
+  "images_q": [
+   "img/ent/p0144_1.png"
+  ],
+  "images_a": [
+   "img/ent/p0144_2.png"
+  ]
+ },
+ {
+  "no": 145,
+  "section": "비출혈",
+  "tag": "4학년 11-11",
+  "question": [
+   "65세 남자 환자가 코피를 주소로 내원하였다. 과거력 상 고혈압 약을 복용 중이며 내원 당시 코피는 멈춘 상태였으며, 응고된 혈액을 제거하고 관찰했을 때 출혈은 없었다. 다음 중 적절한 처치는 무엇인가?",
+   "① 예방적으로 packing을 시행한다.",
+   "② embolization을 한다.",
+   "③ 수술방에서 내시경하에서 cauterization 한다.",
+   "④ AgNO3로 화학적 소작술을 시행한다.",
+   "⑤ 관찰한다.",
+   "피가 멎었으면 packing을 실시할 필요는 없습니다. 관찰하면 되겠습니다."
+  ],
+  "answer": [
+   "답: ⑤"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 146,
+  "section": "비출혈",
+  "tag": "4학년 14-주2 ┃ 3학년 19-16 ┃ 2학년 16-05, 15-주10, 14-주1, 12-2-주2, 12-1-75",
+  "question": [
+   "젊은 성인에서 반복되는 소량의 코피는 주로 비중격 점막의 전방부에서 발생한다. 이 부위는 kiesselbach plexus인데 이 부위를 구성하는 혈관이 아닌 것은?",
+   "[3학년 19-16] / ① Anterior ethmoidal artery / ② Greater palatine artery / ③ Superior labial artery / ④ Sphenopalatine artery / ⑤ Lesser palatine artery | [2학년 16-05] / ① anterior ethmoidal artery / ② superior labial artery / ③ internal maxillary artery / ④ sphenopalatine artery / ⑤ greater palatine artery | [2학년 12-1-75] / ① Anterior ethmoidal artery / ② Greater palatine artery / ③ Ophthalmic artery / ④ Superior labial artery / ⑤ Sphenopalatine artery",
+   "[Kiesselbach plexus를 구성하는 혈관]",
+   "1) ant. ethmoidal artery (from ophthalmic a. from ICA)",
+   "2) sup. labial artery의 septal br. (from facial a. from ECA)",
+   "3) sphenopalatine artery (from IMA, internal maxillary artery from ECA)",
+   "4) greater palatine a. (from maxillary artery)"
+  ],
+  "answer": [
+   "답: ⑤ ③ ③"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 147,
+  "section": "부비동염",
+  "tag": "2학년 25-42, 23-23, 22-23, 21-23",
+  "question": [
+   "35세 남자가 최근에 상기도 감염을 앓은 후 화농성의 비루가 지속되어 내원하였다. 신체검사에서 양측 비강에서 화농성 비루가 관찰되며, 후인두로 이 화농성 분비물이 넘어갔다. 이 질환에 대한 설명으로 맞는 것은?",
+   "양측성으로 발생하면 진균성 질환이나 종양을 의심해야 한다.",
+   "급성으로 생긴 경우 만성적으로 반복되는 때에 비해 발열은 드물다.",
+   "코막힘을 치료하기 위해 장기간 비점막 수축제를 사용하는 것을 권장한다.",
+   "화농성 분비물이 관찰되면 세균 감염을 의심하고 항생제를 반드시 투여한다.",
+   "반복되는 만성형의 경우 적절한 항생제를 4주 이상 투여해도 반응이 없다면 수술을 고려하여야 한다."
+  ],
+  "answer": [
+   "답: ⑤",
+   "[해설자-20홍다운]",
+   "① 종양으로 인한 경우 주로 일측성으로 발생합니다.",
+   "② 발열은 급성으로 생긴 경우에 더 흔합니다.",
+   "③ 비점막 수축제는 오래 쓰면 오히려 약물성 비염의 원인이 될 수 있으므로 가능한 짧게 사용합니다.",
+   "④ 성인의 경우 한동안 경과관찰 가능합니다.",
+   "⑤ 초치료가 적절한 항생제 3-4주 투여입니다.",
+   "[21 추가 해설]",
+   "급성 | 만성",
+   "- 화농성 비루 + 코막힘 혹은 안면부 통증 (압박감, 충만감) 등의 임상양상 / - 위와 같은 증상이 4주 이내 | - 12주 이상 지속되는 2개 이상의 증상 / + 1개 이상의 객관적 염증 소견",
+   "(세균성) 주요 균 : S. pneumoniae, / H. influenzae, M.catarrhalis, / Other streptococci | 주요 균 : S. aureus, Anaerobe, Enteric gram-negative bacilli",
+   "치료 / 1) 바이러스 : 보존치료 / 2) 세균성 : 항생제 / - 10일 안에 증상 해결되지 않는다면 세균성 비부비동염 의심. 대부분 바이러스 감염이라 1~2주 내에는 항생제 쓰지 X / - 항생제 종류 및 기간 : Amoxicillin/clavulanate / 퀴놀론(levofloxacin) / 10~14일 사용 | 치료 : 반복되는 만성형의 경우 적절한 항생제를 4주 이상 투여해도 반응이 없다면 수술 고려"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 148,
+  "section": "부비동염",
+  "tag": "2학년 26-49",
+  "question": [
+   "32세 여자가 5일 전부터 얼굴 부위가 아프고 자꾸 노란 콧물이 나온다며 병원에 왔다. 10일 전 감기에 걸린 이후 기침 증상이 호전되지 않고 오른쪽 얼굴 통증과 두통이 악화되었다고 한다. 코가 목 뒤로 넘어가는 증상으로 목소리도 변하였다. 혈압 115/60 mmHg, 맥박 72회/분, 호흡 19회/분, 체온 37.6 ℃이다. 부비동 X선 사진과 비강 내시경 사진이다. 진단은? (사진)",
+   "① 비용종",
+   "② 삼차신경통",
+   "③ 알레르기비염",
+   "④ 급성비부비동염",
+   "⑤ 만성비부비동염",
+   "감기 후 10일 이상 호전 없이 지속되는 증상, 노란 콧물, 우측 안면통·두통, 후비루, 미열 → 급성 세균성 비부비동염",
+   "부비동 X선에서 상악동 혼탁, 내시경에서 중비도의 농성 분비물이 보인다.",
+   "⑤ 만성 비부비동염은 증상이 12주 이상 지속될 때 진단한다. 5–10일 경과는 급성이다."
+  ],
+  "answer": [
+   "답: ④"
+  ],
+  "images_q": [
+   "img/ent/p0148_1.jpg"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 149,
+  "section": "부비동염",
+  "tag": "4학년 26-10(선지 순서만 바뀜), 25-11, 23-11, 19-10 ┃ 3학년 25-10, 23-10, 22-10, 21-10, 20-34",
+  "question": [
+   "7 세 여자 환아가 누런 콧물과 코막힘을 주소로 내원하였다. 증상은 1 주 전에 시작되었으며 열과 양쪽 위턱뼈 압통이 동반되었다. 2 일간 개인 병원에서 치료를 받았으나 호전이 없었다. 다음은 이 환아의 X-ray 소견이다. 적절한 치료를 고르시오.",
+   "① Amantadine",
+   "② Gentamicin",
+   "③ Inhaled Corticosteroid",
+   "④ Fluconazole",
+   "⑤ Amoxicillin/Clavulanate",
+   "[해설자-20이우경, 김선진]",
+   "누런 콧물(화농성 비루), 코막힘, 양쪽 위턱뼈 압통, 발열 (증상 < 4주) + X-ray 상 Air-fluid level",
+   "→ 급성 세균성 부비동염이 의심됩니다.",
+   "급성 세균성 부비동염의 치료로 적절한 항생제를 충분한 기간 동안 투여합니다.",
+   "- G(-), G(+)에 항균력을 가진 amoxicillin이나 amoxicillin/clavulanate를 우선적으로 5-10일 사용한다.",
+   "- amoxicillin은 흔한 원인균인 H. influenzae, M. catarrhalis에 대하여 사용할 수 있으나, 최근 항생제의 남용으로 인해 나타난 β-lactamase를 생성하는 세균이 원인균인 경우에는 β-lactamase에 저항성을 띤 약물(amoxicillin/clavulanate)을 사용한다.",
+   "- 1차 대안: erythromycin, trimethoprim-sulfamethoxazole",
+   "- 2차 대안: macrolide(clarithromycin, azithromycin), quinolone(levofloxacin, ciprofloxacin), 3세대 cephalosporin",
+   "- 혐기성 세균 의심 시: metronidazole, clindamycin",
+   "항생제를 적절하게 사용하면 48~72시간 내에 임상증상이 호전되기 시작합니다.",
+   "항생제는 증상이 소실된 이후에도 최소 3~7일간 사용하고, 짧게는 10일에서 길게는 3주 이상까지 치료합니다. (재발, 만성 비부비동염으로의 진행을 막기 위해 장기간 치료 권장)",
+   "(Ref. 이비인후과 교과서) ."
+  ],
+  "answer": [
+   "답: ⑤"
+  ],
+  "images_q": [
+   "img/ent/p0149_1.jpg"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 150,
+  "section": "부비동염",
+  "tag": "4학년 17-11",
+  "question": [
+   "9 개월 남자 환아가 누런 콧물이 나오는 것을 주소로 내원하였다. 단순방사선 검사 소견은 maxillary sinusitis였다. Amoxicillin을 3 일간 투여하였으나 전혀 조절되지 않았다. 다음 치료로 옳은 것은?",
+   "① 항진균제",
+   "② 국소 혈관 수축제",
+   "③ 2차 약제로 변경",
+   "④ 스테로이드",
+   "⑤ 위턱굴 천자 및 세척",
+   "급성 부비동염 치료는 항생제 투여 후 3일 내에 증상 호전이 없으면 2차약제로 변경하는 게 원칙입니다."
+  ],
+  "answer": [
+   "답: ③"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 151,
+  "section": "부비동염",
+  "tag": "4학년 17-12 ┃ 3학년 19-15, 16-09, 15-07",
+  "question": [
+   "후비루와 위턱굴 압통을 호소하는 6세 여아가 병원에 왔다. 환아의 X-ray 소견이다. 가장 흔한 원인균은?",
+   "① S. epidermis",
+   "② S. pneumoniae",
+   "③ E. coli",
+   "④ M. catarrhalis",
+   "⑤ H. influenzae",
+   "후비루와 압통이 있고, X-ray에서 air-fluid level이 보입니다. 소아에게 발생한 급성부비동염입니다.",
+   "* 급성 부비동염의 원인",
+   "- 성인: S. pneumoniae(41%), H. influenzae(35%)",
+   "- 소아: S. pneumoniae(25~30%), M.catarrhalis(15~20%)"
+  ],
+  "answer": [
+   "답: ②"
+  ],
+  "images_q": [
+   "img/ent/p0151_1.jpg"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 152,
+  "section": "부비동염",
+  "tag": "4 학년 17-17 ┃ 3 학년 16-12, 15-04",
+  "question": [
+   "다음의 만성 비부비동염(chronic rhinosinusitis)에 대한 설명 중 맞는 것을 고르시오.",
+   "① 만성 비부비동염은 증상의 악화 및 개선이 반복되며, 심한 증상의 사이에 증상의 호전은 있어도 완전히 증상이 없는 기간은 존재하지 않는다.",
+   "② 만성 비부비동염의 약물치료에서 증상의 호전이 있으면 증상이 소실된 후 약 일주일 동안 항생제 치료를 계속한 후 중지하는 것이 좋다.",
+   "③ 만성 비부비동염은 증상이 3개월 이상 지속된 경우를 말한다.",
+   "④ 충분한 내과적 치료에 반응하지 않는 만성 비부비동염의 경우, 비용(nasal polyp)이 존재하지 않더라도 수술적 치료를 고려해 보아야 한다.",
+   "⑤ 모두 맞다.",
+   "① EPOS 2020에서 만성 부비동염의 정의는 증상이 완전히 없어지지 않은 채 12주 이상 지속되는 것으로 정의한다.",
+   "② 만성비부비동은 급성 보다 항생제를 오랫동안(3~4주) 사용하고 증상이 호전된 경우 일주일 정도 더 사용한 뒤 중단합니다.",
+   "③ 맞습니다. 비부비동염은 증상이 4주 이내면 급성, 12주 이상이면 만성으로 분류합니다.",
+   "④ 수술은 내과적 치료에 효과가 없고 + CT를 통해 비강이나 부비동 병변이 확인된 경우에 시행합니디."
+  ],
+  "answer": [
+   "답: ⑤"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 153,
+  "section": "부비동염",
+  "tag": "4학년 14-07",
+  "question": [
+   "비부비동염에 관한 설명이다. 맞는 것은?",
+   "① 화농성 분비물이 관찰되면, 세균 감염을 의심하고 항생제를 반드시 투여한다.",
+   "② 양측성 비부비동염이 발생하면 진균성 질환이나 종양을 의심해야 한다.",
+   "③ 반복되는 만성 비부비동염의 경우 적절한 항생제를 4주 이상 투여해도 반응이 없다면 수술을 고려하여야 한다.",
+   "④ 급성 비부비동염은 만성 비부비동염에 비해 발열은 드물다.",
+   "⑤ 코막힘을 치료하기 위해 장기간 비점막 수축제를 사용하는 것을 권장한다.",
+   "① 반드시는 아니고 성인의 경우 한동안 지켜볼 수 있다고 합니다.",
+   "② 세균감염, 바이러스감염 등이 주로 양측성입니다.",
+   "③ 맞습니다. 내과적 치료에 효과가 없고, CT촬영을 통해 병변이 확인된 경우 부비동 내시경 수술을 시행합니다.",
+   "④ 발열이나 안면통, 두통 등의 통증은 급성에서 더 흔합니다. 만성은 코막힘, 후비루, 피곤함 등 다양하고 비특이적인 증상으로 나타납니다.",
+   "⑤ 비점막수축제를 장기간 사용하면 rebound congestion이 생깁니다."
+  ],
+  "answer": [
+   "답: ③"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 154,
+  "section": "부비동염",
+  "tag": "4학년 13-04 ┃ 3학년 16-4, 13-20, 재시 12-5 ┃ 2학년 25-36, 23-17, 22-17, 21-17, 15-10, 14-20, 12-1-72",
+  "question": [
+   "5세 남아가 2일전부터 발생한 농성비루, 코막힘, 상악과 협부의 통증을 주소로 내원하였다. 환아는 일주일 전부터 감기를 앓아왔으며, 이학적 검사에서 양측 중비갑개에서 흘러나오는 농성 비루를 관찰할 수 있었다. 단순 방사선검사에서 양측 상악동에 혼탁한 음영을 관찰할 수 있었다. 이러한 환자에서 세균검사를 시행하여 얻은 균주들이다. 가장 검출될 가능성이 낮은 균주는?",
+   "① Streptococcus pneumonia / ② Staphylococcus aureus / ③ Moraxella catarrhalis / ④ Haemophilus influenzae / ⑤ Streptococcus pyogenes | ① Streptococcus pneumonia / ② Klebsiella pneumoniae / ③ Moraxella catarrhalis / ④ Haemophilus influenzae / ⑤ Streptococcus pyogenes",
+   "[해설자-20이우경]",
+   "감기에 걸린 소아에게서 농성비루, 코막힘, 국소통증이 있으며, X-ray에서 air-fluid level이 보임 → 급성 부비동염",
+   "소아 급성 부비동염은 S. pneumoniae (25~30%), M.catarrhalis (15~20%), H. influenzae (15~20%), S. pyogenes 등이 원인균으로 알려져 있습니다.",
+   "(참고로 S. aureus는 만성부비동염의 주요 원인균입니다)"
+  ],
+  "answer": [
+   "답: 둘 다 ②"
+  ],
+  "images_q": [
+   "img/ent/p0154_1.jpg",
+   "img/ent/p0154_2.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 155,
+  "section": "부비동염",
+  "tag": "2학년 26-43",
+  "question": [
+   "5세 남아가 2일 전부터 발생한 농성 비루, 코막힘, 상악과 협부의 통증을 주소로 내원하였다. 환아는 일주일 전부터 감기를 앓아왔으며, 이학적 검사에서 양측 중비갑개에서 흘러나오는 농성 비루를 관찰할 수 있었다. 단순 방사선검사에서 양측 상악동에 혼탁한 음영을 관찰할 수 있었다. 이러한 환자에서 세균검사를 시행하여 얻은 균주들이다. 가장 검출될 가능성이 낮은 균주는?",
+   "① Streptococcus pneumoniae",
+   "② Moraxella catarrhalis",
+   "③ Streptococcus pyogenes",
+   "④ Haemophilus influenzae",
+   "⑤ Klebsiella pneumoniae",
+   "감기에 걸린 소아에게서 농성비루, 코막힘, 국소통증이 있으며, X-ray에서 air-fluid level이 보임 → 급성 부비동염",
+   "소아 급성 부비동염은 S. pneumoniae (25~30%), M.catarrhalis (15~20%), H. influenzae (15~20%), S. pyogenes 등이 원인균으로 알려져 있습니다.",
+   "(참고로 S. aureus는 만성부비동염의 주요 원인균입니다)"
+  ],
+  "answer": [
+   "답: ⑤"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 156,
+  "section": "부비동염",
+  "tag": "4학년 13-07, 11-12 ┃ 3학년 13-17, 재시 12-08 ┃ 2학년 재시 14-12, 13-03, 12-2-6, 12-1-73",
+  "question": [
+   "급성 세균성 비부비동염의 치료지침으로 옳은 것은?",
+   "① 증상이 소실된 이후에도 항생제는 1-2일간 더 사용해야 한다.",
+   "② 항생제 치료가 가장 중요하므로 모든 경우 상악동 천자를 하여 세균배양 및 감수성 검사 후 선택해야 한다.",
+   "③ 이전에 항생제를 사용하였던 경우에도 항생제 내성이 생기지 않도록 일단은 1차 약제를 투여한다.",
+   "④ 항생제를 투여하고 72시간 이내에 증상이 호전되지 않으면 다른 항생제로 바꾸어야 한다.",
+   "⑤ 안와 혹은 두개내 합병증이 발생하였을 때에는 혈액뇌장벽을 통과하는 항생제를 경구 투여해야 한다.",
+   "① 증상 소실 후에도 항생제는 최소 3~7일간 더 사용합니다.",
+   "② 기본적으로 경험적 항생제를 사용합니다. 천자를 통한 세균배양과 항생제 감수성 검사는 내과적 치료에 반응하지 않거나, 면역결핍환자거나, 안와 내 또는 두개내 화농과 같은 생명을 위협하는 합병증이 있을 때 시행합니다.",
+   "③ 이전에 항생제를 사용했던 경우 내성균의 위험인자이므로 2차 약제를 사용해야 합니다.",
+   "④ 맞습니다.",
+   "⑤ 안와내나 두개강 내에 합병증이 발생하였을 경우, Ceftriaxone같이 BBB를 통과하는 약물을 IV로 투여합니다. 경구투여라는 부분이 틀렸습니다.",
+   "급성 부비동염의 치료",
+   "항생제: amoxicillin or amoxicillin/clavulanate (5~10일)",
+   "일반적으로 48~72시간 내 임상증상 호전. 증상 소실 후에도 최소 3~7일간 더 사용해야한다.",
+   "항생제 투여 후 3일 내에 증상 호전 없으면 광범위 항생제 사용",
+   "Decongestant: 3~5일 이상 사용시 오히려 rebound congestion이나 약물성 비염 발생 가능성이 높아진다.",
+   "Antihistamine: 알레르기가 있는 환자에서는 비충혈 개선 효과가 있지만, 알레르기가 없는 환자에서는 안씀.",
+   "Intranasal steroid: 증상 완화를 위해 사용할 수 있다. (전신 스테로이드는 X)",
+   "* 성인의 경우 합병증이 없으면 7일정도 기다려볼 수도 있다."
+  ],
+  "answer": [
+   "답: ④"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 157,
+  "section": "부비동염",
+  "tag": "3학년 19-23",
+  "question": [
+   "37세 남자가 좌측의 누런 콧물 및 코막힘을 주소로 내원하였다. 증상은 2개월 전에 시작되었으며 1달간 개인 병원에서 치료를 받았으나 호전이 없었다. PNS water’s view에서 좌측 상악동에 부분적인 음영(partial haziness)이 관찰되었다. 감별해야할 질환 중 가장 거리가 먼 것을 고르시오.",
+   "반전성 유두종",
+   "치성 상악동염",
+   "진균성 부비동염",
+   "악성 종양",
+   "혈관운동성비염",
+   "PNS water’s view에서 상악동에 partial haziness가 보이고 농성 콧물 및 코막힘이 있는 것으로 보았을 때 부비동염의 가능성이 높아 보입니다. 부비동염은 대개 양측성이나, 이 경우에는 일측성입니다.",
+   "일측성 비부비동염의 흔한 원인으로 진균성 비부비동염(fungal sinusitis), 치성 비부비동염(odontogenic sinusitis) 등이 있으며, 그 외 악성 종양(sinonasal malignancy), 반전성 유두종(inverted papilloma) 등의 종양도 원인질환이 됩니다.",
+   "+) 부비동염의 원인은 세균이라고 생각해서 이부분에서 헷갈릴 수 있습니다. 사실, 부비동염 발생의 가장 중요한 인자는 자연공이 폐쇄되는 것으로, 이로 인해 부비동 내에 분비물이 배출되지 않고 저류해 발생하는 것입니다. 일반적인 부비동염의 경우 세균감염에 의해 부비동 점막에 부종이 생겨 자연공이 폐쇄되어 발생합니다. 그러므로, 반전성 유두종이나 악성 종양 등의 종양으로 인해 자연공이 폐쇄되었을 때도 부비동염이 발생할 수 있습니다.",
+   "혈관운동성 비염은 일반적으로 무해한 자극(온도, 습도, 향기 등)에 민감도가 증가해 수양성 비루나 재채기 등이 발생하는 것으로, 위 증례와는 가장 거리가 멀어보입니다."
+  ],
+  "answer": [
+   "답: ⑤"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 158,
+  "section": "부비동염",
+  "tag": "3학년 18-32",
+  "question": [
+   "37세 남자가 좌측 누런 콧물과 코막힘을 주소로 내원하였다. 증상은 1주 전부터 시작되었으며 2일간 개인 병원에서 치료를 받았으나 호전이 없었다. 신체 검진에서 후비루가 관찰되었으나 열이나 안면부 압통은 동반되지 않은 상태였다. PNS waters 영상은 다음과 같을 때 현재 시점에서 적절한 치료로 가장 거리가 먼 것은? (사진 X)",
+   "Topical corticosteroid",
+   "Antibiotics (Amoxicillin/clavulanate)",
+   "Nasal saline irrigation",
+   "Mucolytics",
+   "Endoscopic sinus surgery",
+   "누런 콧물(화농성 비루), 코막힘과 함께 안면부 압통, 열이 있습니다. PNS Waters 영상은 없지만 아마도 부비동염 소견(air-fluid level 등)을 보여줬을 것입니다.",
+   "부비동염에 대해 항생제(Amoxicillin or amoxicillin/clavulanate)를 사용하고 증상 완화를 위해 진통제, 비강 내 스테로이드, 경구 스테로이드, 식염수 세척, 국소 혹은 경구 비점막수축제, 항히스타민제, 점액용해제 등을 사용할 수 있습니다.",
+   "수술은 만성 비부비동염의 적응증입니다.(PNS에서 air-fluid level이 만성에서는 나타나지 않음)"
+  ],
+  "answer": [
+   "답: ⑤"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 159,
+  "section": "부비동염",
+  "tag": "3학년 18-36",
+  "question": [
+   "고혈압과 당뇨로 약 복용중인 59세 남자 환자가 내원 5주전부터 발생한 우측 비강의 농성비루와 악취를 주소로 내원하였다. 전산화단층활영 검사 소견은 다음과 같았다. 다음 중 가장 가능성이 높은 진단명은? (사진X)",
+   "우측 상악동후비공 용종",
+   "우측 치성 상악동염",
+   "우측 상악동 악성 종양",
+   "이물질에 의한 우측 상악동염",
+   "우측 진균성 상악동염",
+   "사진이 없어 답을 알 수는 없습니다. 그러나 환자의 주소가 농성비루와 악취이므로, 치성 상악동염의 가능성이 높아보입니다. 치성 상악동염은 치아와 연관해 발생하는 상악동염을 말하며 흔히 농성비루와 악취를 동반하는 것이 특징입니다.",
+   "① 상악동후비공 용종은 상악동염으로 인해 주로 생기며 후각, 미각의 감소, 비폐색등이 증상입니다.",
+   "③ 상악동 악성 종양은 다양한 증상을 보이며 비폐색이 가장 흔합니다.",
+   "⑤ 진균성 또한 비폐색이 가장 흔한 증상이고 악취는 비교적 적습니다."
+  ],
+  "answer": [
+   "답: 아마도 ②"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 160,
+  "section": "부비동염",
+  "tag": "3학년 17-21 ┃ 2학년 14-18",
+  "question": [
+   "7세 남아가 이틀 전부터 시작된 화농성의 비루로 내원하였다. 양측 비강의 폐색과 화농성 비루가 관찰되고, 단순 방사선 검사에서 양측 위턱굴의 혼탁이 관찰되었다. 급성 비부비동염으로 진단하고 amoxicillin을 1주일간 투약하였으나 호전이 없었다. 치료로 올바른 것은?",
+   "① 수술",
+   "② 국소 비강 스테로이드 스프레이",
+   "③ 위턱굴 천자 및 세척",
+   "④ 국소 점막 수축제",
+   "⑤ 항생제 변경",
+   "급성 부비동염 치료는 항생제 투여 후 3일 내에 증상 호전이 없으면 2차약제로 변경하는 게 원칙입니다."
+  ],
+  "answer": [
+   "답: ⑤"
+  ],
+  "images_q": [],
+  "images_a": []
+ }
+]

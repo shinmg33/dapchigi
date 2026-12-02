@@ -1,0 +1,909 @@
+[
+ {
+  "no": 361,
+  "section": "유방암",
+  "tag": "3학년 외과학 본시 15-1-18, 4학년 외과학 15-20",
+  "question": [
+   "다음 중 염증성 유방암에 대한 설명으로 틀린 것은?",
+   "① 수술 전 항암화학요법이 생존율을 향상시킬 수 있다.",
+   "② 유방에 미만성으로 퍼져 부종, 발열, 홍반을 일으킨다.",
+   "③ 단순 유방농양과의 감별이 필요하다.",
+   "④ 침윤성 유방암의 임형태의 하나로 간주한다.",
+   "⑤ 암세포가 유방피부 하방의 혈관을 막으면서 발생한다."
+  ],
+  "answer": [
+   "답: 5.",
+   "해설: 림프관입니다. Peau d’oragne를 생각하세요."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 362,
+  "section": "유방암",
+  "tag": "3학년 외과학 본시 19-2-17",
+  "question": [
+   "염증성 유방암(inflammatory breast cancer)의 치료는?",
+   "① 변형근치유방전절제술",
+   "② 유방보존술 후 방사선치료",
+   "③ 방사선치료 후 변형근치유방전절제술",
+   "④ 술전항암요법 후 변형근치유방전절제술과 방사선치료",
+   "⑤ 술전항암요법 후 방사선치료와 호르몬요법"
+  ],
+  "answer": [
+   "답: 4.",
+   "해설: 안 좋은 놈이니까 다 때려박읍시다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 363,
+  "section": "유방암",
+  "tag": "3학년 외과학 본시 25-02-02",
+  "question": [
+   "43세 여성이 우측 침윤성 유방암으로 내원하였다. 크기는 2.1cm이고 임상적 검사 상 임파선 침범이나 전이 소견은 없다. ER/PR, HER2 음성 Ki67 40%. 이 환자에게 가장 적절한 치료는?",
+   "① 유방보존술",
+   "② 방사선 치료",
+   "③ 단일클론항체 치료",
+   "④ 유방전절제 및 동시복원술",
+   "⑤ 선행항암화학요법"
+  ],
+  "answer": [
+   "답: 5",
+   "침윤성 유방암, tumor size 2cm로 항암화학요법으로 암의 크기를 줄인후 수술, 이후에 adjuvant CTx. RTx. 필요할시 시행"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 364,
+  "section": "유방암",
+  "tag": "3학년 외과학 본시 23-02-34",
+  "question": [
+   "60 세 여자환자가 유방검진을 위해 내원하였다. 환자의 과거력 및 현재 병력에 대해 청취하였고 다음과 같은 정보를 얻을 수 있었다. 이와 관련하여 유방암의 위험도에 대해 검진 수검자에게 설명을 하였다. 다음의 내용 중 옳지 않은 것은?",
+   "① 환자는 10 세에 초경을 하였고 이는 유방암의 위험도를 높일 수 있다.",
+   "② 환자는 45 세에 출산을 하였고 이는 유방암의 위험도를 높일 수 있다.",
+   "③ 환자는 56 세에 폐경을 하였고 이는 유방암의 위험도를 높일 수 있다.",
+   "④ 환자는 초음파에서 유방낭종이 있었고 이는 유방암의 위험도를 높일 수 있다.",
+   "⑤ 환자는 모유수유를 하지 않았고 이는 유방암의 위험도를 높일 수 있다.",
+   "A:4번",
+   "유방암은 에스트로겐의 노출과 관련이 높습니다.",
+   "따라서 1,3번은 노출 기간이 길어짐으로 위험도가 높습니다. 5번 모유수유는 에스트로겐 노출 기간을 줄이는 효과가 있습니다. 35세 이후의 첫 출산은 유방암 위험이 높습니다. 4번 유방낭종은 비증식성 병변으로 유방암 위험과 관련이 없습니다.",
+   "3학년 외과학 본시 25-01-37",
+   "37. (갑상선 양성 결절 초음파 사진 주고) 다음 처치는?",
+   "세침흡인검사",
+   "갑상선기능검사",
+   "방사성 아이오딘",
+   "갑상선절제술",
+   "항암치료"
+  ],
+  "answer": [
+   "답: 2) 갑상선기능검사",
+   "검토: 20 조은정",
+   "사진이 복원이 안되어서, 해설에 한계가 있습니다. 초음파 사진을 잘 보고 골라야 하겠습니다.",
+   "초음파 소견에서 적응증에 해당하지 않는다면, 갑상선 기능검사 빼고는 전부 답이 될 수 없습니다. (하지만 진단 알고리즘 보시면, 갑상선 기능검사 후 초음파를 하는 것이 원칙입니다.) 초음파에서 FNA적응증에 해당한다면 세침흡인검사를 해야 합니다."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0364_1.png",
+   "img/su/p0364_2.png"
+  ]
+ },
+ {
+  "no": 365,
+  "section": "갑상샘 결절의 진단적 접근",
+  "tag": "3학년 외과학 본시 25-01-13",
+  "question": [
+   "13. 47세 여성 좌측 갑상선 부분 경부에 만져지는 종괴가 있어서 갑상선 기능검사 시행했더니 TSH 정상 수치, 다음 검사는? (조한의)",
+   "갑상선 초음파",
+   "갑상선 스캔"
+  ],
+  "answer": [
+   "답: 1번",
+   "* 출처 International Journal of Thyroidology",
+   "1) 일단 Hx, PE, TSH 검사해본다",
+   "2) TSH가",
+   "(1) 낮다면 - radionuclide scan -> hyperfunctioning nodule (toxic adenoma 의심)",
+   "-> Hyperthyroidism (Benign)",
+   "(2) (1)에서 nonfunction nodule이거나 TSH 정상/높다면 USG 시행",
+   "3) USG에서 nodule 보이면 소견에 따라 FNA 시행",
+   "(1cm보다 크거나, 물혹/스펀지같은건 2cm 이상)",
+   "(1) Nondiagnostic : FNA 재시행 -> nondiagnostic이면 f/u 또는 수술",
+   "(1~5% 악성)",
+   "(2) Malignant ; pre-op US로 LN 평가 => 수술",
+   "(97~100% 악성)",
+   "(3) suspicious for PTC ; pre-op US로 LN 평가",
+   "(60~75% 악성)",
+   "(4) follicular neoplasm ; molecular testing 필요 -> surgery",
+   "(20~30%) * 암인지 혹인지 구분되지 않을 수 있음",
+   "(5) Atypia or follicular lesion of undetermined significance(AUS/FLUS) ; 15~20%",
+   "=> repeat FNA, molecular test => surgery",
+   "(6) benign(2~4%) => f/u"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0365_1.jpeg"
+  ]
+ },
+ {
+  "no": 366,
+  "section": "갑상샘 결절의 진단적 접근",
+  "tag": "3학년 외과학 본시 15-1-21",
+  "question": [
+   "50세 남자가 목 앞부분 중앙에 도토리만한 종물이 만져지는 증상을 호소하여 내원하였다. 이 환자에서 종물을 확인하기 위해 가장 먼저 시행해야 하는 검사는?",
+   "① Neck CT",
+   "② Neck MRI",
+   "③ Neck Ultrasound",
+   "④ Thyroid function test",
+   "⑤ Neck X-ray AP, lateral view"
+  ],
+  "answer": [
+   "답: 3.",
+   "해설: 사실 되게 애매한데 모든 갑상선 결절 플로우의 처음은 TFT입니다. 하지만 문제에서 “종물을 확인”하기 위해 가장 먼저 시행해야 하는 검사를 물어봤으므로 소노를 답으로 해야 할 것 같습니다. 죄송하지만 이 쪽 문제들은 자기 입맛에 맞게 푸는 것이 최선일 것 같습니다…"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 367,
+  "section": "갑상샘 결절의 진단적 접근",
+  "tag": "3학년 외과학 본시 14-2-12",
+  "question": [
+   "55세 여자가 검진 초음파에서 갑상선에 결절이 발견되었다(그림 1). 이 결절의 정확한 진단을 위해 우선적으로 시행해야 하는 검사는?",
+   "① 갑상선 스캔",
+   "② 갑상선 기능검사",
+   "③ 양전자 단층촬영",
+   "④ 세침 흡인 세포검사",
+   "⑤ 경부 컴퓨터 단층촬영"
+  ],
+  "answer": [
+   "답: 2.",
+   "해설: 첫 번째는 TFT…",
+   "#18 추가해설:"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0367_1.png"
+  ]
+ },
+ {
+  "no": 368,
+  "section": "갑상샘 결절의 진단적 접근",
+  "tag": "3학년 외과학 재시 16-1-10 외과학 21-1-13, 22-01-13 외과학 21-2-31",
+  "question": [
+   "50세 여자가 검진 초음파에서 갑상선 우엽에 1.5 cm 크기의 결절과 우측 측경부에 커져 있는 림프절이 발견되었다. 악성 여부를 확인하기 위해 다음 중 시행해야 하는 적절한 검사는 무엇인가?",
+   "① 갑상선 스캔",
+   "② 갑상선 기능검사",
+   "③ 양전자 단층촬영",
+   "④ 세침 흡인 세포검사",
+   "⑤ 경부 컴퓨터 단층촬영"
+  ],
+  "answer": [
+   "답: 4.",
+   "해설: 악성 여부를 판단하기 위해선 FNA, 즉 세침흡인세포검사를 실시합니다.",
+   "21-1-13/ #17 추가 해설 : [프론테스테리온 안동혁] 44세 남자, 1.5cm 갑상샘 종물, 양성 악성 판별 위해 해야하는 검사 정도로만 바뀌어서 출제",
+   "21-2-31/ #18 추가 해설 : 41세 여자, 우측 갑상선 1.2cm nodule, 악성 여부 알기 위한 적합한 검사 정도로만 바뀌어서 출제"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0368_1.png"
+  ]
+ },
+ {
+  "no": 369,
+  "section": "갑상샘 결절의 진단적 접근",
+  "tag": "4학년 외과학 본시 14-16",
+  "question": [
+   "50세 남자가 screening US에서 악성으로 의심되는 갑상선결절이 발견되었다. 다음 중 이 결절의 악성여부를 판단하는데 가장 중요한 검사는 무엇인가?",
+   "① 131 I scan",
+   "② Thyroid function test",
+   "③ Neck computed tomography",
+   "④ Positron emission tomography",
+   "⑤ Fine needle aspiration cytology"
+  ],
+  "answer": [
+   "답: 5.",
+   "#18 추가해설 : 위와 유사한 문제로 악성여부 확인?  FNA!"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 370,
+  "section": "갑상샘 결절의 진단적 접근",
+  "tag": "4학년 외과학 본시 13-9",
+  "question": [
+   "갑상선 기능이 정상인 갑상선 고형결절에 대하여 악성과 양성을 감별하기 위한 적절한 검사는?",
+   "① 세침 흡인 세포 검사(FNAC)",
+   "② 자기 공명 촬영술(MRI)",
+   "③ 갑상선 스캔(Scan)",
+   "④ 초음파",
+   "⑤ 컴퓨터 단층 촬영술(CT)"
+  ],
+  "answer": [
+   "답: 1."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 371,
+  "section": "갑상샘 결절의 진단적 접근",
+  "tag": "4학년 외과학 본시 17-13",
+  "question": [
+   "50세 남성이 목에 만져지는 종물을 주소로 내원하였다. 이학적 검사에서 갑상선의 크기는 커져 있지 않았고 갑상선 우엽에 약간 단단하고 어느 정도 경계가 구분되는 약 2cm크기의 종물이 만져졌고, 압통은 없었다. 다음 중 이 환자에게 가장 적절한 검사 방법은 어떤 것인 것?",
+   "① 경부 초음파",
+   "② 경부 컴퓨터단층촬영",
+   "③ 경부 자기공명영상",
+   "④ 방사성 요오드 스캔",
+   "⑤ 양전자 단층촬영"
+  ],
+  "answer": [
+   "답: 1.",
+   "#18 추가해설: 15-1-21 유사 문제로 역시 문제에서 “종물을 확인”하기 위해 가장 먼저 시행해야 하는 검사를 물어봤으므로 소노(TFT도 보기에 없네요)"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 372,
+  "section": "갑상샘 결절의 진단적 접근",
+  "tag": "3학년 외과학 본시 17-2-14",
+  "question": [
+   "50세 남성이 건강검진 중 갑상선 우엽에 약 1cm 크기의 결절이 우연히 발견되었다. 검사 소견은 사진 1과 같다. 이 결절에 대한 처치로 가장 올바른 것을 고르시오.",
+   "① 증상이 없으므로 6개월 후 초음파검사를 시행하여 경과를관찰한다.",
+   "② 세침흡입세포검사를 시행한다.",
+   "③ 고주파열을 이용하여 결절을 치료한다.",
+   "④ 갑상선절제술을 시행한다.",
+   "⑤ 경부컴퓨터단층촬영 검사를 시행한다."
+  ],
+  "answer": [
+   "답: 2.",
+   "해설: 소견을 모르겠습니다만, 1cm면 FNA합니다.",
+   "#17 추가해설: K-Tirad에서 category 4 (Intermediate suspicion) , category 5 (High suspicion) 경우에만 1cm 이상일 떄 FNA를 시행합니다. (category 5에 경우 0.5cm 만 넘어도 FNA를 시행하기도 합니다.) 검사소견이 안 주어져 있지만 악성을 시사하는 소견인 microcalcification, speculated or lobulated margin, taller than wide 소견이 보일 것으로 예상됩니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 373,
+  "section": "갑상샘 결절의 진단적 접근",
+  "tag": "3학년 외과학 본시 18-1-22",
+  "question": [
+   "51세 여자가 건강검진으로 시행한 경부초음파 검사에서 사진5와 같은 소견이 보였다(갑상선 우엽 1.2cm 결절, 사진 복원 안됨). 다음의 보기 중 이 여성에게 우선적으로 시행해야 할 검사는 무엇인지 고르시오.",
+   "갑상선기능검사",
+   "세침흡입세포검사",
+   "경부 컴퓨터 단층촬영",
+   "경부 자기공명영상촬영",
+   "방사성동위원소스캔검사"
+  ],
+  "answer": [
+   "답: 2.",
+   "P/E 상에서 thyroid nodule 이 발견될 경우 진단적 algorithm",
+   "KMLE",
+   "위의 경우는 초음파에서 악성 (사진 복원 자료에 유사 사진이 없어 복원하지 않았다고 적혀있으나, Cyst 내에 single hypoechogenic solid mass가 존재하는 양상으로 FNA 시행해야 하는 문항 추정이라고 적혀 있음) 이 의심되기 때문에 FNA 를 시행하여야 한다."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0373_1.png"
+  ]
+ },
+ {
+  "no": 374,
+  "section": "갑상샘 결절의 진단적 접근",
+  "tag": "3학년 외과학 본시 17-2-15, 4학년 외과학 본시 18-21",
+  "question": [
+   "다음은 고형 갑상선 결절이 있을 경우 이에 대한 일반적인 진단 및 치료 과정이다. 틀린 것은?",
+   "① 먼저 TFT를 검사하여 분석해본다.",
+   "② l131 scan에서 hot nodule일 경우 갑상선 호르몬을 과분비하는 nodule일 가능성이 높다.",
+   "③ 초음파에서 cystic nodule일 경우 fine needle aspiration(FNA) cytology를 시행할 수 있다.",
+   "④ TFT가 정상일 경우 l131 scan 또는 초음파를 시행한다.",
+   "⑤ Solid nodule일 경우 FNA를 시행하여 malignancy 여부를 판단한다."
+  ],
+  "answer": [
+   "답: 4.",
+   "해설: 처음에는 TFT를 해야 하며 이때 TSH가 감소했다면 RIAU와 scan을 시행하고 scan에서 hot nodule이라면 thyroxine을 과분비하는, toxic adenoma 같은 것을 의심합니다. RIAU는 I-131로 검사하고 scan에는 I-131, 123, Tc99m이 사용될 수 있습니다. Pure cystic nodule일 때는 cytology가 필요없지만, cyst가 mass effect를 형성할 경우 증상을 줄이기 위해 needle aspiration은 어차피 필요하고, 때때로 PTC가 cyst로 나타나 cystic fluid cytology에서 진단되기도 합니다. 따라서 cyst여도 solid portion이 관찰된다면 cytology를 시행할 수 있습니다. TFT가 정상일 때는 초음파만 시행합니다. 정상 TFT에 scan을 해서 얻을 것이 없죠. 초음파만 합니다. 초음파에서 Solid nodule로 확인됐다면 FNA가 악성 여부를 판단하는 데 도움이 됩니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 375,
+  "section": "갑상샘 결절의 진단적 접근",
+  "tag": "4학년 외과학 본시 15-R-5",
+  "question": [
+   "갑상선 종물을 주소로 내원한 환자에서 종물의 양성/악성 여부를 확인하기 위해 시행할 수 있는 가장 유용한 검사 방법을 고르시오. (2가지)",
+   "1. Neck CT",
+   "2. Neck MRI",
+   "3. PET-CT",
+   "4. Neck Ultrasound",
+   "5. TSH",
+   "6. Free T4",
+   "7. Calcitonin",
+   "8. Thyroglobulin",
+   "9. Microsomal antibody",
+   "10. Iodine scan",
+   "11. Fine needle aspiration"
+  ],
+  "answer": [
+   "답: 4, 11"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 376,
+  "section": "갑상샘 결절의 진단적 접근",
+  "tag": "3학년 외과학 본시 23-02-48",
+  "question": [
+   "57세 여자환자, 5cm 갑상선 결절로 우측 갑상선 절제술을 시행하였다. 최종 병리검사 결과 5mm의 갑상선 유두암으로 진단되었으며, 림프절 전이 등 없었다. 치료는?",
+   "① 추가 치료 없이 경과관찰",
+   "② 호르몬 투여하며 경과관찰",
+   "③ 잔존 갑상선 절제술 시행",
+   "④ 외부 방사선 치료",
+   "⑤ 방사선 동위원소 치료"
+  ],
+  "answer": [
+   "답: 1",
+   "해설",
+   "5mm 크기로 microcarcinoma(<1cm)에 해당하고 림프절 전이나 원격전이가 없었으므로 저위험군에 속합니다. 이런 경우 우측 갑상선 절제술 수술 후에는 추가 치료가 불필요하며 경과관찰 하면 됩니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 377,
+  "section": "갑상샘 암",
+  "tag": "3학년 외과학 본시 26-01-??",
+  "question": [
+   "Q. 55세 남자가 좌측 갑상선의 종물과 경정맥 주변 림프절 비대로 내원함. FNA 검사 결과에서 nodule은 papillary carcinoma, 림프절은 reactive hyperplasia 소견이 보였다. 다음 중 이 환자에게 적절한 수술 방법을 고르시오.",
+   "1. 갑상선 좌엽 절제술",
+   "2. 갑상선 좌엽 절제술 + 중심 경부 림프절 청소술",
+   "3. 갑상선 좌엽 절제술 + 예방적 좌측 경부 림프절 청소술",
+   "4. 갑상선 전절제술 + 예방적 좌측 경부 림프절 청소술",
+   "5. 갑상선 전절제술 + 전체 림프절 청소술"
+  ],
+  "answer": [
+   "답: 2번",
+   "【동일】 3학년 외과학 본시 22-01-14, 23-01-14",
+   "답: 2 ?",
+   "해설: 기존 야마와 다르게 선지에 ‘예방적’ 이라는 단어가 생겼습니다.",
+   "#18",
+   "이런 문제를… 왜 내는 걸까요…? Clinically negative할 때 예방적 central node dissection은 논란이 많습니다. 실제로 패쏘를 해보면 60%에서 메타가 있다, 절제해놓으면 방사성 요오드 용량을 줄여서 치료할 수 있다 등등의 장점이 있지만 실제 재발률이나 사망률에 차이가 없다는 반대입장도 있습니다. 어느 교과서나 논문에도 clinically negative한 prophylactic CLND에 대해서는 저 소리뿐입니다. 또, ipsilateral과 bilateral에 대해서도 정해진 것이 없습니다…",
+   "기존 야마에선 papillary carcinoma가 1cm로, 암의 경우 좌엽 절제술을 시행하는 것이 답이였습니다. Lymph Node에 대해서는 그냥 공식 답 따라 그냥 그러려니 할 수 밖에 없다고 합니다.",
+   "KMLE 외과 각론 p.65에 Differentiated thyroid carcinoma, >1cm에서 total thyroidectomy를 시행해야 하는 경우에 45세 이상이라고 나와 있기 때문에 공식답이 틀리게되서…… KMLE기준에 맞춰 문제를 풀 수가 없어, 문제의 기준에 부합하는 2016 대한갑상선학회 갑상선결절 및 암 진료 권고안 개정안을 가져왔습니다. p.73~75",
+   "원발암 수술 방법의 선택",
+   "- 갑상선암의 크게 상관없이 육안적 갑상선 외 침윤, 또는 임상적으로 경부 림프절전이나 원격전이가 분명한 경우, 또는 크기가 4cm를 초과하는 갑상선암에서는 특별한 금기가 없는 한 처음 수술 시 total thyroidectomy를 시행한다.",
+   "- 갑상선암의 크기가 1cm 초과 4cm 미만이면서 갑상선 외 침윤이 없고, 임상적으로 경부 림프절전이의 증거가 없는 경우에는 처음 수술로 hemithyroidectomy을 적용할 수도 있다. 그러나 수술 후 방사성요오드 치료 계획, 추적 검사의 효율, 환자의 선호도 등을 고려하여 total thyroidectomy를 선택할 수도 있다",
+   "- 갑상선암의 크기가 1cm미만이고 갑상선 외 침윤이 없으며, 임상적으로 경부 림프절전이의 증거가 없는 경우 반대쪽 엽을 절제해야 하는 분명한 이유가 없다면 처음 수술로 갑상선 엽절제술을 적극 권고한다. 두경부 방사선 조사의 과거력이 없고 가족성 갑상선암이 아니면서 경부 림프절전이가 없는 갑상선 내에 국한된 단일 병소의 작은 갑상선암의 경우 일반적으로 초기 수술은 hemithyroidectomy로 충분하다.",
+   "lymph node dissection의 선택",
+   "- 임상적으로 중앙경부 림프절전이가 확인된 경우에는 치료적 중앙경부 림프절절제술을 시행한다",
+   "- 임상적으로 중앙경부 림프절전이가 없는 papillary thyroid cancer 환자에서도, 진행된 원발암 또는 임상적으로 확인된 측경부 림프절전이가 있는 경우 또는 향후의 치료 전략 수립에 필요한 추가적인 정보를 얻기 원하는 경우에는 예방적 중앙경부 림프절절제술을 고려한다",
+   "- 대부분의 follicular thyroid cancer의 경우에는 예방적 중앙경부 림프절절제술이 불필요하다",
+   "- 측경부 림프절전이가 조직검사로 확인된 경우에는 치료적 측경부 림프절절제술을 시행한다.",
+   "→ ‘중앙경부 림프절전이가 없는 papillary thyroid cancer이기 때문에 예방적 중앙경부 림프절절제술을 할 수 있다’가 포인트 인것 같습니다.",
+   "추가적으로, 좌측 경부 림프절 청소술은 측경부 림프절전이가 있어야 가능하기 때문에 배제가능하고, 전체 림프절 청소술은 Papillary, Follicular 같은 Differentiated thyroid cancer에서 하지 않는 방법입니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 378,
+  "section": "갑상샘 암",
+  "tag": "3학년 외과학 본시 25-01-?",
+  "question": [
+   "Q. 2년 전 갑상샘 유두암 2cm로 좌엽 절제 후 시간이 흐른 뒤 좌측 경부에 유두암 림프절 전이 소견 있음. 이에 따른 처치는?",
+   "1. 갑상선전절제술 및 림프절절제",
+   "2. 좌측 림프절절제"
+  ],
+  "answer": [
+   "답: 갑상선전절제술 및 림프절절제",
+   "[해설자: 20 조은정]",
+   "정답: 1. 갑상선전절제술 및 림프절절제",
+   "과거 편측엽 절제술만 시행했던 환자에서 경부 림프절 전이가 발생하면,",
+   "갑상선 전절제술과 림프절 절제가 표준 치료입니다. 단순 림프절 절제만 시행하면 재발률이 높기 때문입니다. 전절제 후에는 필요 시 I-131 방사성 요오드 치료도 가능합니다.",
+   "Completion thyroidectomy should be considered in patients who initially underwent lobectomy but now require radioactive iodine therapy or have contralateral disease",
+   "(여기서 말하는 방사성 요오드 치료가 필요한 상황에는 림프절 재발, 고위험 병리 소견 등이 포함된다고 보면 됩니다.)",
+   "Therapeutic lateral neck dissection (levels II–V) should be performed for biopsy-proven metastatic disease in the lateral neck. – Sabinston"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 379,
+  "section": "갑상샘 암",
+  "tag": "4학년 외과학 본시 16-13, 18-22, 3학년 외과학 본시 15-2-21, 17-2-13, 18-1-21, 19-1-21, 19-2-21",
+  "question": [
+   "다음 중 갑상선 결절이 있는 환자에서 악성일 가능성이 낮은 경우는?",
+   "① 최근 목소리에 변화가 있다.",
+   "② 측경부 림프절이 커져 있다.",
+   "③ 내과적 호르몬 치료를 해도 반응이 없는 경우",
+   "④ 초음파검사에서 모양이 매우 불규칙한 경우",
+   "⑤ 남성일 경우"
+  ],
+  "answer": [
+   "답: 3.",
+   "해설: History of head and neck irradiation before the age of 18, Exposure to ionizing radiation from fallout in childhood or adolescence",
+   "Age <20 or >65 years",
+   "Rapidly enlarging neck mass",
+   "Male gender",
+   "Family history of papillary thyroid cancer in 2 or more first degree relatives, MEN 2, or other genetic syndromes associated with thyroid malignancy (e.g., Cowden’s syndrome, familial polyposis, Carney complex,",
+   "PTEN [phosphatase and tensin homolog] hamartoma tumor)",
+   "Vocal cord paralysis, hoarse voice",
+   "Nodule fixed to adjacent structures",
+   "Lateral cervical lymphadenopathy    - Harrison 20th p.2714"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 380,
+  "section": "갑상샘 암",
+  "tag": "3학년 외과학 본시 14-1-16",
+  "question": [
+   "다음 중 갑상선 결절에서 악성으로 의심되는 소견은 무엇인가?",
+   "① Size > 1cm",
+   "② Firm nodule",
+   "③ Young women",
+   "④ Multiple nodules",
+   "⑤ Diffuse nodularity"
+  ],
+  "answer": [
+   "답: 2."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 381,
+  "section": "갑상샘 암",
+  "tag": "4학년 외과학 본시 21-06",
+  "question": [
+   "53세 여성이 우측 갑상선에 종괴를 주소로 내원하였다. 초음파에서 크기는 1.4cm였으며 미세석회화가 동반된 고형 종괴가 관찰되었고 FNA 상 핵 내 inclusion이 있었다. 조직학적 유형으로 적절한 것은?",
+   "① Follicular thyroid carcinoma",
+   "② Papillary thyroid carcinoma",
+   "③ Medullary thyroid carcinoma",
+   "④ Undifferentiated thyroid carcinoma",
+   "⑤ Lymphoma"
+  ],
+  "answer": [
+   "답: 2.",
+   "해설 #17 [광전 조찬영] Papillary thyroid carcinoma FNA: 세포와 핵은 크고 세포질은 ground glass appearance를 보임. Nucleoli는 두드러져 보이고 핵은 intranuclear cytoplasmic inclusions (Orphan Annie eyes)로 인하여 clefts, grooves, holes를 가지고 있음. 대략 절반에서 calcified psammoma body(scarred remnants of tumor papillae that presumably infarcted)가 보임."
+  ],
+  "images_q": [
+   "img/su/p0381_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 382,
+  "section": "갑상샘 암",
+  "tag": "4학년 외과학 본시 16-15",
+  "question": [
+   "58세 남자가 검진초음파에서 thyroid left lobe 2cm 크기의 mass가 발견되어 fine needle aspiration cytology(FNA) 검사를 시행하였고 papillary thyroid carcinoma 소견이 보였다. 그 외에 right lobe에도 약 1cm 크기의 indeterminate nodule이 있었고, central neck과 left lateral neck (level IV)에 indeterminate lymph node가 있었다. left level IV lymph node에 대해 FNA 검사를 시행하였고 cancer cell은 없었다. 다음 중 이 환자에서 적절한 치료 방법을 고르시오.",
+   "① Left hemithyroidectomy",
+   "② Left hemithyroidectomy with ipsilateral central neck node dissection",
+   "③ Total thyroidectomy",
+   "④ Total thyroidectomy with central neck node dissection",
+   "⑤ Total thyroidectomy with left modified radical neck dissection"
+  ],
+  "answer": [
+   "답: 4. (공식 답)",
+   "해설: Total thyroidectomy가 hemi보다 RAI therapy에 반응이 좋습니다. 따라서 1cm 이상의 분화 갑상샘암(PTC, FTC)에서 RAI 치료가 예정돼있다면 total을 시행합니다. RAI는 tumor가 4cm 이상일 때, extrathyroidal extension이 있을 때, regional or distant meta가 있을 때 시행합니다. 추가적으로 환자와 의사의 기호에 따르지만 45세 이상, 반대측 결절, 방사선 조사력, 가족력이 있을 경우 total을 고려할 수 있습니다. 반면, 1cm 미만에 extrathyroidal extension이 없고 node가 없다면 hemi 단독으로 충분합니다. 이때 RAI는 하지 않아야 합니다(should not).",
+   "Node에 대해서는 central은 수술 중에 쉽게 파악할 수 있으므로 예방적으로는(커져 있는 림프절이 없다면) 절제하지 않고 수술 중에 커져 있는 node가 발견된다면 치료적으로 시행합니다. Lateral node는 수술 중 확인할 수 없으므로(절개창의 시야상 이곳을 확인할 수 없습니다) 수술 전 검사에서 발견되지 않으면 절제하지 않습니다. 발견되면 MRND 혹은 functional neck dissection입니다. (이비인후과 내용인데 MRND는 type 1, 2, 3가 있고 3가 FND입니다.)",
+   "환자를 보면 58세 남자 환자가 left lobe에 2cm 크기의 PTC와 right lobe에도 indeterminate nodule이 있고 central neck과 lateral neck node가 있지만 lateral에서는 negative, central은 검사하지 못했습니다. 기관 주위라서 못 했나 보네요. 이럴 때는 total(>45yrs, contralateral nodule, suspicious of regional meta)과 central을 시행해야겠죠. - Sabiston",
+   "#17 추가해설: total thyroidectomy가 TG, I scan 으로 재발여부 추적 관찰에 유리하기 때문에 아직 논란이 존재하지만 (야마 기준으로) 1cm 이하에서는 hemi-thyroidectomy, 1cm초과에사는 total thyroidectomy로 생각하시면 됩니다.",
+   "LND에 경우 carotid sheath를 기준으로 중앙에 있으면 중앙목림프절제(central neck dissection)을 바깥에 있으면 변형근치목절제술(Modified radical neck dissection)을 시행합니다.",
+   "Jugular v., ICA 라인부터 (Level 2, 3, 4, 5) 가 바깥쪽 나머지가 안쪽입니다."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0382_1.png"
+  ]
+ },
+ {
+  "no": 383,
+  "section": "갑상샘 암",
+  "tag": "3학년 외과학 21-1-14 4학년 외과학 본시 17-14",
+  "question": [
+   "55세 남자가 검진으로 시행한 경부초음파에서 우연히 thyroid left lobe nodule이 발견되어 내원하였다. 초음파 검사에서 nodule의 크기는 1cm이었고, left lateral neck 구역 (level 3)에 indeterminate lymph node(LN)이 보여, thyroid nodule 과 left level 3 LN에 대해 fine needle aspiration cytology를 시행하였다. 검사 결과에서 nodule은 papillary carcinoma, LN은 no malignant cell 소견이 보였다. 다음 중 이 환자에게 적절한 수술 방법을 고르시오.",
+   "① Left hemithyroidectomy",
+   "② Left hemithyroidectomy with ipsilateral central LN dissection",
+   "③ Left hemithyroidectomy with ipsilateral lateral neck LN dissection",
+   "④ Total thyroidectomy with central LN dissection",
+   "⑤ Total thyroidectomy with left lateral neck LN dissection"
+  ],
+  "answer": [
+   "답: 2. (공식 답)",
+   "해설: 이런 문제를… 왜 내는 걸까요…? Clinically negative할 때 예방적 central node dissection은 논란이 많습니다. 실제로 패쏘를 해보면 60%에서 메타가 있다, 절제해놓으면 방사성 요오드 용량을 줄여서 치료할 수 있다 등등의 장점이 있지만 실제 재발률이나 사망률에 차이가 없다는 반대입장도 있습니다. 어느 교과서나 논문에도 clinically negative한 prophylactic CLND에 대해서는 저 소리뿐입니다. 또, ipsilateral과 bilateral에 대해서도 정해진 것이 없습니다… 일단 1cm이고 lateral LN은 negative 나왔네요. Hemi로 충분하겠습니다. Node에 대해서는 드릴 말씀이 없습니다… 공식 답이 2번이니 그냥 그러려니 하는 수밖에는…"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 384,
+  "section": "갑상샘 암",
+  "tag": "3학년 외과학 본시 22-01-14, 23-01-14",
+  "question": [
+   "55세 남자가 좌측 갑상선의 종물과 경정맥 주변 림프절 비대로 내원함. FNA 검사 결과에서 nodule은 papillary carcinoma, 림프절은 reactive hyperplasia 소견이 보였다. 다음 중 이 환자에게 적절한 수술 방법을 고르시오.",
+   "갑상선 좌엽 절제술",
+   "갑상선 좌엽 절제술 + 중심 경부 림프절 청소술",
+   "갑상선 좌엽 절제술 + 예방적 좌측 경부 림프절 청소술",
+   "갑상선 전절제술 + 예방적 좌측 경부 림프절 청소술",
+   "갑상선 전절제술 + 전체 림프절 청소술"
+  ],
+  "answer": [
+   "답: 2 ?",
+   "해설: 기존 야마와 다르게 선지에 ‘예방적’ 이라는 단어가 생겼습니다.",
+   "#18",
+   "이런 문제를… 왜 내는 걸까요…? Clinically negative할 때 예방적 central node dissection은 논란이 많습니다. 실제로 패쏘를 해보면 60%에서 메타가 있다, 절제해놓으면 방사성 요오드 용량을 줄여서 치료할 수 있다 등등의 장점이 있지만 실제 재발률이나 사망률에 차이가 없다는 반대입장도 있습니다. 어느 교과서나 논문에도 clinically negative한 prophylactic CLND에 대해서는 저 소리뿐입니다. 또, ipsilateral과 bilateral에 대해서도 정해진 것이 없습니다…",
+   "기존 야마에선 papillary carcinoma가 1cm로, 암의 경우 좌엽 절제술을 시행하는 것이 답이였습니다. Lymph Node에 대해서는 그냥 공식 답 따라 그냥 그러려니 할 수 밖에 없다고 합니다.",
+   "KMLE 외과 각론 p.65에 Differentiated thyroid carcinoma, >1cm에서 total thyroidectomy를 시행해야 하는 경우에 45세 이상이라고 나와 있기 때문에 공식답이 틀리게되서…… KMLE기준에 맞춰 문제를 풀 수가 없어, 문제의 기준에 부합하는 2016 대한갑상선학회",
+   "갑상선결절 및 암 진료 권고안 개정안을 가져왔습니다. p.73~75",
+   "원발암 수술 방법의 선택",
+   "- 갑상선암의 크게 상관없이 육안적 갑상선 외 침윤, 또는 임상적으로 경부 림프절전이나 원격전이가 분명한 경우, 또는 크기가 4cm를 초과하는 갑상선암에서는 특별한 금기가 없는 한 처음 수술 시 total thyroidectomy를 시행한다.",
+   "- 갑상선암의 크기가 1cm 초과 4cm 미만이면서 갑상선 외 침윤이 없고, 임상적으로 경부 림프절전이의 증거가 없는 경우에는 처음 수술로 hemithyroidectomy을 적용할 수도 있다. 그러나 수술 후 방사성요오드 치료 계획, 추적 검사의 효율, 환자의 선호도 등을 고려하여 total thyroidectomy를 선택할 수도 있다",
+   "- 갑상선암의 크기가 1cm미만이고 갑상선 외 침윤이 없으며, 임상적으로 경부 림프절전이의 증거가 없는 경우 반대쪽 엽을 절제해야 하는 분명한 이유가 없다면 처음 수술로 갑상선 엽절제술을 적극 권고한다. 두경부 방사선 조사의 과거력이 없고 가족성 갑상선암이 아니면서 경부 림프절전이가 없는 갑상선 내에 국한된 단일 병소의 작은 갑상선암의 경우 일반적으로 초기 수술은 hemithyroidectomy로 충분하다.",
+   "lymph node dissection의 선택",
+   "- 임상적으로 중앙경부 림프절전이가 확인된 경우에는 치료적 중앙경부 림프절절제술을 시행한다",
+   "- 임상적으로 중앙경부 림프절전이가 없는 papillary thyroid cancer 환자에서도, 진행된 원발암 또는 임상적으로 확인된 측경부 림프절전이가 있는 경우 또는 향후의 치료 전략 수립에 필요한 추가적인 정보를 얻기 원하는 경우에는 예방적 중앙경부 림프절절제술을 고려한다",
+   "- 대부분의 follicular thyroid cancer의 경우에는 예방적 중앙경부 림프절절제술이 불필요하다",
+   "- 측경부 림프절전이가 조직검사로 확인된 경우에는 치료적 측경부 림프절절제술을 시행한다.",
+   "→ ‘중앙경부 림프절전이가 없는 papillary thyroid cancer이기 때문에 예방적 중앙경부 림프절절제술을 할 수 있다’가 포인트 인것 같습니다.",
+   "추가적으로, 좌측 경부 림프절 청소술은 측경부 림프절전이가 있어야 가능하기 때문에 배제가능하고, 전체 림프절 청소술은 Papillary, Follicular 같은 Differentiated thyroid cancer에서 하지 않는 방법입니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 385,
+  "section": "갑상샘 암",
+  "tag": "3학년 외과학 본시 15-1-23",
+  "question": [
+   "42세 여자가 검진 초음파에서 갑상선 좌엽에 0.5cm 크기의 결절이 발견되어 미세침흡입세포검사를 받았다. 세포병리 결과에서 갑상선의 종괴는 유두암으로 확인되었고 초음파에서 경부 림프절에 전이가 의심되는 소견은 보이지 않았다. 이 환자에게 가장 적절한 치료 방법은?",
+   "① 갑상선 좌엽 절제술",
+   "② 갑상선 전절제술과 중앙부 림프절곽청술",
+   "③ 갑상선 좌엽절제술 후 방사성동위원소 치료",
+   "④ 갑상선 좌엽절제술과 동측의 중앙부 림프절곽청술",
+   "⑤ 갑상선 전절제술과 변형 경부림프절곽청술"
+  ],
+  "answer": [
+   "답: 1.",
+   "#18 추가해설: 1cm 이하, 림프절 전이 의심 소견 없는 유두암으로 hemithyroidectomy만으로 치료 가능합니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 386,
+  "section": "갑상샘 암",
+  "tag": "3학년 외과학 본시 15-2-22, 4학년 외과학 본시 18-23",
+  "question": [
+   "50세 여자가 경부의 만져지는 종물을 주소로 내원하였고 갑상선 좌엽에 3cm 크기의 결절과 동측의 경정맥에 커져 있는 림프절이 발견되어 세침흡입세포검사를 받았다. 세포검사 결과에서 갑상선 결절과 림프절 모두 갑상선유두암 소견이 보였다. 다음 중 이 환자에서 적절한 수술 방법은 무엇인가?",
+   "① 갑상선 전절제술 및 중앙 경부림프절곽청술",
+   "② 갑상선 전절제술 및 좌측 변형경부림프절곽청술",
+   "③ 갑상선 전절제술 및 우측 변형경부림프절곽청술",
+   "④ 갑상선 좌엽절제술 및 동측 변형경부림프절곽청술",
+   "⑤ 갑상선 좌엽절제술 및 좌측 변형경부림프절곽청술"
+  ],
+  "answer": [
+   "답: 2.",
+   "해설: 경정맥은 lateral node입니다. Central(level IV)의 외측 범위는 양측 carotid sheath의 medial border입니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 387,
+  "section": "갑상샘 암",
+  "tag": "4학년 외과학 본시 19-13, 22-13, 23-13, 25-13",
+  "question": [
+   "55세 남자가 경부의 만져지는 종물을 주소로 내원하 였다. 경부초음파에서 갑상선 좌엽에 3 cm 크기의 결절 과 동측의 경정맥 주위에 커져 있는 림프절이 발견되어 세침흡입세포검사를 받았다. 세포검사 결과에서 갑상선 결절과 림프절 모두 갑상선유두암 소견이 보였다. 다움중 이 환자에서 적절한 수술 방법은 무엇인가? (조한별)",
+   "① 갑상선 전절제술 및 중앙경부림프정곽청술",
+   "② 갑상선 전절제술 및 좌측 변형경부림프절곽청술",
+   "③ 갑상선 전절제술 및 양측 변형경부림프절곽청술",
+   "④ 갑상선 좌엽절제술 및 동측 중앙경부림프절곽청술",
+   "⑤ 갑상선 좌엽절제술 및 좌측 변형경부림프절 곽청술"
+  ],
+  "answer": [
+   "답: 2.",
+   "해설 : 갑상샘 암 (유두암, 소포암)의 수술방법",
+   "1) 갑상선 절제술",
+   "<1cm (microcarcinoma): 림프절 침범, extrathyroidal extension, 경부 방사선 조사력 없는 경우 경과관찰",
+   "1~4cm: 아래 해당사항 없는 경우 lobectomy (hemithyroidectomy)",
+   "> 1cm에서 total thyroidectomy를 시행해야 하는 경우",
+   "- Age가 45세 이상인 경우 : case 환자는 여기에 해당하므로 전절제술 필요 !",
+   "- 반대쪽 결절",
+   "- 방사선 조사력이나 가족력이 있는 경우",
+   "- 의사나 환자가 선호하는 경우",
+   "> 4cm : Total thyroidectomy",
+   "2) LN dissection (Central and lateral)",
+   "갑상선유두암 환자에서는 신체검진과 초음파를 통해 검진 후 dissection 여부 결정",
+   "Prophylactic LN dissection에 대해서는 통일된 의견이 없음",
+   "림프절 절제는 중앙에 있으면 중앙목림프절제, 바깥(carotid sheath의 바깥)에 있으면 변형근치목절제술을 함.",
+   "case에서는 좌측 경정맥에 커져있는 림프절이 발견되었고, 경정맥 림프절은 lateral node이므로 변형근치목절제술(변형경부림프절곽청술) !",
+   "출처: KMLE 외과각론",
+   "#20 정답: 2",
+   "갑상선 좌엽에 3cm 크기의 결절과, 동측의 경정맥 주위 림프절에서 모두 갑상선 유두암 소견이 보입니다. 반절제술과 전절제술의 차이는 재발 가능성과 삶의 질입니다. 전절제술은 재발 가능성을 크게 낮추나, 삶의 질을 하락시킵니다 (평생 약 복용) 반절제술은 재발 가능성은 존재하나, 전절제술에 비해 삶의 질이 좋습니다. 하여 사이즈가 작은 경우, 사이즈가 크더라도 침범이 없는 경우에 반절제술을 고려합니다. 해당 환자의 경우에는 동측 림프절까지 침범하였으니 갑상선 전절제술이 더 적절해 보입니다. 림프절 곽청술은 침범한 곳에만 진행하고, 이후 방사선요오드 치료를 진행하여 재발을 방지합니다.",
+   "Papillary thyroid cancer, Follicular thyroid cancer",
+   "- <1cm: 림프절 침범, extrathyroidal extension, 경부 방사선 조사력 없는 경우 경과관찰",
+   "- >1cm에서 total thyroidectomy 시행해야 하는 경우: 4cm 이상, extrathyroidal extension이 있는 경우, 전이가 있는 경우 RAI를 시행하기 위해, 의사나 환자가 선호하는 경우, 45세 이상, 반대쪽 결절, 방사선 조사력, 가족력 있는 경우 3",
+   "- 1-4cm: 2에 해당사항 없을 때 Lobectomy",
+   "1cm 이상이며 림프절 전이가 있으므로 Total thyroidectomy 해야한다. 좌측 경정맥 주위에(Lateral neck node) 림프절 전이가 있으므로 CND로는 절제 못하고 좌측 MRND 해주어야한다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 388,
+  "section": "갑상샘 암",
+  "tag": "3학년 외과학 본시 19-1-22",
+  "question": [
+   "52세 여자가 갑상선 유두암으로 진단되어 수술을 받기 위해 내원하였다. 좌측 갑상선에 약 9mm 크기의 악성 결절이 관찰되었고, 초음파에서 피막침범 및 임파선 전이 소견은 안 보였다. 이 환자에게 적당할 것 같은 수술법은?",
+   "① Total thyroidectomy + Prophylactic left neck lymph node dissection",
+   "② Total thyroidectomy",
+   "③ Left subtotal thyroidectomy",
+   "④ Left near-total thyroidectomy",
+   "⑤ Left hemithyroidectomy"
+  ],
+  "answer": [
+   "답: 5."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 389,
+  "section": "갑상샘 암",
+  "tag": "4학년 외과학 본시 15-13, 3학년 외과학 재시 16-1-11",
+  "question": [
+   "48세 여자가 경부의 만져지는 종물을 주소로 내원하였고 갑상선 우엽에 2cm 크기의 결절과 동측의 경정맥에 커져있는 림프절이 발견되어 세침흡입세포검사를 받았다. 세포검사 결과에서 갑상선 결절과 림프절 모두 갑상선유두암 소견이 보였다. 다음 중 이 환자에서 적절한 수술 방법은 무엇인가?",
+   "① 갑상선 전절제술 및 중앙 경부림프절곽청술",
+   "② 갑상선 전절제술 및 양측 변형경부림프절곽청술",
+   "③ 갑상선 전절제술 및 우측 변형경부림프절곽청술",
+   "④ 갑상선 우엽절제술 및 동측 변형경부림프절곽청술",
+   "⑤ 갑상선 우엽절제술 및 우측 변형경부림프절곽청술"
+  ],
+  "answer": [
+   "답: 3."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 390,
+  "section": "갑상샘 암",
+  "tag": "3학년 외과학 본시 19-2-22",
+  "question": [
+   "48세 남자가 경부의 만져지는 종물을 주소로 내원하였다. 경부초음파에서 갑상선 좌엽에 2cm 크기의 결절과 동측의 경정맥 주위에 커져 있는 림프절이 발견되어 세침흡입세포검사를 받았다. 세포검사 결과에서 갑상선 결절과 림프절 모두 갑상선유두암 소견이 보였다. 다음 중 이 환자에서 적절한 수술 방법은 무엇인가?",
+   "① 갑상선 전절제술 및 중앙 경부림프절곽청술",
+   "② 갑상선 전절제술 및 좌측 변형경부림프절곽청술",
+   "③ 갑상선 전절제술 및 양측 변형경부림프절곽청술",
+   "④ 갑상선 좌엽절제술 및 동측 중앙경부림프절곽청술",
+   "⑤ 갑상선 좌엽절제술 및 좌측 변형경부림프절곽청술"
+  ],
+  "answer": [
+   "답: 2."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 391,
+  "section": "갑상샘 암",
+  "tag": "3학년 외과학 본시 13-1-33",
+  "question": [
+   "Papillary thyroid cancer에서 갑상선 반구절제술을 선호하는 이유는?",
+   "가. 저위험군 환자에서는 반구절제술만으로도 충분하다.",
+   "나. 전절제술에 비해 합병증 발생은 비슷하지만 호르몬을 복용하는 불편함을 줄일 수 있다.",
+   "다. 수술 후 방사선 옥소 치료가 필요할 때 효과를 증대시키기 위함이다.",
+   "라. 향후 추적관찰에 용이하다.",
+   "① 가, 나, 다 ② 가, 다 ③ 나, 라 ④ 라 ⑤ 가, 나, 다, 라"
+  ],
+  "answer": [
+   "답: 공식 답은 2. But… 가.",
+   "해설: 저위험군에서 재발률에 차이가 없고 합병증 발생이 적기 때문에 시행하는 것입니다. 이전 가이드라인에서는 1cm만 넘으면 무조건 갑상선전절제술을 하라고 했는데 이는 전절제술이 방사성 요오드 치료를 가능케 하고, 추적 중 재발 또는 잔존암의 발견을 용이하게 한다는 점과 그 당시로는 재발률과 사망률을 줄였다는 보고 때문이었습니다. 이후 연구에서 치료 성적에 차이가 없음이 증명돼 현재 패러다임으로 변화했습니다. – Sabiston"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 392,
+  "section": "갑상샘 암",
+  "tag": "4학년 외과학 본시 15-R-6",
+  "question": [
+   "갑상선유두암으로 갑상선 전절제술 및 중앙 경부림프절곽청술을 받은 환자에서 향후 암의 재발이나 전이 여부를 확인하기 위한 검사 중 일차적으로 가장 유용하게 시행할 수 있는 항목을 고르시오. (2가지)",
+   "1. Neck CT",
+   "2. Neck MRI",
+   "3. PET-CT",
+   "4. Neck Ultrasound",
+   "5. TSH",
+   "6. Free T4",
+   "7. Calcitonin",
+   "8. Thyroglobulin",
+   "9. Microsomal antibody",
+   "10. Iodine scan",
+   "11. Fine needle aspiration"
+  ],
+  "answer": [
+   "답: 4, 8. → 8,10",
+   "해설: 추적검사는 Tg, USG로 합니다. Medullary carcinoma는 calcitonin과 USG로 합니다.",
+   "# 17 kmle : 갑상선 전절제술 이후 추적검사는 serum TG와 iodine scan으로 합니다"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/su/p0392_1.png"
+  ]
+ },
+ {
+  "no": 393,
+  "section": "갑상샘 암",
+  "tag": "4학년 외과학 본시 14-17",
+  "question": [
+   "55세 여자가 Neck US에서 갑상선 우엽에 약 0.9cm 크기의 결절이 발견되었고 fine needle aspiration cytology에서 medullary carcinoma 소견이 보였다. Neck US와 CT에서 목 주위의 lymph node metastasis는 없었다. 다음 중 이 환자에서 가장 적절한 치료 방법을 고르시오.",
+   "① Right hemithyroidectomy",
+   "② Right hemithyroidectomy + Central lymph node dissection",
+   "③ Total thyroidectomy",
+   "④ Total thyroidectomy + Central lymph node dissection",
+   "⑤ Total thyroidectomy + Right modified radical neck node dissection"
+  ],
+  "answer": [
+   "해설: Even in the absence of germline RET mutations, patients with known or suspected MTC without evidence of advanced disease should undergo total thyroidectomy with prophylactic level VI nodal dissection. Known nodal metastasis in the central neck mandates bilateral level VI nodal dissection and would cause some physicians to advocate the addition of a lateral neck dissection on the side ipsilateral to the level VI disease, although this is not universally recommended. The presence of clinically detectable or ultrasound-detectable disease in the lateral neck warrants total thyroidectomy and level VI and lateral compartment nodal dissection. 정리하면 무조건 전절제술에 예방적 CND는 시행. Lateral node가 있으면 MRND.(DTC와 다르게 clinically detectable or USG-detectable이라고 표현돼있는 걸 보니 node에서 cancer cell이 나오지 않아도 하나 봅니다.) -Sabiston p.909",
+   "#17 그래서 답은 4"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 394,
+  "section": "갑상샘 암",
+  "tag": "4학년 외과학 본시 21-05, 3학년 외과학 본시 22-02-31",
+  "question": [
+   "50세 남자가 우측 갑상선의 수질세포암으로 진단되었다. 암의 크기는 1cm였고 초음파와 MRI상 커져 있는 림프절은 없었다. 적절한 치료는?",
+   "① Rt hemithyroidectomy + Rt. MRND",
+   "② Rt. hemithyroidectomy + Rt. central neck dissection",
+   "③ Total hemithyroidectomy",
+   "④ Total thyroidectomy + Rt. MRND",
+   "⑤ Total thyroidectomy + central neck dissection"
+  ],
+  "answer": [
+   "답: 5.",
+   "풀이 : medullary thyroid cancer는 total thyroidectomy + 예방적 central lymph node dissection 시행한다",
+   "**선지가 한글로 출제되기도 합니다. (22-02-31)",
+   "1. 갑상선우엽절제술",
+   "2. 갑상선우엽절제술 및 우측 중심경부림프절절제",
+   "3. 갑상선전절제술 및 양측 중심경부림프절절제",
+   "4. 갑상선전절제술 및 양측 변형경부림프절절제",
+   "5. 갑상선전절제술 및 우측 변형경부림프절절제",
+   "답: 3"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 395,
+  "section": "갑상샘 암",
+  "tag": "3학년 외과학 21-2-30, 22-02-30",
+  "question": [
+   "43세 여자 건강검진에서 오른쪽 갑상샘에 2cm 크기의 결절이 발견되어 내원하였다. 세침흡인검사 결과 follicular neoplasm으로 나와 right thyroidectomy 시행하였다. 최종 병리조직 결과 widely invasive follicular carcinoma였다. 향후 먼저 시행해야 하는 알맞은 처치는?",
+   "① 정기적 추적관찰",
+   "② radiation therapy",
+   "③ radioative iodine",
+   "④ total thyroidectomy",
+   "⑤ Chemotherapy"
+  ],
+  "answer": [
+   "답 : 4번",
+   "풀이 : Follicular carcinoma는 FNA만으로는 진단이 불가하고 수술로 최근 hemithyroidectomy를 주로 시행합니다",
+   "수술 후 조직검사에서 minimal invasive면 hemithyroidectomy만 하고 두고, widely invasive면 total thyroidectomy 시행 후 동위원소 치료를 합니다. Rt. Lat. Neck 림프 전이가 확인되면 total thyroidectomy + Rt. Neck dissection합니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 396,
+  "section": "갑상샘 암",
+  "tag": "4학년 외과학 본시 16-17",
+  "question": [
+   "다음 중 thyroid follicular cancer의 전이를 찾아 내기 위한 가장 적합한 검사 방법은?",
+   "① MRI",
+   "② CT scan",
+   "③ Ultrasound",
+   "④ DISIDA scan",
+   "⑤ Iodine-131 scan"
+  ],
+  "answer": [
+   "답: 5.",
+   "해설: I131 is optimal for imaging thyroid carcinoma and is the screening modality of choice for the evaluation of distant metastasis. – Sabiston p. 897"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 397,
+  "section": "갑상샘 암",
+  "tag": "4학년 외과학 본시 17-16, 3학년 외과학 본시 18-1-24",
+  "question": [
+   "54세 남자가 1년 전 1cm 크기의 갑상선 수질암으로 갑상선 전 절제술을 받은 후 levothyroxine 0.1mg/day를 복용 중이다. 추적관리 중 재발 여부를 판단하는 검사법은?",
+   "① Calcitonin",
+   "② TSH",
+   "③ Free 54",
+   "④ T3",
+   "⑤ Thyroglobulin"
+  ],
+  "answer": [
+   "답: 1.",
+   "#17 추가해설: Well differentiated thyroid cancer(Papillary carcinoma, Follicular carcinoma) 추적관찰 : Serum thyroglobulin, 131I whole body scan  (Tg가 들어있는 fluid를 만드는 Follicular cell에서 기원한 종양이기 때문)",
+   "Medullary carcinoma 추척관찰 : serum calcitonin, CEA  (Parafollicular C cell origin이므로)"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 398,
+  "section": "갑상샘 절제술의 합병증",
+  "tag": "3학년 외과학 26-1-??. Q. 갑상선 유두암으로 갑상선 전절제술을 받은 환자가 목소리가 쉽게 피로하며, 목소리가 예전처럼 안 올라간다고 하여 내원하였다. 다음 중 의심되는 신경 손상은?",
+  "question": [
+   "1. 되돌이 후두 신경(recurrent laryngeal nerve)",
+   "2. 갑상선골 신경(thyrohyoid nerve)",
+   "3. 목신경 고리(ansa cervicalis)",
+   "4. 하 후두 신경(inferior laryngeal nerve)",
+   "5. 상 후두 신경(superior laryngeal nerve, external branch)"
+  ],
+  "answer": [
+   "답: 5번",
+   "【동일】 3학년 외과학 본시 15-2-23, 23-01-15 / 4학년 외과학 본시 19-14, 22-14, 23-14, 25-14  (정리본 선지 5번은 \"superior laryngeal nerve\"로 기재, 2026은 \"external branch\"까지 복원됨)",
+   "답: 5.",
+   "해설:",
+   "1) Superior laryngeal nerve (external branch) 손상",
+   "고음 장애 (severe loss in voice quality or strength)",
+   "Voice fatigue",
+   "2) Recurrent laryngeal nerve 손상",
+   "Permanent hoarseness 위험",
+   "동측 성대마비",
+   "Unilateral 손상: hoarseness",
+   "Bilateral 손상: airway obstruction, frequent infection",
+   "출처: KMLE 외과각론"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 399,
+  "section": "갑상샘 절제술의 합병증",
+  "tag": "4학년 외과학 26-1-56. (4학년 본시 19-14, 22-14, 23-14, 25-14와 유사 – 기출은 고음장애 → 상후두신경) 갑상선 수술에서 잘못 건드렸을때 부작용으로 쉰목소리가 나타나는 신경 (야마)",
+  "question": [
+   "66. Hoarseness를 유발하는 신경은?"
+  ],
+  "answer": [
+   "정답 Recurrent laryngeal nerve (되돌이후두신경)",
+   "되돌이후두신경은 윤상갑상근을 제외한 모든 후두 내근을 지배하므로, 손상되면 같은 쪽 성대가 마비되어 쉰 목소리가 생긴다.",
+   "Sup. Laryngeal n. ext. branch 손상 시에는 윤상갑상근 마비로 고음을 내기 어렵고 목소리가 쉽게 피로해진다.",
+   "갑상선 수술의 다른 주요 합병증을 정리하면 아래와 같다.",
+   "저칼슘혈증: 부갑상선 손상·혈류 차단으로 생긴다. 입 주변·손발 저림, Chvostek 징후, Trousseau 징후가 나타나며 칼슘과 비타민 D로 치료한다.",
+   "수술 후 혈종: 기도를 압박해 호흡곤란을 일으킬 수 있는 응급 상황이다. 병상에서 바로 창상을 열어 혈종을 제거한다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 400,
+  "section": "갑상샘 절제술의 합병증",
+  "tag": "3학년 외과학 본시 15-1-25",
+  "question": [
+   "42세 여자가 갑상선 암으로 갑상선 전절제술을 시행받았다. 수술 다음날 환자는 팔 주위 마비증상과 저린 느낌을 호소하였다. 가장 의심되는 전해질 이상은?",
+   "① Hypokalemia",
+   "② Hypocalcemia",
+   "③ Hypernatremia",
+   "④ Hypercalcemia",
+   "⑤ Hyponatremia"
+  ],
+  "answer": [
+   "답: 2.",
+   "해설: 부갑상샘까지 떼버렸을 때 PTH가 부족해 발생."
+  ],
+  "images_q": [],
+  "images_a": []
+ }
+]

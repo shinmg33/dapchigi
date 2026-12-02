@@ -1,0 +1,624 @@
+[
+ {
+  "no": 81,
+  "stem": "소아 안면골 골절의 특징으로 옳은 것은?",
+  "choices": [
+   "머리가 작고 얼굴이 상대적으로 크다.",
+   "고정을 위한 금속판은 골유합 후에도 제거할 필요는 없다.",
+   "8세 이후 골절의 빈도와 양상이 성인과 유사해진다.",
+   "골절부가 매우 빨리 유합되므로 조기 수술을 시행한다.",
+   "경미한 부정교합이라도 반드시 치료한다."
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": "81-2",
+  "stem": "소아 안면골 골절의 특징으로 옳은 것은?",
+  "choices": [
+   "소아는 머리가 크고 낙상의 위험, 상악동의 발달이 미약하여 성인에 비해 안면부 골절에 취약하다.",
+   "경미한 부정교합일지라도 성장하면서 malocclusion을 유발할 가능성이 높아 가능한 정확한 치아교합상태를 달성하도록 한다.",
+   "위턱 혹은 아래턱 골절 시 견고한 고정을 위하여 금속판을 적극 활용하여 골절을 정복해야 한다.",
+   "소아는 골유합속도가 늦으므로 연부조직 회복이 충분이 된 후 수술을 시행한다.",
+   "고정을 위한 금속판은 골 성장에 장해를 초래하므로 골유합 후 반드시 제거하도록 한다."
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": "81-3",
+  "stem": "소아 안면골 골절의 특징 중 맞는 것은?",
+  "choices": [
+   "소아는 골절부가 매우 빨리 유합된다.",
+   "가능한 천천히 수술을 시행하여야 한다.",
+   "경미한 부정 교합이라도 성장하면서 변형 가능성이 있다.",
+   "고정을 위한 금속판은 골유합 후에도 가능한 유지한다.",
+   "견고한 고정을 위하여 금속판을 이용하여야 한다."
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": "81-4",
+  "stem": "다음 중 소아 안면골 골절의 특징으로 옳지 않은 것은?",
+  "choices": [
+   "소아는 골절부가 매우 빨리 유합되므로 조기에 수술을 시행한다.",
+   "경미한 부정교합은 성장하면서 스스로 적응하여 자연스런 치아교합 상태로 진행한다.",
+   "견고한 고정을 위하여 금속판을 이용할 경우 위턱과 아래턱 뼈의 영구치 손상에 주의해야 한다.",
+   "상악동의 발달이 미약해 골절에 취약하다.",
+   "고정을 위한 금속판은 골성장에 장해를 초래하므로 골유합 이후 제거해야 한다."
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 82,
+  "stem": "안와골절에 대한 설명이다. 옳지 않은 것은?",
+  "choices": [
+   "안와골절은 내벽과 하벽에서 주로 발생한다.",
+   "안와골절 수술 후 가장 주의해야 할 합병증은 retrobulbar hematoma이다.",
+   "현저한 안구 위치의 변화, 방사선 소견 상 광범위한 골절, 안구운동의 제한이 있을 때 수술의 적응증이 된다.",
+   "안와하벽 골절 시 하안와신경의 손상은 동반되지 않는다.",
+   "안와골절의 발생기전은 외부의 힘에 의한 안구 내의 압력증가나 안와연의 충격에 의해서 발생한다."
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 83,
+  "stem": "안와골절에 대한 설명이다. 틀린 것은?",
+  "choices": [
+   "안와 파열 골절이라 함은 안와를 이루고 있는 벽이 허물어져서 안와 내용물이 안와 밖으로 탈출된 골절을 말한다.",
+   "안와벽 중 내벽과 하벽에서 주로 일어난다.",
+   "현저한 안구 위치 변화, 방사선 소견상 광범위하게 골절이 있는 경우, forced duction test 에서 운동에 제한이 있을 때 수술의 적응증이 된다.",
+   "안와하벽 골절 시에는 관골골절과 다르게 하안와신경의 손상이 일어나지 않는다.",
+   "안와부를 박리할 때는 안와연으로부터 약 40-45mm 떨어진 시신경을 다치치 않도록 주의한다."
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 84,
+  "stem": "안와골절에 대한 내용이다. 틀린 것은?",
+  "choices": [
+   "안와골절은 안와를 이루는 벽이 허물어져서 안와 내용물이 안와 밖으로 탈출된 골절이다.",
+   "복시의 가장 큰 원인은 안와바깥근욱의 타박상이다.",
+   "안와 골절로 이해 복시 발생시 수술을 해야한다.",
+   "안와 내벽의 종이처럼 얇은 부분(lamina papyracea)과 안와 하벽이 약해 이 부위에서 잘 발생한다.",
+   "하안검 절개, 결막절개, 내시경을 통한 접근을 통해 수술을 시행한다"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 85,
+  "stem": "안와파열골절의 수술 적응증으로 옳은 것은?",
+  "choices": [
+   "1-2mm의 안구함몰",
+   "방사선 소견상 하안와골에 골절선이 있는 경우",
+   "Forced duction test 에서 음성인 경우",
+   "안구근육이 골절부위에 감돈(incarceration) 된 경우",
+   "수상직후 복시증상이 있는 경우"
+  ],
+  "answer": [
+   4
+  ],
+  "images": [
+   "img/ps/p0085_1.png"
+  ]
+ },
+ {
+  "no": 86,
+  "stem": "안와파열골절의 수술 적응증으로 옳은 것은?",
+  "choices": [
+   "1-2mm의 안구함몰",
+   "방사선 소견상 하안와골에 골절선이 있는 경우",
+   "수상직후 복시증상이 있는 경우",
+   "안구타박상이 동반된 경우",
+   "Forced duction test 에서 양성인 경우"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 87,
+  "stem": "안와파열골절의 수술 적응증은?",
+  "choices": [
+   "복시",
+   "안와외벽골절",
+   "안와용적 변화",
+   "심한 부종 및 결막하 출혈",
+   "스테로이드에 반응하는 시력변화"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 88,
+  "stem": "안와 골절의 수술 적응증 중 응급으로 수술해야 하는 경우는?",
+  "choices": [
+   "외안근의 감금(EOM incarceration)으로 안구 운동 제한이 있는 경우",
+   "복시가 발생한 경우",
+   "안구 함몰을 동반하는 광범위한 골절이 있는 경우",
+   "안구 돌출이 있는 경우",
+   "‘Blow-in’ 안와 골절의 경우"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 89,
+  "stem": "Forece duction test(안구견인검사) 에 대한 설명 중 틀린 것은?",
+  "choices": [
+   "음성일 경우 복시는 관찰되지 않는다.",
+   "안구근육이 골절부위에 감돈(incarceration)된 것을 확인하는 test이다.",
+   "Forced duction test에서 양성인 경우 수술 적응증 이 된다.",
+   "Limbus에서 7-10mm 아래부위를 forcep으로 당겨서 확인한다.",
+   "Blow-out fracture시 사용된다."
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 90,
+  "stem": "강제 견인 검사는 다음 중 어떤 골절 부위 의심 시 시행하는 검사인가?",
+  "choices": [
+   "이마굴",
+   "코뼈",
+   "광대뼈",
+   "안와골",
+   "아래턱뼈"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 91,
+  "stem": "10세 남자 환자가 야구공에 왼쪽 눈을 맞고 발생한 통증과 부종을 주소로 응급실로 내원하였다. 환자는 복시는 없었으나 상방 주시 시 통증과 오심을 호소하였다. CT 상 좌측 안와에 Soft tissue herniation으로 의심되는 부분이 관찰되었으며 상방주시 시 안구운동이 제한되었다. 다음 설명 중 옳은 것은?",
+  "choices": [
+   "응급수술을 시행한다.",
+   "CT 소견이 명확하지 않으므로 우선 경과관찰 한다.",
+   "CT를 즉시 재촬영한다.",
+   "부종이 가라 앉을때까지 경과관찰한다.",
+   "오심에 대한 검사를 먼저 진행 후 수술 여부를 결정한다."
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 92,
+  "stem": "5세 남자 아이가 야구공에 눈 주변을 맞은 후 발생한 우측 안구 운동 장애, 비출혈, 복시 증상, 상방 주시 통증으로 응급실에 내원하였다. 그림은 응급실에서 촬영한 CT 영상이다. 진단명은? (그림복원 없으나, 천안 성형외과 퀴즈 사진 참고함)",
+  "choices": [
+   "Zygomaticomaxillary complex fracture",
+   "Naso-orbito-ethmoidal fracture",
+   "Blow-out fracture",
+   "Le fort II fracture",
+   "Le fort III fracture"
+  ],
+  "answer": [
+   3
+  ],
+  "images": [
+   "img/ps/p0092_1.png"
+  ]
+ },
+ {
+  "no": 93,
+  "stem": "10세 남아가 친구와 싸운 후에 생긴 복시를 주소로 내원하였다. 상방주시에 복시가 있고 안구의 상방운동이 제한되고 좌측 뺨에 감각이 감소되어 있었다. 이 환아에 대한 기술 중 옳은 것은? / 가. 안구의 상방운동은 Superior rectus 근육의 마비로 제한되어 있다. / 나. Infraorbital nerve의 손상으로 좌측 뺨의 감각이 소실되어 있다. / 다. 소아에서는 상악동이 발달되지 않아서 성인에 비하여 blow-out fracture가 흔하다. / 라. 안구 견인(forced duction test)의 제한이 있으면 수술의 적응증이 된다.",
+  "choices": [
+   "가, 나, 다",
+   "가, 다",
+   "나, 라",
+   "라",
+   "가, 나, 다, 라"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 94,
+  "stem": "안와 내벽 골정복술 시 시신경 손상을 피하기 위한 해부학적 지표는?",
+  "choices": [
+   "Lacrimal sac",
+   "Superior orbital fissure",
+   "Inferior orbital fissure",
+   "Posterior ethmoidal vessel",
+   "Anterior ethmoidal vessel"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 95,
+  "stem": "다음과 같은 골절 환자에서 중요하게 평가해야 하는 구조물은?",
+  "choices": [
+   "Zygomatic arch",
+   "Mandibular condyle",
+   "Medial canthal tendon",
+   "Buccinator muscle",
+   "Superior sagittal sinus"
+  ],
+  "answer": [
+   3
+  ],
+  "images": [
+   "img/ps/p0095_1.png"
+  ]
+ },
+ {
+  "no": 96,
+  "stem": "비골 골절(Nasal bone fracture)의 치료에 대한 설명으로 옳은 것은?",
+  "choices": [
+   "비관혈적 정복술은 수상 후 3주 이내에 시행하면 충분하다",
+   "비중격 혈종(Septal hematoma)은 자연 흡수되므로 경과관찰한다",
+   "비중격 혈종을 방치하면 비중격 괴사 및 천공이 발생할 수 있다.",
+   "고령 환자에게는 큰 분절의 전위 골절(Large-segment dislocation)이 호발한다",
+   "비골 골절은 안면 골절 중 두 번째로 흔하다."
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 97,
+  "stem": "다음 그림과 같은 비골 골절 수술의 명칭은?",
+  "choices": [
+   "Closed reduction",
+   "Open reduction",
+   "External compression",
+   "Gillies approach",
+   "Keen approach"
+  ],
+  "answer": [
+   1
+  ],
+  "images": [
+   "img/ps/p0097_1.png"
+  ]
+ },
+ {
+  "no": 98,
+  "stem": "31세 여자환자가 교통사고로 인해 발생한 코 주변의 압통을 호소하며 내원하였다. 시행해야 하는 방사선 검사의 조합을 알맞은 것을 고르시오.",
+  "choices": [
+   "Skull series",
+   "Mandible series & Skull Waters view",
+   "Skull Waters view & Nasal both lateral view",
+   "Skull AP & Nasal both lateral view",
+   "Modified Towns & & Nasal both lateral view"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 99,
+  "stem": "비골 골절에 대한 내용이다. 틀린 것은?",
+  "choices": [
+   "비중격 골절은 수주 관찰 후 수술여부를 결정한다.",
+   "코뼈의 두꺼운 부분과 얇은 부분의 사이의 경계, 즉 하 1/3에서 골절이 호발한다.",
+   "코뼈 골절이 의심되면 비경을 통해 반드시 코중격의 휘어짐과 점막하 출혈 여부를 확인한다.",
+   "소아의 경우 골유합이 빠르게 일어나므로 성인보다 조기에 시행한다.",
+   "수술은 손상 직후 부종이 발생하기 전에 시행할 수 있다."
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 100,
+  "stem": "Asch forcep, Walsham forcep을 이용하며, 비절개로 손가락으로 확인하며 교정하고, 실시간으로 C-arm을 보며 bone을 교정하기도 하는 골절은?",
+  "choices": [
+   "Nasal bone fracture",
+   "Blow out fracutre",
+   "ZMC fracture",
+   "Madible fracutre",
+   "Frontal bone fracture"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 101,
+  "stem": "다음 수술 기구의 이름은?",
+  "choices": [
+   "Aufricht nasal retractor",
+   "Fomom retractor",
+   "Joseph elevator",
+   "Free septum knife(“D” knife)",
+   "Cottle septum elevator"
+  ],
+  "answer": [
+   3
+  ],
+  "images": [
+   "img/ps/p0101_1.png"
+  ]
+ },
+ {
+  "no": 102,
+  "stem": "다음은 비골 골절시 사용하는 기구이다. 기구의 적합한 이름은?",
+  "choices": [
+   "Nasal speculum",
+   "Asch forcep",
+   "Walsham forcep",
+   "Bayonet forcep",
+   "Periosteal elevator"
+  ],
+  "answer": [
+   2
+  ],
+  "images": [
+   "img/ps/p0102_1.png"
+  ]
+ },
+ {
+  "no": 103,
+  "stem": "개방 비성형술(open rhinoplasty)의 가장 흔한 합병증은?",
+  "choices": [
+   "비변위 (deviation)",
+   "코피 (epistaxis)",
+   "감염 (infection)",
+   "비호흡 폐색 (nasal airway obstruction)",
+   "비중격 천공 (septal perforation)"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 104,
+  "stem": "Open rhionoplasty 시 nasal tip의 혈행공급을 위해 손상을 주의해야 할 혈관은?",
+  "choices": [
+   "Lat. Nasal a.",
+   "Columellar a.",
+   "Sup. Labial a.",
+   "Angular a.",
+   "Ext. nasal a."
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 105,
+  "stem": "위턱뼈, 위턱굴, 안와, 광대뼈, 및 광대활은 관찰하기 좋으며 얼굴의 중안면부를 잘 진단할 수 있는 x-ray는?",
+  "choices": [
+   "Waters view",
+   "Caldwell view",
+   "Submentovertical view",
+   "Towne’s view",
+   "Panoramic view"
+  ],
+  "answer": [
+   1
+  ]
+ },
+ {
+  "no": 106,
+  "stem": "32세 여자가 내원 직전 발생한 사고로 부종과 동통을 주소로 내원하였다. 이학적 검사 결과 광대뼈, 코뼈 및 턱뼈의 골절이 의심되었다. 시행해야 할 단순 방사선 검사가 아닌 것은?",
+  "choices": [
+   "Waters view",
+   "Nasal lateral view",
+   "Zygomatic arch view",
+   "Skull series",
+   "Mandible series and modified Townes view"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 107,
+  "stem": "관골 골절의 수술은 골절 부위를 파악 후 변위와 분쇄의 정도를 파악한 후 적합한 수술 방법을 선택해야 한다. 관골궁만 함몰 골절이 있을 때 사용하는 다음 수술법의 이름은?",
+  "choices": [
+   "K-wire 방법",
+   "Dingman 술식",
+   "내시경을 이용한 술식",
+   "Gilles 방법",
+   "Keen 방법"
+  ],
+  "answer": [
+   4
+  ],
+  "images": [
+   "img/ps/p0107_1.png"
+  ]
+ },
+ {
+  "no": 108,
+  "stem": "다음 중 관골궁 골절의 Gillies approach를 시행할 때 올바른 layer를 포함한 박리 방향은?",
+  "choices": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E"
+  ],
+  "answer": [
+   2
+  ]
+ },
+ {
+  "no": 109,
+  "stem": "다음 중 관골궁 골절의 수술 중 다음 방법을 시행할 때 이용하는 layer는?",
+  "choices": [
+   "피하 지방층",
+   "심부측두근막 위층",
+   "심부측두근막 아래층",
+   "근육내층",
+   "근육 아래층"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 110,
+  "stem": "관골궁 골절의 비관혈적 정복술(Gillies operation)을 시행할 때, 정복에 이용한 기구를 어느 층에 위치시킨 후 관골궁 아래까지 전진하여 정복을 하게 되는데, 이 때 기구가 들어가야 할 층은?",
+  "choices": [
+   "피하 지방층",
+   "측두근막 위층",
+   "측두근막 아래층",
+   "근육내층",
+   "근육 아래층"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 111,
+  "stem": "Zygomatic bone fracutre 수술중 귀 위쪽 두피에 절개를 가하여 심부측두근막하방을 통하여 관골궁까지 접근시켜서 골정복을 하는 방법은?",
+  "choices": [
+   "Digman",
+   "Subcillary approach",
+   "Keen's approach",
+   "Coronary incision",
+   "Gille‘s operation"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 112,
+  "stem": "Gilles approach는 절개부위부터 괄골 골절 부위까지 어느 층을 따라서 접근하는 방법인가?",
+  "choices": [
+   "Skin 아래층",
+   "Subcutaneous tissue 아래층",
+   "Loose arelar tissue 아래층",
+   "Superficial temporal fascia 아래층",
+   "Deep temporal fascia 아래층"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 113,
+  "stem": "하악골 골절의 발생빈도가 가장 높은 부위는?",
+  "choices": [
+   "아래턱뼈 결합부",
+   "아래턱뼈 본체",
+   "아래턱뼈 각부",
+   "근육돌기",
+   "관절돌기"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 114,
+  "stem": "하악골의 운동에 관여하는 근육 중 올림근육무리가 아닌 것은?",
+  "choices": [
+   "medial pterygoid muscle",
+   "lateral pterygoid muscle",
+   "Temporalis muscle",
+   "Masseter muscle",
+   "Digastric muscle"
+  ],
+  "answer": [
+   5
+  ]
+ },
+ {
+  "no": 115,
+  "stem": "다음과 같은 골절 환자와 관련된 설명으로 옳은 것은?",
+  "choices": [
+   "코에서 분비되는 정상 점액을 의미한다.",
+   "주로 결막출혈의 징후로 간주된다",
+   "혈액이 섞인 눈물 분비를 의미한다",
+   "뇌척수액 (CSF) 누출의 가능성을 시사한다",
+   "안와 내벽의 골절과 직접 관련된다."
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 116,
+  "stem": "교통사고를 당해 Lower face에 심한 타박상을 입고 있었을 때, 두개 안면골 정면과 측면 Water’s view 외에 반드시 찍어야 하는 X선 사진은?",
+  "choices": [
+   "Orbital view",
+   "Submentoccipital view",
+   "Nasal lateral view",
+   "Modified town’s view",
+   "Sialography"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 117,
+  "stem": "25세 된 남자가 교통사고로 응급실에 왔다. 환자는 lower face 에 심한 타박상을 입고 있었다. 진찰소견 상 환자는 입을 크게 벌리지 못하고 치아는 malocclosion을 보이고 있었다. 이 환자의 두개 안면골 정멱과 측면, Water’s view외에 반드시 찍어야 하는 X선 사진은?",
+  "choices": [
+   "Orbital view",
+   "Sialography",
+   "Modified Town’s view",
+   "Submentooccipital view"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 118,
+  "stem": "다음 중 occlusion의 기준이 되는 치아는?",
+  "choices": [
+   "1st premolar",
+   "2nd premolar",
+   "1st molar",
+   "2nd molar",
+   "Canine"
+  ],
+  "answer": [
+   3
+  ]
+ },
+ {
+  "no": 119,
+  "stem": "Mental nerve block을 위한 landmark는 어느 치아의 직하방인가?",
+  "choices": [
+   "Canine",
+   "Central incisor",
+   "Lateral incisor",
+   "2nd premolar",
+   "2nd molar"
+  ],
+  "answer": [
+   4
+  ]
+ },
+ {
+  "no": 120,
+  "stem": "다음 중 하악골골절의 관혈적 정복술(ORIF)의 적응증이 아닌 것은?",
+  "choices": [
+   "골절편의 안정성이 필요한 경우에 시행한다.",
+   "복합분쇄골절(comminuted fracture)인 경우 시행한다.",
+   "골절편이 전위(displacement)가 심하여 악간골정술(IMF)로 유지 되지 않는 경우에 시행한다.",
+   "소아 환자는 무조건 수술을 시행하여 고정한다.",
+   "이빨이 없는 환자에서 시행한다."
+  ],
+  "answer": [
+   4
+  ]
+ }
+]

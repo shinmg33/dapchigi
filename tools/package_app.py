@@ -1,0 +1,45 @@
+"""Package only runtime code, question data and referenced images (no PDFs)."""
+import argparse
+import json
+import shutil
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+FILES = ['index.html', 'style.css', 'data.js', 'filters.js', 'app.js', 'pwa.js',
+         'offline-data.js', 'sw.js', 'manifest.webmanifest', 'icons/icon-192.png',
+         'icons/icon-512.png', '.nojekyll', 'vendor/firebase.js', 'cloud-config.js',
+         'sync-core.js', 'cloud-sync.js']
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--zip', type=Path)
+    parser.add_argument('--dist', type=Path)
+    args = parser.parse_args()
+    if not args.zip and not args.dist:
+        parser.error('Choose --zip or --dist')
+    offline = json.loads((ROOT / 'offline-data.js').read_text(encoding='utf-8').removeprefix('globalThis.DAPCHIGI_OFFLINE = ').rstrip(';\n'))
+    paths = FILES + sorted(offline['assets'])
+    assert all(not path.lower().endswith('.pdf') for path in paths)
+    if args.dist:
+        args.dist.mkdir(parents=True, exist_ok=True)
+        for path in paths:
+            target = args.dist / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / path, target)
+        assert not list(args.dist.rglob('*.pdf')), 'Distribution directory contains a PDF'
+        print(f'Static site: {args.dist.resolve()} ({len(paths)} files, no PDFs)')
+    if args.zip:
+        args.zip.parent.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(args.zip, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
+            for path in paths:
+                archive.write(ROOT / path, path)
+            archive.writestr('START.txt', 'Mobile: https://shinmg33.github.io/dapchigi/\nInstall from the browser, then download subjects in the app.\nDesktop: extract all files, then open index.html.\nOriginal PDFs are not included.\n')
+        with zipfile.ZipFile(args.zip) as archive:
+            assert not any(name.lower().endswith('.pdf') for name in archive.namelist())
+        print(f'ZIP: {args.zip.resolve()} ({args.zip.stat().st_size / 1e6:.1f} MB, no PDFs)')
+
+
+if __name__ == '__main__':
+    main()

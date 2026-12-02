@@ -1,0 +1,23 @@
+const fs=require('node:fs');
+const {initializeTestEnvironment,assertSucceeds,assertFails}=require('@firebase/rules-unit-testing');
+const {doc,setDoc,getDoc,deleteDoc}=require('firebase/firestore');
+(async()=>{
+ const env=await initializeTestEnvironment({projectId:'demo-dapchigi',firestore:{host:'127.0.0.1',port:8080,rules:fs.readFileSync(require('node:path').join(__dirname,'../firestore.rules'),'utf8')}});
+ const own=env.authenticatedContext('alice').firestore();
+ const stranger=env.authenticatedContext('bob').firestore();
+ const guest=env.unauthenticatedContext().firestore();
+ const path='users/alice/records/progress~an~pdf-0001';
+ const record={kind:'progress',sid:'an',no:'pdf-0001',payload:'{"ok":true}',clock:Date.now(),op:'test-1'};
+ await assertSucceeds(setDoc(doc(own,path),record));
+ await assertSucceeds(getDoc(doc(own,path)));
+ await assertFails(getDoc(doc(stranger,path)));
+ await assertFails(getDoc(doc(guest,path)));
+ await assertFails(setDoc(doc(stranger,path),{...record,clock:record.clock+1}));
+ await assertFails(setDoc(doc(own,path),{...record,clock:record.clock-1}));
+ await assertFails(setDoc(doc(own,path),{...record,secret:'bad'}));
+ await assertFails(setDoc(doc(own,path),{...record,payload:'a'.repeat(150001)}));
+ await assertFails(deleteDoc(doc(own,path)));
+ await assertSucceeds(setDoc(doc(own,path),{...record,payload:'null',clock:record.clock+1}));
+ await env.cleanup();
+ console.log('Firestore rules: own read/write allowed; guest, cross-account, stale write, extra field, oversized payload and physical delete denied; tombstone allowed.');
+})().catch(e=>{console.error(e);process.exit(1)});

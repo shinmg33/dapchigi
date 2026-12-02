@@ -1,0 +1,863 @@
+[
+ {
+  "no": 201,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 12-23, 2학년 성형외과학 본시 12-2-10, 재시 12-2-10",
+  "question": [
+   "욕창의 수술적 치료에 대한 내용이다. 틀린 것은?",
+   "① 연부조직 석회화 및 주위반흔, 점액낭을 포함한 궤양을 제거한다.",
+   "② 감염된 골을 제거하고, 돌출된 골을 다듬어 준다.",
+   "③ 세심한 지혈과 창상배액이 필요하다.",
+   "④ 창상의 봉합은 건강한 조직을 이용해 닫아주고 적당한 쿠션과 내구성이 있어야 한다.",
+   "⑤ 욕창은 진단 즉시 수술을 시행해야 한다."
+  ],
+  "answer": [
+   "답: 5번",
+   "진단 즉시 수술을 할 필요는 없으며, 오히려 욕창환자들은 bed ridden상태로 수술이 힘든 경우가 더 많습니다"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 202,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 14-7",
+  "question": [
+   "욕창의 수술적 치료에 대한 내용이다. 틀린 것은?",
+   "① 연부조직 석회화 및 주위반흔, 점액낭을 포함한 궤양을 제거한다.",
+   "② 감염된 골을 제거하고, 돌출된 골을 다듬어 준다.",
+   "③ 세심한 지혈과 창상배액이 필요하다.",
+   "④ 창상의 봉합은 건강한 조직을 이용해 닫아주고 적당한 쿠션과 내구성이 있어야 한다.",
+   "⑤ 천골부(sacrum) 욕창의 수술 방법은 주로 tensor fascia lata flap, vastus lateralis flap이다."
+  ],
+  "answer": [
+   "답: 5번",
+   "천골부 욕창의 수술방법은 V-Y gluteus maximus flap입니다"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 203,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 22-28",
+  "question": [
+   "욕창 관리로 옳은 것은?",
+   "1) Heterogenic bone deformity 있어도 자르지 않는다.",
+   "2) 뼈 튀어나온 부분에 padding 한다.",
+   "3) 복원안됨",
+   "4) 복원안됨",
+   "5) 복원안됨"
+  ],
+  "answer": [
+   "답: 2번",
+   "18) Pressure sore의 surgical treatment의 guideline은 다음과 같습니다. (Neligan plastic surgery)",
+   "- Excision of the ulcer, surrounding scar, underlying bursa, and soft-tissue calcifications, if any",
+   "- Radical removal of underlying bone and any heterotopic ossification",
+   "- Padding of bone stumps and filling dead space",
+   "- Grafting the donor site of the flap, if necessary.",
+   "이 중 padding of bone stump가 2번에 해당하는 내용입니다.",
+   "또한 연부조직 아래 부분을 균일하게 압력을 분산시키기 위해 노출된 뼈는 평탄하게 만들어주는 것이 중요합니다.",
+   "(표준성형외과학 p47)"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 204,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 12-24, 2학년 성형외과학 본시 12-2-11, 재시 12-2-11",
+  "question": [
+   "다음 중 천골부 압박궤양(sacral ulcer)의 수술방법은?",
+   "① V-Y gluteus maximus flap",
+   "② V-Y hamstring flap",
+   "③ Tensor fascia lata flap",
+   "④ Rectus abdominis flap",
+   "⑤ Vastus lateralis flap"
+  ],
+  "answer": [
+   "답: 1번",
+   "위의 해설 참고"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 205,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 17-18, 2학년 성형외과학 예제 15-15, 재시 16-15",
+  "question": [
+   "다음 음압요법(NPWT) 중 창상치유에서 가장 적합한 음압으로 생각되어 기본적으로 사용 되는 음압은?",
+   "① -20 mmHg",
+   "② -50 mmHg",
+   "③ -75 mmHg",
+   "④ -125 mmHg",
+   "⑤ -200 mmHg"
+  ],
+  "answer": [
+   "답: 4번"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 206,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 예제 15-16",
+  "question": [
+   "다음 음압요법(NPWT)의 가장 좋은 적응증이 되는 것은?",
+   "① 수술 후 피하조직 혈종과 감염으로 벌어진 상처",
+   "② 가피로 덮여 있는 천골부 욕창",
+   "③ 오래된 화상 흉터의 잘 치유되지 않는 마졸린 궤양(Marjolin’s ulcer)",
+   "④ 하퇴부에 진행된 골수염과 동반된 상처",
+   "⑤ 대동맥이 노출된 경부 연부조직 결손"
+  ],
+  "answer": [
+   "답: 1번",
+   "음압요법의 적응증은 아래와 같습니다",
+   "- 만성 개방성 창상: 당뇨병 궤양, 압박궤양, 정맥의 울혈궤양, 동맥궤양 등",
+   "- 급성 외상성 창상, 아급성 창상",
+   "- 수술 후 터져 벌어진 창상",
+   "- Meshed graft, 피판 수술을 한 경우"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 207,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 본시 22-17",
+  "question": [
+   "10년전 진단받은 당뇨병으로 경구복용약 치료 중인 45세 남자환자가 발열과 함께 다음과 같은 소견으로 응급실에 내원하여 시행한 혈액검사 결과이다. 적합한 다음 조치는?",
+   "WBC : 20,500/mm3",
+   "BUN/Cr : 15.0/1.3 mg/dL",
+   "C-reactive protein : 19.95 mg/dL",
+   "ESR 120 mm/hr",
+   "① 응급 변연절제술",
+   "② 응급 투석",
+   "③ 보존적 치료",
+   "④ 경구 항생제 치료",
+   "⑤ CT angiography 검사"
+  ],
+  "answer": [
+   "답: 1번",
+   "변연절제술을 먼저 시행한 뒤 CT angio 등으로 혈관 상태를 파악해서 수술을 결정해야합니다. 투석의 적응증에 해당되지 않고, 이미 괴사가 진행되어 보존적 치료만으로 해결이 불가능하며, 항생제 치료도 필요하지만 infection source 인 괴사 부위를 제거하기 위한 응급 변연절제술이 보다 먼저 이루어져야할 것 같습니다.",
+   "표준성형외과학 363p",
+   "넬리건에서도 revascularization 에 앞서 먼저 debridement 할 것을 권고하고 있습니다.",
+   "However, immediate debridement is called for when wet gangrene, ascending cellulitis from a necrotic wound, or necrotizing fasciitis are present. Revascularization should follow as soon as possible thereafter.",
+   "[피부이식]"
+  ],
+  "images_q": [
+   "img/ps/p0207_1.png"
+  ],
+  "images_a": [
+   "img/ps/p0207_2.png"
+  ]
+ },
+ {
+  "no": 208,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 16-20, 15-10, 예제 15-4, 본시 13-18, 재시 16-4",
+  "question": [
+   "다음 중 피부 이식시 이차수축에 관여하는 세포는?",
+   "① 섬유모세포(Fibroblast)",
+   "② 호중구(Neutrophil)",
+   "③ 대식구(Macrophage)",
+   "④ 각질세포(Keratinocyte)",
+   "⑤ 근섬유세포(Myofibroblast)"
+  ],
+  "answer": [
+   "답: 5번",
+   "피부 이식 관련 수축으로 일차수축은 공여부에서 떼어낸 피부 이식편이 수축하는 현상으로 진피 내 탄력섬유(elastic fiber)에 의해 이루어지며, 이차수축은 이식 후 수혜부 바닥의 근섬유모세포(myofibroblast)가 수축하는 현상을 말합니다"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 209,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 본시 15-24, 본시 13-3",
+  "question": [
+   "이란성 쌍생아간의 이식은 조직 이식의 유전학적 분류에서 어느 것에 해당하는가?",
+   "① 자가이식(Autograft)",
+   "② 동종이식(Allograft)",
+   "③ 동계이식(Isograft)",
+   "④ 이종이식(Xenograft)",
+   "⑤ 우성이식(Syngenesion-transplantation)"
+  ],
+  "answer": [
+   "답: 2번",
+   "일란성 쌍둥이간의 이식은 동계이식(Isograft), 이란성 쌍둥이나 타인과의 이식은 동종이싱(allograft)에 해당합니다"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 210,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 14-24, 재시 12-2-3",
+  "question": [
+   "다음 중 유전적으로 같은 개체, 즉 일란성 쌍생아간의 이식은 조직 이식의 우전학적 분류에서 어느 것에 해당하는가?",
+   "① 자가이식(Autograft)",
+   "② 동종이식(Allograft)",
+   "③ 동계이식(Isograft)",
+   "④ 이종이식(Xenograft)",
+   "⑤ 우성이식(Syngenesion-transplantation)"
+  ],
+  "answer": [
+   "답: 3번  위의 해설 참고"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 211,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 17-16, 12-4, 2학년 성형외과학 재시 16-9",
+  "question": [
+   "다음 중 이식 피부의 감각 중 가장 먼저 회복 되는 것은?",
+   "① 통감(pain)",
+   "② 촉감(touch)",
+   "③ 열감(heat)",
+   "④ 한감(cold)",
+   "⑤ 재질 분별력(tactile discrimination)"
+  ],
+  "answer": [
+   "답: 1번",
+   "이식된 피부에서 감각은 통각-촉각-열감-한감-재질 분별력 순으로 회복됩니다"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 212,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 19-16",
+  "question": [
+   "다음 중 이식 피부의 감각 중 가장 나중에 회복 되는 것은?",
+   "① 통감(pain)",
+   "② 촉감(touch)",
+   "③ 열감(heat)",
+   "④ 한감(cold)",
+   "⑤ 재질 분별력(tactile discrimination)"
+  ],
+  "answer": [
+   "답: 5번",
+   "위의 해설 참고"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 213,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 예제 15-8, 재시 16-8",
+  "question": [
+   "다음 중 피부이식을 시행 후 감염시 피부 전체를 잃을 수 있는 세균은?",
+   "① 대장균(Escherichia coli)",
+   "② 탄저균(Bacillus anthracis)",
+   "③ 포도상구균(Staphylococcus aureus)",
+   "④ 보툴리누스균(Clostridium Botulinum)",
+   "⑤ A군 베타 용혈성 연쇄구균(group A β-hemolytic streptococcus)"
+  ],
+  "answer": [
+   "답: 5번",
+   "피부이식술 실패 요인 중 감염에 의한 경우 GAS에 의해서는 이식편 전체를, Pseudomonas에 의해서는 일부를 소실할 수 있습니다"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 214,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 본시 12-3, 4학년 성형외과학 본시 14-15",
+  "question": [
+   "피부이식의 생착(take)을 위하여 갖추어야 할 조건이다. 옳지 않은 것은?",
+   "① 수혜부 바닥의 혈관분포가 좋아야 한다.",
+   "② 이식된 피부 밑에 혈종이 형성되면 보통 0.5mm의 혈종을 모세혈관이 관통하는데 12시간이 소요되므로 혈종이 형성되면 정상적인 생착을 방해한다.",
+   "③ 방사선 조사 부위, 오래된 육아조직, 만성궤양, 지방 등은 혈관분포가 빈약하기 떄문에 수혜부로서 부적합하다.",
+   "④ 이식한 피부와 수혜부가 적절한 장력을 가지고 접착되어야 한다.",
+   "⑤ 골막의 없는 골, 연골막이 없는 연골, 신경외막이 없는 신경에도 감염이 없으면 잘 생착된다."
+  ],
+  "answer": [
+   "답: 5번",
+   "피부이식술의 실패 요인은 아래와 같습니다. 이 중 골막이나 연골막 등이 없다면 적절한 영양공급을 받지 못해 이식편이 괴사되게 됩니다. (1번)"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0214_1.png"
+  ]
+ },
+ {
+  "no": 215,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 본시 19-20",
+  "question": [
+   "다음은 부분층 피부이식술에 관한 설명이다. 옳은 것을 고르시오",
+   "① 혈관형성은 이식 후 72시간이 지나야 시작된다.",
+   "② 피부이식편은 채취 후 1개월까지 보관이 가능하다",
+   "③ 음압 드레싱은 피부이식편 고정에 효과적이지 않다",
+   "④ 수술 후 3일 이내 빠른 드레싱 교체가 피부이식편의 생착률을 농핀다",
+   "⑤ 피부이식편은 이식 후 2~3개월이 지나면 모발이 자라기 시작한다"
+  ],
+  "answer": [
+   "답: 1번",
+   "부분층 피부이식에서 3~7일에 revascaularization이 일어납니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 216,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 20-11",
+  "question": [
+   "드레싱 및 제제에 대한 설명으로 옳은 것은?",
+   "1 - 창상부위에 세균 침범 가능성 여부는 중요치 않다",
+   "2 - 마른 창상이 습윤 환경보다 창상치유 속도를 촉진한다.",
+   "3 - gauze 드레싱은 세포기능 활성을 유도한다.",
+   "4 - 건조한 창상에서 삼출물 흡수 능력은 필요치 않다.",
+   "5 - gauze 드레싱은 섬유 사이가 좁아 세균의 침입을 막는 효과가 있다."
+  ],
+  "answer": [
+   "답: 4번",
+   "gauze 드레싱은 세포기능 활성에 전혀 도움이 되지 않는 방법이다. Gauze 드레싱의 경우 창상을 습윤하게 유지할 수 없고 과도한 삼출물이 있을 경우",
+   "이를 흡수할 수도 없으며 gauze 섬유 사이가 너무 넓어 세균의 침입을 막을 수도 없다. 또한 창상의 신생조직들이 gauze 안으로 자라 들어갈 수 있고 창상과 들러붙어 드레싱 교체 시 창상에 외상을 주고 따라서 창상치유가 늦게 되며 드레싱시 통증도 유발하게 된다. 단지 창상을 덮고있을 뿐이며 기능적으로는 창상치유를 촉진하지 못한다.",
+   "삼출물이 과다한 창상은 삼출물흡수 능력이 뛰어나고 수분제공 능력은 필요 없는 드레싱제로 치료하게 되고, 반대로 건조한 창상에서는 삼출물흡수 능력은 필요 없지만 수분제공 능력이 탁월한 드레싱제가 사용되어야 한다.",
+   "ref) 표준성형외과학 3판 1권 55p"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 217,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 26-3, 23-04",
+  "question": [
+   "괴사된 조직의 autolytic debridement를 유도하는 드레싱은?",
+   "1) Film",
+   "2) Foam",
+   "3) Alginate",
+   "4) Hydrofiber",
+   "5) Hydrocolloid"
+  ],
+  "answer": [
+   "답: 5) Hydrocolloid",
+   "풀이: Autolytic debridement (자가융해성 변연절제) = 체내의 자가효소와 면역세포가 상처 내 괴사조직을 스스로 분해하도록 습윤환경을 유지하는 드레싱 방법입니다. 즉, 습윤 환경을 오래 유지하는 occlusive dressing이 autolytic debridement를 유도합니다.",
+   "이 중 hydrocolloid dressing은 occlusive dreesing으로 수분을 유지하고 외부 오염을 차단하며, 체액과 반응해 젤을 형성하여 상처를 습윤하게 유지함으로써 autolytic debridement를 촉진합니다. 비감염성이며 삼출물이 적은 건조성 괴사에 적합한 드레싱 방법입니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 218,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 12-1",
+  "question": [
+   "피부이식수술에 대한 설명 중 옳은 조합은?",
+   "가. Primary contraction은 부분층 피부가 전층 피부보다 더 심하다.",
+   "나. 유전학적 분류 중 Isograft는 동종에서 유전적으로 다른 개체간의 이식을 말한다.",
+   "다. 부분층 피부이식한 경우가 전층 피부이식보다 감각회복의 속도가 빠르다.",
+   "라. 전층 피부이식한 경우가 부분층 피부이식보다 과색소침착이 더 심하다.",
+   "① 가, 나, 다",
+   "② 가, 다",
+   "③ 나, 라",
+   "④ 라",
+   "⑤ 가, 나, 다, 라"
+  ],
+  "answer": [
+   "답: 없음",
+   "가. 전층 피부이식이 더 심합니다",
+   "나. 유전적으로 동일한 개체가의 이식을 말합니다",
+   "다. 맞는 설명입니다",
+   "라. 부분층 피부이식은 창상 치유나 생착 등에서 전층 피부이식보다 유리하지만 피부이식의 이차 구축이 심해 착색 등의 미용적인 문제가 뒤따릅니다"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 219,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 23-21, 22-29,  21-29",
+  "question": [
+   "조직의 결손을 재건하기 위한 수술 방법 중 다음 그림의 기구를 이용하는 수술 방법은?",
+   "① STSG (Split thickness skin graft)",
+   "② FTSG (Full thickness skin graft)",
+   "③ Local flap",
+   "④ Free flap",
+   "⑤ Perforator flap"
+  ],
+  "answer": [
+   "답:  1번",
+   "FTSG가 전층 그물피부이식술이란 피부가 너무 광범위하게 결손되어 있어서 그 만큼 부분층 피부이식편을 채취해오기에는 제공부가 매우 모자라는 경우에 채취한 부분층 피부이식편을 mesh dermatome이라는 기계를 이용하여 그물 모양으로 만들어서 넓은 면적을 덮어주는 것이다.",
+   "장점 1) 수많은 구멍을 통해서 흘러나오는 액체가 잘 배출되며, 2)면이 울퉁불퉁한 면에도 잘 접촉됨",
+   "단점 1) 찢어지기 쉽고, 2) 부분층 피부이식 했을 때보다 더 수축 잘 됨",
+   "STSG (Split thickness skin graft) : 부분층 피부이식편, 표피 +진피층 일부만 포함",
+   "FTSG (Full thickness skin graft) : 전층 피부이식편, 표피 + 진피층 전체 포함",
+   "Local flap : Free처럼 완전히 떼어내는 게 아니라 늘려서 수혜부에 문합",
+   "Free flap : 공여부에서 피판을 완전히 떼어내어 그 피판의 동맥과 정맥을 미세혈관 수술도 수혜부 동맥과 정맥에 문합시켜줌으로써 혈액공급을 받는 피판",
+   "Perforator flap : 피판의 개념이 점차 발전하기 시작하면서, 동맥을 기저로 하는 피판에서, 동맥의 분지를 기저로 하는 피판, 최근에는 이 분지의 천공지(perforator)를 이용하는 천공지피판(perforator flap)에 대한 개념이 도입",
+   "출처) 강진성 성형외과학, JKMA"
+  ],
+  "images_q": [
+   "img/ps/p0219_1.png",
+   "img/ps/p0219_2.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 220,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 11-5",
+  "question": [
+   "다음 중 전층피부이식(full thickness skin graft, FTSG) 의 설명으로 옳은 조합은?",
+   "가. Primary contracture가 STSG보다 심하다.",
+   "나. 관절 부위의 이식은 금기이다.",
+   "다. Secondary contracture 는 STSG보다 덜하다.",
+   "라. 상안검의 피부결손에는 STSG가 더 유용하다.",
+   "① 가, 나, 다",
+   "② 가, 다",
+   "③ 나, 라",
+   "④ 라",
+   "⑤ 가, 나, 다, 라"
+  ],
+  "answer": [
+   "답:  2번",
+   "FTSG가 전층 피부이식, STSG가 부분층 피부이식을 말합니다. 가, 다는 맞는 설명이며,",
+   "나.에서 금기는 아니며, 라.에서 상안검의 경우 넓지 않은 부위이며 색소침착 등의 미용적인 문제로 FTSG가 더 유리합니다"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 221,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 20-10",
+  "question": [
+   "다음 중 전층 피부이식의 donor site로 가장 적합한 것은?",
+   "1 - 대퇴부",
+   "2 - 둔부",
+   "3 - 서혜부",
+   "4 - 복부",
+   "5 - 두피"
+  ],
+  "answer": [
+   "답:  3번",
+   "후이개부, 쇄골 상부, 상안검, 주관절부, 손목관절부, hypothenar area, 서혜부, 둔부주름부 등이 사용된다.",
+   "ref) 표준성형외과학 3판 1권 피부이식 98p"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 222,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 16-15, 13-15, 2학년 성형외과학 본시 16-15",
+  "question": [
+   "FTSG(full thickness skin graft)의 donor site 중 얼굴과 color & texture match가 가장 좋은 곳은?",
+   "① Retroauricular area",
+   "② Inguinal area",
+   "③ Antecubital area",
+   "④ Gluteal area",
+   "⑤ Lateal thigh"
+  ],
+  "answer": [
+   "답: 1번",
+   "Full thickness skin graft에서 color match는 above shoulder에서 가장 좋습니다"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0222_1.png"
+  ]
+ },
+ {
+  "no": 223,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 예제 15-13, 재시 16-13",
+  "question": [
+   "복합조직이식술에 대한 설명 중 가장 옳은 것은?",
+   "① 비익이나 비배부에 중증도의 분층 결손시 주로 사용된다.",
+   "② 어린이에게 이식한 복합조직이식은 잘 생착되나 성장에 비례해서 성장하지 못한다.",
+   "③ 복합조직이식의 생존율을 높이기 위해 피부층보다 연골층을 더 넓게 만든다.",
+   "④ 이식조직은 수혜부 혈관접촉면으로부터 1.5cm까지 재혈관화가 잘 이루어진다.",
+   "⑤ 이식 후 dead white, pale pink, cyanotic color, healthy pink 순으로 색이 변한다."
+  ],
+  "answer": [
+   "답: 5번",
+   "종양",
+   "[피부종양]"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 224,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 22-1",
+  "question": [
+   "악성 흑색종의 특징 중 옳지 않은 것은?",
+   "① Asymmetry of lesion shape",
+   "② Border irregularity",
+   "③ Color homogenous",
+   "④ Diameter greater than 6mm",
+   "⑤ Evolution in size, shape or color"
+  ],
+  "answer": [
+   "답: 3번",
+   "해설: Malignant 의 특징 (ABCDE)",
+   "Asymmetry(병변 비대칭)",
+   "Border irregularity(경계가 불규칙함, 병변 부위마다 성장속도가 달라서)",
+   "Color change(heterogenous)(침습속도 다름 -> 진피내 색소 침착의 깊이가 다르기 때문에 부위마다 색깔이 다름)",
+   "Diameter(병변 직경이 6mm이상)",
+   "Evolution(크기가 커지며 앞서 언급한 특징들이 변화함)"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0224_1.png"
+  ]
+ },
+ {
+  "no": 225,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 23-19, 22-14",
+  "question": [
+   "햇빛에 많이 노출되는 환자에게서 발생하며 침습성 편평세포암으로 진행할 수 있는 병변은?",
+   "① Nevus sebaceous",
+   "② Actinic keratosis",
+   "③ Seborrheic keratosis",
+   "④ Lentigo simplex",
+   "⑤ Histiocytoma"
+  ],
+  "answer": [
+   "답: 2번",
+   "해설 : 사진복원 안돼서 17이 임의로 집어넣은 사진임. 사진과 설명은 넬리건 4판, 표준성형외과학에서 가져옴.",
+   "Nevus sebaceous(피지선모반) : Harmartoma의 일종으로, 두경부에 호발함. BCC등의 악성변화 가능성 있어 수술적 절제 필요. 외관은 표피모반과 유사(표피모반의 특징은 Hyperkeratosis와 papillomatosis입니다.)",
+   "Actinic keratosis(광선 각화증) : 표피내 초기 편평상피암(SCC)병변. 자외선 노출을 많이 받은 노년층에 호발. 시간 지나면 SCC로 간다. 수술적 절제 권장",
+   "(문제에 첨부된 사진이 더 광선각화증의 특징에 부합하는듯. 인설이 동반된 구진, 붉은 반점이 특징)",
+   "Seborrheic keratosis(지루성 각화증, 검버섯) : 피부 기저층 및 편평 상피에서 기원한 양성 피부병변. 노인성 각화증, 기저세포암, 악성 흑색종, 색소세포성 모반과 감별필요",
+   "Lentigo simplex(단순 흑색점) : 양성 신경릉기원 색소성 종양. 2-3mm 정도의 크기이며 smooth or jagged margin을 가짐. 기저층의 멜라닌세포 증식에 의해 생김. 3세 정도의 어린애한테 호발함. 절제 해볼 수 있다.",
+   "(추가적으로 햇빛노출에 생기는게 아니라고 함.)",
+   "Histiocytoma(A.K.A Dermatofibroma, 피부섬유종) : 사지에 호발하는 흔한 피부 종양. 대개 증상이 없음(가려움, 압통이 동반 될 수 있음(Are not uncommon)). 진피의 섬유모세포, 조직구(histocyte), 혈관 내피세포의 증식으로 생김. 증상없고 일상생활에 지장없으면 f/u",
+   "(넬리건에 사진이 없어서 표준성형외과학에서 가져옴. 과색소침착이 동반되는 결절이 특징임)"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0225_1.jpeg",
+   "img/ps/p0225_2.jpeg",
+   "img/ps/p0225_3.jpeg",
+   "img/ps/p0225_4.jpeg",
+   "img/ps/p0225_5.jpeg"
+  ]
+ },
+ {
+  "no": 226,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 22-10",
+  "question": [
+   "다음 중 sarcoma reconstruction에서 상지에 비해 하지에서 더 중요하게 고려하는 점은?",
+   "① 신경회복이 더 빠르다.",
+   "② 감염가능성이 낮다.",
+   "③ 술 후 모양이 중요하다.",
+   "④ 기립성 정맥압이 큰 영향을 미친다.",
+   "⑤ 체중지지보다 운동 범위가 중요하다."
+  ],
+  "answer": [
+   "답: 4번",
+   "해설 :",
+   "신경회복 느림",
+   "감염 잘되고 상처회복 느림",
+   "수술 후 모양이 덜 중요함",
+   "기립성 정맥압이 중요함",
+   "체중지지가 더 중요 (stability and weight bearing capability가 functional ROM보다 중요해)",
+   "Ref. 넬리건 4판 Volume IV Ch 4. Lower extremity sarcoma reconstruction",
+   "파트 분류가 이상하긴 한데 종양이긴 합니다. 피부는 아니고 soft tissue tumor인데 본 섭노에 그런 파트가 없기도하고 그렇다고 하지파트도 없고 해서 그냥 피부종양에 끼워넣음."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0226_1.png"
+  ]
+ },
+ {
+  "no": 227,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 21-09, 2학년 성형외과학 26-08",
+  "question": [
+   "Malignant melanoma의 특징이 아닌 것은?",
+   "① Asymmetry",
+   "② Border regularity",
+   "③ Color variegation",
+   "④ Diameter > 6mm",
+   "⑤ Evolution"
+  ],
+  "answer": [
+   "답: 2번",
+   "ABCDE : Asymmetry, Border irregularity, Color variation, Diameter > 6mm, Evolution"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 228,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 23-26, 유사: 21-9,  4학년 성형외과학 22-1",
+  "question": [
+   "Malignant melanoma의 임상적인 특징이 아닌 것은?",
+   "1) Asymmetry",
+   "2) Border irregularity",
+   "3) Color change",
+   "4) Diameter > 6mm",
+   "5) Early metastasis"
+  ],
+  "answer": [
+   "답: 5) Early metastasis",
+   "Malignant melanoma의 특징(ABCDE)",
+   "A(Asymmetry): 병변이 비대칭적이다.",
+   "B(Border irregularity): 병변의 부위마다 성장 속도가 달라서 경계가 불규칙적이다.",
+   "C(Color change): 침습의 속도에 따라 진피 내에 색소 침착의 깊이가 달라서 병변의 부위에 따라 색깔이 다르다.",
+   "D(Diameter): 병변의 직경이 6mm 이상이다.",
+   "E(Evolution): 성장하면서 앞서 언급한 특징들이 변화한다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 229,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 22-13, 21-13",
+  "question": [
+   "악성 흑색종 수술 시 safety margin을 결정하는 인자는?",
+   "① 병변의 크기",
+   "② 병변의 깊이",
+   "③ 림프절 침습 여부",
+   "④ 병변의 개수",
+   "⑤ 병변의 위치"
+  ],
+  "answer": [
+   "답: 2번",
+   "풀이) 병변의 깊이에 따라 절제 범위가 달라집니다. 예를 들어, in situ 병변은 0.5cm의 safety margin이 필요합니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 230,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 21-20",
+  "question": [
+   "Basal cell carcinoma 중 m/c type?",
+   "① Noduloulcerative",
+   "② Pigmented",
+   "③ Morpheaform",
+   "④ Superficial",
+   "⑤ Infilitrative"
+  ],
+  "answer": [
+   "답: 1번",
+   "Nodular basal cell carcinoma (classic BCC) (Fig. 1): most common type (50% to 80%) and occurs most often on sun-exposed areas of the head and neck (85% to 90%)."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 231,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 본시 19-15, 2학년 성형외과학 본시 15-15, 본시 13-3, 본시 12-1-2",
+  "question": [
+   "다음은 얼굴에 종양이 있어 조직검사시 흉터를 적게하기 위한 주름을 나타낸 그림이다. 무엇을 말하는 것인가?",
+   "① Rubin’s lines",
+   "② Bulacio’s lines",
+   "③ Cox’s lines",
+   "④ Relaxed skin tention lines",
+   "⑤ Straith’s lines"
+  ],
+  "answer": [
+   "답: 4번"
+  ],
+  "images_q": [
+   "img/ps/p0231_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 232,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 13-14",
+  "question": [
+   "7세 환아가 양측 수부와 얼굴에 다발성의 피부 질환을 가지고 내원하였다. 진단명은?",
+   "① Verruca Vulgaris",
+   "② Vurruca plana",
+   "③ Filiform wart",
+   "④ Verruca Plataris",
+   "⑤ Accuminate wart"
+  ],
+  "answer": [
+   "답: 1번",
+   "사마귀입니다. HPV는 주로 소아나 청소년에서 흔하며 손의 dorsal surface나 periungual(손발톱 주위)에서 흔하게 나타납니다"
+  ],
+  "images_q": [
+   "img/ps/p0232_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 233,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 12-1-4",
+  "question": [
+   "다음 환자의 진단은?",
+   "① Squamous cell carcinoma",
+   "② Basal cell carcinoma",
+   "③ Malignant melanoma",
+   "④ Paget’s disease",
+   "⑤ Actinic keratosis"
+  ],
+  "answer": [
+   "답: 4번",
+   "전형적인 Paget’s disease 양상의 유방사진입니다"
+  ],
+  "images_q": [
+   "img/ps/p0233_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 234,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 20-5",
+  "question": [
+   "표피낭종(epidermal cyst)에 대한 설명으로 옳은 것은?",
+   "1 - 부드러운 돔 모양으로 골 조직에 유착된 덩어리로 만져진다.",
+   "2 - 내피 전체가 적절하게 제거되지 않는 경우 재발하기 매우 쉬우므로 수술적 절제가 필요하다",
+   "3 - 큰 병변의 경우 내용물만 제거 후 항생제를 포함한 보존적 치료를 시행하기도 한다.",
+   "4 - 거대 낭종의 형태는 악성 변화를 하지 않는다",
+   "5 - 피부 부속기 기원의 종양으로 외력이나 염증에 의해 파열될 수 있다"
+  ],
+  "answer": [
+   "답: 2번"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0234_1.png"
+  ]
+ },
+ {
+  "no": 235,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 12-1-5",
+  "question": [
+   "다음 환자의 진단은?",
+   "① Epidermal cyst",
+   "② Pilar cyst",
+   "③ Dermoid cyst",
+   "④ Milia",
+   "⑤ Xanthoma"
+  ],
+  "answer": [
+   "답: 1번",
+   "Epidermal cyst는 squamous epithelium으로부터 기원한 양성 낭종입니다",
+   "Pilar cyst는 hair follicle에서 기원하므로 두피에서 주로 발견되며",
+   "Dermoid cyst는 피부에 생기는 teratoma이며",
+   "Mila는 코나 볼에 나타나는 작고 하얀 bump로 신생아에서 흔하며",
+   "Xanthoma는 황색종으로 가족성고지혈증 등에서 아킬레스건에서 흔하게 나타납니다"
+  ],
+  "images_q": [
+   "img/ps/p0235_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 236,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 12-1-1",
+  "question": [
+   "다음 환자 임상사진과 병리 소견상의 진단은?",
+   "① 전염성 연속증",
+   "② 다발성 편평사마귀",
+   "③ 다발성 피지선 모반",
+   "④ 다발성 선천성 거대 모반",
+   "⑤ 유방외 파젯병"
+  ],
+  "answer": [
+   "답: 1번",
+   "병리소견 상 반구형으로 솟아올라와있고 가운데가 뻥 비어있는 것으로 보아 물사마귀(전염성 연속증, molluscum contagiosum)입니다."
+  ],
+  "images_q": [
+   "img/ps/p0236_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 237,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 16-4",
+  "question": [
+   "Skin에서 premalignant lesion가 아닌 것?",
+   "① Actinic keratoses",
+   "② Leukoplakia",
+   "③ Xeroderma pigmentosum",
+   "④ Bowen Disease",
+   "⑤ Melanoma"
+  ],
+  "answer": [
+   "답: 5번",
+   "Skin의 전암성병변은 다음과 같습니다"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0237_1.png"
+  ]
+ },
+ {
+  "no": 238,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 본시 12-20, 4학년 성형외과학 본시 17-28, 12-6, 본시 12-25, 2학년 성형외과학 본시 14-9, 본시 13-7, 본시 12-2-14 전암성 피부 병변이 아닌 것은?",
+  "question": [
+   "① Actinic keratosis",
+   "② Bowen’s disease",
+   "③ Seborrheic keratosis",
+   "④ Keratocanthoma",
+   "⑤ Xeroderma pigmentosum"
+  ],
+  "answer": [
+   "답: 3번"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 239,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 본시 16-8, 15-6, 본시 13-16",
+  "question": [
+   "전암성 피부 병변이 아닌 것은?",
+   "① Actinic keratosis",
+   "② Bowen’s disease",
+   "③ Dermatofibroma",
+   "④ Xeroderma pigmentosum",
+   "⑤ Keratoacanthoma"
+  ],
+  "answer": [
+   "답: 3번"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 240,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 14-5",
+  "question": [
+   "전암성 피부 병변이 아닌 것은?",
+   "① Actinic keratosis",
+   "② Bowen’s disease",
+   "③ Xanthelasma",
+   "④ Xeroderma pigmentosum",
+   "⑤ Keratoacanthoma"
+  ],
+  "answer": [
+   "답: 3번"
+  ],
+  "images_q": [],
+  "images_a": []
+ }
+]

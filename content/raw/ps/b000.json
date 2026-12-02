@@ -1,0 +1,946 @@
+[
+ {
+  "no": 1,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 22-13",
+  "question": [
+   "피판술 후 허혈에 내성이 가장 강한 조직은?",
+   "① skin",
+   "② nerve",
+   "③ muscle",
+   "④ bone",
+   "⑤ intestine"
+  ],
+  "answer": [
+   "답: 1번",
+   "-넬리건 마테스 표준성형외과학 다 뒤져봐도 직접적으로 허혈에 제일 강하다 약하다 하는 언급은 없었습니다. flap뜨고 나서 허혈을 결정짓는 요인은 여러가지가 있습니다. 구글링해서 논문 찾아본 결과, 위에 언급된 조직들은 아무리 길어도 12시간이며(Nerve가 제일 취약합니다. Muscle이 그 다음. Bone, intestine은 12hr정도) Skin graft는 최장 48시간까지 버틸 수 있다고 합니다. 관련해서 언급된 부분이 마테스에 있어 첨부합니다."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0001_1.png"
+  ]
+ },
+ {
+  "no": 2,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 23-14, 22-13(유사)",
+  "question": [
+   "허혈에 가장 내성이 강한 조직은?",
+   "skin",
+   "muscle",
+   "nerve",
+   "bone",
+   "intestine"
+  ],
+  "answer": [
+   "답: 4) bone?",
+   "22년 문제는 “피판술 후” 허혈에 내성이 가장 강한 조직은? 이었고 이러면 답은 skin입니다.",
+   "하지만 이렇게 (일반적으로) 허혈에 가장 내성이 강한 조직은? 이라고 묻는다면 bone이라고 답해야 할 것 같습니다.",
+   "성형외과학 교과서만으론 정보가 제한되어 다양한 Reference들을 가져와 봤습니다.",
+   "“Muscle and nerve become non-viable after 4–6 h of acute ischemia, whereas skin and bone tolerate somewhat longer periods. The intestine, being highly metabolically active, is more sensitive.” - Sabiston Textbook of Surgery (Vascular Disorders & Acute Limb Ischemia)",
+   "근육·신경은 4–6시간 내 손상, 장은 더 짧고, 피부·뼈는 더 오래 견딤.",
+   "“Bone demonstrates remarkable tolerance to ischemia, surviving 12–24 h or longer, whereas muscle sustains irreversible damage after ~4 h of ischemia.” - Campbell’s Operative Orthopaedics (Soft-Tissue & Orthopaedic Trauma)",
+   "뼈는 12–24시간 이상 생존 가능, 근육은 약 4시간 내 비가역 손상.",
+   "“Skin in a flap can tolerate warm ischemia for up to ~12 h, while muscle and nerve sustain much shorter ischemia times.” - Grabb & Smith’s Plastic Surgery (Flap Physiology & Microvascular Surgery)",
+   "피부는 약 12시간까지 견딜 수 있으나 근육·신경은 더 짧음.",
+   "“Ischemia tolerance varies: skin and bone survive longer; muscle and nerve, being metabolically active, often necrose after 2–4 h.” - Mathes & Nahai’s Clinical Atlas of Muscle / Musculocutaneous Flaps",
+   "피부·뼈가 더 강하고, 근육·신경은 2–4시간 이내 손상.",
+   "“Bone cells are metabolically less active, giving them greater ischemic tolerance than highly active tissues such as muscle and nerve; skin lies intermediate.” - Gray’s Anatomy (Cell Biology & Tissue Metabolism)",
+   "대사율 낮은 뼈가 가장 내성, 피부 중간, 근육·신경 취약.",
+   "즉, 대략적인 허혈 내성은 Nerve는 2h 내외, Intestine은 3h 전후, Muscle은 4–6h, Skin은 ~12h, Bone은 12–24 h 이상임을 알 수 있으며 Bone > Skin > Muscle > Intestine > Nerve 순으로 허혈 내성이 강하다고 생각됩니다.",
+   "예외적으로 피판술 후라는 조건이 붙을 때 답이 달라지는 이유는, 피판술 후의 경우 혈류가 피부 피판 → 피하조직 → 근육 → 뼈 순으로 공급되기에 피부가 가장 혈류가 잘 공급되고 허혈에 오래 견디는 것이 아닐까… 생각됩니다.",
+   "솔직히 잘 모르겠습니다. 성형외과에서 이런 외과/정형외과 지식을 요구하는 게 너무 이상하기도 하고, “피판술 후”라는 조건이 복원이 안 된 게 아닐까요? 더 좋은 아이디어 있으시다면 제보 부탁드립니다…"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 3,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 23-16, 22-25, 3학년 성형외과학 본시 25-20",
+  "question": [
+   "Hemiglossectomy 후 재건에서 가장 선호되는 flap은?",
+   "1) Radial forearm",
+   "2) Medial sural a. perforator",
+   "3) Latissimus dorsi musculocutaneous",
+   "4) Tensor fascia lata musculocutaneous",
+   "5) Rectus abdominis musculocutaneous",
+   "2학년 두경부학 26-17",
+   "Tongue cancer 제거 수술 후 혀의 1/3 정도의 defect가 있을 때 가장 선호되는 재건 수술 방법은?",
+   "① Pentagonal anterolateral thigh musculocutaneous flap",
+   "② Anterolateral thigh musculocutaneous flap",
+   "③ Anterolateral thigh perforator flap",
+   "④ Radial forearm flap",
+   "⑤ Tensor fascia lata musculocutaneous flap"
+  ],
+  "answer": [
+   "답:1 번 / 4번",
+   "Ref. 넬리건 4판 Ch. III Section II Head and neck reconstruction 12. Oral cavity, tongue, and mandibular reconstructions",
+   "Tongue defect가 Half 이하이면 Radial forearm flap(RFF) 씁니다. Hemiglossectomy하면 얘를 flap으로 씀.",
+   "Half를 넘어간다-> ALT(anterolateral thigh)를, ALT가 안되겠으면 Rectus abdominis musculocutaneous (RAM) flap 씀.",
+   "2022년 본2 이 파트 수업하신 교수님은 RFF, RAM, ALT를 언급하셨다고 합니다. 야마는 RFF. 자세한 건 표를 참고해주세요.",
+   "[26-17 보완] 위 표(넬리건 Table 12.3)를 보기에 대입하면, 결손 크기가 커질수록 부피가 큰 피판을 씁니다. 혀의 1/3 결손은 hemi 이하이므로 얇고 잘 접히는 Radial forearm flap이 답입니다.",
+   "① Pentagonal anterolateral thigh musculocutaneous flap: total glossectomy(전절제)",
+   "② Anterolateral thigh musculocutaneous flap: three-quarter(3/4) 결손",
+   "③ Anterolateral thigh perforator flap: two-third(2/3) 결손. Hemi 결손에서는 대안(alternative)",
+   "④ Radial forearm flap: hemi(1/2) 이하 결손의 preferred option",
+   "⑤ Tensor fascia lata musculocutaneous flap: 표에 없는 피판"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0003_1.png"
+  ]
+ },
+ {
+  "no": 4,
+  "section": "두경부 재건 성형",
+  "tag": "2 학년 두경부학 성형외과학 본시 23-26, 22-26",
+  "question": [
+   "Tongue cancer 제거 수술 후 혀의 1/3 정도의 defect가 있을 때 가장 선호되는 재건 수술 방법은?",
+   "① Pentagonal anterolateral thigh musculocutaneous flap",
+   "② Anterolateral thigh musculocutaneous flap",
+   "③ Anterolateral thigh perforator flap",
+   "④ Radial forearm flap",
+   "⑤ Tensor fascia lata musculocutaneous flap"
+  ],
+  "answer": [
+   "답: 4 번",
+   "위 문제 해설참고"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 5,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 본시 22-12",
+  "question": [
+   "다음 그림의 피판술의 명칭은?",
+   "① Dufourmental",
+   "② Limberg",
+   "③ Abbe",
+   "④ Bilobed",
+   "⑤ V-Y advancement"
+  ],
+  "answer": [
+   "답: 1번",
+   "기존 짤야였던 Limberg flap은 B 사진으로 마름모에서 아래쪽으로 수직 절개창을 내어 마름모와 절개창이 이루는 각도가 양쪽이 같은 반면 22년도 본 문제는 C 사진으로 절개창을 환자 기준 왼쪽으로 틀어서 디자인 한 것으로 Limberg flap을 변형시킨 Dufourmentel flap입니다."
+  ],
+  "images_q": [
+   "img/ps/p0005_1.png"
+  ],
+  "images_a": [
+   "img/ps/p0005_2.png"
+  ]
+ },
+ {
+  "no": 6,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 21-01",
+  "question": [
+   "다음 사진과 같은 피판의 명칭은?",
+   "① Bilobed",
+   "② Hatchet",
+   "③ Estlander",
+   "④ Rotation",
+   "⑤ Limberg"
+  ],
+  "answer": [
+   "답: 5번",
+   "Limberg flap은 아래 그림처럼 마름모꼴의 defect가 있을 때 그림과 같이 incision을 넣고 끌어올려서 메꾸는 방식입니다. 몸의 거의 모든 곳에 사용할 수 있다고 합니다. (아래 그림 알파벳들의 위치변화를 보면 이해가 쉽습니다)",
+   "출처 : Plastic surgery, 4th edition, Neligan"
+  ],
+  "images_q": [
+   "img/ps/p0006_1.png"
+  ],
+  "images_a": [
+   "img/ps/p0006_2.png",
+   "img/ps/p0006_3.png"
+  ]
+ },
+ {
+  "no": 7,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 본시 23-10, 22-12(유사), 4학년 성형외과학 21-01(유사)",
+  "question": [
+   "다음 그림의 국소피판술의 명칭은?",
+   "- 코 부위 시술하는 모습 보여줌, 공식 답은 아니지만 답은 (스포방지, 아래 참고)였다고 합니다.",
+   "Dufourmental",
+   "Limberg",
+   "Abbe",
+   "Bilobed",
+   "V-Y advancement"
+  ],
+  "answer": [
+   "답: 4) Bilobed?",
+   "Bilobed였다고 합니다. 문항의 그림이 복원되지 않아 복원자의 말을 믿을 수밖에 없을 것 같습니다… 탈야 문항이기에 실제 시험에서 무슨 일러스트가 나올지는 알 수 없습니다만 Neligan에서 다루는 Bilobed flap은 다음과 같습니다.",
+   "Bilobed flap은 주로 코끝이나 코 측벽처럼 피부가 잘 늘어나지 않는 부위의 결손에 쓰입니다. 시각적으론 하나의 축을 공유하는 두 개의 작은 소엽을 연속으로 회전시켜 첫 소엽이 결손을 덮고 두 번째 소엽이 첫 Donor site를 닫게 되며, 절개선은 부채꼴 모양의 반달 두 개가 이어진 형태로 그려진다고 합니다.",
+   "+",
+   "탈야 대비할 사람만…",
+   "Limberg (rhomboid) flap은 전형적인 마름모 모양 결손을 닫기 위해 설계된 국소 전위피판으로, 결손이 60°–120° 각을 가진 마름모 형태일 때 한 꼭짓점에서 삼각형 피판을 뽑아 옆으로 당겨 닫으며, 봉합 후의 흉터가 Z자 또는 마름모+삼각형 모양으로 남습니다.",
+   "Dufourmentel flap은 Limberg flap의 변형이자 불규칙 사각형이나 마름모 모양의 피부 결손을 덮기 위한 국소 전위피판으로, 주로 얼굴이나 두피 등 비교적 피부가 움직일 수 있는 부위에서 사용되며, 결손 옆에서 삼각형 모양 피판을 회전시켜 닫으며 절개선이 마름모 한쪽 각에서 비스듬히 뻗어나오는 형태를 보입니다.",
+   "Abbe flap은 입술의 결손을 복원하기 위해서 반대쪽 입술에서 전층 피판을 가져오는 방법으로, 두 입술이 조직 다리로 연결된 모습으로 나타나며, 피판이 반대편 입술과 연결된 상태로 남아 있다가 일정 기간 후 절단합니다.",
+   "V-Y advancement flap은 직선 방향으로 전진시키는 국소 피판으로, 비교적 작은 결손을 닫는 데 쓰입니다. 처음에 V자 절개를 가하고 피판을 앞으로 밀어 넣어 닫으면 최종 봉합선이 Y자로 변합니다.",
+   "Abbe | V-Y advancement",
+   "++ 기존 야마 답이었던 Limberg, Dufourmental는 절개창이 다음과 같습니다.",
+   "Limberg | Dufourmental"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0007_1.png",
+   "img/ps/p0007_2.png",
+   "img/ps/p0007_3.jpeg",
+   "img/ps/p0007_4.png",
+   "img/ps/p0007_5.png",
+   "img/ps/p0007_6.png"
+  ]
+ },
+ {
+  "no": 8,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 20-08",
+  "question": [
+   "천공지 피판(perforator flap)의 장단점으로 옳은 것은?",
+   "1 - perforator vessels의 위치와 크기의 일관성",
+   "2 - 피판 디자인의 다양성",
+   "3 - 근육소실로 인한 기능적 손실",
+   "4 - 수술 후 회복 지연",
+   "5 - 공여부 기능 상실의 증가"
+  ],
+  "answer": [
+   "답:  2번"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0008_1.png"
+  ]
+ },
+ {
+  "no": 9,
+  "section": "두경부 재건 성형",
+  "tag": "4 학년 성형외과학 21-20",
+  "question": [
+   "다음 중 하악뼈와 주위 연부조직의 결손으로 인해 재건을 시행할 때 가장 적합하여 임상에서 많이 쓰이는 피판은?",
+   "① Anterolateral thigh free flap",
+   "② Fibular osteocutaneous free flap",
+   "③ Latissimus dorsi free flap",
+   "④ Superior gluteal artery perforator flap",
+   "⑤ Radial forearm free flap"
+  ],
+  "answer": [
+   "답: 2 번",
+   "해설: Fibular osteocutaneous free flap: Mandible 재건 시 1st choice",
+   "① ALT flap: tongue 재건시 가장 많이 사용",
+   "③ LD free flap: 안면부, 유방재건에 사용",
+   "④ SGAP: 유방재건에 사용",
+   "⑤ Radial forearm free flap: tongue 재건에 사용",
+   "(본2 강의록: 두경부 종양 및 재건 – 신호성 교수님)"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0009_1.png"
+  ]
+ },
+ {
+  "no": 10,
+  "section": "두경부 재건 성형",
+  "tag": "4 학년 성형외과학 21-26",
+  "question": [
+   "다음과 같은 피판의 명칭은? (그림)",
+   "① key stone flap",
+   "② Limberg flap",
+   "③ Free flap",
+   "④ V-Y advancement flap",
+   "⑤ Propeller flap"
+  ],
+  "answer": [
+   "답: 5번",
+   "해설:Propeller flap을 포함한 국소 피부피판술",
+   "Bi-pedicled flap이나 perforator based advancement flap도 쉽게 선택할 수 있는 재건 방법이다. 그렇지만 많은 경우에는 연부조직 결손 부위 주변까지도 혈류저하이나 부종 등의 경미한 손상이 존재하는 경우가 많아 주의 깊게 관찰하고 피판을 선택하여야 한다. 특히, propeller flap의 발전으로 보다 쉽게 연부조직 결손을 재건할 수 있게 되었다. 그러나 하지의 재건 특히 무릎아래의 경우에는 건강한 연부조직이 여유롭지 않고 외상으로 인해 천공지가 손상 받는 등 적용할 수 있는 적응증이 넓지 않다. (표준성형외과학 2권 p343)",
+   "교과서에 그림은 없고 텍스트만 찾을 수 있었습니다  그림 눈에 바르시면 될 것 같습니다"
+  ],
+  "images_q": [
+   "img/ps/p0010_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 11,
+  "section": "두경부 재건 성형",
+  "tag": "4 학년 성형외과학 21-30",
+  "question": [
+   "Large central scalp defect의 재건을 위한 다음 그림과 같은 피판명은? (그림)",
+   "① key stone flap",
+   "② Limberg flap",
+   "③ Free flap",
+   "④ V-Y advancement flap",
+   "⑤ Propeller flap"
+  ],
+  "answer": [
+   "답: 1번",
+   "해설: 교과서에 없는 내용이라 관련 논문에서 설명 가져왔습니다. 야답하면 될 것 같아요",
+   "One such modality of multi-flap closure, the Orticochea flap, is an excellent option for scalp reconstruction as it decreases operative time, may provide hair-bearing skin, and potentially avoids the risks of general anesthesia in debilitated patients.",
+   "https://pubmed.ncbi.nlm.nih.gov/27311343/"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 12,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 23-20, 22-27,  21-27",
+  "question": [
+   "유리피판술 (free flap) 수술 시행시 비교적 공여부 합병증이 적고 혈관분포의 변이가 적어 널리 사용되는 피판 술식은?",
+   "① DIEP (Deep inferior epigastric artery perforator) flap",
+   "② Radial forearm free flap",
+   "③ SCIP (Superficial circumflex iliac artery perforator) free flap",
+   "④ TDAP (thoracodorsal artery perforator) free flap",
+   "⑤ ALT (Anterolateral thigh) free flap"
+  ],
+  "answer": [
+   "답: 4번",
+   "Thoracodorsal artery는 2.5mm로, 상대적으로 큰 직경과 predictability, 그리고 minimal anatomic variation 등의 이유로 LD flap은 highly reliable합니다.",
+   "출처 : Plastic surgery, 4th edition, Neligan"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 13,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 본시 22-09",
+  "question": [
+   "다음은 유리피판술 시행 후 3일째(POD #3) 나타난 소견이다. 가장 의심되는 원인 중 가장 적합한 것은?",
+   "① 감염",
+   "② 환자의 고혈당",
+   "③ 정맥 기능 부전",
+   "④ 동맥 기능 부전",
+   "⑤ 지방 괴사"
+  ],
+  "answer": [
+   "답: 3번",
+   "venous outflow 의 문제로 피판 봉합 부위 부근에 울혈로 인해 피부 색이 어두워 진것이 보입니다. 같은 사진이 저널에 실려있었습니다.",
+   "Salvage of late flap compromise in deep inferior epigastric perforator flaps: To revise or not to revise"
+  ],
+  "images_q": [
+   "img/ps/p0013_1.png"
+  ],
+  "images_a": [
+   "img/ps/p0013_2.png"
+  ]
+ },
+ {
+  "no": 14,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 두경부학 성형외과학 21-12",
+  "question": [
+   "코 재건 시 사용되는 paramedian forehead flap에 대한 설명으로 옳은 것은?",
+   "① Flapdivision은 1주일 후에 시행한다.",
+   "② Flap pedicle extension은 eyebrow 상방까지만 진행한다.",
+   "③ Flap distal 1/3은 subgaleal plane으로 거상한다.",
+   "④ Flap middle 1/3은 주로 subcutaneous plane으로 거상하며 비교적 박리하기 어렵다.",
+   "⑤ Flap pedicle은 supra-trochlear vessel에 기반한다."
+  ],
+  "answer": [
+   "답:5번",
+   "해설: Flap division이 무엇을 의미하는지 잘 모르겠는데, stage 사이 시간 간격을 의미한다면, Forehead flap에서 stage 사이 간격은 4주이다. (참고 : nasolabial flap의 stage 사이 간격은 3주. 2020년에는 출제되지 않았던 것 같지만 당시 교수님 강조점이었습니다.)",
+   "Flap pedicle extension은 hairline까지 진행하기도 한다.",
+   "Flap distal 1/3은 subcutaneous plane으로 거상한다.",
+   "Flap middle 1/3은 frontalis m. 까지 거상한다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 15,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 두경부학 25-15",
+  "question": [
+   "코를 재건하기 위해 사용되는 피판으로, supratrochlear artery로부터 혈액을 공급받는 다음과 같은 수술 방법은?",
+   "① Median forehead flap",
+   "② Midline forehead flap",
+   "③ Nasolabial fold flap",
+   "④ Paramedian forehead flap",
+   "⑤ Temporoparietal fascia flap"
+  ],
+  "answer": [
+   "답: ④ Paramedian forehead flap",
+   "문제 내용이 곧 해설이라 풀이할 내용이 없습니다…",
+   "Paramedian forehead flap은 Supratrochlear artery를 혈관 축으로 하는 Axial pattern flap으로, 코 재건(Rhinoplasty / Nasal reconstruction) 시 가장 자주 사용되는 피판입니다.",
+   "+ Median forehead flap과 Midline forehead flap은 혈류 공급이 불확실하여 현재는 거의 쓰이지 않습니다.",
+   "Nasolabial fold flap은 Facial artery 가지를 혈관 축으로 하며 주로 코날개나 주변 얼굴의 작은 결손 치료에 사용합니다.",
+   "Temporoparietal fascia flap은 Superficial temporal artery를 혈관 축으로 하며 이마, 안면, 귀 등 광범위한 재건에 적합합니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 16,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 두경부학 성형외과학 21-13",
+  "question": [
+   "Nasolabial flap에 대한 설명으로 옳은 것은?",
+   "① Facial a. 및 angular a.에 의해 혈행 공급을 받는다.",
+   "② Lateral cheek excess skin을 이용한 flap 이다.",
+   "③ Tip이나 dorsum defect coverage에 유용하다.",
+   "④ Zygomaticus major m.은 flap에 포함시키지는 않는다.",
+   "⑤ 2cm 이상의 큰 defect coverage에 유용하다."
+  ],
+  "answer": [
+   "답: 1번",
+   "해설:medial cheek, just lateral to the nasolabial fold의 excess skin을 이용한 flap이다.",
+   "One stage nasolabial flap의 경우 sidewall과 ala // Two stage nasolabial flap의 경우 ala, columella, upper lip defect coverage에 유용하다.",
+   "flap의 혈류를 보강하기 위하여 필요하다면 zygomaticus major m.를 flap에 포함시킬 수 있다.",
+   "- 2cm 이상의 defect는 one stage / two stage 막론하고 cover하기 힘들다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 17,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 17-4, 3학년 성형외과학 본시 15-19, 2학년 성형외과학 본시 15-11, 14-11, 13-8, 12-1-12, 12-2-23",
+  "question": [
+   "공여부에서 피판을 완전히 떼내어 그 피판의 동맥과 정맥을 미세혈관 수술로 수혜부 동맥과 정맥에 문합시켜줌으로써 혈액 공급을 받는 피판은?",
+   "① Mycocutaneous flap",
+   "② Local flap",
+   "③ Distant flap",
+   "④ Random flap",
+   "⑤ Free flap"
+  ],
+  "answer": [
+   "답: 5번",
+   "Free flap에 대한 설명입니다"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 18,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 17-6, 3학년 성형외과학 본시 16-6, 2학년 성형외과학 본시 14-20, 본시 13-5",
+  "question": [
+   "다음 중 피판의 혈행에 대한 검사 중 주관적 검사인 것은?",
+   "① Capillary blanching test",
+   "② Ultrasound Doppler",
+   "③ Surface temperature",
+   "④ Dye test",
+   "⑤ pH 검사"
+  ],
+  "answer": [
+   "답: 1번",
+   "주관적 검사로는 capillary refill test, 피판의 색깔과 온도 측정, needle로 출혈 유발하여 출혈 유무 및 색깔 확인 등이 있고",
+   "객관적 검사로는 도플러 혈류 측정기 등이 있습니다.",
+   "17) Capillary blanching test란 피부를 꾹 눌러서 하얗게 만든 다음 원래 피부 색으로 돌아오는 지 보는 검사입니다. 딱 봐도 주관적이죠?"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 19,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 12-1-9",
+  "question": [
+   "피판의 혈행을 확인할 수 있는 주관적 검사법이 아닌 것은?",
+   "① 피판의 색깔",
+   "② Capillary refilling",
+   "③ 피판의 온도",
+   "④ needle로 출혈을 유발해서 출혈 유무 및 출혈의 색깔을 확인한다.",
+   "⑤ 도플러 혈류측정기"
+  ],
+  "answer": [
+   "답: 5번",
+   "위의 해설 참고"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 20,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 17-21, 3학년 성형외과학 본시 16-19, 15-16, 2학년 성형외과학 본시 14-12, 본시 13-15",
+  "question": [
+   "피판의 적응증에 대한 설명 중 옳지 않은 것은?",
+   "① 혈관분포가 빈약한 창상을 덮어야 할 경우",
+   "② 유아조직이 차오른 곳을 덮어야 할 경우",
+   "③ 돌출된 뼈와 피부사이에 두꺼운 연조직의 메워넣기가 필요한 경우",
+   "④ 피판밑에 있는 조직에 이차수술이 필요한 경우",
+   "⑤ 안면 구조물을 재건하여야 할 경우"
+  ],
+  "answer": [
+   "답: 2번",
+   "피판술의 적응증은 아래와 같습니다"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0020_1.png"
+  ]
+ },
+ {
+  "no": 21,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 16-6",
+  "question": [
+   "피판의 가장자리는 괴사가 될 가능성이 있는 열상의 종류로 뚜껑문 모양의 반흔이 잘 생기므로 주의가 필요한 손상은?",
+   "① Contusion",
+   "② Abrasion",
+   "③ Traumatic tattoo",
+   "④ Avulsive laceration",
+   "⑤ Animal bite"
+  ],
+  "answer": [
+   "답: 4번",
+   "17) 아래 그림처럼 피부가 들려 찢기는 경우 상하좌우아래에서 이루어지던 혈액순환이 우측 한 군데 방향의 혈액순환만 남아 해당 부위에 congestion이나 lymphedema가 생겨 튀어나와 보이게 될 수 있는데, 이를 trapdoor deformity(뚜껑문 반흔)이라고 합니다."
+  ],
+  "images_q": [
+   "img/ps/p0021_1.png",
+   "img/ps/p0021_2.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 22,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 12-1-8",
+  "question": [
+   "유리 피판술의 단점에 해당하는 것은?",
+   "① 여러 단계의 수술이 필요하다",
+   "② 커다란 피판은 사용이 어렵다",
+   "③ 공여부의 반흔이 미용적으로 나쁘다.",
+   "④ 수혜부의 건강한 혈관이 있어야 수술이 가능하다",
+   "⑤ 수술 후 피판의 혈류가 유경피판에 비해 우수하지 못하다"
+  ],
+  "answer": [
+   "답: 4번",
+   "유리 피판은 공여부에서 피판을 완전히 떼내어 그 피판의 동맥과 정맥을 미세혈관수술로 수혜부 동맥과 정맥에 문합시켜 blood supply를 제공하므로 수혜부의 건강한 혈관이 있어야 수술이 가능한 단점이 있습니다. 장점으로는 one step으로 수술이 가능하며 공여부 선택이 자유롭고 미용적인 이점,  커다란 조직도 이식이 가능한 것이 장점입니다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 23,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 12 -2-06",
+  "question": [
+   "다음 그림에서 septocutaneous flap을 시행할 때 혈관경으로 사용할 수 있는 혈관은?",
+   "① 1",
+   "② 2",
+   "③ 3",
+   "④ 4",
+   "⑤ 5"
+  ],
+  "answer": [
+   "답: 5번",
+   "1번은 direct cutaneous perforator flap",
+   "2번은 mucocutaneous perforator flap",
+   "5번은 septocutaneous flap을 할 때 사용할 수 있습니다",
+   "17) 혈관경(vascular pedicle)은 쉽게 말해 flap의 동맥 정맥입니다. Perforator vessel은 주행 위치에 따라 direct cutaneous / septocutaneous / musculocutaneous perforator로 나눌 수 있는데, 이 중 5번인 septocutaneous perforator를 사용하는 flap이 septocutaneous flap입니다.",
+   "아래는 문제의 그림이 실린 논문의 각 혈관들에 대한 설명입니다.",
+   "(1) “Direct perforators” perforate the deep fascia only.",
+   "(2) “Indirect muscle perforators” predominantly supply the subcutaneous tissues.",
+   "(3) “Indirect muscle perforators” predominantly supply the muscle, but with secondary branches to the subcutaneous tissues.",
+   "(4) “Indirect perimysial perforators” travel within the perimysium between muscle fibers before piercing the deep fascia.",
+   "(5) “Indirect septal perforators” travel through the intermuscular septum before piercing the deep fascia.",
+   "[미세혈관수술]"
+  ],
+  "images_q": [
+   "img/ps/p0023_1.png"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 24,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 23-10",
+  "question": [
+   "미세혈관 접합술 이후 시행하는 술기이다. 술기 이름은? (비슷한 사진)",
+   "Block test",
+   "Contraction test",
+   "Empty and filling test",
+   "Blood clot test",
+   "?"
+  ],
+  "answer": [
+   "답: 3) Empty and filling test",
+   "풀이: 탈야긴 한데 그림만 보고도 재치 있게 맞혀낼 만한 것 같습니다.",
+   "Empty and Filling test는 미세혈관 문합 후 혈관의 개통성을 확인하는 술기로, 미세 포셉으로 문합 부위의 원위부 혈관을 부드럽게 압박하여 혈액을 비워낸 뒤 압박을 풀면 혈액이 신속히 다시 차는지를 관찰합니다.",
+   "혈류가 정상적으로 흐르면 빠르게 충만된다고 판단, 충만이 지연되거나 없으면 혈전·문합부 폐쇄 등을 의심하여 재개통 조치가 필요합니다.",
+   "+탈야 대비할 사람만…",
+   "Block test는 문합부 근위부를 순간적으로 차단했다가 해제하며 문합부의 혈류 반응을 보는 술기로, 차단을 해제할 시 원위부 혈관이 즉시 충만되면 개통성이 양호하다고 판단, 지연되거나 충만되지 않으면 폐쇄를 의심합니다.",
+   "Contraction test는 문합 후 혈관 주위의 작은 근육섬유나 혈관벽이 자발적으로 수축·맥동하는지 관찰하는 술기로, 맥동이 뚜렷하면 혈류가 흐르고 있다는 간접 지표가 되며, 혈류가 없으면 벽이 축 늘어져 맥동·수축이 없다고 판단합니다.",
+   "Blood clot test는 문합된 혈관을 미세 포셉으로 살짝 눌러 혈전(clot)이 나오는지 확인하는 술기로, 문합 부위에 혈전이 있으면 혈류 장애 가능성이 있기에 필요 시 혈전을 제거해 재개통 조치가 필요합니다."
+  ],
+  "images_q": [
+   "img/ps/p0024_1.jpeg"
+  ],
+  "images_a": []
+ },
+ {
+  "no": 25,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 21-27",
+  "question": [
+   "미세혈관수술 시 문합할 혈관의 직경 차이가 3:1 이상인 경우 적합한 방법은?",
+   "① 물리적인 확장",
+   "② 비스듬하게 절단",
+   "③ 작은혈관의 측면 절개",
+   "④ 정맥 이식",
+   "⑤ 레이져를 이용한 문합"
+  ],
+  "answer": [
+   "답: 4번",
+   "Vein graft가 필요한 경우는 다음과 같습니다."
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0025_1.png"
+  ]
+ },
+ {
+  "no": 26,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 본시 15-17, 본시 13-10, 4학년 성형외과학 본시 14-10, 2학년 성형외과학 본시 15-18, 본시 14-13, 본시 13-16",
+  "question": [
+   "미세혈관 연결술(microvascular anastomosis)에서 연결할 혈관 사이에 간격이 크거나 연결 부위의 과도한 긴장을 예방하기 위해 사용되는 방법은?",
+   "① End to end anastomosis",
+   "② End to side ananstomosis",
+   "③ Key structure",
+   "④ Vein graft",
+   "⑤ Sleeve anastonosis"
+  ],
+  "answer": [
+   "답: 4번",
+   "Vein graft가 필요한 경우는 다음과 같습니다"
+  ],
+  "images_q": [],
+  "images_a": [
+   "img/ps/p0026_1.png"
+  ]
+ },
+ {
+  "no": 27,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 10-15, 2학년 성형외과학 본시 11-14",
+  "question": [
+   "미세혈관수술(Microsurgery)에서 정맥 이식(vein graft)을 시행하는 적응은?",
+   "가. 문합할 혈관사이의 간격이 커서 과도한 긴장이 예상될 때",
+   "나. 혈관 직경의 차이가 클 때",
+   "다. 해부학적으로 문합이 어려운 부위",
+   "라. 한 개의 혈관으로부터 여러 개의 혈관을 문합할 경우",
+   "① 가, 나, 다",
+   "② 가, 다",
+   "③ 나, 라",
+   "④ 라",
+   "⑤ 가, 나, 다, 라"
+  ],
+  "answer": [
+   "답: 5번",
+   "위의 해설 참고"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 28,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 17-27",
+  "question": [
+   "정맥 이식술의 적응증으로 옳지 않은 것은?",
+   "① 피판의 혈관줄기가 짧아서 이것을 연장해야 할 경우",
+   "② 긴 혈관 결손이 있는 경우",
+   "③ 해부학적으로 접근하기가 곤란한 곳에 피판의 혈관줄기를 연결해 주어야 할 경우",
+   "④ 혈관 굵기에 차이가 없는 경우",
+   "⑤ 단일 혈관을 여러 혈관에 연결하고자 할 경우"
+  ],
+  "answer": [
+   "답: 4번",
+   "위의 해설 참고"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 29,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 20-13",
+  "question": [
+   "정맥 이식술에 대한 설명으로 옳은 것은?",
+   "1 - 동맥이식에 비해 공여부가 제한되어 있다.",
+   "2 - 혈관 직경의 차이를 해결할 수 없다",
+   "3 - 이식한 정맥의 길이가 길수록 유리하다",
+   "4 - 작은 정맥도 밸브를 갖고 있을 수 있으므로 원래의 혈류방향이 바뀌지 않도록 한다.",
+   "5 - 정맥 이식은 동맥이식보다 혈관 벽이 얇기 때문에 동맥이식보다 수술난이도가 낮다."
+  ],
+  "answer": [
+   "답: 4)",
+   "1 - 동맥은 밸브가 없고, 형태가 잘 유지되며, 조작하기가 쉽고, 또한 첫 3주 동안 prostacyclin 성분을 분비하여 항혈전 효과를 나타내므로 동맥이식이 여러 가지 면에서 정맥이식에 비래 장점이 많으나 공여부가 제한되어 있다.",
+   "3 - 이식한 정맥의 길이가 과도하게 길면 혈전이 생기거나 혈관이 꼬여서 혈류가 막힐 가능성이 높으므로 적당한 길이를 이식해 주는 것이 중요하다.",
+   "4 - 작은 정맥도 밸브를 갖고 있을 수 있으므로, 원래의 혈류방향이 바뀌지 않도록 한쪽끝에 표시를 하거나 클램핑을 해 둔다.",
+   "5 - 정맥은 혈관 벽이 얇기 때문에 동맥보다는 난이도가 높고, 특히 직경이 작은 정맥은 더욱 어렵다."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 30,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 16-11, 13-11, 본시 10-23, 2학년 성형외과학 본시 11-13",
+  "question": [
+   "미세혈관 수술시 사용하는 헤파린의 작용이 아닌 것은?",
+   "① Platelet aggregation을 억제한다.",
+   "② Antithrombin II를 활성화한다.",
+   "③ Blood viscosity 를 낮춘다.",
+   "④ Reperfusion injury 를 낮춘다.",
+   "⑤ 혈장량을 증가시킨다."
+  ],
+  "answer": [
+   "답: 5번",
+   "헤파린은 thrombin을 비활성화하고, anitithrombin을 활성화시킵니다. 혈장량을 증가시키는 것은 dextran에 대한 설명입니다"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 31,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 15-14",
+  "question": [
+   "혈관벽의 구조에서 동맥에서 가장 두껍고 주로 민무늬근세포(Smooth muscle cell)로 구성되어 있으며 동맥 봉합시 주로 봉합하게 되는 층은?",
+   "① Tunica intima",
+   "② Endothelium",
+   "③ Internal elastic lamina",
+   "④ Tunica media",
+   "⑤ Tunica adventitia"
+  ],
+  "answer": [
+   "답: 4번",
+   "중막은 혈관벽에서 가장 두꺼운 층으로 원형무늬근, 탄력섬유, 콜라겐, 다당류 등으로 구성되어있습니다",
+   "[골이식]"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 32,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 본시 19-9",
+  "question": [
+   "하악뼈와 주위 연부조직의 결손으로 인해 재건을 시행할 때 가장 적합하여 임상에서 많이 쓰이는 피판은 무엇인가?",
+   "① Anterolateral thigh free flap",
+   "② fibular osteocutaneous free flap",
+   "③ latissimus dorsi free flap",
+   "④ Transverse Rectus Abdominis muscle free flap",
+   "⑤ radial foramen free flap"
+  ],
+  "answer": [
+   "답: 2번",
+   "아래턱 재건을 위해 사용할 피판 중 종아리뼈는 가장 다양한 재건을 가능하게 해주기 때문에 첫번째로 고려합니다"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 33,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 15-17",
+  "question": [
+   "아래턱뼈 재건에 첫번째 방법으로 고려될 수 있는 피판의 종류는?",
+   "① Fibular free flap",
+   "② Radial forearm free flap",
+   "③ Local transposition flap",
+   "④ Tibial free flap",
+   "⑤ Pedicled TRAM flap"
+  ],
+  "answer": [
+   "답: 1번",
+   "위의 해설 참고"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 34,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 23-29",
+  "question": [
+   "Vascularized bone flap 20cm of bone segment와 large skin paddle을 함께 harvest 할 수 있으며 pedicle diameter 가 1.5-2.5 mm로 size match 가 용이한 flap 은?",
+   "Scapular osteomusculocutaneous flap",
+   "Circumflex iliac osteocutaneous flap",
+   "Fibular free flap",
+   "Pectoralis major osteomusculocutaneous flap",
+   "Trapezius osteomusculocutaneous flap"
+  ],
+  "answer": [
+   "답: 3) Fibular free flap",
+   "풀이: Fibular free flap(비골 유리 피판)은 긴 뼈(20cm 이상)와 넓은 피부판(skin paddle)을 동시에 채취할 수 있으며, 혈관경(pedicle diameter)이 1.5–2.5 mm로 크기가 맞는 것이 특징입니다.",
+   "실제로 성인에서 fibula bone flap은 22–26cm까지 harvest가 가능하고, 피부판도 10–30cm까지 넓게 채취할 수 있습니다.",
+   "혈관경은 peroneal artery가 1.5–2.5 mm로, 미세혈관 문합에 적합한 크기입니다.",
+   "이 flap은 긴 뼈 결손이나 광범위 연부조직 결손이 동반된 재건에 널리 쓰이며, 피부판을 함께 포함시킬 수 있어 다양한 재건에 유리하다고 하네요,,",
+   "."
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 35,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 12-3, 2학년 성형외과학 본시 12-2-4",
+  "question": [
+   "다음 중 혈관화 골이식의 골 종류 중 많은 양의 해면골 채취가 가능하고 해면골 이식만 사용할 경우 윤곽의 불균형이 적은 장점을 가진 것은?",
+   "① 장골",
+   "② 늑골",
+   "③ 요골",
+   "④ 견갑골",
+   "⑤ 두개골"
+  ],
+  "answer": [
+   "답: 1번",
+   "엉덩뼈는 크고 해면골을 채취하기 용이하며, 곡면으로 생겨 곡면을 필요로 하는 부분에 사용하기 적합합니다",
+   "17) 장골 = Ilium = 엉덩뼈"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 36,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 본시 16-18, 15-26",
+  "question": [
+   "골 이식의 생착에 대한 설명으로 옳은 조합은?",
+   "가. Osteoconduction이 잘 일어나기 위해서는 Bone-to-bone contact가 이루어져야 한다.",
+   "나. Cortical bone graft가 cancellous bone graft보다 osteogenesis가 잘 일어난다.",
+   "다. Hydroxyapatitie는 osteoinduction을 일으키지 않는다.",
+   "라. Xenograft는 osteoconduction을 일으키지 않는다.",
+   "① 가, 나, 다",
+   "② 가, 다",
+   "③ 나, 라",
+   "④ 라",
+   "⑤ 가, 나, 다, 라"
+  ],
+  "answer": [
+   "답: 2번",
+   "나. 뼈 발생은 cancellous bone에서 더 현저하게 이루어집니다",
+   "라. 뼈 전도는 자가뼈이식이나 동종뼈이식 뿐 아니라 비생물재료와 가공한 비생물화된 뼈를 넣어주었을 때도 일어납니다.",
+   "가, 다는 맞는 설명입니다",
+   "17) 이식한 뼈이식편은 뼈발생(osteogenesis), 뼈유도(osteoinduction), 뼈전도(osteoconduction)의 세 가지 생리적인 역할을 합니다.",
+   "이식재의 종류에 따라 이런 역할 한 가지 이상을 각기 다른 정도로 수행합니다.",
+   "* 피질골(=겉질뼈, cortical bone), 해면골(=갯솜뼈, cancellous bone)",
+   "Osteogenesis: 신선한 자가뼈이식편을 이식한 경우에는 뼈이식편의 표면에 있는 전뼈모세포(preosteoblast)와 뼈모세포",
+   "(osteoblast)는 수용 부로부터 확산해 오는 산소와 영양분을 받아 살아남아서 뼈를 생성한다. 그러나 표면에 있는",
+   "뼈세포(osteocyte)와 중심부에 있는 대부분의 세포는 허혈(ischemia)로 인해 죽고 만다. 이러한 뼈발생은",
+   "겉질뼈이식술 때보다 혈관재형성(revascularization)이 더 빨리 되는 갯솜뼈이식술 때 더 현저하게 일어난다.",
+   "혈관줄기 (vascular pedicle)를 가진 뼈이식술(vascularized bone transfer) 때도 이와 같은 기전에 의해 치유된다.",
+   "Osteoinduction: 뼈이식편을 이식한 후 3주까지는 뼈발생이 일어나고 그 후부터는 뼈유도에 의해 뼈가 생성된다. 이식한 신선한",
+   "자가뼈이식편의 바탕질에 들어있는 뼈유도단백들은 수용부에 있는 혈관 주위의 미분화한 mesenchymal cell들이",
+   "뼈발생 세포 (osteogenic cell)로 분화하게끔 자극하고, 또 조직바탕질이 석회화하게끔 해서 연골과 뼈가 생성되도록",
+   "유도하는 역할을 한다. 이것을 뼈유도라 한다.",
+   "이러한 뼈유도단백은 갯솜뼈보다 겉질뼈에 더 많이 들어있다. 이러한 뼈유도단백은 뼈의 바탕질 (matrix) 속에만",
+   "들어 있지, 가압증기멸균기 (autoclave)로 처리한 뼈, 방사선을 조사한 뼈, 가공한 비생물화된 뼈(nonviable biological",
+   "bone), 인공성형물질 등에는 들어있지 않다.",
+   "Osteoconduction: 뼈이식편은 수용부로부터 모세혈관, 혈관주위조직 및 뼈원조세포 [osteoprogenenitor cell: [전뼈모세포 (preosteoblast)와",
+   "뼈모세포(osteoblast)를 총칭하는 말)]들이 뼈이식편으로 자라 들어오는데(내증식 ingrowth) 징검다리 역할을 한다. 이것을",
+   "뼈전도(骨傳導)라 한다. 이러한 뼈이식편의 징검다리 역할은 뼈이식 후 2,3일내에 시작된다.",
+   "이러한 내증식의 결과 이식한 뼈이식편은 점차 흡수되고 새로운 뼈가 축적된다. 뼈전도에 의해 뼈가 재생되는 데는",
+   "시일이 오래 걸린다.",
+   "뼈전도는 자가뼈이식술과 동종뼈이식술 때 뿐 아니라 비생물재료 (nonbiological material: 유리, ceramic, plastic 등)",
+   "와 가공한 비생물화된 뼈 [nonviable biological bone: 가압증기멸균기로 처리한 뼈 (autoclaved bone), 단백질을",
+   "제거한 뼈 (deproteinized bone), 냉동건조한 뼈 (freeze dried bone) 등]을 넣어주었을 때도 일어난다",
+   "* 출처: 강진성 성형외과학"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 37,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 17-1",
+  "question": [
+   "골 이식의 생착률을 높이기 위한 방법 중 옳은 것은?",
+   "① Graft 주위에 dead space는 없어야 한다.",
+   "② Graft의 cancellous portion이 bed의 cortical bone과 맞닿아야 한다.",
+   "③ Graft는 따뜻하게 42도 이상으로 유지 되는 것이 좋다.",
+   "④ 이식 전 antibiotic wash가 도움이 된다.",
+   "⑤ Graft는 실온에 1시간 이상 보관해도 크게 문제 되지 않는다."
+  ],
+  "answer": [
+   "답: 1번",
+   "① Graft 주위에 dead space가 있다면 감염될 우려가 높으므로 없어야 합니다",
+   "② cancellous portion 끼리 맞붙이는 것이 더 좋다고 합니다",
+   "③⑤ 42도  이상의 높은 온도나 공기중에 30분 이상 노출시키는 것은 뼈 파괴가 발생할 수 있으므로 좋지 않습니다",
+   "④ 항생제가 뼈 파괴를 일으킬 수 있으므로 뼈 이식편이 오염되지 않은 한 하지 않습니다"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 38,
+  "section": "두경부 재건 성형",
+  "tag": "4학년 성형외과학 본시 16-27",
+  "question": [
+   "다음 중 이상적인 implant조건으로 옳은 것은?",
+   "① Foreign body reaction과 상관 없다.",
+   "② 영구적 조직 repair를 억제시킨다",
+   "③ environment에서 intolerable하다.",
+   "④ 콜라겐 ingrowth를 억제한다.",
+   "⑤ Tissue incorporation이 좋아야한다"
+  ],
+  "answer": [
+   "답: 5번",
+   "이상적인 implant의 조건은 뼈 형성능력이 좋으며 bone incorporation이 잘되고 면역반응을 일으키지 않아야 합니다.",
+   "[기타]"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 39,
+  "section": "두경부 재건 성형",
+  "tag": "2학년 성형외과학 본시 20-30",
+  "question": [
+   "다음 중 Eyelid reconstruction에 대한 설명 중 옳은 것은?",
+   "① Eyelid는 layer 별로 봉합이 필요치 않으며, Skin과 Conjuctiva만 맞춰 봉합 해 주면 된다.",
+   "② Eyebrow 의 손상 시 모낭의 정상상재균의 오염을 막기위해 면도를 시행해야한다.",
+   "③ 외상으로 절단되 안쪽눈구석힘줄(medial canthal tendon)은 반드시 재건하지 않아도 된다.",
+   "④ Lower eyelid 의 middle third 손상 시 Lacrimal injury를 의심해야 한다.",
+   "⑤ Lacrimal duct 손상 시, 수술 시 삽입한 stent 는 2-3개월 간 유지한다."
+  ],
+  "answer": [
+   "답: 5번",
+   "1) 같은 layer 끼리 봉합 해줘야 겠죠",
+   "2) 눈썹이 찢어진경우 봉합 시 지표가 되므로 면도 하면 안됩니다.",
+   "3) 재건 해줘야 겠죠.",
+   "4) Middle third 가 아니라 Medial 쪽으로 injury가 있어야 Lacrimal injury 생길것 같네요.",
+   "5) 보통 2-3개월 유지 후 제거한다 하네요",
+   "두경부 외상",
+   "[연부조직 손상]"
+  ],
+  "images_q": [],
+  "images_a": []
+ },
+ {
+  "no": 40,
+  "section": "두경부 재건 성형",
+  "tag": "3학년 성형외과학 본시 15-2, 본시 13-4, 본시 12-5, 4학년 성형외과학 본시 14-2, 2학년 성형외과학 본시 13-4, 본시 12-1-15, 본시 14-1",
+  "question": [
+   "심한 안면부 손상 환자에서 응급처치 중 가장 우선시 해야 할 것은?",
+   "① 지혈",
+   "② 기도확보",
+   "③ 순환 혈액량 보충",
+   "④ 쇼크치료",
+   "⑤ 동반 손상의 처치"
+  ],
+  "answer": [
+   "답: 2번",
+   "응급처치는 Air way – Breathing – Circulation 순서로 합니다",
+   "17) 안면 연부 조직 손상(prof. 최창용) 18학번 섭노 내용입니다.",
+   "응급처치의 우선순위",
+   "Cervical spine stabilization",
+   "Airway 확보",
+   "호흡 유지",
+   "지혈",
+   "순환 혈액량 보충"
+  ],
+  "images_q": [],
+  "images_a": []
+ }
+]
