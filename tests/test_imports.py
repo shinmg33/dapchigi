@@ -46,7 +46,7 @@ class ImportTests(unittest.TestCase):
                     if subject["hasPdf"]:
                         self.assertTrue((ROOT / "pdf" / item["pdfFile"]).is_file())
                     self.assertTrue(item["images"] or item.get("structured") or item.get("boundaryUnknown"))
-                    self.assertTrue(item["images_a"] or item.get("sourceAnswerImages"))
+                    self.assertTrue(item["images_a"] or item.get("sourceAnswerImages") or item.get("sourceAnswerPages"))
                     self.assertFalse(set(item["images"]) & set(item["images_a"]))
                     self.assertEqual(item["year"], max(item["years"], default=None))
                     self.assertEqual(item["manualReview"], not bool(item["answer"]))

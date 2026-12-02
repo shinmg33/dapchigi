@@ -4,77 +4,92 @@
     "pedi": {
       "questions": 1393,
       "revisedExplanations": 73,
-      "sourceRepairs": 24
+      "sourceRepairs": 24,
+      "questionRevisions": 3
     },
     "em": {
       "questions": 606,
       "revisedExplanations": 31,
-      "sourceRepairs": 3
+      "sourceRepairs": 3,
+      "questionRevisions": 2
     },
     "og": {
       "questions": 751,
       "revisedExplanations": 10,
-      "sourceRepairs": 3
+      "sourceRepairs": 3,
+      "questionRevisions": 35
     },
     "ob": {
       "questions": 490,
       "revisedExplanations": 2,
-      "sourceRepairs": 3
+      "sourceRepairs": 3,
+      "questionRevisions": 16
     },
     "su": {
       "questions": 958,
       "revisedExplanations": 29,
-      "sourceRepairs": 9
+      "sourceRepairs": 9,
+      "questionRevisions": 33
     },
     "ps": {
       "questions": 508,
       "revisedExplanations": 29,
-      "sourceRepairs": 1
+      "sourceRepairs": 1,
+      "questionRevisions": 12
     },
     "pm": {
       "questions": 992,
       "revisedExplanations": 30,
-      "sourceRepairs": 87
+      "sourceRepairs": 87,
+      "questionRevisions": 43
     },
     "path": {
       "questions": 66,
       "revisedExplanations": 2,
-      "sourceRepairs": 1
+      "sourceRepairs": 1,
+      "questionRevisions": 15
     },
     "ent": {
       "questions": 325,
       "revisedExplanations": 0,
-      "sourceRepairs": 1
+      "sourceRepairs": 1,
+      "questionRevisions": 6
     },
     "derm": {
       "questions": 372,
       "revisedExplanations": 1,
-      "sourceRepairs": 10
+      "sourceRepairs": 10,
+      "questionRevisions": 42
     },
     "uro": {
       "questions": 383,
       "revisedExplanations": 29,
-      "sourceRepairs": 12
+      "sourceRepairs": 12,
+      "questionRevisions": 8
     },
     "ns": {
       "questions": 459,
       "revisedExplanations": 4,
-      "sourceRepairs": 6
+      "sourceRepairs": 6,
+      "questionRevisions": 18
     },
     "rm": {
       "questions": 238,
       "revisedExplanations": 1,
-      "sourceRepairs": 0
+      "sourceRepairs": 0,
+      "questionRevisions": 2
     },
     "cs": {
       "questions": 110,
       "revisedExplanations": 1,
-      "sourceRepairs": 0
+      "sourceRepairs": 0,
+      "questionRevisions": 4
     },
     "an": {
       "questions": 346,
       "revisedExplanations": 16,
       "sourceRepairs": 0,
+      "questionRevisions": 3,
       "pdfSlicesReplayed": 346,
       "multipleAnswerSlices": 75
     },
@@ -82,6 +97,7 @@
       "questions": 451,
       "revisedExplanations": 8,
       "sourceRepairs": 0,
+      "questionRevisions": 15,
       "pdfSlicesReplayed": 451,
       "multipleAnswerSlices": 84
     },
@@ -89,6 +105,7 @@
       "questions": 119,
       "revisedExplanations": 1,
       "sourceRepairs": 0,
+      "questionRevisions": 14,
       "pdfSlicesReplayed": 119,
       "multipleAnswerSlices": 56
     },
@@ -96,6 +113,7 @@
       "questions": 82,
       "revisedExplanations": 0,
       "sourceRepairs": 0,
+      "questionRevisions": 4,
       "pdfSlicesReplayed": 82,
       "multipleAnswerSlices": 36
     },
@@ -103,6 +121,7 @@
       "questions": 129,
       "revisedExplanations": 0,
       "sourceRepairs": 0,
+      "questionRevisions": 13,
       "pdfSlicesReplayed": 129,
       "multipleAnswerSlices": 38
     },
@@ -110,6 +129,7 @@
       "questions": 357,
       "revisedExplanations": 1,
       "sourceRepairs": 0,
+      "questionRevisions": 21,
       "pdfSlicesReplayed": 357,
       "multipleAnswerSlices": 164
     },
@@ -117,6 +137,7 @@
       "questions": 26,
       "revisedExplanations": 0,
       "sourceRepairs": 0,
+      "questionRevisions": 0,
       "pdfSlicesReplayed": 26,
       "multipleAnswerSlices": 12
     },
@@ -124,6 +145,7 @@
       "questions": 17,
       "revisedExplanations": 0,
       "sourceRepairs": 0,
+      "questionRevisions": 0,
       "pdfSlicesReplayed": 17,
       "multipleAnswerSlices": 2
     }

@@ -15,6 +15,7 @@ from tools.clean_text import clean_value
 from tools.answer_resolutions import apply_resolutions
 from tools.explanation_revisions import apply_revisions
 from tools.source_recovery import apply_source_repairs, source_file
+from tools.question_revisions import apply_question_revisions
 
 ROOT = Path(__file__).parent
 CONTENT = ROOT / "content"
@@ -156,6 +157,8 @@ def main() -> None:
     revisions = json.loads(revision_path.read_text(encoding='utf-8')) if revision_path.exists() else {}
     repair_path = CONTENT / 'source-repairs.json'
     repairs = json.loads(repair_path.read_text(encoding='utf-8')) if repair_path.exists() else {}
+    question_path = CONTENT / 'question-revisions.json'
+    question_revisions = json.loads(question_path.read_text(encoding='utf-8')) if question_path.exists() else {}
     catalog_path = CONTENT / 'source-catalog.json'
     catalog = json.loads(catalog_path.read_text(encoding='utf-8')) if catalog_path.exists() else {}
     for subj in SUBJECTS:
@@ -196,6 +199,7 @@ def main() -> None:
         apply_resolutions(items, resolutions.get(subj['id'], {}))
         apply_source_repairs(items, repairs.get(subj['id'], {}))
         apply_revisions(items, revisions.get(subj['id'], {}))
+        apply_question_revisions(items, question_revisions.get(subj['id'], {}))
         for item in items:
             file = source_file(item, subj['id'])
             if file in catalog:
@@ -208,6 +212,9 @@ def main() -> None:
                 if field in item:
                     item[field] = [image_map.get(p, {}).get("path", p) for p in item[field]]
                     item[field] = [aliases.get(p,p) for p in item[field]]
+            # Repeated decorative "문제풀이" heading extracted as a question figure.
+            if 'images' in item:
+                item['images'] = [p for p in item['images'] if p != 'assets/img/cs/p0104_2.webp']
         subjects.append({**subj, "hasPdf": has_pdf, "items": items})
         print(f"{subj['id']}: {len(batches)}개 묶음, {len(items)}문제")
 

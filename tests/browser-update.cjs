@@ -7,9 +7,11 @@ const http=require('node:http');
 const {execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'..');
 const oldNames=['index.html','app.js','pwa.js','sw.js','offline-data.js','style.css','data.js','cloud-sync.js'];
-const baseline=process.env.DAPCHIGI_OLD_REF||'9dccfa28e2afae9f5cf1f75a5644ce795d0d5641';
+const baseline=process.env.DAPCHIGI_OLD_REF||'e662fbd43c70d0754da57cc83f9ea1d29625debb';
 const old=Object.fromEntries(oldNames.map(n=>[n,execFileSync('git',['show',baseline+':'+n],{cwd:root,maxBuffer:60*1024*1024})]));
 const offline=JSON.parse(fs.readFileSync(path.join(root,'offline-data.js'),'utf8').replace(/^globalThis.DAPCHIGI_OFFLINE = /,'').replace(/;\s*$/,''));
+const currentVersion=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8')).version;
+const futureVersion=currentVersion.split('.').map((n,i)=>i===2?Number(n)+1:n).join('.');
 const nextHash=offline.version==='aaaaaaaaaaaaaaaa'?'bbbbbbbbbbbbbbbb':'aaaaaaaaaaaaaaaa';
 let phase='old',bad=false;
 const types={'.js':'application/javascript','.json':'application/json','.html':'text/html','.css':'text/css','.webp':'image/webp','.png':'image/png','.webmanifest':'application/manifest+json'};
@@ -19,8 +21,8 @@ const server=http.createServer((req,res)=>{
  if(bad&&name==='version.json'){res.writeHead(503);res.end();return;}
  let body;
  if(phase==='old'&&old[name])body=old[name];
- else if(phase==='future'&&name==='offline-data.js')body=Buffer.from('globalThis.DAPCHIGI_OFFLINE = '+JSON.stringify({...offline,version:nextHash,appVersion:'1.3.2'})+';\n');
- else if(phase==='future'&&name==='version.json')body=Buffer.from(JSON.stringify({version:nextHash,appVersion:'1.3.2'}));
+ else if(phase==='future'&&name==='offline-data.js')body=Buffer.from('globalThis.DAPCHIGI_OFFLINE = '+JSON.stringify({...offline,version:nextHash,appVersion:futureVersion})+';\n');
+ else if(phase==='future'&&name==='version.json')body=Buffer.from(JSON.stringify({version:nextHash,appVersion:futureVersion}));
  else {
   const file=path.join(root,name);
   if(!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);res.end();return;}
@@ -46,7 +48,7 @@ const server=http.createServer((req,res)=>{
   await page.waitForFunction(()=>navigator.serviceWorker.getRegistration().then(r=>!!r.waiting),{timeout:60000});
   await menu(true);
   await Promise.all([page.waitForEvent('load'),page.locator('#applyUpdate').click()]);
-  await page.waitForFunction(()=>DAPCHIGI_OFFLINE.appVersion==='1.3.1');
+  await page.waitForFunction(version=>DAPCHIGI_OFFLINE.appVersion===version,currentVersion);
   for(const [k,v]of Object.entries(saved))assert.equal(await page.evaluate(k=>localStorage.getItem(k),k),v);
   await page.waitForFunction(()=>document.getElementById('updateStatus').textContent.includes('최신 버전입니다'));
   assert.equal(await page.locator('#updateBadge').isVisible(),false);
@@ -62,7 +64,7 @@ const server=http.createServer((req,res)=>{
   await page.setViewportSize({width:390,height:844});await page.screenshot({path:path.join(root,'work/update-badge-mobile.png')});
   await page.waitForFunction(()=>!document.getElementById('updateBadge').disabled);
   await Promise.all([page.waitForEvent('load'),page.locator('#updateBadge').click()]);
-  await page.waitForFunction(()=>DAPCHIGI_OFFLINE.appVersion==='1.3.2');
+  await page.waitForFunction(version=>DAPCHIGI_OFFLINE.appVersion===version,futureVersion);
   await page.waitForFunction(()=>document.getElementById('updateStatus').textContent.includes('최신 버전입니다'));
   assert.equal(await page.locator('#updateBadge').isVisible(),false);
   for(const [k,v]of Object.entries(saved))assert.equal(await page.evaluate(k=>localStorage.getItem(k),k),v);
@@ -87,6 +89,6 @@ const server=http.createServer((req,res)=>{
   bad=false;await page.locator('#applyUpdate').click();
   await page.waitForFunction(()=>document.getElementById('updateStatus').textContent.includes('최신 버전입니다'));
   assert.deepEqual(errors,[]);
-  console.log('PWA passed: v1.3.0 -> v1.3.1 -> next release, outdated-only badge, one-click apply, progress/notes/bookmarks preserved, mobile header, offline and network error recovery.');
+  console.log('PWA passed: previous release -> current release -> next release, outdated-only badge, one-click apply, progress/notes/bookmarks preserved, mobile header, offline and network error recovery.');
  } finally {await browser.close();await new Promise(resolve=>server.close(resolve));}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});

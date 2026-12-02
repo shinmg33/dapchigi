@@ -657,3 +657,7 @@ body.tool-eraser mark.hl { touch-action: manipulation; }
   .has-update .compact-row { gap: 5px; }
   .has-update .toggle-bar-btn { padding-left: 6px; padding-right: 6px; font-size: .8rem; }
 }
+
+.previous-question { margin: 1rem 0; color: var(--muted); }
+.previous-question > summary { cursor: pointer; }
+.previous-question[open] { padding: .75rem; border: 1px solid var(--line); border-radius: .6rem; }

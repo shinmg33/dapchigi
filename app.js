@@ -564,7 +564,6 @@
         Study.wrongCount(record(item.no,item.sid)) ? el("span", { class: "wrong-count" }, `누적 오답 ${Study.wrongCount(record(item.no,item.sid))}회`) : null,
         item.mode === "A" ? el("span", { class: "badge a" }, "최근 3개년") : null,
         item.flag ? el("span", { class: "badge flag" }, item.imported ? "원문 답 확인" : "⚠️ 기존 답안 재검토") : null,
-        item.imported || item.sourcePages?.length ? el("span", { class: "badge" }, "PDF 원문") : null,
         subject().hasPdf
           ? (() => {
               const basePdf = item.pdfFile ? `pdf/${item.pdfFile}` : `pdf/${subject().id}.pdf`;
@@ -582,10 +581,11 @@
             })()
           : null,
       ]),
-      el("div", { class: "stem-zone", "data-hl-zone": "stem" }, renderStem(item.stem)),
+      el("div", { class: "stem-zone", "data-hl-zone": item.questionRevision ? "revised-stem" : "stem" }, renderStem(item.stem)),
     );
 
-    if (item.images?.length) {
+    if (item.questionNotice) card.append(el('p', {class:'source-label question-notice'}, item.questionNotice));
+    if (item.images?.length && !item.hideQuestionFigures) {
       card.append(
         el("div", { class: "images" }, item.images.map((src) =>
           el("img", { src, alt: `${item.no}번 문제 이미지`, loading: "lazy", onclick: () => openLightbox(src) }),
@@ -611,14 +611,14 @@
 
       const btn = el("button", { class: classes.join(" "), type: "button", onclick: () => { if (!tool) pick(item, n); } }, [
         el("span", { class: "num" }, CIRCLED[i] ?? `${n}.`),
-        el("span", { "data-hl-zone": `ch-${i}` }, text),
+        el("span", { "data-hl-zone": `${item.questionRevision ? 'revised-' : ''}ch-${i}` }, text),
       ]);
       if (graded) btn.disabled = true;
       list.append(el("li", {}, btn));
     });
     card.append(list);
     const questionSource = renderSourcePanel(item);
-    if (questionSource) card.append(questionSource);
+    if (questionSource && !item.questionSourceAfterAnswer) card.append(questionSource);
     if ((item.imported || item.legacySource) && item.choices.length && !item.answer.length) {
       card.append(el("p", { class: "no-choices" }, "원문 답을 확인해야 하는 문항입니다. 해설 확인 후 직접 결과를 기록할 수 있습니다."));
     }
@@ -718,6 +718,21 @@
     }
 
     if (showAnswer) {
+      if (item.previousQuestion) {
+        const old = item.previousQuestion;
+        const previous = el('details', {class:'previous-question'}, [
+          el('summary', {}, '정리 전 문제·보기와 기존 형광펜 표시'),
+          el('p', {class:'source-label'}, '문제와 해설이 섞였던 정리 전 내용입니다. 위의 정리된 문제로 학습하세요.'),
+          el('div', {'data-hl-zone':'stem'}, renderStem(old.stem)),
+          el('ol', {}, old.choices.map((text,i)=>el('li', {'data-hl-zone':`ch-${i}`},text))),
+        ]);
+        card.append(previous);
+      }
+      if (questionSource && item.questionSourceAfterAnswer) card.append(questionSource);
+      if (item.hideQuestionFigures && item.images?.length) card.append(el('details', {class:'previous-question'}, [
+        el('summary', {}, '원문 참고 그림 보기'),
+        el('div', {class:'images'}, item.images.map(src=>el('img', {src,alt:'원문 참고 그림',loading:'lazy',onclick:()=>openLightbox(src)}))),
+      ]));
       const existingExplanation = [
         el("p", { class: "answer-line", html: item.headerHtml }),
         el("div", { html: item.bodyHtml }),
@@ -779,6 +794,16 @@
         ]));
         if (answerSource) expWrap.append(renderSourcePanel(item, true));
         expWrap.append(el('details', {class:'previous-explanation'}, [el('summary', {}, '기존 해설 글 보기'), oldWrap]));
+      }
+      if (item.questionExplanation) {
+        const previous = expWrap;
+        expWrap = el('div', {class:'explain'}, [
+          el('p', {class:'answer-line'}, item.answer.length ? `정답: ${item.answer.map(n=>CIRCLED[n-1] || n).join(', ')}` : '원문 해설에서 답을 확인하세요.'),
+          el('p', {class:'source-label'}, '문제에서 분리한 원문 해설'),
+          el('div', {class:'source-explanation', 'data-hl-zone':'question-explain'}, item.questionExplanation),
+          el('details', {class:'previous-explanation'}, [el('summary', {}, '기존 해설 글 보기'), previous]),
+        ]);
+        if (answerSource) expWrap.append(renderSourcePanel(item, true));
       }
       const fullSource = renderFullSource(item);
       if (fullSource) expWrap.append(fullSource);
