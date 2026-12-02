@@ -1,0 +1,22 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+(async()=>{
+ const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+ const a=await browser.newPage();
+ await a.addInitScript(()=>{localStorage.setItem('dapchigi.progress.v1',JSON.stringify({path_cheonan1:{'pdf-0001':{picked:[5],ok:true}}}));localStorage.setItem('gemini.api.key','DO_NOT_EXPORT');});
+ await a.goto('http://127.0.0.1:8767/dapchigi/?subject=path_cheonan1');
+ await a.locator('.quick-start summary').click();
+ const download=await Promise.all([a.waitForEvent('download'),a.locator('#exportStudy').click()]);
+ const file=await download[0].path();const exported=fs.readFileSync(file,'utf8');assert.ok(!exported.includes('DO_NOT_EXPORT'));
+ const b=await browser.newPage();await b.goto('http://127.0.0.1:8767/dapchigi/?subject=path_cheonan1');
+ b.on('dialog',d=>d.accept());
+ await b.locator('#studyFile').setInputFiles(file);
+ await b.waitForFunction(()=>document.querySelector('.result')?.textContent.includes('정답'));
+ const before=await b.evaluate(()=>localStorage.getItem('dapchigi.progress.v1'));
+ await b.locator('#studyFile').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{"format":"bad"}')});
+ await b.waitForFunction(()=>document.querySelector('#syncStatus').textContent.includes('가져오기 실패'));
+ assert.equal(await b.evaluate(()=>localStorage.getItem('dapchigi.progress.v1')),before);
+ console.log('Study export/import, malformed file rejection and API-key exclusion passed.');
+ await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});
