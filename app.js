@@ -138,7 +138,7 @@
     if (filter === "unsolved" && rec) return false;
     if (filter === "wrong" && !(rec && !rec.ok)) return false;
     if (!query) return true;
-    const hay = [item.source, item.section, item.stem, ...item.choices, item.bodyHtml, item.headerHtml, item.searchText || "", getNote(item.no), getAiNote(item.no)]
+    const hay = [item.source, item.section, item.stem, ...item.choices, item.bodyHtml, item.headerHtml, item.searchText || "", item.originalQuestionText || "", item.originalAnswerText || "", getNote(item.no), getAiNote(item.no)]
       .join(" ")
       .replace(/<[^>]+>/g, "")
       .toLowerCase();
@@ -445,6 +445,59 @@
     }, true);
   }
 
+  const openSourcePanels = new Set();
+  function renderSourcePanel(item, answer = false) {
+    const label = answer ? "해설 원문 펼치기" : "문제 원문 펼치기";
+    const images = item[answer ? "sourceAnswerImages" : "sourceImages"] || [];
+    const pages = item[answer ? "sourceAnswerPages" : "sourcePages"] || [];
+    const text = item[answer ? "originalAnswerText" : "originalQuestionText"];
+    if (!images.length && !pages.length && !text) return null;
+    const key = `${subject().id}:${item.no}:${answer ? "a" : "q"}`;
+    const details = el("details", { class: "source-pages", "data-source-kind": answer ? "answer" : "question" },
+      el("summary", {}, label));
+    let loaded = false;
+    const populate = () => {
+      if (loaded) return;
+      loaded = true;
+      if (item.sourcePageFallback || item.sourceCombined) {
+        details.append(el("p", { class: "source-label" }, item.sourcePageFallback
+          ? "원문 페이지 전체입니다. 다른 문제나 정답이 함께 보일 수 있습니다."
+          : "원문에서 문제와 해설을 함께 확인할 수 있습니다."));
+      }
+      for (const src of images) details.append(el("img", {
+        src, alt: answer ? "해설 원문" : "문제 원문", loading: "lazy", onclick: () => openLightbox(src),
+      }));
+      for (const page of pages) {
+        const [x0, y0, x1, y1] = page.rect;
+        const width = x1 - x0, height = y1 - y0;
+        const img = el("img", { src: page.src, alt: `PDF 원문 ${page.page}쪽`, loading: "lazy" });
+        img.style.cssText = `width:${page.size[0] / width * 100}%;left:${-x0 / width * 100}%;top:${-y0 / height * 100}%;`;
+        const clip = el("button", { type: "button", class: "source-clip", "aria-label": `원문 ${page.page}쪽 확대` }, img);
+        clip.style.aspectRatio = `${width} / ${height}`;
+        clip.addEventListener("click", () => {
+          if (!img.complete || !img.naturalWidth) return;
+          const scaleX = img.naturalWidth / page.size[0], scaleY = img.naturalHeight / page.size[1];
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(width * scaleX); canvas.height = Math.round(height * scaleY);
+          canvas.getContext("2d").drawImage(img, x0 * scaleX, y0 * scaleY, width * scaleX, height * scaleY, 0, 0, canvas.width, canvas.height);
+          openLightbox(canvas.toDataURL("image/png"));
+        });
+        details.append(el("figure", { class: "source-region" }, [clip, el("figcaption", {}, `PDF ${page.page}쪽 · 눌러서 확대`)]));
+      }
+      if (!images.length && !pages.length && text) {
+        details.append(el("p", { class: "source-label" }, "원문 페이지를 연결하지 못해 보관된 원문 텍스트를 표시합니다."),
+          el("div", { class: "source-explanation" }, text));
+      }
+    };
+    details.open = openSourcePanels.has(key);
+    if (details.open) populate();
+    details.addEventListener("toggle", () => {
+      if (details.open) { openSourcePanels.add(key); populate(); }
+      else openSourcePanels.delete(key);
+    });
+    return details;
+  }
+
   function renderCard(item) {
     const rec = record(item.no);
     const multi = item.answer.length > 1;
@@ -453,7 +506,7 @@
     const selection = pending[item.no] ?? [];
 
     const card = el("article", {
-      class: "card" + (item.imported ? " imported-card" : "") + (item.photoQuestion ? " photo-card" : "") + (graded ? (rec.ok ? " done-ok" : " done-bad") : ""),
+      class: "card" + (item.structured ? " structured-card" : "") + (item.imported ? " imported-card" : "") + (item.photoQuestion ? " photo-card" : "") + (graded ? (rec.ok ? " done-ok" : " done-bad") : ""),
       id: `q${item.no}`,
     });
 
@@ -464,7 +517,7 @@
         isSingle() ? el("span", {}, `· ${item.section}`) : null,
         item.mode === "A" ? el("span", { class: "badge a" }, "최근 3개년") : null,
         item.flag ? el("span", { class: "badge flag" }, item.imported ? "원문 답 확인" : "⚠️ 기존 답안 재검토") : null,
-        item.imported ? el("span", { class: "badge" }, "PDF 원문") : null,
+        item.imported || item.sourcePages?.length ? el("span", { class: "badge" }, "PDF 원문") : null,
         subject().hasPdf
           ? (() => {
               const basePdf = item.pdfFile ? `pdf/${item.pdfFile}` : `pdf/${subject().id}.pdf`;
@@ -495,7 +548,9 @@
 
     const list = el("ol", { class: "choices" });
     if (!item.choices.length) {
-      card.append(el("p", { class: "no-choices" }, item.imported
+      card.append(el("p", { class: "no-choices" }, item.legacySource
+        ? "보기를 선택하지 않는 문항입니다. 해설 확인 후 학습 결과를 기록하세요."
+        : item.imported
         ? "원문으로 푼 뒤 해설에서 답을 확인하고 학습 결과를 기록하세요."
         : "선지가 복원되지 않은 문제입니다. 해설에서 정답을 확인하세요."));
     }
@@ -515,13 +570,9 @@
       list.append(el("li", {}, btn));
     });
     card.append(list);
-    if (item.sourceImages?.length) {
-      card.append(el("details", { class: "source-pages" }, [
-        el("summary", {}, "문제 원문 펼치기"),
-        ...item.sourceImages.map(src => el("img", {src, alt: "문제 원문", loading: "lazy", onclick: () => openLightbox(src)})),
-      ]));
-    }
-    if (item.imported && item.choices.length && !item.answer.length) {
+    const questionSource = renderSourcePanel(item);
+    if (questionSource) card.append(questionSource);
+    if ((item.imported || item.legacySource) && item.choices.length && !item.answer.length) {
       card.append(el("p", { class: "no-choices" }, "원문 답을 확인해야 하는 문항입니다. 해설 확인 후 직접 결과를 기록할 수 있습니다."));
     }
 
@@ -537,7 +588,7 @@
     if (graded) {
       actions.append(el("button", { type: "button", class: "ghost", onclick: () => retry(item) }, "다시 풀기"));
     }
-    if (item.imported && !item.answer.length && showAnswer && !graded) {
+    if ((item.imported || item.legacySource) && !item.answer.length && showAnswer && !graded) {
       for (const [ok, label] of [[true, "맞혔어요"], [false, "복습할게요"]]) {
         actions.append(el("button", { type: "button", class: "ghost", onclick: () => {
           setRecord(item.no, { picked: pending[item.no] ?? [], ok, self: true });
@@ -599,10 +650,16 @@
     }
 
     if (showAnswer) {
-      const expChildren = [
+      const existingExplanation = [
         el("p", { class: "answer-line", html: item.headerHtml }),
         el("div", { html: item.bodyHtml }),
       ];
+      const expChildren = item.legacySource && item.originalAnswerText ? [
+        el("p", { class: "answer-line" }, item.answer.length
+          ? `정답: ${item.answer.map(n => CIRCLED[n - 1] || n).join(", ")}` : "원문 해설에서 답을 확인하세요."),
+        el("p", { class: "source-label" }, "원문 해설"),
+        el("div", { class: "source-explanation", "data-hl-zone": "source-explain" }, item.originalAnswerText),
+      ] : existingExplanation;
       if (item.images_a?.length) {
         expChildren.push(
           el("div", { class: "images" }, item.images_a.map((src) =>
@@ -610,13 +667,19 @@
           )),
         );
       }
-      if (item.sourceAnswerImages?.length) {
-        expChildren.push(el("details", { class: "source-pages" }, [
-          el("summary", {}, "해설 원문 펼치기"),
-          ...item.sourceAnswerImages.map(src => el("img", {src, alt: "해설 원문", loading: "lazy", onclick: () => openLightbox(src)})),
+      const answerSource = renderSourcePanel(item, true);
+      if (answerSource) expChildren.push(answerSource);
+      let expWrap;
+      if (item.legacySource && item.originalAnswerText) {
+        // Existing explanation highlights keep their original text offsets.
+        expChildren.push(el("details", { class: "study-explanation" }, [
+          el("summary", {}, "기존 정리 해설 보기"),
+          el("div", { "data-hl-zone": "explain" }, existingExplanation),
         ]));
+        expWrap = el("div", { class: "explain" }, expChildren);
+      } else {
+        expWrap = el("div", { class: "explain" }, el("div", { "data-hl-zone": "explain" }, expChildren));
       }
-      const expWrap = el("div", { class: "explain" }, el("div", { "data-hl-zone": "explain" }, expChildren));
       const savedAi = getAiNote(item.no);
       if (savedAi || openAiEdits.has(item.no)) {
         const isEditing = openAiEdits.has(item.no);
@@ -815,10 +878,33 @@
     renderSubjectTabs();
   }
 
+  let lightboxZoom = 1, lightboxFocus = null, previousOverflow = "";
+  function resizeLightbox() {
+    const img = $("#lightbox img"), viewport = $("#lightboxViewport");
+    if (!img.naturalWidth || $("#lightbox").hidden) return;
+    const fit = Math.min((viewport.clientWidth - 32) / img.naturalWidth, (viewport.clientHeight - 32) / img.naturalHeight, 1);
+    img.style.width = `${img.naturalWidth * fit * lightboxZoom}px`;
+    $("#zoomLevel").textContent = `${lightboxZoom}×`;
+    $("#zoomOut").disabled = lightboxZoom <= 1;
+    $("#zoomIn").disabled = lightboxZoom >= 4;
+  }
+  function closeLightbox() {
+    $("#lightbox").hidden = true;
+    document.body.style.overflow = previousOverflow;
+    lightboxFocus?.focus?.({ preventScroll: true });
+  }
   function openLightbox(src) {
     const box = $("#lightbox");
+    lightboxFocus = document.activeElement;
+    previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    lightboxZoom = 1;
+    box.querySelector("img").onload = resizeLightbox;
     box.querySelector("img").src = src;
     box.hidden = false;
+    $("#lightboxViewport").scrollTo(0, 0);
+    resizeLightbox();
+    $("#closeLightbox").focus();
   }
 
   function resetAll() {
@@ -857,13 +943,15 @@
 
   function onKey(e) {
     if (e.key === "Escape") {
-      if (!$("#lightbox").hidden) { $("#lightbox").hidden = true; return; }
+      if (!$("#lightbox").hidden) { closeLightbox(); return; }
       if (!$("#canvasModal").hidden) { $("#canvasModal").hidden = true; return; }
       if (!$("#chatPane").hidden) { toggleChatPane(false); return; }
       return;
     }
+    if (!$("#lightbox").hidden) return;
     if (!$("#canvasModal").hidden) return;
     if (e.target.closest("#topbar, #studyControls")) return;
+    if ([" ", "Enter"].includes(e.key) && e.target.closest("button, summary, a")) return;
     if (!isSingle() || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.target.closest("input, select, textarea, [contenteditable]")) return;
     const item = queue[pos];
@@ -1050,7 +1138,18 @@
     });
 
     $("#reset").addEventListener("click", resetAll);
-    $("#lightbox").addEventListener("click", () => { $("#lightbox").hidden = true; });
+    $("#lightboxViewport").addEventListener("click", e => { if (e.target.id === "lightboxViewport") closeLightbox(); });
+    $("#closeLightbox").addEventListener("click", closeLightbox);
+    $("#zoomIn").addEventListener("click", () => { lightboxZoom = Math.min(4, lightboxZoom + .5); resizeLightbox(); });
+    $("#zoomOut").addEventListener("click", () => { lightboxZoom = Math.max(1, lightboxZoom - .5); resizeLightbox(); });
+    $("#zoomFit").addEventListener("click", () => { lightboxZoom = 1; resizeLightbox(); $("#lightboxViewport").scrollTo(0, 0); });
+    $("#lightbox").addEventListener("keydown", e => {
+      if (e.key !== "Tab") return;
+      const buttons = [...$("#lightbox").querySelectorAll("button:not(:disabled)")];
+      if (e.shiftKey && document.activeElement === buttons[0]) { e.preventDefault(); buttons.at(-1).focus(); }
+      else if (!e.shiftKey && document.activeElement === buttons.at(-1)) { e.preventDefault(); buttons[0].focus(); }
+    });
+    window.addEventListener("resize", resizeLightbox);
     document.addEventListener("keydown", onKey);
     bindSwipe();
     bindHighlightEvents();

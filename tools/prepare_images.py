@@ -54,6 +54,8 @@ def main():
             if i % 500 == 0:
                 print(f'{i}/{len(paths)} images prepared', flush=True)
     mapping_file.write_text(json.dumps(mapping, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    from dedupe_images import main as dedupe_images
+    dedupe_images()
     print(f"Images: {sum(x['sourceBytes'] for x in mapping.values()) / 1e6:.1f} MB -> {sum(x['bytes'] for x in mapping.values()) / 1e6:.1f} MB; lossless pixel verification passed", flush=True)
 
 

@@ -14,10 +14,11 @@ def main():
         digest.update((ROOT / name).read_bytes())
     for subject in data['subjects']:
         paths = sorted({path for item in subject['items'] for field in ['images', 'images_a', 'sourceImages', 'sourceAnswerImages'] for path in item.get(field, [])})
+        paths = sorted(set(paths) | {page['src'] for item in subject['items'] for field in ['sourcePages', 'sourceAnswerPages'] for page in item.get(field, [])})
         total = 0
         for path in paths:
             file = (ROOT / path).resolve()
-            if not (file.is_relative_to(ROOT / 'img') or file.is_relative_to(ROOT / 'assets/img')) or file.suffix.lower() == '.pdf':
+            if not (file.is_relative_to(ROOT / 'img') or file.is_relative_to(ROOT / 'assets/img') or file.is_relative_to(ROOT / 'assets/sources')) or file.suffix.lower() == '.pdf':
                 raise ValueError(f'Unexpected offline image path: {path}')
             body = file.read_bytes()
             assets[path] = hashlib.sha256(body).hexdigest()[:16]

@@ -198,12 +198,19 @@ main { max-width: 900px; margin: 16px auto 80px; padding: 0 16px; }
 .year-hint { color: var(--muted); font-size: 12px; }
 .extracted-text { color: var(--muted); margin: 8px 0; }
 .extracted-text summary { cursor: pointer; }
-.imported-card .images { display: block; }
-.imported-card .images img { width: auto; max-width: 100%; height: auto; max-height: 420px; margin-bottom: 8px; background: #fff; }
+.structured-card .images, .imported-card .images { display: block; }
+.structured-card .images img, .imported-card .images img { width: auto; max-width: 100%; height: auto; max-height: 420px; margin-bottom: 8px; background: #fff; }
 .photo-card .images img { width: 100%; max-height: none; }
 .source-pages { margin: 12px 0; color: var(--muted); }
 .source-pages summary { cursor: pointer; font-size: 14px; }
 .source-pages img { display: block; width: 100%; height: auto; margin-top: 8px; background: white; border-radius: 8px; cursor: zoom-in; }
+.source-region { margin: 12px 0; }
+.source-clip { position: relative; overflow: hidden; display: block; width: 100%; padding: 0; background: white; cursor: zoom-in; }
+.source-clip img { position: absolute; max-width: none; margin: 0; border-radius: 0; }
+.source-region figcaption { margin-top: 4px; font-size: 12px; }
+.source-pages summary, .study-explanation summary { min-height: 36px; padding: 5px 0; cursor: pointer; }
+.study-explanation { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 8px; }
+.study-explanation summary { color: var(--muted); font-size: 14px; }
 .source-explanation { white-space: pre-line; overflow-wrap: anywhere; }
 .source-label { color: var(--muted); font-size: 13px; }
 @media (max-width: 640px) {
@@ -282,13 +289,14 @@ main { max-width: 900px; margin: 16px auto 80px; padding: 0 16px; }
   inset: 0;
   background: rgba(0, 0, 0, .8);
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
   z-index: 100;
-  cursor: zoom-out;
 }
 #lightbox[hidden] { display: none; }
-#lightbox img { max-width: 95vw; max-height: 95vh; background: #fff; border-radius: 8px; }
+.lightbox-tools { display: flex; flex: none; justify-content: center; align-items: center; gap: 8px; padding: 10px 8px; color: white; }
+.lightbox-tools button { min-width: 40px; min-height: 40px; color: var(--text); }
+#lightboxViewport { flex: 1; min-height: 0; overflow: auto; padding: 16px; overscroll-behavior: contain; }
+#lightbox img { display: block; max-width: none; max-height: none; height: auto; margin: 0 auto; background: #fff; border-radius: 8px; }
 
 .tool-group { display: inline-flex; align-items: center; gap: 4px; }
 .tool-group button.active { background: var(--accent); border-color: var(--accent); color: #fff; }

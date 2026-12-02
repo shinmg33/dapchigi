@@ -1,0 +1,5619 @@
+{
+ "1": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "16. 그림의 치료에 대한 기술 중 가장 적절한 것을 고르시오.\n① 하지 허혈로 인한 합병증이 발생할 수 있다.\n② 좌심실 보조 시 대퇴동맥 > 체외막순환 > 대퇴정맥 순으로 연결한다.\n③ 경동맥을 통한 접근법(carotid artery cannulation) 대퇴 동맥 접근법(femoral artery cannulation)에 비해, 뇌혈류를 증가시켜, 고령이 뇌허혈 환자에게 적합하다.\n④ 출혈가능성이 높아 항응고 치료는 금기에 해당한다.\n⑤ 심기능 장애가 동반된 급성 호흡 부전 환자에서는 금기에 해당한다.\n그림 : ECMO (extracorporeal membrane oxygenation) 체외막산소교환",
+  "originalAnswerText": "정답 : ① 하지 허혈로 인한 합병증이 발생할 수 있다\n① V-A ECMO 시술 시 Femoral artery에 cannulation을 하기에 distal flow 감소로 인해 하지 허혈이 합병증으로 잘 발생합니다. 따라서 distal perfusion catheter를 삽입하기도 합니다.\n② ECMO의 경우 순환 문제시 VA, 호흡 문제시 VV ECMO를 사용합니다. 좌심실 보조 시 순환 문제이므로 대퇴정맥 🡪 ECMO 🡪 대퇴동맥 순으로 연결합니다.\n③ 일반적으로 vein을 통해 cannulation을 진행합니다. Int. jugular v. 🡪 ECMO 🡪 carotid a. 이런 식으로 연결할 수는 있어도 cannulation 자체를 carotid artery로 접근하는 것은 오히려 뇌 혈류를 감소시켜 뇌졸중 등 심각한 합병증을 일으킬 수 있습니다.\n④ ECMO 회로 안에 피가 굳는 것을 막기 위해 heparin을 통한 항응고 치료를 필수적으로 시행합니다.\n⑤ 심장과 폐 기능이 모두 떨어진 심폐부전(cardiogenic shock with respiratory failure)은 V-A ECMO의 가장 중요한 적응증 중 하나입니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0003.webp",
+    "page": 3,
+    "rect": [
+     0,
+     109.03,
+     595.0,
+     671.68
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0003.webp",
+    "page": 3,
+    "rect": [
+     0,
+     109.03,
+     595.0,
+     671.68
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceCombined": true,
+  "sourceMatch": "tag-codes",
+  "manualReview": false
+ },
+ "2": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "그림 14의 치료에 대한 기술 중 가장 적절한 것을 고르시오.\n① 동맥 동맥간 AA도관 삽입이 일반적이다\n② 경동맥을 이용하여 접근하는 경우가 많다\n③ COVID 19에서는 사망률이 높아 금기에 해당한다.\n④ 출혈가능성이 높아 항응고 치료는 금기에 해당한다\n⑤ 심기능 장애가 없는 급성 호흡 부전 환자에서는 정맥 정맥간 VV 도관 삽입 후 시행한다",
+  "originalAnswerText": "정답: 5번\n해설: 사진은 ECMO (체외막산소교환) 입니다.\n1) VA ECMO, VV ECMO 2종류가 있습니다.\n2) VA 는 femoral v. 🡪 femoral a. //  VV는 femoral v. 🡪 int. jugular v. 로 연결됨. (경동맥은 carotid a.니까 아님)\n3) MERS, 인플루엔자 등 급성 호흡기 바이러스 감염도 사용할 수 있습니다.\n4) ECMO를 작동하는 동안 혈액이 굳지 않도록 기본적으로 항응고제를 사용합니다.\n그러면 당연히 ECMO를 오래 유지하면 출혈 경향성이 높아지겠죠? 그래서 3일 이상 사용한 환자들은 출혈 위험이 높다고 합니다. 그래서 PLT를 10만 이상 유지하고, ACT (activated clotting time; 활성화응고시간) 을 150~200초로 낮게 유지해야하는 등 까다로운 조건이 있습니다.\n5) VA ECMO는 심장과 폐를 동시에 보조하고, VV ECMO는 폐 기능을 보조합니다.\n순환 문제는 VA, 호흡 문제는 VV ECMO를 쓴다고 생각합시다.\n(ex. 심부전 환자: VA , 호흡부전 환자: VV)\n- *ECMO 추가 정리 -\n1) 체외막산소공급기는 수일에서 2주까지 환자의 몸에 적용 가능하며, 기기의 구성은 3가지 부분으로 구성됩니다. 폐를 대신하여 혈액에 산소를 넣는 과정을 하는 산화기(Membrane oxygenator), 산소화된 혈액을 심장으로 돌려보내는 장치인 펌프(Pump), 산소와 이산화탄소를 조절하는 회로로, 총 3개의 부분으로 구성됩니다.\n2) 체외막산소공급기를 적용하는 경우 합병증의 관리 및 대처가 중요합니다. 혈관을 대체하는 굵은 카테터를 체내로 삽입하므로 감염에 취약하며, 자연적인 응고가 일어나지 않도록 항응고요법을 시행하므로 출혈의 위험성이 증가합니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0003.webp",
+    "page": 3,
+    "rect": [
+     0,
+     671.68,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0004.webp",
+    "page": 4,
+    "rect": [
+     0,
+     0,
+     595.0,
+     328.75
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0004.webp",
+    "page": 4,
+    "rect": [
+     0,
+     328.75,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "3": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "그림의 치료에 대한 기술 중 적절치 못한 것은?\n심인성 쇼크로 심폐소생술 시 도움이 될 수 있다.\n항응고 치료가 필요한 경우가 많다.\n좌심실 기능 부전의 경우 정맥정맥 ECMO가 필요하다.\n급성호흡곤란증후군(ARDS)시 도움이 될 수 있다.\n체외막산소교환(ECMO) 치료를 시작한다.",
+  "originalAnswerText": "정답: 3\n좌심실 기능 부전은 순환장애니 VA ECMO가 필요합니다. 순환문제는 VA 호흡문제는 VV ECMO 쓴다고 보시면 됩니다.\n2번->  thrombotic complications를 막기 위해 항응고 치료가 필요합니다. 따라서 에크모 사용시 출혈이 가장 흔한 합병증으로 3일이상 적용한 환자군에서 위험성이 높아지기 시작합니다. 활성화응고시간ACT를 150~200초 사이에서 비교적 낮게 유지하고 PLT를 10만이상으로 유지해주는 등의 주의가 필요합니다.  출처: 15학번 해설",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0005.webp",
+    "page": 5,
+    "rect": [
+     0,
+     99.18,
+     595.0,
+     386.04
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0005.webp",
+    "page": 5,
+    "rect": [
+     0,
+     386.04,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "4": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "그림 1 술기에 대한 설명이다. 맞는 것을 고르시오.\n혈액 투석을 위해서 시행한다.\n급성 호흡 부전시 시행할 수 있다.\n심근 경색에서는 사용 금기이다.\nMERS, 인플루엔자 등 급성 호흡기 바이러스 감염에서는 사용할 수 없다.\n심폐소생술시 맥박이 없는 심장 전기활동(Pulseless electrical activity)에서는 시행 금기이다.",
+  "originalAnswerText": "답: 2\n해설: 작년 해설엔 VV ECMO라 적혀 있는데 VA ECMO인 듯합니다. VA ecmo는 심근 경색에서 적응증이며 폐순환과 혈액순환을 보조하는 역할을 하기에 급성 호흡 부전과 동반된 패혈증 쇼크시에도 시행할 수 있습니다. 밑에 2번 문제를 풀때도 이 개념을 적용하면 문제가 풀립니다. VV ECMO는 배액된 정맥혈을 산소화시킨 후 다시 정맥 내로 주입하므로 산소-이산화탄소 교환 보조만 하고 전신 혈액순환 보조는 하지 않기 때문에 기계환기로 유지되지 않는 급성 호흡부전에서 사용가능합니다. 반면에 VA ECMO는 정맥혈을 산소화 시킨 후 혈액펌프를 통해 빠른 속도로 다시 동맥으로 주입하기 때문에 호흡기능 보조뿐만 아니라 전신 혈액 순환의 유지라는 심장기능에 대한 보조가 가능합니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0006.webp",
+    "page": 6,
+    "rect": [
+     0,
+     83.12,
+     595.0,
+     326.11
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0006.webp",
+    "page": 6,
+    "rect": [
+     0,
+     326.11,
+     595.0,
+     431.1
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "5": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "24세 여자 환자가 2주전 시작된 기침, 발열 등의 호흡기 증상을 호소하다가 내원 1일 전부터 악화된 호흡곤란을 주소로 응급실 내원하였고, 입원 대기중 갑자기 심정지가 발생하여 그림10의 치료를 시작하였다. 다음 기술 중 적절치 못한 것은?\n체외막산소교환(ECMO)치료를 시작하였다.\n바이러스성 심근염을 의심하였다.\n심장 수술 후 발생한 저심박출 상태에서도 도움이 될 수 있다.\n급성 호흡 부전환자에서도 사용할 수 있다.\n대퇴동맥, 경동맥 삽관이 일반적이다.",
+  "originalAnswerText": "답: 5\n해설: ECMO의 mode에는 주로 Veno-arterial(VA), Veno-venous(VV) 2가지가 있고, 해당환자는 심정지가 일어났기 때문에 전신혈액순환 보조를 위해 VA ECMO를 시행한 것 같습니다. VA ECMO는 주로 대퇴동맥과 대퇴정맥을 연결하며 VV ECMO는 주로 대퇴정맥과 속목정맥을 연결합니다. 5번 선지처럼 두개의 동맥을 연결하지는 않겠죠.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0006.webp",
+    "page": 6,
+    "rect": [
+     0,
+     431.1,
+     595.0,
+     674.81
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0006.webp",
+    "page": 6,
+    "rect": [
+     0,
+     674.81,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0007.webp",
+    "page": 7,
+    "rect": [
+     0,
+     0,
+     595.0,
+     121.84
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "6": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "젊은 여자 환자가 기침 및 운동성 호흡곤란과 우측 흉통을 주소로 내원하였다. 단순 흉부 방사선 소견 상 우측 폐 하부에(consolidation) 및 흉막 삼출액이 고인 소견을 보였다. 흉막 천자 검사 결과는 다음과 같았다. 치료로 가장 적절한 것은?\nPleural fluid study: pH 6.5, protein 5g/dL, LDH 1200IU/L, Glucose 35mg/dL\n일단 흉막 천자를 실시하고 추적 단순 흉부 방사선 소견상 흉막 삼출액이 고이면 흉관을 삽관한다.\n고립성(loculated) 흉막삼출액이 생기기 쉬우므로 즉시 흉관을 삽관한다.\n흉막 삼출액의 균배양 검사를 시행하여 균주가 자라면 흉관을 삽관한다.\n폐렴을 치료하면 흉막 삼출액도 자연히 소실된다.\n항생제를 투여하면서 반복적인 흉막 천자를 실시한다.",
+  "originalAnswerText": "답: 2\n해설: 기침과 호흡곤란, 우측 흉통을 호소하는 환자 RLL consolidation, pleural effusion 이 있고 Pleural fluid study에서 흉관삽관의 적응증을 만족한다. 위 환자는 complicated parapneumonic effusion 이 있으므로 antibiotics 와 즉시 tube thoracostomy 로 drainage 시키는 것이 중요하다. 조금만 연기되어도 loculation 되어 tube drainage (thoracostomy)의 효과가 낮아지기 때문이다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0007.webp",
+    "page": 7,
+    "rect": [
+     0,
+     121.84,
+     595.0,
+     275.65
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0007.webp",
+    "page": 7,
+    "rect": [
+     0,
+     275.65,
+     595.0,
+     546.17
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag-codes",
+  "manualReview": false
+ },
+ "7": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "34세 남자가 3일전부터 숨을 들이마실 때 심해지는 오른쪽 가슴통증과 고열을 주소로 내원하였다. 환자는 흉부 사진상 흉수가 관찰되어 흉강천자를 시행하였다. 흉수는 육안적으로 혼탁했고 pH: 6.9, 포도당: 23mg/dl (혈청은 120), 단백 4mg/dl (혈청 6.5)의 소견을 보였다. 우선 시행해야할 처치는?\n흉관 삽관\n기계 환기\n경피적 폐 생검\n기관지 내 내시경적 기관지 생검\n흉막 생검",
+  "originalAnswerText": "답: 1\n해설: 일단 흉수가 혼탁했으니 exudate의 확률이 높습니다. 주어진 검사소견으로 Lights criteria를 보면 protein이 4mg/dl > 3.0mg/dl보다 높습니다. 이 환자는 또한 열이 나고 있는 상태이므로 삼출액의 제일 흔한 원인인 부폐렴성 흉수가 제일 의심됩니다. 따라서 항생제를 주며 흉관 삽관으로 흉수 빼주면 됩니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0007.webp",
+    "page": 7,
+    "rect": [
+     0,
+     546.17,
+     595.0,
+     675.89
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0007.webp",
+    "page": 7,
+    "rect": [
+     0,
+     675.89,
+     595.0,
+     734.13
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag-codes",
+  "manualReview": false
+ },
+ "8": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "그림 1 술기에 대한 설명이다. 틀린 것을 고르시오.\n기흉, 혈흉 등의 치료 방법이다.\n양압을 유지해야 한다.\n시술 직후 흉부 영상을 확인하여야 한다.\n폐절제술 후 합병증 발생 여부를 조기에 진단할 수 있다.\n늑간 동정맥 손상을 주의하면서 시술해야 한다.",
+  "originalAnswerText": "답: 2\n해설: 흉강삽관에 대한 내용입니다. 다른 설명은 모두 맞고 2번에서 흉강에 있는 공기나 액체를 빼내야 하기 때문에 당연히 음압을 유지해야 합니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0007.webp",
+    "page": 7,
+    "rect": [
+     0,
+     734.13,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0008.webp",
+    "page": 8,
+    "rect": [
+     0,
+     0,
+     595.0,
+     275.29
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0008.webp",
+    "page": 8,
+    "rect": [
+     0,
+     275.29,
+     595.0,
+     321.78
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag-codes",
+  "manualReview": false
+ },
+ "9": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "흉부 외상환자에서 혈흉 또는 기흉이 발생한 경우 흉관 삽관을 시행하기도 한다. 흉관 삽관의 목적에 대해서 기술한 것 중 틀린 것은?\n혈흉의 양을 측정하기 위해서\n폐 확장을 위해서\n폐 환기 능력을 향상시키기 위해서\n응급 수술 여부를 결정하기 위해서\n늑골 골절을 고정시키기 위해서",
+  "originalAnswerText": "답: 5\n해설: 답은 4번으로 나와있는데, 응급 수술의 여부는 관으로 1000ml이상 배출 되거나, 2~4시간 동안 200ml/hr이상으로 나오거나, 지속적인 수혈이 필요할 때 수술적으로 치료한다고 합니다.\n아무리 생각해도 삽관으로 늑골 골절을 고정시키기는 어려울 듯합니다…",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0008.webp",
+    "page": 8,
+    "rect": [
+     0,
+     321.78,
+     595.0,
+     429.44
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0008.webp",
+    "page": 8,
+    "rect": [
+     0,
+     429.44,
+     595.0,
+     487.56
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag-codes",
+  "manualReview": false
+ },
+ "10": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "흉관 삽관에 대한 설명이다. 틀린 것은?\n늑간 동맥은 늑골 위쪽 경계와 가깝기 때문에 흉관 삽관이 늑골 아래쪽 경계를 따라서 삽입하는 것이 좋다.\n흉부 외상환자에서 피하기종이 있으면서 호흡곤란을 보이는 경우 흉관삽관을 강력하게 고려해야 한다.\n흉수 검사상 육안적으로 고름처럼 확인될 경우 흉관 삽관이 필요하다.\n악성 흉수가 의심될 경우 흉관을 통한 늑막유착술은 금기이다.\n양측 기흉 환자의 경우 양 쪽 모두 흉관을 삽관하는 것이 좋다.",
+  "originalAnswerText": "답: ?\n해설: 16-12, 15-12 문제와 4개의 선지가 완전히 겹치는데, 17년도는 틀린 것, 15 16년도는 옳은 선지를 고르게끔 출제되었습니다…답에 대한 의견이 있으시면 연락 부탁드릴게요. 2,3번만 맞는 말 같습니다.\n1번: 늑골 윗쪽 경계면\n2번: 피하기종에서 호흡곤란 등 전신적 증상이 나타나게 되면 흉관삽관을 비롯한 외과적 처치가 필요합니다.\n3번: 흉관 삽관을 통한 배농이 필요하다.\n4번: 흉관 삽입의 적응은 외상성 기흉, 혈흉, 혈기흉, 개방성 기흉, 긴장성 기흉, 농흉, 유미흉 등이며 악성 흉수더라도 금기에 해당하지는 않는다.(절대적 금기는 없다)\n5번: 양측 기흉일 땐 응급수술이 필요하다고 합니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0008.webp",
+    "page": 8,
+    "rect": [
+     0,
+     487.56,
+     595.0,
+     594.02
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0008.webp",
+    "page": 8,
+    "rect": [
+     0,
+     594.02,
+     595.0,
+     710.52
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag-codes",
+  "manualReview": true
+ },
+ "11": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "흉관 삽관에 대한 설명이다. 올바른 것은?\n늑간동맥은 늑골 위쪽 경계와 가깝기 때문에 흉관 삽관시 늑골 아래쪽 경계를 따라서 삽입하는 것이 좋다.\n흉부 외상황자에서 피하기종이 있으면서 호흡곤란을 보이는 경우 흉관삽관을 강력하게 고려해야 한다.\n흉수 검사상 육안적으로 고름처럼 확인될 경우 흉관 삽관은 금기이다.\n흉수가 한 쪽 흉강을 완전히 채우고 혈성 흉수일 경우 즉시 흉관 삽관 후 빠르게 배액을 시켜줘야 한다.\n양측 기흉 환자의 경우 한쪽만 흉관을 삽관하는 것이 좋다.",
+  "originalAnswerText": "답: 2번?\n윗쪽 경계면\nFenestrated angiocatheter를 사용한다고는 하는데… 그나마 이게 맞는 말 같습니다.\n절대적인 금기는 없다. 적응증은, 외상성 기흉, 혈기흉, 개방성 기흉, 긴장성 기흉, 농흉, 유미흉 등\n흉관을 넣고자 하는 위치에서 흉막 천자를 하여 흡인물을 확인해야 한다\n양측 기흉일 땐 응급수술이 필요하다고 합니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0008.webp",
+    "page": 8,
+    "rect": [
+     0,
+     710.52,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0009.webp",
+    "page": 9,
+    "rect": [
+     0,
+     0,
+     595.0,
+     143.79
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0009.webp",
+    "page": 9,
+    "rect": [
+     0,
+     143.79,
+     595.0,
+     254.17
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag-codes",
+  "manualReview": false
+ },
+ "12": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "그림 3 술기에 대 한 설명이다. 틀린 지문을 고르시오.\n우측 쇄골 골절이 있는 경우 우측에 삽입하는 것이 좋다.\n삽입 도중 환자가 갑자기 흉부 불편감과 흉통을 호소한 경우 기흉 가능성을 고려한다.\n시술 후 즉시 사용하는 것 보다는 흉부 영상을 확인하는 것이 좋다.\n중심정맥압 감시(monitoring)가 가능하다.\n세모근과 가슴근 사이의 고랑(Deltopectorial groove)를 통해서 시술한다.",
+  "originalAnswerText": "답: 1\n해설: 우측 쇄골 골절이 있는 경우 당연히 반대쪽에 하는 것이 좋겠죠. 나머지는 맞는 설명입니다",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0009.webp",
+    "page": 9,
+    "rect": [
+     0,
+     254.17,
+     595.0,
+     496.2
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0009.webp",
+    "page": 9,
+    "rect": [
+     0,
+     496.2,
+     595.0,
+     530.95
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "13": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "그림 1 술기에 대한 설명이다. 틀린 것을 고르시오.\n합병증으로 기흉이 발생할 수 있다.\n동맥압 감시(Arterial pressure monitoring)가 가능하다.\n시술 직후 흉부 영상을 확인하여야 한다.\n완전비경구영양법 치료에 필요하다.\n중심정맥협착이 발생할 수 있다.",
+  "originalAnswerText": "답: 2\n해설: 정맥관 삽입인데 동맥압 감시는 불가능하겠죠",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0009.webp",
+    "page": 9,
+    "rect": [
+     0,
+     530.95,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0010.webp",
+    "page": 10,
+    "rect": [
+     0,
+     0,
+     595.0,
+     98.36
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0010.webp",
+    "page": 10,
+    "rect": [
+     0,
+     98.36,
+     595.0,
+     133.11
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "14": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "쇄골하정맥을 통해서 중심 정맥 삽관 후, 호흡곤란이 발생하였다. 틀린 지문을 고르시오.\n즉시 중심정맥관을 통해서 수액공급을 시작하였다.\n흉부 영상을 확인하여 중심정맥관 위치를 확인하였다.\n기흉, 혈흉 발생 여부를 확인하였다.\n기흉으로 흉관 삽관을 적극적으로 고려하였다.\n부정맥이 동반되어 중심정맥관 위치를 조정하였다.",
+  "originalAnswerText": "답: 1\n해설: 중심정맥 삽관 후 이상이 생겼는데 무시하고 바로 수액공급을 시작하면 안되겠죠. 아마 중심정맥 삽관 부작용으로 기흉이 발생한 듯합니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0010.webp",
+    "page": 10,
+    "rect": [
+     0,
+     133.11,
+     595.0,
+     239.45
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0010.webp",
+    "page": 10,
+    "rect": [
+     0,
+     239.45,
+     595.0,
+     341.34
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag-codes",
+  "manualReview": false
+ },
+ "15": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "그림 4는 내원 1주 전부터 시작된 가슴통증 및 호흡곤란 증상으로 내원한 환자의 초기 및 흉관 삽입 후 흉부 엑스레이 및 전산화 단층 촬영 사진이다. 환자는 지속적인 기침 및 거품 가래를 배출하며 호흡곤란을 호소하였고, 수축기 혈압은 80mmHg, 산소 포화도는 75%까지 떨어졌다. 이 환자에게 발생한 상태에 대한 설명 중 옳은 것을 고르시오.\n1) 기흉 환자에서 흔하게 발견되며, 발생 시 사망률은 1% 미만으로 알려져 있다.\n2) 부종이 있으므로 수액공급을 줄이고, 이뇨제를 사용해야한다.\n3) 보존적 치료로는 호전되지 않으므로 기낭 절제술이 꼭 필요하다.\n4) 위험인자로 나이 (<40세), 큰 기흉 (>30%), 폐 허탈 기간이 긴 경우 (>3일), 폐의 빠른 재팽창 그리고 음압(negative pressure) suction 배액 등이 있다.\n5) 산소 투여 중 보존적 치료에 잘 반응하며, 예후도 좋기 때문에 조기 인식 및 빠른 처치가 필요하지 않다.",
+  "originalAnswerText": "답: 4\n흉관 삽입 후 발생할 수 있는 합병증인 재팽창성 폐부종에 대한 문제입니다. 이는 기흉으로 인해 collapse된 폐가 빠르게 팽창될 시 발생할 수 있습니다.\n1) 흔하게 발생하지 않으나 사망률이 15~20%로 높습니다.\n2) 저혈압이 동반되거나 심박출량이 떨어지는 경우 수액과 함께 혈관 확장제, 승압제의 투여를 필요로 합니다.\n3) 주로 산소 공급 등 보존적 치료를 합니다.\n5) 산소 치료를 하는 것은 맞지만, 예후가 좋지 않아 빠른 처치가 필요합니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0010.webp",
+    "page": 10,
+    "rect": [
+     0,
+     341.34,
+     595.0,
+     740.14
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0010.webp",
+    "page": 10,
+    "rect": [
+     0,
+     740.14,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0011.webp",
+    "page": 11,
+    "rect": [
+     0,
+     0,
+     595.0,
+     219.17
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "16": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "28세 남자가 내원 2주전부터 시작된 왼쪽 가슴통증 및 호흡곤란 증상으로 응급실에 내원하였다. 내원 시 시행한 흉부 X선 사진에서 좌측 기흉 소견 (그림 3-A)으로 흉관을 삽입하였다. 흉관 삽입 후 환자는 지속적인 기침 및 거품 가래를 배출하며 호흡곤란을 호소하였고, 수축기 혈압은 80mmHg로, 산소 포화도는 80%로 측정되었다. F/U 흉부 X-선 사진은 그림 3-B와 같았다. 이 환자에게 발생한 상태에 대한 설명 및 치료로 옳지 않은 설명은?\n① 기흉환자에서 드물게 발생하지만 발생할 경우 사망률이 20%에 달할 정도로 치명적이다\n② 폐 조직의 신속한 재팽창으로 인해 손상된 폐혈관들이 투과성 증가, 재팽창 후 허혈되었던 폐가 재관류 되면서 oxygen free radicals와 anoxic stress를 증가시켜서 초래되는 혈관 내피 손상 등이 발생기전으로 제시되고 있다.\n③ 위험인자로 나이 (<40세), 큰 기흉 (>30%), 폐 허탈 기간이 긴 경우 (>3일), 폐의 빠른 재팽창 그리고 음압배액 등이 있다.\n④ 급격한 호흡곤란, 빈호흡, 흉통, 거품 가래를 동반한 기침, 저혈압, 저산소증 등의 증상을 보인다.\n⑤ 부종이 있으므로 수액공급을 줄이고, 이뇨제를 사용해야한다.",
+  "originalAnswerText": "정답: 5\n해설: 재팽창성 폐부종(Reexpansion pulmonary edema, RPE)에 대한 문제입니다. 저혈압이 동반되거나 심박출량이 떨어지는 경우 수액과 함께 혈관 확장제, 승압제의 투여를 필요로 합니다.\nRPE는 rare(0.5~1%)하지만 fatal(사망률 10-20%)한 합병증입니다.\n정확한 설명입니다.\n젊은 환자(<40세)는 폐 탄성이 좋아 재팽창이 빠르게 일어나고, 이는 내피 손상을 더 쉽게 일으킵니다.\n큰 기흉 또는 대량 흉수는 허탈 범위가 넓어지며 재관류 손상도 더 크게 발생합니다.\n폐 허탈기간이 긴 경우(>3일) 폐포세포 기능이 저하되고, 내피세포가 약화되어 재관류시 손상이 더욱 증가합니다.\n빠른 재팽창도 위험을 증가시킵니다.\n과도한 음압배액은 RPE를 가장 강하게 유발하는 risk factor로, -20cmH20 이상은 위험합니다.\n모세혈관이 손상되며 폐포가 물로 차 호흡곤란이 발생하고, 폐포 내 단백질 적혈구가 포함된 exudate가 환기 시 공기와 섞여 거품이 형성되어 거품가래가 동반되게 됩니다. 또한 산소교환 저하로 저산소증, 빈호흡이 발생하고, 재팽창 과정에서 염증반응으로 갑작스러운 흉통이 동반됩니다.\n*5번 보기는 심부전성 폐부종의 치료원칙입니다.\n재팽창성 폐부종은 심인성이 아니므로, 이뇨제의 효과가 없고(이뇨제는 정수압증가가 원인일 때 <-> RPE는 혈관 투과성의 증가가 원인) 오히려 저혈압을 악화시킬 수 있습니다. 위 환자는 산소포화도 80%로 산소공급이 필요하고, SBP도 80mmHg이므로 수액, 필요시 승압제 사용이 필요합니다. 치료 시, 대개 24-72시간 내 호전됩니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0011.webp",
+    "page": 11,
+    "rect": [
+     0,
+     219.17,
+     595.0,
+     560.81
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0011.webp",
+    "page": 11,
+    "rect": [
+     0,
+     560.81,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0012.webp",
+    "page": 12,
+    "rect": [
+     0,
+     0,
+     595.0,
+     146.29
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "17": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "28세 남자가 내원 2주 전부터 시작된 왼쪽 가슴통증 및 호흡곤란 증상으로 응급실에 내원하였다. 내원 시 시행한 흉부 X선 사진에서 좌측 기흉 소견(그림 3-A)으로 흉관을 삽입하였다. 흉관 삽입 후 환자는 지속적인 기침 및 거품 가래를 배출하며 호흡곤란을 호소하였고, 수축기혈압은 80mmHg로, 산소 포화도는 80%로 측정되었다. F/U 흉부 X-선 사진은 그림 3-B와 같았다. 이 환자에게 발생한 상태에 대한 설명 및 치료로 옳지 않은 설명은?\n① 산소공급 등 보존적 치료가 필요하다.\n② hypovolemia 위험이 있으므로 이뇨제는 사용하지 않는다.\n③ 위험인자로 나이(<40세), 큰 기흉(>30%), 폐 허탈 기간이 긴 경우(>3일), 폐의 빠른 재팽창 그리고 음압(negative pressure) suction 배액 등이 있다.\n④ 급격한 호흡곤란, 빈호흡, 흉통 거품 가래를 동반한 기침, 저혈압, 저산소증 등의 증상을 보인다.\n⑤ 기흉 환자에서 흔히 발생하지만 합병증이 적고 사망률이 낮다.",
+  "originalAnswerText": "정답 : ⑤ 기흉 환자에서 흔히 발생하지만 합병증이 적고 사망률이 낮다.\n2주 간 허탈돼 있던 폐(그림 A: 좌측 기흉)에 흉관을 삽입한 후 급격히 재팽창하면서, 같은 쪽 폐에 미만성 침윤(그림 B)과 거품 가래, 저혈압, 저산소증이 생겼습니다. 좌측 재팽창성 폐부종(Re-expansion pulmonary edema, RPE)입니다.\n① O 치료는 산소 공급, 필요시 기계환기(PEEP) 등 보존적 치료\n② O RPE는 정수압 증가가 아니라 혈관 투과성 증가로 체액이 폐로 빠져나가기 때문에 hypovolemia, 저혈압이 동반됩니다. 그래서 이뇨제는 효과가 없고 저혈압을 악화시키므로, 수액과 필요시 승압제를 사용합니다.\n③ O (그래서 오래된 기흉은 처음에 음압 없이 water seal로 천천히 배액)\n④ O 모세혈관 손상으로 폐포에 단백질이 풍부한 삼출액이 차서 거품 가래, 호흡곤란, 빈호흡, 저산소증이 생기고, 체액이 이동하므로 저혈압이 동반됩니다.\n⑤ X RPE는 드물지만(0.5~1%) 발생하면 사망률이 10~20%에 달하는 치명적인 합병증입니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0012.webp",
+    "page": 12,
+    "rect": [
+     0,
+     146.29,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0013.webp",
+    "page": 13,
+    "rect": [
+     0,
+     0,
+     595.0,
+     83.12
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0012.webp",
+    "page": 12,
+    "rect": [
+     0,
+     146.29,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0013.webp",
+    "page": 13,
+    "rect": [
+     0,
+     0,
+     595.0,
+     83.12
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceCombined": true,
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "18": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "19세 남자가 2일 전 축구 경기 후 발생한 흉부 불편감과 점차 심해지는 호흡곤란을 주소로 응급실 내원하였다. 응급실에서 시행한 흉부 영상은 그림2와 같다. 상기 질환에 대한 설명이다. 맞는 조합은?\n가. 폐쇄식 흉관 삽관이 필요하다.\n나. 결핵이 원인인 경우 대부분 수술적치료(폐절제술)가 필요하다.\n다. 재발 시 수술이 필요할 수 있다.\n라. 외상성으로 발생한 경우 흉관 삽관은 필요없다.",
+  "originalAnswerText": "답: 가, 다\n해설: 왼쪽 폐의 기흉 소견이 보입니다. 따라서 흉관삽관이 필요하고 기흉은 재발이 잦아 수술적 치료가 필요할 수도 있습니다.\n나. 폐결핵의 경우 흉막 유착이 심한 경우가 많고, 기흉의 발생원인이 단순한 폐 기포의 파열보다는 폐실질의 파괴에 의한 경우가 많기에 수술치료보다는 흉관을 통한 흉막유착술을 주로 시행합니다.\n라. 외상성 이더라도 흉막강 내의 공기를 제거해주어야 합니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0013.webp",
+    "page": 13,
+    "rect": [
+     0,
+     83.12,
+     595.0,
+     397.67
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0013.webp",
+    "page": 13,
+    "rect": [
+     0,
+     397.67,
+     595.0,
+     536.59
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag-codes",
+  "manualReview": true
+ },
+ "19": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "19세 남자가 2일 전 축구 경기 후 발생한 흉부 불편감과 점차 심해지는 호흡곤란을 주소로 응급실 내원하였다. 응급실에서 시행한 흉부 영상은 그림2와 같다. 상기 질환에 대한 설명이다. 맞는 조합은?\n가. 폐쇄식 흉관 삽관이 필요하다.\n나. 재발시 수술적 치료가 필요할 수 있다.\n다. 폐허탈이 50% 정도면 저산소증이 나타난다.\n라. 양측성 기흉의 경우 임상 증상은 종격동 편위가 일어나지 않아 일측성 기흉보다 약하게 나타난다.",
+  "originalAnswerText": "답: 가, 나, 다\n해설: 가, 나, 다 모두 맞는 설명이며 라. 에서 종격동 편위는 일어나지 않을 수도 있겠지만, 임상증상은 더 심하게 나타난다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0013.webp",
+    "page": 13,
+    "rect": [
+     0,
+     536.59,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0014.webp",
+    "page": 14,
+    "rect": [
+     0,
+     0,
+     595.0,
+     156.37
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0014.webp",
+    "page": 14,
+    "rect": [
+     0,
+     156.37,
+     595.0,
+     202.87
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag-codes",
+  "manualReview": true
+ },
+ "20": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "자연성 기흉의 수술 적응증에 관한 사항이다. 옳은 것은?\n재발성 기흉\n결핵성 기흉\n1주일 이상 지속되는 공기 누출\n만성 폐쇄성 폐 질환에서 발생한 기흉",
+  "originalAnswerText": "답: 가, 다\n해설: 기흉 수술의 적응증\n재발성 기흉\n1주일 이상 지속되는 공기 누출\n양측성 기흉\nBulla의 크기가 1cm 이상인 경우\n압력변화가 큰 직업(ex. 비행사, 잠수부)\n기흉 재발 시 즉각적인 조치가 힘든 경우(ex. 섬, 산간지역)",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0014.webp",
+    "page": 14,
+    "rect": [
+     0,
+     202.87,
+     595.0,
+     334.26
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0014.webp",
+    "page": 14,
+    "rect": [
+     0,
+     334.26,
+     595.0,
+     473.53
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": true
+ },
+ "21": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "28세 남자가 내원 2주전부터 시작된 왼쪽 가슴통증 및 호흡곤란 증상으로 응급실에 내원하였다. 내원시 시행한 흉부 X선 사진에서 좌측 기흉 소견(그림1-1)으로 흉관을 삽입하였다. 흉관 삽입 후 환자는 지속적인 기침 및 거품 가래를 배출하며 호흡곤란을 호소하였고 수축기 혈압은 80mmhg로 산소포화도는 80%로 측정되었다. F/U 흉부 x선 사진은 그림 1-2와 같다. 이 환자에 상태에 대한 설명 및 치료로 가장 적절한 것은?\n수술이 가장 효과적인 치료 방법이다.\n심하게 오랫동안 눌려있던 페가 갑자기 재팽창하면서 재팽창성 폐부종이 발생한 것으로 보인다.\n흉관 삽입과정에서 출혈이 발생한 것으로 보인다.\n폐렴의 급작스런 악화로 생각된다.\n지지 치료 및 기관 내 삽관과 인공호흡기 치료는 효과가 없다.",
+  "originalAnswerText": "정답: 2\n해설: 기흉 치료로 흉관삽관을 시행하였으나 이후 지속적으로 기침, 가래, 호흡곤란을 호소하였고 산소 포화도 떨어지는 모습 보였습니다. CXR에서 기흉이 있던 좌측 폐가 되려 뿌옇게 변해 있습니다.\n이는 재팽창성 폐부종으로, 중~장기간에 걸쳐 발생한 기흉이나 대량의 흉수(1~1.5L)를 제거한 후 함몰된 폐포가 퍼지면서 허탈 되어 있던 무기폐가 갑자기 팽창하고 음압으로 혈류가 증가하면서 폐부종이 생긴 것입니다. 따라서 답은 2번입니다.\n* 재팽창성 폐부종 : 3일 이상의 장기 폐허탈, 대량 삼출로 인한 완전 폐허탈, 대량의 용적을 한꺼번에 빠른 속도로 제거하는 경우 호발하며 흉막천자의 합병증으로도 발생 가능하다. 흉관삽관을 시행한 자연 기흉 환자에서 다음의 경우에 재팽창성 폐부종 발생 위험이 증가한다.\n- 증상 발생부터 흉관 삽관까지의 기간이 길수록, 기흉의 크기가 클수록, 산소 포화도가 낮을수록\n특이 증상 없이 방사선학적 소견만 있는 경우부터 기침, 호흡곤란, 흉부압박, 빈맥 호흡부전 및 쇼크 등 중증의 증상까지 임상 양상이 다양하다. 흉관삽관이나 흉강 천자 후 즉시 혹은 몇시간 뒤부터 시작해 대부분은 48시간 이내에 회복되지만 드물게 빠른 속도로 진행하여 ARDS로 사망할 수 있다.\n흉관 삽관 후 CT 시행해 흉관과 떨어진 부위에서 폐포 충만과 간질액 축적을 나타내는 폐실질의 불투명화가 보이고 임상적으로 비심인성 폐부종으로 판단되면 진단할 수 있다.\n치료를 특별한 임상증상 없이 방사선학적 소견만 있는 경우에는 특별한 치료가 필요하지 않으며 경도의 저산소증이 있는 경우는 비흡입관을 이용한 산소 흡입으로 치료가 가능하지만 심한 저산소증이 있는 경우에는 관례적인 인공호흡기 치료와 호기말 양압법을 시행하면서 기관지확장제, 이뇨제 등을 투여하는 치료법과 이중 내관 기관지내 삽입관을 이용한 분리형 폐환기 법이 있다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0014.webp",
+    "page": 14,
+    "rect": [
+     0,
+     473.53,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0015.webp",
+    "page": 15,
+    "rect": [
+     0,
+     0,
+     595.0,
+     424.52
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0015.webp",
+    "page": 15,
+    "rect": [
+     0,
+     424.52,
+     595.0,
+     691.81
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "22": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "36세 여자 환자가 생리 때마다 반복되는 기흉으로 내원하였다. 흉부 X선 사진과 흉부 전산화 단층 촬영에서 우측 기흉 소견이 관찰되었으나, 명확한 수포 병변 (bulla lesion)은 보이지 않았다. 반복되는 기흉으로 수술을 하기로 결정하였다. 수술실 소견에서 폐실질에는 이상소견이 없었으나 횡격막에서 그림5와 같은 병변이 관찰되었다. 이 질환에 대한 설명으로 적절하지 않은 것은?\n① 진단은 월경성 기흉 (catamenial pneumothorax)이다.\n② 여성에서는 흔히 발생하는 형태의 기흉이다.\n③ 자궁내막 조직 (endometrial tissue)이 횡격막에 착상, 월경주기에 맞춰 탈상하면서 발생한다.\n④ 호르몬 치료는 효과가 크지 않고, 오랜 기간 사용할 수 없으므로 수술 후 횡격막 표면에 유착이 형성되는 동안 보조요법으로 사용된다.\n⑤ 손상된 횡격막의 절제 및 봉합 또는 재건이 필요하다.",
+  "originalAnswerText": "정답: ②\n해설: The disease is believed to be largely undiagnosed or misdiagnosed, leaving the true frequency unknown in the general population.\n월경성 기흉은 여성에서 흔히 발생하는 형태의 기흉이 아니다. 여성 기흉의 전체 중 3-6% 정도로 희귀하다.\n30-40대 가임기 여성에서 월경 주기와 연관된 반복적 우측 기흉(>90%가 우측)이 특징인 월경성 기흉이 맞다. 수술 시 횡격막의 fenestration(작은 defect)으로 진단할 수 있다.\n드문 기흉 형태이다.\n정확한 설명이다.\n자궁내막 세포들이 횡격막 표면에 붙고, 월경주기마다 탈락하며 출혈과 염증이 반복된다. 횡격막 조직이 약해지고, 얇아진 부위가 결국 천공으로 이어지게 된다.\n원발성 기흉은 물리적인 결손과 자궁내막 조직 두 문제 모두 해결이 필요하다.\n호르몬 치료는 이미 발생한 defect를 막아줄 수는 없으며, GnRH agonist의 경우 부작용(골밀도 감소, 조기폐경 등)이 발생할 수 있어 수술 후 보조요법으로만 사용된다.\n수술로 횡격막 결손을 재건한 후, 재발을 방지하기 위해 호르몬 억제 치료를 하게 된다.\n일반적으로 3-6개월 정도 권장된다.\n횡격막 결손부위를 절제 및 봉합하는 것이 치료이다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0015.webp",
+    "page": 15,
+    "rect": [
+     0,
+     691.81,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0016.webp",
+    "page": 16,
+    "rect": [
+     0,
+     0,
+     595.0,
+     344.81
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0016.webp",
+    "page": 16,
+    "rect": [
+     0,
+     344.81,
+     595.0,
+     560.03
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "23": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "36세 여자 환자가 생리 때마다 반복되는 기흉으로 내원하였다. 흉부 X선 사진과 흉부 전산화 단층 촬영에서 우측 기흉 소견이 관찰되었으나, 명확한 수포 병변 (bulla lesion)은 보이지 않았다. 반복되는 기흉으로 수술을 하기로 결정하였다. 수술실 소견에서 폐실질에는 이상소견이 없었으나 횡격막에서 그림8와 같은 병변이 관찰되었다. 이 질환에 대한 설명으로 옳은 것은?\n① 60-70대 여성에서 주로 발생한다.\n② 진단은 월경성 기흉으로 자궁내막 조직 (endometrial tissue)이 횡격막에 착상, 월경주기에 맞춰 탈상하면서 발생한다.\n③ 호르몬 치료는 효과가 크고, 오랜 기간 사용할 수 있으므로 선호되는 치료법이다.\n④ 여성에서는 흔히 발생하는 형태의 기흉이다.\n흉막 유착술은 치료에 전혀 도움이 되지 않는다.",
+  "originalAnswerText": "답: 2\n자궁내막 조직이 폐에서 발견된 케이스입니다. 점점으로 보이는 게 자궁내막 조직으로, 생리때마다 증상이 발생하는 것에 주목하면 풀 수 있습니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0016.webp",
+    "page": 16,
+    "rect": [
+     0,
+     560.03,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0017.webp",
+    "page": 17,
+    "rect": [
+     0,
+     0,
+     595.0,
+     208.33
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0017.webp",
+    "page": 17,
+    "rect": [
+     0,
+     208.33,
+     595.0,
+     443.09
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag-codes",
+  "manualReview": false
+ },
+ "24": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "그림 4에 대한 설명이다. 적절한 설명의 조합은?\n대부분에서 심한 통증을 동반한다.\n나. 심부정맥과 관통정맥 사이의 역류가 있는 경우 수술 금기다.\n다. 임신 후 발생한 경우는 즉시 수술해야 한다.\n라. 지방피부 경화증이 생길 수 있다.",
+  "originalAnswerText": "답: 라\n해설: 하지 정맥류입니다.\n가. (x) 대부분이 아닌 일부에서만 심한 통증. 대부분에서 돌출+구불구불 정맥이 관찰.\n나. (x) deep v., perforating v. 사이 역류시에는 수술의 적응증입니다.\n다. (x) 임신 중 여성호르몬의 영향으로 8~20%에서 하지정맥류가 발생할 수 있다. 치료는 수술이 아닌 압박스타킹\n라. (o) 색소침착, 피부염, 피부지방경화증, 궤양 등의 합병증이 있다..",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0017.webp",
+    "page": 17,
+    "rect": [
+     0,
+     443.09,
+     595.0,
+     667.97
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0017.webp",
+    "page": 17,
+    "rect": [
+     0,
+     667.97,
+     595.0,
+     748.39
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": true
+ },
+ "25": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "하지정맥류에 대한 설명이다. 적절한 설명의 조합은?\n가. 말초 동맥 질환이 동반된 경우가 많다.\n나. 정맥 판막 기능 부전이 보이는 경우가 많다.\n다. 대퇴정맥에 심부정맥 혈전증이 있는 경우 수술의 적응증이 된다.\n라. 피부색 변화, 피부 궤양 등의 합병증이 발생할 수 있다.",
+  "originalAnswerText": "답: 나, 라\n해설:\n가. 정맥류이기 때문에 말초 동맥질환과는 연관성이 적어보입니다.\n나. 판막 기능부전이 원인이 되는 경우가 많습니다.\n다. 혈전증이 있다고 모두 수술을 하지 않고 혈전용해제 등을 사용하기도 합니다. 역류가 있을 경우에는 수술의 적응증이 되죠\n라. 합병증으로 dermatitis, skin ulcer, change of skin condition 등이 나타날 수 있다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0017.webp",
+    "page": 17,
+    "rect": [
+     0,
+     748.39,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0018.webp",
+    "page": 18,
+    "rect": [
+     0,
+     0,
+     595.0,
+     169.56
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0018.webp",
+    "page": 18,
+    "rect": [
+     0,
+     169.56,
+     595.0,
+     316.14
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": true
+ },
+ "26": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "식도암에 대해 틀린 것을 고르시오.\n① 식도하부와 EG junction은 adenocarcinoma가 호발한다.\n② 편평상피세포암 (squamous cell carcinoma)는 흉부식도에서 호발한다.\n③ 식도 수술 시 대용 장기로 주로 사용하는 것은 위(stomach)이다.\n④ 결장(colon)을 식도 대용으로 사용할 때 우측결장보다 좌측결장을 주로 이용한다.\n⑤ 결장(colon)을 식도 대용으로 사용할 때 좌측결장보다 우측결장을 주로 이용한다.",
+  "originalAnswerText": "정답 : ⑤ 결장(colon)을 식도 대용으로 사용할 때 좌측결장보다 우측결장을 주로 이용한다.\n① O\n② O\n③ O\n④ O 좌측 결장 선호: 혈류(left colic/middle colic a.)가 일정하고 직경이 식도와 비슷하며 isoperistaltic하게 거치 가능\n⑤ X ④와 반대",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0018.webp",
+    "page": 18,
+    "rect": [
+     0,
+     316.14,
+     595.0,
+     449.03
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0018.webp",
+    "page": 18,
+    "rect": [
+     0,
+     449.03,
+     595.0,
+     539.22
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "27": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "식도암 환자에서 식도 절제술 및 재건술에 대한 설명이다. 틀린 것은?\n식도 재건술 시 위, 대장 등을 사용할 수 있다.\n위를 사용한 식도 재건술 시 반드시 보존해야 하는 혈관은 비장 동맥과 좌측 위동맥이다.\n유미흉이 발생 할 수 있다.\n식도 재건술 시 가장 짧은 경로는 식도 열공을 따라 재건하는 후종격동 경로이다.\n필요에 따라선 경부 림프절 절제술도 시행하여야 한다.",
+  "originalAnswerText": "답: 2\n해설: 반드시 보존해야 하는 혈관은 우측 위동맥과 우측 위대망 동맥(gastroepiploic a.) 입니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0018.webp",
+    "page": 18,
+    "rect": [
+     0,
+     539.22,
+     595.0,
+     645.56
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0018.webp",
+    "page": 18,
+    "rect": [
+     0,
+     645.56,
+     595.0,
+     678.16
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "28": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "식도암 환자에서 식도 절제술 및 재건술에 대한 설명이다. 틀린 것은?\n식도 재건술 시 위, 대장 등을 사용할 수 있다.\n위를 사용한 식도 재건술 시 반드시 보존해야 하는 혈관은 우측 위동맥과 우측 위대망 동맥이다.\n대장을 사용한 경우 장간막 동맥의 혈류를 고려해야 한다.\n식도 절제시 되돌이후두신경을 포함해서 절제해야 한다.\n필요에 따라선 경부 림프절 절제술도 시행하여야 한다.",
+  "originalAnswerText": "답: 4\n해설: 식도 절제 시 되돌이후두 신경 손상 시 쉰 목소리가 나타나기 때문에 조심해서 수술해야 한다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0018.webp",
+    "page": 18,
+    "rect": [
+     0,
+     678.16,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0019.webp",
+    "page": 19,
+    "rect": [
+     0,
+     108.67,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0020.webp",
+    "page": 20,
+    "rect": [
+     0,
+     0,
+     595.0,
+     125.31
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "29": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "56세 남자 환자가 내원 당일 수차례 구토 후 발생한 흉부통증을 주소로 본원 응급실에 내원하였다. 그림2는 이 환자에서 시행한 영상검사 소견이다. 흉부 엑스레이 (A)에서 좌측 흉부에 hydropneumothorax 소견 관찰되어 흉관 삽입술 시행하였고, 회고동색의 fluid가 배액되었다. 흉부 전산화 단층 촬영 (B)에서 화살표 부위에 이상소견 의심되어 추가로 C검사를 시행하였다. 입원 직후 fever (38도)가 발생하였고, 심박수가 140회/분까지 증가되고 호흡이 매우 빨리지는 (40회/분) 등 생징후가 급격하게 나빠졌으며, CRP증가 (232.68mg/L) 및 동맥혈 산소포화도 검사에서acidosis (pH 7.1272)가 발생하였다. 이 환자 및 질환에 대한 설명 및 처치에 대한 설명으로 옳지 않은 것은?\n① 구토에 의한 식도 파열이 발생한 것으로 생각된다.\n② 종격동염이 발생해 증상이 빠르게 악화된 것으로 보인다.\n③ C 검사는 gastrografin을 사용한 식도 조영술 검사로 하부 식도에서 조영제가 새는 모습이 보인다.\n④ 즉각적인 수술을 통해 배농 및 식도 봉합술이 필요하다.\n⑤ 환자의 생징후가 불안정하므로 우선 항생제를 투여하면서 염증을 조절한 뒤 환자상태가 호전되면 수술하는 것이 좋다.",
+  "originalAnswerText": "정답: 5\n해설: 심한 구토 후 생긴 식도 천공(Boerhaave’s syndrome)으로 인해 급성 종격동염이 생긴 것으로 보입니다. 급성 종격동염은 빠른 진단과 적극적 치료가 필요하며, 즉시 정맥 항생제 치료와 함께 외과적 배액, Esophageal repair를 실시해야 하겠습니다.\nBoerhaave syndrome(자발성 식도파열)의 가장 흔한 원인은 격렬한 구토이다.\n격렬한 구토 🡪 갑작스런 식도 내압 상승 🡪 하부 식도 파열\n식도 내용물이 종격동으로 누출되며 종격동염으로 이어진 상황입니다.\nBoerhaave syndrome 진단을 위해 water-soluble esophagography(gastrografin)을 1차적으로 시행하게 됩니다.\n현재 환자 HR 140, RR 40로 vital 불안정하고, pH 7.12(중증 산증)로 조직관류가 저하된 소견을 보이고, CRP 상승과 회고동색의 fluid에서 infection 소견 보여 septic shock 상태로 이어진 것으로 판단됩니다. 즉시 수술이 필요한 상태입니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0020.webp",
+    "page": 20,
+    "rect": [
+     0,
+     125.31,
+     595.0,
+     579.39
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0020.webp",
+    "page": 20,
+    "rect": [
+     0,
+     579.39,
+     595.0,
+     750.31
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "30": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "15세 남자 환자가 특별한 원인 없이 내원 당일 갑자기 발생한 가슴통증, 호흡곤란 그리고 목통증을 호소하며 응급실에 내원하였다. 내원 시 시행한 흉부 X선 및 흉부전산화 단층촬영소견은 그림4와 같았다. 환자는 보존적 치료를 받고 입원 2일째 증상이 호전되었고, 입원 3일째 영상 검사에서도 호전 소견 보여 퇴원하였다. 이 질환에 대해 옳은 것은?\n① 저절로 좋아지는 양성질환이다 (Self-limiting, benign condition)\n② 식도천공이 의심된다.\n③ 항상 기침, 심한 구토, 심한 운동이나 천식 발작 등의 유발 요인이 동반된다.\n④ 금식 및 식도 내시경, 기관지 내시경 등의 검사가 필요하다.\n⑤ 재발을 잘 하는 질환이므로 일반적으로 추적관찰이 필요하다.",
+  "originalAnswerText": "정답: 1\n흉부 X선 검사상 심장 바깥쪽의 air density를 확인할 수 있고, CT상 종격동 안에 공기가 차 있는 것으로 보아 pneumomediastinum의 의심됩니다. spontaneous하게 발생할 수 있고, chest radiograph를 통해 확진이 가능하며 대개 치료를 요하지 않습니다. 재발 또한 흔하지 않습니다.\nSpontaneous pneumomediastinum은 10-20대 젊은 층에서 발생하며, 특별한 수술적 처치 없이 산소, 안정, 진통만으로 안정되는 양성질환입니다. 대부분 2-5일 내 회복되며 합병증은 드뭅니다.\nBoerhaave syndrome 과 감별이 필요하지만, 종격동기종에서는 History에서 구토가 없고, free air가 종격동 중심에만 관찰된다는 점이 특징적입ㄴ디ㅏ.\n'항상' 이라는 워딩이 틀렸습니다.\n유발요인이 동반될 수 있지만, 위 환자처럼 아무 원인이 없는 경우가 많습니다.\n환자가 보존적 치료로 증상이 호전되고 있고, 영상에서 종격동 주위 air 이외 특별한 소견이 없으므로 추가 침습적인 검사는 필요하지 않습니다.\n재발률은 0-2% 이하로 드물고, 추적 영상검사는 불필요합니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0020.webp",
+    "page": 20,
+    "rect": [
+     0,
+     750.31,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0021.webp",
+    "page": 21,
+    "rect": [
+     0,
+     0,
+     595.0,
+     370.82
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0021.webp",
+    "page": 21,
+    "rect": [
+     0,
+     370.82,
+     595.0,
+     535.74
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "31": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "15세 남자환자가 특별한 원인 없이 내원 당일 갑자기 발생한 가슴통증, 호흡곤란 그리고 목통증을 호소하며 응급실에 내원하였다. 내원시 시행한 흉부 X선 및 흉부 전산화 단층촬영 소견은 그림4와 같았다. 환자는 보존적 치료를 받고 입원 2일 째 증상이 호전되었고, 입원 3일째 영상검사에서도 호전 소견보여 퇴원하였다. 이 질환에 대해 옳은 것은?\n① 저절로 좋아지는 양성질환이다. (Self-limiting, benign condition)\n② 식도 천공이 의심된다.\n③ 항상 기침, 심한 구토, 심한 운동이나 천식 발작 등의 유발요인이 동반된다.\n④ 금식 및 식도 내시경, 기관지 내시경 등의 검사가 필요하다.\n⑤ 재발을 잘하는 질환이므로 일반적으로 추적관찰이 필요하다.",
+  "originalAnswerText": "정답 : ① 저절로 좋아지는 양성질환이다. (Self-limiting, benign condition)\n흉부 X선 검사상 심장 바깥쪽의 air density를 확인할 수 있고, CT상 종격동 안에 공기가 차 있는 것으로 보아 pneumomediastinum이 의심됩니다. spontaneous하게 발생할 수 있고, chest radiograph를 통해 확진이 가능하며 대개 치료를 요하지 않습니다. 재발 또한 흔하지 않습니다.\n1) O Spontaneous pneumomediastinum은 10-20대 젊은 층에서 발생하며, 특별한 수술적 처치 없이 산소, 안정, 진통만으로 안정되는 양성질환입니다. 대부분 2-5일 내 회복되며 합병증은 드뭅니다.\n2) X Boerhaave syndrome과 감별이 필요하지만, 종격동기종에서는 History에서 구토가 없고, free air가 종격동 중심에만 관찰된다는 점이 특징적입니다.\n3) X '항상'이라는 워딩이 틀렸습니다. 유발요인이 동반될 수 있지만, 위 환자처럼 아무 원인이 없는 경우가 많습니다.\n4) X 환자가 보존적 치료로 증상이 호전되고 있고, 영상에서 종격동 주위 air 이외 특별한 소견(식도 천공을 강하게 의심할 소견: 구토, 발열, 흉수, 조영제 누출 등)이 없으므로 추가 침습적인 검사는 필요하지 않습니다.\n5) X 재발률은 0-2% 이하로 드물어서 추적 영상검사는 불필요합니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0021.webp",
+    "page": 21,
+    "rect": [
+     0,
+     535.74,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0022.webp",
+    "page": 22,
+    "rect": [
+     0,
+     0,
+     595.0,
+     622.08
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0021.webp",
+    "page": 21,
+    "rect": [
+     0,
+     535.74,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0022.webp",
+    "page": 22,
+    "rect": [
+     0,
+     0,
+     595.0,
+     622.08
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceCombined": true,
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "32": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "15세 남자 환자가 특별한 원인 없이 내원 당일 갑자기 발생한 가슴통증, 호흡곤란 그리고 목통증을 호소하며 응급실에 내원하였다. 내원 시 시행한 흉부 X선 및 흉부전산화 단층촬영소견은 그림7와 같았다. 환자는 보존적 치료를 받고 입원 2일째 증상이 호전되었고, 입원 3일째 영상 검사에서도 호전 소견 보여 퇴원하였다. 이 질환에 대해 옳은 것은?\n① 식도천공이 의심된다.\n② 금식 및 식도 내시경, 기관지 내시경 등의 검사가 필요하다.\n③ 반드시 기침, 심한 구토, 심한 운동이나 천식 발작 등의 유발 요인이 동반된다.\n④ 저절로 좋아지는 양성질환이며, 재발을 잘 하지 않는다.\n광범위 항생제 치료가 반드시 필요하다.",
+  "originalAnswerText": "답: 4\n흉부 X선 검사상 심장 바깥쪽의 air density를 확인할 수 있고, CT상 종격동 안에 공기가 차 있는 것으로 보아 pneumomediastinum의 의심됩니다. spontaneous하게 발생할 수 있고, chest radiograph를 통해 확진이 가능하며 대개 치료를 요하지 않습니다. 재발 또한 흔하지 않습니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0021.webp",
+    "page": 21,
+    "rect": [
+     0,
+     535.74,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0022.webp",
+    "page": 22,
+    "rect": [
+     0,
+     0,
+     595.0,
+     622.08
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0021.webp",
+    "page": 21,
+    "rect": [
+     0,
+     535.74,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0022.webp",
+    "page": 22,
+    "rect": [
+     0,
+     0,
+     595.0,
+     622.08
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceCombined": true,
+  "sourceMatch": "tag-codes",
+  "manualReview": false
+ },
+ "33": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "42세 여자가 건강 검진 후 흉부영상에서 이상소견이 그림5과 같이 발견되어 내원하였다. 가장 적절한 설명의 조합은?\n가. 진단을 위해선 경식도 초음파를 시행하여야 한다.\n나. 가장 가능성이 높은 질환은 흉선종, 기형종 등이다.\n다. 조직 검사와 종양표지자 검사는 임상적으로 필요 없는 경우가 많다.\n라. 흉부 컴퓨터 전산 촬영이 진단에 도움이 된다.",
+  "originalAnswerText": "답: 나, 라\n해설: Mediastinal mass의 감별진단에 관한 문제입니다.\n가. 라. 영상검사로는 주로 chest CT를 이용합니다. 이외 MRI나 PET 등도 쓸 수 있지만 TEE는 없는 것 같습니다.\n나. anterior mediastinal mass에서 thymoma, teratoma(germ cell tumor), lymphoma 등을 의심할 수 있습니다.\n다. thymoma나 germ cell tumor 등이 의심될 때 tumor marker가 유용하게 쓰입니다. 조직검사가 일부 케이스에는 확진을 위해 필요합니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0023.webp",
+    "page": 23,
+    "rect": [
+     0,
+     0,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0023.webp",
+    "page": 23,
+    "rect": [
+     0,
+     0,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourcePageFallback": true,
+  "manualReview": true
+ },
+ "34": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "위 문제 환자의 다른 사진(그림6)이다. 보기 중 틀린 것은?\n방사선 치료가 도움이 된다.\n수술 직후 증상은 완전히 사라진다.\n혈장분리교환술이 필요할 수 있다.\nMasaoka 병기와 WHO 분류를 사용할 수 있다.\nWHO type B에서 중증 근무력증이 동반되는 경우가 많다고 알려져 있다.",
+  "originalAnswerText": "답: 2\n해설: Mass가 anterior mediastinum에 있고 눈꺼풀 처짐(Myasthenia gravis)이 동반되는 것으로 보아 Thymoma로 생각됩니다.\n①RT는 thymoma의 재발을 막기 위해 postop Tx.로 사용합니다.\n②Thymoma는 수술적 제거가 필요하고 증상인 중증 근무력증은 별개로 약물치료가 필요합니다.\n③혈장분리교환술은 MG에 대한 치료로 pre-thymectomy로 시행합니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0024.webp",
+    "page": 24,
+    "rect": [
+     0,
+     637.75,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0025.webp",
+    "page": 25,
+    "rect": [
+     0,
+     0,
+     595.0,
+     155.42
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0025.webp",
+    "page": 25,
+    "rect": [
+     0,
+     155.42,
+     595.0,
+     432.78
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "question",
+  "manualReview": false
+ },
+ "35": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "종격동에 대한 설명이다. 틀린 것은?\n상대정맥은 전종격동에 위치한다.\n기관 분기부는 전종격동에 위치한다.\n심낭 측면으로 횡경막 신경이 지나간다.\n식도 천공으로 인한 종격동염의 증상은 고열, 흉통, 흉수 등이다.\n흉선은 빨리 자라서 태생기와 생후 1년 동안에 인체의 다른 부위에 비하여 상대적인 크기가 최대가 된다.",
+  "originalAnswerText": "답: 1, 2\n해설:\n① 상대정맥은 superior mediastinum과 inferior middle mediastinum에 걸쳐 위치한다.\n② 기관 분기부는 middle mediastinum에 위치한다.\n③ 심낭 측면으로 횡경막 신경이 지나간다.\n④ ※ 종격동염\n- 흉부의 종격동에 생기는 염증으로 대부분 식도의 파열이 원인이며 급성과 만성이 있다.\n1) 급성 : 식도암이나 이물질을 잘못 삼킨 것이 원인이 된다.\n-식도에 구멍이 생기고 세균에 감염된 음식이 종격동을 오염시켜 급성 염증을 일으킨다.\n-증상 : 고열, 오한, 심한 흉통\n2) 만성 : 급성이 만성으로 진행하는 경우는 거의 없고 결핵 등의 감염증이 원인이 된다.\n-서서히 딱딱해진 종격동의 일부가 상대정맥을 조여 온몸이 붓는 증세\n-증상 : 고열, 연하곤란, 호흡곤란 등\n⑤ 흉선, 가슴샘은 흉골 바로 아래에 위치한 림프기관으로 다른 림프계 구조와는 달리 빨리 자라서 태생기와 생후 1년 동안에 인체의 다른 부위에 비하여 상대적인 크기가 최대가 된다. 이후에도 계속 커지나 다른 기관보다 성장 속도가 느리다. 사춘기가 시작되면 흉선은 천천히 퇴축한다.\n.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0025.webp",
+    "page": 25,
+    "rect": [
+     0,
+     432.78,
+     595.0,
+     528.81
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0025.webp",
+    "page": 25,
+    "rect": [
+     0,
+     528.81,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0026.webp",
+    "page": 26,
+    "rect": [
+     0,
+     0,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0027.webp",
+    "page": 27,
+    "rect": [
+     0,
+     0,
+     595.0,
+     494.75
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag-codes",
+  "manualReview": false
+ },
+ "36": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "40세 남자 환자가 급성 화농성 편도선염으로 타병원에서 진료 후 약 처방받아 복용하였으나 발열 및 오한 그리고 심한 가슴통증 발생하여 본원 응급실에 내원하였다. 내원 당시 체온은 38.5, WBC는 17430/ul, CRP 280.91mg/L였고 입원하여 시행한 추적관찰 혈액검사에서 WBC는 30140/ul, CRP 423.51mg/L 소견 보였으며 체온도 38.8로 측정되었다. 이에 시행한 chest CT에서 아래와 같은 소견이 관찰되었다. 이와 관련하여 틀린 설명을 고르시오.\n대개의 경우 항생제 치료만으로 완전 치유가 되므로 배농술 등은 필요가 없다.\n급성 화농성 편도선염에 의한 descending necrotizing mediastinitis 이 발생한 것으로 보인다.\n종격동염이 발생하였으므로 적극적인 수술 및 배농 시행이 필요하다.\n종격동염은 적절한 치료를 빨리 취하지 않으면 패혈증을 일으킬 수도 있다.\n조기에 종격을 절개하여 고름을 제거한 다음 적절한 항생제로 치료하지 않으면 치명적인 상태로 발전할 수 있으므로 빠른 치료가 권장된다.",
+  "originalAnswerText": "답: 1\n위 환자는 두경부의 염증이 근막면을 따라 종격동으로 전파되어 급성 종격동염이 생긴 경우로, 이를 descending necrotizing mediastinitis라고 합니다. 대개 구인두농양이나 치성편도주위농양과 연관되어 발생합니다. 발열, 빈맥, 백혈구증가증, 통증 등의 증상이 나타나고 조기에 임상적으로 진단을 내리지 못하면 경과가 급속도로 악화되어 사망에 이를 수 있습니다. 치료로는 내과적 치료로 항생제 투여, 수액공급, 영양공급, 호흡보조 등을 할 수 있으며, 외과적 배액을 시행합니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0027.webp",
+    "page": 27,
+    "rect": [
+     0,
+     494.75,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0028.webp",
+    "page": 28,
+    "rect": [
+     0,
+     0,
+     595.0,
+     132.04
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0028.webp",
+    "page": 28,
+    "rect": [
+     0,
+     132.04,
+     595.0,
+     237.63
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag-codes",
+  "manualReview": false
+ },
+ "37": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "아래 그림은 중증 근무력증으로 치료 중인 환자의 chest CT 소견이다. 이 질환에 대한 설명 중 가장 적절한 것은?\n원발성 종격동 종양 중에서 가장 흔하다.\n대부분 양성 질환으로 수술 후 재발은 적다고 보고되고 있다.\n병기에 따라 수술 단독 또는 수술 전,후 방사선 항암요법 등이 필요할 수 있다.\nCortical type이 medullary type보다 예후가 좋다.\nMG 환자의 약 50%에서 동반된다.",
+  "originalAnswerText": "답: 3\n중증 근무력증 환자의에서 homogeneous mass가 anterior mediastinum에서 보이니thymoma입니다.\n① 원발성 종격동 종양의 빈도는 Neurogenic tumor > Thymoma > Lymphoma > Germ cell tumor 순입니다. 참고로 Thymoma는 전종격동 종양 중에서는 가장 흔합니다.\n② 악성이 2/3이므로 대부분 양성 질환이라는 말은 틀렸습니다. 수술 후 재발은 stage에 따라 다르며, stage I 에서는 4%, stage II는 14%, stage III 26%, stage IV는 46%에 달합니다.\n③ Thymoma의 병기 선정 방법으로는 Masaoka, TNM, WHO 등이 있는데 이 중 Masaoka 분류가 가장 많이 사용됩니다. Masaoka 분류에 따라 봤을 때 I과 II는 수술적 제거만 시행하고, III와 IV에서는 neoadjuvant chemotherapy 시행해 tumor size를 줄인 후 수술을 합니다. Extracapsular extension이 있거나 수술 절제면이 양성인 경우 수술 후 RTx.를 시행할 수 있습니다.\n④ Tumor cell의 현미경적 소견에 따라 thymoma를 분류한 것은 WHO 분류로, Cortical type은 Type B2, Medullary type은 type A입니다. Medullary type은 진단 15년 후 생존률이 100%일 정도로 예후가 좋으나 cortical type은 진단 20년 뒤 약 60%의 생존률을 보입니다. (시점이 다르긴 하지만 어쨌든 medullary type이 더 예후가 좋다고 합니다.)\n⑤ MG 환자의 10~15%에서 thymoma가 확인되며, 반대로 Thymoma가 있는 환자의 약 50%에서 MG가 동반됩니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0028.webp",
+    "page": 28,
+    "rect": [
+     0,
+     237.63,
+     595.0,
+     553.98
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0028.webp",
+    "page": 28,
+    "rect": [
+     0,
+     553.98,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0029.webp",
+    "page": 29,
+    "rect": [
+     0,
+     0,
+     595.0,
+     131.91
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "38": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "심장탐폰의 혈역학적 소견으로 옳은 것은?\n심장 내 압력의 증가\n경정맥압의 감소\n좌심실 구출율 증가\n심박출량 증가\n심음의 증가",
+  "originalAnswerText": "답: 1\n해설:\n※ Cardiac tamponade 기전\n: pericardial fluid collection (e.g., bloody or serous) 🡺↑ pressure in the pericardial space 🡺 ①compression of the heart (especially of the right ventricle due to its thinner wall) 🡺 interventricular septum shift toward the left ventricle chamber 🡺 ↓ ventricular diastolic filling 🡺 ↓ stroke volume (and venous congestion) 🡺 ④↓ cardiac output and equal end-diastolic pressures in all 4 chambers\n※증상 : Beck’s Triad = BP↓, ②JVP↑(=Jugular vein distension), ⑤heart sound↓\n③ Cardiac tamponade는 HFpEF에 해당합니다. 더 진행되어 쇼크에 빠지게 되면 HFrEF가 됩니다. 어찌됐든 증가는 아닙니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0029.webp",
+    "page": 29,
+    "rect": [
+     0,
+     131.91,
+     595.0,
+     238.24
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0029.webp",
+    "page": 29,
+    "rect": [
+     0,
+     238.24,
+     595.0,
+     387.11
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "39": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "좌측 명치 위쪽으로 과도에 의한 자상을 주소로 27세 남자가 응급실 내원하여 저혈압, 쇼크 발생하여 개흉수술을 시행하였다. (그림5) 보기 지문 중 가장 잘못된 처치 방법이나 판단을 고르시오.\n① 혈심낭에 의한 심낭 압전이다.\n② 감염 가능성이 높아 광범위 항생제를 사용하였다.\n③ 저혈압, 쇼크 등의 상태에서 수술은 금기이다.\n④ 체외 순환이 필요 할 수 있다.\n⑤ 매우 위험한 부위이므로 수술적 치료가 꼭 필요하다고 판단하였다.",
+  "originalAnswerText": "답: 3\n해설:\n과도에 의한 외상으로, ①Hemopericardium이 발생하였고, 그로 인하여 cardiac tamponade가 발생한 상황입니다.\n※Cardiac tamponade의 증상은 Beck’s triad(혈압저하, 심음미약, 정맥압 상승), 심박출량 감소로 인한 빠른맥 등이 있습니다.\n※치료\n1) 과도로 인한 자상이므로, 세균 침입 등으로 인한 감염의 위험이 있기 때문에 ②항생제 투여가 필요합니다.\n2) 이 상태가 지속되어 쇼크 상태에 빠지거나, EF가 떨어지는 등 cardiac function이 감소되면, ④체외순환이 필요할 수 있습니다.\n3) 또한 심장눌림증의 치료는 ⑤빠른 심낭천자 또는 수술입니다.\n③심장눌림증의 증상이 저혈압, 쇼크의 상태이기 때문에, “수술은 금기다” 라는 설명은 옳지 않습니다. 외상에 의한 심장눌림증은 반드시 개흉술을 시행하여 심장 손상의 유무를 확인해야 합니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0029.webp",
+    "page": 29,
+    "rect": [
+     0,
+     387.11,
+     595.0,
+     632.61
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0029.webp",
+    "page": 29,
+    "rect": [
+     0,
+     632.61,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0030.webp",
+    "page": 30,
+    "rect": [
+     0,
+     0,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0031.webp",
+    "page": 31,
+    "rect": [
+     0,
+     0,
+     595.0,
+     411.44
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "40": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "왼쪽 흉부의 다발성 자상을 주소로 56세 남자가 응급실 내원하여 시행한 흉부 영상이 다음과 같았다(그림). 보기 지문 중 가장 잘못된 처치 방법이나 판단을 고르시오.\n응급수술을 준비하였다.\n혈압이 급격하게 저하될 경우 응급실에서 개흉술이 필요할 수 있다 판단하였다.\n대량의 혈흉이 예상되어 흉관 삽관 후 빠르게 배액시켰다.\n대혈관 손상 가능성을 고려하였다.\n혈압을 유지하기 위해 수액 공급과 수혈 준비를 하였다.",
+  "originalAnswerText": "답: 3\n해설: 좌측 흉곽은 total white out 소견을 보이고 있으며, 분홍색 화살표로 표시된 trachea를 포함한 종격동의 구조물이 right sided deviation됨을 확인할 수 있다. 다발성 자상을 주소로 온 환자이기 때문에 외상성 혈흉(hemothorax)이라고 판단할 수 있다.\n치료는 환자의 전반적인 상태를 평가한 후 필요하면 손실된 혈액량을 보충해 주면서 흉관을 즉시 삽입하여 흉강 내 혈액을 배액시킴과 동시에 출혈의 정도를 파악한다. 출혈의 정도가 심하면 개흉술로 직접 출혈부위를 지혈해 주어야 한다. 흉관을 삽입하여도 조기에 제대로 배액이 되지 않은 응고된 혈액은 가급적 조기에 개흉술을 시행하여 혈액을 제거해 주는 것이 좋다.\n이 때 흉관 삽관 후 빠르게 배액하면 re-expansion pulmonary edema(RPE)가 생길 수 있으므로 천천히 배액시킨다.\n재팽창성 폐부종(reexpansion pulmonary edema)은 다량의 기흉 또는 흉수를 단기간 혹은 강제적 흡인 시, 만성적으로 허탈되었던 폐의 급격한 재팽창으로 나타날 수 있는 드물지 않은 합병증이다. 기전은 명확히 밝혀지지 않았으나 허탈되었던 폐의 저산소 손상에 의한 혈관 투과성 변화로 나타나는 것으로 보고되어 있다. 재팽창성 폐부종은 주로 재팽창된 폐의 전역에 걸쳐 미만성 폐부종이 나타나며, 국소성 폐부종은 매우 드문 것으로 알려져 있으며, 일반적으로 관례적 천자 후에는 잘 발생하지 않는다.\n※ 외상성 혈흉",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0031.webp",
+    "page": 31,
+    "rect": [
+     0,
+     411.44,
+     595.0,
+     530.61
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0031.webp",
+    "page": 31,
+    "rect": [
+     0,
+     530.61,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0032.webp",
+    "page": 32,
+    "rect": [
+     0,
+     0,
+     595.0,
+     332.09
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag-codes",
+  "manualReview": false
+ },
+ "41": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "좌측 명치 위쪽으로 과도에 의한 자상을 주소로 43세 남자가 응급실 내원하여 시행한 흉부 영상(그림9)이다. 보기 지문 중 가장 잘못된 처치 방법이나 판단을 고르시오.\n① 심낭의 공기 음영은 정상적으로 보이지 않으므로 심낭 손상 가능성을 고려한다.\n② 즉각적인 항생제 투여가 필요하다 판단하였다.\n③ 생징후가 안정적인 경우 흉복부 컴퓨터 전산화 단층 촬영이 진단 및 치료에 도움이 될 것으로 판단하였다.\n④ 고열이 없으면 수술적 치료보다는 진통제, 항생제 투여 등의 보존적 치료를 우선적으로 고려한다.\n⑤ 매우 위험한 부위이므로 수술적 치료가 꼭 필요하다고 판단하였다.",
+  "originalAnswerText": "답: 4\n해설:\n과도에 의한 외상으로, Hemopericardium이 발생하였고, 그로 인하여 cardiac tamponade가 발생한 상황입니다.\n※Cardiac tamponade의 증상은 Beck’s triad(혈압저하, 심음미약, 정맥압 상승), 심박출량 감소로 인한 빠른맥 등이 있습니다.\n※치료\n1) 과도로 인한 자상이므로, 세균 침입 등으로 인한 감염의 위험이 있기 때문에 ②항생제 투여가 필요합니다.\n2) 이 상태가 지속되어 쇼크 상태에 빠지거나, EF가 떨어지는 등 cardiac function이 감소되면, 체외순환이 필요할 수 있습니다.\n3) 또한 심장눌림증의 치료는 빠른 심낭천자 또는 수술입니다. ④,⑤외상에 의한 심장눌림증은 반드시 개흉술을 시행하여 심장 손상의 유무를 확인해야 합니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0032.webp",
+    "page": 32,
+    "rect": [
+     0,
+     332.09,
+     595.0,
+     597.13
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0032.webp",
+    "page": 32,
+    "rect": [
+     0,
+     597.13,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0033.webp",
+    "page": 33,
+    "rect": [
+     0,
+     0,
+     595.0,
+     115.14
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag-codes",
+  "manualReview": false
+ },
+ "42": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "71세 남자환자가 우상엽의 종괴로 내원하였다. 내원하여 시행한 조직검사에서 폐암(favor squamous cell carcinoma)으로 진단되었고, 수술 전 시행한 검사에서 타장기 및 림프절 전이가 없어 우상엽 절제술 및 종격동 림프절 절제술을 시행하였다. 그림1은 이 환자의 흉부 전상화 단층 촬영 사진이고 아래는 병리소견이다.\n<병리소견>\nCombined large cell neuroendocrine carcinoma\n(Large cell neuroendocrine carcinoma with squamous cell carcinoma)\nInvasive tumor size: 3.4x3.3x2.5cm\nPleural invasion: present (PL3, parietal pleura invasion)\nLymph node: no metastasis in regional lymph nodes\n이를 토대로 이환자의 병리학적 병기(pathologic stage)로 맞는 것을 고르시오.\n1) T1cN0M0\n2) T2aN0M0\n3) T2bN0M0\n4) T3N0M0\n5) T4N0M0",
+  "originalAnswerText": "답: 4번\n병리소견에서 large cell neuroendocrine carcinoma with squamous cell carcinoma로 확인되었으므로 NSCLC임을 알 수 있고, 위 NSCLC의 TNM staging에 따르면 tumor의 최대 직경이 5cm를 넘지 않지만 parietal pleural invasion(PL3)이 있으므로 T3, 이외 lymph node와 distant metastasis는 없는 것으로 보아 각각 N0, M0에 해당함을 알 수 있다. 따라서 답은 T3N0M0으로 4번이다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0033.webp",
+    "page": 33,
+    "rect": [
+     0,
+     115.14,
+     595.0,
+     615.65
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0033.webp",
+    "page": 33,
+    "rect": [
+     0,
+     615.65,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0034.webp",
+    "page": 34,
+    "rect": [
+     0,
+     0,
+     595.0,
+     698.44
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "43": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "폐선암으로 수술받은 59세 남자 환자의 병리 소견이다.\n<병리 소견>\nAdenocarcinoma, predominant solid (95%) pattern with micropapillary (5%) pattern (x2)\nInvasive tumor size: 2.7x2.5x1.5cm(mass 1) and 0.8x0.5x0.5cm(mass 2)\n(두 개의 mass는 double primary 보다는 lung to lung metastasis의 가능성이 있습니다.)\n진짜 시험지에 이렇게 써있음.\nVisceral pleural invasion: not identified (PL0)\nLymph node: metastasis in hilar LN\n병리 결과를 토대로 병리학적 병기(pathologic stage)로 맞는 것을 고르시오.\n1) T1cN1M0\n2) T1cN2M0\n3) T3N1M0\n4) T3N2M0\n5) T4N1M0\n문제에서 주어진 정보가 제한적이어서 제시된 보기에 맞추어 풀이하겠습니다. 병리소견에서 adenocarcinoma로 확인되었으므로 NSCLC임을 알 수 있습니다. 현재 병리소견에서 2개의 mass가 확인되었는데 위 NSCLC의 TNM staging에 따르면 ‘separate tumor nodule(s) in the same lobe as the primary’가 존재하는 경우 T3로 분류됩니다. 하지만 ‘separate tumor nodule(s) in a contralateral lobe’의 경우에는 distant metastasis로 간주되어 M1a으로 분류되는데 보기에는 M0만 주어졌으므로 2개의 mass가 동일한 lobe에 존재한다고 가정하고 T3라고 분류하겠습니다. N staging의 경우 primary tumor와 ipsilateral한 쪽의 hilar lymph node invasion이면 N1, contralateral hilar lymph node invasion이면 N3인데 역시 보기에는 N3이 없으므로 N1이라 가정하겠습니다. 따라서 답은 T3N1M0로 3번입니다.",
+  "originalAnswerText": "답: 3번",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0034.webp",
+    "page": 34,
+    "rect": [
+     0,
+     698.44,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0035.webp",
+    "page": 35,
+    "rect": [
+     0,
+     0,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0036.webp",
+    "page": 36,
+    "rect": [
+     0,
+     0,
+     595.0,
+     430.4
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0036.webp",
+    "page": 36,
+    "rect": [
+     0,
+     430.4,
+     595.0,
+     629.12
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "44": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "70세 여자환자가 우상엽의 종괴로 내원하였다. 내원해 시행한 조직검사에서 폐선암으로 진단되었고, 수술 전 시행한 검사에서 타 장기 및 림프절 전이가 없어 우상엽 절제술 및 종격동 림프절 청소술을 시행하였다. 그림 8은 이 환자의 흉부 전산화 단층 촬영 사진이고 아래는 병리소견이다. 이를 토대로 이 환자의 임상적 병기 clinical stage와 병리학적 병기 pathologic stage로 맞는 것을 고르시오.\n<CT> 2.3cm\n<병리학적 소견>\nAdenocarcinoma,\nInvasive tumor size: 2.5x2.1x2.0cm\nSTAS (spread through air space): present\nResection margin: clear margin\nVisceral pleural invasion: present (PL1)\nLymph node: metastasis present (1/7)\nAdditional note: multiple metastatic nodules in same lobe (<1mm) (at least 5 nodules)\n임상적 병기 / 병리학적 병기\n① cT1cN0M0 / pT1cN0M0\n② cT1cN0M0 / pT1cN1M0\n③ cT1cN0M0 / pT2aN1M0\n④ cT1cN0M0 / pT2bN1M0\n⑤ cT1cN0M0 / pT3N1M0",
+  "originalAnswerText": "정답 : ⑤ cT1cN0M0 / pT3N1M0\n임상적 병기: CT상 2.3cm → 2cm 초과 3cm 이하이므로 cT1c, 수술 전 검사에서 전이 없음 → N0, M0\n병리학적 병기: 여러 T 인자 중 가장 높은 것을 따름\n- invasive size 2.5cm → T1c\n- Visceral pleural invasion PL1 → T2a\n- 같은 엽 내 separate tumor nodules → T3 → 최종 pT3\n- LN 1/7 양성 → 보기상 N1 (문제에 hilar/mediastinal 여부는 나와 있지 않음)\n- STAS는 T 병기에 영향을 주지 않음\n21-9는 같은 증례에 PL1, N0만 있었던 문제 (답 cT1cN0M0 / pT2aN0M0)",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0036.webp",
+    "page": 36,
+    "rect": [
+     0,
+     629.12,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0037.webp",
+    "page": 37,
+    "rect": [
+     0,
+     0,
+     595.0,
+     220.2
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0037.webp",
+    "page": 37,
+    "rect": [
+     0,
+     220.2,
+     595.0,
+     419.11
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "45": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "70세 여자환자가 우상엽의 종괴로 내원하였다. 내원해 시행한 조직검사에서 폐선암으로 진단되었고, 수술 전 시행한 검사에서 타 장기 및 림프절 전이가 없어 우상엽 절제술 및 종격동 림프절 청소술을 시행하였다. 그림8은 이 환자의 흉부 전산화 단층 촬영 사진이고 아래는 병리소견이다. 이를 토대로 이 환자의 임상적 병기 clinical stage와 병리학적 병기 pathologic stage로 맞는 것을 고르시오.\n<병리소견>\nAdenocarcinoma,\nInvasive tumor size: 2.5 x2.1x2.0cm\nVisceral pleural invasion: present (PL1)\nLymph node: no metastasis in regional lymph nodes\n임상적 병기         병리학적 병기\n① cT1cN0M0           pT1cN0M0\n② cT1cN0M0           pT2aN0M0\n③ cT1cN0M0           pT3N0M0\n④ cT2aN0M0           pT1cN0M0\n⑤ cT2aN0M0           pT3N0M0",
+  "originalAnswerText": "답: ②\n해설:\n1) 임상적 병기\nCT를 보면 종양의 크기는 23.73mm임을 알 수 있습니다.\nNSCLC에서 가장 큰 직경이 2cm 초과 3cm 이하이므로 T1c에 해당하며 타장기 및 림프절 전이는 없으므로 N0, M0입니다.\n2) 병리학적 병기 (위 첨부 사진에서 빨간색 하이라이트)\nvisceral pleura를 침범하였으므로 T2, 4cm 이하이므로 T2a에 해당하며 타장기 및 림프절 전이는 없으므로 N0, M0입니다.\n참고)\n-PL0: tumor with no pleural involvement beyond its elastic layer\n-PL1: tumor that invades beyond the elastic layer of the visceral pleura but is not exposed on the pleural surface\n-PL2: tumor that invades to the pleural surface\n-PL3: tumor that invades to the parietal pleura",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0037.webp",
+    "page": 37,
+    "rect": [
+     0,
+     419.11,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0038.webp",
+    "page": 38,
+    "rect": [
+     0,
+     0,
+     595.0,
+     174.35
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0038.webp",
+    "page": 38,
+    "rect": [
+     0,
+     174.35,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0039.webp",
+    "page": 39,
+    "rect": [
+     0,
+     0,
+     595.0,
+     83.12
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "46": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "48세 여자 환자가 검진상 발견된 흉부 종양을 주소로 시행한 흉부 컴퓨터 단층촬영(그림)이다. 이후 세침 흡입 검사를 시행하여 폐선암을 진단받고 병기 결정을 위해 양전자방출단층촬영(PET, 그림8-B)를 시행하였다. 그 외 다른 영상 검사에서 특이 소견은 보이지 않았다. 임상 병기와 치료에 대해서 가장 잘 결정한 것을 고르시오.\nT1aN0M0로 수술적 치료를 고려한다.\nT1bN0M0로 수술적 치료를 고려한다.\nT1aN1M0로 수술적 치료와 방사선 치료를 고려한다.\nLimited stage로 방사선 치료를 고려한다.\nT2aN1M0로 수술적 치료 후 항암치료를 고려한다.",
+  "originalAnswerText": "답: 2\n해설: HRCT를 보면 종양의 크기가 14.37mm임을 알 수 있습니다.\nNSCLC에서 가장 큰 직경이1cm 초과 2cm이하 이므로 T1b에 해당하며 CT와 PET 사진에서 lymph node 침범 없으므로 N0, metastasis된 부분이 없으므로 M0 입니다.\n따라서 StageⅠA에 해당하며 수술적 치료를 해야 합니다.\n크기로만 따졌을 때의 NSCLC T staging\n1cm이하면 T1a,  1cm초과 2cm이하면 T1b,  2cm초과 3cm이하면 T1c,\n3cm초과 4cm이하면 T2a,  4cm초과 5cm이하면 T2b,\n5cm초과 7cm이하면 T3,\n7cm초과면 T4 입니다\ncf)\n④ SCLC에서 Limited stage와 Extensive stage로 나눕니다.\nLimited stage. Limited stage means that the cancer is only in 1 part of the chest and radiation therapy could be a treatment option.\nExtensive stage. Extensive stage is used to describe SCLC that has spread to other parts of the body such as the opposite lung, bone, brain, or bone marrow.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0039.webp",
+    "page": 39,
+    "rect": [
+     0,
+     0,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0039.webp",
+    "page": 39,
+    "rect": [
+     0,
+     0,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourcePageFallback": true,
+  "manualReview": false
+ },
+ "47": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "폐암 수술에 대한 설명이다. 틀린 것을 고르시오.\n① 흉강경을 이용한 최소 침습 수술을 시행하기도 한다.\n② 우하엽 폐선암 환자에서 우하엽 다른 부위에 다발성 결절이 보이는 경우 M1으로 판단한다.\n③ 전이성 폐암의 경우 원발 부위 암의 치료가 가능하다면 수술이 가능하다.\n④ 고령의 1a 환자에서는 폐쐐기 또는 구역절제술만 시행하기도 한다.\n⑤ 폐엽 절제술의 경우 폐를 절제한 후 나머지 공간은 폐활량이 더 커지면서 폐가 확장되고, 늑골 사이가 서서히 좁아지고, 횡격막이 조금씩 올라가면서 공간을 채우게 된다.",
+  "originalAnswerText": "답: 2\n해설:\n① Early stage에서는 VATS(Video assisted thoracoscopic surgery)를 시행하기도 합니다.\n② 같은 lobe 내에 separate tumor nodules 있는 경우로 T3 에 해당하는 설명입니다.\n③ 전이성 폐암은 대부분 치료가 불가능하나 환자 상태가 operable하고 primary tumor가 성공적으로 완전히 치료되며 모든 알고 있는 전이성 병변이 폐절제를 통해 완전히 처리가 될 때에도 가능합니다.\n※ 전이성 폐암\n④ Sublobar resection(wedge resection and segmentectomy)을 할 수 있는 적응증은, (1) 제한된 심폐기능이 있는 T1N0M0의 compromised patients, (2) ground-glass 음영(pathologic adenocarcinoma in situ/minimally invasive adenocarcinoma)의 조기 폐암인 경우, (3) 폐의 주변부에 있는 크기가 작은 폐암의 경우입니다.\n원문: Currently, limited, sublobar resection for lung cancer could be considered for the following situations: (1) limited resection of T1N0M0 lung cancer in compromised patients who have limited cardiopulmonary reserve regardless of the type of lesion; (2) limited resection for early lung cancer with a predominantly ground-glass opaque appearance (pathologic adenocarcinoma in situ/minimally invasive adenocarcinoma); and (3) limited resection for small but invasive lung cancers located in the periphery of the lung.\n해당 선지는 고령에서의 조기 폐암이므로 (1)에 해당한다고 볼 수 있어 sublobar resection이 가능하겠습니다.\n⑤ ‘가톨릭의과대학 방사선과학교실, 폐엽절제술 후 흉부 X선 소견의 변동: 상하폐엽절제술의 감별’:\n폐엽절제술 후 흉부 X선상의 변화에 대하여 수술 직후엔 소량의 기흉이나 늑막액이 보이며 소량의 공기가 종격동이나 피하조직에 보인다고 하였다. 수일 후에 남아있는 폐엽들이 정상인 경우엔 비교적 빨리 비어있는 부분을 채우기 위하여 팽창을 하게 되며, 상엽절제술 후에는 하엽이 상부로 팽창됨에 따라 하엽의 기관지 및 혈관이 상부 외측으로 이동되며, 하엽절제술 후에는 상엽의 팽창 및 이동이 일어나게 된다.\n…또한 횡격막의 위치변화에 대한 저자들의 관찰에서는 폐엽절제술을 받은 쪽의 횡격막이 거상되었다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0042.webp",
+    "page": 42,
+    "rect": [
+     0,
+     747.79,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0043.webp",
+    "page": 43,
+    "rect": [
+     0,
+     0,
+     595.0,
+     190.78
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0043.webp",
+    "page": 43,
+    "rect": [
+     0,
+     190.78,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0044.webp",
+    "page": 44,
+    "rect": [
+     0,
+     0,
+     595.0,
+     228.16
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag-codes",
+  "manualReview": false
+ },
+ "48": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "폐암 수술에 대한 설명이다. 틀린 것을 고르시오.\n①흉강경을 이용한 최소 침습 수술을 시행하기도 한다.\n②기관분기부위를 침범한 경우는 T4로 판단하여야 한다.\n③상대정맥 증후군이 있는 경우 응급수술을 고려해야한다.\n④고령의 1a 환자에서는 폐쐐기 또는 구역절제술만 시행하기도 한다.\n⑤폐동맥 고혈압이 심한 환자는 수술이 불가능하다.",
+  "originalAnswerText": "답: 3\n해설:\n폐암(NSCLC라 가정)의 staging은 간단히 정리하면 (T1) 3cm (T2) 5cm (T3) 7cm (T4) 입니다.\nNode 침범 없다는 가정 하에 T3(stage IIB)~일부 T4(stage IIIA) 까지는 수술 할 수 있습니다.\n②: Carina 침범은 T4 입니다.\n③, ⑤: SVC syndrome의 경우, 이뇨제와 같은 내과적 치료가 우선이고, 양성 질환일 경우에만 수술을 고려할 수 있습니다. Severe pulmonary HTN은 수술의 금기증입니다.\n※ SVC syndrome",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0044.webp",
+    "page": 44,
+    "rect": [
+     0,
+     228.16,
+     595.0,
+     334.5
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0044.webp",
+    "page": 44,
+    "rect": [
+     0,
+     334.5,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0045.webp",
+    "page": 45,
+    "rect": [
+     0,
+     0,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "49": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "폐암 수술 전 폐기능 검사에 관한 설명으로 틀린 것은?\n① PPO FEV1 and DLCO 모두 60%가 넘으면 추가검사가 필요없다.\n② PPO FEV1 and DLCO 30-60%면 ~ (미복원)\n③ PPO FEV1 and DLCO 30% 미만이면 ~ (미복원)\n④ 미복원\n⑤ 폐기능 결과와 상관없이 나이가 절대적 수술 가능 기준이다. 폐기능 결과가 좋고 건강하더라도 기준 나이를 넘어서면 수술은 불가능하다.",
+  "originalAnswerText": "정답 : ⑤ 폐기능 결과와 상관없이 나이가 절대적 수술 가능 기준이다. 폐기능 결과가 좋고 건강하더라도 기준 나이를 넘어서면 수술은 불가능하다.\n① O ppoFEV1, ppoDLCO 모두 >60% → 저위험, 추가 검사 없이 수술 가능\n② ppo 30~60% → low-tech 운동검사 (계단 오르기, shuttle walk)\n③ ppo <30% → CPET (VO2max 측정)\n⑤ X 나이만으로 수술 불가 판단하지 않음. 고령이면 구역절제/쐐기절제 고려하기도 함 (16-11 ④)",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0046.webp",
+    "page": 46,
+    "rect": [
+     0,
+     85.75,
+     595.0,
+     355.46
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0046.webp",
+    "page": 46,
+    "rect": [
+     0,
+     85.75,
+     595.0,
+     355.46
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceCombined": true,
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "50": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "다음 중 전폐 절제술이 불가능한 조합은?\n가. FEV1 : 2.1 liter\n나. Predictive postoperative FEV1 27%\n다. Predictive postoperative DLCO 51%\n라. aBGA 상 pCO2>65mmHg",
+  "originalAnswerText": "답: 나, 라\n해설:\n※폐암 수술의 생리적 적응증과 금기증\nPneumonectomy(폐절제술) 적응증: FEV1 > 2.0L or 80%\n금기증: 3개월내 심근경색, 조절 안되는 부정맥, FEV1<1L, CO2축적(PCO2>45mmHg), DLCO<40%, 중증의 폐동맥고혈압",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0046.webp",
+    "page": 46,
+    "rect": [
+     0,
+     0,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0046.webp",
+    "page": 46,
+    "rect": [
+     0,
+     0,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourcePageFallback": true,
+  "manualReview": true
+ },
+ "51": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "폐 절제술에 대한 설명이다. 틀린 것을 고르시오\n절제술 후 남아 있는 폐기능을 예측해서 절제여부를 결정해야 한다.\n전이성 폐암의 경우 폐 절제술 여부는 원발 부위 종양의 치료 가능 여부를 고려해야 한다.\n전폐절제술시 심낭 안쪽의 폐 혈관을 결찰 혹은 절제하는 것은 금기다.\n고령 환자 또는 폐기능 검사상 좋지 않은 폐암 환자의 경우 구역 절제술 또는 쐐기 절제술을 시행하기도 한다.\n전폐절제술 후 비어 있는 흉강 안쪽에 흉관을 거치한 경우 음압 배액은 피해야 한다.",
+  "originalAnswerText": "답: 5\n해설:\n② 전이성 폐암은 대부분 치료가 불가능하나 환자 상태가 operable하고 primary tumor가 성공적으로 완전히 치료되며 모든 알고 있는 전이성 병변이 폐절제를 통해 완전히 처리가 될 때에도 가능합니다.\n④ 폐기능이 좋지 않은데 전폐 절제술을 하면 호흡에 문제가 생길 수 있습니다.\n⑤ 흉부는 box 개념이기 때문에 흉관을 반드시 꽃아야 하고 음압을 걸어준다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0047.webp",
+    "page": 47,
+    "rect": [
+     0,
+     94.76,
+     595.0,
+     202.28
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0047.webp",
+    "page": 47,
+    "rect": [
+     0,
+     202.28,
+     595.0,
+     283.78
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "52": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "78세 남자 환자가 건강검진에서 우연히 발견된 흉부 종괴를 주소로 내원하였다. 내원하여 시행한 흉부 전산화 단층 촬영에서 좌상엽에 약 6cm 크기의 종괴가 발견되었으며 조직검사에서 폐선암으로 진단되었다. 양전자방출 단층 촬영(PET-CT)에서 기관지 분기부하방(subcarinal) 림프절에 uptake 증가된 소견이 관찰되었고, 뇌 MRI에서 전이 소견은 보이지 않았다. 다음으로 시행해야 할 조치 중 가장 적절한 것은?\n종괴의 크기가 크고 림프절 전이가 의심되므로 바로 방사선 치료를 시작한다.\n기관지 초음파내시경을 이용한 세침흡인술(EBUS-TBNA)를 시행하여 기관지분기부 하방 림프절 전이 여부를 확인한다.\n바로 좌상엽 절제술과 종격동 림프절 청소술을 시행한다.\n양전자 방출 단층 촬영에서 림프절의 uptake 증가 소견이 보이므로 림프절 전이로 판단하고 바로 항암화학요법을 시행한다.",
+  "originalAnswerText": "답: 2\n폐선암으로 진단받은 환자의 PET-CT에서 LN uptake 소견 관찰되었습니다. 해당 소견이 전이로 인한 것인지 확인하기 위해 EBUS-TBNA를 시행합니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0047.webp",
+    "page": 47,
+    "rect": [
+     0,
+     283.78,
+     595.0,
+     436.87
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0047.webp",
+    "page": 47,
+    "rect": [
+     0,
+     436.87,
+     595.0,
+     484.79
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "53": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "65세 환자 CBD cancer로 PPPD 수술 이후 항암화학치료 하며 추적관찰하고 있다. Chest CT에서 RUL과 LLL에 전이성 종양이 발견되었다. 다음을 참고하여 맞는 것을 고르시오.\nChest CT : RUL, LLL mass\nAPCT : s/p PPPD, No evidence of cancer recurrence, Fibrotic change surround portal vein\n① 전이성 암이기 때문에 개수는 중요하지 않다.\n② 다른 장기에 재발하더라도 폐의 종양을 절제하는 것이 중요하다.\n③ 완전절제가 전이성 폐암의 예후에 매우 중요하다.\n④ 원발 장소에 재발하더라도 폐의 종양을 절제하는 것이 중요하다.\n⑤ 전이성 암이기 때문에 크기는 중요하지 않다.",
+  "originalAnswerText": "정답 : ③ 완전절제가 전이성 폐암의 예후에 매우 중요하다.\n폐전이 절제술: 원발암이 조절되고, 폐 외 다른 전이가 없으며, 폐 병변을 완전절제할 수 있을 때 시행 (20-3 해설)\n① X 전이 결절의 개수는 예후 인자\n② X 다른 장기에 재발하면 폐 절제의 의미가 적음\n③ O 완전절제 여부가 가장 중요한 예후 인자 (무병기간, 개수, 크기도 예후 인자)\n④ X 원발 부위가 조절되어야 폐 절제를 고려\n⑤ X 크기도 예후 인자",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0047.webp",
+    "page": 47,
+    "rect": [
+     0,
+     484.79,
+     595.0,
+     654.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0047.webp",
+    "page": 47,
+    "rect": [
+     0,
+     654.0,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0048.webp",
+    "page": 48,
+    "rect": [
+     0,
+     0,
+     595.0,
+     145.21
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "54": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "직장암으로 수술 받은 62세 남자 환자가 수술 후 추적관찰 중에 시행한 흉부 전산화 단층 촬영에서 그림과 같이 우하엽에 직장암의 폐전이로 보이는 결절 소견이 관찰 되었다. 복부 및 골반 3D CT 와 PET-CT에서는 수술 부위에 국소 재발 소견은 보이지 않았고, 우하엽 결절 이외의 원격 전이나 림프절 전이 소견도 보이지 않았으며, 환자의 전신 상태도 양호했다. 이 환자에 대한 치료로 가장 적절한 것은?\n폐 한 곳에만 전이가 있으므로 전이된 부위에 방사선 치료를 시행하는 것이 적절하다.\n수술로 절제하기 어려운 위치에 있어 항암이나 방사선 치료가 좋다.\n절제는 가능하나 생존율을 향상시킬 수는 없다.\n원발암이 절제되었고 원발병소에 재발 소견도 보이지 않으며 폐 이외의 다른 전이된 소견도 보이지 않고 환자의 상태가 양호하므로 폐 전이 절제술의 적응증이 된다.\n직장암이 폐로 원격 전이하였으므로 수술보다는 항암치료가 적절하다.",
+  "originalAnswerText": "답: ④\n해설: 외과 내용과도 겹치는 문제입니다. 직장암 환자에서 폐 전이로 의심되는 폐 결절이 발견되었습니다. 직장암은 수술하여 현재 재발 소견 없고, 사진의 폐 결절 외에는 다른 전이 소견 없으며 환자 전신상태 양호합니다. 직장암의 폐전이는 ‘원발성 대장암이 치유될 수 있을 때, 폐 병변 절제로 치유가 가능할 때, 다른 장기로의 원격 전이가 없을 때’ 시행할 수 있습니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0048.webp",
+    "page": 48,
+    "rect": [
+     0,
+     145.21,
+     595.0,
+     440.1
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0048.webp",
+    "page": 48,
+    "rect": [
+     0,
+     440.1,
+     595.0,
+     671.44
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "55": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "65세 남자 환자가 내원 한달 전부터 발생한 가슴 통증, 내원 3주 전부터 악화된 호흡곤란을 주소로 타병원에 방문하여 시행한 chest-x-ray에서 hydropneumothorax 소견 보여 본원으로 전원 되었다. 입원 후 폐쇄식 흉관삽입술을 시행 받았다. 흉관 삽입 시에 시행한 흉수 검사에서 atypical cell이 검출되었고, 흉관을 통한 공기 누출도 지속되어 호흡기 내과에서 흉강경 하 흉막 생검술 시행을 의뢰하였다. 아래 그림은 환자의 수술 시 소견이다. 병리 소견은 다음과 같다. 이 질환에 대한 가장 적절한 설명은?\n<병리소견>\nPleura, site unstated, biopsy\nMalignant mesothelioma, epithelioid type\n석면 노출 후 1-2년 내에 발생한다고 알려져 있다.\n수술 방법으로는 extrapleural pneumonectomy(EPP) 또는 pleurectomy/decortication(P/D) 등이 있다.\nEpithelioid type 이 가장 예후가 나쁘다.\n수술 후 5년 생존율은 80% 이상으로 양호하다.\n대부분의 경우 완전 절제가 가능하기 때문에 수술 후 항암 방사선 치료는 필요 없다.",
+  "originalAnswerText": "답: ②\n병리 소견에 나와있다시피 malignant mesothelioma(악성 중피종) 환자입니다. 양성 중피종은 모두 국소성이며, 악성 중피종은 한 곳에 덩어리를 형성하는 국소성과 흉막이나 복막을 따라 스며들 듯 자라는 미만성이 있습니다. 위의 환자는 미만성 악성 중피종입니다.\n악성중피종은 드물게 발생하는 흉막의 원발성 종양으로, 흉막을 싸고 있는 세포로부터 유래합니다.\n① 악성 중피종은 석면 노출과 관련이 있으며, 석면 노출 20~40년 후에 발병하는 것으로 알려져 있습니다.\n③ 조직학적으로 Epithelioid type, Sarcomatoid type, Mixed type 3가지가 있으며, 이 중 epithelioid type 이 70~80%로 가장 흔하고 예후가 좋습니다. 예후가 가장 나쁜 type은 sarcomatoid type 입니다.\n치료는 국소형 양성 및 악성 중피종은 정상 조직 포함해 넓게 국소 절제를 시행하고, 미만형 악성 중피종은 전페절제술과 벽측흉막, 심낭, 횡격막 등을 절제하는 광범위 절제술을 하며 RT와 CT를 병행합니다.\n④ Epithelioid type의 경우 5년 생존률은 30%로 보고 됩니다.\n미만성 악성중피종은 수술에 RTx, CTx를 병행합니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0048.webp",
+    "page": 48,
+    "rect": [
+     0,
+     671.44,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0049.webp",
+    "page": 49,
+    "rect": [
+     0,
+     0,
+     595.0,
+     455.57
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0049.webp",
+    "page": 49,
+    "rect": [
+     0,
+     455.57,
+     595.0,
+     646.02
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "56": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "최근 흉강경 수술 기술이 발전하면서 기존의 three port VATS 대신 single port (uniportal) VATS를 적용하는 사례가 늘어나고 있다. 아래의 보기 중 여러 연구에서 single port VATS가 기존의 three port VATS에 비해 우수한 점으로 꼽는 것은 무엇인가?\n① 수술 시간을 획기적으로 줄일 수 있다\n② 수술과 관련된 출혈량이 훨씬 적다\n③ 통증과 감각이상 적다\n④ 한 곳의 절개창을 기구들이 모두 들어가므로 시야 확보가 쉽다\n⑤ 기구들 간의 부딪힘이 적다",
+  "originalAnswerText": "답: ③\n해설: Uniportal VATS appears to be tolerable, safe and efficient in treating spontaneous pneumothorax in our series. Moreover, post-operative pain and paraesthesia incidence was lower than three-port VATS.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0049.webp",
+    "page": 49,
+    "rect": [
+     0,
+     646.02,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0050.webp",
+    "page": 50,
+    "rect": [
+     0,
+     0,
+     595.0,
+     109.98
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0050.webp",
+    "page": 50,
+    "rect": [
+     0,
+     109.98,
+     595.0,
+     326.21
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "57": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "14. 78세 남자가 5개월 전부터 시작된 운동시 호흡곤란 (NYHA II)을 주소로 내원하였다. 과거력상 심방세동과 대동맥판 협착증을 진단받고 심장내과에서 약물치료 중이었다. 3년전 심근경색으로 치료받았다. 상기 환자의 심초음파 소견을 보고 가장 적절한 치료방법을 고르시오\n① 류마티스열(rheumatic fever)의 후유증으로 생긴다.\n② 활동이 활발한 젊은 환자에게는, 판막 치환술보다는 경피적 대동맥 판막 삽입술을(TAVI) 시행하여, 빨리 일상으로 복귀시키는 것이 좋다.\n③ 대동맥 질환으로 인한 증상보다는 부정맥으로 인한 증상 가능성이 높아 약물 치료를 우선 고려한다.\n④ 고령인 점, 호흡곤란을 동반한 점, 상행대동맥 크기(39.7mm)를 고려했을 때, 판막 수술과 더불어 상행 대동맥 교체수술이 필요하다.\n좌심실 박출율은 정상이지만, 수술 적응증에 해당한다",
+  "originalAnswerText": "정답: 5번\n해설: AS는 고령에서 degenerative 하게 나타나며, 주증상 triad가 운동 시 호흡곤란, 실신, 흉통이다. 현재 위 환자의 주 호소인 운동 시 호흡곤란은 severe AS로 인해 발생한 것으로 보인다. 과거력 상 심방세동은 AS가 지속되며 좌심방이 커져(위 사진 5번) 발생한 것으로 생각된다.\n류마티스열은 MS의 흔한 원인이다.\n젊은환자에서는 수술적 AV replacement가 표준 치료이다. TAVI는 고령, 고위험군에서 고려하는 방법이다.\n환자의 증상은 AS로 인한 증상이다.\n상행 대동맥의 수술 기준은 5.5cm 이상이다. 현재 적응증이 아니다.\nAS의 수술 적응증은 증상 있고 + severe 한 경우, 또는 증상이 없어도 Severe하면서 LVEF<50%일 때가 해당된다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0050.webp",
+    "page": 50,
+    "rect": [
+     0,
+     326.21,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0051.webp",
+    "page": 51,
+    "rect": [
+     0,
+     83.25,
+     595.0,
+     222.18
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "stem": "14. 78세 남자가 5개월 전부터 시작된 운동시 호흡곤란 (NYHA II)을 주소로 내원하였다. 과거력상 심방세동과 대동맥판 협착증을 진단받고 심장내과에서 약물치료 중이었다. 3년전 심근경색으로 치료받았다. 상기 환자의 심초음파 소견을 보고 가장 적절한 치료방법을 고르시오",
+  "choices": [
+   "류마티스열(rheumatic fever)의 후유증으로 생긴다.",
+   "활동이 활발한 젊은 환자에게는, 판막 치환술보다는 경피적 대동맥 판막 삽입술을(TAVI) 시행하여, 빨리 일상으로 복귀시키는 것이 좋다.",
+   "대동맥 질환으로 인한 증상보다는 부정맥으로 인한 증상 가능성이 높아 약물 치료를 우선 고려한다.",
+   "고령인 점, 호흡곤란을 동반한 점, 상행대동맥 크기(39.7mm)를 고려했을 때, 판막 수술과 더불어 상행 대동맥 교체수술이 필요하다.\n좌심실 박출율은 정상이지만, 수술 적응증에 해당한다"
+  ],
+  "manualReview": true
+ },
+ "58": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "78세 남자가 5개월 전부터 시작된 운동시 호흡곤란 (NYHA II)을 주소로 내원하였다. 과거력상 심방세동과 대동맥판 협착증을 진단받고 심장내과에서 약물치료 중이었다. 3년전 심근경색으로 치료받았다. 상기 환자의 심초음파 소견을 보고 가장 적절한 치료방법을 고르시오\n① 고령의 환자로 대동맥판막 치환술보다는 경피적 대동맥판막 치환술 TAVI를 우선 고려해야한다.\n② 조직 판막을 이용한 대동맥 판막 치환술을 시행한다\n③ 좌심실 박출율은 정상이므로 수술 적응증에 해당하지 않는다\n④ 대동맥 질환으로 인한 증상보다는 부정맥으로 인한 증상 가능성이 높아 약물 치료를 우선 고려한다\n⑤ 대동맥 판막 치환술과 부정맥 수술은 동시 시행이 불가하므로 대동맥 판막 치환술을 우선 시행해야 한다.",
+  "originalAnswerText": "정답: ①? (정확한 답을 아시는 분 연락 주세요.)\n해설:\n과거력으로 A.fib, AS, MI 있는 78세 남환, 운동시 호흡곤란을 주소로 내원. 심초음파 소견 상\n1) Valve area < 1.0cm^2\n2) EF=69%\n3) peak velocity 5.10m/s\n4) Mean gradient 57.8mmHg\n입니다.\n이를 바탕으로 아래 표와 비교해보면 Severe AS임을 알 수 있습니다. (문제에 나와 있긴 합니다.)\nSevere AS의 치료는 크게 1) 내과적 치료, 2) Aortic valve replacement 3) PBAV, 4) TAVI 를 생각해 볼 수 있습니다. 이 중에서 외과적 치료인 2), 3), 4)번만 보자면\n2) Aortic valve replacement\n‘증상이 있는 severe AS’ / ‘증상이 없지만 좌심실 기능이 떨어진 Severe AS’ 일 때 수술한다 정도면 충분.\n본 환자는 증상이 있으며 valve area가 1.0보다 작으므로 수술 적응증에 해당합니다.\n3) PBAV: degenerative AS에서는 잘 사용하지 않고, congenital AS를 가진 어린이에게 적합합니다.\n4) TAVI: 수술 불가능한 환자군(고령, 동반질환)에서 사용합니다.\n이를 바탕으로 선지를 풀어보면\n① guideline 따라 다르긴 하지만 78세의 고령의 나이이고, 심근경색과 부정맥의 과거력이 있기에 전신 마취를 하기 꺼려집니다. 수술 고위험군에 해당한다 볼 수 있고, SAVR보다는 TAVI가 어울려 보입니다.\n② TAVI 해야 될 것 같습니다.\n③ EF와 상관 없이 Severe AS에서 증상이 있으면 수술 적응증에 해당합니다. 무증상일 경우 EF<50%가 되어야 수술 적응증 입니다.\n④ AS가 너무 심각합니다. 예전의 부정맥보단 현재의 AS가 증상을 일으킬 확률이 높습니다.\n⑤ 부정맥 수술이라 하면 전극도자절제술 말하는 것 같습니다. Mitral valve replacement 수술 이후에는 판막이 방해가 되어서 시행하기 어렵다고 합니다. Aortic valve replacement에서는 어떨지, 순서는 어떻게 될 지 잘 모르겠습니다. 정확히 아시는 분 연락 바랍니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0051.webp",
+    "page": 51,
+    "rect": [
+     0,
+     222.18,
+     595.0,
+     532.64
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0051.webp",
+    "page": 51,
+    "rect": [
+     0,
+     532.64,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0052.webp",
+    "page": 52,
+    "rect": [
+     0,
+     0,
+     595.0,
+     440.45
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "59": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "대동맥 판막 질환에 대한 그림을 보고 틀린 것을 고르시오.\n대동맥 협착증은 좌심실 부하가 증가되기 전까지는 오랜기간 무증상일 수 있다.\nDicrotic notch와 같은 동맥 파형을 보인다.\nTranscatheter Aortic Valve Implantation(TAVI)를 시행하기도 한다.\n좌심실의 크기는 대부분에서 늘어나 있다.\n대동맥 판막 협착증에서 소지맥(Pulsus parvus et tardus)이 나타날 수 있다.",
+  "originalAnswerText": "답: ②\n해설: 문제를 보면 aortic valve에 문제가 생겼음을 알 수 있습니다.\n① 증상이 없는 경우에는 상당기간 별 문제없이 살 수 있습니다. 그러나 일단 증상(협심증, 실신, 운동시 호흡곤란)이 생기면 급속히 상태가 나빠집니다. Congestive HF의 경우 1.5~2년 후에 사망하는 것으로 알려져 있고 가장 흔한 사망 원인입니다.\n② 정상에서의 동맥 파형입니다. aortic valve가 열리면서peak를 찍고 그 후의 aortic valve closure에 의한 downward slope 위의 notch가 생깁니다(좌심실이 수축하면서 뿜! 하고 압력 높아진 후에 서서히 감소하는데 aortic valve가 닫히면서 압력이 잠깐 살짝 올라가는 것입니다. 이 잠깐 살짝을 dicrotic notch 라고 합니다).\n아래는 여러 상황에서의 동맥 파형입니다. aortic stenosis의 경우 완만히 상승해서 완만히 떨어지기에 dicrotic notch가 잘 보이지 않게 됩니다.\n③ severe aortic valve stenosis를 가지고 있는 수술 불가능한 환자군에서 기존의 medical treatment와 비교했을 때, Transcatheter Aortic Valve Implantation(TAVI)시술을 받은 환자군이 유의하게 높은 생존율을 보였음. 일반적으로 개흉술의 위험성이 큰 환자에서 시행한다\n④ 좌심실의 크기는 대부분에서 늘어나 있습니다. 문제가 생겨서 힘을 쓰려다 보니… 죽이지 못하는 고통은 더 강하게 만들 뿐입니다.\n⑤ Aortic stenosis의 동맥파에서는 pulsus parvus et tardus가 특징적입니다. 한자로 ‘소지맥’이라고 하는데 작고, 지연된 맥박이란 뜻입니다. Pulsus(맥박이) parvus(작) et(고) tardus(지연됐다). 2번 선지 해설의 그림을 보시면 Aortic stenosis가 진폭이 작고 수축기의 가속이 지연됨(경사가 완만함)을 볼 수 있습니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0052.webp",
+    "page": 52,
+    "rect": [
+     0,
+     440.45,
+     595.0,
+     708.85
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0052.webp",
+    "page": 52,
+    "rect": [
+     0,
+     708.85,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0053.webp",
+    "page": 53,
+    "rect": [
+     0,
+     0,
+     595.0,
+     584.29
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "60": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "20. 급성 승모판 폐쇄부전증에 대한 설명이다. 맞는 것을 고르시오.\n① 좌심방의 순응도(compliance)가 감소하는 것이 주된 병태생리이다.\n② 동맥압 파형은 급격하고 높은 상승을 보인다.\n③ 심박출량은 정상적으로 유지된다.\n④ 폐부종이 흔히 동반된다.\n⑤ 유두근이 파열된 경우 보존적 치료를 우선 시행한다.",
+  "originalAnswerText": "정답 : ④ 폐부종이 흔히 동반된다.\n① 급성 MR는 갑자기 발생하여 LA의 변화가 발생하지 않습니다. 따라서 순응도는 정상(낮음, 잘 안 늘어남)입니다. 따라서 소량의 역류에도 압력이 급격히 상승하여 폐부종이 발생합니다. 만성MR는 보상적으로 LA, LV가 확장하여 LA 순응도가 증가(잘 늘어남)된 상태입니다.\n② 혈액이 대동맥으로 나가지 못하고 좌심방으로 역류하므로, 심박출량, 동맥압이 감소합니다.\n③ 심박출량은 감소하여 심인성 쇼크를 유발합니다.\n④ 역류된 혈액으로 인해 좌심방과 폐정맥의 압력이 급격히 상승하며 혈액의 액체 성분이 폐로 빠져나와 폐부종이 발생합니다.\n⑤ 유두근 파열로 인한 급성 MR는 사망률이 매우 높은 초응급 상황으로, 즉각적인 응급 수술이 필요합니다.\nAcute MR : 승모판의 갑작스런 기능 상실 → LV 수축시 심박출의 일부가 LA로 누출 (LA 순응도 정상적(낮음, 잘 안 늘어남) → 급격한 폐정맥압↑, 전신 혈류↓, → 폐부종 → 심인성 쇼크\nChronic MR : LA 순응도 높음(잘 늘어남) → 압력 상승 완만",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0053.webp",
+    "page": 53,
+    "rect": [
+     0,
+     584.29,
+     595.0,
+     716.45
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0053.webp",
+    "page": 53,
+    "rect": [
+     0,
+     716.45,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0054.webp",
+    "page": 54,
+    "rect": [
+     0,
+     0,
+     595.0,
+     253.81
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "61": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "급성 승모판 폐쇄부전증에 대한 설명이다. 맞는 것을 고르시오.\n승모판 유두근이 파열된 경우 수술의 적응증이 되지 않는다.\n심박출량은 정상적으로 유지된다.\n동맥압 파형은 급격하고 높은 상승을 보인다.\n좌심방의 순응도가 감소하는 것이 주된 병태생리이다.\n폐부종이 흔히 동반된다.",
+  "originalAnswerText": "정답: 5\n해설:\nLV 수축시 심박출의 일부가 LA로 누출(②) → LA 압력↑ → 전신 혈류↓→급격한 폐정맥압↑, ⑤폐부종 → 심인성 쇼크\n① 유두근이 파열되어도 내과적 치료에 잘 반응하지 않는 경우 수술을 고려해야 합니다.\n④ 좌심방의 순응도가 감소하는 것은 만성승모판 폐쇄부전의 병태생리입니다.(만성 승모판 폐쇄 부전에서는 보상적으로 LA, LV 확장. LA의 순응도가 감소)\n(TMI)\n급성 승모판 폐쇄부전MR은 좌심방으로 역류하는 혈액량은 상대적으로 적지만 역류하는 혈액을 탄성이 없는 좌심방이 준비 없이 갑작스럽게 받아들이게 되므로 좌심방 크기는 정상이고 좌심방 압력만 급격하게 늘어나게 됩니다. 만성승모판폐쇄부전과는 다르게 보상적인 좌심실과 좌심방의 확장이 일어나지 않으므로\n급격한 폐정맥압상승과 폐부종이 발생하고 결국 심인성 쇼크에 이르게 됩니다.\n이에 대해 우선적으로 pulmonary edema와 AF에 대한 내과적 치료를 시행하고 이에 반응하지 않는 경우 mitral valve replacement를 시행합니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0054.webp",
+    "page": 54,
+    "rect": [
+     0,
+     253.81,
+     595.0,
+     360.03
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0054.webp",
+    "page": 54,
+    "rect": [
+     0,
+     360.03,
+     595.0,
+     542.94
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "62": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "19. 그림의 수술에 대한 설명이다. 옳은 것을 고르시오.\n① 80세 이상의 고령의 환자일 경우, 경피적 대동맥 판막 치환술 (TAVI)를 우선 고려한다.\n② 수술전 IVC filter를 넣는다면, 체동맥 색전증을 예방할 수 있다.\n③ 체온을 24도 이하로 충분히 낮춘다면, 체외 순환 없이 수술 할 수도 있다.\n④ 젊은 환자일 경우, 판막 손상이 없어도, 장기 예후를 고려하여, 판막이 포함된 이식편을 사용한다.\n⑤ 완전 순환 정지시 뇌혈류 보존을 위해 저체온 치료를 하기도 한다.\n.",
+  "originalAnswerText": "정답 : ⑤ 완전 순환 정지시 뇌혈류 보존을 위해 저체온 치료를 하기도 한다.\n① TAVI는 AS를 치료하는 시술로 대동맥 수술과는 관련 없습니다.\n② IVC 필터는 정맥 혈전의 폐색전증을 막는 장치로 동맥에서 발생하는 색전증과는 무관합니다.\n③ 대동맥 수술시 심장을 정지시키고 대동맥을 clamping 해야 하기 때문에 순환이 완전히 중단됩니다. 따라서 CPB (Cardiopulmonary bypass, 심폐체외순환)가 반드시 필요합니다.\n④ 환자의 대동맥 판막이 건강하다면 valve-sparing operation을 우선적으로 고려합니다.\n⑤ 체온을 18~20℃까지 낮춰 뇌의 대사 활동을 최소화하고 허혈성 뇌 손상을 예방합니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0054.webp",
+    "page": 54,
+    "rect": [
+     0,
+     542.94,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0055.webp",
+    "page": 55,
+    "rect": [
+     0,
+     0,
+     595.0,
+     517.42
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0054.webp",
+    "page": 54,
+    "rect": [
+     0,
+     542.94,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0055.webp",
+    "page": 55,
+    "rect": [
+     0,
+     0,
+     595.0,
+     517.42
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceCombined": true,
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "63": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "그림17의 수술에 대한 설명이다. 적절치 못한 것을 고르시오.\n① 완전 순환 정지 시 뇌혈류 보존을 위해 저체온 치료를 하기도 한다.\n② 관상동맥 우회로술을 같이 시행할 수도 있다.\n③ 색전증을 유발하지는 않는다.\n④ 체외 순환이 반드시 필요하다.\n⑤ 판막 손상이 동반된 경우 판막이 포함된 이식편을 사용할 수 있다.",
+  "originalAnswerText": "해설:\n그림의 수술은 aortic root replacement(bentall op.)로 보입니다. aortic root에 aneurysm이 발생한 경우 시행합니다.\n1번: Bentall op.는 hypothermic circulatory arrest (20c)상태에서 진행됩니다.\n2번: CABG와 함께 시행할 수 있습니다.\n3번: 수술 후 합병증으로 wound infection, bleeding, kidney injury, stroke, heart attack, arrhythmia등이 발생합니다. embolism 또한 흔하지는 않지만 생길 수 있습니다.\n4번: Valve replacement는 ECMO의 적응증에 해당합니다 (ECMO는 이식을 위한 시간을 벌어줌)\n5번: 맞습니다.\n답: 3번",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0055.webp",
+    "page": 55,
+    "rect": [
+     0,
+     517.42,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0056.webp",
+    "page": 56,
+    "rect": [
+     0,
+     0,
+     595.0,
+     174.72
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0056.webp",
+    "page": 56,
+    "rect": [
+     0,
+     174.72,
+     595.0,
+     458.07
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "stem": "그림17의 수술에 대한 설명이다. 적절치 못한 것을 고르시오.",
+  "choices": [
+   "완전 순환 정지 시 뇌혈류 보존을 위해 저체온 치료를 하기도 한다.",
+   "관상동맥 우회로술을 같이 시행할 수도 있다.",
+   "색전증을 유발하지는 않는다.",
+   "체외 순환이 반드시 필요하다.",
+   "판막 손상이 동반된 경우 판막이 포함된 이식편을 사용할 수 있다."
+  ],
+  "answer": [
+   3
+  ],
+  "answerText": "3번",
+  "manualReview": false
+ },
+ "64": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "그림의 수술에 대한 설명이다. 적절치 못한 것을 고르시오.\n색전증을 유발하지는 않는다.\n체외 순환이 반드시 필요하다.\n판막 손상이 동반된 경우 판막이 포함된 이식편을 사용할 수 있다.\n항응고 치료는 대부분에서 필요하지 않다.\n원인균으로 포도상 구균이 가장 흔하다.",
+  "originalAnswerText": "정답: 1? ,4\n해설: 그림의 수술은 aortic root replacement(bentall op.)로 보입니다. aortic root에 aneurysm이 발생한 경우 시행합니다. 수술 후 합병증으로 wound infection, bleeding, kidney injury, stroke, heart attack, arrhythmia등이 발생합니다.\n② valve replacement는 ECMO의 적응증에 해당합니다 (ECMO는 이식을 위한 시간을 벌어줌)\n④ 기계적 판막은 항응고 치료가 필요하므로 오답 선지입니다.\n⑤ 'Infective endocarditis in patients who had replacement of the aortic root' ariticle에서는 포도상구균이 가장 많았습니다.\n2023)\nBentall op. 후에 embolism이 발생한 Case report들이 있습니다. 4번도 틀린 내용이지만 1번도 틀린 내용 같습니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0056.webp",
+    "page": 56,
+    "rect": [
+     0,
+     458.07,
+     595.0,
+     750.8
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0056.webp",
+    "page": 56,
+    "rect": [
+     0,
+     750.8,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0057.webp",
+    "page": 57,
+    "rect": [
+     0,
+     0,
+     595.0,
+     211.63
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "65": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "15. 그림의 인공 심장 판막 관리에 대한 설명이다. 틀린 것을 고르시오.\n① Hemorrhagic event 발생 위험이 조직 판막에 비해 적어, 젊은 환자에게 주로 사용한다.\n② INR 5 이상을 유지해야 한다.\n③ Vitamin K antagonist는 간기능 보다는 신기능의 영향을 더 많이 받는다.\n헤파린을 사용할 경우 INR을 통해서 헤파린용량을 조절한다.\n헤파린의 Antidote는 Protamine sulfate이다.\n그림 : 기계 판막",
+  "originalAnswerText": "정답 : ①, ②, ③, ④\n① 기계 판막은 혈전 위험이 높아 평생 항응고제를 복용해야 하며 조직 판막에 비해 출혈 위험이 훨씬 높습니다. 내구성이 좋기 때문에 젊은 환자에게 사용합니다.\n② 목표 INR 수치는 보통 2.5~3.5 사이로 INR 5 이상은 출혈 위험이 매우 높은 위험한 상태입니다.\n③ 와파린과 같은 비타민 K 길항제는 주로 간에서 대사되므로 신기능보다 간기능에 더 큰 영향을 받습니다.\n④ INR이 아닌 aPTT로 용량을 조절합니다. INR는 와파린 용량 조절시 사용합니다.\n⑤ 헤파린의 작용을 중화시키는 유일한 길항제입니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0057.webp",
+    "page": 57,
+    "rect": [
+     0,
+     211.63,
+     595.0,
+     521.49
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0057.webp",
+    "page": 57,
+    "rect": [
+     0,
+     521.49,
+     595.0,
+     614.85
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "66": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "인공판막에 대한 설명으로 옳은 것은?\n① DOAC을 최근에는 쓴다.\n② INR 3이상으로 조절한다.\n③ Vitamin k antagonist를 사용해야 한다.\n④ 대동맥 승모판 상관없이 모두 bileaflet 쓴다.\n⑤ 내구성 좋아 고령에서 쓴다.",
+  "originalAnswerText": "정답 : ③ Vitamin k antagonist를 사용해야 한다.\n그림의 인공 심장 판막 관리에 대한 설명이다.\n이 문제였을 것 같습니다.\n① (X) 기계판막에서 DOAC은 금기.\n② (X) 목표 INR은 판막 위치·위험인자에 따라 다름. 대동맥판(bileaflet)에 위험인자 없음 → 2.5(2.0–3.0) / 승모판 또는 위험인자(심방세동, 이전 혈전색전, LV 기능저하, 과응고 상태) 있음 → 3.0(2.5–3.5). '모두 3 이상'은 틀림.\n③ (O) 기계판막은 평생 비타민K 길항제(와파린) 항응고가 표준.\n④ (X) 현재 기계판막의 대부분이 bileaflet인 것은 맞지만, 위치와 무관하게 '모두' bileaflet을 쓴다는 표현은 과장.\n⑤ (X) 내구성이 좋은 기계판막은 젊은 환자에게 사용. 고령에서는 장기 항응고가 필요 없는 조직판막을 우선 고려",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0057.webp",
+    "page": 57,
+    "rect": [
+     0,
+     614.85,
+     595.0,
+     743.06
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0057.webp",
+    "page": 57,
+    "rect": [
+     0,
+     743.06,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0058.webp",
+    "page": 58,
+    "rect": [
+     0,
+     0,
+     595.0,
+     406.65
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "67": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "그림의 인공 심장 판막 관리에 대한 설명이다. 틀린 것을 고르시오.\n항진균제와 병용시 INR이 연장될 수 있어 항응고 치료에 유의해야 한다.\n판막 혈전이 생길 가능성이 있으면서 주요 수술이 필요한 경우 헤파린으로 변경하여 유지하여야 한다.\n임신시 VKA는 태아기형을 유발할 수 있어서 저분자 헤파린 등으로 교체할 수 있다.\nVKA(vitamin K antagonist)를 사용할 경우 INR로 용량 조절 및 합병증 관리를 시행한다.\n최근에는 DOAC, NOAC을 사용하여 항응고 치료를 한다.",
+  "originalAnswerText": "정답: ⑤\n해설:\n③ VKA는 태아 기형을 유발할 수 있는 반면, LMWH는 태반을 통과하지 못하기에 태아에 안전합니다.\n④ 와파린은 INR로 용량 조절, 헤파린은 aPTT로.\n⑤ 기계판막은 평생동안 와파린을 이용한 항응고요법이 요구됩니다. 최근 새로운 항응고제(NOAC)에 대한 기대가 높아지고 있으나 기계 판막의 경우에는 초기 임상시험 결과에서 와파린 대비 판막 혈전증의 비율 및 사망률 증가를 보여 기계판막에서는 금기사항으로 되어있습니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0057.webp",
+    "page": 57,
+    "rect": [
+     0,
+     614.85,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0058.webp",
+    "page": 58,
+    "rect": [
+     0,
+     0,
+     595.0,
+     406.65
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0057.webp",
+    "page": 57,
+    "rect": [
+     0,
+     614.85,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0058.webp",
+    "page": 58,
+    "rect": [
+     0,
+     0,
+     595.0,
+     406.65
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceCombined": true,
+  "sourceMatch": "tag-codes",
+  "manualReview": false
+ },
+ "68": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "그림 13의 인공심장판막관리에 대한 설명이다. 가장 적절한 지문을 고르시오\n① 최근에는 DOACs(direct oral anticoagulants)를 사용하여 항응고 치료를 한다.\n② VKA (Vitamin K antagonist)를 사용할 경우 INR로 용량 조절 및 합병증 관리를 시행한다\n③ 임신시 헤파린은 태아 기형을 일으킬 수 있어 금기에 해당한다\n④ 헤파린을 사용할 경우 Prothrombin time을 통해서 용량 조절을 시행한다\n⑤ 내구성이 좋아 고령의 환자에서 주로 사용한다",
+  "originalAnswerText": "정답: ②\n해설:\n① 아직 와파린에 못 미친다 합니다.\n② VKA는 INR로 용량 조절, 헤파린은 aPTT로 용량 조절\n③ VKA는 태아 기형을 유발할 수 있는 반면, 헤파린은 태반을 통과하지 못하기에 임신 시 사용할 수 있습니다. 와파린을 못 씀!\n헤파린은 aPTT 사용하여 용량을 조절합니다.\n조직판막은 관리가 쉬운 대신 수명이 짧고, 기계판막은 관리가 어려운 대신 평생 갑니다. 고령에선 조직판막을 주로 씁니다.\n그림13의 인공 심장 판막 관리에 대한 설명이다. 가장 적절한 지문을 고르시오.\n① 최근에는 DOACs(direct oral anticoagulangts)를 사용하여 항응고 치료를 한다.\n② INR 5 이상을 유지해야한다.\n③ Vitamin K antagonist는 산모에게 안전하게 사용 가능하다.\n④ 저분자헤파린의 antidote는 protamin sulfate이다.\n내구성이 좋아 고령의 환자에서 주로 사용한다.\n답: 4\n해설:\n① 기계판막은 평생동안 와파린을 이용한 항응고요법이 요구됩니다. 최근 새로운 항응고제(NOAC)에 대한 기대가 높아지고 있으나 기계 판막의 경우에는 초기 임상시험 결과에서 와파린 대비 판막 혈전증의 비율 및 사망률 증가를 보여 기계판막에서는 금기사항으로 되어있습니다.\n② mechanical heart valve의 경우 PT(INR)을 2.5~3.5 정도로 유지합니다. Bioprosthetic valve의 경우 2.0~3.0 정도로 유지합니다.\n③ 임신 시에는 VKA는 태아기형을 유발할 수 있기 때문에 저분자 헤파린 등으로 교체할 수 있습니다.\n④ LMWH의 antidote는 protamin sulfate입니다.\n⑤ 60세 이하의 젊은 환자에게 사용하도록 권장됩니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0059.webp",
+    "page": 59,
+    "rect": [
+     0,
+     189.44,
+     595.0,
+     434.35
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0059.webp",
+    "page": 59,
+    "rect": [
+     0,
+     434.35,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0060.webp",
+    "page": 60,
+    "rect": [
+     0,
+     0,
+     595.0,
+     334.12
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "69": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "대동맥 판막과 질환에 대한 설명이다. 틀린 것을 고르시오.\n정상 대동맥 판막은 세개의 첨판으로 구성되어 있다.\n대동맥 판막 협착증의 가장 흔한 원인은 류마티스 대동맥판막이다.\n대동맥 판막 협착이 심해지면 좌심실의 후부하(afterload)가 증가된다.\n대동맥 판막 협착증에서 소지맥(Pulsus parvus et tardus)이 나타날 수 있다.\n급성 대동맥 판막 폐쇄부전증에서 좌심실 확장기말 압력(LVEDP)은 빠르게 증가한다.",
+  "originalAnswerText": "정답: ②\n해설:\n② Aortic valve stenosis의 가장 큰 원인은 age-related progressive calcification입니다.\n③ 판막 협착으로 좌심실 박출에 대한 저항이 증가합니다.\n④ 소지맥 = 작고, 지연된 맥박. Stenosis가 생기면서 피가 천천히 흐르므로 동맥 파형이 작고, 지연된 모습으로 나타납니다.\n소지맥은 Aortic stenosis의 중요한 특징입니다.\n⑤ 좌심실 박출에 대한 저항이 커지면서 concentric LV hypertrophy가 나타나며 심실 내압을 높이려한다. 하지만 보상기전이 실패하면서 LV dilation이 일어나면서 LV compliance가 줄어들고 좌심실 확장기말 압력이 빠르게 증가한다.\n※ 대동맥 판막 협착증",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0060.webp",
+    "page": 60,
+    "rect": [
+     0,
+     334.12,
+     595.0,
+     441.9
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0060.webp",
+    "page": 60,
+    "rect": [
+     0,
+     441.9,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0061.webp",
+    "page": 61,
+    "rect": [
+     0,
+     0,
+     595.0,
+     481.33
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "70": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "승모판막 협착증에 대한 설명이다. 틀린 것을 고르시오.\n승모판의 개구가 좁아져 수축기 시에 방실 혈류가 감소하는 것을 말한다.\n중증 승모판막 협착 시에도 안정 시 심장 박출량은 정상적으로 유지된다.\n여자 환자에서 더 많이 발생하는 것으로 알려져 있다.\n중증 승모판막 협착증이면서 NYHA 3 이상은 수술적 치료가 필요하다.\n객혈은 폐정맥 고혈압에 의한 폐-기관지 정맥 연결의 파열이 원인이다.",
+  "originalAnswerText": "정답: ①\n해설:\n① 수축기가 아닌 이완기 시에 심방에서 심실로 혈류가 들어오며 이때 방실 혈류가 감소합니다.\n② Moderately severe MS까지 안정 시 심장 박출량은 정상으로 유지된다.\n④ severe MS + NYHA Ⅲ~Ⅳ 인 환자는 Mitral valve replacement가 필요하다.\n⑤ Hemoptysis: pulmonary venous hypertension에 의해 폐혈관과 기관지 혈관 간의 연결이 파손, 치명적일 수 있다.\n3. Symptoms\n1) Exertional dyspnea, cough, orthopnea, paroxysmal nocturnal dyspnea\n2) Pulmonary edema\n3) Atrial arrhythmia\n4) Hemoptysis\n5) Thrombi and emboli\n4. Treatment",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0061.webp",
+    "page": 61,
+    "rect": [
+     0,
+     481.33,
+     595.0,
+     589.1
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0061.webp",
+    "page": 61,
+    "rect": [
+     0,
+     589.1,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0062.webp",
+    "page": 62,
+    "rect": [
+     0,
+     0,
+     595.0,
+     353.66
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag-codes",
+  "manualReview": false
+ },
+ "71": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "승모판막 협착증에 대한 설명이다. 틀린 것을 고르시오.\n① 정상 승모판막 판구 면적(Mitral valve area, MVA)는 4~6 이고, 2.5이하로 감소하게 되면 압력차가 증가하기 시작한다.\n② 중증 승모판막 협작증은 MVA 1.5보다 감소했을 때를 말한다.\n③ 좌심실은 대부분에서 커져 있다.\n④ 중증 승모판막 협착증이면서 NYHA III 이상은 수술적 치료가 필요하다.\n⑤ 혈전 색전증이 치료 받지 않은 승모판막 협착증 환자의 약 10%에서 발생한다.",
+  "originalAnswerText": "답: 3\n해설:\n③승모판 협착증의 경우 LA🡪LV로 가는 혈류의 흐름이 원활하지 않게 되는 경우이기 때문에 좌심실이 아니라 좌심방의 확장이 일어납니다. 좌심실이 커지는 경우는 대동맥판막 협착증에 당합니다.\n④severe MS + NYHA Ⅲ~Ⅳ 인 환자는 Mitral valve replacement가 필요하다.\n⑤치료받지 않은MS에 의해 확장된 LA appendage, AF로 인해 혈전 색전증이 잘 발생한다.\n3. Symptoms\n1) Exertional dyspnea, cough, orthopnea, paroxysmal nocturnal dyspnea\n2) Pulmonary edema\n3) Atrial arrhythmia\n4) Hemoptysis\n5) Thrombi and emboli : MS에 의해 확장된 LA appendage, AF, old age(CO↓)에서 잘 발생한다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0062.webp",
+    "page": 62,
+    "rect": [
+     0,
+     353.66,
+     595.0,
+     497.81
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0062.webp",
+    "page": 62,
+    "rect": [
+     0,
+     497.81,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0063.webp",
+    "page": 63,
+    "rect": [
+     0,
+     0,
+     595.0,
+     288.22
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag-codes",
+  "manualReview": false
+ },
+ "72": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "금속판막을 이용한 승모판막 대치술을 시행 받은 28세 여자가 3일 전 임신 6주를 진단받았고 현재까지 warfarin을 복용하고 있다. 환자는 출산을 강력히 원하고 있다. 현시점에서 적절한 항응고 요법을 고르시오.\nWarfarin계속 복용\nWarfarin과 aspirin 병용\nWarfarin 중단하고 aspirin 복용\nHeparin으로 변경 투여\n항응고 요법 중단",
+  "originalAnswerText": "답: 4\n해설: ※임신중 인공판막의 관리\n임신중 항응고제 투여 방법에 대한 일치된 견해는 없으나 대략 임신 초기 14-16주까지는 헤파린을 사용하여 태아의 기형의 발생을 막고, 그 이후(16-36주)는 와파린을 사용하며, 36주에는 다시 헤파린을 사용하여 분만중의 출혈을 최소화하는 방법으로 계획한다\n와파린을 임신초기 6-12주 사이 투여할 때 태아의 기형이 발생할 위험이 증가한다.\n반면, 헤파린은 태반을 통과하지 않기 때문에 태아의 기형을 유발시키지는 않는다",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0063.webp",
+    "page": 63,
+    "rect": [
+     0,
+     288.22,
+     595.0,
+     406.18
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0063.webp",
+    "page": 63,
+    "rect": [
+     0,
+     406.18,
+     595.0,
+     513.69
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag-codes",
+  "manualReview": false
+ },
+ "73": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "판막 치환술시 사용하는 판막(그럼 9.)에 대한 설명이다. 다음 증 가장 잘못된 것은?\n수술 후 항응고 치료가 필요하다\n추후 재수술이 필요하다.\n젊은 환자나 치료 순응도가 높은 환자에서 사용을 고려한다.\n승모판막 치환술시 사용된다\n다른 판막에 비해서 내구성이 좋다.",
+  "originalAnswerText": "답: 2\n해설: 사진은 기계 판막입니다.\n① blood clot 위험이 높아져 수술 후 항응고 치료가 필요합니다.\n③ 60세 이하의 젊은 환자에게 사용하도록 권장됩니다.\n④ 승모판막 치환술에 사용됩니다.\n⑤ 내구성이 우수합니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0063.webp",
+    "page": 63,
+    "rect": [
+     0,
+     513.69,
+     595.0,
+     722.4
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0063.webp",
+    "page": 63,
+    "rect": [
+     0,
+     722.4,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0064.webp",
+    "page": 64,
+    "rect": [
+     0,
+     0,
+     595.0,
+     152.64
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag-codes",
+  "manualReview": false
+ },
+ "74": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "기계판막을 이용하여 승모판막 치환술을 받은 환자의 항응고 치료에 대한 기술이다. 다음 중 가장 잘못된 것은?\n①국제정상화비율(INR 2.2)정도로 유지되는 55세 남자\n②임신과 출산을 위해 와파린(비타민 K 길항제) 용량을 감량하여 치료 중인 27세 여자\n③간경화가 동반되어 와파린 투여를 중지하였다\n④고관절의 인공관절 치환술을 받을 72세 남자 환자가 수술 1일전 저분자헤파린 중단\n⑤급성 뇌출혈로 항응고 치료를 중단함",
+  "originalAnswerText": "답: 2\n해설:\n①기계 판막 삽입 시 승모판막 치환술의 경우 한국인 기준 INR 2.0-3.0로 유지되어야 한다.\n② warfarin을 임신초기 6-12주 사이 투여할 때 태아의 기형이 발생할 위험이 증가한다.\n반면, 헤파린은 태반을 통과하지 않기 때문에 태아의 기형을 유발시키지는 않는다.\n③간경화시 정맥류 출혈 등의 위험성을 고려하여 와파린 투여를 중지할 수도 있다.\n④와파린은 수술 3일전 중지 후 헤파린으로 수술 6시간 전까지 유지해야한다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0064.webp",
+    "page": 64,
+    "rect": [
+     0,
+     152.64,
+     595.0,
+     258.98
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0064.webp",
+    "page": 64,
+    "rect": [
+     0,
+     258.98,
+     595.0,
+     733.53
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag-codes",
+  "manualReview": false
+ },
+ "75": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "기계판막을 이용하여 승모판막 치환술을 받은 환자의 항응고 치료에 대한 기술이다. 다음 중 가장 잘못된 것은?\n①국제정상화비율(INR 2.2)정도로 유지되는 55세 남자\n②임신과 출산 을 위해 저분자헤파린으로 변경하여 치료 중인 27세 여자\n③치과 시술을 위해 와파린을 감량 또는 일시 중단하여 INR 1.8정도로 줄어든 후 시술 시행\n④고관절의 인공관절 치환술을 받을 72세 남자 환자가 수술 1일전 와파린 중단.\n⑤급성 뇌출혈로 항응고 치료를 중단함",
+  "originalAnswerText": "답: 4\n해설: 치과 시술 당일에 INR 2-3이 유지되도록 와파린을 조절해야한다. INR 3이 넘으면 치료하지 않는다.\n수술 3일전 와파린을 중단한다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0064.webp",
+    "page": 64,
+    "rect": [
+     0,
+     733.53,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0065.webp",
+    "page": 65,
+    "rect": [
+     0,
+     0,
+     595.0,
+     167.16
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0065.webp",
+    "page": 65,
+    "rect": [
+     0,
+     167.16,
+     595.0,
+     268.56
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag-codes",
+  "manualReview": false
+ },
+ "76": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "그림 11의 수술에 대한 설명이다. 가장 적절한 지문을 고르시오\n(23-12)\n① 대복제정맥 (Great saphenous vein)을 이용한 경우 장기 개통율에서 가장 좋은 성적을 보인다.\n② 관상 동맥 협착 부위보다 근위부에 이식 혈관편을 문합해야 한다.\n③ 심근 경색 후 심벽 중격 결손증이 발생한 경우 이 수술의 적응이 된다.\n④ 다른 부위와 달리 좌전하행지 협착을 수술할 경우 체외순환의 보조가 반드시 필요하다\n⑤ 대동맥 판막질환이 있는 경우 수술의 금기에 해당한다",
+  "originalAnswerText": "답: 3\n해설: 위 수술은 CABG(Coronary Artery Bypass Grafting)이다.\nInt. mammary a.가 10년 개통률 90% 이상으로 가장 높습니다.\n근위부가 아니라 원위부이다.\n+) Aorta랑 obstructive lesion의 원위부로 bypass 길이가 모자라면, vein(주로 saphenous)의 일부분을 이용해 venous bypass conduit을 aorta-obstructive lesion의 distal 사이에 만들 수 있다.\n🡪 간략히 적응증을 정리해보면,\nLeft main 혈관은 중요하므로 50% 넘게 막히면 CABG\n3VD + DM 환자는 CABG가 좋다\n1-2혈관 병변이라도, 병변이 diffuse하면 CABG\nstent이미 들어갔는데 재협착되거나 혈전 생기면 CABG\nAV, MV 수술이 필요할 경우, 동시에 CABG도 같이 시행\n기계적 합병증(허혈성 MR, VSD, free-wall rupture, Ventricular aneurysms)은 심장구조 자체의 repair도 필요하다. (예. VSD 🡪 Septal patch repair + CABG / MR 🡪 valvular repair + CABG)\nCABG는 체외순환을 반드시 쓰는 수술은 아니다. 특히 LIMA -> LAD 우회술은 심폐기 없이 자주 시행되고 있다. 좌전하행지의 경우 시야도 좋고 접근도 쉬워 심장을 멈추지 않고 문합이 가능하다.\n반대이다. 대동맥판막질환 + CAD는 CABG 적응증 중 하나이다. (위 3번 선지의 5번에 해당)",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0065.webp",
+    "page": 65,
+    "rect": [
+     0,
+     268.56,
+     595.0,
+     538.76
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0065.webp",
+    "page": 65,
+    "rect": [
+     0,
+     538.76,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0066.webp",
+    "page": 66,
+    "rect": [
+     0,
+     0,
+     595.0,
+     428.1
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "77": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "그림의 수술에 대한 설명이다. 틀린 것을 고르시오.\n대동맥 판막 수술 등을 시행하면서 한 개 이상의 관상동맥의 협착이 50% 이상을 경우 수술의 적응이 된다.\n내흉동맥(Internal thoracic artery) 을 이용할 경우 장기 개통율에서 가장 좋은 성적을 보인다.\n심근 경색 후 심벽 중격 결손증이 발생한 경우 이 수술의 적응이 된다.\n다른 부위와 달리 좌전하행지 협착을 수술할 경우 체외순환의 보조가 반드시 필요하다.\n수술 후 저심박출상태가 지속되면 기계보조(ECMO, Intraaortic ballon pump)가 필요하다.",
+  "originalAnswerText": "답: 4\n③ 경색 후 심실중격결손은 급성 심근경색 환자의 약 2%에서 발생하는데 급성 좌우 단락 때문에 흔히 울혈성 심부전증과 심인성 쇼크를 동반하며, 수술을 하지 않으면 1년 내에 100%가 사망한다. 근래에 혈전용해제가 많이 사용되면서 과거보다 심실중격 결손의 합병빈도는 현저히 줄었으나 심근경색에서 심실중격결손 발생까지의 시간은 오히려 짧아지는 경향을 보인다. 수술사망률은 21～42%로 센터마다 큰 차이가 있다.\n④ 심폐바이패스 없이 시행하는 관상동맥우회로술은 수술자의 기술적인 측면이 더 요구되고 심장 후방에 위치하는 좌회선동맥의 둔각지나 우관상동맥 후하행지의 병변등에 적용하기가 어렵고 좌주관상동맥 질환의 경우 제한이 있는 단점이 있으나 최근 관상동맥 국소고정기의 발달, 혈역학적으로 불안정한 고위험군 환자에서 대동맥내 풍선 펌프의 적용과 수술 경험의 축적 등에 의해 극복되고 있다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0066.webp",
+    "page": 66,
+    "rect": [
+     0,
+     428.1,
+     595.0,
+     746.49
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0066.webp",
+    "page": 66,
+    "rect": [
+     0,
+     746.49,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0067.webp",
+    "page": 67,
+    "rect": [
+     0,
+     0,
+     595.0,
+     323.81
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "78": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "그림의 수술에 대한 설명이다. 틀린 것을 고르시오.\n① 대동맥판막 수술 등을 시행하면서 한 개 이상의 관상동맥의 협착이 50% 이상을 경우 수술의 적응이 된다.\n② 내흉동맥(Internal thoracic artery)을 이용할 경우 장기 개통율에서 가장 좋은 성적을 보인다.\n③ 심근 경색 후 심벽 중격 결손증이 발생한 경우 이 수술의 적응이 된다.\n④ 다른 부위와 달리 좌전하지 협착을 수술할 경우 체외순환의 보조가 반드시 필요하다.\n⑤ 수술 후 저심박출상태가 지속되면 기계보조(ECMO, Intraaortic ballon pump)가 필요하다.",
+  "originalAnswerText": "정답 : ④ 다른 부위와 달리 좌전하지 협착을 수술할 경우 체외순환의 보조가 반드시 필요하다.\n사진 : 관상동맥우회술(CABG; Coronary Artery Bypass Grafting)\n① O 대동맥판막·승모판막 수술이 필요한 환자에게 의미 있는 관상동맥 협착이 있으면 판막 수술과 동시에 CABG를 시행함\n② O 내흉동맥(특히 Lt. ITA)은 10년 개통률이 90% 이상으로 가장 우수합니다.\n③ O 심근경색 후 기계적 합병증: 심실중격결손, 허혈성 MR, 심실벽 파열, 심실류\n④ X CABG는 체외순환이 반드시 필요한 수술은 아닙니다. 특히 LAD는 심장 앞면에 있어서 심폐기 없이 박동하는 심장에서 문합하기 가장 쉽다고 합니다. 심장 뒤쪽에 있는 좌회선동맥 둔각지, 우관상동맥 후하행지가 off-pump CABG 하기 까다롭습니다.\n⑤ O",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0067.webp",
+    "page": 67,
+    "rect": [
+     0,
+     323.81,
+     595.0,
+     637.82
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0067.webp",
+    "page": 67,
+    "rect": [
+     0,
+     637.82,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0068.webp",
+    "page": 68,
+    "rect": [
+     0,
+     0,
+     595.0,
+     150.37
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "79": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "아래 수술의 적응증에 대한 설명이다. 틀린 것을 고르시오.\n안정형 허혈성 심장 질환 환자에서 좌 주 관상동맥이 50% 이상의 협착이 있는 경우\n좌전하행지, 좌회선지, 우관상동맥 모두에서 70% 이상의 협착이 있는 불안정 협심증 환자\n급성 심근 경색의 초기 치료\n심근 경색 후 승모판막 폐쇄 부전이 발생한 경우\n적절한 내과적 치료에도 불구하고 지속적인 협심증 증상이 있으면서 한 개이상의 관상동맥에서 70% 이상의 협착이 보일 경우",
+  "originalAnswerText": "답: 4 (19‘ 3으로 수정\nMI의 합병증(MR, VSD, wall rupture, anerysm)이 발생했을 때도 CABG의 적응증입니다. Left main artery가 막혔거나 C3VD가 아닌데 단순히 acute MI라고 해서 바로 CABG하지는 않습니다. 급성 MI에서는 재관류치료로 fibrinolysis 또는 PCI를 고려합니다.)\n해설: CABG의 적응증으로\n1. 좌측 주관상동맥 50% 이상 협착\n2. EF 50% 이하의 안정 협심증\n3. 불안정 협심증\n4. Acute MI(4시간 이내)\n5. MI후 협심증(지속적 or 3~4주내 협심증 재발)\n정답인 4번 같은 경우에는 판막을 고쳐야 합니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0068.webp",
+    "page": 68,
+    "rect": [
+     0,
+     150.37,
+     595.0,
+     429.8
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0068.webp",
+    "page": 68,
+    "rect": [
+     0,
+     429.8,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0069.webp",
+    "page": 69,
+    "rect": [
+     0,
+     0,
+     595.0,
+     108.89
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag-codes",
+  "manualReview": true
+ },
+ "80": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "NOAC(new oral anticoagulants)에 대한 설명이다. 맞는 것을 고르시오\nAmiodarone 과 병용 시 출혈 부작용이 발생될 수 있다\n출혈 부작용을 예방하기 위해 항응고 효과가 천천히 나타나야 한다.\n투여를 중단하여도 혈중에서 충분히 길게 혈중 농도를 유지하여 치료 효과를 내어야 한다.\nFactor VII 억제를 주된 기전으로 한다.\n비타민 K 길항제의 경우 간에서 대사되지만 NOAC의 경우 간과 신장에서 대사되는 것으로 알려져 있다.",
+  "originalAnswerText": "답: 5\n해설: amiodarone은 cytochrome P450의 대표적 억제자로 warfarin의 반감기를 높여서 출혈 위험이 생길 수 있어 용량을 줄여서 사용해야 합니다. NOAC은 참고로 간에서 CYP3A4에 의해 대사되어 ketoconazole이 금기입니다. 항응고 효과는 약 투여시 빠르게 나타나며 약 중단시 비교적 빠르게 없어집니다. Factor Xa억제를 주된 기전으로 하며 warfarin은 간에서 대사되고 NOAC은 간과 신장에서 대사 됩니다. 때문에 NOAC은 만성 신부전 환자에서 금기입니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0069.webp",
+    "page": 69,
+    "rect": [
+     0,
+     108.89,
+     595.0,
+     215.23
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0069.webp",
+    "page": 69,
+    "rect": [
+     0,
+     215.23,
+     595.0,
+     296.85
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "81": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "NOAC(new oral anticoagulants)에 대한 설명이다. 틀린 것을 고르시오.\n비타민 K 길항제가 대표적이다.\n항응고 효과가 나타날 때 까지 걸리는 시간이 짧을수록 좋다.\n반감기가 짧을수록 좋다.\n중단 후 짧은 시간 안에 항응고 효과가 없어져야 한다.\n식품이 대사나 작용에 미치는 영향이 적을수록 좋다.",
+  "originalAnswerText": "답: 1\n해설: 비타민 K 길항제는 warfarin입니다. 나머지는 맞는 말입니다. NOAC은 직접 간접 Xa인자 억제제(rivaroxaban, apixaban, edoxaban)입니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0069.webp",
+    "page": 69,
+    "rect": [
+     0,
+     296.85,
+     595.0,
+     403.18
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0069.webp",
+    "page": 69,
+    "rect": [
+     0,
+     403.18,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0070.webp",
+    "page": 70,
+    "rect": [
+     0,
+     0,
+     595.0,
+     114.16
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "82": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "13. 68세 된 남자환자가 내원 2시간 전부터 갑자기 시작된 등쪽으로 방사되는 전흉부 통증을 주소로 응급실로 내원하였다. 평소 고혈압을 앓고 있었으며 간헐적으로 항고혈압제를 투여하고 있었다. 내원 후 실시한 이학적 검사에서 청진상 양측 폐음은 비교적 정상이었고 심잡음은 들리지 않았다. 내원 당시 혈압은 160/100mmhg 맥박수 99/분 호흡수 28/분이었으며 CT사진은 다음 그림과 같다. 다음 처치 중 적절하지 못한 것은?\n① 대부분 무증상이다.\n② Marfan 증후군, 임신, Ehlers-Danlos syndrome 등과도 연관이 있다.\n③ 대동맥 판막 기능에 대한 평가가 필요하다.\n④ 사지의 혈압이 차이가 날 수 있다.\n⑤ 응급 수술이 필요하다.",
+  "originalAnswerText": "답 : 1 or 3 or 5번 (type B) / 1번 (type A)\n해설\n*위 문제+사진이 지난 4년간 동일하게 출제되어왔고, 19학번 해설에서 Stanford A에 해당할 것 같다는 의견이 있었습니다. 다만, 위 사진을 찾아본 결과 ‘Radiology Assistant’ 사이트에서 동일한 사진이 Type B dissection으로 설명되어있어 Stanford B aortic dissection이 맞는 것 같습니다. (관련 사진은 아래 첨부하겠습니다)\n: 대동맥박리는 type 상관없이 갑작스러운 극심한 통증이 특징적입니다. (X)\n: Marfan's syndrome, LoeysDietz syndrome의 사망률을 증가시킬 수 있고, Ehlers'Danlos syndrome에도 영향을 미칠 수 있습니다.  (O)\n+) Inflammatory aortitis(Takayasu's arthritis, giant cell arteritis), bicuspid valve, coarctation of the aorta, history of aortic trauma가 있는 환자에서 발생률 증가 (임신 3분기 임산부도)\n대동맥판막 기능의 경우 Stanford Type A에서 매우 중요합니다. (X)\n대동맥박리의 특징적인 P/E 소견입니다. 박리된 내막이 주요 분지 혈관의 입구를 막아 발생하며 박리가 진행된 정도에 따라 달라질 수 있는데, Stanford type B에서도 박리가 쭉 내려가며 다리 혈압 차이가 발생할 수 있습니다. (O)\nStanford type B의 치료는 혈압조절을 포함한 내과적 치료입니다. 합병증이 동반될 경우, 응급수술을 시행하게 되는데, 위 환자는;\n🡪 파열 소견(혈흉, 심낭삼출액) : “양측 폐음 정상”\n🡪 중요익관/하지혈류 장애 : “혈압 160/100mmHg)” 소변량 감소나 하지 언급X\n🡪 지속되는 흉통 : “내원 2시간” 아직 약물치료도 시도 전\n🡪 혈역학적 불안정 : Vital sign – shock 상태 아니고 맥박도 99회/분\n모두 해당하지 않아 응급수술 적응증에 해당하지 않습니다. (X)\n그러면 틀린 선지가 1,3,5 세 개가 됩니다.\n위 사진을 Stanford type A로 해석을 하면, 답이 1번 딱 하나만 남아서.. 두 가지 경우 모두 생각해주시면 될 것 같습니다.\n아래는 ‘Radiology Assistant’ 사이트 사진입니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0070.webp",
+    "page": 70,
+    "rect": [
+     0,
+     114.16,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0071.webp",
+    "page": 71,
+    "rect": [
+     0,
+     83.73,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0072.webp",
+    "page": 72,
+    "rect": [
+     0,
+     0,
+     595.0,
+     128.43
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "83": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "68세 된 남자환자가 내원 2시간 전부터 갑자기 시작된 등쪽으로 방사되는 전흉부 통증을 주소로 응급실로 내원하였다. 평소 고혈압을 앓고 있었으며 간헐적으로 항고혈압제를 투여하고 있었다. 내원 후 실시한 이학적 검사에서 청진상 양측 폐음은 비교적 정상이었고 심잡음은 들리지 않았다. 내원 당시 혈압은 160/100mmhg 맥박수 99/분 호흡수 28/분이었으며 CT사진은 다음 그림과 같다. 다음 처치 중 적절하지 못한 것은?\n사지의 혈압이 차이가 날 수 있다.\n대동맥 판막 기능에 대한 평가가 필요하다.\nMarfan 증후군, 임신, Ehlers-Danlos syndrome과도 연관이 있다.\n응급 수술이 필요하다.\n중심 정맥관이나 도뇨관 같은 술기는 혈압을 상승시킬 수 있어 금기다.",
+  "originalAnswerText": "답: 2   5로 수정(19’ 첫번째 사진에서 aortic arch를 침범한 소견이 보여 debakey type 1에 해당하는 것 같습니다. 이 경우 상행 대동맥을 침범했다고 보아서 ②대동맥 판막 기능에 대한 평가가 필요합니다. ⑤중심정맥관이나 도뇨관이 혈압을 상승시킨다는 근거는 찾지 못하였으나, 대동맥 박리와 같은 대수술의 경우 소변량의 정확한 측정을 위해 도뇨관 삽입이 필요할 것 같습니다... 이견 있으시면 연락 주시면 감사하겠습니다. 아래는 기존부터 내려온 풀이입니다.)\n60대 고혈압환자, 좌측 등쪽 통증이 있으면서 CT에서 Intimal flap이 관찰되고 있으므로 Aortic dissection으로 진단할 수 있다. Aortic arch level 아래에서 계속 관찰되고 있으므로 type은 DeBakey Type III, Stanford type B에 해당한다.\n① 선지가 곧 해설\n② 하행 대동맥박리보다 상행 대동맥박리에서 합병증으로 급성 대동맥 판막 폐쇄부전이 발생할 수 있으므로 후자의 경우 판막 평가를 시행한다.\n③ 위험인자 : 고혈압, 낭성 종증 괴사(Marfan’s syn., Ehlers-Danlos syn.), Marfan’s syn.자체, 대동맥륜 확장, 이첨 대동맥판막, 대동맥 축착, 임신 - 22 –\n④ 급성 상행 대동맥 박리일 경우 반드시 응급 수술을 시행해야 하고\n하행 대동맥박리의 경우에는 내과적 치료를 초기에 시행하나 파열이 되거나 임박함을 알리는 소견 (혈흉, 심낭삼출액)이 있을 때, 중요기관이나 하지의 혈류장애가 초래될 때, 흉통이 지속되는 등 내과적 치료에도 박리가 진행될 때 외과적 치료(응급수술)를 시행한다.\n⑤ 선지가 곧 해설",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0070.webp",
+    "page": 70,
+    "rect": [
+     0,
+     114.16,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0071.webp",
+    "page": 71,
+    "rect": [
+     0,
+     83.73,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0072.webp",
+    "page": 72,
+    "rect": [
+     0,
+     0,
+     595.0,
+     128.43
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "question",
+  "manualReview": true
+ },
+ "84": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "68세 된 남자환자가 내원 2시간 전부터 갑자기 시작된 등쪽으로 방사되는 전흉부 통증을 주소로 응급실에 내원하였다. 평소 고혈압을 앓고 있었으며 간헐적으로 항고혈압제를 투여하고 있었다. 내원 후 실시한 이학적 검사에서 청진상 양측 폐음은 비교적 정상이었고 심잡음은 들리지 않았다. 내원 당시 혈압은 160/100mmHg, 맥박수 99/분, 호흡수 28/분이었으며 CT 사진은 다음 그림과 같다. 다음 처치 중 적절하지 못한 것은?\n① 사지의 혈압이 차이가 날 수 있다.\n② 대동맥 판막 기능에 대한 평가가 필요하다.\n③ 증상 조절 안되고 고혈압 조절 안되면 수술을 고려한다.\n④ Marfan 증후군, 임신, Ehlers-Danlos syndrome과도 연관이 있다.\n⑤ 중심 정맥관이나 도뇨과 같은 술기는 협압을 상승시킬 수 있어 금기이다.",
+  "originalAnswerText": "정답 : ⑤ 중심 정맥관이나 도뇨과 같은 술기는 협압을 상승시킬 수 있어 금기이다.\n조영 CT에서 상행대동맥(녹색 화살표)부터 하행 흉부·복부대동맥(노란 화살표)까지 내막편(intimal flap)이 진강/위강을 가르고 있음 -> 급성 대동맥 박리 Stanford A형, 고혈압 + 등으로 방사되는 갑작스러운 흉통이 전형적\n① (X) 무명동맥·좌쇄골하동맥 등 분지혈관 침범 → 양팔 혈압차(>20 mmHg), 맥박 결손이 나타날 수 있음.\n② (X) A형은 대동맥근부 침범으로 대동맥판 역류(AR)가 흔함 → 심초음파로 AR·심낭삼출(눌림증) 평가가 필수이며, 판막 보존 여부(Bentall 등) 등 수술 범위 결정에도 필요.\n③ (X) B형 박리에서 통증 지속·조절 안 되는 고혈압·확장/파열·장기 관류장애가 있으면 'complicated'로 보고 수술/TEVAR. 단, 본 증례처럼 A형이면 진단 즉시 응급수술이 원칙.\n④ (X) Marfan, Ehlers-Danlos, Loeys-Dietz, 이엽성 대동맥판, 임신(3기·산욕기) 등이 위험인자.\n⑤ (O) 선배 해설 - 중심정맥관이나 도뇨관이 혈압을 상승시킨다는 근거는 찾지 못하였으나, 대동맥 박리와 같은 대수술의 경우 소변량의 정확한 측정을 위해 도뇨관 삽입이 필요할 것 같습니다",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0073.webp",
+    "page": 73,
+    "rect": [
+     0,
+     272.75,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0074.webp",
+    "page": 74,
+    "rect": [
+     0,
+     0,
+     595.0,
+     124.48
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0073.webp",
+    "page": 73,
+    "rect": [
+     0,
+     272.75,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0074.webp",
+    "page": 74,
+    "rect": [
+     0,
+     0,
+     595.0,
+     124.48
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceCombined": true,
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "85": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "68세된 남자 환자가 내원 2시간 전부터 갑자기 시작된 등쪽으로 방사되는 전흉부 통증을 주소로 응급실로 내원 하였다. 평소 고혈압을 앓고 있었으며 간헐적으로 항고혈압제를 투여하고 있었다. 내원 후 실시한 이학적 검사에서 청진상 양측 폐음은 비교적 정상이였고 심잡음은 들리지 않았다. 내원 당시 혈압은 160/100mmHg, 맥박수는 99회/min 호흡수는 28회/min이었으며 단순 흉부 사진은 그림11와 같다. 의심되는 질환에 대한 설명과 처치 중 적절하지 못한 것은?\n대동맥 내막 열상을 통해 가성 내강이 발생하면서 발생한다.\n흉통을 조절하고 혈압을 안정시켜 박리의 진행을 막는 것을 우선적으로 고려하였다.\n하행 대동맥만 침범한 경우 내과적 치료를 우선적으로 고려한다.\n응급 진단방법으로 흉부 전산화 단층과 심장 초음파가 가장 유용하다.\n이첨 대동맥판막 환자의 경우 대동맥 박리 가능성이 낮은 것으로 알려져 있다.",
+  "originalAnswerText": "답: 5\n해설: 고혈압환자가 갑자기 시작된 매우 심하고 가슴의 앞쪽이나 뒤쪽에서 발생된 통증이고 CXR에서 Aortic dissection의심 되는 상황입니다. 1~4는 모두 맞는 말이고 5번 같은 경우는 더 높습니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0074.webp",
+    "page": 74,
+    "rect": [
+     0,
+     124.48,
+     595.0,
+     312.8
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0074.webp",
+    "page": 74,
+    "rect": [
+     0,
+     312.8,
+     595.0,
+     393.7
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag-codes",
+  "manualReview": false
+ },
+ "86": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "68세된 남자 환자가 내원 2시간 전부터 갑자기 시작된 등쪽으로 방사되는 전흉부 통증을 주소로 응급실로 내원 하였다. 평소 고혈압을 앓고 있었으며 간헐적으로 항고혈압제를 투여하고 있었다. 내원 후 실시한 이학적 검사에서 청진상 양측 폐음은 비교적 정상이었고 심잡음은 들리지 않았다. 내원 당시 혈압은 160/100mmHg. 맥박수는 99/min, 호흡수는 28회/min이었으며 단순 흉부 사진은 그림8과 같다. 다음 처치중 적절하지 못한 것은?\n감별 진단을 위해 심전도와 심근 효소 검사를 시행하였다.\n흉통을 조절하고 환자를 안정시키기 위해 morphine을 사용하였다.\n혈압을 낮추기 위해서 베타 차단제를 사용하였다.\n응급 진단방법으로 흉부 전산화 단층이 가장 유용하다.\n베타 차단제를 사용하기 전에 소변량이 감소하거나 저혈압이 발생할 경우 경과 관찰이 가능하다.",
+  "originalAnswerText": "답: 5\n해설: 즉시 약물치료로 B blocker와 nitroprusside사용 해야 합니다. 그 외 추가로 CCB, ACEi, 같은거 사용해 볼수 있으며 diazoxide, hydralazine같은 direct vasodilator는 tear가 더 진행될 수 있어서 금기입니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0074.webp",
+    "page": 74,
+    "rect": [
+     0,
+     393.7,
+     595.0,
+     559.85
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0074.webp",
+    "page": 74,
+    "rect": [
+     0,
+     559.85,
+     595.0,
+     675.39
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag-codes",
+  "manualReview": false
+ },
+ "87": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "68세된 남자 환자가 내원 2시간 전부터 갑자기 시작된 등쪽으로 방사되는 전흉부 통증을 주소로 응급실로 내원 하였다. 평소 고혈압을 앓고 있었으며 간헐적으로 항고혈압제를 투여하고 있었다. 내원 후 실시한 이학적 검사에서 청진상 양측 폐음은 비교적 정상이었고 심잡음은 들리지 않았다. 내원 당시 혈압은 160/100mmHg. 맥박수는 99/min, 호흡수는 28회/min이었으며 단순 흉부 사진은 그림8과 같다. 다음 처치중 적절하지 못한 것은?\n감별 진단을 위해 심전도와 심근 효소 검사를 시행하였다.\n수술적 치료가 필요할 수 있다고 설명하였다\n혈압을 낮추기 위해서 베타 차단제를 사용하였다.\n응급 진단방법으로 흉부 전산화 단층이 가장 유용하다.\n혈류 개선을 위해 혈전용해제를 투여하였다.",
+  "originalAnswerText": "답: 5\n해설: 대동맥 박리입니다.\n응급 진단방법으로 흉부 전산화 단층이 가장 유용하고\n초기 내과적 응급 치료로 흉통을 조절하고 혈압을 안정시킵니다. 혈압 조절을 위해 sodium nitroprusside, trimethaphan, β-blocker, Labetalol 을 사용하고 흉통 조절을 위해 morphine 을 사용할 수 있습니다.\n수술적 치료는 type A (상행대동맥에 박리가 일어난 경우), 하행 대동맥박리에서 파열이 되거나 임박함을 알리는 소견 (혈흉, 심낭삼출액)이 있을 때, 중요기관이나 하지의 혈류장애가 초래될 때, 흉통이 지속되는 등 내과적 치료에도 박리가 진행될 때 합니다.\n혈전 용해제를 투여한다는 치료는 찾지 못하였습니다. 근데 치료 기전상 혈전이 생겨서 true lumen과 false lumen을 막아주어야 합병증도 줄기 때문에 당연히 쓰면 안될 것 같습니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0074.webp",
+    "page": 74,
+    "rect": [
+     0,
+     675.39,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0075.webp",
+    "page": 75,
+    "rect": [
+     0,
+     0,
+     595.0,
+     156.74
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0075.webp",
+    "page": 75,
+    "rect": [
+     0,
+     156.74,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0076.webp",
+    "page": 76,
+    "rect": [
+     0,
+     0,
+     595.0,
+     131.91
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag-codes",
+  "manualReview": false
+ },
+ "88": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "32주 1.7kg으로 태어난 환아가 지속적인 수축기 심잡음과 악화되는 폐부종을 주소로 수술을 시행하였다. 수술 소견은 그림 12-A였고 수술은 그림 12-B를 시행하였다. 상기 질환에 대한 설명으로 가장 적절한 것을 고르시오.\nA                             B\n가. 동맥관 개존증\n나. 자궁내에서는 우->좌 션트를 보인다. (2015-19에선 좌우 션트)\n다. 지속적으로 션트가 남아 있을 경우 심내막염, 심부전 등의 합병증이 올 수 있다.\n라. indomethacin을 투여하여 션트 폐쇄를 유도할 수 있다.(2015-19에선 프로스타글란딘)",
+  "originalAnswerText": "답: 가, 나, 다, 라\n해설:\n나.다. 태아기에는 우좌shunt. 출생 후 좌우 shunt\n동맥관 개존은 심내막염, 심부전의 발생 위험을 증가시킴\n라. indomethacin은 shunt 폐쇄 유도. Prostaglandin은 PDA 유지",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0076.webp",
+    "page": 76,
+    "rect": [
+     0,
+     0,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0076.webp",
+    "page": 76,
+    "rect": [
+     0,
+     0,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourcePageFallback": true,
+  "manualReview": true
+ },
+ "89": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "11. 85세 남자가 좌측 서혜부의 통증을 주소로 내원하여 시행한 CT 및 angiography상 그림과 같았다. 진단 및 치료에 대해서 가장 적절한 지문을 고르시오.\n총장골정맥(common iliac vein)에서 가장 흔하게 발생한다.\n대부분 무증상이다.\n조영제를 사용하지 않아, 신기능에 영향을 주지 않는 도플러 초음파가 진단에 가장 유용하다.\n70세 이상의 경우, 병변이 한쪽에 있는 경우보다 양쪽에 있는 경우가 흔하다.\n중심 정맥관이나 도뇨관 같은 술기는 혈압을 상승시킬 수 있어 금기다.",
+  "originalAnswerText": "답 : 2번\n해설 : Left common iliac artery 에 aneurysm이 발생한 케이스입니다.\nVein과는 무관하며, Iliac artery aneurysm 중 가장 흔한 발생부위는 common iliac artery이다.\n그 다음이 internal iliac, external iliac artery이다.\n(AAA의 가장 흔한 발생부위는 infrarenal이다)\n대부분 무증상이다. 따라서 routine examination에서 만져지는 mass로 주로 발견되며, 다른 이유로 시행한 abdominal imaging에서 우연히 발견되기도 한다.\nUltrasound가 조영제를 사용하지 않아 신기능에 영향을 주지 않기 때문에 부작용이 적어 rupture 여부 확인을 위한 screening에는 좋지만, aortic wall을 전체적으로 볼 수 없고, aneurysm rupture의 진단에 있어 50%는 실패하므로, CT angiography가 가장 정확하다.\n대부분 unilateral 하다.\n동맥류에서 혈압관리가 중요한 건 맞지만, CVC, 도뇨관 술기가 금기가 되진 않는다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0077.webp",
+    "page": 77,
+    "rect": [
+     0,
+     132.15,
+     595.0,
+     504.17
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0077.webp",
+    "page": 77,
+    "rect": [
+     0,
+     504.17,
+     595.0,
+     669.52
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "90": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "78세 남자가 우측 서혜부의 통증을 주소로 내원하여 시행한 CT상 그림 10과 같았다. 진단 및 치료에 대해서 가장 적절한 지문을 고르시오.\n① 총장골동맥 (Common iliac artery)에서 가장 흔하게 발생한다.\n② 60세 이하의 젊은 나이에서 호발한다\n③ 크기와 상관없이 수술적 적응이 된다\n④ 대부분 요통, 복통 등과 같은 증상을 호소한다.\n⑤ 도플러 초음파가 진단에 가장 유용하다",
+  "originalAnswerText": "답: 5->3 (2022.11.07 수정)\n해설: Abdominal aortic aneurysm입니다.\n① Infrarenal이 가장 흔합니다.\n② 여자보다 남자에서 흔하고 나이가 들수록 발생률이 증가합니다. 크기 4cm 이상의 복부대동맥류는 50세 이상의 남자 1~2%에서 관찰됩니다.\n③ 증상이 있는 경우, 혹은 증상이 없다면 5.5cm 이상인 경우에 수술 적응증이 됩니다. 문제에서 증상이 있다고 했으므로 수술 적응증이 됩니다.\n④일반적으로 무증상입니다.\n⑤도플러가 아니라 CT입니다. 초음파는 screening으로 선호되지만 가장 정확한 건 CT입니다.\n출처: Sabiston, 20e",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0077.webp",
+    "page": 77,
+    "rect": [
+     0,
+     669.52,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0078.webp",
+    "page": 78,
+    "rect": [
+     0,
+     0,
+     595.0,
+     351.93
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0078.webp",
+    "page": 78,
+    "rect": [
+     0,
+     351.93,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0079.webp",
+    "page": 79,
+    "rect": [
+     0,
+     0,
+     595.0,
+     372.74
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "91": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "62세 남자 환자가 복부의 만져지는 박동성 종괴를 주소로 내원하였다. 틀린 것을 고르시오.\n흡연은 조금 더 빨리 크기를 증가시키며 파열의 위험성을 높인다.\n병변의 위치에 따라 때로는 체외 순환이 필요할 수 있다.\n파열이 의심될 경우 응급 수술이 필요하다.\n대동맥 질환과 관련되어 발생할 수 있다.\n고령, 여성에서 좀 더 호발한다.",
+  "originalAnswerText": "해설: 복부의 박동성 종괴와 CT 소견으로 Aortic aneurysm 으로 진단할 수 있습니다.\n위험요인으로 고령, 남자, 고혈압, 가족력, 흡연력, 죽상경화증 위험요인등이 있습니다.\nAAA에서 VA-ECMO를 사용해볼 수 있다고 합니다.\n정답 ⑤. 고령, 남성에서 좀 더 호발",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0079.webp",
+    "page": 79,
+    "rect": [
+     0,
+     372.74,
+     595.0,
+     711.13
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0079.webp",
+    "page": 79,
+    "rect": [
+     0,
+     711.13,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0080.webp",
+    "page": 80,
+    "rect": [
+     0,
+     0,
+     595.0,
+     123.17
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": true
+ },
+ "92": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "72세 남자가 좌측 하지의 통증, 저림, 파행성 보행 및 창백을 주소로 내원하였다. 그림을 보고 질환과 처치에 대한 설명이다. 틀린 것을 고르시오.\nAnkle-brachial index(ABI)가 0.9이상 1.3 이하일 경우 강력하게 의심할 수 있다.\n다른 장기의 동맥 경화가 동반된 경우가 많다.\n궤양이 발생하기도 한다.\n종아리 부위의 파행이 가장 흔한 것으로 알려져 있다.\n둔부와 고관절 부위의 통증이 있을 경우 대동맥과 장골 동맥의 질환을 의심할 수 있다.",
+  "originalAnswerText": "답: ①\nArteriosclerosis obliterans, ASO입니다. 동맥경화증의 한 형태로 동맥벽 내강에 중상경화반이 형성되어 동맥 경화가 발생한 상태입니다.\nABI≤0.9인경우 의심",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0080.webp",
+    "page": 80,
+    "rect": [
+     0,
+     123.17,
+     595.0,
+     570.64
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0080.webp",
+    "page": 80,
+    "rect": [
+     0,
+     570.64,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "93": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "18. 좌측 하지의 심한 부종과 통증을 주소로 56세 여자 환자가 내원하였다. 환자의 하지 사진과 CT 사진을 보고 가장 적절한 설명 또는 처치를 고르시오\n① 동맥 혈전이 동반된 상태이다\n② 구획 증후군 등으로 하지 절단 가능성이 있어 적극적인 치료가 필요하다고 판단하였다.\n③ 경구 비타민 K 길항제를 투여하였다\n④ 괴사성 근막염을 의심하였다.\n⑤ 출혈 가능성이 높아 하대정맥 필터를 삽입하기로 결정하였다\n그림 : CT에서 filling defect 소견 + 일측성 하지 부종 및 통증 -> DVT 의심",
+  "originalAnswerText": "정답 : ② 구획 증후군 등으로 하지 절단 가능성이 있어 적극적인 치료가 필요하다고 판단하였다.\n① DVT로 정맥 혈전입니다.\n② 환자의 다리가 보라색 빛이 (pale skin tone) 되어서 구획 증후군을 의심할 수 있습니다. acute compartment syndrome의 치료는 즉각적인 surgical procedure (fasciotomy) 로, 적극적인 치료를 고려해야 합니다.\n③ warfarin(=비타민 K 길항체)은 효과가 수일 걸리므로, 즉각적인 치료로 heparin을 먼저 쓴 뒤 wafarin을 쓰는 bridging 과정을 거쳐야 합니다.\n④ 괴사성 근막염은 세균 감염에 의한 응급 질환으로, 피부 발적, 열감, 수포 등이 나타나고CT에서도 공기가 확인됩니다.\n⑤ IVC filter는 폐색전증을 예방하는 장치입니다.\n구획 증후군 compartment syndrome\n구획은 몇 개의 근육이 하나의 덩어리를 이룬 걸 말하는데, 혈관이 몇 개의 근육들 사이사이에 구획을 blood supply 하려고 주행합니다. 근데 구획의 내압이 높아져서 혈관이 압박되면 blood supply가 차단되어서 근육이 괴사됩니다. 즉 구획 내압이 높아져서 안에 주행하던 혈관이 압박되서 근육이 괴사하는걸 구획 증후군이라고 합니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0081.webp",
+    "page": 81,
+    "rect": [
+     0,
+     338.57,
+     595.0,
+     651.19
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0081.webp",
+    "page": 81,
+    "rect": [
+     0,
+     651.19,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0082.webp",
+    "page": 82,
+    "rect": [
+     0,
+     0,
+     595.0,
+     175.19
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "94": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "좌측 하지의 심한 부종과 통증을 주소로 56세 여자 환자가 내원하였다. 환자의 하지사진과 CT 사진을 보고 적절치 못한 기술을 고르시오.\n악성 종양이나 외상 등으로 급격히 악화된 것으로 판단하였다.\n동맥혈전이 동반된 상태이다.\n구획 증후군 등으로 하지 절단 가능성이 있어 적극적인 치료가 필요하다고 판단하였다.\n중재적 또는 수술적 혈전 제거를 고려하였다.\n항응고 치료를 즉시 시행하였다.",
+  "originalAnswerText": "답: 2\n해설: 일측성 하지의 심한 부종과 통증 과 CT 소견을 종합하였을 때 DVT 가 가장 의심이 된다\nRisk factor 로는 surgery, neoplasms, trauma, immobilization 등이 있다 (①)\n치료는 anticoagulation (heparin, warfarin, NOAC)을 시행하며 (⑤)\n혈역학적으로 불안정한 폐색전증, massive iliofemoral thrombosis에서는 혈전용해술을 고려하고, 혈전용해요법이 금기인 경우 surgical venous thrombectomy, surgical embolectomy을 시행할 수 있다. (④)",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0082.webp",
+    "page": 82,
+    "rect": [
+     0,
+     175.19,
+     595.0,
+     482.54
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0082.webp",
+    "page": 82,
+    "rect": [
+     0,
+     482.54,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "95": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "82세 남자가 3일전부터 발생한 좌측 하지의 통증, 저림, 파행성 보행 및 창백을 주소로 내원하였다. 가장 먼저 의심해야 할 질환과 처치에 대한 설명이다. 틀린 것을 고르시오.\n급성 동맥 폐쇄로 혈전제거술이 필요할 수 있다.\n재순환 손상이 올 수 있다.\n정상 하지 혈관에는 발생하지 않는다.\n심장 판막질환이나 부정맥등이 원인 질환 일 수 있다.\n동맥 경화성 질환과 연관이 있다.",
+  "originalAnswerText": "답: 3\n해설:\n급성 동맥 폐쇄\n원인\n색전증 - 1.atherosclerotic, rheumatic heart dz 2.심근경색, 만성심부전, 심방세동\nm/c site: common femoral a.\n혈전증\n외상\n증상: 6P sign (pain, pallor, paresthesia, paralysis, pulselessness, poikilothermia)\n치료 – 내과적 치료: anticoagulants, fibrinolytics, vasodilators\n수술적 치료: 색전제거술 or 혈전제거술, 동맥내막절제술, 혈관우회술\n합병증 - 재관류 증후군: 허혈-재관류 손상에 의한 근육세포 파괴로 생긴 독성물질에 의해 나타나는 변화",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0083.webp",
+    "page": 83,
+    "rect": [
+     0,
+     385.19,
+     595.0,
+     495.89
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0083.webp",
+    "page": 83,
+    "rect": [
+     0,
+     495.89,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0084.webp",
+    "page": 84,
+    "rect": [
+     0,
+     0,
+     595.0,
+     114.59
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "96": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "1. 다음 중 흉부외상에 대한 설명 중 옳은 것을 고르시오.\n① 우리나라에서는 총기 사고의 증가로 여전히 심각한 문제이다.\n② 다발성 외상 환자의 약 10%에서 발생한다.\n③ 심장 및 대혈관의 둔상성 파열, 대혈관의 관통상은 현장사망의 원인이다.\n④ 흉부 외상의 70%가 관통상에 해당한다.\n⑤ 둔상은 칼이나 총기에 의해 발생한다.",
+  "originalAnswerText": "정답 : ③ 심장 및 대혈관의 둔상성 파열, 대혈관의 관통상은 현장사망의 원인이다.\n① 우리나라는 총기 사고로 인한 흉부외상은 매우 드물고 교통사고, 낙상, 추락과 같은 둔상이 흉부 외상의 대부분을 차지합니다. ATLS(Advanced Trauma Life Support)®, 10th ed. “In most countries without widespread firearm use, blunt trauma is the predominant mechanism of thoracic injury.”\n② 다발성 외상 환자의 약 25-50%에서 발생합니다. 외상 사망의 주요 원인 중 하나로 10%는 적습니다. ATLS®, 10th ed. “Thoracic injuries occur in approximately 25–50% of patients with multiple trauma.”\n③ 심장이나 대동맥과 같은 주요 기관 및 혈관이 파열되면 매우 짧은 시간 안에 대량 출혈로 이어집니다. 병원 도착 전 사망의 가장 흔한 원인입니다. ATLS®, 10th ed. “Blunt cardiac rupture and traumatic aortic injury are leading causes of immediate death at the scene.”\n④ 흉부 외상의 약 70-80%는 교통사고나 추락에 의한 둔상이며, 칼이나 총상 같은 관통상은 소수입니다. Sabiston Textbook of Surgery “Approximately 70–80% of thoracic trauma is caused by blunt mechanisms.”\n⑤ 칼이나 총기에 의해 발생하는 외상은 피부 관통상(penetrating trauma)입니다.\n외상은 크게 둔상, 관통상으로 나뉨\n둔상(blunt trauma) : 외력이 피부를 관통하지 않은 손상 (교통사고, 낙상, 추락), 흉부외상의 주된 원인 (70-80%)\n관통상(penetrating trauma) : 외력이 피부와 조직을 직접 관통한 손상 (칼, 총상)",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0084.webp",
+    "page": 84,
+    "rect": [
+     0,
+     114.59,
+     595.0,
+     264.79
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0084.webp",
+    "page": 84,
+    "rect": [
+     0,
+     264.79,
+     595.0,
+     606.77
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "97": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "2. 외상성 횡격막 손상에 대한 설명 중 옳은 것을 고르시오.\n① 외상성 횡격막 손상의 진단은 어렵지 않다.\n② 진단이 지연되더라도 심각한 후유증은 초래하지 않는다.\n③ 발생률은 매우 높다.\n④ 왼쪽에서 더 많이 발생한다.\n⑤ 둔상에 의한 외상성 횡격막 파열은 거의 단독으로 발생한다.",
+  "originalAnswerText": "정답 : ④ 왼쪽에서 더 많이 발생한다.\n① 급성기에는 증상이 지연되어 나타나기도 하고 다른 중증 외상에 가려져 초기 진단이 지연되는 경우가 많습니다.\n② 복강 장기가 흉강으로 탈장하여 장폐색, 교액, 괴사, 호흡부전 등 심각한 합병증을 유발할 수 있습니다.\n③ 둔상 환자의 약 1~5%에서 발생하는 드문 손상입니다.\n④ 오른쪽 횡격막은 간이 완충 역할을 해주어 보호 장기가 없는 왼쪽 횡격막의 손상이 3배 가량 더 흔합니다.\n⑤ 횡격막이 파열될 정도의 강한 외력은 다른 장기(비장, 간, 대혈관 등)의 손상을 동반하는 경우가 대부분입니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0084.webp",
+    "page": 84,
+    "rect": [
+     0,
+     606.77,
+     595.0,
+     750.02
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0084.webp",
+    "page": 84,
+    "rect": [
+     0,
+     750.02,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0085.webp",
+    "page": 85,
+    "rect": [
+     0,
+     0,
+     595.0,
+     181.24
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "98": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "3. Damage control surgery에 대한 설명 중 옳은 것을 고르시오.\n① 해부학적으로 완벽한 수술이라기보다는 약식 procedure를 의미하며 긴 수술은 환자를 악화시킬 수 있으므로 적절한 전체 수술 시간은 60~90분 이내로 하는 것이 좋다.\n② 재수술은 환자를 악화시킬 수 있으므로 시간이 걸리더라도 처음부터 완벽한 수술을 해야 한다.\n③ 주로 이중기관 삽관술(double lumen endotracheal intubation)하에 측와위(lateral decubitus)에서 시행한다.\n④ Clamshell approach는 양쪽 흉강을 모두 노출시키는데 적합하지 않다.\n⑤ 심낭절제술(Pericardiotomy)는 횡격막 신경 (phrenic nerve)과 수직방향으로 시행한다.",
+  "originalAnswerText": "정답 : ① 해부학적으로 완벽한 수술이라기보다는 약식 procedure를 의미하며 긴 수술은 환자를 악화시킬 수 있으므로 적절한 전체 수술 시간은 60~90분 이내로 하는 것이 좋다.\n① 손상 통제 수술(Damage Control Surgery)은 lethal triad(응고장애, 저체온증, 산증)으로 인해 생명이 위중한 중증 외상 환자에게 시행하며, 완전한 교정이 아닌 출혈 및 오염 조절 등 생명 유지에 필수적인 조치만 60~90분 내로 신속하게 시행하여 환자의 상태를 먼저 안정시키는 수술입니다.\n② 불안정한 환자에게 완벽하고 긴 수술을 시도하는 것이 오히려 사망률을 높입니다.\n③ 응급 상황에서 신속한 접근을 위해 바로 누운 자세(supine position)에서 시행하는 경우가 많습니다. 측와위는 계획된 흉부 수술에서 이중기관 삽관시 선택적 폐환기를 위해 사용합니다.\n④ 양측 흉강과 심장을 동시에 접근해야 할 때 사용하는 방식으로 대량 흉부 외상에서 주로 사용합니다.\n⑤ 횡격막 신경의 손상을 피하기 위해 신경의 주행 방향과 평행하게 절개해야 합니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0085.webp",
+    "page": 85,
+    "rect": [
+     0,
+     181.24,
+     595.0,
+     341.26
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0085.webp",
+    "page": 85,
+    "rect": [
+     0,
+     341.26,
+     595.0,
+     516.46
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "99": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "다음은 18세 여성에서 시행된 어떤 질환의 수술 장면이다. 이에 대한 설명 중 옳은 것은?\n① 대개 증상은 비대칭적으로 나타나며, 수면 및 안정 시에도 증상이 심하다.\n② 일반적으로 1차적인 원인이 있으므로 이에 대한 치료가 우선적으로 필요하다.\n③ 절개하는 것은 phrenic nerve이다.\n④ 비수술적 치료인 보튤리늄 독소는 영구적인 효과를 보인다.\n⑤ 수술은 비수술적 치료가 실패했을 때 고려한다.",
+  "originalAnswerText": "정답 : ⑤ 수술은 비수술적 치료가 실패했을 때 고려한다.\n원발성 국소다한증 → 흉강경하 교감신경절단술\n① X 양측 대칭, 수면 중에는 발한 없음 (비대칭이면 속발성 의심)\n② X 원발성은 idiopathic, 원인 치료가 우선인 것은 속발성\n③ X 절제하는 것은 sympathetic chain (기출에서는 long thoracic nerve로 출제)\n④ X 효과는 4~7개월 정도로 일시적, 반복 치료 필요\n⑤ O 국소 알루미늄염, iontophoresis, 항콜린제, 보툴리눔 독소 등에 실패 시 수술",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0085.webp",
+    "page": 85,
+    "rect": [
+     0,
+     0,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0085.webp",
+    "page": 85,
+    "rect": [
+     0,
+     0,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourcePageFallback": true,
+  "manualReview": false
+ },
+ "100": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "그림 1은 18세 여성에서 시행된 어떤 질환의 수술 장면이다. 이에 대한 설명 중 옳은 것은?\n① 대개 증상은 비대칭으로 나타나며, 수면 및 안정 시에도 증상이 심하다.\n② 그림에서 절제된 구조물은 long thoracic nerve이다.\n③ 일반적으로 1차적인 원인이 있으므로 이에 대한 치료가 우선적으로 필요하다.\n④ 수술은 일반적으로 비수술적 치료가 실패했을 경우에 고려된다.\n⑤ 비수술적 치료 방법인 보툴리늄독소 (botulium toxin)은 영구적인 효과를 보인다.",
+  "originalAnswerText": "정답: 4\n해설: 원발성 국소다한증(primary focal hyperhidrosis)의 수술(흉강경하 교감신경 절단술) 사진입니다.\n1차 치료는 비수술적 치료로 국소 알루미늄염, iontophoresis, 경구 항콜린제 그리고 보툴리늄 독소주사를 쓸 수 있고, 이러한 치료에서 실패할 경우, 2차적으로 수술을 고려할 수 있습니다.\n주로 양측으로 나타나며 취침 시 발한은 일어나지 않습니다.\n교감신경 흥분은 양측성으로 나타나며, 수면 중 교감신경 활성 감소로 발한은 멈추게 됩니다.\n주로 손바닥, 발바닥, 겨드랑이, 얼굴에서 발생하게 되며 긴장 시 악화하게 됩니다.\n*1번 보기의 비대칭성은 갑상선항진증, 당뇨, 약물과 같은 속발성 다한증에서 보일 수 있습니다.\n교감신경을 제거합니다.\n(이들은 paravertebral chain에 위치하게 됩니다)\n*Long thoracic nerve는 C5-7에서 나와 serratus anterior를 지배하는 신경입니다.\n3)  위 문제의 질환은 원발성 국소다한증으로 idiopathic하게 발생하며, 일부 유전성 요소가 있습니다.\n원인에 대한 치료가 1차적인 경우는 속발성 다한증입니다.\n5)   보튤리늄독소는 효과는 우수하나 영구적이지 않고, 대체로 4~7개월정도 지속됩니다.\n신경근 접합부에서 Ach 분비를 억제하여 효과가 나타나고, 반복치료가 필요합니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0085.webp",
+    "page": 85,
+    "rect": [
+     0,
+     516.46,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0086.webp",
+    "page": 86,
+    "rect": [
+     0,
+     83.25,
+     595.0,
+     320.58
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag-codes",
+  "manualReview": false
+ },
+ "101": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "다음은 손 다한증 환자의 수술 사진이다. 손 다한증을 포함해서 안면, 겨드랑이 다한증 치료 및 합병증에 대한 설명 중 가장 적절한 것은?\n비수술적 치료에는 국소 도포제(topical agents), 보튤리늄독소(botulinum toxin), 항콜린 제제(anticholinergic agents), 항불안제 등이 있다.\n수술 후 보상성 다한증은 매우 드문 합병증이다.\n비수술적 치료는 일반적으로 효과가 없으므로 수술을 우선적으로 고려하는 것이 좋다.\n호너 증후군은 수술 후 흔히 발생하는 합병증이다.\n수술적 치료로는 흉강경하 장흉신경(long thoracic nerve) 절제술이 시행된다.",
+  "originalAnswerText": "답: 1\n①, ③ 다한증을 치료하기 위해서는 발한의 원인과 자극요인 등을 알아내어 이러한 것들을 차단시켜야 하며, 효과가 미흡할 경우에는 단계적으로 발한 억제제들을 사용할 수 있다. 발한 억제제로서 외용제로 aluminum chloride hexahydrate와 경구용으로 항콜린제 glycopyrrolate, Propentheline Bromide, 그리고 Oxybutynin, 보톡스 주사제, 극초단파 땀샘 열치료 등이 있다. 그러나 이러한 비수술적 치료만으로는 효과가 일정하지 않으며, 또한 효과가 한시적이고 부작용 등이 있어 장용되지는 못하는 경우가 대부분이다. 가장 효과적이며 즉각적인 치료는 흉강경에 의한 교감신경절단술이다.\n② 교감신경절단술의 효과와 부작용 : 일반적으로 교감신경 절단술 후 80 - 90% 환자에서 수술의 만족도를 보이고 있다. 그러나 정도 차이는 있으나 증상이 재발되는 경우도 있는데, 손바닥 다한증에서는 수술 5년 후에 1%에서, 그리고 겨드랑이 다한증에서는 약 17%에서 재발되었다는 보고가 있다. 가장 문제가 되고 있는 부작용은 보상성 다한증이다. 보상성 다한증은 주로 등이나 복부 혹은 하지 등에 나타나고 땀이 많이 나지 않았던 부위에서 수술 후 많이 나는 것으로, 교감신경 절단의 위치가 높을수록 보상성 다한증도 심해진다.\n④ 다한증 수술을 한 후에 합병증으로는 호너씨 증후군 (동공이 작아지고, 안구가 들어 가 보이고, 눈꺼풀이 안 올라가며, 얼굴의 반쪽에 땀이 안 나는 증후군)이 수술 환자의 약 5~10% 정도에서 올수 있다.\n⑤ 수술적 치료로는 흉강경에 의한 교감신경절단술.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0086.webp",
+    "page": 86,
+    "rect": [
+     0,
+     320.58,
+     595.0,
+     607.85
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0086.webp",
+    "page": 86,
+    "rect": [
+     0,
+     607.85,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0087.webp",
+    "page": 87,
+    "rect": [
+     0,
+     0,
+     595.0,
+     241.23
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "102": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "2세 남자 환아가 보챔 및 호흡곤란을 주소로 본원 응급실에 왔다. 응급실 방문 당시 특별한 외상의 흔적은 없었으며, 산소포화도는 88-91%로 측정되었다. 분당 호흡수(50회) 심박수(168회) 모두 정상 보다 증가되어 있었다. 환아의 흉부 영상검사 소견을 아래 그림과 같다. 이 질환에 대한 설명 중 가장 적절한 것은?\n수술 접근법은 thoracotomy approach(흉부접근법)가 laparotomy approach(복부 접근법)보다 항상 선호된다.\n긴장성 기흉과 이에 동반된 흉수가 의심되므로 즉각적인 흉관 삽입이 필요하다.\nNasogastric tube 삽입은 진단에는 유용하나 stomach decompression 등과 같은 initial 치료에는 도움이 되지 않는다.\n진단은 횡경막 결손을 통해 흉강내로 탈장된 stomach의 outlet 이 obstruction 되어 stomach 이 gas와 fluid 로 가득 차 distension 되면서 발생한 tension pneumothorax이다.\n인공 구조물을 이용한 횡격막 결손 부위의 재건은 감염 위험성이 크므로 결손부위가 크더라도 사용하지 않는 것이 좋다.",
+  "originalAnswerText": "답: 4\n해설: Bochdalek’s hernia란 횡격막의 후측방에 선천적으로 결손이 생겨 복부 장기의 흉곽내 탈장이 일어난 상태를 말한다. Posterolateral diaphragmatic hernia라고 부른다. 대부분 좌측 횡격막에서 생기며 결손이 생기면 음압인 흉강 때문에 복부장기들이 흉강내로 탈장된다. (좌/우 에 따라 탈장되는 장기 상이)\n임상 증상은 크게 3가지 중 하나를 따른다.\n(1) 출생 직후 심한 호흡부전을 보이며 심한 양측성 폐 발육부전과 불응성 폐동맥고혈압이 존재.      적극적인 치료에도 불구하고 예후 불량\n(2) 증상이 늦게 나타나거나 경미한 증상만 있는 경우. 폐동맥 고혈압은 잘 생기지 않고 예후 양호\n(3) 중간 환자군 다양한 정도의 호흡곤란과 빈맥이 나타나며 약 75% 환자들에서 출생 후 수시간내에 어느정도의 호흡부전을 보이고, 일부 환자들은 소아기 늦게 증상이 나타나기도 한다. 탈장이 일어난 쪽에 호흡음이 소실되고 장음이 들리며, 종격동 이동으로 반대측으로 기관편위가 나타날 수 있다. 흉부X선 사진에서 위, 장 가스가 보이고 종격동 이동 소견이 나타나면 확진이 된다\n복강 내 장기를 흉강으로 reduction 해야 하므로 복부접근이 표준적 수술 접근법입니다.\n흉부 X-ray 상 공기음영이 보이지만, 실제로는 위나 장이 올라와있는것으로 이 상태에서 흉관을 삽입하면 위나 장이 천공되어 복막염으로 이어질 수 있어 위험합니다.\nNG tube로 위 팽창을 해소하여 폐 압박을 감소시키는 것이 중요합니다.\n맞습니다.\n결손이 작으면 1차 봉합을 할 수 있지만, 클 경우 synthetic patch(Gore-Tex, PTFE mesh)로 재건하는 것이 필요합니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0087.webp",
+    "page": 87,
+    "rect": [
+     0,
+     241.23,
+     595.0,
+     620.32
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0087.webp",
+    "page": 87,
+    "rect": [
+     0,
+     620.32,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0088.webp",
+    "page": 88,
+    "rect": [
+     0,
+     0,
+     595.0,
+     333.28
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "103": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "2세 남자 환아가 보챔 및 호흡곤란을 주소로 본원 응급실에 왔다. 응급실 방문 당시 특별한 외상의 흔적은 없었으며, 산소포화도는 88–91%로 측정되었다. 분당 호흡수(50회) 심박수(168회) 모두 정상보다 증가되어 있었다. 환아의 흉부 영상검사 소견을 아래 그림과 같다. 이 질환에 대한 설명 중 가장 적절하지 않은 것은?\n① Nasogastric tube 삽입은 진단과 stomach decompression 등과 같은 initial 치료에 도움이 된다.\n② 긴장성기흉 (tension pneumothorax) 이나 흉수로 오진되어 흉관을 삽입하는 경우도 보고 되고 있어 진단에 주의를 기울여야한다.\n③ 단순흉부엑스레이(chest x-ray)에서 좌측 횡격막의 소실이 보이므로 tension pneumothorax과 감별할 수 있다.\n④ Late CDH의 경우 선천성 CDH 보다 드물지만, 비특이적 증상부터 심한 증상까지 다양히 나타날 수 있어 다른 질환과 감별이 힘들수 있다.\n⑤ 선천성 CDH에서 횡격막 손실이 작을 경우 오른쪽은 비장이, 왼쪽은 간이 Protection해주고 있어 수개월~수년이 지나야 증상이 나타나고, 그때까지 X-ray는 정상이다.",
+  "originalAnswerText": "정답 : ⑤ 선천성 CDH에서 횡격막 손실이 작을 경우 오른쪽은 비장이, 왼쪽은 간이 Protection해주고 있어 수개월~수년이 지나야 증상이 나타나고, 그때까지 X-ray는 정상이다.\nCXR에서 좌측 흉강이 큰 공기 음영으로 차 있고 종격동이 우측으로 밀려 있어 긴장성 기흉처럼 보이지만, CT에서 위(stomach)와 장이 흉강으로 올라온 것이 보입니다. 2세에 증상이 나타난 late-presenting CDH(Bochdalek hernia)입니다.\n① O\n- 진단: NG tube를 넣으면 tube 끝이 흉강 내에 위치함\n- 초기치료: 팽창된 위의 감압(decompression)으로 폐·종격동 압박을 줄임\n② O 위·장의 공기 음영을 기흉으로, 장 내용물을 흉수로 오인해 흉관을 넣으면 위장 천공 → 복막염/농흉이 생길 수 있어 주의해야 함\n③ O CXR에서 좌측 횡격막 윤곽이 보이지 않고 흉강 내 위·장 음영이 보이는 것이 긴장성 기흉과의 감별점\n④ O Late-presenting CDH는 전체 CDH의 약 5~25%로 드물며, 구토·복통 같은 위장관 증상부터 호흡곤란·긴장성 위확장까지 다양하게 나타나 폐렴, 기흉, 흉수 등으로 오진되기 쉽습니다.\n⑤ X 오른쪽 횡격막은 간(liver)이, 왼쪽은 비장(spleen)이 결손 부위를 막아주기 때문에 결손이 작으면 늦게 증상이 나타날 수 있습니다. 간이 더 넓게 막아주므로 CDH는 좌측(80~90%)이 훨씬 흔합니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0087.webp",
+    "page": 87,
+    "rect": [
+     0,
+     241.23,
+     595.0,
+     620.32
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0087.webp",
+    "page": 87,
+    "rect": [
+     0,
+     620.32,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0088.webp",
+    "page": 88,
+    "rect": [
+     0,
+     0,
+     595.0,
+     333.28
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "question",
+  "manualReview": false
+ },
+ "104": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "2세 남자 환아가 보챔 및 호흡곤란을 주소로 본원 응급실에 왔다. 응급실 방문 당시 특별한 외상의 흔적은 없었으며, 산소포화도는 88-91%로 측정되었다. 분당 호흡수(50회) 심박수(168회) 모두 정상보다 증가되어 있었다. 산소마스크를 통해 산소를 투여하면서 흉부 영상검사를 시행하였다. (사진) 이 질환에 대한 설명 중 가장 적절한 것은?\n① 흉부 접근법(thoracotomy approach)이 복부 접근법(laparotomy approach)보다 항상 우선적으로 선호되는 수술 접근법니다.\n② 긴장성 기흉(tension pneumothorax)이나 흉수로 오진되어 흉관을 삽입하는 경우도 보고되고 있어 진단에 주의를 기울여야 한다.\n③ 대부분 단순 흉부 엑스레이(chest x-ray)로 진단 가능하기 때문에 흉부 전상화 단층 촬영(chest CT)등과 같은 추가적인 영상 검사는 필요 없다.\n④ 선천성 횡격막 탈장은 비교적 흔한 질환이며, 심한 경우에도 심각한 호흡부전을 일으키지 않는다.\n⑤ 비위관(naso-gastric tube)의 삽입은 진단 및 stomach decompression에 도움이 되지 않는다.\n출처: KMLE 소아과각론I",
+  "originalAnswerText": "답: 2번\n해설: 위 환아의 진단은 선천성 횡격막 탈장 중 Bochdalek hernia로 횡격막에 선천적으로 결손이 생겨 복부 장기의 흉곽 내 탈장이 일어난 상태를 말한다. (횡격막 결손 시 음압인 흉강 때문에 복부장기들이 흉강 내로 탈장됨.) 결손의 위치에 따라 Bochdalek(posterolateral), Morgagni(parasternal), 그리고 esophageal hernia로 분류되는데 Bochdalek hernia가 대부분을 차지한다. 대부분 좌측에 발생하며(80~90%, 우측은 liver가 막고 있기 때문에) 폐의 발육부전을 유발해 높은 사망률(50%)을 나타낸다.\n진단은 CXR에서 위장관 및 mediastinal shifting이 관찰되면 진단 가능하며 동반 기형이 있을 수 있기 때문에 다른 장기의 이상 유무를 관찰하기 위해서 추가 영상 검사가 필요할 수 있습니다. 치료에는 stomach decompression을 위한 비위관 삽입, 호흡곤란 시 endotracheal ventilatory support(mask ventilation은 gastric distention을 일으킬 수 있어 금기), high frequency ventilation 등이 있다.\n수술의 경우 상태가 좋은 환아의 경우는 즉시 시행할 수 있지만 가장 중요한 것은 심폐기능의 안정화로 고위험군의 경우 폐혈관 저항이 어느 정도 안정된 후에 실시하는 것이 예후에 좋다. 크게 transabdominal approach와 transthoracic approach가 있는데 transabdominal approach의 경우 장회전 등 장관의 이상을 발견하기 쉽고 transthoracic approach의 경우 횡격막의 확인이 쉽고, PDA를 결찰할 수 있다는 장점이 있다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0089.webp",
+    "page": 89,
+    "rect": [
+     0,
+     347.45,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0090.webp",
+    "page": 90,
+    "rect": [
+     0,
+     0,
+     595.0,
+     98.72
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0090.webp",
+    "page": 90,
+    "rect": [
+     0,
+     98.72,
+     595.0,
+     316.38
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "105": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "폐결핵을 앓은 과거력이 있는 56세 남자 환자가 지속되는 객혈로 본원에 내원하였다. 환자는 1개월 전에도 소주 3컵(약 150ml)(22-10: 2컵) 정도의 객혈이 있어 본원에 내원하여 chest CT와 기관지 내시경 시행 받은 적 있었으며 그 당시 시행한 chest CT 소견은 아래 그림과 같다. 기관지 내시경에는 우상엽 기관지에서 출혈 소견이 보였으며 다른 기관지는 정상소견을 보였다. 당시 기관지 동맥 색전술을 시행 받았다. 이후에도 지속적으로 소량의 객혈이 있다가 내원 4일 전에는 매일 소주 1컵 가량의(50ml) 객혈이 있어 본원에 내원하였다. 폐기능 검사에서 FEV1 2.99(106%), DLCO 23.58(191%)였다. Perfusion lung scan 에서는 우측 폐가 48.2% 좌측 폐가 51.8%였다. 이환자에서 가장 적절한 치료 방법은?\nCT 소견\nA 4.5cm sized well defined non enhancing high density mass-like lesion with air density and central low density portion in RUL 🡪 Fungal ball with hemorrhage\n항진균제 투여\n기관지 동맥 색전술\n항결핵제 투여\n우상엽 절제술(RUL lobectomy)\nSystemic chemotherapy",
+  "originalAnswerText": "답: 4\n진균성 질환에는 aspergillosis, histoplasmosis, coccidioidomycosis, blastomycosis, cryptococcosis 등 많은 진균성 질환이 병변을 일으킬 수 있으나, aspergillosis를 제외한 진균성 질환들은 대부분 우리나라에는 발생하지 않거나 드물게 발견된다. 아스페르길루스 중 aspergillus fumigatus가 가장 병원성이 강해 대부분의 감염을 유발한다. 다음과 같은 3가지 임상양상이 있는데 이중에서 fungal ball로 나타나는 임상양상에서 종종 외과치료의 대상이 된다.\n1. Aspergillus bronchitis : 아스페르길루스 중 가장 흔한 형태로 천식성 또는 알레르기성 기관지염의 형태로 나타난다.\n2. Aspergilloma, fungus ball : 폐속에 이미 존재하고 있던 공동이나 낭내에 생긴 균사체덩어리를 말하는데 동처럼 자유롭게 움직인다. 균사와 섬유소 염증세포들로 이루어져 있다. 폐상엽에서 주로 발생하는데 결핵 등 만성폐질환이 선행한다. 증상이 없을 때가 많지만 증상이 생기면 가장 흔히 다양한 정도의 객혈이 나타난다. 다른부위로 침범하거나 전파되는 경우는 매우 드물다.\n3. Invasive aspergillosis : 괴사성 기관지폐렴으로 나타난다. 면역저하 환자에서 주로 발생한다. 치료로 Amphotericin B 투여하나 진균종은 잘 침투하지 못하기 때문에 효과가 없다. 수술적 치료는 엽절제술을 시행하고 적합한 전신상태가 아닌 환자에서는 공동절개술(Cavernostomy)를 시행하거나 카테터를 통해 Amphotericin B 등의 항진균제를 공동내로 주입하는 치료를 시도한다. 수술은 객혈이 있을 때 명백한 적응증이 되며, 결핵이 없는 경우 기저 만성 폐병변으로 인한 수술 후 합병증 위험성 (빈도 높음)때문에 수술 시행하지 않는다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0090.webp",
+    "page": 90,
+    "rect": [
+     0,
+     316.38,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0091.webp",
+    "page": 91,
+    "rect": [
+     0,
+     86.18,
+     595.0,
+     366.85
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "106": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "그림 6은 어느 질환의 수술과정, 인체 모형 그리고 수술 후 흉부 엑스레이 사진이다. 이 질환 및 수술에 대한 설명으로 옳지 않은 것은?\n① 이 술식이 나오기 이전에는 라비치 술식 또는 흉골반전술 (sternal turnover)이 시행되었다\n② 흉부 양쪽의 작은 절개창을 통해 수술이 시행되며 라비치 술식에서 처럼 연골의 절제 그리고 sternal osteotomy 등을 하지 않아도 되기 때문에 덜 침습적이고 미용적으로 우수하다.\n③ 오목가슴/새가슴 함께 있는 복합형 환자에서는 적용이 불가능하다\n④ 기존 술식에서는 금속 바(bar)의 변위(displacement)가 가장 흔하고 중요한 합병증의 하나였으나 이를 막기 위해 두개의 금속 바(bar)를 흉골의 안쪽 (inner)와 바깥쪽 (outer)에 삽입한 뒤 두개의 바를 압착시켜 교정하므로 변위를 막을 수 있다.\n⑤ 초기에는 금속 바(bar)를 늑골에 와이어로 고정하였기 때문에 기흉 또는 혈흉 등이 발생할 위험성이 있으나 현재는 bar를 안전하게 고정할 수 있는 여러 고정장치들이 개발되어 이러한 위험을 예방할 수 있다.",
+  "originalAnswerText": "정답: ③\n해설: 라비치 술식은 ‘오목가슴(새가슴, 누두흉)’의 고전적 치료법입니다. 따라서 오목가슴에 대한 문제라 볼 수 있겠습니다. 위 사진에 나와있는 오목가슴의 치료법은 ‘더블바 오목가슴 교정술 (DCCF)’라 합니다. DCCF의 경우 모든 형태의 오목가슴을 치료할 수 있어 오목가슴/새가슴이 함께 있는 복합형 환자에서도 적용이 가능합니다. 순천향대학교 천안병원 이승진 교수님께서 직접 개발한 방법이라고 하네요.\n라비치 술식(open repair), 흉골반전술 모두 침습적이고 흉터가 많이 남는 술식으로 Nuss procedure 개발 전까지 과거에 사용되었습니다.\nDCCF는 양측 mid-axillary line 근처 짧은 절개를 통해 시행되며, 연골절제, sternal osteotomy가 없고 bar를 넣어 밑에서 밀어올리는 방식으로 덜 침습적입니다.\n모든 형태의 오목가슴을 교정할 수 있다.\nNuss법은 흉부에 삽입한 금속막대가 돌아가며 위치가 바뀌어 교정이 실패하는 경우가 있었는데, DCCF는 inner bar, outer bar가 압착하며 흉벽이 고정되어 bar의 변위 발생을 막을 수 있습니다.\n옳은 설명입니다.\n*https://doctorsnews.co.kr/news/articleView.html?idxno=124514 (관련 내용이 담긴 기사입니다)",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0091.webp",
+    "page": 91,
+    "rect": [
+     0,
+     366.85,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0092.webp",
+    "page": 92,
+    "rect": [
+     0,
+     0,
+     595.0,
+     99.54
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0092.webp",
+    "page": 92,
+    "rect": [
+     0,
+     99.54,
+     595.0,
+     272.51
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "107": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "그림은 어느 질환의 수술과정, 인체 모형 그리고 수술 후 흉부 엑스레이 사진이다. 이 질환 및 수술에 대한 설명으로 옳지 않은 것은?\n① 이 술식이 나오기 이전에는 라비치 술식 또는 흉골반전술(Sternal turnover)이 시행되었다.\n② 흉부 양쪽의 작은 절개창을 통해 수술이 시행되며 라비치 술식에서처럼 연골의 절제 그리고 sternal osteotomy 등을 하지 않아도 되기 때문에 덜 침습적이고 미용적으로 우수하다.\n③ 오목가슴/새가슴 함께 있는 복합형 환자에서는 적용이 불가능하다.\n④ 기존 술식에서 금속 바(bar)의 변위(displacement)가 가장 흔하고 중요한 합병증의 하나였으나 이를 막기 위해 두 개의 금속 바(bar)를 흉골의 안쪽(inner)와 바깥쪽(outer)에 삽입한 뒤 두 개의 바를 압착시켜 교정하므로 변위를 막을 수 있다.\n⑤ 초기에는 금속 바(bar)를 늑골에 와이어로 고정하였기 때문에 기흉 또는 혈흉 등이 발생할 위험성이 있으나 현재는 bar를 안전하게 고정할 수 있는 여러 고정장치들이 개발되어 이러한 위험을 예방할 수 있다.",
+  "originalAnswerText": "정답 : ③ 오목가슴/새가슴 함께 있는 복합형 환자에서는 적용이 불가능하다.\nCT: 흉골이 함몰되어 심장을 누르고 있음 -> 오목가슴(Pectus excavatum)\n수술 후 CXR: 흉골 뒤로 금속 bar가 가로지르고 있음 -> 오목가슴에 대한 Nuss 수술 (흉골 뒤로 휘어진 bar를 넣은 뒤 뒤집어(flip) 흉골을 밀어 올리는 술식)\n① Nuss 수술(1998) 이전에는 늑연골을 절제하고 흉골 절골술을 하는 Ravitch 술식이나, 흉골을 떼어내 뒤집어 붙이는 흉골반전술(sternal turnover)이 시행되었음 -> O\n② 양측 중액와선 부근의 작은 절개만으로 시행하고 연골 절제·흉골 절골이 필요 없어 최소침습적이며 흉터가 작다고 합니다 -> O\n③ ④선지의 방법으로 한쪽은 들어가고 한쪽은 튀어나온 오목가슴/새가슴 복합형(mixed type)에도 적용할 수 있습니다. 비대칭형 역시 bar 모양을 비대칭으로 굽히는 등 변형 술식으로 교정할 수 있습니다. -> X\n④ 선지가 곧 해설 -> O\n⑤ 선지가 곧 해설 -> O",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0092.webp",
+    "page": 92,
+    "rect": [
+     0,
+     272.51,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0093.webp",
+    "page": 93,
+    "rect": [
+     0,
+     0,
+     595.0,
+     127.54
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0093.webp",
+    "page": 93,
+    "rect": [
+     0,
+     127.54,
+     595.0,
+     324.48
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "108": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "그림 2가 나타내는 수술에 대한 설명 중 옳은 것을 고르시오.\n1) 이 수술 방법이 나오기 이전에 시행되던 라비치 술식은 흉골 반전술이라고도 불린다.\n2) 오목가슴 / 새가슴이 함께 있는 복합형 환자에서는 적용이 불가능하다.\n3) 연골 절제, 그리고 sternal osteotomy 등을 함께 시행한다.\n4) 성인 오목가슴 수술에서는 적용할 수 없다.\n5) 기존 술식에서는 금속 바(bar)의 변위(displacement)가 가장 흔하고 중요한 합병증의 하나였으나 이를 막기 위해 두개의 금속 바(bar)를 흉골의 안쪽 (inner)와 바깥쪽 (outer)에 삽입한 뒤 두개의 바를 압착시켜 교정하므로 변위를 막을 수 있다.\n출처: 서울아산병원, 분당서울대병원, 의학신문… (밖에 없었어요…)",
+  "originalAnswerText": "답: 5\n위 사진이 나타내는 수술은 더블바 오목가슴교정술(DCCF)로 순천향대학교 천안병원 이승진 교수님께서 개발하신 수술법입니다. DCCF 개발 전\n시행되던 오목가슴 교정술식들은 아래와 같습니다;\n라비치 술식(Ravitch operation): 종래의 오목가슴 수술법인 라비치 수술법은 앞가슴을 크게 열고 변형된 늑연골을 모두 절제한 후 함몰된 흉골을 들어올려 고정하는 방법이다. 수술 후 흉벽이 약해지거나 유착이 생겨서 가슴의 부드러운 운동 기능이 없어지며 흉터가 크게 남는다는 단점이 있다.\n흉골반전술: 변형된 늑연골을 절단한 후에 함몰된 흉골을 뒤집어 고정하는 수술법 (라비치 술식과 다른 별개의 수술법이다.)\n너스 술식(Nuss operation): 양쪽 옆가슴에 약 2cm 정도의 피부절개 후 적당한 모양의 구부러진 쇠막대를 흉골 밑으로 삽입하여 지렛대의 원리로 함몰된 앞가슴을 들어 올려 원하는 모양으로 가슴을 복원시켜주는 방법이다. 아직 장기 성적이 나와 있지 않으며 아이들의 성장에 맞추어서 가슴뼈가 안정되는 2년 후에 쇠막대를 제거해야 하는 번거로움이 있다.\n더블바 오목가슴교정술(DCCF): 2개의 교정용 금속막대와 볼트를 이용한 방법으로 금속막대 두 개를 겹친 후 두 막대의 양쪽 끝을 단단히 체결해 가슴뼈를 위아래로 이중 압착하는 방법으로 교정한다.\n너스법은 들어 올리는 힘으로만 교정하기 때문에 기흉과 바의 전위 등 피할 수 없는 합병증 발생 가능성이 높고, 모든 형태의 오목가슴을 교정하지 못하며, 환자의 성장에 대비할 수 없는(환자의 성장이 빠르면 막대가 흉벽을 눌러 모양이 바뀜) 등 한계가 있습니다.\n반면 “DCCF는 모든 형태의 오목가슴을 성장에 구애받지 않고, 합병증 위험 없이, 완벽하게 교정할 수 있는 가장 이상적인 방법”이라고 말하셨다 합니다…",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0093.webp",
+    "page": 93,
+    "rect": [
+     0,
+     324.48,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0094.webp",
+    "page": 94,
+    "rect": [
+     0,
+     0,
+     595.0,
+     119.46
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0094.webp",
+    "page": 94,
+    "rect": [
+     0,
+     119.46,
+     595.0,
+     554.21
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ },
+ "109": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "17. 51세 여자 환자가 3개월 전부터 하루 1-2회 정도의 39도의 고열과 전신 쇠약감이 있었고, 5일전부터 호흡곤란 (NYHA III)이 악화되어 내원하였다. 호흡곤란의 감별을 위해 BNP 시행하였고 281로 증가된 소견 보였다. 흉부 영상과 심초음파 소견은 그림 15와 같았다. 상기 질환에 대한 가장 적절한 지문을 고르시오.\n① 혈액배양을 할 경우 가장 흔한 균은 포도상구균(Staphylococcus)이다.\n② 항생제 치료 중, 패혈증 쇼크(septic shock) 및 다발성 장기부전이 발생할 경우, Veno-Artery ECMO 적용 후, 즉시 응급 수술을 시행한다.\n③ 뇌동맥 색전증이 동반된 경우 응급 수술을 시행해야 한다.\n④ 심부전이 빠르게 진행할 경우 응급 수술을 진행해야 한다.\n⑤ 상기 환자의 경우 수술적 적응증에 해당하지 않는다.\n감염성 심내막염 (Infective Endocarditis)",
+  "originalAnswerText": "정답 : ④ 심부전이 빠르게 진행할 경우 응급 수술을 진행해야 한다.\n① 고열이 3개월 지속되었으므로 subacute IE에 해당합니다. Subacute IE에서 가장 흔한 균은 Viridans streptococci입니다. S. aureus는 Acute IE에서 가장 흔한 원인균입니다. (Acute IE : 수일-수주 / Subacute : 수주-수개월)\n② 내과적 치료만으로는 사망률이 매우 높으므로, ECMO 등 보조 장치를 사용합니다. 패혈증 쇼크와 다발성 장기부전이 동반된 상태에서 수술을 시행할 경우, 수술 스트레스와 전신 염증 반응 악화로 인해 사망률이 극히 높아지기에 항생제 치료, 혈역학적 안정화 및 장기 기능 회복을 우선적으로 시행한 후, 상태 호전시 수술합니다.\n③ 뇌동맥 색전증은 수술 적응증이 아닙니다. 수술 중 사용하는 항응고제 등으로 인해 뇌출혈로 악화될 위험이 큽니다. 따라서 보통 2~4주 정도 기다렸다가 수술합니다.\n④ 감염성 판막 파괴로 인한 심부전은 IE의 가장 강력한 응급 수술 적응증입니다.\n⑤ 상환의 경우 CXR의 폐부종, 호흡곤란(NYHA III), BNP 상승 등 심부전 소견 확인되므로 수술적 적응증에 해당합니다. 또한 다발성장기부전 및 쇼크 시사 소견 확인되지 않기에 수술 가능합니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0094.webp",
+    "page": 94,
+    "rect": [
+     0,
+     554.21,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0095.webp",
+    "page": 95,
+    "rect": [
+     0,
+     0,
+     595.0,
+     387.48
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0095.webp",
+    "page": 95,
+    "rect": [
+     0,
+     387.48,
+     595.0,
+     538.02
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag-codes",
+  "manualReview": false
+ },
+ "110": {
+  "structured": true,
+  "legacySource": true,
+  "originalQuestionText": "51세 여자 환자가 3개월 전부터 하루 1-2회 정도의 39도의 고열과 전신 쇠약감이 있었고, 5일전부터 호흡곤란 (NYHA III)이 악화되어 내원하였다. 호흡곤란의 감별을 위해 BNP 시행하였고 281로 증가된 소견 보였다. 흉부 영상과 심초음파 소견은 그림 15와 같았다. 상기 질환에 대한 가장 적절한 지문을 고르시오.\n① 상기 환자의 경우 혈액의 균배양 검사에서 양성일 경우 감염성 심내막염으로 진단 할 수 있다.\n② 심장 판막 기능 부전이 동반된 경우 수술보다는 약물치료를 우선 고려한다\n③ 뇌동맥 색전증이 동반된 경우 응급 수술을 시행해야한다\n④ 심부전이 빠르게 진행할 경우 이뇨제 등을 충분히 사용 (7days)하여 심부전을 안정시킨 후 수술을 진행해야한다.\n⑤ 상기 환자의 경우 수술적 적응증에 해당하지 않는다.",
+  "originalAnswerText": "답: 1번\n해설:\n1) 심초음파 상 Mitral Valve에 vegetation이 보입니다. 혈액 배양도 양성이라면, Modified Duke Criteria에서 Major criteria를 2개 만족하므로 IE 진단 가능합니다.\n2) 심장 판막 기능 부전이 동반되면 수술적 치료를 해야됩니다.\n3) 뇌동맥 색전증은 수술 적응증이 아닙니다.\n4) 수술 적응증에 해당하는 경우 즉각 수술해야 됩니다.\n5) 이 환자는 echo에서 valve vegetation 이 있고, CXR에서 pulmonary edema가 있고 호흡곤란이 있는 환자입니다. 이는 IE의 수술 적응증에 해당됩니다.\n(* IE Surgery Indication: 비정상적 판막으로 생긴 moderate to severe congestive heart failure)\n<2016년도 O/X> 검토자 김도연\n21. 심부정맥 혈전증의 위험 요인으로는 정형외과 수술, 복부나 흉부의 대수술, 하지 마비 등으로 알려져 있다.\n답: O\n해설: 외상이나 수술 후, 임신, 혈전증의 과거력이 있는 경우, 체내에 암종이 있는 경우, 비만한 여성인 경우에 많이 발생하며 진성 다혈구혈증, 비장적출술 후, 버거씨병, 궤양성 대장염 등 전신적 질환에서 그 발병 빈도가 높다고 합니다.\n22. 이학적 검사시 경정맥을 관찰할 경우 환자의 자세는 90도로 앉아서 시행한다.\n답: X\n해설: 누운상태에서 30도 정도 올려서 검사합니다.\n23. 심장 수술시 사용하는 심정지액은 혈액성분이 아닌 결정질용액(crystalloid)으로 구성해야 한다.\n답: O\n해설: 맞는 말입니다.\n24. 기흉 환자의 경우 촉각, 또는 목소리 진동감(fremitus)에서 증가되어 있는 경우가 많다.\n답: X\n해설: 감소합니다.\n25. 한쪽 다리의 부종은 신부전, 심부전 등과 같은 전신 질환이 원인일 가능성이 높다.\n답: X\n해설: 전신질환의 경우 양쪽 다리 모두에 부종이 나타날 가능성이 크다.\n<2015년도 O/X> 검토자 김도연\n21. 심부정맥 혈전증 환자에서 d-dimer는 선별검사로 많이 사용된다.\n답: O\n해설: d-dimer는 혈전 발생경향을 배제하거나 혈전증과 연관된 질환을 진단하는 것에 도움이 되기 위해 검사합니다.\n22. 하지정맥류는 정맥 판막 부전을 동반하는 경우가 많다.\n답: O\n해설: 보통 판막부전으로 인해 혈액의 역류가 일어나게 되고, 이로 인해 그 부위의 혈관이 늘어나게 되어 정맥류가 생기게 됩니다.\n23. 심장 수술시 사용하는 심정지액은 혈액성분이 아닌 결정질용액(Crystalloid)으로 구성해야 한다.\n답: O\n해설: 맞습니다.\n24. 혈액 투석을 위한 동정맥루를 조성할 때 가능한 인조혈관을 사용하여 자기 혈관을 보존하여야 한다.\n답: X\n해설: 우선적으로 자기혈관을 사용하여 혈전이나 감염 등의 합병증을 줄인다. 혈관 질환이 있거나 혈관의 내경이 작은 경우 인조혈관을 사용합니다.\n25. B형 대동맥 박리는 수술의 금기다\n답: X\n해설: 수술의 금기는 아니고 약물치료만으로 가능할 경우 약물 치료하는 것입니다. Complicated type B는 수술합니다.",
+  "sourcePages": [
+   {
+    "src": "assets/sources/cs/p0095.webp",
+    "page": 95,
+    "rect": [
+     0,
+     538.02,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0096.webp",
+    "page": 96,
+    "rect": [
+     0,
+     0,
+     595.0,
+     356.2
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceAnswerPages": [
+   {
+    "src": "assets/sources/cs/p0096.webp",
+    "page": 96,
+    "rect": [
+     0,
+     356.2,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0097.webp",
+    "page": 97,
+    "rect": [
+     0,
+     0,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   },
+   {
+    "src": "assets/sources/cs/p0098.webp",
+    "page": 98,
+    "rect": [
+     0,
+     0,
+     595.0,
+     841.0
+    ],
+    "size": [
+     595.0,
+     841.0
+    ]
+   }
+  ],
+  "sourceMatch": "tag",
+  "manualReview": false
+ }
+}

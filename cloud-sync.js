@@ -48,7 +48,7 @@
           for (const [no, value] of Object.entries(items || {})) {
             if (!allowed.get(sid).has(no)) continue;
             const validValue = kind === 'progress' ? value && typeof value.ok === 'boolean' && Array.isArray(value.picked) && value.picked.every(n => Number.isInteger(n) && n >= 1 && n <= 10)
-              : kind === 'highlights' ? Array.isArray(value) && value.every(h => h && /^(stem|ch-[0-9]+|explain|exp)$/.test(h.zone) && Number.isInteger(h.start) && Number.isInteger(h.end) && h.start >= 0 && h.end > h.start && ['yellow','green','pink'].includes(h.color || 'yellow')) : typeof value === 'string';
+              : kind === 'highlights' ? Array.isArray(value) && value.every(h => h && /^(stem|ch-[0-9]+|explain|exp|source-explain)$/.test(h.zone) && Number.isInteger(h.start) && Number.isInteger(h.end) && h.start >= 0 && h.end > h.start && ['yellow','green','pink'].includes(h.color || 'yellow')) : typeof value === 'string';
             if (!validValue) throw new Error('기록 형식이 올바르지 않습니다.');
             (maps[kind][sid] ??= {})[no] = value; count++;
           }

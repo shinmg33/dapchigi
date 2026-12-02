@@ -71,6 +71,7 @@ class ImportTests(unittest.TestCase):
         for subject in data['subjects']:
             self.assertFalse(subject['hasPdf'])
             expected = {path for item in subject['items'] for field in ['images', 'images_a', 'sourceImages', 'sourceAnswerImages'] for path in item.get(field, [])}
+            expected |= {page['src'] for item in subject['items'] for field in ['sourcePages', 'sourceAnswerPages'] for page in item.get(field, [])}
             self.assertEqual(set(offline['subjects'][subject['id']]['files']), expected)
         for path, digest in offline['assets'].items():
             self.assertFalse(path.lower().endswith('.pdf'))

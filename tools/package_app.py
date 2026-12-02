@@ -22,6 +22,9 @@ def main():
     offline = json.loads((ROOT / 'offline-data.js').read_text(encoding='utf-8').removeprefix('globalThis.DAPCHIGI_OFFLINE = ').rstrip(';\n'))
     paths = FILES + sorted(offline['assets'])
     assert all(not path.lower().endswith('.pdf') for path in paths)
+    runtime_size = sum((ROOT/path).stat().st_size for path in paths)
+    assert runtime_size < 1_000_000_000, f'Runtime exceeds GitHub Pages size budget: {runtime_size} bytes'
+    print(f'Runtime size: {runtime_size / 1e6:.1f} MB', flush=True)
     if args.dist:
         args.dist.mkdir(parents=True, exist_ok=True)
         for path in paths:

@@ -179,7 +179,16 @@
     </div>
   </aside>
 
-  <div id="lightbox" hidden><img alt=""></div>
+  <div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="원문과 사진 확대">
+    <div class="lightbox-tools">
+      <button type="button" id="zoomOut" aria-label="축소">−</button>
+      <span id="zoomLevel" aria-live="polite">1×</span>
+      <button type="button" id="zoomIn" aria-label="확대">＋</button>
+      <button type="button" id="zoomFit">화면 맞춤</button>
+      <button type="button" id="closeLightbox">닫기</button>
+    </div>
+    <div id="lightboxViewport"><img alt="확대한 원문 또는 사진"></div>
+  </div>
 
   <script src="data.js"></script>
   <script src="filters.js"></script>

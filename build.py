@@ -144,6 +144,8 @@ def main() -> None:
     args = parser.parse_args()
     map_file = ROOT / "image-map.json"
     image_map = json.loads(map_file.read_text(encoding="utf-8")) if map_file.exists() and not args.source_images else {}
+    aliases_file = ROOT / 'image-aliases.json'
+    aliases = json.loads(aliases_file.read_text(encoding='utf-8')) if aliases_file.exists() and not args.source_images else {}
     subjects = []
     for subj in SUBJECTS:
         batches = sorted((CONTENT / subj["id"]).glob("b*.md"))
@@ -171,12 +173,20 @@ def main() -> None:
                         it["pdfFile"] = entry["file"]
                     if entry.get("name"):
                         it["pdfName"] = entry["name"]
+        source_regions = CONTENT / subj['id'] / 'source-regions.json'
+        if source_regions.exists():
+            originals = json.loads(source_regions.read_text(encoding='utf-8'))
+            if set(originals) != {it['no'] for it in items}:
+                raise ValueError(f"{subj['id']}: original-source IDs do not match questions")
+            for it in items:
+                it.update(originals[it['no']])
         has_pdf = args.include_pdf_links and (ROOT / "pdf" / f"{subj['id']}.pdf").exists()
         items = clean_value(items)
         for item in items:
             for field in ["images", "images_a", "sourceImages", "sourceAnswerImages"]:
                 if field in item:
                     item[field] = [image_map.get(p, {}).get("path", p) for p in item[field]]
+                    item[field] = [aliases.get(p,p) for p in item[field]]
         subjects.append({**subj, "hasPdf": has_pdf, "items": items})
         print(f"{subj['id']}: {len(batches)}개 묶음, {len(items)}문제")
 
