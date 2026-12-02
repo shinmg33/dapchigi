@@ -18,6 +18,7 @@ let debugPages=[];
    await page.goto('http://127.0.0.1:8767/dapchigi/?subject=path_cheonan1');
    await page.evaluate(async({email,password})=>firebase.auth().signInWithEmailAndPassword(email,password),{email,password});
    await page.waitForFunction(()=>document.querySelector('#cloudLogin').hidden);
+   await page.locator('#toggleBar').click();
  }
  const [a,b]=pages; debugPages=pages;
  await a.locator('.choice').nth(4).click();

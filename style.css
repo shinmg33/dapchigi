@@ -59,7 +59,7 @@ body {
 .topbar-row + .topbar-row { margin-top: 6px; }
 
 .active-subj-pill {
-  display: none;
+  display: inline-block;
   font-size: 13px;
   font-weight: 600;
   color: var(--accent);
@@ -68,11 +68,14 @@ body {
   border-radius: 999px;
   padding: 2px 10px;
 }
-.toggle-bar-btn { font-size: 12px; padding: 4px 8px; white-space: nowrap; }
-.topbar.collapsed .topbar-row + .topbar-row { display: none; }
-.topbar.collapsed .subject-tabs,
-.topbar.collapsed #subject { display: none !important; }
-.topbar.collapsed .active-subj-pill { display: inline-block; }
+.compact-row { flex-wrap: nowrap; }
+.compact-row h1 { flex: none; font-size: 17px; }
+.compact-row .active-subj-pill { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.toggle-bar-btn { margin-left: auto; flex: none; min-height: 40px; font-size: 13px; padding: 6px 10px; white-space: nowrap; }
+.study-controls { padding: 12px 14px; background: var(--card); border-bottom: 1px solid var(--line); }
+.study-controls[hidden] { display: none; }
+.controls-footer { max-width: 900px; margin: 12px auto 0; text-align: right; }
+.controls-footer button { min-height: 44px; color: var(--accent); }
 
 h1 { font-size: 20px; margin: 0; }
 
@@ -204,10 +207,16 @@ main { max-width: 900px; margin: 16px auto 80px; padding: 0 16px; }
 .source-explanation { white-space: pre-line; overflow-wrap: anywhere; }
 .source-label { color: var(--muted); font-size: 13px; }
 @media (max-width: 640px) {
-  .topbar:not(.collapsed) { position: relative; }
   .subject-tabs { display: none; }
   #subject { max-width: 100%; }
   .topbar-row select { max-width: 100%; }
+  .topbar { padding: 6px 10px; }
+  .compact-row { gap: 6px; }
+  .compact-row .active-subj-pill { padding: 2px 6px; }
+  .pager { gap: 8px; margin-top: 10px; }
+  .pager > button { padding: 6px 10px; font-size: 14px; white-space: nowrap; }
+  .pager-pos { white-space: nowrap; font-size: 14px; }
+  .pager-pos input { width: 3.5em; }
 }
 .app-tools { max-width: 900px; margin: 12px auto; padding: 0 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .app-tools #connectionStatus { font-size: 13px; color: var(--muted); }
@@ -601,7 +610,7 @@ body.tool-eraser mark.hl { touch-action: manipulation; }
 }
 .chat-input-row button { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; padding: 0 14px; }
 /* Account controls remain readable on phones and tablets. */
-.cloud-bar { margin: 12px auto; max-width: 1440px; padding: 12px 20px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.cloud-bar { margin: 12px auto; max-width: 900px; padding: 12px 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .cloud-bar > div { flex: 1 1 260px; }
 .cloud-bar small { display: block; margin-top: 5px; color: var(--muted, #9da8bc); }
 .quick-start { flex-basis: 100%; font-size: .9rem; }

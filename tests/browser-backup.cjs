@@ -6,6 +6,7 @@ const fs=require('node:fs');
  const a=await browser.newPage();
  await a.addInitScript(()=>{localStorage.setItem('dapchigi.progress.v1',JSON.stringify({path_cheonan1:{'pdf-0001':{picked:[5],ok:true}}}));localStorage.setItem('gemini.api.key','DO_NOT_EXPORT');});
  await a.goto('http://127.0.0.1:8767/dapchigi/?subject=path_cheonan1');
+ await a.locator('#toggleBar').click();
  await a.locator('.quick-start summary').click();
  const download=await Promise.all([a.waitForEvent('download'),a.locator('#exportStudy').click()]);
  const file=await download[0].path();const exported=fs.readFileSync(file,'utf8');assert.ok(!exported.includes('DO_NOT_EXPORT'));

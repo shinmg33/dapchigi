@@ -28,7 +28,12 @@
   const notes = load(NOTES_KEY, {});
   const aiNotes = load(AI_NOTES_KEY, {});
   const highlights = load(HL_KEY, {});
-  const prefs = { subject: subjects[0]?.id, reveal: false, view: window.matchMedia("(max-width: 640px)").matches ? "single" : "list", sort: "default", collapsed: false, hlColor: "yellow", pos: {}, ...load(PREF_KEY, {}) };
+  const prefs = { subject: subjects[0]?.id, reveal: false, view: window.matchMedia("(max-width: 640px)").matches ? "single" : "list", sort: "default", collapsed: true, hlColor: "yellow", pos: {}, ...load(PREF_KEY, {}) };
+  // Apply the compact layout once for existing installations, then remember the user's choice.
+  if (prefs.controlsVersion !== 2) {
+    prefs.collapsed = true;
+    prefs.controlsVersion = 2;
+  }
   const saveStudy = (kind, key, value) => {
     localStorage.setItem(key, JSON.stringify(value));
     window.DAPCHIGI_SYNC?.capture(kind, value);
@@ -858,6 +863,7 @@
       return;
     }
     if (!$("#canvasModal").hidden) return;
+    if (e.target.closest("#topbar, #studyControls")) return;
     if (!isSingle() || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.target.closest("input, select, textarea, [contenteditable]")) return;
     const item = queue[pos];
@@ -947,19 +953,33 @@
 
     const topbar = $("#topbar");
     const toggleBtn = $("#toggleBar");
+    const controls = $("#studyControls");
     const applyCollapse = () => {
       const c = Boolean(prefs.collapsed);
       topbar?.classList.toggle("collapsed", c);
+      if (controls) controls.hidden = c;
       if (toggleBtn) {
-        toggleBtn.textContent = c ? "▼ 펼치기" : "▲ 접기";
+        toggleBtn.textContent = c ? "☰ 메뉴 펼치기" : "▲ 메뉴 접기";
         toggleBtn.setAttribute("aria-expanded", String(!c));
       }
     };
     applyCollapse();
-    toggleBtn?.addEventListener("click", () => {
-      prefs.collapsed = !prefs.collapsed;
+    savePrefs();
+    const setCollapsed = (collapsed) => {
+      prefs.collapsed = collapsed;
       savePrefs();
       applyCollapse();
+      toggleBtn?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0 });
+    };
+    toggleBtn?.addEventListener("click", () => setCollapsed(!prefs.collapsed));
+    $("#closeControls")?.addEventListener("click", () => setCollapsed(true));
+    controls?.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !event.defaultPrevented) {
+        event.preventDefault();
+        event.stopPropagation();
+        setCollapsed(true);
+      }
     });
 
     fillSections();
