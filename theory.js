@@ -7,7 +7,7 @@
  const from=new URL(location.href).searchParams.get('from');
  if(from&&/^[a-z0-9_]+:[a-z0-9-]+$/i.test(from)){
   const [subject,question]=from.split(':');$('backToQuestion').href='index.html?'+new URLSearchParams({subject,question});
-  $('backToQuestion').textContent='← 보던 문제로';
+  $('backToQuestion').textContent='보던 문제로';
  }
  const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
  const norm=s=>s.toLowerCase().replace(/[\s·,()[\]-]/g,'').replaceAll('갑상선','갑상샘').replaceAll('전립선','전립샘');
@@ -42,13 +42,22 @@
   if(push)history.pushState({},'',href(key));
   $('theoryArticle').hidden=!current;$('theoryWelcome').hidden=!!current;renderList();
   if(!current){showLibrary(true);if(key)$('theoryWelcome').querySelector('h2').textContent='해당 이론을 찾을 수 없습니다. 목차에서 선택해주세요.';return;}
-  const entry=index.entries[key];showLibrary(false);$('theoryBreadcrumb').textContent=trail(entry);$('theoryTitle').textContent=entry.title;document.title=entry.title+' · 국시 이론 · 답치기';
-  $('theoryContent').replaceChildren();$('theoryStatus').textContent='이론을 불러오는 중…';$('theorySize').textContent=(entry.bytes/1024/1024).toFixed(1)+' MB';$('saveTheory').disabled=false;$('cancelTheory').hidden=true;
+  const entry=index.entries[key];showLibrary(false);$('theoryBreadcrumb').textContent=trail(entry);$('theoryTitle').textContent=entry.title;document.title=entry.title+' · 국시 이론 · SCH library';
+  $('theoryContent').replaceChildren();$('theoryStatus').textContent='이론을 불러오는 중…';$('theorySize').textContent=(entry.bytes/1024/1024).toFixed(1)+'\u00a0MB';$('saveTheory').disabled=false;$('cancelTheory').hidden=true;
   $('saveTheory').textContent='이 이론 오프라인 저장';window.scrollTo(0,0);
   try {
    const data=await content(key);if(turn!==generation)return;
    $('theoryContent').innerHTML=data.html.replaceAll('__KMLE_BASE__',base.href);
-   for(const table of $('theoryContent').querySelectorAll('table')){const wrap=node('div',null,'theory-table-wrap');table.before(wrap);wrap.append(table);}
+   for(const table of $('theoryContent').querySelectorAll('table')){const wrap=node('div',null,'theory-table-wrap');wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label','이론 표 · 좌우로 스크롤');table.before(wrap);wrap.append(table);}
+   for(const img of $('theoryContent').querySelectorAll('img')){
+     window.SCHUI?.dimensions(img);img.loading='lazy';
+     if(img.closest('a,button'))continue;
+     const button=node('button',null,'image-button');button.type='button';button.setAttribute('aria-label',(img.alt||'이론 그림')+' 확대');
+     img.before(button);button.append(img);button.addEventListener('click',()=>{
+       const enlarged=$('theoryImage').querySelector('img');enlarged.src=img.src;enlarged.alt=img.alt||'확대한 이론 그림';
+       $('theoryImage').showModal();
+     });
+   }
    // Cached media is also usable before the newest worker takes control.
    for(const media of $('theoryContent').querySelectorAll('img,video'))media.addEventListener('error',()=>{media.alt='이 그림은 인터넷 연결 또는 이론 저장 후 볼 수 있습니다.';},{once:true});
    const isSaved=await saved(entry);if(turn!==generation)return;
@@ -77,11 +86,11 @@
  for(const b of index.books){const option=node('option',b.title);option.value=b.id;$('theoryBook').append(option);}
  $('theorySearch').addEventListener('input',renderList);$('theoryBook').addEventListener('change',renderList);
  $('libraryToggle').onclick=()=>showLibrary(!document.body.classList.contains('library-open'));
- $('saveTheory').onclick=download;$('cancelTheory').onclick=()=>controller?.abort();$('theoryTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+ $('saveTheory').onclick=download;$('cancelTheory').onclick=()=>controller?.abort();$('theoryTop').onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
  document.addEventListener('click',event=>{const a=event.target.closest('a[data-theory],a.theory-internal');if(!a||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
   const key=a.dataset.theory||new URL(a.href,location.href).searchParams.get('id');if(!index.entries[key])return;event.preventDefault();show(key,true);
  });
- $('theoryContent').addEventListener('click',event=>{const img=event.target.closest('img');if(!img)return;$('theoryImage').querySelector('img').src=img.src;$('theoryImage').showModal();});
+ $('theoryContent').addEventListener('click',event=>{const img=event.target.closest('img');if(!img||img.closest('button.image-button'))return;$('theoryImage').querySelector('img').src=img.src;$('theoryImage').showModal();});
  $('closeTheoryImage').onclick=()=>$('theoryImage').close();window.addEventListener('popstate',()=>show(new URL(location.href).searchParams.get('id')));
  if(location.protocol!=='file:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
  show(new URL(location.href).searchParams.get('id'));

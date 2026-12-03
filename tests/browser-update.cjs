@@ -6,7 +6,7 @@ const path=require('node:path');
 const http=require('node:http');
 const {execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'..');
-const oldNames=['index.html','app.js','pwa.js','sw.js','offline-data.js','style.css','data.js','cloud-sync.js'];
+const oldNames=['index.html','app.js','pwa.js','sw.js','offline-data.js','style.css','data.js','cloud-sync.js','sync-core.js','manifest.webmanifest'];
 const baseline=process.env.DAPCHIGI_OLD_REF||'3d19744172e4cf6e30570b2c20829e381bc2bd2a';
 const old=Object.fromEntries(oldNames.map(n=>[n,execFileSync('git',['show',baseline+':'+n],{cwd:root,maxBuffer:60*1024*1024})]));
 const offline=JSON.parse(fs.readFileSync(path.join(root,'offline-data.js'),'utf8').replace(/^globalThis.DAPCHIGI_OFFLINE = /,'').replace(/;\s*$/,''));
@@ -37,7 +37,7 @@ const server=http.createServer((req,res)=>{
  try {
   const context=await browser.newContext({viewport:{width:390,height:844}});const page=await context.newPage();const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
-  async function menu(open){if((await page.locator('#toggleBar').getAttribute('aria-expanded')==='true')!==open)await page.locator('#toggleBar').click();}
+  async function menu(open){if((await page.locator('#toggleBar').getAttribute('aria-expanded')==='true')!==open)await page.locator('#toggleBar').click();if(open&&await page.locator('#appSettings').count()&&!(await page.locator('#appSettings').getAttribute('open')!==null))await page.locator('#appSettings > summary').click();}
   await page.goto(base+'?subject=path');
   await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>navigator.serviceWorker.controller);
   const saved=await page.evaluate(()=>{

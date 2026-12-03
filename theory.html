@@ -1,25 +1,26 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#2f6fed"><title>국시 이론 정리 · 답치기</title>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#111820" media="(prefers-color-scheme: dark)"><title>국시 이론 정리 · SCH library</title>
   <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png">
-  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="theory.css">
+  <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="apple-mobile-web-app-title" content="SCH library"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="theory.css">
 </head>
 <body class="theory-page">
-  <header class="theory-header"><a id="backToQuestion" href="index.html">← 문제 풀이</a><strong>국시 이론 정리</strong><button id="libraryToggle" aria-expanded="false" aria-controls="libraryPanel">목차·검색</button></header>
+  <a href="#theoryMain" class="skip-link">이론 본문으로 건너뛰기</a>
+  <header class="theory-header"><a class="brand" href="index.html" translate="no" aria-label="SCH library 문제 풀이"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 6v20M13 6v20M21 7l5 18"/></svg>SCH <span>library</span></a><nav class="primary-nav" aria-label="주요 화면"><a id="backToQuestion" href="index.html">문제 풀이</a><a href="theory.html" aria-current="page">이론 정리</a></nav><button id="libraryToggle" type="button" data-icon="search" aria-expanded="false" aria-controls="libraryPanel">목차·검색</button></header>
   <div class="theory-layout">
     <aside id="libraryPanel" class="theory-library">
       <h1>국시 이론 정리</h1><p class="source-label">20과목 · 711개 이론</p>
-      <label for="theorySearch">이론 찾기</label><input id="theorySearch" type="search" placeholder="질환명·단원·내용 제목 검색" autocomplete="off">
-      <label for="theoryBook">과목</label><select id="theoryBook"><option value="">전체 과목</option></select>
+      <label for="theorySearch">이론 찾기</label><input id="theorySearch" type="search" name="theorySearch" placeholder="질환명, 단원, 내용 제목…" autocomplete="off">
+      <label for="theoryBook">과목</label><select id="theoryBook" name="theoryBook"><option value="">전체 과목</option></select>
       <p id="searchCount" role="status"></p><nav id="theoryList" aria-label="이론 목차"></nav>
     </aside>
-    <main id="theoryMain">
+    <main id="theoryMain" tabindex="-1">
       <section id="theoryWelcome" class="theory-welcome"><h2>필요한 단원부터 읽어보세요</h2><p>과목별 목차나 검색에서 이론을 선택하세요. 기출 해설의 ‘참고할 국시내용’에서도 해당 이론으로 바로 이동할 수 있습니다.</p><p class="source-label">KMLE 이론 정리만 모았습니다. 원문의 표·그림과 참고 문헌을 함께 볼 수 있습니다.</p></section>
       <article id="theoryArticle" hidden>
         <p id="theoryBreadcrumb" class="source-label"></p><h1 id="theoryTitle" tabindex="-1"></h1>
-        <div class="theory-actions"><button id="saveTheory" type="button">이 이론 오프라인 저장</button><button id="cancelTheory" type="button" hidden>저장 중단</button><span id="theorySize" class="source-label"></span></div>
+        <div class="theory-actions"><button id="saveTheory" type="button" data-icon="download">이 이론 오프라인 저장</button><button id="cancelTheory" type="button" hidden>저장 중단</button><span id="theorySize" class="source-label"></span></div>
         <p id="theoryStatus" role="status" aria-live="polite"></p>
         <div id="theoryContent" class="theory-content"></div>
         <footer class="theory-footer"><p>출처: KMLE-dictionary 이론 자료 · 원문의 내용과 참고 문헌을 보존했습니다.</p><button id="theoryTop" type="button">맨 위로</button></footer>
@@ -27,6 +28,7 @@
     </main>
   </div>
   <dialog id="theoryImage"><button id="closeTheoryImage" type="button">닫기</button><img alt="확대한 이론 그림"></dialog>
+  <script src="image-sizes.js"></script><script src="ui.js"></script>
   <script src="theory-index.js"></script><script src="theory.js"></script>
 </body>
 </html>

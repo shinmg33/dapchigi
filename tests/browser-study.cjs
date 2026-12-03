@@ -17,7 +17,7 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8768/';
  try {
  const context=await browser.newContext({viewport:{width:1365,height:1000},colorScheme:'dark',serviceWorkers:'block'});
  const p=await context.newPage(), errors=[];
- p.on('pageerror',e=>errors.push(e.message));
+ p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());
  await p.addInitScript(({progress})=>{
    if(localStorage.getItem('study-test-seeded'))return;
    localStorage.setItem('study-test-seeded','1');
@@ -26,7 +26,7 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8768/';
    localStorage.setItem('dapchigi.notes.v1',JSON.stringify({path:{1:'existing memo'}}));
    localStorage.setItem('dapchigi.ainotes.v1',JSON.stringify({path_cheonan1:{'pdf-0001':'existing AI memo'}}));
  },{progress});
- await p.goto(base+'?subject=lm3'); await p.locator('.card').waitFor();
+ await p.goto(base+'?subject=lm3'); await p.locator('.card').waitFor();await p.locator('.subject-progress > summary').click();
  const gauge=await p.locator('.subject-tab').evaluateAll(buttons=>buttons.map(b=>({text:b.textContent,pct:parseFloat(b.style.getPropertyValue('--solved-percent')),width:parseFloat(getComputedStyle(b,'::before').width)/b.clientWidth*100})));
  const g=gauge.find(b=>b.text.includes('3학년')&&b.text.includes('진단검사'));
  assert.ok(Math.abs(g.pct-16/82*100)<.01); assert.ok(Math.abs(g.width-g.pct)<1);
@@ -97,10 +97,10 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8768/';
  await p.screenshot({path:path.resolve('work/study-saved-mobile.png'),fullPage:true});
  await p.locator('#toggleBar').click(); await p.selectOption('#subject','lm3');
  await p.locator('[data-filter="all"]').click();
- const tabs=p.locator('#subjectTabs');
+ await p.locator('.subject-progress > summary').click();const tabs=p.locator('#subjectTabs');
  await tabs.evaluate(e=>e.querySelector('.active').scrollIntoView({block:'nearest',inline:'center'}));
  await tabs.screenshot({path:path.resolve('work/study-gauge-mobile.png')});
- await p.selectOption('#subject','path'); await p.locator('#reveal').uncheck();
+ await p.selectOption('#subject','path'); await p.locator('#appSettings > summary').click();await p.locator('#reveal').uncheck();
  await p.locator('#jump').fill('15'); await p.locator('#jump').press('Tab');
  for(let i=0;i<2;i++){
    await p.getByRole('button',{name:'해설 보기',exact:true}).click();

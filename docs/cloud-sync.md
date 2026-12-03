@@ -4,7 +4,7 @@
 
 ## 운영 구성
 
-- Firebase 프로젝트: `dapchigi-shinmg33`, 웹 앱 `Dapchigi`.
+- Firebase 프로젝트: `dapchigi-shinmg33`, 웹 앱 `SCH library`.
 - Google 로그인만 사용하며 GitHub Pages 호스트 `shinmg33.github.io`를 허용한다.
 - Firestore Standard 기본 데이터베이스, 무료 할당량(`freeTier: true`). 배포 도구가 생성한 기본 위치는 `nam5`다. 결제 계정을 연결하지 않았다.
 - 데이터는 `users/{uid}/records/{kind}~{subject}~{question}`에 저장된다. 보안 규칙은 로그인한 본인에게만 읽기·쓰기를 허용한다.
@@ -18,7 +18,7 @@
 
 보관함의 자동 포함 여부는 동기화된 메모·AI 메모에서 계산합니다. 수동 보관 해제는 메모를 삭제하지 않습니다. 누적 오답 횟수도 같은 문항의 풀이 레코드에 저장되므로, 두 기기에서 같은 문항을 동시 편집하면 나중 편집을 사용하는 기존 충돌 규칙을 따릅니다.
 
-암기 캔버스·화면 설정·Gemini API 키와 채팅 설정은 동기화하지 않는다. 서비스워커는 Firebase 인증/API 응답을 캐시하지 않는다. 로그아웃은 기기 기록을 삭제하지 않는다.
+암기 캔버스·메뉴 열림 상태·Gemini API 키와 채팅 설정은 동기화하지 않는다. 서비스워커는 Firebase 인증/API 응답을 캐시하지 않는다. 로그아웃은 기기 기록을 삭제하지 않는다.
 
 ## 개발 및 배포
 
@@ -31,3 +31,13 @@ firebase deploy --only auth,firestore:rules,firestore:indexes --project dapchigi
 브라우저 SDK는 Firebase JS 13.4.0을 사용한다. SDK를 갱신할 때 `tools/firebase-entry.js`를 esbuild로 브라우저용 bundle/minify하여 `vendor/firebase.js`를 만들고 `tools/build_offline.py`를 다시 실행한다. 재현용 의존성과 명령은 package.json에 기록되어 있다.
 
 보안 규칙과 두 기기 동기화 검증에는 Firebase Auth/Firestore 에뮬레이터를 사용한다. 운영 Google 로그인과 실제 모바일 설치 검증 여부는 validation 문서를 확인한다.
+
+## v1.5.0 학습 조건 동기화
+
+`preferences~app~year`, `preferences~app~grade`처럼 각 설정을 독립된 레코드로 저장한다. 과목별 위치는 `preferences~position~eye`와 같은 레코드다. 연도·학년뿐 아니라 과목·단원·정렬·보기 방식·필터·모아보기·검색·답 표시·형광펜 색상이 대상이다. 메뉴 열림, 모달, 선택 중인 답, API 키는 포함하지 않는다.
+
+두 기기가 오프라인에서 서로 다른 조건을 바꾸면 둘 다 병합한다. 같은 조건을 바꾸면 나중 변경을 사용한다. 새 기기의 기본값은 시각 0으로 초기화해 이미 저장된 계정 설정을 덮어쓰지 않는다. 첫 로그인은 방문자가 공부하던 조건을 이어받고 다른 계정으로 전환할 때는 이전 계정 설정을 복사하지 않는다.
+
+메모·AI 해설·검색 입력 중에는 화면에 원격 조건을 적용하는 일을 포커스가 떠날 때까지 미룬다. 로컬에 저장된 병합 결과는 유지되므로 이후 사용자 편집도 반영한다. 이전 버전은 새 preferences 종류를 무시하며 기존 문항 기록 동기화는 계속 동작한다.
+
+보안 규칙은 본인 접근만 허용하고 설정 이름·크기를 제한한다. 브라우저에서는 종류별 값도 검증한다. `tests/preferences.test.cjs`, `tests/browser-preferences.cjs`, `tests/firestore-rules.cjs`에서 충돌, 오래된 기본값, 빈 조건 초기화, 계정 분리와 접근 거부를 검증한다.

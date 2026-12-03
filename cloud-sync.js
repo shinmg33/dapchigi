@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const {Journal, KINDS, newer} = window.DapchigiSyncCore;
+  const Preferences = window.DapchigiPreferences;
   const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
   const keys = Object.fromEntries(KINDS.map(k => [k, `dapchigi.${k}.v1`]));
   let owner = localStorage.getItem('dapchigi.sync.owner') || 'guest';
@@ -9,7 +10,15 @@
   const journalKey = who => `dapchigi.sync.journal.${who}`;
   let journal = new Journal(read(journalKey(owner), {}), device);
   const firstMigration = !Object.keys(journal.entries).length;
-  for (const kind of KINDS) journal.capture(kind, read(keys[kind], {}), firstMigration);
+  for (const kind of KINDS) {
+    if(kind==='preferences') {
+      const hasPreferences=Object.values(journal.entries).some(e=>e.kind===kind);
+      // Existing devices seed at clock zero: actual remote choices win over defaults.
+      const initial=read(keys[kind],null)||Preferences.fromLegacy(read('dapchigi.prefs.v1',{}));
+      journal.capture(kind,Preferences.clean(initial),!hasPreferences);
+      localStorage.setItem(keys[kind],JSON.stringify(journal.maps()[kind]));
+    } else journal.capture(kind, read(keys[kind], {}), firstMigration);
+  }
   let user = null, db, auth, stop, flushing = false, timer, generation = 0;
   const $ = id => document.getElementById(id);
   const status = text => { $('syncStatus').textContent = text; };
@@ -24,12 +33,16 @@
     try { journal.capture(kind, map); persist(); schedule(); }
     catch (error) { status(`기기 저장 완료 · 동기화 보류: ${error.message}`); }
   }
-  window.DAPCHIGI_SYNC = {capture};
+  window.DAPCHIGI_SYNC = {capture, capturePreferences(changes, positions) {
+    const next=Preferences.patch(journal.maps().preferences,changes,positions);
+    localStorage.setItem(keys.preferences,JSON.stringify(next));
+    capture('preferences',next);
+  }};
   $('exportStudy').addEventListener('click', () => {
     const body = JSON.stringify({format: 'dapchigi-study-v1', exportedAt: new Date().toISOString(), study: journal.maps()}, null, 2);
     const url = URL.createObjectURL(new Blob([body], {type: 'application/json'}));
     const link = document.createElement('a');
-    link.href = url; link.download = `답치기-학습기록-${new Date().toISOString().slice(0,10)}.json`;
+    link.href = url; link.download = `SCH library-학습기록-${new Date().toISOString().slice(0,10)}.json`;
     link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
   $('importStudy').addEventListener('click', () => $('studyFile').click());
@@ -39,10 +52,19 @@
     try {
       if (file.size > 10 * 1024 * 1024) throw new Error('기록 파일이 너무 큽니다.');
       const backup = JSON.parse(await file.text());
-      if (backup.format !== 'dapchigi-study-v1' || !backup.study) throw new Error('답치기에서 내보낸 기록 파일을 선택해 주세요.');
+      if (backup.format !== 'dapchigi-study-v1' || !backup.study) throw new Error('SCH library에서 내보낸 기록 파일을 선택해 주세요.');
       const maps = journal.maps(), allowed = new Map(window.DAPCHIGI.subjects.map(s => [s.id, new Set(s.items.map(i => String(i.no)))]));
       let count = 0;
       for (const kind of KINDS) {
+        if(kind==='preferences') {
+          const imported=Preferences.clean(backup.study.preferences);
+          for(const [sid,items]of Object.entries(imported))for(const [name,value]of Object.entries(items)) {
+            if(sid==='position'&&(!allowed.has(name)||!allowed.get(name).has(value)))continue;
+            if(sid==='app'&&name==='subject'&&!allowed.has(value))continue;
+            (maps.preferences[sid]??={})[name]=value;count++;
+          }
+          continue;
+        }
         for (const [sid, items] of Object.entries(backup.study[kind] || {})) {
           if (!allowed.has(sid)) continue;
           for (const [no, value] of Object.entries(items || {})) {
@@ -66,9 +88,9 @@
   });
   function schedule() {
     clearTimeout(timer);
-    if (!user) { status('이 기기에 저장 중 · 로그인하면 진도가 연결됩니다'); return; }
-    if (!navigator.onLine) { status('오프라인 · 연결되면 진도를 전송합니다'); return; }
-    status(journal.dirty.size ? '진도 동기화 중…' : '모든 변경사항 동기화됨');
+    if (!user) { status('이 기기에 저장 중 · 로그인하면 기록과 학습 조건이 연결됩니다'); return; }
+    if (!navigator.onLine) { status('오프라인 · 연결되면 기록과 학습 조건을 전송합니다'); return; }
+    status(journal.dirty.size ? '학습 동기화 중…' : '모든 변경사항 동기화됨');
     if (journal.dirty.size) timer = setTimeout(flush, 600);
   }
   async function flush() {
@@ -107,19 +129,23 @@
     user = next;
     $('cloudLogin').hidden = !!user;
     $('cloudLogout').hidden = !user;
-    $('cloudAccount').textContent = user ? `${user.displayName || user.email} · 진도 연결됨` : 'Google 계정으로 기기 간 진도 연결';
+    $('cloudAccount').textContent = user ? `${user.displayName || user.email} · 학습 연결됨` : 'Google 계정으로 학습 이어가기';
     if (!user) { schedule(); return; }
     if (owner !== user.uid) {
       persist();
       const saved = read(journalKey(user.uid), null);
       // First account adopts guest work. Switching accounts never copies another user's records.
+      if(owner==='guest'&&!saved){
+        const current=journal.maps().preferences;
+        journal.capture('preferences',Preferences.patch(Preferences.fromLegacy(read('dapchigi.prefs.v1',{})),current.app,current.position),true);
+      }
       journal = new Journal(saved || (owner === 'guest' ? journal.serialize() : {}), device);
       owner = user.uid;
       localStorage.setItem('dapchigi.sync.owner', owner);
       persist(); apply();
     }
     const current = generation;
-    status('다른 기기의 진도를 가져오는 중…');
+    status('다른 기기의 기록과 학습 조건을 가져오는 중…');
     stop = db.collection('users').doc(user.uid).collection('records').onSnapshot(snapshot => {
       if (current !== generation) return;
       let changed = false;

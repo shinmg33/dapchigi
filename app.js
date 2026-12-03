@@ -7,6 +7,7 @@
   const HL_KEY = "dapchigi.highlights.v1";
   const BOOKMARK_KEY = "dapchigi.bookmarks.v1";
   const Study = window.DapchigiStudy;
+  const Preferences = window.DapchigiPreferences;
   const HL_COLORS = ["yellow", "green", "pink"];
 
   const subjects = window.DAPCHIGI?.subjects ?? [];
@@ -24,8 +25,14 @@
       else node.setAttribute(k, v);
     }
     for (const c of [].concat(children)) if (c != null) node.append(c);
+    window.SCHUI?.decorate(node);
     return node;
   };
+
+  function zoomImage(src, alt) {
+    return el('button',{type:'button',class:'image-button','aria-label':alt+' 확대',onclick:()=>openLightbox(src)},
+      el('img',{src,alt,loading:'lazy'}));
+  }
 
   const load = (key, fallback) => {
     try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
@@ -50,20 +57,24 @@
   const saveAiNotes = () => saveStudy('ainotes', AI_NOTES_KEY, aiNotes);
   const saveHighlights = () => saveStudy('highlights', HL_KEY, highlights);
   const saveBookmarks = () => saveStudy('bookmarks', BOOKMARK_KEY, bookmarks);
-  const savePrefs = () => localStorage.setItem(PREF_KEY, JSON.stringify(prefs));
+  const savePrefs = () => {
+    Object.assign(prefs, studySettings());
+    localStorage.setItem(PREF_KEY, JSON.stringify(prefs));
+  };
 
-  let filter = "all";
-  let scopeAll = false;
+  let filter = Preferences.valid("app","filter",prefs.filter) ? prefs.filter : "all";
+  let scopeAll = prefs.scopeAll === true;
   let attemptedHere = new Set();
   let retrying = new Set();
-  let query = "";
-  let section = "";
-  let year = "";
+  let query = typeof prefs.query === "string" ? prefs.query.slice(0,500) : "";
+  let section = typeof prefs.section === "string" ? prefs.section : "";
+  let year = Preferences.valid("app","year",prefs.year) ? prefs.year : "";
   let yearMode = prefs.yearMode === "exact" ? "exact" : "since";
-  let gradeFilter = "";
+  let gradeFilter = Preferences.valid("app","grade",prefs.grade) ? prefs.grade : "";
   let tool = null; // null | "pen" | "eraser"
   let openMemos = new Set();
   let openAiEdits = new Set();
+  const aiDrafts = new Map();
   // Multi-answer items keep their in-progress selection here until graded.
   let pending = {};
   // Items whose explanation was opened manually without grading.
@@ -107,6 +118,46 @@
     else delete highlights[sid][no];
     saveHighlights();
   };
+  function studySettings() {
+    return {subject:prefs.subject, section, year, yearMode, grade:gradeFilter, sort:prefs.sort,
+      view:prefs.view, filter, scopeAll, query, reveal:prefs.reveal, hlColor:prefs.hlColor};
+  }
+  function commitPreferences(fields=Preferences.FIELDS, position=true) {
+    savePrefs();
+    const values=studySettings(), changes={subject:values.subject,...Object.fromEntries(fields.map(name=>[name,values[name]]))};
+    const sid=subject().id, positions=position&&prefs.pos[sid] ? {[sid]:prefs.pos[sid]} : {};
+    window.DAPCHIGI_SYNC?.capturePreferences(changes,positions);
+  }
+  function syncStudyURL() {
+    if(location.protocol==='file:')return;
+    const params=new URLSearchParams();params.set('subject',subject().id);
+    if(isSingle()&&queue[pos])params.set('question',queue[pos].no);
+    const defaults={section:'',year:'',yearMode:'since',grade:'',filter:'all',scopeAll:false,query:'',sort:'default'};
+    for(const [name,fallback]of Object.entries(defaults))if(studySettings()[name]!==fallback)params.set(name,String(studySettings()[name]));
+    params.set('view',prefs.view);
+    const next=location.pathname+'?'+params+location.hash;
+    if(next!==location.pathname+location.search+location.hash)history.replaceState(null,'',next);
+  }
+  function applyRemotePreferences(map, reset=false) {
+    const clean=Preferences.clean(map), values=clean.app;
+    if(reset){
+      Object.assign(prefs,{subject:subjects[0].id,reveal:false,sort:'default',view:matchMedia('(max-width: 640px)').matches?'single':'list',hlColor:'yellow',pos:{}});
+      section='';year='';yearMode='since';gradeFilter='';query='';filter='all';scopeAll=false;
+    }
+    const before=JSON.stringify([studySettings(),prefs.pos]);
+    if(values.subject&&subjectById.has(values.subject))prefs.subject=values.subject;
+    for(const name of ['sort','view','reveal','hlColor'])if(name in values)prefs[name]=values[name];
+    if('section'in values)section=values.section;if('year'in values)year=values.year;
+    if('yearMode'in values)yearMode=values.yearMode;if('grade'in values)gradeFilter=values.grade;
+    if('query'in values)query=values.query;if('filter'in values)filter=values.filter;
+    if('scopeAll'in values)scopeAll=values.scopeAll;
+    for(const [sid,no]of Object.entries(clean.position))if(subjectById.get(sid)?.items.some(it=>it.no===no))prefs.pos[sid]=no;
+    if(before===JSON.stringify([studySettings(),prefs.pos])&&!reset)return false;
+    queue=[];pos=0;pending={};peeked.clear();attemptedHere.clear();retrying.clear();openSourcePanels.clear();
+    $('#subject').value=subject().id;$('#sort').value=prefs.sort;$('#yearMode').value=yearMode;$('#search').value=query;
+    $('#hlColor').dataset.color=prefs.hlColor;
+    fillSections();fillYears();fillGrades();savePrefs();return true;
+  }
   const isSingle = () => scopeAll || prefs.view === "single";
   const isSaved = item => Study.isSaved(bookmarks[item.sid]?.[item.no], getNote(item.no,item.sid), getAiNote(item.no,item.sid));
 
@@ -476,18 +527,19 @@
     details.addEventListener('toggle', () => {
       if (!details.open || loaded) return;
       loaded = true;
-      const img = el('img', {alt:'해설이 있는 원문 전체 페이지', loading:'lazy', onclick:()=>openLightbox(doc.pages[page-1])});
-      const input = el('input', {type:'number', min:'1', max:String(doc.pages.length), 'aria-label':'원문 페이지 번호'});
+      const img = el('img', {alt:'해설이 있는 원문 전체 페이지', loading:'lazy'});
+      const imageButton=el('button',{type:'button',class:'image-button','aria-label':'원문 전체 페이지 확대',onclick:()=>openLightbox(doc.pages[page-1])},img);
+      const input = el('input', {type:'number', name:'sourcePage', inputmode:'numeric', autocomplete:'off', min:'1', max:String(doc.pages.length), 'aria-label':'원문 페이지 번호'});
       const prev = el('button', {type:'button', onclick:()=>change(page-1)}, '이전 페이지');
       const next = el('button', {type:'button', onclick:()=>change(page+1)}, '다음 페이지');
       const change = value => {
         page = Math.min(doc.pages.length, Math.max(1, Number(value) || page));
-        input.value = page; img.src = doc.pages[page-1]; img.alt = `원문 전체 ${page}쪽`;
+        input.value = page; img.src = doc.pages[page-1]; img.alt = `원문 전체 ${page}쪽`; window.SCHUI?.decorate(img);
         prev.disabled = page === 1; next.disabled = page === doc.pages.length;
       };
       input.addEventListener('change',()=>change(input.value));
       details.append(el('p', {class:'source-label'}, '잘리지 않은 전체 페이지입니다. 표·사진과 다음 페이지의 이어지는 해설을 확인할 수 있습니다.'),
-        el('div', {class:'source-navigation'}, [prev, input, el('span',{},`/ ${doc.pages.length}쪽`), next]), img);
+        el('div', {class:'source-navigation'}, [prev, input, el('span',{},`/ ${doc.pages.length}쪽`), next]), imageButton);
       change(page);
     });
     return details;
@@ -510,9 +562,7 @@
           ? "원문 페이지 전체입니다. 다른 문제나 정답이 함께 보일 수 있습니다."
           : "원문에서 문제와 해설을 함께 확인할 수 있습니다."));
       }
-      for (const src of images) details.append(el("img", {
-        src, alt: answer ? "해설 원문" : "문제 원문", loading: "lazy", onclick: () => openLightbox(src),
-      }));
+      for (const src of images) details.append(zoomImage(src, answer ? "해설 원문" : "문제 원문"));
       for (const page of pages) {
         const [x0, y0, x1, y1] = page.rect;
         const width = x1 - x0, height = y1 - y0;
@@ -563,7 +613,7 @@
         isSingle() ? el("span", {}, `· ${scopeAll ? shortTitle(subjectById.get(item.sid).title) : item.section}`) : null,
         Study.wrongCount(record(item.no,item.sid)) ? el("span", { class: "wrong-count" }, `누적 오답 ${Study.wrongCount(record(item.no,item.sid))}회`) : null,
         item.mode === "A" ? el("span", { class: "badge a" }, "최근 3개년") : null,
-        item.flag ? el("span", { class: "badge flag" }, item.imported ? "원문 답 확인" : "⚠️ 기존 답안 재검토") : null,
+        item.flag ? el("span", { class: "badge flag" }, item.imported ? "원문 답 확인" : "기존 답안 재검토") : null,
         subject().hasPdf
           ? (() => {
               const basePdf = item.pdfFile ? `pdf/${item.pdfFile}` : `pdf/${subject().id}.pdf`;
@@ -577,7 +627,7 @@
                 target: "_blank",
                 rel: "noopener",
                 title,
-              }, item.pdfPage ? `📄 원문 p.${item.pdfPage}` : "📄 원문 PDF");
+              }, item.pdfPage ? `원문 p.${item.pdfPage}` : "원문 PDF");
             })()
           : null,
       ]),
@@ -588,7 +638,7 @@
     if (item.images?.length && !item.hideQuestionFigures) {
       card.append(
         el("div", { class: "images" }, item.images.map((src) =>
-          el("img", { src, alt: `${item.no}번 문제 이미지`, loading: "lazy", onclick: () => openLightbox(src) }),
+          zoomImage(src, `${item.no}번 문제 이미지`),
         )),
       );
     }
@@ -663,7 +713,7 @@
         openMemos.has(itemKey(item)) ? openMemos.delete(itemKey(item)) : openMemos.add(itemKey(item));
         rerenderCard(item);
       },
-    }, hasNote ? "📝 메모 있음" : "📝 메모");
+    }, hasNote ? "메모 있음" : "메모");
     actions.append(memoBtn);
     const bookmarkBtn = el("button", { type: "button", class: "ghost bookmark-btn",
       "aria-pressed": String(bookmarks[item.sid]?.[item.no] === true), onclick: () => {
@@ -672,7 +722,7 @@
         else bookmarks[item.sid][item.no] = true;
         saveBookmarks(); updateBookmarkStatus(item.no); renderCollections();
         if (filter === 'saved' && !isSaved(item)) render();
-      } }, bookmarks[item.sid]?.[item.no] ? "★ 보관 중" : "☆ 별도 보관");
+      } }, bookmarks[item.sid]?.[item.no] ? "보관 중" : "별도 보관");
     actions.append(bookmarkBtn);
     actions.append(el("span", { class: "saved-reason" }, getNote(item.no).trim() || getAiNote(item.no).trim() ? "메모로 자동 보관" : ""));
     actions.append(el("button", {
@@ -680,29 +730,30 @@
       class: "ghost ai-ask-btn",
       title: "이 문제에 대해 Gemini AI 튜터에게 질문",
       onclick: () => openChatForItem?.(item.no),
-    }, "✨ AI"));
+    }, "AI 튜터"));
     if (graded) {
-      actions.append(el("span", { class: "result " + (rec.ok ? "ok" : "bad") }, rec.self
+      actions.append(el("span", { class: "result " + (rec.ok ? "ok" : "bad"), role: "status" }, rec.self
         ? (rec.ok ? "자가 확인: 완료" : "자가 확인: 복습 필요") : (rec.ok ? "정답" : "오답")));
     }
     card.append(actions);
 
     if (openMemos.has(itemKey(item)) || hasNote) {
       if (openMemos.has(itemKey(item))) {
-        const statusEl = el("span", {}, hasNote ? "저장됨" : "");
-        const ta = el("textarea", { placeholder: "이 문제에 대한 메모를 입력하세요…" });
+        const statusEl = el("span", {role:"status"}, hasNote ? "저장됨" : "");
+        const ta = el("textarea", { placeholder: "이 문제에 대한 메모를 입력하세요…", "aria-label": "문제 메모", name: "questionMemo", autocomplete: "off" });
         ta.value = getNote(item.no);
         ta.addEventListener("input", () => {
           setNote(item.no, ta.value);
           const nowHas = Boolean(ta.value.trim());
           memoBtn.classList.toggle("has-note", nowHas);
-          memoBtn.textContent = nowHas ? "📝 메모 있음" : "📝 메모";
+          memoBtn.textContent = nowHas ? "메모 있음" : "메모"; window.SCHUI?.decorate(memoBtn);
           statusEl.textContent = nowHas ? "저장됨" : "";
         });
         const clearBtn = el("button", {
           type: "button",
           class: "ghost",
           onclick: () => {
+            if(!confirm('이 문제의 메모를 삭제할까요?'))return;
             ta.value = "";
             setNote(item.no, "");
             openMemos.delete(itemKey(item));
@@ -741,7 +792,7 @@
       if (questionSource && item.questionSourceAfterAnswer) card.append(questionSource);
       if (item.hideQuestionFigures && item.images?.length) card.append(el('details', {class:'previous-question'}, [
         el('summary', {}, '원문 참고 그림 보기'),
-        el('div', {class:'images'}, item.images.map(src=>el('img', {src,alt:'원문 참고 그림',loading:'lazy',onclick:()=>openLightbox(src)}))),
+        el('div', {class:'images'}, item.images.map(src=>zoomImage(src, '원문 참고 그림'))),
       ]));
       const existingExplanation = [
         el("p", { class: "answer-line", html: item.headerHtml }),
@@ -762,7 +813,7 @@
       if (item.images_a?.length) {
         expChildren.push(
           el("div", { class: "images" }, item.images_a.map((src) =>
-            el("img", { src, alt: `${item.no}번 해설 이미지`, loading: "lazy", onclick: () => openLightbox(src) }),
+            zoomImage(src, `${item.no}번 해설 이미지`),
           )),
         );
       }
@@ -823,7 +874,7 @@
           el('details', {class:'previous-explanation'}, [el('summary', {}, '이전 해설과 형광펜 표시'), previous]),
         ]);
         if (item.images_a?.length) expWrap.append(el('div', {class:'images'}, item.images_a.map(src=>
-          el('img', {src,alt:`${item.no}번 해설 이미지`,loading:'lazy',onclick:()=>openLightbox(src)}))));
+          zoomImage(src, `${item.no}번 해설 이미지`))));
         if (answerSource) expWrap.append(renderSourcePanel(item, true));
       }
       const fullSource = renderFullSource(item);
@@ -834,13 +885,18 @@
         const aiBox = el("div", { class: "ai-saved-box" });
         const headBtns = [];
         if (isEditing) {
-          const ta = el("textarea", { class: "ai-saved-ta", placeholder: "저장된 AI 해설을 편집하세요…" });
-          ta.value = savedAi;
+          const ta = el("textarea", { class: "ai-saved-ta", "aria-label":"저장한 AI 해설 수정", name:"aiNote", autocomplete:"off", placeholder: "저장된 AI 해설을 편집하세요…" });
+          ta.value = aiDrafts.get(itemKey(item)) ?? savedAi;
+          ta.addEventListener('input',()=>{
+            if(ta.value===getAiNote(item.no))aiDrafts.delete(itemKey(item));
+            else aiDrafts.set(itemKey(item),ta.value);
+          });
           headBtns.push(
             el("button", {
               type: "button",
               onclick: () => {
                 setAiNote(item.no, ta.value);
+                aiDrafts.delete(itemKey(item));
                 openAiEdits.delete(itemKey(item));
                 if (filter === 'saved' && !isSaved(item)) render();
                 else rerenderCard(item);
@@ -850,13 +906,14 @@
               type: "button",
               class: "ghost",
               onclick: () => {
+                aiDrafts.delete(itemKey(item));
                 openAiEdits.delete(itemKey(item));
                 rerenderCard(item);
               },
             }, "취소"),
           );
           aiBox.append(
-            el("div", { class: "ai-saved-head" }, [el("strong", {}, "✨ 저장된 AI 해설"), el("div", { class: "ai-saved-btns" }, headBtns)]),
+            el("div", { class: "ai-saved-head" }, [el("strong", {}, "저장된 AI 해설"), el("div", { class: "ai-saved-btns" }, headBtns)]),
             ta,
           );
         } else {
@@ -873,6 +930,8 @@
               type: "button",
               class: "ghost",
               onclick: () => {
+                if(!confirm('저장된 AI 해설을 삭제할까요?'))return;
+                aiDrafts.delete(itemKey(item));
                 setAiNote(item.no, "");
                 openAiEdits.delete(itemKey(item));
                 if (filter === 'saved' && !isSaved(item)) render();
@@ -881,7 +940,7 @@
             }, "삭제"),
           );
           aiBox.append(
-            el("div", { class: "ai-saved-head" }, [el("strong", {}, "✨ 저장된 AI 해설"), el("div", { class: "ai-saved-btns" }, headBtns)]),
+            el("div", { class: "ai-saved-head" }, [el("strong", {}, "저장된 AI 해설"), el("div", { class: "ai-saved-btns" }, headBtns)]),
             el("div", { class: "ai-saved-body", html: renderChatMd(savedAi) }),
           );
         }
@@ -926,7 +985,7 @@
   }
 
   function rebuildQueue() {
-    const keepKey = queue[pos] ? itemKey(queue[pos]) : scopeAll ? null : `${subject().id}:${prefs.pos[subject().id]}`;
+    const keepKey = queue[pos] ? itemKey(queue[pos]) : `${prefs.subject}:${prefs.pos[prefs.subject]}`;
     queue = sortItems(scopeItems().filter(matches));
     const idx = queue.findIndex((it) => itemKey(it) === keepKey);
     pos = idx >= 0 ? idx : 0;
@@ -944,9 +1003,10 @@
     $("#next").disabled = pos >= queue.length - 1;
     if (!item) return;
     main.append(renderCard(item));
+    prefs.subject=subject().id;
     $("#activeSubjPill").textContent = shortTitle(subject().title);
     $("#subject").value = subject().id;
-    document.title = `답치기 · ${shortTitle(subject().title)}`;
+    document.title = `SCH library · ${shortTitle(subject().title)}`;
     prefs.pos[subject().id] = item.no;
     savePrefs();
   }
@@ -958,6 +1018,7 @@
     $("#hint").hidden = !single;
     for (const b of $("#view").children) {
       b.classList.toggle("active", b.dataset.view === (single ? 'single' : 'list'));
+      b.setAttribute('aria-pressed', String(b.dataset.view === (single ? 'single' : 'list')));
       b.disabled = scopeAll && b.dataset.view === 'list';
     }
     $("#reveal").disabled = blindReview();
@@ -965,7 +1026,7 @@
     $("#collectionContext").hidden = !scopeAll;
     $("#collectionLabel").textContent = `전체 과목 · ${{wrong:'틀린 문제',twice:'두 번 이상 틀린 문제',saved:'별도 보관문제'}[filter] || ''}`;
     $("#reviewHint").hidden = !blindReview();
-    for (const button of $('#filters').children) button.classList.toggle('active',!scopeAll && button.dataset.filter === filter);
+    for (const button of $('#filters').children) { button.classList.toggle('active',!scopeAll && button.dataset.filter === filter); button.setAttribute('aria-pressed',String(!scopeAll && button.dataset.filter === filter)); }
     if (single) {
       rebuildQueue();
       renderSingle();
@@ -973,6 +1034,7 @@
       renderList();
     }
     renderStats();
+    savePrefs(); syncStudyURL();
   }
 
   function go(delta) {
@@ -981,6 +1043,7 @@
     pos = next;
     renderSingle();
     renderStats();
+    commitPreferences([]); syncStudyURL();
     window.scrollTo({ top: 0 });
   }
 
@@ -1000,8 +1063,8 @@
           "button",
           {
             type: "button",
-            role: "tab",
-            "aria-selected": String(s.id === curId),
+            role: "button",
+            "aria-pressed": String(s.id === curId),
             class: "subject-tab" + (s.id === curId ? " active" : ""),
             title: `${s.title} · ${solved}/${total} 풀이 (${Math.round(percent)}%)`,
             "aria-label": `${shortTitle(s.title)}, ${total}문항 중 ${solved}문항 풀이, ${Math.round(percent)}퍼센트`,
@@ -1033,13 +1096,14 @@
     year = "";
     gradeFilter = "";
     savePrefs();
-    document.title = `답치기 · ${shortTitle(subject().title)}`;
+    document.title = `SCH library · ${shortTitle(subject().title)}`;
     const pill = $("#activeSubjPill");
     if (pill) pill.textContent = shortTitle(subject().title);
     fillSections();
     fillYears();
     fillGrades();
     render();
+    commitPreferences(['subject','section','year','grade','filter','scopeAll']);
     window.scrollTo({ top: 0 });
   }
 
@@ -1065,7 +1129,7 @@
     if (!card) return;
     const manual = bookmarks[subject().id]?.[no] === true;
     const button = card.querySelector('.bookmark-btn');
-    if (button) { button.textContent = manual ? '★ 보관 중' : '☆ 별도 보관'; button.setAttribute('aria-pressed',String(manual)); }
+    if (button) { button.textContent = manual ? '보관 중' : '별도 보관'; button.setAttribute('aria-pressed',String(manual)); window.SCHUI?.decorate(button); }
     const reason = card.querySelector('.saved-reason');
     if (reason) reason.textContent = getNote(no).trim() || getAiNote(no).trim() ? '메모로 자동 보관' : '';
   }
@@ -1087,6 +1151,7 @@
     openMemos.clear(); openAiEdits.clear(); openSourcePanels.clear();
     $('#search').value = '';
     fillSections(); fillYears(); fillGrades(); render();
+    commitPreferences(['subject','section','year','grade','query','filter','scopeAll']);
     window.scrollTo({top:0});
   }
 
@@ -1151,6 +1216,7 @@
     pos = 0;
     savePrefs();
     render();
+    commitPreferences();
     window.scrollTo({ top: 0 });
   }
 
@@ -1243,18 +1309,26 @@
       $("#list").textContent = "data.js가 없습니다. py build.py 를 먼저 실행하세요.";
       return;
     }
-    const urlSubj = new URLSearchParams(location.search).get("subject");
-    if (urlSubj && subjects.some((s) => s.id === urlSubj)) prefs.subject = urlSubj;
-    const urlQuestion = new URLSearchParams(location.search).get('question');
-    if (urlQuestion && subject().items.some(q => q.no === urlQuestion)) {
-      prefs.view = 'single'; prefs.pos[prefs.subject] = urlQuestion;
+    const urlParams=new URLSearchParams(location.search);
+    const urlSubj=urlParams.get('subject');
+    if(urlSubj&&subjectById.has(urlSubj)&&urlSubj!==prefs.subject){prefs.subject=urlSubj;section='';year='';gradeFilter='';scopeAll=false;filter='all';}
+    for(const name of ['section','year','yearMode','grade','filter','scopeAll','query','sort','view']){
+      if(!urlParams.has(name))continue;
+      const value=name==='scopeAll'?urlParams.get(name)==='true':urlParams.get(name);
+      if(!Preferences.valid('app',name,value))continue;
+      if(name==='section')section=value;else if(name==='year')year=value;else if(name==='yearMode')yearMode=value;
+      else if(name==='grade')gradeFilter=value;else if(name==='filter')filter=value;else if(name==='scopeAll')scopeAll=value;
+      else if(name==='query')query=value;else prefs[name]=value;
     }
+    const urlQuestion=urlParams.get('question');
+    if(urlQuestion&&subject().items.some(q=>q.no===urlQuestion)){prefs.view='single';prefs.pos[prefs.subject]=urlQuestion;}
+    $('#search').value=query;
     const sel = $("#subject");
     for (const s of subjects) sel.append(el("option", { value: s.id }, `${s.title} (${s.items.length})`));
     sel.value = subject().id;
-    sel.hidden = subjects.length <= 6;
+    sel.hidden = false;
     sel.addEventListener("change", () => selectSubject(sel.value));
-    document.title = `답치기 · ${shortTitle(subject().title)}`;
+    document.title = `SCH library · ${shortTitle(subject().title)}`;
     const pill = $("#activeSubjPill");
     if (pill) pill.textContent = shortTitle(subject().title);
 
@@ -1266,7 +1340,10 @@
       topbar?.classList.toggle("collapsed", c);
       if (controls) controls.hidden = c;
       if (toggleBtn) {
-        toggleBtn.textContent = c ? "☰ 메뉴 펼치기" : "▲ 메뉴 접기";
+        toggleBtn.setAttribute('aria-label', c ? '학습 메뉴 펼치기' : '학습 메뉴 접기');
+        toggleBtn.dataset.icon = c ? 'menu' : 'close';
+        toggleBtn.innerHTML = '<span class="desktop-label">' + (c ? '학습 메뉴' : '메뉴 접기') + '</span>';
+        window.SCHUI?.decorate(toggleBtn);
         toggleBtn.setAttribute("aria-expanded", String(!c));
       }
     };
@@ -1401,6 +1478,15 @@
       syncTools();
     });
 
+    for(const [id,fields]of Object.entries({section:['section'],year:['year'],yearMode:['yearMode'],grade:['grade'],sort:['sort'],reveal:['reveal']})){
+      $('#'+id).addEventListener('change',()=>commitPreferences(fields));
+    }
+    $('#view').addEventListener('click',e=>{if(e.target.closest('[data-view]'))commitPreferences(['view']);});
+    $('#filters').addEventListener('click',e=>{if(e.target.closest('[data-filter]'))commitPreferences(['filter','scopeAll','subject','section']);});
+    $('#hlColor').addEventListener('click',()=>commitPreferences(['hlColor'],false));
+    $('#jump').addEventListener('change',()=>{commitPreferences([]);syncStudyURL();});
+    $('#search').maxLength=500;
+    $('#search').addEventListener('input',()=>commitPreferences(['query']));
     render();
   }
 
@@ -1554,7 +1640,7 @@
       const s = subject();
       const loaded = await loadCanvas(s.id);
       cur = { sid: s.id, html: migrateLegacy(loaded) };
-      $("#canvasTitle").textContent = `🎨 ${s.title} — 암기 캔버스`;
+      $("#canvasTitle").textContent = `${s.title} · 암기 캔버스`;
       editor.innerHTML = cur.html || "";
       statusEl.textContent = hasContent(cur) ? "불러옴" : "";
       modal.hidden = false;
@@ -1705,6 +1791,7 @@
     $("#chatCloseBtn")?.addEventListener("click", () => toggleChatPane(false));
     $("#chatSettingsBtn")?.addEventListener("click", () => { settingsEl.hidden = !settingsEl.hidden; });
     $("#chatClearBtn")?.addEventListener("click", () => {
+      if(history.length&&!confirm('AI 튜터의 대화 내역을 지울까요?'))return;
       history = [];
       msgList.replaceChildren();
     });
@@ -1924,6 +2011,15 @@
 
     const resizer = $("#chatResizer");
     let resizing = null;
+    resizer?.setAttribute('role','separator');resizer?.setAttribute('aria-orientation','vertical');
+    resizer?.setAttribute('aria-label','AI 튜터 너비 조절');resizer?.setAttribute('tabindex','0');
+    resizer?.addEventListener('keydown',e=>{
+      if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();
+      const max=Math.max(340,Math.round(innerWidth*.75));
+      cfg.width=e.key==='Home'?340:e.key==='End'?max:Math.max(340,Math.min(max,(cfg.width||480)+(e.key==='ArrowLeft'?40:-40)));
+      document.documentElement.style.setProperty('--chat-w',`${cfg.width}px`);saveCfg();
+      resizer.setAttribute('aria-valuenow',String(cfg.width));
+    });
     resizer?.addEventListener("pointerdown", (e) => {
       e.preventDefault();
       resizing = e.pointerId;
@@ -1947,21 +2043,26 @@
   }
 
   let studyOwner = localStorage.getItem('dapchigi.sync.owner') || 'guest';
+  window.addEventListener('beforeunload',event=>{if(aiDrafts.size){event.preventDefault();event.returnValue='';}});
+  let deferredPreferences=null, deferredRemote=false;
+  const editing=()=>document.activeElement?.matches('textarea,[contenteditable="true"],#search');
   window.addEventListener('dapchigi:remote', event => {
-    const nextOwner = localStorage.getItem('dapchigi.sync.owner') || 'guest';
-    const ownerChanged = studyOwner !== nextOwner;
-    if (ownerChanged) {
-      studyOwner = nextOwner;
-      pending = {}; peeked.clear(); attemptedHere.clear(); retrying.clear();
-      openMemos.clear(); openAiEdits.clear(); openSourcePanels.clear();
+    const nextOwner=localStorage.getItem('dapchigi.sync.owner')||'guest', ownerChanged=studyOwner!==nextOwner;
+    if(ownerChanged){studyOwner=nextOwner;pending={};peeked.clear();attemptedHere.clear();retrying.clear();openMemos.clear();openAiEdits.clear();aiDrafts.clear();openSourcePanels.clear();deferredPreferences=null;deferredRemote=false;}
+    for(const [kind,target]of Object.entries({progress,notes,ainotes:aiNotes,highlights,bookmarks})){
+      for(const key of Object.keys(target))delete target[key];Object.assign(target,event.detail[kind]||{});
     }
-    for (const [kind, target] of Object.entries({progress, notes, ainotes: aiNotes, highlights, bookmarks})) {
-      for (const key of Object.keys(target)) delete target[key];
-      Object.assign(target, event.detail[kind] || {});
+    if(!ownerChanged&&editing()){
+      deferredPreferences=event.detail.preferences;deferredRemote=true;renderStats();return;
     }
-    // Do not replace a textarea while the user is typing a memo.
-    if (ownerChanged || !document.activeElement?.matches('textarea, [contenteditable="true"]')) render();
-    else renderStats();
+    applyRemotePreferences(event.detail.preferences,ownerChanged);render();
   });
+  document.addEventListener('focusout',()=>setTimeout(()=>{
+    if(!deferredRemote||editing())return;
+    // A user may have edited one setting while remote changes were queued.
+    // Read the merged journal snapshot, including that local patch.
+    applyRemotePreferences(load('dapchigi.preferences.v1',deferredPreferences));
+    deferredPreferences=null;deferredRemote=false;render();
+  },0));
   init();
 })();

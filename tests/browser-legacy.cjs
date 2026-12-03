@@ -51,7 +51,7 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8768/';
  await context.close();
  const offline=await browser.newContext({viewport:{width:390,height:844}});const p=await offline.newPage();
  await p.goto(base+'?subject=path');await p.waitForFunction(()=>navigator.serviceWorker.controller);
- await p.locator('#toggleBar').click();await p.locator('#openOffline').click();await p.locator('#downloadSubject').click();
+ await p.locator('#toggleBar').click();await p.locator('#appSettings > summary').click();await p.locator('#openOffline').click();await p.locator('#downloadSubject').click();
  await p.waitForFunction(()=>document.querySelector('#downloadStatus').textContent.includes('다운로드 완료'),null,{timeout:90000});
  await p.locator('#closeOffline').click();await p.locator('#toggleBar').click();await offline.setOffline(true);await p.reload();
  await p.locator('[data-source-kind="question"] summary').click();await p.locator('[data-source-kind="question"] img').evaluate(img=>img.decode());

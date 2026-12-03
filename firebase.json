@@ -1,5 +1,5 @@
 {
   "firestore": {"rules": "firestore.rules", "indexes": "firestore.indexes.json"},
-  "auth": {"providers": {"googleSignIn": {"oAuthBrandDisplayName": "Dapchigi", "supportEmail": "shinmg332@gmail.com", "authorizedRedirectUris": ["https://shinmg33.github.io", "https://dapchigi-shinmg33.firebaseapp.com/__/auth/handler"]}}},
+  "auth": {"providers": {"googleSignIn": {"oAuthBrandDisplayName": "SCH library", "supportEmail": "shinmg332@gmail.com", "authorizedRedirectUris": ["https://shinmg33.github.io", "https://dapchigi-shinmg33.firebaseapp.com/__/auth/handler"]}}},
   "emulators": {"auth": {"port": 9099}, "firestore": {"port": 8080}, "ui": {"enabled": false}, "singleProjectMode": true}
 }
