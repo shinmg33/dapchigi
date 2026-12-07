@@ -529,11 +529,7 @@
     clip.style.maxWidth = `${Math.max(260, width*2)}px`;
     clip.addEventListener('click', () => {
       if (!img.complete || !img.naturalWidth) return;
-      const sx=img.naturalWidth/page.size[0], sy=img.naturalHeight/page.size[1];
-      const canvas=document.createElement('canvas');
-      canvas.width=Math.round(width*sx);canvas.height=Math.round(height*sy);
-      canvas.getContext('2d').drawImage(img,x0*sx,y0*sy,width*sx,height*sy,0,0,canvas.width,canvas.height);
-      openLightbox(canvas.toDataURL('image/png'));
+      openLightbox(page.src, page);
     });
     return clip;
   }
@@ -591,11 +587,7 @@
         clip.style.aspectRatio = `${width} / ${height}`;
         clip.addEventListener("click", () => {
           if (!img.complete || !img.naturalWidth) return;
-          const scaleX = img.naturalWidth / page.size[0], scaleY = img.naturalHeight / page.size[1];
-          const canvas = document.createElement("canvas");
-          canvas.width = Math.round(width * scaleX); canvas.height = Math.round(height * scaleY);
-          canvas.getContext("2d").drawImage(img, x0 * scaleX, y0 * scaleY, width * scaleX, height * scaleY, 0, 0, canvas.width, canvas.height);
-          openLightbox(canvas.toDataURL("image/png"));
+          openLightbox(page.src, page);
         });
         details.append(el("figure", { class: "source-region" }, [clip, el("figcaption", {}, `PDF ${page.page}쪽 · 눌러서 확대`)]));
       }
@@ -1201,12 +1193,20 @@
     window.scrollTo({top:0});
   }
 
-  let lightboxZoom = 1, lightboxFocus = null, previousOverflow = "";
+  let lightboxZoom = 1, lightboxFocus = null, previousOverflow = "", lightboxRegion = null;
   function resizeLightbox() {
-    const img = $("#lightbox img"), viewport = $("#lightboxViewport");
-    if (!img.naturalWidth || $("#lightbox").hidden) return;
-    const fit = Math.min((viewport.clientWidth - 32) / img.naturalWidth, (viewport.clientHeight - 32) / img.naturalHeight, 1);
-    img.style.width = `${img.naturalWidth * fit * lightboxZoom}px`;
+    const img = $("#lightbox img"), viewport = $("#lightboxViewport"), frame = $("#lightboxFrame");
+    if (!img.complete || !img.naturalWidth || $("#lightbox").hidden) return;
+    // Clip the original image in the DOM: file:// images cannot be exported from canvas.
+    // Keep neighboring questions/answers outside the frame even when zoomed.
+    const sx = lightboxRegion ? img.naturalWidth / lightboxRegion.size[0] : 1;
+    const sy = lightboxRegion ? img.naturalHeight / lightboxRegion.size[1] : 1;
+    const [x0,y0,x1,y1] = lightboxRegion?.rect || [0,0,img.naturalWidth,img.naturalHeight];
+    const width = (x1-x0)*sx, height = (y1-y0)*sy;
+    const fit = Math.min((viewport.clientWidth - 32) / width, (viewport.clientHeight - 32) / height, 1);
+    const scale = fit * lightboxZoom;
+    frame.style.width = `${width*scale}px`; frame.style.height = `${height*scale}px`;
+    img.style.cssText = `width:${img.naturalWidth*scale}px;height:${img.naturalHeight*scale}px;left:${-x0*sx*scale}px;top:${-y0*sy*scale}px;`;
     $("#zoomLevel").textContent = `${lightboxZoom}×`;
     $("#zoomOut").disabled = lightboxZoom <= 1;
     $("#zoomIn").disabled = lightboxZoom >= 4;
@@ -1216,12 +1216,13 @@
     document.body.style.overflow = previousOverflow;
     lightboxFocus?.focus?.({ preventScroll: true });
   }
-  function openLightbox(src) {
+  function openLightbox(src, region = null) {
     const box = $("#lightbox");
     lightboxFocus = document.activeElement;
     previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     lightboxZoom = 1;
+    lightboxRegion = region;
     box.querySelector("img").onload = resizeLightbox;
     box.querySelector("img").src = src;
     box.hidden = false;

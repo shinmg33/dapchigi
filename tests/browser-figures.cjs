@@ -30,15 +30,17 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8770/dapchigi/';
   await page.locator('.question-figures').screenshot({path:path.resolve('work/solver-em43-mobile.png')});
   await page.locator('.question-figures button').click();
   await page.waitForFunction(()=>document.querySelector('#lightbox img')?.naturalWidth>0);
-  const result=await page.locator('#lightbox img').evaluate(img=>{
-   const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
-   c.getContext('2d').drawImage(img,0,0);const {data}=c.getContext('2d').getImageData(0,0,c.width,c.height);
+  const result=await page.locator('#lightbox img').evaluate((img,region)=>{
+   const [x0,y0,x1,y1]=region.rect,sx=img.naturalWidth/region.size[0],sy=img.naturalHeight/region.size[1];
+   const c=document.createElement('canvas');c.width=Math.round((x1-x0)*sx);c.height=Math.round((y1-y0)*sy);
+   c.getContext('2d').drawImage(img,x0*sx,y0*sy,c.width,c.height,0,0,c.width,c.height);
+   const {data}=c.getContext('2d').getImageData(0,0,c.width,c.height);
    // SpO2 rectangle in the upper-right of the monitor, not red blood-pressure digits below it.
    let red=0;for(let y=Math.floor(c.height*.37);y<c.height*.52;y++)for(let x=Math.floor(c.width*.61);x<c.width*.9;x++){
     const i=(y*c.width+x)*4;if(data[i]>160&&data[i+1]<100&&data[i+2]<100)red++;
    }
    return {width:c.width,height:c.height,red};
-  });
+  },revisions.em['43'].regions[0]);
   assert.ok(result.width>300&&result.height<400,'zoom contains only the reviewed crop, not the full page');
   assert.ok(result.red>50,'source red rectangle survives rendering and zoom');
   await page.keyboard.press('Escape');

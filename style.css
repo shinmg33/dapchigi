@@ -363,7 +363,8 @@ main { max-width: 900px; margin: 16px auto 80px; padding: 0 16px; }
 .lightbox-tools { display: flex; flex: none; justify-content: center; align-items: center; gap: 8px; padding: 10px 8px; color: white; }
 .lightbox-tools button { min-width: 40px; min-height: 40px; color: var(--text); }
 #lightboxViewport { flex: 1; min-height: 0; overflow: auto; padding: 16px; overscroll-behavior: contain; }
-#lightbox img { display: block; max-width: none; max-height: none; height: auto; margin: 0 auto; background: #fff; border-radius: 8px; }
+#lightboxFrame { position: relative; overflow: hidden; margin: 0 auto; background: #fff; border-radius: 8px; }
+#lightbox img { position: absolute; display: block; max-width: none; max-height: none; margin: 0; }
 
 .tool-group { display: inline-flex; align-items: center; gap: 4px; }
 .tool-group button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
