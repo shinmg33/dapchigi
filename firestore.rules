@@ -8,7 +8,7 @@ service cloud.firestore {
         return d.keys().hasOnly(['kind', 'sid', 'no', 'payload', 'clock', 'op'])
           && d.kind in ['progress', 'notes', 'ainotes', 'highlights', 'bookmarks', 'preferences']
           && (d.kind != 'preferences' || (d.payload.size() <= 4096 &&
-            ((d.sid == 'app' && d.no in ['subject','section','year','yearMode','grade','sort','view','filter','scopeAll','query','reveal','hlColor'])
+            ((d.sid == 'app' && d.no in ['subject','section','year','yearMode','grade','sort','view','filter','scopeAll','query','reveal','hlColor','floatingAnswers'])
               || (d.sid == 'position' && d.no.matches('^[a-z0-9_]+$')))))
           && d.sid is string && d.sid.matches('^[a-z0-9_]+$') && d.sid.size() <= 60
           && d.no is string && d.no.matches('^[a-zA-Z0-9_-]+$') && d.no.size() <= 60

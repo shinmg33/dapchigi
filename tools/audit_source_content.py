@@ -23,7 +23,7 @@ def main():
         for q in items:
             doc=data['sourceDocuments'][q['sourceDocument']]
             assert 1<=q['sourceAnswerStartPage']<=len(doc['pages']), (sid,q['no'])
-            for field in ['sourcePages','sourceAnswerPages']:
+            for field in ['sourcePages','sourceAnswerPages','questionFigureRegions']:
                 for p in q.get(field,[]):
                     assert p['src'] in doc['pages'],(sid,q['no'],p['src'])
     used={q['sourceDocument'] for s in data['subjects'] for q in s['items']}

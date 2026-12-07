@@ -138,6 +138,27 @@ h1 { font-size: 20px; margin: 0; }
 .review-subject[hidden] { display: none; }
 .review-subject > span { flex: none; font-weight: 600; }
 .review-subject select { flex: 1; min-width: 0; width: 100%; min-height: 44px; }
+
+/* Answer controls stay reachable while a long question is being read. */
+html { scroll-padding-bottom: var(--answer-dock-space, 0px); }
+.result, .explain { scroll-margin-top: 80px; }
+.floating-answers { position: fixed; z-index: 50; bottom: 0; left: 50%; transform: translateX(-50%); width: min(calc(100% - 24px), 760px); padding: 6px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--card); border: 1px solid var(--line); border-bottom: 0; border-radius: 16px 16px 0 0; box-shadow: 0 -6px 24px rgb(0 0 0 / 9%); }
+.floating-answers[hidden], .floating-numbers[hidden], .floating-choices[hidden] { display: none; }
+.floating-head, .floating-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.floating-head strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .8125rem; }
+.floating-head button { border: 0; background: transparent; color: var(--accent); flex: none; padding: 6px 4px; }
+.floating-answers button { min-height: 44px; touch-action: manipulation; }
+.floating-numbers { display: grid; grid-template-columns: repeat(var(--answer-columns, 5), minmax(0, 1fr)); gap: 6px; }
+.floating-number { padding: 4px; font-size: 1rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.floating-answers [aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.floating-choices { display: grid; gap: 8px; max-height: min(35vh, 280px); max-height: min(35dvh, 280px); overflow-y: auto; overscroll-behavior: contain; padding: 2px; }
+.floating-choice { display: flex; gap: 12px; text-align: left; align-items: baseline; padding: 10px 12px; font-size: 1rem; font-weight: 450; line-height: 1.6; overflow-wrap: anywhere; }
+.floating-choice:not([aria-pressed="true"]), .floating-number:not([aria-pressed="true"]) { color: var(--text); background: var(--card); border-color: var(--line); }
+.floating-choice .floating-num { min-width: 1em; color: var(--muted); font-weight: 650; }
+.floating-foot { margin-top: 8px; }
+#floatingSelection { font-size: .8125rem; color: var(--muted); }
+#floatingSubmit { padding: 8px 16px; flex: none; background: var(--accent-fill); color: white; border-color: var(--accent-fill); }
+#floatingSubmit:disabled { background: var(--card); border-color: var(--line); color: var(--muted); opacity: 1; }
 .review-hint { max-width: 900px; margin: 8px auto 0; padding: 0 16px; font-size: 13px; color: var(--muted); }
 .saved-reason, .wrong-count { font-size: 12px; color: var(--muted); }
 .answer-resolution { padding: 10px 12px; margin-bottom: 14px; border: 1px solid var(--line); background: rgba(47,111,237,.08); border-radius: 4px; }
@@ -245,11 +266,13 @@ main { max-width: 900px; margin: 16px auto 80px; padding: 0 16px; }
 .structured-card .images img, .imported-card .images img { width: auto; max-width: 100%; height: auto; max-height: 420px; margin-bottom: 8px; background: #fff; }
 .photo-card .images img { width: 100%; max-height: none; }
 .source-pages { margin: 12px 0; color: var(--muted); }
+.question-figures { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin: 16px 0 24px; }
+.question-figures .source-clip { width: 100%; }
 .source-pages summary { cursor: pointer; font-size: 14px; }
 .source-pages img { display: block; width: 100%; height: auto; margin-top: 8px; background: white; border-radius: 8px; cursor: zoom-in; }
 .source-region { margin: 12px 0; }
 .source-clip { position: relative; overflow: hidden; display: block; width: 100%; padding: 0; background: white; cursor: zoom-in; }
-.source-clip img { position: absolute; max-width: none; margin: 0; border-radius: 0; }
+.source-clip img { position: absolute; height: auto; max-width: none; margin: 0; border-radius: 0; }
 .source-region figcaption { margin-top: 4px; font-size: 12px; }
 .source-pages summary, .study-explanation summary { min-height: 36px; padding: 5px 0; cursor: pointer; }
 .study-explanation { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 8px; }
@@ -693,7 +716,7 @@ body.tool-eraser mark.hl { touch-action: manipulation; }
 
 /* SCH library: shared interaction and reading surfaces. */
 html { scroll-padding-top: 80px; }
-body { font-size: 1rem; line-height: 1.7; -webkit-tap-highlight-color: rgba(37,89,184,.15); padding-bottom: env(safe-area-inset-bottom); }
+body { font-size: 1rem; line-height: 1.7; -webkit-tap-highlight-color: rgba(37,89,184,.15); padding-bottom: max(env(safe-area-inset-bottom), var(--answer-dock-space, 0px)); }
 ::selection { background: var(--accent-soft); color: var(--text); }
 button, a, summary, select, input, textarea { touch-action: manipulation; }
 button, a, input, textarea, select, summary, [tabindex], [contenteditable] { scroll-margin-block: 80px 24px; }

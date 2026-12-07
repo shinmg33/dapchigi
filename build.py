@@ -17,6 +17,7 @@ from tools.explanation_revisions import apply_revisions
 from tools.source_recovery import apply_source_repairs, source_file
 from tools.question_revisions import apply_question_revisions
 from tools.learner_revisions import apply_learner_revisions, apply_learner_sources
+from tools.figure_revisions import apply_figure_revisions
 
 ROOT = Path(__file__).parent
 CONTENT = ROOT / "content"
@@ -166,6 +167,8 @@ def main() -> None:
     learner_sources = json.loads(learner_sources_path.read_text(encoding='utf-8')) if learner_sources_path.exists() else {}
     catalog_path = CONTENT / 'source-catalog.json'
     catalog = json.loads(catalog_path.read_text(encoding='utf-8')) if catalog_path.exists() else {}
+    figure_path = CONTENT / 'figure-revisions.json'
+    figure_revisions = json.loads(figure_path.read_text(encoding='utf-8')) if figure_path.exists() else {}
     for subj in SUBJECTS:
         batches = sorted((CONTENT / subj["id"]).glob("b*.md"))
         items = []
@@ -207,6 +210,7 @@ def main() -> None:
         apply_question_revisions(items, question_revisions.get(subj['id'], {}))
         apply_learner_revisions(items, learner_revisions.get(subj['id'], {}))
         apply_learner_sources(items, learner_sources.get(subj['id'], {}))
+        apply_figure_revisions(items, figure_revisions.get(subj['id'], {}), catalog)
         for item in items:
             file = source_file(item, subj['id'])
             if file in catalog:
@@ -221,7 +225,9 @@ def main() -> None:
                     item[field] = [aliases.get(p,p) for p in item[field]]
             # Repeated decorative "문제풀이" heading extracted as a question figure.
             if 'images' in item:
-                item['images'] = [p for p in item['images'] if p != 'assets/img/cs/p0104_2.webp']
+                item['images'] = [p for p in item['images'] if p not in {
+                    'assets/img/cs/p0104_2.webp', 'assets/img/cs/p0001_2.webp',
+                    'assets/img/cs/p0042_2.webp'}]
         subjects.append({**subj, "hasPdf": has_pdf, "items": items})
         print(f"{subj['id']}: {len(batches)}개 묶음, {len(items)}문제")
 

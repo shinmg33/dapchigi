@@ -7,7 +7,7 @@ const ASSETS = 'dapchigi-assets-v1';
 const base = new URL('./', self.location.href);
 const files = ['index.html', 'style.css', 'data.js', 'filters.js', 'study-core.js', 'app.js', 'pwa.js',
   'offline-data.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
-  'vendor/firebase.js', 'cloud-config.js', 'sync-core.js', 'cloud-sync.js',
+  'vendor/firebase.js', 'cloud-config.js', 'sync-core.js', 'cloud-sync.js', 'floating-answers.js',
   'theory.html', 'theory.css', 'theory.js', 'theory-index.js', 'kmle-links.js', 'ui.js', 'preferences.js', 'image-sizes.js', 'assets/fonts/PretendardVariable.woff2', 'assets/fonts/OFL.txt', 'icons/library.svg'];
 const theoryBase = new URL(self.DAPCHIGI_THEORY_INDEX.base, base);
 const shellURLs = new Set(files.map(path => new URL(path, base).href));
@@ -24,9 +24,11 @@ async function cachedImage(cache, key, hash) {
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
+    const existed = await caches.has(SHELL);
     const cache = await caches.open(SHELL);
+    if (existed && (await Promise.all(files.map(path => cache.match(new URL(path, base))))).every(Boolean)) return;
     try { await cache.addAll(files.map(path => new Request(new URL(path, base), {cache: 'reload'}))); }
-    catch (error) { await caches.delete(SHELL); throw error; }
+    catch (error) { if (!existed) await caches.delete(SHELL); throw error; }
   })());
 });
 self.addEventListener('activate', event => {
@@ -37,6 +39,7 @@ self.addEventListener('activate', event => {
   })());
 });
 self.addEventListener('message', event => {
+  if (event.data?.type === 'GET_RELEASE') event.ports[0]?.postMessage({version: RELEASE, appVersion: self.DAPCHIGI_OFFLINE.appVersion});
   if (event.data?.type === 'SKIP_WAITING') self.skipWaiting();
 });
 self.addEventListener('fetch', event => {

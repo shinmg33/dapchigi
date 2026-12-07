@@ -1,0 +1,2367 @@
+{
+  "em": {
+    "43": {
+      "sourceHash": "ec743f56efd84bc6afa928b27ae41ae595cd5fdff1c25abf0cc1119dd81e4246",
+      "file": "em.pdf",
+      "pdfHash": "7ee1ef3656d446452fc0cd1130153701bc141c5bca2417da320a86d58d1cd2ea",
+      "reason": "PDF에 겹쳐 그린 사각형·화살표·동그라미 또는 가림 표시를 원문 그대로 보존했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/em/p0018.webp",
+          "page": 18,
+          "rect": [
+            38.0,
+            330.0,
+            305.0,
+            546.0
+          ],
+          "size": [
+            595.0,
+            842.0
+          ]
+        }
+      ]
+    },
+    "302": {
+      "sourceHash": "2d4b7cdc90b03f9f17413e535211c2c1390fe8bac5ec0d49ddddc8e54f239cde",
+      "file": "em.pdf",
+      "pdfHash": "7ee1ef3656d446452fc0cd1130153701bc141c5bca2417da320a86d58d1cd2ea",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/em/p0137.webp",
+          "page": 137,
+          "rect": [
+            38.0,
+            600.0,
+            412.0,
+            670.0
+          ],
+          "size": [
+            595.0,
+            842.0
+          ]
+        }
+      ],
+      "patch": {
+        "stem": "다음 심전도를 보고 알 수 있는 것은? (원문 복원자가 참고 심전도를 첨부한 문항입니다.)"
+      }
+    },
+    "337": {
+      "sourceHash": "cf6ee898dfe71e7a830c252cc3ffc9369cd9dfc0fd31f39442356f04b3f26361",
+      "file": "em.pdf",
+      "pdfHash": "7ee1ef3656d446452fc0cd1130153701bc141c5bca2417da320a86d58d1cd2ea",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/em/p0156.webp",
+          "page": 156,
+          "rect": [
+            36.0,
+            398.0,
+            191.0,
+            454.0
+          ],
+          "size": [
+            595.0,
+            842.0
+          ]
+        }
+      ]
+    },
+    "308": {
+      "sourceHash": "e43f8463f0179c9195e31a1ca5dcaab493e06d85745467d149330c67262e06a0",
+      "file": "em.pdf",
+      "pdfHash": "7ee1ef3656d446452fc0cd1130153701bc141c5bca2417da320a86d58d1cd2ea",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/em/p0139.webp",
+          "page": 139,
+          "rect": [
+            38.0,
+            346.0,
+            354.0,
+            515.0
+          ],
+          "size": [
+            595.0,
+            842.0
+          ]
+        }
+      ]
+    },
+    "318": {
+      "sourceHash": "a0cc6f31ec32d5fe89f4e7bd377b9d2425b8699d7a27ee0ab04f6b9d115e2bd6",
+      "file": "em.pdf",
+      "pdfHash": "7ee1ef3656d446452fc0cd1130153701bc141c5bca2417da320a86d58d1cd2ea",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/em/p0144.webp",
+          "page": 144,
+          "rect": [
+            43.0,
+            362.0,
+            398.0,
+            533.0
+          ],
+          "size": [
+            595.0,
+            842.0
+          ]
+        }
+      ]
+    },
+    "323": {
+      "sourceHash": "7b217cfdc23cd67cf426c70a874d97a0e8e27249069d8ae598d57e59811858ba",
+      "file": "em.pdf",
+      "pdfHash": "7ee1ef3656d446452fc0cd1130153701bc141c5bca2417da320a86d58d1cd2ea",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/em/p0147.webp",
+          "page": 147,
+          "rect": [
+            38.0,
+            526.0,
+            299.0,
+            695.0
+          ],
+          "size": [
+            595.0,
+            842.0
+          ]
+        }
+      ]
+    },
+    "344": {
+      "sourceHash": "0782f8de2874590d24b6aa1bb11477d5d2f38395289db2b3b5242c996cf9db2d",
+      "file": "em.pdf",
+      "pdfHash": "7ee1ef3656d446452fc0cd1130153701bc141c5bca2417da320a86d58d1cd2ea",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/em/p0161.webp",
+          "page": 161,
+          "rect": [
+            38.0,
+            245.0,
+            307.0,
+            380.0
+          ],
+          "size": [
+            595.0,
+            842.0
+          ]
+        }
+      ]
+    },
+    "355": {
+      "sourceHash": "cc04969a5e5f7cb6f0d4b80b3c20d4698be0c151984c422e0cdd01051a1c8132",
+      "file": "em.pdf",
+      "pdfHash": "7ee1ef3656d446452fc0cd1130153701bc141c5bca2417da320a86d58d1cd2ea",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/em/p0167.webp",
+          "page": 167,
+          "rect": [
+            39.0,
+            462.0,
+            377.0,
+            631.0
+          ],
+          "size": [
+            595.0,
+            842.0
+          ]
+        }
+      ]
+    },
+    "370-2": {
+      "sourceHash": "a96f645fd673e1c386abe47f794635a26e76aed76dbaf4fe4737093b7d12a481",
+      "file": "em.pdf",
+      "pdfHash": "7ee1ef3656d446452fc0cd1130153701bc141c5bca2417da320a86d58d1cd2ea",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/em/p0176.webp",
+          "page": 176,
+          "rect": [
+            38.0,
+            168.0,
+            301.0,
+            339.0
+          ],
+          "size": [
+            595.0,
+            842.0
+          ]
+        }
+      ],
+      "patch": {
+        "stem": "만성신부전으로 혈액투석 중인 환자가 어지럼증과 전신무력감으로 내원하여 시행한 심전도이다. 이 환자의 치료로 적절한 것은?"
+      }
+    }
+  },
+  "og": {
+    "87": {
+      "sourceHash": "f8535fa2020ec684213d23c565045f1712bcab5cc03f11bf0aefecee57914e30",
+      "file": "og.pdf",
+      "pdfHash": "09b1976396877821427399a3a4154e325428cbfd8dc252e08cdb293e49ca0516",
+      "reason": "PDF에 겹쳐 그린 사각형·화살표·동그라미 또는 가림 표시를 원문 그대로 보존했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/og/p0039.webp",
+          "page": 39,
+          "rect": [
+            36.0,
+            20.0,
+            174.0,
+            142.0
+          ],
+          "size": [
+            594.9600219726562,
+            840.9600219726562
+          ]
+        }
+      ]
+    },
+    "209": {
+      "sourceHash": "d4811cd1c3993e986283f07ece518490d34e88fbb53640a77390b3252868235b",
+      "file": "og.pdf",
+      "pdfHash": "09b1976396877821427399a3a4154e325428cbfd8dc252e08cdb293e49ca0516",
+      "reason": "PDF에 겹쳐 그린 사각형·화살표·동그라미 또는 가림 표시를 원문 그대로 보존했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/og/p0108.webp",
+          "page": 108,
+          "rect": [
+            35.0,
+            344.0,
+            457.0,
+            473.0
+          ],
+          "size": [
+            594.9600219726562,
+            840.9600219726562
+          ]
+        }
+      ]
+    }
+  },
+  "su": {
+    "412": {
+      "sourceHash": "8b6d570fa928f179dbca369a1a8deaa849fe27e496d2f94257103b8b9e6940ed",
+      "file": "su.pdf",
+      "pdfHash": "c3bae4cbdb3527a23bf9be1e99f3c868432d1d3f3b9fa18757b455d0a93c3575",
+      "reason": "PDF에 겹쳐 그린 사각형·화살표·동그라미 또는 가림 표시를 원문 그대로 보존했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/su/p0195.webp",
+          "page": 195,
+          "rect": [
+            70.0,
+            341.0,
+            265.0,
+            522.0
+          ],
+          "size": [
+            595.3200073242188,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "714": {
+      "sourceHash": "73e0275b4cc42bb402eeda4fc689c11eb3b06e1c17a56add184d17114972f0d6",
+      "file": "su.pdf",
+      "pdfHash": "c3bae4cbdb3527a23bf9be1e99f3c868432d1d3f3b9fa18757b455d0a93c3575",
+      "reason": "PDF에 겹쳐 그린 사각형·화살표·동그라미 또는 가림 표시를 원문 그대로 보존했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/su/p0357.webp",
+          "page": 357,
+          "rect": [
+            74.0,
+            83.0,
+            303.0,
+            228.0
+          ],
+          "size": [
+            595.3200073242188,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "93": {
+      "sourceHash": "c6de615cd8e748147f7cebc8de41f4daca988ec7a1cac5acdef8647ae2ee89e5",
+      "file": "su.pdf",
+      "pdfHash": "c3bae4cbdb3527a23bf9be1e99f3c868432d1d3f3b9fa18757b455d0a93c3575",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/su/p0048.webp",
+          "page": 48,
+          "rect": [
+            345.0,
+            402.0,
+            499.0,
+            515.0
+          ],
+          "size": [
+            595.3200073242188,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "203": {
+      "sourceHash": "24a2b6800caae1683258e5db47ab7522366259286f43094457ed372b2ec34d1e",
+      "file": "su.pdf",
+      "pdfHash": "c3bae4cbdb3527a23bf9be1e99f3c868432d1d3f3b9fa18757b455d0a93c3575",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/su/p0101.webp",
+          "page": 101,
+          "rect": [
+            300.0,
+            127.0,
+            482.0,
+            253.0
+          ],
+          "size": [
+            595.3200073242188,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "458": {
+      "sourceHash": "b228054ccffe67088cd081ea2536e0ca652f9dcea95dbe1416febecb247750f8",
+      "file": "su.pdf",
+      "pdfHash": "c3bae4cbdb3527a23bf9be1e99f3c868432d1d3f3b9fa18757b455d0a93c3575",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/su/p0213.webp",
+          "page": 213,
+          "rect": [
+            430.0,
+            306.0,
+            519.0,
+            412.0
+          ],
+          "size": [
+            595.3200073242188,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "496": {
+      "sourceHash": "262e3ac172740aa122a6aa3cebe8f684334ccbea8bb9d0dc9775fdc5c2066b8c",
+      "file": "su.pdf",
+      "pdfHash": "c3bae4cbdb3527a23bf9be1e99f3c868432d1d3f3b9fa18757b455d0a93c3575",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/su/p0236.webp",
+          "page": 236,
+          "rect": [
+            72.0,
+            223.0,
+            235.0,
+            359.0
+          ],
+          "size": [
+            595.3200073242188,
+            841.9199829101562
+          ]
+        }
+      ],
+      "patch": {
+        "stem": "60세 남성이 4시간 전 발생한 복통으로 내원하였다. 1년 전 진행성 위암 진단하 완화치료 시행 중이며 1달 전 소화 불량으로 스텐트 시술을 받았다. 활력징후는 BP 98/62, HR 120, RR 24, BT 38℃였으며, 복부진찰에서 압통과 반발압통이 확인되었다. 다음으로 시행해야 하는 것은?",
+        "choices": [
+          "관장",
+          "가슴관 삽입",
+          "스텐트 재삽입",
+          "응급개복술",
+          "피부경유복수천자"
+        ]
+      }
+    },
+    "600": {
+      "sourceHash": "c033ac8eaf20eb1928e465b640b8c0e545f301b644b2a5e0b20c1511f489cc2d",
+      "file": "su.pdf",
+      "pdfHash": "c3bae4cbdb3527a23bf9be1e99f3c868432d1d3f3b9fa18757b455d0a93c3575",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/su/p0296.webp",
+          "page": 296,
+          "rect": [
+            430.0,
+            289.0,
+            533.0,
+            411.0
+          ],
+          "size": [
+            595.3200073242188,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "680": {
+      "sourceHash": "b1b88d39babe0b8bebc86d177f20033b28d91e77b152110aa85fa24b856ecb08",
+      "file": "su.pdf",
+      "pdfHash": "c3bae4cbdb3527a23bf9be1e99f3c868432d1d3f3b9fa18757b455d0a93c3575",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/su/p0339.webp",
+          "page": 339,
+          "rect": [
+            424.0,
+            372.0,
+            554.0,
+            493.0
+          ],
+          "size": [
+            595.3200073242188,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "698": {
+      "sourceHash": "c1b267799535150476a39d14a2e700e4dab7488f9a61528e96cff81117623120",
+      "file": "su.pdf",
+      "pdfHash": "c3bae4cbdb3527a23bf9be1e99f3c868432d1d3f3b9fa18757b455d0a93c3575",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/su/p0350.webp",
+          "page": 350,
+          "rect": [
+            433.0,
+            232.0,
+            560.0,
+            355.0
+          ],
+          "size": [
+            595.3200073242188,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "735": {
+      "sourceHash": "ad2428dc1010a042b767c0bd10bb5da4c617998afc32eb3a3409f61645212e81",
+      "file": "su.pdf",
+      "pdfHash": "c3bae4cbdb3527a23bf9be1e99f3c868432d1d3f3b9fa18757b455d0a93c3575",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/su/p0365.webp",
+          "page": 365,
+          "rect": [
+            399.0,
+            288.0,
+            533.0,
+            407.0
+          ],
+          "size": [
+            595.3200073242188,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "774": {
+      "sourceHash": "294a9e4345d7f7ec3cbea5d37eedd1ab3a196be3a95ad2d624c8508975e92940",
+      "file": "su.pdf",
+      "pdfHash": "c3bae4cbdb3527a23bf9be1e99f3c868432d1d3f3b9fa18757b455d0a93c3575",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/su/p0382.webp",
+          "page": 382,
+          "rect": [
+            391.0,
+            157.0,
+            525.0,
+            232.0
+          ],
+          "size": [
+            595.3200073242188,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "896": {
+      "sourceHash": "0a12bdc2d8970e97c4ab32c0b8e6302189969eb4c0f7b241dfa6320687c2d461",
+      "file": "su.pdf",
+      "pdfHash": "c3bae4cbdb3527a23bf9be1e99f3c868432d1d3f3b9fa18757b455d0a93c3575",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/su/p0437.webp",
+          "page": 437,
+          "rect": [
+            375.0,
+            448.0,
+            526.0,
+            591.0
+          ],
+          "size": [
+            595.3200073242188,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "318": {
+      "sourceHash": "1c3a7237c513aa3565e5dbc34eaef9761263e2298ca6b7c9485f576513603d5b",
+      "file": "su.pdf",
+      "pdfHash": "c3bae4cbdb3527a23bf9be1e99f3c868432d1d3f3b9fa18757b455d0a93c3575",
+      "reason": "원문 대조로 누락된 지문·공통 환자 정보 또는 잘못 분리된 보기를 복원했습니다.",
+      "patch": {
+        "stem": "침윤성 유방암으로 수술을 받은 환자에서 보조 항암화학요법 시행 여부를 결정할 때 다음 중 가장 중요한 인자는?"
+      },
+      "notice": "원문에는 환자의 세부 조건과 5번 보기가 완전히 복원되어 있지 않습니다."
+    }
+  },
+  "path": {
+    "38": {
+      "sourceHash": "a35fff2f8f3e950dde57764be368a2fde1911beb83cc456a6947af6321de8238",
+      "file": "path.pdf",
+      "pdfHash": "c6ccf5829e5f7daa2722fa7405134dc196af7d87faf00d3337dcb47b0785dcfe",
+      "reason": "PDF에 겹쳐 그린 사각형·화살표·동그라미 또는 가림 표시를 원문 그대로 보존했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/path/p0041.webp",
+          "page": 41,
+          "rect": [
+            34.0,
+            493.0,
+            304.0,
+            701.0
+          ],
+          "size": [
+            595.3200073242188,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "39": {
+      "sourceHash": "449ba7458c6f84f4ba455aa2aac83a4f04ab3768180561fca6776ebd7ad56823",
+      "file": "path.pdf",
+      "pdfHash": "c6ccf5829e5f7daa2722fa7405134dc196af7d87faf00d3337dcb47b0785dcfe",
+      "reason": "PDF에 겹쳐 그린 사각형·화살표·동그라미 또는 가림 표시를 원문 그대로 보존했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/path/p0042.webp",
+          "page": 42,
+          "rect": [
+            34.0,
+            183.0,
+            336.0,
+            404.0
+          ],
+          "size": [
+            595.3200073242188,
+            841.9199829101562
+          ]
+        }
+      ]
+    }
+  },
+  "ps": {
+    "291": {
+      "sourceHash": "baa2963ee1bffef722f06f4dc902a98357c1111ba24147850e1488a464eebfde",
+      "file": "ps.pdf",
+      "pdfHash": "37c921c5fc7aa75077db79728d9a8ffa73231fc506b1a38c50f47229794a7ee0",
+      "reason": "PDF에 겹쳐 그린 사각형·화살표·동그라미 또는 가림 표시를 원문 그대로 보존했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ps/p0105.webp",
+          "page": 105,
+          "rect": [
+            29.0,
+            55.0,
+            295.0,
+            240.0
+          ],
+          "size": [
+            595.2755737304688,
+            841.8897705078125
+          ]
+        }
+      ]
+    },
+    "109": {
+      "sourceHash": "58e8dbe0a603ba508e14bc2c85b4108b238fd7f31a9055bc552a388bfaf706d5",
+      "file": "ps.pdf",
+      "pdfHash": "37c921c5fc7aa75077db79728d9a8ffa73231fc506b1a38c50f47229794a7ee0",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ps/p0045.webp",
+          "page": 45,
+          "rect": [
+            343.0,
+            489.0,
+            478.0,
+            607.0
+          ],
+          "size": [
+            595.2755737304688,
+            841.8897705078125
+          ]
+        }
+      ]
+    },
+    "225": {
+      "sourceHash": "c52cfe2f859645ce5d67e176a87f94eecec519fab82c3d8822a7d8e32cd3e5c8",
+      "file": "ps.pdf",
+      "pdfHash": "37c921c5fc7aa75077db79728d9a8ffa73231fc506b1a38c50f47229794a7ee0",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ps/p0083.webp",
+          "page": 83,
+          "rect": [
+            367.0,
+            292.0,
+            485.0,
+            383.0
+          ],
+          "size": [
+            595.2755737304688,
+            841.8897705078125
+          ]
+        }
+      ]
+    },
+    "387": {
+      "sourceHash": "1e070b958ac7686eb277a907e6463274006c426fc61fde2807513940ca7223b5",
+      "file": "ps.pdf",
+      "pdfHash": "37c921c5fc7aa75077db79728d9a8ffa73231fc506b1a38c50f47229794a7ee0",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ps/p0139.webp",
+          "page": 139,
+          "rect": [
+            170.0,
+            277.0,
+            261.0,
+            370.0
+          ],
+          "size": [
+            595.2755737304688,
+            841.8897705078125
+          ]
+        }
+      ]
+    },
+    "398": {
+      "sourceHash": "91f062759f9194cbfa5a2a9a0ba41c69bd1527765d0a464c003564c50c79d895",
+      "file": "ps.pdf",
+      "pdfHash": "37c921c5fc7aa75077db79728d9a8ffa73231fc506b1a38c50f47229794a7ee0",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ps/p0144.webp",
+          "page": 144,
+          "rect": [
+            301.0,
+            742.0,
+            423.0,
+            841.0
+          ],
+          "size": [
+            595.2755737304688,
+            841.8897705078125
+          ]
+        }
+      ]
+    },
+    "422": {
+      "sourceHash": "5d1d34978a7f8b47c0fd69cb3b4aff26d393f23ec91aa0fd260cb2fa0ce28cd9",
+      "file": "ps.pdf",
+      "pdfHash": "37c921c5fc7aa75077db79728d9a8ffa73231fc506b1a38c50f47229794a7ee0",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ps/p0154.webp",
+          "page": 154,
+          "rect": [
+            246.0,
+            425.0,
+            410.0,
+            563.0
+          ],
+          "size": [
+            595.2755737304688,
+            841.8897705078125
+          ]
+        }
+      ]
+    },
+    "448": {
+      "sourceHash": "d4c28727c32cc0a7ddbbf2ba23e6c7ba153153784b6a3b556785f40b9bbdeda1",
+      "file": "ps.pdf",
+      "pdfHash": "37c921c5fc7aa75077db79728d9a8ffa73231fc506b1a38c50f47229794a7ee0",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ps/p0166.webp",
+          "page": 166,
+          "rect": [
+            397.0,
+            180.0,
+            502.0,
+            311.0
+          ],
+          "size": [
+            595.2755737304688,
+            841.8897705078125
+          ]
+        }
+      ]
+    },
+    "455": {
+      "sourceHash": "af7b756078338ec47e5a06c7e32bba86f0f0f8c1e573432108bf6f6067acac82",
+      "file": "ps.pdf",
+      "pdfHash": "37c921c5fc7aa75077db79728d9a8ffa73231fc506b1a38c50f47229794a7ee0",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ps/p0169.webp",
+          "page": 169,
+          "rect": [
+            170.0,
+            538.0,
+            307.0,
+            675.0
+          ],
+          "size": [
+            595.2755737304688,
+            841.8897705078125
+          ]
+        }
+      ]
+    },
+    "456": {
+      "sourceHash": "33ca45eff323570aebc29639238e70d99a3a9c569ea74afc9e7b87c11a55c6c5",
+      "file": "ps.pdf",
+      "pdfHash": "37c921c5fc7aa75077db79728d9a8ffa73231fc506b1a38c50f47229794a7ee0",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ps/p0170.webp",
+          "page": 170,
+          "rect": [
+            373.0,
+            27.0,
+            543.0,
+            174.0
+          ],
+          "size": [
+            595.2755737304688,
+            841.8897705078125
+          ]
+        }
+      ]
+    },
+    "219": {
+      "sourceHash": "e051d8553393eeb722e15c0a304987c51490711b6c031f56f2b5bd0942c32052",
+      "file": "ps.pdf",
+      "pdfHash": "37c921c5fc7aa75077db79728d9a8ffa73231fc506b1a38c50f47229794a7ee0",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ps/p0080.webp",
+          "page": 80,
+          "rect": [
+            49.0,
+            438.0,
+            341.0,
+            578.0
+          ],
+          "size": [
+            595.2755737304688,
+            841.8897705078125
+          ]
+        }
+      ]
+    },
+    "122": {
+      "sourceHash": "438489fb91af26e31ac743e452b70383d270f9b400964eeb5b4e7360d8830387",
+      "file": "ps.pdf",
+      "pdfHash": "37c921c5fc7aa75077db79728d9a8ffa73231fc506b1a38c50f47229794a7ee0",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ps/p0049.webp",
+          "page": 49,
+          "rect": [
+            42.0,
+            381.0,
+            340.0,
+            485.0
+          ],
+          "size": [
+            595.2755737304688,
+            841.8897705078125
+          ]
+        }
+      ]
+    },
+    "352": {
+      "sourceHash": "e5aee7d6668e7cf414a4697bf85a7b39c56e33f129b2662541b3f242faed0093",
+      "file": "ps.pdf",
+      "pdfHash": "37c921c5fc7aa75077db79728d9a8ffa73231fc506b1a38c50f47229794a7ee0",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ps/p0127.webp",
+          "page": 127,
+          "rect": [
+            30.0,
+            133.0,
+            419.0,
+            313.0
+          ],
+          "size": [
+            595.2755737304688,
+            841.8897705078125
+          ]
+        }
+      ]
+    },
+    "391": {
+      "sourceHash": "a3c6161652620dbf351a7beef9b5f8bc6bddb30d29aeb1eba4cc3dcda872fed0",
+      "file": "ps.pdf",
+      "pdfHash": "37c921c5fc7aa75077db79728d9a8ffa73231fc506b1a38c50f47229794a7ee0",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ps/p0142.webp",
+          "page": 142,
+          "rect": [
+            217.0,
+            377.0,
+            334.0,
+            491.0
+          ],
+          "size": [
+            595.2755737304688,
+            841.8897705078125
+          ]
+        }
+      ]
+    },
+    "10": {
+      "sourceHash": "823ebb538b241dc888b16c2ac3fad38ac6352bbe26f9c7e46e7db6e1f9ba9539",
+      "file": "ps.pdf",
+      "pdfHash": "37c921c5fc7aa75077db79728d9a8ffa73231fc506b1a38c50f47229794a7ee0",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ps/p0008.webp",
+          "page": 8,
+          "rect": [
+            177.0,
+            603.0,
+            309.0,
+            709
+          ],
+          "size": [
+            595.2755737304688,
+            841.8897705078125
+          ]
+        }
+      ]
+    },
+    "11": {
+      "sourceHash": "d82abd9bcbec7ba47c137e63baee9310a94c12e158171edc443c5eaaae6313fc",
+      "file": "ps.pdf",
+      "pdfHash": "37c921c5fc7aa75077db79728d9a8ffa73231fc506b1a38c50f47229794a7ee0",
+      "reason": "연결된 원문 문항의 그림 누락을 확인했습니다. 다른 문항의 그림을 대신 넣지 않았습니다.",
+      "notice": "연결된 원문 문항에서 문제 그림을 확인하지 못했습니다. 지문 정보와 해설을 참고해 주세요."
+    }
+  },
+  "ent": {
+    "2": {
+      "sourceHash": "15a4a314ffb0d239190831b11614cfdbb3b3d33f4fae69b69c04eb11da0cb9ab",
+      "file": "ent.pdf",
+      "pdfHash": "b7d6fab2f7ba4717d133925462eca0e8ee29ae4e77de7910d3184835fe62580a",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ent/p0003.webp",
+          "page": 3,
+          "rect": [
+            42.0,
+            590.0,
+            184.0,
+            711.0
+          ],
+          "size": [
+            595.2755126953125,
+            841.8897705078125
+          ]
+        }
+      ]
+    },
+    "9": {
+      "sourceHash": "7eafe9f00dfdba54a315740c26b24f71e053e91bd24dca76d229edf4c002ede6",
+      "file": "ent.pdf",
+      "pdfHash": "b7d6fab2f7ba4717d133925462eca0e8ee29ae4e77de7910d3184835fe62580a",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ent/p0007.webp",
+          "page": 7,
+          "rect": [
+            43.0,
+            258.0,
+            241.0,
+            424.0
+          ],
+          "size": [
+            595.2755126953125,
+            841.8897705078125
+          ]
+        }
+      ]
+    },
+    "10": {
+      "sourceHash": "75d964c0b8715a2e97de3290eabc3490c489585f1e11d885620e835d0fd0aa28",
+      "file": "ent.pdf",
+      "pdfHash": "b7d6fab2f7ba4717d133925462eca0e8ee29ae4e77de7910d3184835fe62580a",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ent/p0008.webp",
+          "page": 8,
+          "rect": [
+            43.0,
+            76.0,
+            243.0,
+            227.0
+          ],
+          "size": [
+            595.2755126953125,
+            841.8897705078125
+          ]
+        }
+      ]
+    },
+    "11": {
+      "sourceHash": "704b58641b90fc1aca7f66ddd71fccc52c4a2398b92d396fdec1b75bcc808275",
+      "file": "ent.pdf",
+      "pdfHash": "b7d6fab2f7ba4717d133925462eca0e8ee29ae4e77de7910d3184835fe62580a",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ent/p0008.webp",
+          "page": 8,
+          "rect": [
+            40.0,
+            428.0,
+            300.0,
+            575.0
+          ],
+          "size": [
+            595.2755126953125,
+            841.8897705078125
+          ]
+        }
+      ]
+    },
+    "20": {
+      "sourceHash": "3f4be4435b38f04430b43b4b2884573a357e14336c982b256d5cdbe846c5d369",
+      "file": "ent.pdf",
+      "pdfHash": "b7d6fab2f7ba4717d133925462eca0e8ee29ae4e77de7910d3184835fe62580a",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ent/p0012.webp",
+          "page": 12,
+          "rect": [
+            42.0,
+            618.0,
+            192.0,
+            747.0
+          ],
+          "size": [
+            595.2755126953125,
+            841.8897705078125
+          ]
+        }
+      ]
+    },
+    "118": {
+      "sourceHash": "9dfe2868ce9f6560573c92e1cfb1bd9680e606400f220163cf50fe9f2951ea97",
+      "file": "ent.pdf",
+      "pdfHash": "b7d6fab2f7ba4717d133925462eca0e8ee29ae4e77de7910d3184835fe62580a",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ent/p0069.webp",
+          "page": 69,
+          "rect": [
+            42.0,
+            534.0,
+            143.0,
+            670.0
+          ],
+          "size": [
+            595.2755126953125,
+            841.8897705078125
+          ]
+        }
+      ]
+    },
+    "144": {
+      "sourceHash": "7862a5844bc3112726f4e9f3e25996ef32bce00178d23d7e5688c4da8d7519d7",
+      "file": "ent.pdf",
+      "pdfHash": "b7d6fab2f7ba4717d133925462eca0e8ee29ae4e77de7910d3184835fe62580a",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ent/p0087.webp",
+          "page": 87,
+          "rect": [
+            42.0,
+            117.0,
+            464.0,
+            304.0
+          ],
+          "size": [
+            595.2755126953125,
+            841.8897705078125
+          ]
+        }
+      ]
+    },
+    "216": {
+      "sourceHash": "dd32163f4d475648ebc90f4499f374fcd099ba11179d213d7e9ff7d103097af3",
+      "file": "ent.pdf",
+      "pdfHash": "b7d6fab2f7ba4717d133925462eca0e8ee29ae4e77de7910d3184835fe62580a",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ent/p0123.webp",
+          "page": 123,
+          "rect": [
+            42.0,
+            128.0,
+            201.0,
+            294.0
+          ],
+          "size": [
+            595.2755126953125,
+            841.8897705078125
+          ]
+        }
+      ]
+    },
+    "236": {
+      "sourceHash": "c5cd526953e326cc216556f6773b3caf6fefae917e1f83f951760034f6d265c9",
+      "file": "ent.pdf",
+      "pdfHash": "b7d6fab2f7ba4717d133925462eca0e8ee29ae4e77de7910d3184835fe62580a",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ent/p0135.webp",
+          "page": 135,
+          "rect": [
+            42.0,
+            104.0,
+            159.0,
+            255.0
+          ],
+          "size": [
+            595.2755126953125,
+            841.8897705078125
+          ]
+        }
+      ]
+    },
+    "283": {
+      "sourceHash": "d10961defe6dc360c3ad0004fcd52b063ad2d59970fee1d31a5a35e083082a2f",
+      "file": "ent.pdf",
+      "pdfHash": "b7d6fab2f7ba4717d133925462eca0e8ee29ae4e77de7910d3184835fe62580a",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ent/p0162.webp",
+          "page": 162,
+          "rect": [
+            42.0,
+            472.0,
+            232.0,
+            639.0
+          ],
+          "size": [
+            595.2755126953125,
+            841.8897705078125
+          ]
+        }
+      ]
+    },
+    "226": {
+      "sourceHash": "fa8223fe43832c133c8b88887fc542778f83dcfeef4d450f4e72b18df3cb3405",
+      "file": "ent.pdf",
+      "pdfHash": "b7d6fab2f7ba4717d133925462eca0e8ee29ae4e77de7910d3184835fe62580a",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ent/p0128.webp",
+          "page": 128,
+          "rect": [
+            42.0,
+            508.0,
+            175.0,
+            634.0
+          ],
+          "size": [
+            595.2755126953125,
+            841.8897705078125
+          ]
+        }
+      ]
+    },
+    "232": {
+      "sourceHash": "cef1839ab3f31148e9bb125d635e8a470de5b371161e479402357e83632a2641",
+      "file": "ent.pdf",
+      "pdfHash": "b7d6fab2f7ba4717d133925462eca0e8ee29ae4e77de7910d3184835fe62580a",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ent/p0132.webp",
+          "page": 132,
+          "rect": [
+            42.0,
+            98.0,
+            176.0,
+            253.0
+          ],
+          "size": [
+            595.2755126953125,
+            841.8897705078125
+          ]
+        }
+      ]
+    },
+    "243": {
+      "sourceHash": "91f8af910f0fd51f7aaf99dbd76e823b2a5b287df11151318829cdf5e65d0318",
+      "file": "ent.pdf",
+      "pdfHash": "b7d6fab2f7ba4717d133925462eca0e8ee29ae4e77de7910d3184835fe62580a",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ent/p0140.webp",
+          "page": 140,
+          "rect": [
+            42.0,
+            108.0,
+            433.0,
+            264.0
+          ],
+          "size": [
+            595.2755126953125,
+            841.8897705078125
+          ]
+        }
+      ]
+    },
+    "107": {
+      "sourceHash": "dc0085d2443641364723ac382c9ed060fbe122d305e3dfee0be25f83782a7c6f",
+      "file": "ent.pdf",
+      "pdfHash": "b7d6fab2f7ba4717d133925462eca0e8ee29ae4e77de7910d3184835fe62580a",
+      "reason": "해설에 속한 그림이 문제에 표시되어 정답이 노출되므로 문제 그림에서 제외했습니다.",
+      "regions": []
+    },
+    "111": {
+      "sourceHash": "c1a2b8929080f4828593c5572b409599503ae14b92b0d8703850262b1983ba31",
+      "file": "ent.pdf",
+      "pdfHash": "b7d6fab2f7ba4717d133925462eca0e8ee29ae4e77de7910d3184835fe62580a",
+      "reason": "해설에 속한 그림이 문제에 표시되어 정답이 노출되므로 문제 그림에서 제외했습니다.",
+      "regions": []
+    },
+    "219": {
+      "sourceHash": "3fab2e2e4996431bfada660a636275df6b328595be75bc09dbd1e8a5ce5c7db8",
+      "file": "ent.pdf",
+      "pdfHash": "b7d6fab2f7ba4717d133925462eca0e8ee29ae4e77de7910d3184835fe62580a",
+      "reason": "해설에 속한 그림이 문제에 표시되어 정답이 노출되므로 문제 그림에서 제외했습니다.",
+      "regions": []
+    },
+    "220": {
+      "sourceHash": "4cb46106ba2ae0bbedcc9ed9e2352127c1bf5cccac2e87d1eaafb143580dd018",
+      "file": "ent.pdf",
+      "pdfHash": "b7d6fab2f7ba4717d133925462eca0e8ee29ae4e77de7910d3184835fe62580a",
+      "reason": "해설에 속한 그림이 문제에 표시되어 정답이 노출되므로 문제 그림에서 제외했습니다.",
+      "regions": []
+    },
+    "273": {
+      "sourceHash": "e1d57fbf5408bd1ad2e8bd21fc49d159c5e5a0ca5380766209b6ef5499a2a1d7",
+      "file": "ent.pdf",
+      "pdfHash": "b7d6fab2f7ba4717d133925462eca0e8ee29ae4e77de7910d3184835fe62580a",
+      "reason": "연결된 원문 문항의 그림 누락을 확인했습니다. 다른 문항의 그림을 대신 넣지 않았습니다.",
+      "notice": "연결된 원문 문항에서 문제 그림을 확인하지 못했습니다. 지문 정보와 해설을 참고해 주세요."
+    }
+  },
+  "uro": {
+    "76": {
+      "sourceHash": "b9eaaabbf499c0623c130257726be37578e1453854e99b5f810c653e5232d93f",
+      "file": "uro.pdf",
+      "pdfHash": "8ff0cb69efeb077c08ca877b8593c377aeedb17cb6e33758101cfbe12358acf5",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/uro/p0034.webp",
+          "page": 34,
+          "rect": [
+            39.0,
+            501.0,
+            193.0,
+            651.0
+          ],
+          "size": [
+            595.2000122070312,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "14": {
+      "sourceHash": "756bf45f6216db99366d2bf5c037c915d236b2e98b66e83e5631a6e8fac77e36",
+      "file": "uro.pdf",
+      "pdfHash": "8ff0cb69efeb077c08ca877b8593c377aeedb17cb6e33758101cfbe12358acf5",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/uro/p0007.webp",
+          "page": 7,
+          "rect": [
+            378.0,
+            586.0,
+            532.0,
+            705.0
+          ],
+          "size": [
+            595.2000122070312,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "74": {
+      "sourceHash": "8225ca748a865cfbca1af2cbc74e198eaa8ab7a9689c9e4e67689c4e0e7522e2",
+      "file": "uro.pdf",
+      "pdfHash": "8ff0cb69efeb077c08ca877b8593c377aeedb17cb6e33758101cfbe12358acf5",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/uro/p0034.webp",
+          "page": 34,
+          "rect": [
+            337.0,
+            78.0,
+            547.0,
+            196.0
+          ],
+          "size": [
+            595.2000122070312,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "96": {
+      "sourceHash": "3c2dff8f23c3927c9b137c67ce4fc938c9f58ee31bed0e6e0c7113479447137b",
+      "file": "uro.pdf",
+      "pdfHash": "8ff0cb69efeb077c08ca877b8593c377aeedb17cb6e33758101cfbe12358acf5",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/uro/p0043.webp",
+          "page": 43,
+          "rect": [
+            373.0,
+            255.0,
+            561.0,
+            386.0
+          ],
+          "size": [
+            595.2000122070312,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "99": {
+      "sourceHash": "662fc085bbebc7b23008851edf2d23c574a01941516ac16950b5cc630fabf749",
+      "file": "uro.pdf",
+      "pdfHash": "8ff0cb69efeb077c08ca877b8593c377aeedb17cb6e33758101cfbe12358acf5",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/uro/p0044.webp",
+          "page": 44,
+          "rect": [
+            380.0,
+            242.0,
+            543.0,
+            361.0
+          ],
+          "size": [
+            595.2000122070312,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "101": {
+      "sourceHash": "43982959d73d964aa882db392feae82278f3c1c9f4f939ce63f9f489f745d51b",
+      "file": "uro.pdf",
+      "pdfHash": "8ff0cb69efeb077c08ca877b8593c377aeedb17cb6e33758101cfbe12358acf5",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/uro/p0044.webp",
+          "page": 44,
+          "rect": [
+            410.0,
+            614.0,
+            538.0,
+            733.0
+          ],
+          "size": [
+            595.2000122070312,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "192": {
+      "sourceHash": "5c01ce9db4f08450bb9a02b9340feccdf4a3577dd5070e752790cf926de1bc3b",
+      "file": "uro.pdf",
+      "pdfHash": "8ff0cb69efeb077c08ca877b8593c377aeedb17cb6e33758101cfbe12358acf5",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/uro/p0072.webp",
+          "page": 72,
+          "rect": [
+            326.0,
+            532.0,
+            553.0,
+            678.0
+          ],
+          "size": [
+            595.2000122070312,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "222": {
+      "sourceHash": "aea433f2d662e329f88f412f8a8dfbf815f534f3cf93ee1db2903af818df0fe0",
+      "file": "uro.pdf",
+      "pdfHash": "8ff0cb69efeb077c08ca877b8593c377aeedb17cb6e33758101cfbe12358acf5",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/uro/p0085.webp",
+          "page": 85,
+          "rect": [
+            437.0,
+            659.0,
+            550.0,
+            778.0
+          ],
+          "size": [
+            595.2000122070312,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "248": {
+      "sourceHash": "a1465e16f945f1174f14903959080772a32c591e0c0ea7736388b558177f4a0c",
+      "file": "uro.pdf",
+      "pdfHash": "8ff0cb69efeb077c08ca877b8593c377aeedb17cb6e33758101cfbe12358acf5",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/uro/p0096.webp",
+          "page": 96,
+          "rect": [
+            462.0,
+            345.0,
+            561.0,
+            464.0
+          ],
+          "size": [
+            595.2000122070312,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "278": {
+      "sourceHash": "0dba3c6ca18eb5f696fd1e9259304731013b2d0f624c525bc130c730c399aeba",
+      "file": "uro.pdf",
+      "pdfHash": "8ff0cb69efeb077c08ca877b8593c377aeedb17cb6e33758101cfbe12358acf5",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/uro/p0108.webp",
+          "page": 108,
+          "rect": [
+            401.0,
+            317.0,
+            562.0,
+            436.0
+          ],
+          "size": [
+            595.2000122070312,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "283": {
+      "sourceHash": "bca041eb6ac5be06bc4690027248bbf9577226acf9793940aa6d705c166ea89a",
+      "file": "uro.pdf",
+      "pdfHash": "8ff0cb69efeb077c08ca877b8593c377aeedb17cb6e33758101cfbe12358acf5",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/uro/p0109.webp",
+          "page": 109,
+          "rect": [
+            438.0,
+            609.0,
+            555.0,
+            729.0
+          ],
+          "size": [
+            595.2000122070312,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "314": {
+      "sourceHash": "57e0e73504cf3059b34c9547e24f605b66db13490889692e23ab2ce759d3f9bf",
+      "file": "uro.pdf",
+      "pdfHash": "8ff0cb69efeb077c08ca877b8593c377aeedb17cb6e33758101cfbe12358acf5",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/uro/p0123.webp",
+          "page": 123,
+          "rect": [
+            470.0,
+            243.0,
+            562.0,
+            362.0
+          ],
+          "size": [
+            595.2000122070312,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "335": {
+      "sourceHash": "478a9938baeb34d4bd5dbd520ead7c125cd3a0c0f2b1a0c944e7188ee615ac38",
+      "file": "uro.pdf",
+      "pdfHash": "8ff0cb69efeb077c08ca877b8593c377aeedb17cb6e33758101cfbe12358acf5",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/uro/p0133.webp",
+          "page": 133,
+          "rect": [
+            447.0,
+            155.0,
+            562.0,
+            274.0
+          ],
+          "size": [
+            595.2000122070312,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "353": {
+      "sourceHash": "3616b2ebaf714e71d682adfb40d8c19f4cba7ed9ba57bb0cc8176595692416a4",
+      "file": "uro.pdf",
+      "pdfHash": "8ff0cb69efeb077c08ca877b8593c377aeedb17cb6e33758101cfbe12358acf5",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/uro/p0141.webp",
+          "page": 141,
+          "rect": [
+            420.0,
+            343.0,
+            562.0,
+            462.0
+          ],
+          "size": [
+            595.2000122070312,
+            841.9199829101562
+          ]
+        }
+      ]
+    }
+  },
+  "pedi": {
+    "13": {
+      "sourceHash": "2c52c31fdf07c87a6ad81ebbb2e4d1e389021b70ec121dbf465b22e54458ca9c",
+      "file": "pedi.pdf",
+      "pdfHash": "14c95742af6f775354d049d69ec9d207613ae1a25ae2e93198b3ab5b4c2f8768",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/pedi/p0010.webp",
+          "page": 10,
+          "rect": [
+            32.0,
+            461.0,
+            189.0,
+            638.0
+          ],
+          "size": [
+            595.4400024414062,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "469": {
+      "sourceHash": "c51619de139933550fe2aa8978accb2d316cf5c5c7948fbb3265053fe386d6c0",
+      "file": "pedi.pdf",
+      "pdfHash": "14c95742af6f775354d049d69ec9d207613ae1a25ae2e93198b3ab5b4c2f8768",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/pedi/p0253.webp",
+          "page": 253,
+          "rect": [
+            391.0,
+            600.0,
+            560.0,
+            737.0
+          ],
+          "size": [
+            595.4400024414062,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "1133": {
+      "sourceHash": "bdaa02e37202697cea20bec10413ab654d461485ffcd430ebc0462814d159efa",
+      "file": "pedi.pdf",
+      "pdfHash": "14c95742af6f775354d049d69ec9d207613ae1a25ae2e93198b3ab5b4c2f8768",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/pedi/p0568.webp",
+          "page": 568,
+          "rect": [
+            35.0,
+            51.0,
+            280.0,
+            184.0
+          ],
+          "size": [
+            595.4400024414062,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "330": {
+      "sourceHash": "5cef8540b2e94bdc0d02593cdcb25c8df3cb91cc97e034fb8f08f3bba3b4a791",
+      "file": "pedi.pdf",
+      "pdfHash": "14c95742af6f775354d049d69ec9d207613ae1a25ae2e93198b3ab5b4c2f8768",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/pedi/p0176.webp",
+          "page": 176,
+          "rect": [
+            35.0,
+            632.0,
+            184.0,
+            783.0
+          ],
+          "size": [
+            595.4400024414062,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "629": {
+      "sourceHash": "f03a7a50b61b32dbaaa6406825a2a1a5e16bfc9b8ddfe6cd3f55f34abcef4135",
+      "file": "pedi.pdf",
+      "pdfHash": "14c95742af6f775354d049d69ec9d207613ae1a25ae2e93198b3ab5b4c2f8768",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/pedi/p0329.webp",
+          "page": 329,
+          "rect": [
+            33.0,
+            282.0,
+            454.0,
+            601.0
+          ],
+          "size": [
+            595.4400024414062,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "810": {
+      "sourceHash": "4aeee0b0d696dae147d22c3761b0890aa4e4050285524a170b2caef7986ef52b",
+      "file": "pedi.pdf",
+      "pdfHash": "14c95742af6f775354d049d69ec9d207613ae1a25ae2e93198b3ab5b4c2f8768",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/pedi/p0424.webp",
+          "page": 424,
+          "rect": [
+            69.0,
+            394.0,
+            496.0,
+            655.0
+          ],
+          "size": [
+            595.4400024414062,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "696": {
+      "sourceHash": "eb90c646dbff73b69b90d781ef25a10cc119968c082552c2636d638079cfeeeb",
+      "file": "pedi.pdf",
+      "pdfHash": "14c95742af6f775354d049d69ec9d207613ae1a25ae2e93198b3ab5b4c2f8768",
+      "reason": "연결된 원문 문항의 그림 누락을 확인했습니다. 다른 문항의 그림을 대신 넣지 않았습니다.",
+      "notice": "연결된 원문 문항에서 문제 그림을 확인하지 못했습니다. 지문 정보와 해설을 참고해 주세요."
+    },
+    "706": {
+      "sourceHash": "309bbe46654147cdc958a513160229f77fcb8bd15bc1b03c3f0cfbe0a210a3ad",
+      "file": "pedi.pdf",
+      "pdfHash": "14c95742af6f775354d049d69ec9d207613ae1a25ae2e93198b3ab5b4c2f8768",
+      "reason": "연결된 원문 문항의 그림 누락을 확인했습니다. 다른 문항의 그림을 대신 넣지 않았습니다.",
+      "notice": "연결된 원문 문항에서 문제 그림을 확인하지 못했습니다. 지문 정보와 해설을 참고해 주세요."
+    }
+  },
+  "pm": {
+    "33": {
+      "sourceHash": "f720a396fc63fa8e077aa4aa322955328051a94223b0771e6d3013a6d7a925b0",
+      "file": "pm.pdf",
+      "pdfHash": "d7af79c6859ba30f834618c36dca834fb5cb07dbe9b6ff03046f6beef7a0727c",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/pm/p0018.webp",
+          "page": 18,
+          "rect": [
+            59.0,
+            358.0,
+            311.0,
+            515.0
+          ],
+          "size": [
+            594.75,
+            842.25
+          ]
+        }
+      ]
+    },
+    "44": {
+      "sourceHash": "7f3defa36401ae28ceac1eac063e29d39d555d54f93d42ccd97f3c9636476801",
+      "file": "pm.pdf",
+      "pdfHash": "d7af79c6859ba30f834618c36dca834fb5cb07dbe9b6ff03046f6beef7a0727c",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/pm/p0024.webp",
+          "page": 24,
+          "rect": [
+            56.0,
+            364.0,
+            293.0,
+            511.0
+          ],
+          "size": [
+            594.75,
+            842.25
+          ]
+        }
+      ]
+    },
+    "45": {
+      "sourceHash": "cfb73ca571f4a95ab754d7d874a2c19f886897518c81f139ab7ef72a4672592f",
+      "file": "pm.pdf",
+      "pdfHash": "d7af79c6859ba30f834618c36dca834fb5cb07dbe9b6ff03046f6beef7a0727c",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/pm/p0025.webp",
+          "page": 25,
+          "rect": [
+            57.0,
+            113.0,
+            369.0,
+            304.0
+          ],
+          "size": [
+            594.75,
+            842.25
+          ]
+        }
+      ]
+    },
+    "147": {
+      "sourceHash": "a9cb29aa1a7aaa223b1bcc2285d3e1efbfbd20a75d1b7488dae8145d7dc8aac0",
+      "file": "pm.pdf",
+      "pdfHash": "d7af79c6859ba30f834618c36dca834fb5cb07dbe9b6ff03046f6beef7a0727c",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/pm/p0067.webp",
+          "page": 67,
+          "rect": [
+            135.0,
+            441.0,
+            458.0,
+            607.0
+          ],
+          "size": [
+            594.75,
+            842.25
+          ]
+        }
+      ]
+    },
+    "155": {
+      "sourceHash": "948e6fc4b2ff32552b03aafd10ab7703a1e124da55715de903c13ad431d0c228",
+      "file": "pm.pdf",
+      "pdfHash": "d7af79c6859ba30f834618c36dca834fb5cb07dbe9b6ff03046f6beef7a0727c",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/pm/p0071.webp",
+          "page": 71,
+          "rect": [
+            53.0,
+            115.0,
+            229.0,
+            270.0
+          ],
+          "size": [
+            594.75,
+            842.25
+          ]
+        }
+      ]
+    },
+    "215": {
+      "sourceHash": "d332466a3d976ed9ec463d92d2e397110e63a319b9008ab91be6baae876c5917",
+      "file": "pm.pdf",
+      "pdfHash": "d7af79c6859ba30f834618c36dca834fb5cb07dbe9b6ff03046f6beef7a0727c",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/pm/p0099.webp",
+          "page": 99,
+          "rect": [
+            86.0,
+            397.0,
+            410.0,
+            598.0
+          ],
+          "size": [
+            594.75,
+            842.25
+          ]
+        }
+      ]
+    },
+    "493": {
+      "sourceHash": "affe256e06001d4fb0af86ade52341371c97bf5c0feaf827f5db6468e28484ee",
+      "file": "pm.pdf",
+      "pdfHash": "d7af79c6859ba30f834618c36dca834fb5cb07dbe9b6ff03046f6beef7a0727c",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/pm/p0206.webp",
+          "page": 206,
+          "rect": [
+            66.0,
+            664.0,
+            334.0,
+            781.0
+          ],
+          "size": [
+            594.75,
+            842.25
+          ]
+        }
+      ]
+    },
+    "566": {
+      "sourceHash": "86ae4e65062726a53b94046fe1d6869f81ebe50d7efc481537e8898b82bee43a",
+      "file": "pm/03.pdf",
+      "pdfHash": "4d59aca3ee8b761c548767ea11e8b54d7f2a7ba0ebfbeb23343e08a071d505e2",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/pm-03/p0009.webp",
+          "page": 9,
+          "rect": [
+            399.0,
+            441.0,
+            560.0,
+            552.0
+          ],
+          "size": [
+            595.3200073242188,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "685": {
+      "sourceHash": "edc9ede54cd8ee69ad224a5be7a12861ad0f847f356326de03157dbed652527d",
+      "file": "pm/01.pdf",
+      "pdfHash": "8c312a6e50cb1c49f0da4b2e680dedb4083921a7203e487af4cf98b7da4710a1",
+      "reason": "해설에 속한 그림이 문제에 표시되어 정답이 노출되므로 문제 그림에서 제외했습니다.",
+      "regions": [],
+      "notice": "연결된 원문 문항에서 문제 그림을 확인하지 못했습니다. 지문 정보와 해설을 참고해 주세요."
+    },
+    "201": {
+      "sourceHash": "359006a9f39ebbdd682f69e9be9cffe1367e14834cb605e32c73bfa10a72252c",
+      "file": "pm.pdf",
+      "pdfHash": "d7af79c6859ba30f834618c36dca834fb5cb07dbe9b6ff03046f6beef7a0727c",
+      "reason": "원문 대조로 누락된 지문·공통 환자 정보 또는 잘못 분리된 보기를 복원했습니다.",
+      "patch": {
+        "stem": "다음 설명 중 올바른 것은?"
+      }
+    },
+    "926": {
+      "sourceHash": "2bd65efb656236688b4b2261b2d2499c5227c1b901be5fa1cc23d399064220bb",
+      "file": "pm/12.pdf",
+      "pdfHash": "06c4016fde074a629f9603b5a2416d38ed1ac9a98a684ed41acb22ac78b2f286",
+      "reason": "원문 대조로 누락된 지문·공통 환자 정보 또는 잘못 분리된 보기를 복원했습니다.",
+      "patch": {
+        "stem": "원문에서 문제 내용이 복원되지 않은 문항입니다."
+      },
+      "notice": "원문에 지문과 보기가 없어 문제를 복원할 수 없습니다. 남아 있는 해설만 확인할 수 있습니다."
+    }
+  },
+  "rm": {
+    "140": {
+      "sourceHash": "a21e8710fd72b3285276dc0b42dbb7e94a9210c2ca400babfa5ab7af08a0e33d",
+      "file": "rm.pdf",
+      "pdfHash": "a3f40d75aef1332f91c73a37bf2cb93240f698b1895ad2999ce9ad4b64180bd8",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/rm/p0072.webp",
+          "page": 72,
+          "rect": [
+            438.0,
+            534.0,
+            562.0,
+            709.0
+          ],
+          "size": [
+            595.3200073242188,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "193": {
+      "sourceHash": "aee8c16c150bb3b0134b653c54cba6baf551232ea8f532cace1ba1f68268ec0a",
+      "file": "rm.pdf",
+      "pdfHash": "a3f40d75aef1332f91c73a37bf2cb93240f698b1895ad2999ce9ad4b64180bd8",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/rm/p0095.webp",
+          "page": 95,
+          "rect": [
+            365.0,
+            207.0,
+            451.0,
+            322.0
+          ],
+          "size": [
+            595.3200073242188,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "196": {
+      "sourceHash": "c4c65933a724114edbab79f1696f32eedd8e2035b94fdc1fb51c5ac451253aa3",
+      "file": "rm.pdf",
+      "pdfHash": "a3f40d75aef1332f91c73a37bf2cb93240f698b1895ad2999ce9ad4b64180bd8",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/rm/p0096.webp",
+          "page": 96,
+          "rect": [
+            335.0,
+            104.0,
+            443.0,
+            225.0
+          ],
+          "size": [
+            595.3200073242188,
+            841.9199829101562
+          ]
+        }
+      ]
+    },
+    "147": {
+      "sourceHash": "0a0c7a60584f0d79e12f3679cf6938a6ffd7728cb66e9f56b6ceaf8981c42097",
+      "file": "rm.pdf",
+      "pdfHash": "a3f40d75aef1332f91c73a37bf2cb93240f698b1895ad2999ce9ad4b64180bd8",
+      "reason": "연결된 원문 문항의 그림 누락을 확인했습니다. 다른 문항의 그림을 대신 넣지 않았습니다.",
+      "notice": "연결된 원문 문항에서 문제 그림을 확인하지 못했습니다. 지문 정보와 해설을 참고해 주세요."
+    },
+    "199": {
+      "sourceHash": "63563eb80a3c26c1ed6022f5e0dd00408cede7da53916d8375bbf2ef7c63fe96",
+      "file": "rm.pdf",
+      "pdfHash": "a3f40d75aef1332f91c73a37bf2cb93240f698b1895ad2999ce9ad4b64180bd8",
+      "reason": "연결된 원문 문항의 그림 누락을 확인했습니다. 다른 문항의 그림을 대신 넣지 않았습니다.",
+      "notice": "연결된 원문 문항에서 문제 그림을 확인하지 못했습니다. 지문 정보와 해설을 참고해 주세요."
+    },
+    "91": {
+      "sourceHash": "22a8b15d8873a701a4e8acdfa752c14e7ac223c4a105566a453a200d641b3501",
+      "file": "rm.pdf",
+      "pdfHash": "a3f40d75aef1332f91c73a37bf2cb93240f698b1895ad2999ce9ad4b64180bd8",
+      "reason": "원문 대조로 누락된 지문·공통 환자 정보 또는 잘못 분리된 보기를 복원했습니다.",
+      "patch": {
+        "stem": "45세 남자가 운전 중 전봇대에 부딪혀 경부 과신전 손상을 입었다. 신경외과에서 3주간 입원치료 후 재활의학과로 전과되어 시행한 ASIA 검사 소견이다. / Pinprick 검사: 양측 후두부부터 엄지손가락까지는 얼굴과 같은 감각을 보였다. 양측 세 번째 손가락에서는 날카로운 느낌을 구별하지 못했으나 무딘 느낌은 명확히 느꼈다. / Light touch 검사: 양측 후두부부터 세 번째 손가락까지는 얼굴과 같은 감각을 보였다. 양측 새끼손가락에서는 면봉 끝으로 살짝 건드리면 느낌이 없었으나 세게 누르면 감각을 느꼈다. / 그 외 양측 중지 미만의 모든 감각 측정 부위와 항문 주위의 pinprick 및 light touch 검사에서는 아무 느낌이 없었다. 어깨 근력은 양측 모두 5이다. / 도수근력 검사 | 우측 | 좌측 / 주관절 굴곡근 | 5 | 5 / 완관절 신전근 | 4 | 3 / 주관절 신전근 | 3 | 3 / 수지 굴곡근 | 1 | 2 / 수지 외전근 | 0 | 0 / 고관절 굴곡근 | 0 | 0 / 항문 수축근 | 0 | 0 / Pinprick의 수준은? (우/좌)"
+      }
+    },
+    "92": {
+      "sourceHash": "56533a054a15871f4b61bd5122e7117cde8d27beeba42aca3f74a1758be17680",
+      "file": "rm.pdf",
+      "pdfHash": "a3f40d75aef1332f91c73a37bf2cb93240f698b1895ad2999ce9ad4b64180bd8",
+      "reason": "원문 대조로 누락된 지문·공통 환자 정보 또는 잘못 분리된 보기를 복원했습니다.",
+      "patch": {
+        "stem": "45세 남자가 운전 중 전봇대에 부딪혀 경부 과신전 손상을 입었다. 신경외과에서 3주간 입원치료 후 재활의학과로 전과되어 시행한 ASIA 검사 소견이다. / Pinprick 검사: 양측 후두부부터 엄지손가락까지는 얼굴과 같은 감각을 보였다. 양측 세 번째 손가락에서는 날카로운 느낌을 구별하지 못했으나 무딘 느낌은 명확히 느꼈다. / Light touch 검사: 양측 후두부부터 세 번째 손가락까지는 얼굴과 같은 감각을 보였다. 양측 새끼손가락에서는 면봉 끝으로 살짝 건드리면 느낌이 없었으나 세게 누르면 감각을 느꼈다. / 그 외 양측 중지 미만의 모든 감각 측정 부위와 항문 주위의 pinprick 및 light touch 검사에서는 아무 느낌이 없었다. 어깨 근력은 양측 모두 5이다. / 도수근력 검사 | 우측 | 좌측 / 주관절 굴곡근 | 5 | 5 / 완관절 신전근 | 4 | 3 / 주관절 신전근 | 3 | 3 / 수지 굴곡근 | 1 | 2 / 수지 외전근 | 0 | 0 / 고관절 굴곡근 | 0 | 0 / 항문 수축근 | 0 | 0 / Light touch의 수준은? (우/좌)"
+      }
+    },
+    "93": {
+      "sourceHash": "5db6490fde6af1860e596b313ac955b3334409ad26eca4966a16b9486b315eac",
+      "file": "rm.pdf",
+      "pdfHash": "a3f40d75aef1332f91c73a37bf2cb93240f698b1895ad2999ce9ad4b64180bd8",
+      "reason": "원문 대조로 누락된 지문·공통 환자 정보 또는 잘못 분리된 보기를 복원했습니다.",
+      "patch": {
+        "stem": "45세 남자가 운전 중 전봇대에 부딪혀 경부 과신전 손상을 입었다. 신경외과에서 3주간 입원치료 후 재활의학과로 전과되어 시행한 ASIA 검사 소견이다. / Pinprick 검사: 양측 후두부부터 엄지손가락까지는 얼굴과 같은 감각을 보였다. 양측 세 번째 손가락에서는 날카로운 느낌을 구별하지 못했으나 무딘 느낌은 명확히 느꼈다. / Light touch 검사: 양측 후두부부터 세 번째 손가락까지는 얼굴과 같은 감각을 보였다. 양측 새끼손가락에서는 면봉 끝으로 살짝 건드리면 느낌이 없었으나 세게 누르면 감각을 느꼈다. / 그 외 양측 중지 미만의 모든 감각 측정 부위와 항문 주위의 pinprick 및 light touch 검사에서는 아무 느낌이 없었다. 어깨 근력은 양측 모두 5이다. / 도수근력 검사 | 우측 | 좌측 / 주관절 굴곡근 | 5 | 5 / 완관절 신전근 | 4 | 3 / 주관절 신전근 | 3 | 3 / 수지 굴곡근 | 1 | 2 / 수지 외전근 | 0 | 0 / 고관절 굴곡근 | 0 | 0 / 항문 수축근 | 0 | 0 / ASIA scale은?"
+      }
+    },
+    "94": {
+      "sourceHash": "e101fbdf0e01340cd397edbc69e27bfc389771b274673c0e0d512fac76edcf9e",
+      "file": "rm.pdf",
+      "pdfHash": "a3f40d75aef1332f91c73a37bf2cb93240f698b1895ad2999ce9ad4b64180bd8",
+      "reason": "원문 대조로 누락된 지문·공통 환자 정보 또는 잘못 분리된 보기를 복원했습니다.",
+      "patch": {
+        "stem": "45세 남자가 운전 중 전봇대에 부딪혀 경부 과신전 손상을 입었다. 신경외과에서 3주간 입원치료 후 재활의학과로 전과되어 시행한 ASIA 검사 소견이다. / Pinprick 검사: 양측 후두부부터 엄지손가락까지는 얼굴과 같은 감각을 보였다. 양측 세 번째 손가락에서는 날카로운 느낌을 구별하지 못했으나 무딘 느낌은 명확히 느꼈다. / Light touch 검사: 양측 후두부부터 세 번째 손가락까지는 얼굴과 같은 감각을 보였다. 양측 새끼손가락에서는 면봉 끝으로 살짝 건드리면 느낌이 없었으나 세게 누르면 감각을 느꼈다. / 그 외 양측 중지 미만의 모든 감각 측정 부위와 항문 주위의 pinprick 및 light touch 검사에서는 아무 느낌이 없었다. 어깨 근력은 양측 모두 5이다. / 도수근력 검사 | 우측 | 좌측 / 주관절 굴곡근 | 5 | 5 / 완관절 신전근 | 4 | 3 / 주관절 신전근 | 3 | 3 / 수지 굴곡근 | 1 | 2 / 수지 외전근 | 0 | 0 / 고관절 굴곡근 | 0 | 0 / 항문 수축근 | 0 | 0 / 운동 수준은?"
+      }
+    },
+    "95": {
+      "sourceHash": "84f2cb749d2bb1f65dcaef53294aab48bf3ee6e8f09436526cd84ff66a2555fb",
+      "file": "rm.pdf",
+      "pdfHash": "a3f40d75aef1332f91c73a37bf2cb93240f698b1895ad2999ce9ad4b64180bd8",
+      "reason": "원문 대조로 누락된 지문·공통 환자 정보 또는 잘못 분리된 보기를 복원했습니다.",
+      "patch": {
+        "stem": "53세 남자가 운전 중 전봇대에 부딪혀 경부 과신전 손상을 입었다. 신경외과에서 1달간 입원치료 후 재활의학과로 전과되어 시행한 ASIA 검사 소견이다. / Pinprick 검사: 양측 후두부부터 엄지손가락까지는 얼굴과 같은 감각을 보였다. 양측 세 번째 손가락에서는 날카로운 느낌을 구별하지 못했으나 무딘 느낌은 명확히 느꼈다. / Light touch 검사: 양측 후두부부터 세 번째 손가락까지는 얼굴과 같은 감각을 보였다. 양측 새끼손가락에서는 면봉 끝으로 살짝 건드리면 느낌이 없었으나 세게 누르면 감각을 느꼈다. / 그 외 양측 중지 미만의 모든 감각 측정 부위와 항문 주위의 pinprick 및 light touch 검사에서는 아무 느낌이 없었다. 어깨 근력은 양측 모두 5이다. / 도수근력 검사 | 우측 | 좌측 / 주관절 굴곡근 | 5 | 5 / 완관절 신전근 | 4 | 2 / 주관절 신전근 | 3 | 3 / 수지 굴곡근 | 1 | 1 / 수지 외전근 | 0 | 0 / 고관절 굴곡근 | 0 | 0 / 항문 수축근 | 0 | 0 / Pinprick 의 수준은? (우/좌)"
+      }
+    },
+    "96": {
+      "sourceHash": "6485f65eab53d1663d34b47dd8454407bff069fdb7600e869e5a2e556cdb392e",
+      "file": "rm.pdf",
+      "pdfHash": "a3f40d75aef1332f91c73a37bf2cb93240f698b1895ad2999ce9ad4b64180bd8",
+      "reason": "원문 대조로 누락된 지문·공통 환자 정보 또는 잘못 분리된 보기를 복원했습니다.",
+      "patch": {
+        "stem": "53세 남자가 운전 중 전봇대에 부딪혀 경부 과신전 손상을 입었다. 신경외과에서 1달간 입원치료 후 재활의학과로 전과되어 시행한 ASIA 검사 소견이다. / Pinprick 검사: 양측 후두부부터 엄지손가락까지는 얼굴과 같은 감각을 보였다. 양측 세 번째 손가락에서는 날카로운 느낌을 구별하지 못했으나 무딘 느낌은 명확히 느꼈다. / Light touch 검사: 양측 후두부부터 세 번째 손가락까지는 얼굴과 같은 감각을 보였다. 양측 새끼손가락에서는 면봉 끝으로 살짝 건드리면 느낌이 없었으나 세게 누르면 감각을 느꼈다. / 그 외 양측 중지 미만의 모든 감각 측정 부위와 항문 주위의 pinprick 및 light touch 검사에서는 아무 느낌이 없었다. 어깨 근력은 양측 모두 5이다. / 도수근력 검사 | 우측 | 좌측 / 주관절 굴곡근 | 5 | 5 / 완관절 신전근 | 4 | 2 / 주관절 신전근 | 3 | 3 / 수지 굴곡근 | 1 | 1 / 수지 외전근 | 0 | 0 / 고관절 굴곡근 | 0 | 0 / 항문 수축근 | 0 | 0 / Light touch 의 수준은? (우/좌)"
+      }
+    },
+    "97": {
+      "sourceHash": "5a7ed00db144b4226c62f0ee061c6f349c4ba6bd858780d18540cd8aeef12235",
+      "file": "rm.pdf",
+      "pdfHash": "a3f40d75aef1332f91c73a37bf2cb93240f698b1895ad2999ce9ad4b64180bd8",
+      "reason": "원문 대조로 누락된 지문·공통 환자 정보 또는 잘못 분리된 보기를 복원했습니다.",
+      "patch": {
+        "stem": "53세 남자가 운전 중 전봇대에 부딪혀 경부 과신전 손상을 입었다. 신경외과에서 1달간 입원치료 후 재활의학과로 전과되어 시행한 ASIA 검사 소견이다. / Pinprick 검사: 양측 후두부부터 엄지손가락까지는 얼굴과 같은 감각을 보였다. 양측 세 번째 손가락에서는 날카로운 느낌을 구별하지 못했으나 무딘 느낌은 명확히 느꼈다. / Light touch 검사: 양측 후두부부터 세 번째 손가락까지는 얼굴과 같은 감각을 보였다. 양측 새끼손가락에서는 면봉 끝으로 살짝 건드리면 느낌이 없었으나 세게 누르면 감각을 느꼈다. / 그 외 양측 중지 미만의 모든 감각 측정 부위와 항문 주위의 pinprick 및 light touch 검사에서는 아무 느낌이 없었다. 어깨 근력은 양측 모두 5이다. / 도수근력 검사 | 우측 | 좌측 / 주관절 굴곡근 | 5 | 5 / 완관절 신전근 | 4 | 2 / 주관절 신전근 | 3 | 3 / 수지 굴곡근 | 1 | 1 / 수지 외전근 | 0 | 0 / 고관절 굴곡근 | 0 | 0 / 항문 수축근 | 0 | 0 / ASIA scale 은?"
+      }
+    },
+    "98": {
+      "sourceHash": "98e87be18e10677b660d4d3b7dccc86c592e7c552b8de386565b131d04d1b991",
+      "file": "rm.pdf",
+      "pdfHash": "a3f40d75aef1332f91c73a37bf2cb93240f698b1895ad2999ce9ad4b64180bd8",
+      "reason": "원문 대조로 누락된 지문·공통 환자 정보 또는 잘못 분리된 보기를 복원했습니다.",
+      "patch": {
+        "stem": "53세 남자가 운전 중 전봇대에 부딪혀 경부 과신전 손상을 입었다. 신경외과에서 1달간 입원치료 후 재활의학과로 전과되어 시행한 ASIA 검사 소견이다. / Pinprick 검사: 양측 후두부부터 엄지손가락까지는 얼굴과 같은 감각을 보였다. 양측 세 번째 손가락에서는 날카로운 느낌을 구별하지 못했으나 무딘 느낌은 명확히 느꼈다. / Light touch 검사: 양측 후두부부터 세 번째 손가락까지는 얼굴과 같은 감각을 보였다. 양측 새끼손가락에서는 면봉 끝으로 살짝 건드리면 느낌이 없었으나 세게 누르면 감각을 느꼈다. / 그 외 양측 중지 미만의 모든 감각 측정 부위와 항문 주위의 pinprick 및 light touch 검사에서는 아무 느낌이 없었다. 어깨 근력은 양측 모두 5이다. / 도수근력 검사 | 우측 | 좌측 / 주관절 굴곡근 | 5 | 5 / 완관절 신전근 | 4 | 2 / 주관절 신전근 | 3 | 3 / 수지 굴곡근 | 1 | 1 / 수지 외전근 | 0 | 0 / 고관절 굴곡근 | 0 | 0 / 항문 수축근 | 0 | 0 / 운동 수준은?"
+      }
+    }
+  },
+  "ns": {
+    "150": {
+      "sourceHash": "3aade5072423d3993e09a16e44ceef4de682ca9becb416dcd6b98d00788bf1b1",
+      "file": "ns.pdf",
+      "pdfHash": "d9e13a986168fd110771fabb662976a0050d355a3e669aab8c8bf542fb3f10cc",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ns/p0077.webp",
+          "page": 77,
+          "rect": [
+            30.0,
+            375.0,
+            312.0,
+            628.0
+          ],
+          "size": [
+            596.0,
+            842.0
+          ]
+        }
+      ]
+    },
+    "185": {
+      "sourceHash": "589f77c70b7a6ab9e797f6da489eb035331709faa15a947190eb8ba3cf840ccd",
+      "file": "ns.pdf",
+      "pdfHash": "d9e13a986168fd110771fabb662976a0050d355a3e669aab8c8bf542fb3f10cc",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ns/p0099.webp",
+          "page": 99,
+          "rect": [
+            38.0,
+            416.0,
+            285.0,
+            654.0
+          ],
+          "size": [
+            596.0,
+            842.0
+          ]
+        }
+      ]
+    },
+    "195": {
+      "sourceHash": "7756b2e7f30398c1f685c1c61a956d30aafb906fb3f4047460270bda812e8be7",
+      "file": "ns.pdf",
+      "pdfHash": "d9e13a986168fd110771fabb662976a0050d355a3e669aab8c8bf542fb3f10cc",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ns/p0104.webp",
+          "page": 104,
+          "rect": [
+            43.0,
+            47.0,
+            374.0,
+            253.0
+          ],
+          "size": [
+            596.0,
+            842.0
+          ]
+        }
+      ]
+    },
+    "198": {
+      "sourceHash": "4e94d40818b64e99fa6cc0b01bcf6fe123aee58fccb8ace16e22f36a3d8f19aa",
+      "file": "ns.pdf",
+      "pdfHash": "d9e13a986168fd110771fabb662976a0050d355a3e669aab8c8bf542fb3f10cc",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ns/p0106.webp",
+          "page": 106,
+          "rect": [
+            30.0,
+            35.0,
+            430.0,
+            196.0
+          ],
+          "size": [
+            596.0,
+            842.0
+          ]
+        }
+      ]
+    },
+    "323": {
+      "sourceHash": "4e590763be39589a98216374c97553430f50ee2635ea1d08499acefc99215643",
+      "file": "ns.pdf",
+      "pdfHash": "d9e13a986168fd110771fabb662976a0050d355a3e669aab8c8bf542fb3f10cc",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/ns/p0164.webp",
+          "page": 164,
+          "rect": [
+            30.0,
+            306.0,
+            392.0,
+            521.0
+          ],
+          "size": [
+            596.0,
+            842.0
+          ]
+        }
+      ]
+    },
+    "39": {
+      "sourceHash": "104dead09630c6fa2ee33c936318b271f745f7e7bd7b4cc7a3097bf77195955f",
+      "file": "ns.pdf",
+      "pdfHash": "d9e13a986168fd110771fabb662976a0050d355a3e669aab8c8bf542fb3f10cc",
+      "reason": "연결된 원문 문항의 그림 누락을 확인했습니다. 다른 문항의 그림을 대신 넣지 않았습니다.",
+      "notice": "연결된 원문 문항에서 문제 그림을 확인하지 못했습니다. 지문 정보와 해설을 참고해 주세요."
+    },
+    "79": {
+      "sourceHash": "7df703dfca718a4c7e2b23dd4e2ebe524dbbdccd397f2e995921484607f2f939",
+      "file": "ns.pdf",
+      "pdfHash": "d9e13a986168fd110771fabb662976a0050d355a3e669aab8c8bf542fb3f10cc",
+      "reason": "연결된 원문 문항의 그림 누락을 확인했습니다. 다른 문항의 그림을 대신 넣지 않았습니다.",
+      "notice": "연결된 원문 문항에서 문제 그림을 확인하지 못했습니다. 지문 정보와 해설을 참고해 주세요."
+    },
+    "113": {
+      "sourceHash": "5ff05f5f19f2298cca8a2a766f9c7f0a1ab86921d13417558d311f1067bd66ab",
+      "file": "ns.pdf",
+      "pdfHash": "d9e13a986168fd110771fabb662976a0050d355a3e669aab8c8bf542fb3f10cc",
+      "reason": "연결된 원문 문항의 그림 누락을 확인했습니다. 다른 문항의 그림을 대신 넣지 않았습니다.",
+      "notice": "연결된 원문 문항에서 문제 그림을 확인하지 못했습니다. 지문 정보와 해설을 참고해 주세요."
+    },
+    "161": {
+      "sourceHash": "13c9aefc6bf4c53c36cd5363e3890136f88c8f64b8c5803020587d79e802a119",
+      "file": "ns.pdf",
+      "pdfHash": "d9e13a986168fd110771fabb662976a0050d355a3e669aab8c8bf542fb3f10cc",
+      "reason": "연결된 원문 문항의 그림 누락을 확인했습니다. 다른 문항의 그림을 대신 넣지 않았습니다.",
+      "notice": "연결된 원문 문항에서 문제 그림을 확인하지 못했습니다. 지문 정보와 해설을 참고해 주세요."
+    },
+    "184": {
+      "sourceHash": "a9c7a9c81c224fda2bae6695570e361ca211cd6dfb3e85bcb525d76f598cd4a4",
+      "file": "ns.pdf",
+      "pdfHash": "d9e13a986168fd110771fabb662976a0050d355a3e669aab8c8bf542fb3f10cc",
+      "reason": "연결된 원문 문항의 그림 누락을 확인했습니다. 다른 문항의 그림을 대신 넣지 않았습니다.",
+      "notice": "연결된 원문 문항에서 문제 그림을 확인하지 못했습니다. 지문 정보와 해설을 참고해 주세요."
+    },
+    "190": {
+      "sourceHash": "b4c5f53b6bdf5e32799175161f097e77e0102971b23a09ef5af1866a2702e36c",
+      "file": "ns.pdf",
+      "pdfHash": "d9e13a986168fd110771fabb662976a0050d355a3e669aab8c8bf542fb3f10cc",
+      "reason": "연결된 원문 문항의 그림 누락을 확인했습니다. 다른 문항의 그림을 대신 넣지 않았습니다.",
+      "notice": "연결된 원문 문항에서 문제 그림을 확인하지 못했습니다. 지문 정보와 해설을 참고해 주세요."
+    },
+    "205": {
+      "sourceHash": "bae173be7d13a74ec8d8bb774b511b507c9e5fd30dae84c140b7bf8e47706225",
+      "file": "ns.pdf",
+      "pdfHash": "d9e13a986168fd110771fabb662976a0050d355a3e669aab8c8bf542fb3f10cc",
+      "reason": "연결된 원문 문항의 그림 누락을 확인했습니다. 다른 문항의 그림을 대신 넣지 않았습니다.",
+      "notice": "연결된 원문 문항에서 문제 그림을 확인하지 못했습니다. 지문 정보와 해설을 참고해 주세요."
+    },
+    "230": {
+      "sourceHash": "fbefd6ee27f85343009de73ecbb48520aa9c8113b58a28e27a9e5aa10cd6cee0",
+      "file": "ns.pdf",
+      "pdfHash": "d9e13a986168fd110771fabb662976a0050d355a3e669aab8c8bf542fb3f10cc",
+      "reason": "연결된 원문 문항의 그림 누락을 확인했습니다. 다른 문항의 그림을 대신 넣지 않았습니다.",
+      "notice": "연결된 원문 문항에서 문제 그림을 확인하지 못했습니다. 지문 정보와 해설을 참고해 주세요."
+    },
+    "239": {
+      "sourceHash": "3618e09e4c0ba24e7c2e1e5d4b36bbe47f8d18fa2d5f9d43cbfc86504467af51",
+      "file": "ns.pdf",
+      "pdfHash": "d9e13a986168fd110771fabb662976a0050d355a3e669aab8c8bf542fb3f10cc",
+      "reason": "연결된 원문 문항의 그림 누락을 확인했습니다. 다른 문항의 그림을 대신 넣지 않았습니다.",
+      "notice": "연결된 원문 문항에서 문제 그림을 확인하지 못했습니다. 지문 정보와 해설을 참고해 주세요."
+    },
+    "272": {
+      "sourceHash": "71b8a5d80718e05b1f96e07046d42f178b95bab9b17f1a7b0244f931fed8bfd0",
+      "file": "ns.pdf",
+      "pdfHash": "d9e13a986168fd110771fabb662976a0050d355a3e669aab8c8bf542fb3f10cc",
+      "reason": "연결된 원문 문항의 그림 누락을 확인했습니다. 다른 문항의 그림을 대신 넣지 않았습니다.",
+      "notice": "연결된 원문 문항에서 문제 그림을 확인하지 못했습니다. 지문 정보와 해설을 참고해 주세요."
+    },
+    "297": {
+      "sourceHash": "e4b641ba03ad0e56698f0dcbed874a40958a4b89301e7119d6e516cc0d0f0d66",
+      "file": "ns.pdf",
+      "pdfHash": "d9e13a986168fd110771fabb662976a0050d355a3e669aab8c8bf542fb3f10cc",
+      "reason": "연결된 원문 문항의 그림 누락을 확인했습니다. 다른 문항의 그림을 대신 넣지 않았습니다.",
+      "notice": "연결된 원문 문항에서 문제 그림을 확인하지 못했습니다. 지문 정보와 해설을 참고해 주세요."
+    },
+    "327": {
+      "sourceHash": "76824fd25cf56da03080e809d3ae511718b88285276f6f9f3c10b819b76f9ede",
+      "file": "ns.pdf",
+      "pdfHash": "d9e13a986168fd110771fabb662976a0050d355a3e669aab8c8bf542fb3f10cc",
+      "reason": "연결된 원문 문항의 그림 누락을 확인했습니다. 다른 문항의 그림을 대신 넣지 않았습니다.",
+      "notice": "연결된 원문 문항에서 문제 그림을 확인하지 못했습니다. 지문 정보와 해설을 참고해 주세요."
+    },
+    "337": {
+      "sourceHash": "bb3176eae95ccfac5cd00d94e8a03fc94c4a3d2ad0e63361ddb2be132185dc32",
+      "file": "ns.pdf",
+      "pdfHash": "d9e13a986168fd110771fabb662976a0050d355a3e669aab8c8bf542fb3f10cc",
+      "reason": "연결된 원문 문항의 그림 누락을 확인했습니다. 다른 문항의 그림을 대신 넣지 않았습니다.",
+      "notice": "연결된 원문 문항에서 문제 그림을 확인하지 못했습니다. 지문 정보와 해설을 참고해 주세요."
+    },
+    "351": {
+      "sourceHash": "4b8e80f9aae8683b38ed2d3e147f31779bcb618c95c17f527cb4a72923d8a9cb",
+      "file": "ns.pdf",
+      "pdfHash": "d9e13a986168fd110771fabb662976a0050d355a3e669aab8c8bf542fb3f10cc",
+      "reason": "연결된 원문 문항의 그림 누락을 확인했습니다. 다른 문항의 그림을 대신 넣지 않았습니다.",
+      "notice": "연결된 원문 문항에서 문제 그림을 확인하지 못했습니다. 지문 정보와 해설을 참고해 주세요."
+    },
+    "354": {
+      "sourceHash": "001e11f4bf9d458d1875e7d334743e6be08057a0a604875fa612efff9ced78cd",
+      "file": "ns.pdf",
+      "pdfHash": "d9e13a986168fd110771fabb662976a0050d355a3e669aab8c8bf542fb3f10cc",
+      "reason": "연결된 원문 문항의 그림 누락을 확인했습니다. 다른 문항의 그림을 대신 넣지 않았습니다.",
+      "notice": "연결된 원문 문항에서 문제 그림을 확인하지 못했습니다. 지문 정보와 해설을 참고해 주세요."
+    },
+    "188": {
+      "sourceHash": "15c8cb2ee8bdde9955444db207df2f5aca240ad30051d2781c5d88faab511477",
+      "file": "ns.pdf",
+      "pdfHash": "d9e13a986168fd110771fabb662976a0050d355a3e669aab8c8bf542fb3f10cc",
+      "reason": "원문 대조로 누락된 지문·공통 환자 정보 또는 잘못 분리된 보기를 복원했습니다.",
+      "patch": {
+        "stem": "58세 여성이 수개월 전부터 발생한 두통, 시야 결손 및 시력 저하, 소변을 자주 많이 보는 증상을 주소로 방문하여 시행한 MRI이다. 이 환자의 진단은?"
+      }
+    }
+  },
+  "cs": {
+    "73": {
+      "sourceHash": "ec14b786ce862b44ea85c8fd3f2cee8c85f2d60c654e4f4bc58b5509a4288ded",
+      "file": "cs.pdf",
+      "pdfHash": "1f0098c7934b971eb11b3a7e385defd0d665d490a60d01968a5c7ddb15ee8df8",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/cs/p0063.webp",
+          "page": 63,
+          "rect": [
+            71.0,
+            537.0,
+            184.0,
+            641.0
+          ],
+          "size": [
+            595.0,
+            841.0
+          ]
+        }
+      ]
+    },
+    "99": {
+      "sourceHash": "8b67a9903f3b042ed64dca872d72ff4c0cb6da6ae4cc153bea591c67fa602a18",
+      "file": "cs.pdf",
+      "pdfHash": "1f0098c7934b971eb11b3a7e385defd0d665d490a60d01968a5c7ddb15ee8df8",
+      "reason": "원문 문항의 그림 영역을 재확인하여 누락·중복·해설 혼입 또는 잘못된 회전과 잘림을 수정했습니다.",
+      "regions": [
+        {
+          "src": "assets/sources/cs/p0085.webp",
+          "page": 85,
+          "rect": [
+            72.0,
+            548.0,
+            520.0,
+            678.0
+          ],
+          "size": [
+            595.0,
+            841.0
+          ]
+        }
+      ]
+    },
+    "34": {
+      "sourceHash": "e0ca64c5901f6556e394f87d992fc4ca64cfb3ee2e302ed179e6a38823e758be",
+      "file": "cs.pdf",
+      "pdfHash": "1f0098c7934b971eb11b3a7e385defd0d665d490a60d01968a5c7ddb15ee8df8",
+      "reason": "이전 문항과 공유하는 환자 정보를 복원했습니다.",
+      "patch": {
+        "stem": "42세 여자가 건강검진 후 흉부영상에서 이상 소견이 발견되어 내원하였다. 이 환자의 다른 사진(그림 6)이다. 보기 중 틀린 것은?"
+      }
+    }
+  },
+  "derm": {
+    "298": {
+      "sourceHash": "819b28785298724e4882843537b87d329ac05339e3831ea68ee81121d90cfe22",
+      "file": "derm.pdf",
+      "pdfHash": "09cc5d4ff1b716e96e73cdbd3e46dbaa9e4d806a095fe47ef338b9b41827d784",
+      "reason": "해설에 속한 그림이 문제에 표시되어 정답이 노출되므로 문제 그림에서 제외했습니다.",
+      "regions": []
+    },
+    "301": {
+      "sourceHash": "fc01695f706bdc97188b9210b104230a3cee63ef022ac239fb104166f2a8016b",
+      "file": "derm.pdf",
+      "pdfHash": "09cc5d4ff1b716e96e73cdbd3e46dbaa9e4d806a095fe47ef338b9b41827d784",
+      "reason": "해설에 속한 그림이 문제에 표시되어 정답이 노출되므로 문제 그림에서 제외했습니다.",
+      "regions": []
+    }
+  },
+  "ob": {
+    "12": {
+      "sourceHash": "57ff12fc23085532d2c4dd6508c3f111b48fa1f0f753965e73ab1fcf6213cc4b",
+      "file": "ob.pdf",
+      "pdfHash": "26d13c640950be9f48797896d02926c972735435a88d103e5538b55746cb3343",
+      "reason": "원문 대조로 누락된 지문·공통 환자 정보 또는 잘못 분리된 보기를 복원했습니다.",
+      "patch": {
+        "stem": "무월경 7주의 32세 여성이 소변임신반응검사가 양성이어서 병원에 왔다. 3년 전 39주에 분만한 아이가 생존해있고, 2년 전 자궁내임신 12주에 자연유산을 겪었으며, 1년 전 무월경 8주에 우측 난관 임신으로 우측난관절제술을 받았다. 산과력은?",
+        "choices": [
+          "4-1-1-1",
+          "1-0-2-1",
+          "1-0-3-1",
+          "0-1-1-1",
+          "0-1-2-1"
+        ]
+      }
+    },
+    "142": {
+      "sourceHash": "47fd9d0781e260fd38380a03c5175571fa43c9b4d0aac7832a78a01b8c0f7b88",
+      "file": "ob.pdf",
+      "pdfHash": "26d13c640950be9f48797896d02926c972735435a88d103e5538b55746cb3343",
+      "reason": "원문 대조로 누락된 지문·공통 환자 정보 또는 잘못 분리된 보기를 복원했습니다.",
+      "patch": {
+        "stem": "다음 태아심박동 감시 결과의 원인은?"
+      }
+    }
+  }
+}

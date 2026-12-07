@@ -2412,6 +2412,44 @@
    "originalPages": [
     108
    ]
+  },
+  "142": {
+   "sourceHash": "fc2bd66dfac3b4692fed68f81f2134142ae6fde3f5ed8da43dda8d57e598ea61",
+   "sourcePages": [
+    {
+     "src": "assets/sources/ob/p0070.webp",
+     "page": 70,
+     "rect": [
+      0,
+      0,
+      595.32,
+      349
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/ob/p0070.webp",
+     "page": 70,
+     "rect": [
+      0,
+      349,
+      595.32,
+      691
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "page": 70,
+   "file": "ob.pdf",
+   "method": "같은 연도·번호로 중복 수록된 다른 문항 대신 현재 보기·해설과 일치하는 조기 감소 문항 연결"
   }
  },
  "su": {
@@ -8822,6 +8860,562 @@
    "originalPages": [
     5
    ]
+  },
+  "91": {
+   "sourceHash": "b01ab968e3c3a5e6287116259d033cc7c9b6e9f44e6db797b15616c690773710",
+   "sourcePages": [
+    {
+     "src": "assets/sources/rm/p0049.webp",
+     "page": 49,
+     "rect": [
+      0,
+      620,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/rm/p0050.webp",
+     "page": 50,
+     "rect": [
+      0,
+      0,
+      595.32,
+      190
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/rm/p0050.webp",
+     "page": 50,
+     "rect": [
+      0,
+      199.47,
+      595.32,
+      310.62
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/rm/p0050.webp",
+     "page": 50,
+     "rect": [
+      0,
+      310.62,
+      595.32,
+      338.82
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "page": 49,
+   "file": "rm.pdf",
+   "method": "원문 공통 환자 지문·검사표를 각 하위 문항 앞에 연결"
+  },
+  "92": {
+   "sourceHash": "f9c8161804e586761b7f70cf7fbca9f297de1c7d7f277568c1802a9b33c65410",
+   "sourcePages": [
+    {
+     "src": "assets/sources/rm/p0049.webp",
+     "page": 49,
+     "rect": [
+      0,
+      620,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/rm/p0050.webp",
+     "page": 50,
+     "rect": [
+      0,
+      0,
+      595.32,
+      190
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/rm/p0050.webp",
+     "page": 50,
+     "rect": [
+      0,
+      338.82,
+      595.32,
+      450.08
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/rm/p0050.webp",
+     "page": 50,
+     "rect": [
+      0,
+      450.08,
+      595.32,
+      478.16
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "page": 49,
+   "file": "rm.pdf",
+   "method": "원문 공통 환자 지문·검사표를 각 하위 문항 앞에 연결"
+  },
+  "93": {
+   "sourceHash": "f32ce66fbb4d9bfbe13ac4b940eb339c6c44ded6d8d769367854cfd05cf2972c",
+   "sourcePages": [
+    {
+     "src": "assets/sources/rm/p0049.webp",
+     "page": 49,
+     "rect": [
+      0,
+      620,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/rm/p0050.webp",
+     "page": 50,
+     "rect": [
+      0,
+      0,
+      595.32,
+      190
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/rm/p0050.webp",
+     "page": 50,
+     "rect": [
+      0,
+      478.16,
+      595.32,
+      589.4
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/rm/p0050.webp",
+     "page": 50,
+     "rect": [
+      0,
+      589.4,
+      595.32,
+      631.43
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "page": 49,
+   "file": "rm.pdf",
+   "method": "원문 공통 환자 지문·검사표를 각 하위 문항 앞에 연결"
+  },
+  "94": {
+   "sourceHash": "a4afd952ab13f664acd955a513b1be6f861ebdfa12e6f758ca3eb72afcd8e52c",
+   "sourcePages": [
+    {
+     "src": "assets/sources/rm/p0049.webp",
+     "page": 49,
+     "rect": [
+      0,
+      620,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/rm/p0050.webp",
+     "page": 50,
+     "rect": [
+      0,
+      0,
+      595.32,
+      190
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/rm/p0050.webp",
+     "page": 50,
+     "rect": [
+      0,
+      631.43,
+      595.32,
+      742.67
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/rm/p0050.webp",
+     "page": 50,
+     "rect": [
+      0,
+      742.67,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/rm/p0051.webp",
+     "page": 51,
+     "rect": [
+      0,
+      0,
+      595.32,
+      349.86
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "page": 49,
+   "file": "rm.pdf",
+   "method": "원문 공통 환자 지문·검사표를 각 하위 문항 앞에 연결"
+  },
+  "95": {
+   "sourceHash": "0a074ce31c0b3aa2b31975ea2d5d986e4eb9e9fdf3b0eeee8c516b70aedf884e",
+   "sourcePages": [
+    {
+     "src": "assets/sources/rm/p0050.webp",
+     "page": 50,
+     "rect": [
+      0,
+      784,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/rm/p0051.webp",
+     "page": 51,
+     "rect": [
+      0,
+      0,
+      595.32,
+      340
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/rm/p0051.webp",
+     "page": 51,
+     "rect": [
+      0,
+      349.86,
+      595.32,
+      461.0
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/rm/p0051.webp",
+     "page": 51,
+     "rect": [
+      0,
+      461.0,
+      595.32,
+      489.2
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "page": 50,
+   "file": "rm.pdf",
+   "method": "원문 공통 환자 지문·검사표를 각 하위 문항 앞에 연결"
+  },
+  "96": {
+   "sourceHash": "cec029d5bdb7afa87f4777501e2daf9d7603ffc870c2565efd9bef4923d58a0e",
+   "sourcePages": [
+    {
+     "src": "assets/sources/rm/p0050.webp",
+     "page": 50,
+     "rect": [
+      0,
+      784,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/rm/p0051.webp",
+     "page": 51,
+     "rect": [
+      0,
+      0,
+      595.32,
+      340
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/rm/p0051.webp",
+     "page": 51,
+     "rect": [
+      0,
+      489.2,
+      595.32,
+      600.32
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/rm/p0051.webp",
+     "page": 51,
+     "rect": [
+      0,
+      600.32,
+      595.32,
+      628.55
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "page": 50,
+   "file": "rm.pdf",
+   "method": "원문 공통 환자 지문·검사표를 각 하위 문항 앞에 연결"
+  },
+  "97": {
+   "sourceHash": "7025b6cb8d03300f7f8a2f1a97ed8fa61821e43df08396b9ad8c5aa8c23c2a21",
+   "sourcePages": [
+    {
+     "src": "assets/sources/rm/p0050.webp",
+     "page": 50,
+     "rect": [
+      0,
+      784,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/rm/p0051.webp",
+     "page": 51,
+     "rect": [
+      0,
+      0,
+      595.32,
+      340
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/rm/p0051.webp",
+     "page": 51,
+     "rect": [
+      0,
+      628.55,
+      595.32,
+      739.79
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/rm/p0051.webp",
+     "page": 51,
+     "rect": [
+      0,
+      739.79,
+      595.32,
+      767.99
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "page": 50,
+   "file": "rm.pdf",
+   "method": "원문 공통 환자 지문·검사표를 각 하위 문항 앞에 연결"
+  },
+  "98": {
+   "sourceHash": "294243cb22587d6893770ee265adf7d14f5af9decc32bc0e4e74b80bdbdd2d98",
+   "sourcePages": [
+    {
+     "src": "assets/sources/rm/p0050.webp",
+     "page": 50,
+     "rect": [
+      0,
+      784,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/rm/p0051.webp",
+     "page": 51,
+     "rect": [
+      0,
+      0,
+      595.32,
+      340
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/rm/p0051.webp",
+     "page": 51,
+     "rect": [
+      0,
+      767.99,
+      595.32,
+      841.92
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    },
+    {
+     "src": "assets/sources/rm/p0052.webp",
+     "page": 52,
+     "rect": [
+      0,
+      0,
+      595.32,
+      118.11
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "sourceAnswerPages": [
+    {
+     "src": "assets/sources/rm/p0052.webp",
+     "page": 52,
+     "rect": [
+      0,
+      118.11,
+      595.32,
+      160.11
+     ],
+     "size": [
+      595.32,
+      841.92
+     ]
+    }
+   ],
+   "page": 50,
+   "file": "rm.pdf",
+   "method": "원문 공통 환자 지문·검사표를 각 하위 문항 앞에 연결"
   }
  },
  "cs": {

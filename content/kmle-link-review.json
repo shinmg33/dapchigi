@@ -10606,9 +10606,10 @@
       "term": "유방암",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "stem"
       ],
-      "score": 18.7,
+      "score": 19.7,
       "runnerUp": null
     },
     "319": {
@@ -11200,6 +11201,17 @@
         "stem"
       ],
       "score": 19.63,
+      "runnerUp": "book-61/4167"
+    },
+    "496": {
+      "target": "book-66/4311",
+      "title": "위암의 외과적 접근",
+      "term": "위암",
+      "zones": [
+        "section",
+        "stem"
+      ],
+      "score": 18.63,
       "runnerUp": "book-61/4167"
     },
     "497": {

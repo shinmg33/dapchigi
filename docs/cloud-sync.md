@@ -41,3 +41,5 @@ firebase deploy --only auth,firestore:rules,firestore:indexes --project dapchigi
 메모·AI 해설·검색 입력 중에는 화면에 원격 조건을 적용하는 일을 포커스가 떠날 때까지 미룬다. 로컬에 저장된 병합 결과는 유지되므로 이후 사용자 편집도 반영한다. 이전 버전은 새 preferences 종류를 무시하며 기존 문항 기록 동기화는 계속 동작한다.
 
 보안 규칙은 본인 접근만 허용하고 설정 이름·크기를 제한한다. 브라우저에서는 종류별 값도 검증한다. `tests/preferences.test.cjs`, `tests/browser-preferences.cjs`, `tests/firestore-rules.cjs`에서 충돌, 오래된 기본값, 빈 조건 초기화, 계정 분리와 접근 거부를 검증한다.
+
+v1.6.0은 `preferences~app~floatingAnswers` boolean을 추가한다. 값이 없으면 기본 켜짐이며 `false`를 명시적으로 저장·병합한다. 펼친 선지 패널과 제출 전 선택은 동기화하지 않는다. 이전 앱은 알 수 없는 설정만 무시한다.

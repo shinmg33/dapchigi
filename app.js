@@ -43,6 +43,8 @@
   const highlights = load(HL_KEY, {});
   const bookmarks = load(BOOKMARK_KEY, {});
   const prefs = { subject: subjects[0]?.id, reveal: false, view: window.matchMedia("(max-width: 640px)").matches ? "single" : "list", sort: "default", collapsed: true, hlColor: "yellow", pos: {}, ...load(PREF_KEY, {}) };
+  prefs.floatingAnswers = prefs.floatingAnswers !== false;
+  let floatingAnswers;
   // Apply the compact layout once for existing installations, then remember the user's choice.
   if (prefs.controlsVersion !== 2) {
     prefs.collapsed = true;
@@ -120,7 +122,7 @@
   };
   function studySettings() {
     return {subject:prefs.subject, section, year, yearMode, grade:gradeFilter, sort:prefs.sort,
-      view:prefs.view, filter, scopeAll, query, reveal:prefs.reveal, hlColor:prefs.hlColor};
+      view:prefs.view, filter, scopeAll, query, reveal:prefs.reveal, hlColor:prefs.hlColor, floatingAnswers:prefs.floatingAnswers};
   }
   function commitPreferences(fields=Preferences.FIELDS, position=true) {
     savePrefs();
@@ -141,12 +143,12 @@
   function applyRemotePreferences(map, reset=false) {
     const clean=Preferences.clean(map), values=clean.app;
     if(reset){
-      Object.assign(prefs,{subject:subjects[0].id,reveal:false,sort:'default',view:matchMedia('(max-width: 640px)').matches?'single':'list',hlColor:'yellow',pos:{}});
+      Object.assign(prefs,{subject:subjects[0].id,reveal:false,sort:'default',view:matchMedia('(max-width: 640px)').matches?'single':'list',hlColor:'yellow',floatingAnswers:true,pos:{}});
       section='';year='';yearMode='since';gradeFilter='';query='';filter='all';scopeAll=false;
     }
     const before=JSON.stringify([studySettings(),prefs.pos]);
     if(values.subject&&subjectById.has(values.subject))prefs.subject=values.subject;
-    for(const name of ['sort','view','reveal','hlColor'])if(name in values)prefs[name]=values[name];
+    for(const name of ['sort','view','reveal','hlColor','floatingAnswers'])if(name in values)prefs[name]=values[name];
     if('section'in values)section=values.section;if('year'in values)year=values.year;
     if('yearMode'in values)yearMode=values.yearMode;if('grade'in values)gradeFilter=values.grade;
     if('query'in values)query=values.query;if('filter'in values)filter=values.filter;
@@ -518,6 +520,23 @@
   }
 
   const openSourcePanels = new Set();
+  function renderSourceFigure(page, label) {
+    const [x0,y0,x1,y1] = page.rect, width = x1-x0, height = y1-y0;
+    const img = el('img', {src:page.src, alt:label, loading:'lazy'});
+    img.style.cssText = `width:${page.size[0]/width*100}%;left:${-x0/width*100}%;top:${-y0/height*100}%;`;
+    const clip = el('button', {type:'button', class:'source-clip', 'aria-label':`${label} 확대`}, img);
+    clip.style.aspectRatio = `${width} / ${height}`;
+    clip.style.maxWidth = `${Math.max(260, width*2)}px`;
+    clip.addEventListener('click', () => {
+      if (!img.complete || !img.naturalWidth) return;
+      const sx=img.naturalWidth/page.size[0], sy=img.naturalHeight/page.size[1];
+      const canvas=document.createElement('canvas');
+      canvas.width=Math.round(width*sx);canvas.height=Math.round(height*sy);
+      canvas.getContext('2d').drawImage(img,x0*sx,y0*sy,width*sx,height*sy,0,0,canvas.width,canvas.height);
+      openLightbox(canvas.toDataURL('image/png'));
+    });
+    return clip;
+  }
   function renderFullSource(item) {
     const doc = window.DAPCHIGI.sourceDocuments?.[item.sourceDocument];
     if (!doc?.pages?.length) return null;
@@ -635,7 +654,10 @@
     );
 
     if (item.questionNotice) card.append(el('p', {class:'source-label question-notice'}, item.questionNotice));
-    if (item.images?.length && !item.hideQuestionFigures) {
+    if (item.questionFigureRegions?.length) {
+      card.append(el('div', {class:'question-figures'}, item.questionFigureRegions.map((region,i) =>
+        renderSourceFigure(region, `${item.no}번 문제 그림 ${i+1}`))));
+    } else if (item.images?.length && !item.hideQuestionFigures) {
       card.append(
         el("div", { class: "images" }, item.images.map((src) =>
           zoomImage(src, `${item.no}번 문제 이미지`),
@@ -959,6 +981,7 @@
       card.append(expWrap);
     }
     applyCardHighlights(card, item.no);
+    floatingAnswers?.register(card,item);
     return card;
   }
 
@@ -1023,6 +1046,8 @@
     }
     $("#reveal").disabled = blindReview();
     $("#reveal").checked = !blindReview() && prefs.reveal;
+    $('#floatingEnabled').checked = prefs.floatingAnswers;
+    floatingAnswers?.refresh();
     $("#collectionContext").hidden = !scopeAll && !blindReview();
     $("#collectionLabel").hidden = blindReview();
     $("#reviewSubjectField").hidden = !blindReview();
@@ -1255,7 +1280,7 @@
     if (e.target.closest("#topbar, #studyControls")) return;
     if ([" ", "Enter"].includes(e.key) && e.target.closest("button, summary, a")) return;
     if (!isSingle() || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.target.closest("input, select, textarea, [contenteditable]")) return;
+    if (e.target.closest("input, select, textarea, [contenteditable], #floatingAnswers")) return;
     const item = queue[pos];
     if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
     else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
@@ -1435,6 +1460,9 @@
     const reveal = $("#reveal");
     reveal.checked = prefs.reveal;
     reveal.addEventListener("change", () => { prefs.reveal = reveal.checked; savePrefs(); render(); });
+    $('#floatingEnabled').addEventListener('change',e=>{
+      prefs.floatingAnswers=e.target.checked;commitPreferences(['floatingAnswers'],false);floatingAnswers?.refresh();
+    });
 
     $("#filters").addEventListener("click", (e) => {
       const btn = e.target.closest("button[data-filter]");
@@ -2087,5 +2115,16 @@
     applyRemotePreferences(load('dapchigi.preferences.v1',deferredPreferences));
     deferredPreferences=null;deferredRemote=false;render();
   },0));
+  floatingAnswers=window.SCHFloatingAnswers.create({
+    enabled:()=>prefs.floatingAnswers&&prefs.collapsed&&!tool,
+    state:item=>({subject:shortTitle(subjectById.get(item.sid).title),answered:Boolean(visibleRecord(item)),
+      revealed:(!blindReview()&&!retrying.has(itemKey(item))&&prefs.reveal)||peeked.has(itemKey(item)),selected:pending[itemKey(item)]||[]}),
+    select:(item,n)=>{
+      if(visibleRecord(item))return;
+      if(item.answer.length===1){pending[itemKey(item)]=[n];rerenderCard(item);}else pick(item,n);
+    },
+    submit:submitMulti,
+    explain:togglePeek,
+  });
   init();
 })();

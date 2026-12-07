@@ -38,3 +38,5 @@ Native controls and semantic links; visible labels; visible focus ring with scro
 ## Persistence boundary
 
 Sync subject, chapter, year, year mode, grade, sort, list/single view, collection/filter, search, answer reveal, highlight color and per-subject position. Merge each setting independently. Do not sync expanded menus, open dialogs, in-progress answer selections, secrets or device layout. Old installs must still read existing storage keys and caches.
+
+Floating answers (2026-12-07): a default-on compact, opaque answer dock appears only for the long question currently being read. Explicit submit protects against accidental grading. Full choices open on demand inside a bounded panel; original question text is unchanged. The enabled setting syncs; open/closed state and draft selections remain local. Rationale and official UI references: [floating-answers.md](docs/floating-answers.md).

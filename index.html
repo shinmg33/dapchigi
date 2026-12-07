@@ -55,6 +55,8 @@
         <div class="settings-grid">
           <section class="control-section" aria-labelledby="toolsHeading"><h2 id="toolsHeading">학습 도구</h2>
             <label class="toggle"><input type="checkbox" id="reveal" name="reveal"> 답 바로 보기</label>
+            <label class="toggle"><input type="checkbox" id="floatingEnabled" name="floatingAnswers" checked aria-describedby="floatingHelp"> 긴 문제에서 플로팅 선택지</label>
+            <p id="floatingHelp" class="section-help">화면 아래에서 번호를 고르고 제출합니다. 선지 전체를 펼쳐 볼 수도 있습니다.</p>
             <div class="tool-group" id="hlTools" role="group" aria-label="형광펜 도구"><button type="button" id="hlPen" data-tool="pen" data-icon="pen" title="텍스트를 드래그해 형광펜 칠하기">형광펜</button><button type="button" id="hlColor" class="hl-color" data-color="yellow" title="형광펜 색상 변경" aria-label="형광펜 색상"></button><button type="button" id="hlEraser" data-tool="eraser" data-icon="eraser">지우개</button></div>
             <div class="tool-actions"><button type="button" id="openCanvas" class="canvas-open-btn" data-icon="note">암기 캔버스</button><button type="button" id="toggleChat" class="chat-toggle-btn" data-icon="chat">AI 튜터</button><button id="reset" type="button" class="danger">과목 기록 초기화</button></div>
           </section>
@@ -185,6 +187,12 @@
     <div id="lightboxViewport"><img alt="확대한 원문 또는 사진"></div>
   </div>
 
+  <aside id="floatingAnswers" class="floating-answers" hidden aria-label="현재 문제 빠른 답안 선택">
+    <div class="floating-head"><strong id="floatingQuestion"></strong><button type="button" id="floatingExpand" aria-expanded="false" aria-controls="floatingChoices">선지 펼치기</button></div>
+    <div id="floatingChoices" class="floating-choices" role="group" aria-label="선지 전체" hidden></div>
+    <div id="floatingNumbers" class="floating-numbers" role="group" aria-label="선택지 번호"></div>
+    <div class="floating-foot"><span id="floatingSelection" role="status"></span><button type="button" id="floatingSubmit" disabled>답안 제출</button></div>
+  </aside>
   <script src="image-sizes.js"></script>
   <script src="ui.js"></script>
   <script src="data.js"></script>
@@ -197,6 +205,7 @@
   <script src="cloud-sync.js"></script>
   <script src="theory-index.js"></script>
   <script src="kmle-links.js"></script>
+  <script src="floating-answers.js"></script>
   <script src="app.js"></script>
   <script src="offline-data.js"></script>
   <script src="pwa.js"></script>

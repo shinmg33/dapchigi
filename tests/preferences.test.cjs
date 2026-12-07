@@ -4,6 +4,8 @@ const P=require('../preferences.js');
 const {Journal,key}=require('../sync-core.js');
 
 test('migrate only portable settings, never layout or secrets',()=>{
+  assert.deepEqual(P.fromLegacy({floatingAnswers:false}),{app:{floatingAnswers:false},position:{}});
+  assert.equal(P.valid('app','floatingAnswers','false'),false);
   assert.deepEqual(P.fromLegacy({subject:'eye',year:'2024',grade:'2',view:'single',pos:{eye:'pdf-0035'},collapsed:false,apiKey:'secret',chatWidth:600}),
     {app:{subject:'eye',year:'2024',grade:'2',view:'single'},position:{eye:'pdf-0035'}});
   assert.deepEqual(P.clean({app:{year:{attack:1},grade:'bad',__proto__:'bad',query:'a'.repeat(501)},position:{evil:{}}}),{app:{},position:{}});

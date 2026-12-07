@@ -20,7 +20,11 @@ const server=http.createServer((req,res)=>{
  if(name.includes('..')){res.writeHead(400);res.end();return;}
  if(bad&&name==='version.json'){res.writeHead(503);res.end();return;}
  let body;
- if(phase==='old'&&old[name])body=old[name];
+ if(phase==='same'&&name==='sw.js')body=Buffer.concat([fs.readFileSync(path.join(root,name)),Buffer.from('\n// Reinstalled worker, identical application release.\n')]);
+ else if(phase==='stale'&&name==='sw.js')body=Buffer.concat([fs.readFileSync(path.join(root,name)),Buffer.from('\n// CDN returned an older application release.\n')]);
+ else if(phase==='stale'&&name==='offline-data.js')body=Buffer.from('globalThis.DAPCHIGI_OFFLINE = '+JSON.stringify({...offline,version:'cccccccccccccccc',appVersion:'0.9.0'})+';\n');
+ else if(phase==='stale'&&name==='version.json')body=Buffer.from(JSON.stringify({version:'cccccccccccccccc',appVersion:'0.9.0'}));
+ else if(phase==='old'&&old[name])body=old[name];
  else if(phase==='future'&&name==='offline-data.js')body=Buffer.from('globalThis.DAPCHIGI_OFFLINE = '+JSON.stringify({...offline,version:nextHash,appVersion:futureVersion})+';\n');
  else if(phase==='future'&&name==='version.json')body=Buffer.from(JSON.stringify({version:nextHash,appVersion:futureVersion}));
  else {
@@ -53,6 +57,19 @@ const server=http.createServer((req,res)=>{
   await page.waitForFunction(()=>document.getElementById('updateStatus').textContent.includes('최신 버전입니다'));
   assert.equal(await page.locator('#updateBadge').isVisible(),false);
   await menu(true);assert.equal(await page.locator('#applyUpdate').isVisible(),true);await menu(false);
+  phase='same';await page.evaluate(()=>window.dispatchEvent(new Event('online')));
+  await page.waitForFunction(()=>navigator.serviceWorker.getRegistration().then(r=>!!r.waiting));
+  await page.waitForFunction(()=>!document.getElementById('applyUpdate').disabled);
+  assert.equal(await page.locator('#updateBadge').isVisible(),false,'same release waiting worker must not advertise an update');
+  await menu(true);await page.locator('#applyUpdate').click();
+  await page.waitForFunction(()=>!document.getElementById('applyUpdate').disabled);
+  assert.match(await page.locator('#updateStatus').textContent(),/최신 버전입니다/);
+  assert.equal(await page.locator('#updateBadge').isVisible(),false);
+  phase='stale';await page.locator('#applyUpdate').click();
+  await page.waitForFunction(()=>document.getElementById('updateStatus').textContent.includes('서버의 버전'));
+  assert.equal(await page.locator('#updateBadge').isVisible(),false,'older server/worker cannot become an update or downgrade');
+  assert.equal(await page.evaluate(()=>DAPCHIGI_OFFLINE.appVersion),currentVersion);
+  await menu(false);
   phase='future';await page.evaluate(()=>window.dispatchEvent(new Event('online')));
   await page.locator('#updateBadge').waitFor({state:'visible'});
   assert.match(await page.locator('#updateStatus').textContent(),/최신 버전이 아닙니다/);
@@ -77,6 +94,9 @@ const server=http.createServer((req,res)=>{
    return {ok:response.ok,missing:response.headers.has('X-Dapchigi-Offline-Missing'),size:(await response.blob()).size};
   });
   assert.ok(offlinePage.ok&&!offlinePage.missing&&offlinePage.size>1000,'full original page is included in subject offline download');
+  const floatingOffline=await page.evaluate(async()=>{
+   const response=await fetch('floating-answers.js');return response.ok&&(await response.text()).includes('SCHFloatingAnswers');
+  });assert.equal(floatingOffline,true,'floating controls are available in the offline app shell');
   await context.setOffline(false);
   await menu(true);await context.setOffline(true);await page.locator('#applyUpdate').click();
   assert.match(await page.locator('#updateStatus').textContent(),/인터넷 연결/);
