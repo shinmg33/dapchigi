@@ -1023,9 +1023,15 @@
     }
     $("#reveal").disabled = blindReview();
     $("#reveal").checked = !blindReview() && prefs.reveal;
-    $("#collectionContext").hidden = !scopeAll;
+    $("#collectionContext").hidden = !scopeAll && !blindReview();
+    $("#collectionLabel").hidden = blindReview();
+    $("#reviewSubjectField").hidden = !blindReview();
+    $("#leaveCollection").hidden = !scopeAll;
     $("#collectionLabel").textContent = `전체 과목 · ${{wrong:'틀린 문제',twice:'두 번 이상 틀린 문제',saved:'별도 보관문제'}[filter] || ''}`;
     $("#reviewHint").hidden = !blindReview();
+    $('#empty').textContent = blindReview()
+      ? '현재 조건에 맞는 오답이 없습니다. 다른 과목을 고르거나 학습 조건을 바꿔보세요.'
+      : '조건에 맞는 문제가 없습니다. 학습 메뉴에서 연도·학년이나 문제 필터를 바꿔보세요.';
     for (const button of $('#filters').children) { button.classList.toggle('active',!scopeAll && button.dataset.filter === filter); button.setAttribute('aria-pressed',String(!scopeAll && button.dataset.filter === filter)); }
     if (single) {
       rebuildQueue();
@@ -1143,12 +1149,27 @@
       button.classList.toggle('active',scopeAll && filter === kind);
       button.setAttribute('aria-pressed',String(scopeAll && filter === kind));
     }
+    if (blindReview()) {
+      const counts = subjects.map(s => ({subject:s,count:s.items.filter(item => Study.inWrongReview(record(item.no,s.id),filter === 'twice')).length}));
+      const select = $('#reviewSubject');
+      select.replaceChildren(
+        el('option',{value:''},`전체 과목 · ${counts.reduce((sum,row)=>sum+row.count,0)}문제`),
+        ...counts.map(({subject:s,count})=>el('option',{value:s.id,title:s.title},`${count}문제 · ${shortTitle(s.title)}`))
+      );
+      select.value = scopeAll ? '' : prefs.subject;
+      $('#reviewSubjectField > span').textContent = filter === 'twice' ? '2회 이상 오답 과목' : '오답 과목';
+    }
   }
 
-  function openCollection(kind) {
-    scopeAll = true; filter = kind; section = ''; year = ''; gradeFilter = ''; query = '';
+  function openCollection(kind, sid = '') {
+    if (sid && !subjectById.has(sid)) return;
+    scopeAll = !sid; filter = kind; section = ''; year = ''; gradeFilter = ''; query = '';
+    if (sid) prefs.subject = sid;
     queue = []; pos = 0; pending = {}; peeked.clear(); attemptedHere.clear(); retrying.clear();
     openMemos.clear(); openAiEdits.clear(); openSourcePanels.clear();
+    $('#subject').value = subject().id;
+    $('#activeSubjPill').textContent = shortTitle(subject().title);
+    document.title = `SCH library · ${shortTitle(subject().title)}`;
     $('#search').value = '';
     fillSections(); fillYears(); fillGrades(); render();
     commitPreferences(['subject','section','year','grade','query','filter','scopeAll']);
@@ -1428,6 +1449,7 @@
       render();
     });
     document.querySelectorAll('[data-collection]').forEach(button => button.addEventListener('click', () => openCollection(button.dataset.collection)));
+    $('#reviewSubject').addEventListener('change', e => openCollection(filter,e.target.value));
     $('#leaveCollection').addEventListener('click', () => { const sid = subject().id; filter = 'all'; selectSubject(sid); });
 
     $("#search").addEventListener("input", (e) => { query = e.target.value.trim().toLowerCase(); render(); });
@@ -2004,6 +2026,7 @@
     $("#next")?.addEventListener("click", () => { targetNo = null; setTimeout(refreshCtx, 0); });
     $("#subjectTabs")?.addEventListener("click", () => { targetNo = null; setTimeout(refreshCtx, 0); });
     $("#subject")?.addEventListener("change", () => { targetNo = null; setTimeout(refreshCtx, 0); });
+    $('#reviewSubject')?.addEventListener('change', () => { targetNo = null; setTimeout(refreshCtx, 0); });
     for (const selector of ['#collections', '#leaveCollection', '#filters']) {
       $(selector)?.addEventListener('click', () => { targetNo = null; setTimeout(refreshCtx, 0); });
     }
