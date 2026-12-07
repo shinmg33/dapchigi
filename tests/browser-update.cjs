@@ -41,7 +41,14 @@ const server=http.createServer((req,res)=>{
  try {
   const context=await browser.newContext({viewport:{width:390,height:844}});const page=await context.newPage();const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
-  async function menu(open){if((await page.locator('#toggleBar').getAttribute('aria-expanded')==='true')!==open)await page.locator('#toggleBar').click();if(open&&await page.locator('#appSettings').count()&&!(await page.locator('#appSettings').getAttribute('open')!==null))await page.locator('#appSettings > summary').click();}
+  async function menu(open){
+   if(await page.locator('#toggleSettings').count()){
+    if((await page.locator('#toggleSettings').getAttribute('aria-expanded')==='true')!==open)await page.locator('#toggleSettings').click();
+   }else{
+    if((await page.locator('#toggleBar').getAttribute('aria-expanded')==='true')!==open)await page.locator('#toggleBar').click();
+    if(open&&await page.locator('#appSettings').count()&&!(await page.locator('#appSettings').getAttribute('open')!==null))await page.locator('#appSettings > summary').click();
+   }
+  }
   await page.goto(base+'?subject=path');
   await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>navigator.serviceWorker.controller);
   const saved=await page.evaluate(()=>{

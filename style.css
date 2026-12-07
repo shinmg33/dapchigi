@@ -747,6 +747,8 @@ button .ui-icon, a .ui-icon, label .ui-icon { margin-right: 7px; }
 .primary-nav a[aria-current] { color: var(--accent); background: var(--accent-soft); }
 .primary-nav a:hover { color: var(--accent); background: var(--surface); }
 .toggle-bar-btn { margin-left: 0; min-width: 44px; min-height: 44px; border-color: var(--line); font-size: .875rem; }
+.toggle-bar-btn.active { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.panel-heading { font-size: 1.125rem; margin: 0 0 20px; }
 .study-overview { max-width: var(--reading-width); margin: 28px auto 16px; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .active-subj-pill { padding: 6px 14px; max-width: 100%; border: 1px solid var(--line); border-radius: 8px; font-size: 1rem; font-weight: 650; color: var(--text); margin: 0; overflow-wrap: anywhere; }
 .stats { font-size: .8125rem; margin: 0; font-variant-numeric: tabular-nums; }
@@ -754,7 +756,7 @@ button .ui-icon, a .ui-icon, label .ui-icon { margin-right: 7px; }
 .study-controls { padding: 24px; background: var(--card); }
 .controls-inner { max-width: 1060px; margin: auto; }
 .control-section { min-width: 0; }
-.control-section + .control-section, .settings-disclosure { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+.control-section + .control-section { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
 .control-section h2 { font-size: 1rem; font-weight: 650; margin: 0 0 12px; }
 .subject-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
 .subject-tab { border-radius: 8px; font-size: .875rem; min-height: 44px; justify-content: space-between; padding: 10px 12px; border-color: var(--line); white-space: normal; text-align: left; }
@@ -787,9 +789,6 @@ body:has(#canvasModal:not([hidden])) { overflow: hidden; }
 .collection-nav button.active { background: var(--accent-soft); border-color: var(--accent); }
 .collection-count { min-width: 24px; padding: 0 5px; border-radius: 4px; background: var(--surface); font-variant-numeric: tabular-nums; color: var(--text); }
 .collection-nav .section-help { margin-bottom: 0; }
-.settings-disclosure { padding-top: 8px; }
-.settings-disclosure > summary { font-size: .9375rem; font-weight: 600; color: var(--text); }
-.settings-disclosure > summary span { margin-left: 8px; font-size: .8125rem; color: var(--muted); font-weight: 400; }
 .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 20px; }
 .settings-grid .control-section { margin: 0; padding: 0; border: 0; }
 .tool-actions { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -873,14 +872,13 @@ dialog, .canvas-body, .chat-messages { overscroll-behavior: contain; }
   .field-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px 12px; }
   .settings-grid { grid-template-columns: 1fr; gap: 24px; }
   .study-controls { padding: 20px 16px; }
-  .settings-disclosure > summary span { display: block; margin-left: 20px; font-size: .75rem; }
   .study-overview { margin-top: 20px; padding: 0 16px; gap: 8px; }
   .card { padding: 22px; }
   .field select, .field input { font-size: 1rem; }
 }
 @media (max-width: 600px) {
   .topbar { padding: 6px max(12px,env(safe-area-inset-right)) 6px max(12px,env(safe-area-inset-left)); }
-  .compact-row { gap: 8px; min-height: 44px; }
+  .compact-row { gap: 6px; min-height: 44px; }
   .brand, .compact-row h1 { font-size: 1.0625rem; gap: 3px; }
   .brand-mark { width: 22px; height: 24px; margin-right: 2px; }
   .desktop-label { display: none; }
@@ -920,6 +918,9 @@ dialog, .canvas-body, .chat-messages { overscroll-behavior: contain; }
   .canvas-body { padding: 8px; }
   .canvas-editor { padding: 12px; }
   .chat-quick button, .chat-msg-foot button { min-height: 44px; }
+}
+@media (max-width: 380px) {
+  .compact-row .brand-mark { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; animation-duration: 0s !important; animation-iteration-count: 1 !important; }

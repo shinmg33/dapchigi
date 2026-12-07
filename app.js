@@ -44,7 +44,7 @@
   const bookmarks = load(BOOKMARK_KEY, {});
   const prefs = { subject: subjects[0]?.id, reveal: false, view: window.matchMedia("(max-width: 640px)").matches ? "single" : "list", sort: "default", collapsed: true, hlColor: "yellow", pos: {}, ...load(PREF_KEY, {}) };
   prefs.floatingAnswers = prefs.floatingAnswers !== false;
-  let floatingAnswers;
+  let floatingAnswers, settingsOpen = false;
   // Apply the compact layout once for existing installations, then remember the user's choice.
   if (prefs.controlsVersion !== 2) {
     prefs.collapsed = true;
@@ -1278,7 +1278,7 @@
     }
     if (!$("#lightbox").hidden) return;
     if (!$("#canvasModal").hidden) return;
-    if (e.target.closest("#topbar, #studyControls")) return;
+    if (e.target.closest("#topbar, #studyControls, #appSettings")) return;
     if ([" ", "Enter"].includes(e.key) && e.target.closest("button, summary, a")) return;
     if (!isSingle() || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.target.closest("input, select, textarea, [contenteditable], #floatingAnswers")) return;
@@ -1382,34 +1382,40 @@
     const topbar = $("#topbar");
     const toggleBtn = $("#toggleBar");
     const controls = $("#studyControls");
+    const settingsBtn = $("#toggleSettings"), settings = $("#appSettings");
     const applyCollapse = () => {
       const c = Boolean(prefs.collapsed);
-      topbar?.classList.toggle("collapsed", c);
+      topbar?.classList.toggle("collapsed", c && !settingsOpen);
       if (controls) controls.hidden = c;
+      settings.hidden = !settingsOpen;
+      settingsBtn.setAttribute('aria-expanded', String(settingsOpen));
+      settingsBtn.setAttribute('aria-label', settingsOpen ? '설정 접기' : '설정 펼치기');
+      settingsBtn.classList.toggle('active', settingsOpen);
       if (toggleBtn) {
         toggleBtn.setAttribute('aria-label', c ? '학습 메뉴 펼치기' : '학습 메뉴 접기');
-        toggleBtn.dataset.icon = c ? 'menu' : 'close';
-        toggleBtn.innerHTML = '<span class="desktop-label">' + (c ? '학습 메뉴' : '메뉴 접기') + '</span>';
-        window.SCHUI?.decorate(toggleBtn);
+        toggleBtn.classList.toggle('active', !c);
         toggleBtn.setAttribute("aria-expanded", String(!c));
       }
     };
     applyCollapse();
     savePrefs();
-    const setCollapsed = (collapsed) => {
-      prefs.collapsed = collapsed;
+    const setPanel = (panel, focusButton) => {
+      prefs.collapsed = panel !== 'study';
+      settingsOpen = panel === 'settings';
       savePrefs();
       applyCollapse();
-      toggleBtn?.focus({ preventScroll: true });
+      focusButton?.focus({ preventScroll: true });
       window.scrollTo({ top: 0 });
     };
-    toggleBtn?.addEventListener("click", () => setCollapsed(!prefs.collapsed));
-    $("#closeControls")?.addEventListener("click", () => setCollapsed(true));
-    controls?.addEventListener("keydown", (event) => {
+    toggleBtn?.addEventListener("click", () => setPanel(prefs.collapsed ? 'study' : '', toggleBtn));
+    settingsBtn.addEventListener('click', () => setPanel(settingsOpen ? '' : 'settings', settingsBtn));
+    $("#closeControls")?.addEventListener("click", () => setPanel('', toggleBtn));
+    $("#closeSettings").addEventListener('click', () => setPanel('', settingsBtn));
+    for (const [panel, button] of [[controls,toggleBtn],[settings,settingsBtn]]) panel.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !event.defaultPrevented) {
         event.preventDefault();
         event.stopPropagation();
-        setCollapsed(true);
+        setPanel('', button);
       }
     });
 
@@ -2117,7 +2123,7 @@
     deferredPreferences=null;deferredRemote=false;render();
   },0));
   floatingAnswers=window.SCHFloatingAnswers.create({
-    enabled:()=>prefs.floatingAnswers&&prefs.collapsed&&!tool,
+    enabled:()=>prefs.floatingAnswers&&prefs.collapsed&&!settingsOpen&&!tool,
     state:item=>({subject:shortTitle(subjectById.get(item.sid).title),answered:Boolean(visibleRecord(item)),
       revealed:(!blindReview()&&!retrying.has(itemKey(item))&&prefs.reveal)||peeked.has(itemKey(item)),selected:pending[itemKey(item)]||[]}),
     select:(item,n)=>{

@@ -17,7 +17,7 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8767/dapchigi/';
    DAPCHIGI_SYNC.capture('progress',progress);
  });
  await a.locator('#toggleBar').click();
- await a.locator('#appSettings > summary').click();await a.locator('.quick-start summary').click();
+ await a.locator('#toggleSettings').click();await a.locator('.quick-start summary').click();
  const download=await Promise.all([a.waitForEvent('download'),a.locator('#exportStudy').click()]);
  const file=await download[0].path();const exported=fs.readFileSync(file,'utf8');assert.ok(!exported.includes('DO_NOT_EXPORT'));
  const b=await browser.newPage();await b.goto(base+'?subject=path_cheonan1');

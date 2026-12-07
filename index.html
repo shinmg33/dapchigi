@@ -23,6 +23,7 @@
       <nav class="primary-nav" aria-label="주요 화면"><a href="index.html" aria-current="page">문제<span class="desktop-label"> 풀이</span></a><a href="theory.html">이론<span class="desktop-label"> 정리</span></a></nav>
       <button type="button" id="updateBadge" class="update-badge" hidden title="최신 버전이 아닙니다. 눌러서 업데이트하세요.">새 버전 있음</button>
       <button id="toggleBar" type="button" class="ghost toggle-bar-btn" data-icon="menu" aria-label="학습 메뉴 펼치기" aria-expanded="false" aria-controls="studyControls"><span class="desktop-label">학습 메뉴</span></button>
+      <button id="toggleSettings" type="button" class="ghost toggle-bar-btn" data-icon="settings" aria-label="설정 펼치기" aria-expanded="false" aria-controls="appSettings"><span class="desktop-label">설정</span></button>
     </div>
   </header>
   <section id="studyControls" class="study-controls" aria-label="학습 메뉴" hidden>
@@ -50,8 +51,12 @@
         <div class="collection-buttons"><button type="button" data-collection="wrong" data-icon="review" aria-pressed="false">전체 오답 <span class="collection-count">0</span></button><button type="button" data-collection="twice" data-icon="repeat" aria-pressed="false">2회 이상 오답 <span class="collection-count">0</span></button><button type="button" data-collection="saved" data-icon="bookmark" aria-pressed="false">별도 보관 <span class="collection-count">0</span></button></div>
         <p class="section-help">메모·저장한 AI 해설이 있는 문제도 자동으로 보관됩니다.</p>
       </section>
-      <details class="settings-disclosure" id="appSettings">
-        <summary>학습 도구 및 앱 설정 <span>설치 · 업데이트 · 계정</span></summary>
+      <div class="controls-footer"><button id="closeControls" type="button" data-icon="check">접고 문제 풀기</button></div>
+    </div>
+  </section>
+  <section id="appSettings" class="study-controls settings-controls" aria-labelledby="settingsHeading" hidden>
+    <div class="controls-inner">
+        <h2 id="settingsHeading" class="panel-heading">설정</h2>
         <div class="settings-grid">
           <section class="control-section" aria-labelledby="toolsHeading"><h2 id="toolsHeading">학습 도구</h2>
             <label class="toggle"><input type="checkbox" id="reveal" name="reveal"> 답 바로 보기</label>
@@ -67,8 +72,7 @@
           <button type="button" id="cloudLogin">Google로 로그인</button><button type="button" id="syncNow" data-icon="refresh">지금 동기화</button><button type="button" id="cloudLogout" hidden>로그아웃</button>
           <details class="quick-start"><summary>사용 방법과 기록 백업</summary><p>바로 문제를 풀어보세요. 같은 Google 계정으로 로그인하면 풀이 기록과 선택한 학습 조건을 다른 기기에서도 이어볼 수 있습니다. 인터넷 없이 공부하려면 필요한 과목을 다운로드하세요.</p><p>풀이 기록·메모·AI 메모·형광펜·보관문제·학습 조건이 내 계정에 저장됩니다. 암기 캔버스와 AI API 키는 이 기기에만 남습니다. 로그아웃해도 이 기기의 기록은 유지됩니다.</p><p>기존 PC 파일에서 공부했다면 그 파일에서 <b>기록 내보내기</b>를 누른 뒤, 여기에서 <b>기록 가져오기</b>를 누르세요.</p><button type="button" id="exportStudy" data-icon="download">기록 내보내기</button> <button type="button" id="importStudy" data-icon="upload">기록 가져오기</button><input type="file" id="studyFile" accept="application/json,.json" hidden></details>
         </section>
-      </details>
-      <div class="controls-footer"><button id="closeControls" type="button" data-icon="check">접고 문제 풀기</button></div>
+      <div class="controls-footer"><button id="closeSettings" type="button" data-icon="check">닫고 문제 풀기</button></div>
     </div>
   </section>
   <section class="study-overview" aria-label="현재 학습 현황"><h2 class="active-subj-pill" id="activeSubjPill"></h2><div class="stats" id="stats" role="status"></div></section>

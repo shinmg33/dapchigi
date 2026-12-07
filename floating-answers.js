@@ -115,7 +115,7 @@
       const resize=new ResizeObserver(schedule);resize.observe(document.getElementById('list'));resize.observe(dock);
       const changes=new MutationObserver(()=>{dirty=true;schedule();});
       changes.observe(document.getElementById('list'),{childList:true});
-      for(const node of document.querySelectorAll('#studyControls,#canvasModal,#lightbox,#chatPane,dialog,body'))changes.observe(node,{attributes:true,attributeFilter:['hidden','open','class']});
+      for(const node of document.querySelectorAll('#studyControls,#appSettings,#canvasModal,#lightbox,#chatPane,dialog,body'))changes.observe(node,{attributes:true,attributeFilter:['hidden','open','class']});
       document.fonts?.ready.then(schedule);
       return {register(card,item){
         cards.set(card,item);

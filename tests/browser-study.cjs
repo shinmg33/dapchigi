@@ -100,7 +100,7 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8768/';
  await p.locator('.subject-progress > summary').click();const tabs=p.locator('#subjectTabs');
  await tabs.evaluate(e=>e.querySelector('.active').scrollIntoView({block:'nearest',inline:'center'}));
  await tabs.screenshot({path:path.resolve('work/study-gauge-mobile.png')});
- await p.selectOption('#subject','path'); await p.locator('#appSettings > summary').click();await p.locator('#reveal').uncheck();
+ await p.selectOption('#subject','path'); await p.locator('#toggleSettings').click();await p.locator('#reveal').uncheck();
  await p.locator('#jump').fill('15'); await p.locator('#jump').press('Tab');
  for(let i=0;i<2;i++){
    await p.getByRole('button',{name:'해설 보기',exact:true}).click();

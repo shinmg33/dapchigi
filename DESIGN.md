@@ -25,7 +25,7 @@ UI UX Pro Max design-system searches `medical education study reading` and the n
 
 Compact header with SCH library, question/theory navigation, update notification and menu control. Subject and actual completion are visible without opening settings. Questions use a centered reading column with consistent choice spacing and 44px or larger touch controls. Preserve the translucent blue completion fill on subject controls. Source material is progressively disclosed. Show keyboard hints only where keyboard interaction is useful.
 
-The collapsible study menu groups subject selection, labeled range fields, collections and filters. Advanced study tools, installation, updates, account and backup controls use one additional disclosure. On phones, the subject selector replaces the long tab strip. The menu is never a permanently tall sticky region.
+The collapsible study menu groups subject selection, labeled range fields, collections and filters. A separate Settings button opens study tools, installation, updates, account and backup controls. Study and Settings are mutually exclusive panels with independent header buttons, Escape-to-close and focus return. Settings never reopen automatically or sync between devices. On phones, the subject selector replaces the long tab strip. The menu is never a permanently tall sticky region.
 
 ## Theory screen
 

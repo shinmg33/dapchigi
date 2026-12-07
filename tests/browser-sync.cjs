@@ -56,7 +56,7 @@ let debugPages=[];
  await b.locator('#jump').fill('4'); await b.locator('#jump').press('Tab');
  await b.waitForFunction(()=>document.querySelector('.result'),null,{timeout:45000});
  // Deleted study progress propagates and is not restored by another device.
- await a.locator('#appSettings > summary').click();
+ await a.locator('#toggleSettings').click();
  await a.locator('#reset').click();
  await b.waitForFunction(()=>!document.querySelector('.result'),null,{timeout:45000});
  await a.locator('.bookmark-btn').click();
