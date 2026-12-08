@@ -22,6 +22,7 @@ const fixture={...data,subjects:data.subjects.filter(s=>chosen[s.id]).map(s=>({.
    await open('ns','242');await shown();
    assert.equal(await page.locator('#floatingEnabled').isChecked(),true);
    assert.equal(await nums.locator('button').count(),5);
+   assert.deepEqual(await nums.locator('.floating-copy').allTextContents(),fixture.subjects.find(s=>s.id==='ns').items.find(q=>q.no==='242').choices,'compact dock includes the actual choice text');
    assert.equal(await page.locator('#floatingSubmit').isDisabled(),true);
    const before=await page.evaluate(()=>scrollY);
    await nums.locator('[data-answer="3"]').click();
@@ -69,7 +70,12 @@ const fixture={...data,subjects:data.subjects.filter(s=>chosen[s.id]).map(s=>({.
    await open('pedi','67');await page.locator('#q67 > .choices').evaluate(n=>n.scrollIntoView({block:'center'}));await hidden();
    await open('derm','329');await shown();assert.equal(await nums.locator('button').count(),10);
    await page.setViewportSize({width:320,height:568});await open('em','294');await shown();
-   assert.equal(await nums.locator('button').count(),13);assert.ok((await nums.locator('[data-answer="13"]').boundingBox()).y<568);
+   assert.equal(await nums.locator('button').count(),13);
+   const shortY=await page.evaluate(()=>scrollY);
+   await nums.locator('[data-answer="13"]').scrollIntoViewIfNeeded();
+   assert.ok((await nums.locator('[data-answer="13"]').boundingBox()).y<568);
+   assert.equal(await page.evaluate(()=>scrollY),shortY,'many choices scroll inside the dock');
+   assert.ok((await dock.boundingBox()).height<568*.5,'compact dock leaves the question visible');
    for(const width of [320,390,768,1440]){
     await page.setViewportSize({width,height:844});await open('ns','54');await shown();
     const box=await dock.boundingBox();assert.ok(box.x>=0&&box.x+box.width<=width+1);assert.ok(box.y+box.height<=845);

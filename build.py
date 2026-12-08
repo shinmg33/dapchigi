@@ -19,6 +19,7 @@ from tools.question_revisions import apply_question_revisions
 from tools.learner_revisions import apply_learner_revisions, apply_learner_sources
 from tools.figure_revisions import apply_figure_revisions
 from tools.clinical_review import apply_clinical_review, apply_explanation_policy
+from tools.choice_media import apply_choice_media
 
 ROOT = Path(__file__).parent
 CONTENT = ROOT / "content"
@@ -172,6 +173,7 @@ def main() -> None:
     figure_revisions = json.loads(figure_path.read_text(encoding='utf-8')) if figure_path.exists() else {}
     clinical_reviews = json.loads((CONTENT / 'clinical-review.json').read_text(encoding='utf-8'))
     ai_reviews = json.loads((CONTENT / 'ai-explanations.json').read_text(encoding='utf-8'))
+    choice_media = json.loads((CONTENT / 'choice-media.json').read_text(encoding='utf-8'))
     for subj in SUBJECTS:
         batches = sorted((CONTENT / subj["id"]).glob("b*.md"))
         items = []
@@ -216,6 +218,7 @@ def main() -> None:
         apply_figure_revisions(items, figure_revisions.get(subj['id'], {}), catalog)
         apply_clinical_review(items, clinical_reviews.get(subj['id'], {}), catalog)
         apply_explanation_policy(items, ai_reviews.get(subj['id'], {}), revisions.get(subj['id'], {}))
+        apply_choice_media(items, choice_media.get(subj['id'], {}), catalog)
         for item in items:
             file = source_file(item, subj['id'])
             if file in catalog:

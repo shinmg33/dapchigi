@@ -4,6 +4,8 @@ const fs=require('node:fs');
 const path=require('node:path');
 const revisions=JSON.parse(fs.readFileSync(path.join(__dirname,'../content/figure-revisions.json'),'utf8'));
 const clinical=JSON.parse(fs.readFileSync(path.join(__dirname,'../content/clinical-review.json'),'utf8'));
+const choiceMedia=JSON.parse(fs.readFileSync(path.join(__dirname,'../content/choice-media.json'),'utf8'));
+const currentRegions=(sid,no,r)=>choiceMedia[sid]?.[no]?.changes?.questionFigureRegions ?? clinical[sid]?.[no]?.changes?.questionFigureRegions ?? r.regions ?? [];
 const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8770/dapchigi/';
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
@@ -14,7 +16,7 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8770/dapchigi/';
   let seen=0;
   for(const [sid,items] of Object.entries(revisions))for(const [no,r] of Object.entries(items)){
    await open(sid,no);
-   const regions=clinical[sid]?.[no]?.changes?.questionFigureRegions ?? r.regions ?? [];
+   const regions=currentRegions(sid,no,r);
    assert.equal(await page.locator('.question-figures .source-clip').count(),regions.length,`${sid}:${no}`);
    assert.equal(await page.locator('.explain,.answer-line').count(),0,'answers stay hidden');
    if(regions.length){
@@ -51,7 +53,7 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8770/dapchigi/';
   await page.setViewportSize({width:1440,height:1000});await open('ps','291');
   await page.locator('.question-figures').scrollIntoViewIfNeeded();
   await page.locator('.card').screenshot({path:path.resolve('work/solver-mask-desktop.png')});
-  const expected=Object.entries(revisions).reduce((sum,[sid,items])=>sum+Object.entries(items).filter(([no,r])=>(clinical[sid]?.[no]?.changes?.questionFigureRegions ?? r.regions ?? []).length).length,0);
+  const expected=Object.entries(revisions).reduce((sum,[sid,items])=>sum+Object.entries(items).filter(([no,r])=>currentRegions(sid,no,r).length).length,0);
   assert.equal(seen,expected);assert.deepEqual(errors,[]);
   await open('rm','94');assert.deepEqual(await page.locator('.stem-table tr').nth(2).locator('td').allTextContents(),['완관절 신전근','4','3']);
   await page.locator('.stem-table').screenshot({path:path.resolve('work/solver-shared-table.png')});

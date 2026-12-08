@@ -28,6 +28,8 @@ def main():
             for field in ['sourcePages','sourceAnswerPages','questionFigureRegions']:
                 for p in q.get(field,[]):
                     assert p['src'] in doc['pages'],(sid,q['no'],p['src'])
+            for media in q.get('choiceMedia',{}).values():
+                assert media['src'] == doc['pages'][media['page']-1],(sid,q['no'],'choice image page')
     used={q['sourceDocument'] for s in data['subjects'] for q in s['items']}
     for file in sorted(used):
         doc=data['sourceDocuments'][file]

@@ -192,9 +192,10 @@
   </div>
 
   <aside id="floatingAnswers" class="floating-answers" hidden aria-label="현재 문제 빠른 답안 선택">
-    <div class="floating-head"><strong id="floatingQuestion"></strong><button type="button" id="floatingExpand" aria-expanded="false" aria-controls="floatingChoices">선지 펼치기</button></div>
+    <div class="floating-head"><strong id="floatingQuestion"></strong><div class="floating-tools"><button type="button" id="floatingFigureToggle" aria-expanded="false" aria-controls="floatingFigures" hidden>문제 그림</button><button type="button" id="floatingExpand" aria-expanded="false" aria-controls="floatingChoices">선지 펼치기</button></div></div>
+    <div id="floatingFigures" class="floating-figures" role="group" aria-label="공통 문제 그림" hidden></div>
     <div id="floatingChoices" class="floating-choices" role="group" aria-label="선지 전체" hidden></div>
-    <div id="floatingNumbers" class="floating-numbers" role="group" aria-label="선택지 번호"></div>
+    <div id="floatingNumbers" class="floating-numbers" role="group" aria-label="선지 미리보기"></div>
     <div class="floating-foot"><span id="floatingSelection" role="status"></span><button type="button" id="floatingSubmit" disabled>답안 제출</button></div>
   </aside>
   <script src="image-sizes.js"></script>

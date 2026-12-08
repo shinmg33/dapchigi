@@ -18,6 +18,7 @@ def main():
     for subject in data['subjects']:
         paths = sorted({path for item in subject['items'] for field in ['images', 'images_a', 'sourceImages', 'sourceAnswerImages'] for path in item.get(field, [])})
         paths = sorted(set(paths) | {page['src'] for item in subject['items'] for field in ['sourcePages', 'sourceAnswerPages'] for page in item.get(field, [])})
+        paths = sorted(set(paths) | {media['src'] for item in subject['items'] for media in item.get('choiceMedia', {}).values()})
         paths = sorted(set(paths) | {path for item in subject['items'] for path in data.get('sourceDocuments', {}).get(item.get('sourceDocument'), {}).get('pages', [])})
         total = 0
         for path in paths:

@@ -520,6 +520,20 @@
   }
 
   const openSourcePanels = new Set();
+  function renderChoiceMedia(media, label) {
+    const img = el('img', {src:media.src, alt:label, loading:'lazy'});
+    const size = media.size || window.SCH_IMAGE_SIZES?.main[media.src] || [1,1];
+    const [x0,y0,x1,y1] = media.rect || [0,0,...size];
+    const width=x1-x0, height=y1-y0;
+    const frame = el('span', {class:'choice-media'}, img);
+    frame.style.setProperty('--media-ratio',String(width/height));
+    img.style.cssText=`width:${size[0]/width*100}%;left:${-x0/width*100}%;top:${-y0/height*100}%;`;
+    img.addEventListener('error',()=>{
+      frame.classList.add('media-unavailable');
+      frame.replaceChildren(el('span',{},'그림을 불러오지 못했습니다. 연결 후 확대를 눌러 다시 확인하세요.'));
+    },{once:true});
+    return frame;
+  }
   function renderSourceFigure(page, label) {
     const [x0,y0,x1,y1] = page.rect, width = x1-x0, height = y1-y0;
     const img = el('img', {src:page.src, alt:label, loading:'lazy'});
@@ -673,12 +687,18 @@
       if (graded && rec.self && rec.picked.includes(n)) classes.push("selected");
       if (!graded && selection.includes(n)) classes.push("selected");
 
+      const media=item.choiceMedia?.[n], missing=item.choiceMediaMissing?.includes(n);
+      const body=el('span',{class:'choice-content'},el("span", { "data-hl-zone": `${item.learnerPreviousQuestion ? 'learner-' : item.questionRevision ? 'revised-' : ''}ch-${i}` }, text));
+      if(media)body.append(renderChoiceMedia(media,`${n}번 선택지 그림`));
+      if(missing)body.append(el('span',{class:'choice-missing'},'원문 사진 미복원'));
       const btn = el("button", { class: classes.join(" "), type: "button", onclick: () => { if (!tool) pick(item, n); } }, [
         el("span", { class: "num" }, CIRCLED[i] ?? `${n}.`),
-        el("span", { "data-hl-zone": `${item.learnerPreviousQuestion ? 'learner-' : item.questionRevision ? 'revised-' : ''}ch-${i}` }, text),
+        body,
       ]);
       if (graded) btn.disabled = true;
-      list.append(el("li", {}, btn));
+      const row=el('li',{class:media?'choice-with-media':''},btn);
+      if(media)row.append(el('button',{type:'button',class:'choice-zoom', 'aria-label':`${n}번 선택지 그림 확대`,onclick:()=>openLightbox(media.src,media)},'확대'));
+      list.append(row);
     });
     card.append(list);
     const questionSource = renderSourcePanel(item);
@@ -2087,6 +2107,8 @@
     },
     submit:submitMulti,
     explain:togglePeek,
+    preview:renderChoiceMedia,
+    zoom:media=>openLightbox(media.src,media.rect?media:null),
   });
   init();
 })();
