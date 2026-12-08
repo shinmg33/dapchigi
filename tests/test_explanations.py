@@ -16,11 +16,14 @@ class Explanations(unittest.TestCase):
         cls.items={(s['id'],q['no']):q for s in cls.data['subjects'] for q in s['items']}
 
     def test_revised_explanations_and_source_continuations(self):
-        self.assertEqual(sum('explanationRevision' in q for q in self.items.values()),268)
-        self.assertEqual(sum('recoveredExplanation' in q for q in self.items.values()),160)
+        self.assertEqual(sum('explanationRevision' in q for q in self.items.values()),0)
+        # Three repaired split items now carry their verified text directly.
+        self.assertEqual(sum('recoveredExplanation' in q for q in self.items.values()),157)
         eye=self.items['eye','pdf-0019']
-        self.assertNotIn('앞선 문제 참고',eye['explanationRevision']['html'])
-        for n in '①②③④⑤':self.assertIn(n,eye['explanationRevision']['html'])
+        self.assertEqual(eye['aiExplanation']['label'],'AI 생성답변')
+        text=' '.join(eye['aiExplanation']['paragraphs'])
+        self.assertNotIn('앞선 문제 참고',text)
+        for n in '①②③④⑤':self.assertIn(n,text)
         self.assertIn('앞선 문제 참고',eye['bodyHtml'])
         pedi=self.items['pedi','196']
         self.assertIn('첫 8 시간',pedi['recoveredExplanation'])

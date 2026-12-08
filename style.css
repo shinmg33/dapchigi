@@ -278,6 +278,11 @@ main { max-width: 900px; margin: 16px auto 80px; padding: 0 16px; }
 .study-explanation { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 8px; }
 .study-explanation summary { color: var(--muted); font-size: 14px; }
 .source-explanation { white-space: pre-line; overflow-wrap: anywhere; }
+.ai-generated-explanation, .related-source-explanation { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 8px; }
+.ai-generated-explanation > summary, .related-source-explanation > summary { cursor: pointer; min-height: 44px; padding: 11px 0; color: var(--accent); font-weight: 600; }
+.ai-generated-explanation p, .ai-evidence { overflow-wrap: anywhere; }
+.ai-evidence { padding-left: 20px; font-size: .8125rem; }
+.ai-evidence li { margin-block: 8px; }
 .source-label { color: var(--muted); font-size: 13px; }
 @media (max-width: 640px) {
   .subject-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 4px; }

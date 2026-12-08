@@ -3,6 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const revisions=JSON.parse(fs.readFileSync(path.join(__dirname,'../content/figure-revisions.json'),'utf8'));
+const clinical=JSON.parse(fs.readFileSync(path.join(__dirname,'../content/clinical-review.json'),'utf8'));
 const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8770/dapchigi/';
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
@@ -13,9 +14,10 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8770/dapchigi/';
   let seen=0;
   for(const [sid,items] of Object.entries(revisions))for(const [no,r] of Object.entries(items)){
    await open(sid,no);
-   assert.equal(await page.locator('.question-figures .source-clip').count(),(r.regions||[]).length,`${sid}:${no}`);
+   const regions=clinical[sid]?.[no]?.changes?.questionFigureRegions ?? r.regions ?? [];
+   assert.equal(await page.locator('.question-figures .source-clip').count(),regions.length,`${sid}:${no}`);
    assert.equal(await page.locator('.explain,.answer-line').count(),0,'answers stay hidden');
-   if(r.regions?.length){
+   if(regions.length){
     await page.locator('.question-figures').scrollIntoViewIfNeeded();
     await page.waitForFunction(()=>[...document.querySelectorAll('.question-figures img')].every(i=>i.complete&&i.naturalWidth>0));
     assert.ok(await page.locator('.question-figures img').evaluateAll(images=>images.every(i=>{
@@ -49,11 +51,12 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8770/dapchigi/';
   await page.setViewportSize({width:1440,height:1000});await open('ps','291');
   await page.locator('.question-figures').scrollIntoViewIfNeeded();
   await page.locator('.card').screenshot({path:path.resolve('work/solver-mask-desktop.png')});
-  assert.equal(seen,90);assert.deepEqual(errors,[]);
+  const expected=Object.entries(revisions).reduce((sum,[sid,items])=>sum+Object.entries(items).filter(([no,r])=>(clinical[sid]?.[no]?.changes?.questionFigureRegions ?? r.regions ?? []).length).length,0);
+  assert.equal(seen,expected);assert.deepEqual(errors,[]);
   await open('rm','94');assert.deepEqual(await page.locator('.stem-table tr').nth(2).locator('td').allTextContents(),['완관절 신전근','4','3']);
   await page.locator('.stem-table').screenshot({path:path.resolve('work/solver-shared-table.png')});
   await page.locator('.choice').nth(1).click();assert.equal(await page.locator('.result').innerText(),'정답');
   await open('ob','12');assert.match(await page.locator('.choice').nth(0).innerText(),/4-1-1-1$/);
-  console.log('Figure review passed: 133 reviewed questions, 90 source crops, hidden answers, mobile layout, shared patient context, cropped zoom and restored SpO2 rectangle.');
+  console.log(`Figure review passed: 133 reviewed questions, ${seen} questions with source crops, hidden answers, mobile layout, shared patient context, cropped zoom and restored SpO2 rectangle.`);
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exit(1);});

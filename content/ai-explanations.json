@@ -1,0 +1,369 @@
+{
+  "em": {
+    "294-3": {
+      "sourceHash": "d6e18e78acb946f1b06dc267e2f94de1dc9b71e9886d64488d57e834c7c3b6c1",
+      "reasonCode": "insufficient",
+      "reason": "원문에는 답 번호만 있어 늦게 내원한 중독 증례의 판단 근거를 보충했습니다.",
+      "reviewedOn": "2026-12-08",
+      "paragraphs": [
+        "⑨ N-acetylcysteine을 고릅니다. Acetaminophen을 다량 복용한 뒤 AST/ALT가 현저히 상승한 간손상 증례입니다. 복용 후 36시간이 지났다는 이유로 해독 치료의 필요성이 사라지지 않습니다. 이 시점의 판단을 급성 복용 후 4~24시간 농도에 사용하는 노모그램만으로 대체하지 않습니다."
+      ],
+      "references": [
+        {
+          "title": "Merck Manual: Acetaminophen 중독",
+          "url": "https://www.merckmanuals.com/professional/injuries-poisoning/poisoning/acetaminophen-poisoning"
+        }
+      ]
+    },
+    "294-4": {
+      "sourceHash": "fe144bba4f54d6576dedc8e4511e288990d86b5e50c18bff4c65291cd7952e2a",
+      "reasonCode": "insufficient",
+      "reason": "원문에는 답 번호만 있어 methanol과 ethanol의 관계를 보충했습니다.",
+      "reviewedOn": "2026-12-08",
+      "paragraphs": [
+        "제시된 보기에서는 ④ Ethanol입니다. Methanol이 든 워셔액을 마신 후 시력 저하가 나타난 증례입니다. Ethanol은 alcohol dehydrogenase에 경쟁하여 독성 대사물의 생성을 줄이는 해독제입니다. Fomepizole도 이 경로를 억제하는 치료제이지만 이 문제의 보기에는 없습니다."
+      ],
+      "references": [
+        {
+          "title": "CDC/NIOSH: Methanol",
+          "url": "https://www.cdc.gov/NIOSH/ershdb/EmergencyResponseCard_29750029.html"
+        }
+      ]
+    },
+    "354-3": {
+      "sourceHash": "1e1e51a686dd99e00d5856ab5c229f956f9291791f77637d0edec71bf0b9738e",
+      "reasonCode": "incorrect",
+      "reason": "원문의 epinephrine 금기 표현을 모든 심근경색 상황에 적용하면 잘못된 학습이 됩니다.",
+      "reviewedOn": "2026-12-08",
+      "paragraphs": [
+        "이 질문은 심정지가 발생하기 전 흉통·심근경색 단계에서 일상적으로 투여할 약물을 묻습니다. 이 맥락에서는 ③ epinephrine을 고릅니다.",
+        "뒤의 별도 질문처럼 심실세동으로 심정지가 발생하면 상황이 달라집니다. 제세동과 심폐소생술이 우선이며, 초기 제세동에 반응하지 않는 심정지에서는 epinephrine을 사용하는 소생술 절차가 있습니다. 원문의 “STEMI에서 금기”를 심정지 소생술까지 확장하면 안 됩니다."
+      ],
+      "references": [
+        {
+          "title": "AHA 2025: 성인 전문소생술",
+          "url": "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support/"
+        }
+      ]
+    },
+    "176": {
+      "sourceHash": "5b6b5886bcf36fa2990e97759a52bdc25f33d12f85bb7e0b19df66276ba43058",
+      "reasonCode": "incorrect",
+      "reason": "원문 온수 온도와 현재 동상 재가온 권고를 구분할 필요가 있습니다.",
+      "reviewedOn": "2026-12-08",
+      "paragraphs": [
+        "이 옛 문항은 건열·마사지와 비교하여 따뜻한 물에 담그는 재가온 방법을 정답으로 삼았습니다. 현재 WMS 지침의 급속 재가온 수온은 37~39°C입니다. 보기의 42°C를 현재 권장 목표 온도로 외우지 마세요. 재동결 위험이 없는 상태에서 시행하며 화상과 마찰 손상을 피합니다."
+      ],
+      "references": [
+        {
+          "title": "Wilderness Medical Society: 동상 지침 2024",
+          "url": "https://journals.sagepub.com/doi/full/10.1177/10806032231222359"
+        }
+      ]
+    },
+    "176-2": {
+      "sourceHash": "62975ca52f4b169b33370cfa658336091dbff334509a8b1180913b9ff97df553",
+      "reasonCode": "incorrect",
+      "reason": "원문 온수 온도와 현재 동상 재가온 권고를 구분할 필요가 있습니다.",
+      "reviewedOn": "2026-12-08",
+      "paragraphs": [
+        "이 옛 문항은 건열·마사지와 비교하여 따뜻한 물에 담그는 재가온 방법을 정답으로 삼았습니다. 현재 WMS 지침의 급속 재가온 수온은 37~39°C입니다. 보기의 42°C를 현재 권장 목표 온도로 외우지 마세요. 재동결 위험이 없는 상태에서 시행하며 화상과 마찰 손상을 피합니다."
+      ],
+      "references": [
+        {
+          "title": "Wilderness Medical Society: 동상 지침 2024",
+          "url": "https://journals.sagepub.com/doi/full/10.1177/10806032231222359"
+        }
+      ]
+    },
+    "198-2": {
+      "sourceHash": "0d906824953758475bce636e01c4d1389a08f2742e148cecbc452e665fc12427",
+      "reasonCode": "incorrect",
+      "reason": "심한 저체온증의 저혈압과 심정지를 구분해야 합니다.",
+      "reviewedOn": "2026-12-08",
+      "paragraphs": [
+        "25°C와 혈압 60/50 mmHg는 중증 저체온증과 순환 불안정을 시사합니다. 재가온과 지지 치료가 필요하며 체외순환 재가온이 가능한 기관에서 평가할 상황입니다. 원문 ③은 재가온을 선택하는 시험 답입니다.",
+        "맥박이 있는 환자에게 단지 저체온이라는 이유로 흉부압박을 시행하지 않습니다. 따라서 “CPR과 ECMO”를 한데 묶은 ⑤와, 맥박이 있으나 불안정한 환자에서 체외순환 재가온을 검토하는 것은 구분해야 합니다."
+      ],
+      "references": [
+        {
+          "title": "AHA 2025: 특수 상황의 소생술",
+          "url": "https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-and-pediatric-special-circumstances-of-resuscitation/"
+        }
+      ]
+    }
+  },
+  "pedi": {
+    "243-2": {
+      "sourceHash": "6e51d35935ee7a9cad45be9bbe67bdee422714637aee641642a3811584dc4051",
+      "reasonCode": "incorrect",
+      "reason": "원문에서 25% 재발 위험의 주체를 환자의 자녀로 잘못 적었습니다.",
+      "reviewedOn": "2026-12-08",
+      "paragraphs": [
+        "⑤ 상염색체열성 유전입니다. 같은 유전자에 대해 부모가 모두 보인자인 경우, 매 임신에서 자녀가 질환을 가질 확률이 25%입니다. “환자의 자녀가 25%”라는 원문 표현은 일반적으로 성립하지 않으며, 환자의 배우자가 가진 유전형에 따라 위험이 달라집니다."
+      ],
+      "references": [
+        {
+          "title": "MedlinePlus Genetics: 유전질환의 가족 내 재발 위험",
+          "url": "https://medlineplus.gov/genetics/understanding/inheritance/riskassessment/"
+        }
+      ]
+    },
+    "481-2": {
+      "sourceHash": "6e2b20293c62c32c60dbec5f3594cf4c1d06c53f11275148364324336d039f04",
+      "reasonCode": "incorrect",
+      "reason": "원문의 EBV 검사 해석과 비장 파열·스테로이드 관련 표현을 구분했습니다.",
+      "reviewedOn": "2026-12-08",
+      "paragraphs": [
+        "Anti-VCA IgG는 EBV 급성 감염기에 나타나며 이후 평생 지속할 수 있습니다. 따라서 급성 단핵구증에서 양성일 수 있지만 IgG 양성 하나만으로 새 감염을 확진하지는 않습니다. Anti-VCA IgM 및 EBNA 항체와 함께 해석합니다.",
+        "비장 파열은 드물지만 중대한 합병증입니다. “가장 흔한 합병증”과는 다릅니다. 단순한 전염성 단핵구증에 스테로이드를 일상적으로 쓰거나 비장 파열 자체를 스테로이드 치료 대상으로 묶지 않습니다. 파열이 의심되는 급성 복통은 긴급 평가가 필요합니다."
+      ],
+      "references": [
+        {
+          "title": "CDC: EBV 검사 해석",
+          "url": "https://www.cdc.gov/epstein-barr/php/laboratories/"
+        },
+        {
+          "title": "AAFP: 전염성 단핵구증 근거 검토",
+          "url": "https://www.aafp.org/pubs/afp/issues/2023/0100/infectious-mononucleosis.html"
+        }
+      ]
+    },
+    "484": {
+      "sourceHash": "6d31026427adc38fa96ef442cadd0568a90168b50827ed7f8d29bd96e8ddf254",
+      "reasonCode": "incorrect",
+      "reason": "원문의 EBV 검사 해석과 비장 파열·스테로이드 관련 표현을 구분했습니다.",
+      "reviewedOn": "2026-12-08",
+      "paragraphs": [
+        "Anti-VCA IgG는 EBV 급성 감염기에 나타나며 이후 평생 지속할 수 있습니다. 따라서 급성 단핵구증에서 양성일 수 있지만 IgG 양성 하나만으로 새 감염을 확진하지는 않습니다. Anti-VCA IgM 및 EBNA 항체와 함께 해석합니다.",
+        "비장 파열은 드물지만 중대한 합병증입니다. “가장 흔한 합병증”과는 다릅니다. 단순한 전염성 단핵구증에 스테로이드를 일상적으로 쓰거나 비장 파열 자체를 스테로이드 치료 대상으로 묶지 않습니다. 파열이 의심되는 급성 복통은 긴급 평가가 필요합니다."
+      ],
+      "references": [
+        {
+          "title": "CDC: EBV 검사 해석",
+          "url": "https://www.cdc.gov/epstein-barr/php/laboratories/"
+        },
+        {
+          "title": "AAFP: 전염성 단핵구증 근거 검토",
+          "url": "https://www.aafp.org/pubs/afp/issues/2023/0100/infectious-mononucleosis.html"
+        }
+      ]
+    },
+    "484-2": {
+      "sourceHash": "44a416a052fc27edf4a8136183b7828579fa61ee46b473d9896586897a462733",
+      "reasonCode": "incorrect",
+      "reason": "원문의 EBV 검사 해석과 비장 파열·스테로이드 관련 표현을 구분했습니다.",
+      "reviewedOn": "2026-12-08",
+      "paragraphs": [
+        "Anti-VCA IgG는 EBV 급성 감염기에 나타나며 이후 평생 지속할 수 있습니다. 따라서 급성 단핵구증에서 양성일 수 있지만 IgG 양성 하나만으로 새 감염을 확진하지는 않습니다. Anti-VCA IgM 및 EBNA 항체와 함께 해석합니다.",
+        "비장 파열은 드물지만 중대한 합병증입니다. “가장 흔한 합병증”과는 다릅니다. 단순한 전염성 단핵구증에 스테로이드를 일상적으로 쓰거나 비장 파열 자체를 스테로이드 치료 대상으로 묶지 않습니다. 파열이 의심되는 급성 복통은 긴급 평가가 필요합니다."
+      ],
+      "references": [
+        {
+          "title": "CDC: EBV 검사 해석",
+          "url": "https://www.cdc.gov/epstein-barr/php/laboratories/"
+        },
+        {
+          "title": "AAFP: 전염성 단핵구증 근거 검토",
+          "url": "https://www.aafp.org/pubs/afp/issues/2023/0100/infectious-mononucleosis.html"
+        }
+      ]
+    },
+    "635": {
+      "sourceHash": "273a058b114d8428a006d4c5747730070d9454105e6ddb38cd301d540a9a9815",
+      "reasonCode": "incorrect",
+      "reason": "원문의 안전수면 설명과 현재 권고가 달라 보충했습니다.",
+      "reviewedOn": "2026-12-08",
+      "paragraphs": [
+        "잦은 역류와 사래·기침, 체중 증가 불량은 합병증을 동반한 위식도역류병을 의심하게 한다. 원문은 식후 양와위를 부적절한 조치로 채점했으나, 이를 수면 중 복와위 권고로 받아들이면 안 된다. 영아는 역류가 있어도 수면 시 평평하고 단단한 수면면에 바로 눕히는 것이 원칙이다. 이 문항의 과거 체위 설명과 안전수면 원칙을 구분한다."
+      ],
+      "references": [
+        {
+          "title": "AAP: 영아 역류와 안전한 수면",
+          "url": "https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/What-is-the-safest-sleep-solution-for-my-baby-with-reflux.aspx"
+        }
+      ]
+    }
+  },
+  "rm": {
+    "47-2": {
+      "sourceHash": "645cffe169d34de92b2ef0e2a37e62065c1571e54a602be68929387ac801d84f",
+      "reasonCode": "incorrect",
+      "reason": "원문 ②의 채점과 보상기법 설명이 서로 맞지 않아 재검토했습니다.",
+      "reviewedOn": "2026-12-08",
+      "paragraphs": [
+        "환측으로 머리를 돌리는 방법은 주로 약한 쪽 인두 통로를 줄이고 더 강한 쪽으로 음식물이 흐르도록 하는 방법입니다. 단순한 삼킴반사 지연을 그 적응으로 연결한 ②를 확정 답으로 보기 어렵습니다.",
+        "턱 당기기는 기도 입구를 좁히고 후두개곡 공간을 넓히는 방향이며, 머리 기울이기는 보통 강한 쪽으로 합니다. 복원된 다섯 보기를 그대로 두었고, 근거 없는 보기 수정이나 임의의 정답 지정 대신 원문 확인 문항으로 전환했습니다."
+      ],
+      "references": [
+        {
+          "title": "ASHA: Adult Dysphagia",
+          "url": "https://www.asha.org/practice-portal/clinical-topics/adult-dysphagia/"
+        }
+      ]
+    }
+  },
+  "uro": {
+    "29": {
+      "sourceHash": "8057be95f4c47b48ef429783938bf7d51d79492526bb0b47de13fed75d99bda1",
+      "reasonCode": "incorrect",
+      "reason": "원문 기준·답안에 재검토할 내용이 있어 근거를 구분했습니다.",
+      "reviewedOn": "2026-12-08",
+      "paragraphs": [
+        "조직검사에서 근육층 침범 없이 방광 상피내암(CIS, Tis)이 확인되었다. CIS는 내시경 절제만으로 충분히 치료되지 않으므로, 제시된 보기 중 다음 치료로 적합한 것은 6주간 방광 내 BCG 유도요법이다. 고위험 비근침습방광암에서는 이후 유지요법도 고려한다.",
+        "원문은 ③을 남겨 두었으나 추가 해설이 제시한 ②와 EAU·AUA 지침을 반영하여 채점 기준을 ②로 정리했다. 잔존 종괴나 불완전 절제 여부에 따른 추가 평가와 CIS의 후속 치료는 구분한다."
+      ],
+      "references": [
+        {
+          "title": "EAU: 비근침습 방광암 치료",
+          "url": "https://uroweb.org/guidelines/non-muscle-invasive-bladder-cancer/chapter/disease-management"
+        }
+      ]
+    },
+    "175": {
+      "sourceHash": "fdc372403b2e5779d3f0088a01559fb1d9c44481bb959db6049851ef0152022c",
+      "reasonCode": "incorrect",
+      "reason": "원문 기준·답안에 재검토할 내용이 있어 근거를 구분했습니다.",
+      "reviewedOn": "2026-12-08",
+      "paragraphs": [
+        "정액검사는 개인 내 변동이 있으므로 한 번의 결과만으로 생식능력을 단정하지 않는다. 원문은 당시 기준인 정액량 2 mL 이상을 제시한 ④를 답으로 삼았다. 이 수치를 현재 WHO 기준과 동일한 정상 하한으로 외우지 말아야 한다. 장기간 금욕, 전날 채취한 검체의 지연 검사, 매우 낮은 총 정자수를 정상으로 보는 설명도 부적절하다."
+      ],
+      "references": [
+        {
+          "title": "WHO: 정액검사 매뉴얼 6판",
+          "url": "https://www.who.int/publications/i/item/9789240030787/"
+        }
+      ]
+    },
+    "176": {
+      "sourceHash": "f67a538a4113efd2749194191ef4f97e696e2237f36e67bc111aae3898bd98ea",
+      "reasonCode": "incorrect",
+      "reason": "원문 기준·답안에 재검토할 내용이 있어 근거를 구분했습니다.",
+      "reviewedOn": "2026-12-08",
+      "paragraphs": [
+        "정액 검체는 통상 2~7일 금욕 후 전량을 적절한 용기에 채취하고, 급격한 온도 변화를 피하여 가능하면 30분 이내, 늦어도 60분 이내 검사를 시작한다. 일반 콘돔이나 냉장 보관은 적절하지 않으며, 이상 결과는 반복 검사와 함께 해석한다.",
+        "원문의 채점 번호는 유지하되 ‘1~2시간까지 괜찮다’는 표현은 현재 검체 취급 권고와 구분한다. 또한 5~7일 금욕도 WHO의 2~7일 범위에 포함되므로, 해당 보기가 있는 옛 문항은 복원·출제 기준에 한계가 있다."
+      ],
+      "references": [
+        {
+          "title": "WHO: 정액검사 매뉴얼 6판",
+          "url": "https://www.who.int/publications/i/item/9789240030787/"
+        }
+      ]
+    },
+    "177": {
+      "sourceHash": "dd3f8aa10e9f21a5f56c47de7103668491e80db1caa666204b7519150d46c34e",
+      "reasonCode": "incorrect",
+      "reason": "원문 기준·답안에 재검토할 내용이 있어 근거를 구분했습니다.",
+      "reviewedOn": "2026-12-08",
+      "paragraphs": [
+        "정액 검체는 통상 2~7일 금욕 후 전량을 적절한 용기에 채취하고, 급격한 온도 변화를 피하여 가능하면 30분 이내, 늦어도 60분 이내 검사를 시작한다. 일반 콘돔이나 냉장 보관은 적절하지 않으며, 이상 결과는 반복 검사와 함께 해석한다.",
+        "원문의 채점 번호는 유지하되 ‘1~2시간까지 괜찮다’는 표현은 현재 검체 취급 권고와 구분한다. 또한 5~7일 금욕도 WHO의 2~7일 범위에 포함되므로, 해당 보기가 있는 옛 문항은 복원·출제 기준에 한계가 있다."
+      ],
+      "references": [
+        {
+          "title": "WHO: 정액검사 매뉴얼 6판",
+          "url": "https://www.who.int/publications/i/item/9789240030787/"
+        }
+      ]
+    },
+    "178": {
+      "sourceHash": "7f54219b3d33f971eade2c0bfa027b47a5312459fa71fad4b086fd38e3b40203",
+      "reasonCode": "incorrect",
+      "reason": "원문 기준·답안에 재검토할 내용이 있어 근거를 구분했습니다.",
+      "reviewedOn": "2026-12-08",
+      "paragraphs": [
+        "정액 검체는 통상 2~7일 금욕 후 전량을 적절한 용기에 채취하고, 급격한 온도 변화를 피하여 가능하면 30분 이내, 늦어도 60분 이내 검사를 시작한다. 일반 콘돔이나 냉장 보관은 적절하지 않으며, 이상 결과는 반복 검사와 함께 해석한다.",
+        "원문의 채점 번호는 유지하되 ‘1~2시간까지 괜찮다’는 표현은 현재 검체 취급 권고와 구분한다. 또한 5~7일 금욕도 WHO의 2~7일 범위에 포함되므로, 해당 보기가 있는 옛 문항은 복원·출제 기준에 한계가 있다."
+      ],
+      "references": [
+        {
+          "title": "WHO: 정액검사 매뉴얼 6판",
+          "url": "https://www.who.int/publications/i/item/9789240030787/"
+        }
+      ]
+    }
+  },
+  "eye": {
+    "pdf-0018": {
+      "sourceHash": "71b42f938fb3a629333baded3326f22e77d43a59f2bee5ecb8b4b739e2bc87bf",
+      "reasonCode": "insufficient",
+      "reason": "원문이 다른 문제를 참조하고 있어 해당 보기의 근거를 보충했습니다.",
+      "reviewedOn": "2026-12-08",
+      "paragraphs": [
+        "② 직접검안경은 확대된 직상을 한 눈으로 보는 검사로, 도상이나 양안 입체시라는 설명이 틀리다. 간접검안경은 도상을 보지만 시야가 넓고 양안 입체시가 가능하다.",
+        "세극등 자체로는 주로 각막·전방·수정체·앞유리체를 관찰한다. RAPD는 두 눈의 구심성 동공반사 차이로 시신경 또는 심한 망막 기능 이상을 시사한다. 프리즘 교대가림검사는 사시각 측정에 쓰인다."
+      ],
+      "references": [
+        {
+          "title": "AAO EyeWiki: 간접검안경",
+          "url": "https://eyewiki.aao.org/Binocular_Indirect_Ophthalmoscopy"
+        }
+      ]
+    },
+    "pdf-0019": {
+      "sourceHash": "01e34457acb3291d1b77235b6e27679fcf149f2e2f7705f67171c8f702716183",
+      "reasonCode": "insufficient",
+      "reason": "원문이 다른 문제를 참조하고 있어 해당 보기의 근거를 보충했습니다.",
+      "reviewedOn": "2026-12-08",
+      "paragraphs": [
+        "④ 간접검안경은 넓은 범위의 망막을 관찰할 수 있으며, 공막누르기를 병행하면 주변부 망막 관찰에 유리하다.",
+        "① 직접검안경의 망막상은 상하좌우가 뒤집히지 않은 직상이다. ② 직접검안경은 단안 검사이므로 양안 입체시가 없다. ③ 간접검안경은 직접검안경보다 시야가 넓다. ⑤ 세극등으로 안저를 관찰하려면 접촉·비접촉 보조렌즈가 필요하며, 기구 자체로는 주로 전안부와 앞유리체를 본다."
+      ],
+      "references": [
+        {
+          "title": "AAO EyeWiki: 간접검안경",
+          "url": "https://eyewiki.aao.org/Binocular_Indirect_Ophthalmoscopy"
+        }
+      ]
+    },
+    "pdf-0020": {
+      "sourceHash": "123ed8a602f60fbd5c0e53a9868102f533bc2d21315e308ca5c4a485c2e76f74",
+      "reasonCode": "insufficient",
+      "reason": "원문이 다른 문제를 참조하고 있어 해당 보기의 근거를 보충했습니다.",
+      "reviewedOn": "2026-12-08",
+      "paragraphs": [
+        "도상검안경은 간접검안경을 뜻한다. 시야가 넓고 입체시가 가능하여 주변부 망막을 보기 좋지만, 보이는 상은 상하좌우가 반대로 된 도상이다. 따라서 ‘상하좌우 그대로 볼 수 있다’는 ①이 틀렸다."
+      ],
+      "references": [
+        {
+          "title": "AAO EyeWiki: 간접검안경",
+          "url": "https://eyewiki.aao.org/Binocular_Indirect_Ophthalmoscopy"
+        }
+      ]
+    },
+    "pdf-0022": {
+      "sourceHash": "89381a881b13e6fd17182bb5b304bd92dde58ec854f81da8c16503c3d7a07f76",
+      "reasonCode": "insufficient",
+      "reason": "원문이 다른 문제를 참조하고 있어 해당 보기의 근거를 보충했습니다.",
+      "reviewedOn": "2026-12-08",
+      "paragraphs": [
+        "② 양안 간접검안경은 볼록 보조렌즈를 사용하여 넓은 범위와 주변부 망막을 관찰한다. 직접검안경은 대략 15배 확대된 직상을 보지만 단안 검사이므로 입체시가 없다.",
+        "세극등 안저검사도 보조렌즈와 양안 관찰로 입체시가 가능하다. 직접검안경은 환자의 협조와 광학매체 상태의 영향을 받으며, 모든 안저검사에서 반드시 산동이 필요한 것은 아니다."
+      ],
+      "references": [
+        {
+          "title": "AAO EyeWiki: 간접검안경",
+          "url": "https://eyewiki.aao.org/Binocular_Indirect_Ophthalmoscopy"
+        }
+      ]
+    }
+  },
+  "pm": {
+    "509": {
+      "sourceHash": "035fa49ccc9d50b0e9567240387f70b92b3fc4a0e202ee367431b978101037f6",
+      "reasonCode": "incorrect",
+      "reason": "원문의 모성사망 지표 명칭과 배율을 구분했습니다.",
+      "reviewedOn": "2026-12-08",
+      "paragraphs": [
+        "출생아 수를 분모로 하는 지표는 모성사망비(maternal mortality ratio)입니다. 같은 기간의 모성사망수를 출생아수로 나누고 100,000을 곱합니다. 원문의 “모성사망률”이라는 이름 및 과거 배율을 현재 WHO 정의와 구분하세요."
+      ],
+      "references": [
+        {
+          "title": "WHO: Maternal mortality ratio",
+          "url": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/maternal-mortality-ratio-(per-100-000-live-births)"
+        }
+      ]
+    }
+  }
+}

@@ -18,6 +18,7 @@ from tools.source_recovery import apply_source_repairs, source_file
 from tools.question_revisions import apply_question_revisions
 from tools.learner_revisions import apply_learner_revisions, apply_learner_sources
 from tools.figure_revisions import apply_figure_revisions
+from tools.clinical_review import apply_clinical_review, apply_explanation_policy
 
 ROOT = Path(__file__).parent
 CONTENT = ROOT / "content"
@@ -169,6 +170,8 @@ def main() -> None:
     catalog = json.loads(catalog_path.read_text(encoding='utf-8')) if catalog_path.exists() else {}
     figure_path = CONTENT / 'figure-revisions.json'
     figure_revisions = json.loads(figure_path.read_text(encoding='utf-8')) if figure_path.exists() else {}
+    clinical_reviews = json.loads((CONTENT / 'clinical-review.json').read_text(encoding='utf-8'))
+    ai_reviews = json.loads((CONTENT / 'ai-explanations.json').read_text(encoding='utf-8'))
     for subj in SUBJECTS:
         batches = sorted((CONTENT / subj["id"]).glob("b*.md"))
         items = []
@@ -211,6 +214,8 @@ def main() -> None:
         apply_learner_revisions(items, learner_revisions.get(subj['id'], {}))
         apply_learner_sources(items, learner_sources.get(subj['id'], {}))
         apply_figure_revisions(items, figure_revisions.get(subj['id'], {}), catalog)
+        apply_clinical_review(items, clinical_reviews.get(subj['id'], {}), catalog)
+        apply_explanation_policy(items, ai_reviews.get(subj['id'], {}), revisions.get(subj['id'], {}))
         for item in items:
             file = source_file(item, subj['id'])
             if file in catalog:

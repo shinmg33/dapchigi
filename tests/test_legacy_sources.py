@@ -24,8 +24,12 @@ class LegacySources(unittest.TestCase):
                         x0,y0,x1,y1=page['rect'];w,h=page['size']
                         self.assertTrue(0<=x0<x1<=w and 0<=y0<y1<=h,(s['id'],q['no'],page))
                 if not q.get('sourceCombined') and not q.get('sourcePageFallback'):
-                    end=q['sourcePages'][-1];start=q['sourceAnswerPages'][0]
-                    self.assertTrue((end['page'],end['rect'][3])<=(start['page'],start['rect'][1]))
+                    # A shared explanation table may precede the later question,
+                    # but its crop must never overlap the question's own crop.
+                    for question in q['sourcePages']:
+                        for answer in q['sourceAnswerPages']:
+                            if question['page']==answer['page']:
+                                self.assertLessEqual(min(question['rect'][3],answer['rect'][3])-max(question['rect'][1],answer['rect'][1]),0,(s['id'],q['no']))
 
     def test_missing_choices_recovered_without_turning_essays_into_choices(self):
         path={q['no']:q for s in self.subjects if s['id']=='path' for q in s['items']}

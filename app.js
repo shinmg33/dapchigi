@@ -808,88 +808,42 @@
         el('summary', {}, '원문 참고 그림 보기'),
         el('div', {class:'images'}, item.images.map(src=>zoomImage(src, '원문 참고 그림'))),
       ]));
-      const existingExplanation = [
-        el("p", { class: "answer-line", html: item.headerHtml }),
-        el("div", { html: item.bodyHtml }),
-      ];
-      const expChildren = item.legacySource && item.originalAnswerText ? [
-        el("p", { class: "answer-line" }, item.answer.length
-          ? `정답: ${item.answer.map(n => CIRCLED[n - 1] || n).join(", ")}` : "원문 해설에서 답을 확인하세요."),
-        el("p", { class: "source-label" }, "원문 해설"),
-        el("div", { class: "source-explanation", "data-hl-zone": "source-explain" }, item.originalAnswerText),
-      ] : existingExplanation;
-      if (item.answerResolution) {
-        expChildren.unshift(el('div', {class:'answer-resolution'}, [
-          el('strong', {}, item.answer.length ? `채점 기준: ${item.answer.map(n=>CIRCLED[n-1] || n).join(', ')}` : '원문 확인이 필요한 문항'),
-          el('p', {}, item.answerResolution.note),
-        ]));
-      }
-      if (item.images_a?.length) {
-        expChildren.push(
-          el("div", { class: "images" }, item.images_a.map((src) =>
-            zoomImage(src, `${item.no}번 해설 이미지`),
-          )),
-        );
-      }
+      // Only source-derived text is primary. Old bundled model prose is retired.
+      const sourceText = item.learnerExplanation || item.questionExplanation || item.recoveredExplanation || item.originalAnswerText || '';
+      const zone = item.learnerExplanation ? 'learner-explain' : item.questionExplanation ? 'question-explain' : item.recoveredExplanation ? 'recovered-explain' : 'source-explain';
+      const expWrap = el('div', {class:'explain' + (item.learnerExplanation ? ' learner-explanation' : '')}, [
+        el('p', {class:'answer-line'}, item.answer.length
+          ? `정답: ${item.answer.map(n=>CIRCLED[n-1] || n).join(', ')}` : '원문 해설에서 답을 확인하세요.'),
+      ]);
+      if (item.answerResolution) expWrap.append(el('div', {class:'answer-resolution'}, [
+        el('strong', {}, item.answer.length ? '채점 기준 검토' : '원문 확인이 필요한 문항'),
+        el('p', {}, item.answerResolution.note),
+      ]));
+      if (item.clinicalReview?.note) expWrap.append(el('p', {class:'source-label'}, item.clinicalReview.note));
+      expWrap.append(el('p', {class:'source-label'}, item.recoveredExplanation ? 'PDF에서 복구한 원문 해설' : '원문 해설'));
+      if (sourceText) expWrap.append(el('div', {class:'source-explanation', 'data-hl-zone':zone}, sourceText));
+      else if (item.imported && item.bodyHtml) expWrap.append(el('div', {'data-hl-zone':'explain', html:item.bodyHtml}));
+      else expWrap.append(el('p', {class:'source-label'}, '원문에 별도 설명이 없습니다. 아래 원문에서 정답을 확인하세요.'));
+      if (item.images_a?.length) expWrap.append(el('div', {class:'images'}, item.images_a.map(src=>
+        zoomImage(src, `${item.no}번 해설 이미지`))));
       const answerSource = renderSourcePanel(item, true);
-      if (answerSource) expChildren.push(answerSource);
-      let expWrap;
-      if (item.legacySource && item.originalAnswerText) {
-        // Existing explanation highlights keep their original text offsets.
-        expChildren.push(el("details", { class: "study-explanation" }, [
-          el("summary", {}, "기존 정리 해설 보기"),
-          el("div", { "data-hl-zone": "explain" }, existingExplanation),
+      if (answerSource) expWrap.append(answerSource);
+      for (const part of item.relatedSourceExplanations || []) {
+        expWrap.append(el('details', {class:'related-source-explanation'}, [
+          el('summary', {}, `관련 원문 해설 · ${part.no}번`),
+          el('p', {class:'source-label'}, part.source),
+          el('div', {class:'source-explanation'}, part.text),
         ]));
-        expWrap = el("div", { class: "explain" }, expChildren);
-      } else {
-        expWrap = el("div", { class: "explain" }, el("div", { "data-hl-zone": "explain" }, expChildren));
       }
-      const sourceIsShort = (item.originalAnswerText || '').replace(/해설|정답|답|번|[\s:：,①-⑩\d.()]/g, '').length < 10;
-      const fallbackStudy = item.legacySource && sourceIsShort && !/별도 해설이 없/.test(item.bodyHtml || '') && (item.bodyHtml || '').replace(/<[^>]*>/g, '').length > 80;
-      const revision = item.explanationRevision || (fallbackStudy ? {html:item.bodyHtml} : null);
-      if (revision || item.recoveredExplanation) {
-        const oldWrap = expWrap;
-        expWrap = el('div', {class: 'explain'}, [
-          el('p', {class:'answer-line'}, item.answer.length ? `정답: ${item.answer.map(n=>CIRCLED[n-1] || n).join(', ')}` : '원문 해설에서 답을 확인하세요.'),
-        ]);
-        if (revision) expWrap.append(el('p', {class:'source-label'}, '정리 해설'),
-          el('div', {class:'revised-explanation', 'data-hl-zone':'revised-explain', html:revision.html}));
-        if (item.recoveredExplanation) {
-          const recovered = [el('p', {class:'source-label'}, 'PDF에서 복구한 원문 해설'),
-            el('div', {class:'source-explanation', 'data-hl-zone':'recovered-explain'}, item.recoveredExplanation)];
-          if (revision) expWrap.append(el('details', {}, [el('summary', {}, '복구한 원문 해설 글 보기'), ...recovered]));
-          else expWrap.append(...recovered);
-        }
-        // Preserve every original highlight offset, including the old key note.
-        if (item.answerResolution) expWrap.append(oldWrap.querySelector('.answer-resolution').cloneNode(true));
-        const refs = revision?.references || [];
-        if (refs.length) expWrap.append(el('details', {class:'explanation-references'}, [
-          el('summary', {}, '해설 참고 자료'),
-          ...refs.map((href,i)=>el('p', {}, el('a', {href, target:'_blank', rel:'noopener noreferrer'}, `참고 자료 ${i+1} · ${new URL(href).hostname}`))),
+      if (item.aiExplanation) {
+        const ai = item.aiExplanation;
+        expWrap.append(el('details', {class:'ai-generated-explanation'}, [
+          el('summary', {}, 'AI 생성답변'),
+          el('p', {class:'source-label'}, `${ai.reason} · 검토 ${ai.reviewedOn}`),
+          ...ai.paragraphs.map(text=>el('p', {}, text)),
+          el('ul', {class:'ai-evidence'}, ai.references.map(ref=>el('li', {},
+            el('a', {href:ref.url,target:'_blank',rel:'noopener noreferrer'},ref.title)))),
         ]));
-        if (answerSource) expWrap.append(renderSourcePanel(item, true));
-        expWrap.append(el('details', {class:'previous-explanation'}, [el('summary', {}, '기존 해설 글 보기'), oldWrap]));
-      }
-      if (item.questionExplanation) {
-        const previous = expWrap;
-        expWrap = el('div', {class:'explain'}, [
-          el('p', {class:'answer-line'}, item.answer.length ? `정답: ${item.answer.map(n=>CIRCLED[n-1] || n).join(', ')}` : '원문 해설에서 답을 확인하세요.'),
-          el('p', {class:'source-label'}, '문제에서 분리한 원문 해설'),
-          el('div', {class:'source-explanation', 'data-hl-zone':'question-explain'}, item.questionExplanation),
-          el('details', {class:'previous-explanation'}, [el('summary', {}, '기존 해설 글 보기'), previous]),
-        ]);
-        if (answerSource) expWrap.append(renderSourcePanel(item, true));
-      }
-      if (item.learnerExplanation) {
-        const previous = expWrap;
-        expWrap = el('div', {class:'explain learner-explanation'}, [
-          el('p', {class:'answer-line'}, item.answer.length ? `정답: ${item.answer.map(n=>CIRCLED[n-1] || n).join(', ')}` : '해설에서 답을 확인하세요.'),
-          el('div', {class:'source-explanation', 'data-hl-zone':'learner-explain'}, item.learnerExplanation),
-          el('details', {class:'previous-explanation'}, [el('summary', {}, '이전 해설과 형광펜 표시'), previous]),
-        ]);
-        if (item.images_a?.length) expWrap.append(el('div', {class:'images'}, item.images_a.map(src=>
-          zoomImage(src, `${item.no}번 해설 이미지`))));
-        if (answerSource) expWrap.append(renderSourcePanel(item, true));
       }
       const fullSource = renderFullSource(item);
       if (fullSource) expWrap.append(fullSource);
@@ -1911,7 +1865,8 @@
       const choices = (it.choices || []).map((c, i) => `${CIRCLED[i] ?? (i + 1) + "."} ${c}`).join("\n");
       const ans = (it.answer || []).map((n) => CIRCLED[n - 1] ?? n).join(", ");
       const tmp = document.createElement("div");
-      tmp.innerHTML = it.bodyHtml || "";
+      tmp.textContent = it.learnerExplanation || it.questionExplanation || it.recoveredExplanation || it.originalAnswerText || "";
+      if (!tmp.textContent && it.imported) tmp.innerHTML = it.bodyHtml || "";
       const exp = tmp.textContent.trim();
       const memo = getNote(it.no);
       return [
@@ -1920,7 +1875,7 @@
         `[문제]\n${it.stem}`,
         choices ? `[선지]\n${choices}` : "",
         ans ? `[정답] ${ans}` : "",
-        exp ? `[기존 해설]\n${exp}` : "",
+        exp ? `[원문 해설]\n${exp}` : "",
         memo ? `[학생 메모]\n${memo}` : "",
       ].filter(Boolean).join("\n\n");
     };

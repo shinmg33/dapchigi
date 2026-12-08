@@ -19,8 +19,10 @@ def main():
     result={'scope':'source extraction and page coverage; not independent medical review','subjects':{},'documents':{}}
     for subject in data['subjects']:
         sid=subject['id']; items=subject['items']
-        result['subjects'][sid]={'questions':len(items),'revisedExplanations':sum('explanationRevision' in q for q in items),'sourceRepairs':sum('recoveredExplanation' in q for q in items),'questionRevisions':sum('questionRevision' in q for q in items)}
+        result['subjects'][sid]={'questions':len(items),'reviewedAiExplanations':sum('aiExplanation' in q for q in items),'clinicalSourceRepairs':sum('clinicalReview' in q for q in items),'sourceRepairs':sum('recoveredExplanation' in q for q in items),'questionRevisions':sum('questionRevision' in q for q in items)}
         for q in items:
+            assert 'explanationRevision' not in q,(sid,q['no'],'retired AI revision leaked')
+            if q.get('legacySource'):assert not q.get('bodyHtml'),(sid,q['no'],'legacy AI leaked')
             doc=data['sourceDocuments'][q['sourceDocument']]
             assert 1<=q['sourceAnswerStartPage']<=len(doc['pages']), (sid,q['no'])
             for field in ['sourcePages','sourceAnswerPages','questionFigureRegions']:

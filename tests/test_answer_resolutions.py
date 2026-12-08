@@ -16,7 +16,8 @@ class AnswerResolutions(unittest.TestCase):
                 self.assertEqual(q['answer'],expected)
                 self.assertTrue(all(1<=n<=len(q['choices']) for n in q['answer']))
                 self.assertEqual(q['manualReview'],not bool(expected))
-                self.assertTrue(q['bodyHtml'])
+                self.assertTrue(q.get('originalAnswerText') or q['bodyHtml'] or q.get('sourceAnswerPages'))
+                if q.get('legacySource'):self.assertEqual(q['bodyHtml'],'')
         self.assertEqual(items['eye','pdf-0005']['answer'],[4])
         self.assertEqual(items['eye','pdf-0104']['answer'],[1])
         self.assertEqual(items['lm2','pdf-0051']['answer'],[3]) # embedded older question's key is 4

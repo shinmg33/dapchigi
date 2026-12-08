@@ -150,12 +150,11 @@ def load():
 
 def main_explanation(q):
     """Use the same foreground text as the learner, excluding old answer variants."""
-    for text in [q.get('learnerExplanation'),q.get('questionExplanation'),q.get('explanationRevision',{}).get('html'),q.get('recoveredExplanation')]:
+    for text in [q.get('learnerExplanation'),q.get('questionExplanation'),q.get('recoveredExplanation')]:
         if text:return html.unescape(re.sub('<[^>]+>',' ',text))
     raw=q.get('originalAnswerText','')
-    short=len(re.sub(r'해설|정답|답|번|[\s:：,①-⑩\d.()]','',raw))<10
     body=html.unescape(re.sub('<[^>]+>',' ',q.get('bodyHtml','')))
-    return body if short and len(body)>80 and '별도 해설이 없' not in body else raw or body
+    return raw or (body if q.get('imported') else '')
 
 
 def explicit_focus(text,alias):
