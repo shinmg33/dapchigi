@@ -39,7 +39,9 @@ const fixture={...data,subjects:data.subjects.filter(s=>chosen[s.id]).map(s=>({.
    await nums.locator('[data-answer="3"]').click();
    await page.screenshot({path:path.resolve(`work/floating-compact-${scheme}.png`),fullPage:false});
    await page.locator('#floatingSubmit').click();
-   assert.equal((await record('ns','242')).ok,true);await hidden();
+   assert.equal((await record('ns','242')).ok,true);
+   await page.waitForFunction(()=>!document.getElementById('floatingAnswers').hidden&&document.getElementById('floatingAnswers').dataset.mode==='review');
+   assert.equal(await page.locator('#floatingSubmit').isVisible(),false);
    assert.ok((await page.locator('#q242 .result').boundingBox()).y>=0,'result is brought into view');
    await page.locator('#q242 .actions button').filter({hasText:'다시 풀기'}).click();
    await page.locator('#q242').evaluate(n=>n.scrollIntoView({block:'start'}));await shown();
@@ -66,7 +68,8 @@ const fixture={...data,subjects:data.subjects.filter(s=>chosen[s.id]).map(s=>({.
    await page.locator('#floatingSubmit').click();assert.equal((await record('em','543')).ok,true);
    await open('ns','243');await shown();await nums.locator('[data-answer="1"]').click();
    assert.equal(await page.locator('#floatingSubmit').innerText(),'해설 확인');await page.locator('#floatingSubmit').click();
-   assert.equal(await record('ns','243'),null,'unknown key never creates an automatic grade');await hidden();
+   assert.equal(await record('ns','243'),null,'unknown key never creates an automatic grade');
+   await page.waitForFunction(()=>!document.getElementById('floatingAnswers').hidden&&document.getElementById('floatingAnswers').dataset.mode==='review');
    await open('pedi','67');await page.locator('#q67 > .choices').evaluate(n=>n.scrollIntoView({block:'center'}));await hidden();
    await open('derm','329');await shown();assert.equal(await nums.locator('button').count(),10);
    await page.setViewportSize({width:320,height:568});await open('em','294');await shown();

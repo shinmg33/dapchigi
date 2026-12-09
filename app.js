@@ -2099,8 +2099,12 @@
   },0));
   floatingAnswers=window.SCHFloatingAnswers.create({
     enabled:()=>prefs.floatingAnswers&&prefs.collapsed&&!settingsOpen&&!tool,
-    state:item=>({subject:shortTitle(subjectById.get(item.sid).title),answered:Boolean(visibleRecord(item)),
-      revealed:(!blindReview()&&!retrying.has(itemKey(item))&&prefs.reveal)||peeked.has(itemKey(item)),selected:pending[itemKey(item)]||[]}),
+    state:item=>{
+      const rec=visibleRecord(item);
+      return {subject:shortTitle(subjectById.get(item.sid).title),answered:Boolean(rec),
+        revealed:(!blindReview()&&!retrying.has(itemKey(item))&&prefs.reveal)||peeked.has(itemKey(item)),
+        selected:rec?.picked||pending[itemKey(item)]||[]};
+    },
     select:(item,n)=>{
       if(visibleRecord(item))return;
       if(item.answer.length===1){pending[itemKey(item)]=[n];rerenderCard(item);}else pick(item,n);

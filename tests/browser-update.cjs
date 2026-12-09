@@ -7,7 +7,7 @@ const http=require('node:http');
 const {execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'..');
 const oldNames=['index.html','app.js','floating-answers.js','pwa.js','sw.js','offline-data.js','version.json','style.css','data.js','cloud-sync.js','sync-core.js','manifest.webmanifest'];
-const baseline=process.env.DAPCHIGI_OLD_REF||'a0dc18b42d791bf22feb0b27949eee090f3fe498';
+const baseline=process.env.DAPCHIGI_OLD_REF||'17ab4d5f22a073712c761f3610feab05c2a07952';
 const old=Object.fromEntries(oldNames.map(n=>[n,execFileSync('git',['show',baseline+':'+n],{cwd:root,maxBuffer:60*1024*1024})]));
 const offline=JSON.parse(fs.readFileSync(path.join(root,'offline-data.js'),'utf8').replace(/^globalThis.DAPCHIGI_OFFLINE = /,'').replace(/;\s*$/,''));
 const currentVersion=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8')).version;

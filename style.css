@@ -175,6 +175,24 @@ html { scroll-padding-bottom: var(--answer-dock-space, 0px); }
 #floatingSelection { font-size: .8125rem; color: var(--muted); }
 #floatingSubmit { padding: 8px 16px; flex: none; background: var(--accent-fill); color: white; border-color: var(--accent-fill); }
 #floatingSubmit:disabled { background: var(--card); border-color: var(--line); color: var(--muted); opacity: 1; }
+#floatingSubmit[hidden], .floating-answer-status[hidden] { display: none; }
+.floating-answer-status { grid-column: 2; font-size: .75rem; font-weight: 650; }
+.floating-answers[data-mode="review"] [data-answer] { opacity: 1; cursor: default; }
+.floating-answers[data-mode="review"] .is-correct { color: var(--ok); background: var(--ok-bg); border-color: var(--ok); box-shadow: none; }
+.floating-answers[data-mode="review"] .is-wrong { color: var(--bad); background: var(--bad-bg); border-color: var(--bad); box-shadow: none; }
+.floating-answers[data-mode="review"] :is(.is-correct,.is-wrong) .floating-num { color: inherit; }
+.floating-answers[data-placement="side"] { left: var(--reference-left); top: var(--reference-top); bottom: auto; transform: none; width: var(--reference-width); max-height: var(--reference-height); display: flex; flex-direction: column; border-bottom: 1px solid var(--line); border-radius: 12px; padding: 8px 12px 12px; box-shadow: none; }
+.floating-answers[data-placement="side"][hidden] { display: none; }
+.floating-answers[data-placement="side"] .floating-head { flex-direction: column; align-items: stretch; gap: 0; flex: none; }
+.floating-answers[data-placement="side"] .floating-head strong { white-space: normal; padding-top: 4px; }
+.floating-answers[data-placement="side"] .floating-tools { justify-content: flex-end; }
+.floating-answers[data-placement="side"] :is(.floating-choices,.floating-numbers) { grid-template-columns: 1fr; max-height: none; min-height: 0; flex: 1 1 auto; }
+.floating-answers[data-placement="side"] .floating-choice { padding: 8px; font-size: .875rem; }
+.floating-answers[data-placement="side"] .floating-figures { flex: none; }
+.floating-answers[data-placement="side"] .floating-foot { flex: none; }
+@media (min-width: 1200px) {
+  body.has-answer-reference :is(main,.study-overview,.pager,.review-hint,.collection-context) { width: var(--reading-width); margin-left: max(0px,calc((100% - 1280px) / 2)); margin-right: auto; }
+}
 .review-hint { max-width: 900px; margin: 8px auto 0; padding: 0 16px; font-size: 13px; color: var(--muted); }
 .saved-reason, .wrong-count { font-size: 12px; color: var(--muted); }
 .answer-resolution { padding: 10px 12px; margin-bottom: 14px; border: 1px solid var(--line); background: rgba(47,111,237,.08); border-radius: 4px; }

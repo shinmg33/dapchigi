@@ -13,7 +13,7 @@
       const summary=document.getElementById('floatingSelection');
       const action=document.getElementById('floatingSubmit');
       const cards=new Map(), visible=new Set();
-      let current=null, currentKey='', expanded=false, figuresOpen=false, frame=0, dirty=false, reserve=0;
+      let current=null, currentKey='', currentMode='', side=false, expanded=false, figuresOpen=false, frame=0, dirty=false, reserve=0;
       const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};
       const intersection=new IntersectionObserver(entries=>{
         for(const entry of entries)entry.isIntersecting?visible.add(entry.target):visible.delete(entry.target);
@@ -38,13 +38,16 @@
           || document.activeElement?.matches('input,textarea,select,[contenteditable="true"]')
           || (window.visualViewport?.scale||1)>1.1;
       }
-      function bind(card,item) {
+      function bind(card,item,review) {
         const key=`${item.sid}:${item.no}`;
+        const mode=review?'review':'answer';
         current={card,item};
-        if(key===currentKey)return;
-        currentKey=key;dock.dataset.question=key;setExpanded(false);setFigures(false);
-        title.textContent=`${card.querySelector('.no')?.textContent||item.no+'번'} · ${state(item).subject}`;
-        dock.setAttribute('aria-label',`${title.textContent} 빠른 답안 선택`);
+        if(key===currentKey&&mode===currentMode)return;
+        currentKey=key;currentMode=mode;dock.dataset.question=key;dock.dataset.mode=mode;
+        setExpanded(review&&side);setFigures(false);
+        numbers.tabIndex=choices.tabIndex=review?0:-1;
+        title.textContent=`${card.querySelector('.no')?.textContent||item.no+'번'} · ${state(item).subject}${review?' · 선지 대조':''}`;
+        dock.setAttribute('aria-label',`${title.textContent}${review?'':' 빠른 답안 선택'}`);
         numbers.replaceChildren();choices.replaceChildren();figures.replaceChildren();
         numbers.style.setProperty('--answer-columns',Math.min(5,item.choices.length));
         const reference=item.questionFigureRegions?.length?item.questionFigureRegions:!item.hideQuestionFigures?(item.images||[]).map(src=>({src})):[];
@@ -66,6 +69,7 @@
             button.setAttribute('aria-label',`${n}번: ${text}${missing?' · 원문 사진 미복원':''}`);button.setAttribute('aria-pressed','false');
             const number=document.createElement('span');number.className='floating-num';number.textContent=String(n);button.append(number);
             const body=document.createElement('span');body.className='floating-copy';body.textContent=text;button.append(body);
+            const status=document.createElement('span');status.className='floating-answer-status';status.hidden=true;button.append(status);
             if(media)button.append(preview(media,`${n}번 선택지 그림`));
             if(missing){const note=document.createElement('span');note.className='choice-missing';note.textContent='원문 사진 미복원';button.append(note);}
             button.addEventListener('click',()=>{
@@ -85,6 +89,10 @@
       function update() {
         frame=0;
         if(dirty){for(const card of cards.keys())if(!card.isConnected){cards.delete(card);visible.delete(card);intersection.unobserve(card);}dirty=false;}
+        // Reserve a side column as soon as an explanation opens, not in response
+        // to scrolling. The reading column retains its width and scroll position.
+        const sideLayout=Boolean(enabled()&&innerWidth>=1200&&document.querySelector('#list .explain'));
+        document.body.classList.toggle('has-answer-reference',sideLayout);
         const viewport=window.visualViewport;
         const top=Math.max(document.getElementById('topbar').getBoundingClientRect().bottom,viewport?.offsetTop||0);
         const bottom=(viewport?.offsetTop||0)+(viewport?.height||innerHeight);
@@ -99,25 +107,53 @@
         const {card,rect}=candidate,item=cards.get(card), list=card.querySelector(':scope > .choices');
         if(!item||!item.choices.length||!list){hide();return;}
         const bounds=list.getBoundingClientRect(), value=state(item);
+        const review=Boolean(value.answered||value.revealed);
+        const explanation=card.querySelector(':scope > .explain')?.getBoundingClientRect();
         const long=bounds.bottom-rect.top>height-150;
         const inQuestion=bounds.bottom>top+48;
         const fullyVisible=bounds.top>=top+8&&bounds.bottom<=bottom-16;
-        if(!long||!inQuestion||value.answered||value.revealed||(fullyVisible&&!dock.contains(document.activeElement))){hide();return;}
-        bind(card,item);
+        if(review){
+          // Even short questions need their choices back while a long explanation
+          // is in view. Never expose answers from a different, unrevealed card.
+          if(!explanation||explanation.top>=bottom-80||explanation.bottom<=top||bounds.top>=top+8){hide();return;}
+        }else if(!long||!inQuestion||(fullyVisible&&!dock.contains(document.activeElement))){hide();return;}
+        const wasSide=side;
+        side=review&&sideLayout;
+        bind(card,item,review);
+        if(side!==wasSide)setExpanded(side);
+        dock.dataset.placement=side?'side':'bottom';
+        if(side){
+          const left=document.querySelector('main').getBoundingClientRect().right;
+          dock.style.setProperty('--reference-left',`${left}px`);
+          dock.style.setProperty('--reference-width',`${Math.min(320,innerWidth-left-24)}px`);
+          dock.style.setProperty('--reference-top',`${top+16}px`);
+          dock.style.setProperty('--reference-height',`${height-32}px`);
+        }
         for(const button of dock.querySelectorAll('[data-answer]')){
-          const pressed=String(value.selected.includes(Number(button.dataset.answer)));
+          const n=Number(button.dataset.answer),selected=value.selected.includes(n);
+          const correct=review&&item.answer.includes(n),wrong=review&&selected&&item.answer.length>0&&!correct;
+          const pressed=String(selected);
           if(button.getAttribute('aria-pressed')!==pressed)button.setAttribute('aria-pressed',pressed);
+          button.disabled=review;
+          button.classList.toggle('is-correct',correct);button.classList.toggle('is-wrong',wrong);
+          const label=button.querySelector('.floating-answer-status');
+          const text=review?[correct?'정답':'',selected?'내 선택':'',wrong?'오답':''].filter(Boolean).join(' · '):'';
+          if(label.textContent!==text)label.textContent=text;
+          label.hidden=!text;
+          button.setAttribute('aria-label',`${n}번: ${item.choices[n-1]}${item.choiceMediaMissing?.includes(n)?' · 원문 사진 미복원':''}${text?' · '+text:''}`);
         }
         const count=value.selected.length, needed=item.answer.length;
         let message=needed>1?`${count}/${needed}개 선택`:count?`${value.selected.join(', ')}번 선택`:'선지를 고른 뒤 제출';
         if(!needed)message=count?`${value.selected.join(', ')}번 선택 · 원문 확인`:'원문 해설로 답 확인';
+        if(review)message=`${needed?'정답 '+item.answer.join(', ')+'번':'원문 해설로 답 확인'} · ${count?'내 선택 '+value.selected.join(', ')+'번':'선택 기록 없음'}`;
         if(summary.textContent!==message)summary.textContent=message;
+        action.hidden=review;
         action.textContent=needed?'답안 제출':'해설 확인';
         action.disabled=Boolean(needed&&(needed>1?count!==needed:!count));
         dock.hidden=false;
         // Keep the largest reserved space during this page visit, avoiding a
         // scroll/show/hide feedback loop at the document's bottom.
-        if(!expanded)reserve=Math.max(reserve,dock.getBoundingClientRect().height+16);
+        if(!side)reserve=Math.max(reserve,dock.getBoundingClientRect().height+16);
         document.documentElement.style.setProperty('--answer-dock-space',`${reserve}px`);
       }
       toggle.addEventListener('click',()=>{setExpanded(!expanded);schedule();});
