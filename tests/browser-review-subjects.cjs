@@ -48,7 +48,7 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8770/dapchigi/';
    assert.match(await page.locator('#reviewSubject option[value="pedi"]').innerText(),/1문제/,'twice-wrong remains after a correct answer');
    await page.locator('#toggleBar').click();await page.locator('[data-collection="wrong"]').click();await page.locator('#closeControls').click();
    assert.match(await page.locator('#reviewSubject option[value=""]').innerText(),/0문제/);
-   await page.selectOption('#reviewSubject','lm3');
+   await page.selectOption('#reviewSubject','lm');
    for(const width of [320,390,768,1440]){
     await page.setViewportSize({width,height:900});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${scheme} ${width}px overflow`);

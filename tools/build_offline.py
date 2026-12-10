@@ -13,6 +13,7 @@ def main():
     app_version = json.loads((ROOT / 'package.json').read_text(encoding='utf-8'))['version']
     digest.update(app_version.encode())
     digest.update((ROOT / 'floating-answers.js').read_bytes())
+    digest.update((ROOT / 'subject-groups.js').read_bytes())
     for name in ['content-core.js', 'content-client.js', 'report-ui.js', 'content.css', 'admin.html', 'admin.js']:
         digest.update((ROOT / name).read_bytes())
     for name in ['index.html', 'style.css', 'data.js', 'filters.js', 'study-core.js', 'app.js', 'pwa.js', 'sw.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'vendor/firebase.js', 'cloud-config.js', 'sync-core.js', 'cloud-sync.js', 'theory.html', 'theory.css', 'theory.js', 'theory-index.js', 'kmle-links.js', 'ui.js', 'preferences.js', 'image-sizes.js', 'assets/fonts/PretendardVariable.woff2', 'assets/fonts/OFL.txt', 'icons/library.svg']:
@@ -31,11 +32,18 @@ def main():
             assets[path] = hashlib.sha256(body).hexdigest()[:16]
             total += len(body)
         subjects[subject['id']] = {'title': subject['title'], 'count': len(subject['items']), 'bytes': total, 'files': paths}
+    members = [subjects[id] for id in ['lm2', 'lm3', 'lm4'] if id in subjects]
+    if members:
+        files = sorted({path for s in members for path in s['files']})
+        merged = {'title':'진단검사의학', 'count':sum(s['count'] for s in members), 'bytes':sum((ROOT/path).stat().st_size for path in files), 'files':files}
+        for id in ['lm2','lm3','lm4']:
+            if id in subjects: subjects[id]['group'] = 'lm'
+        subjects['lm'] = merged
     digest.update(json.dumps(assets, sort_keys=True).encode())
     manifest = {'version': digest.hexdigest()[:16], 'appVersion': app_version, 'subjects': subjects, 'assets': assets}
     (ROOT / 'offline-data.js').write_text('globalThis.DAPCHIGI_OFFLINE = ' + json.dumps(manifest, ensure_ascii=False) + ';\n', encoding='utf-8')
     (ROOT / 'version.json').write_text(json.dumps({'version': manifest['version'], 'appVersion': app_version}) + '\n', encoding='utf-8')
-    print(f"Offline manifest: {len(subjects)} subjects, {len(assets)} images, version {manifest['version']}")
+    print(f"Offline manifest: {sum(not s.get('group') for s in subjects.values())} subjects, {len(assets)} images, version {manifest['version']}")
 
 
 if __name__ == '__main__':

@@ -4,7 +4,7 @@
   let q, revision=0, published, dirty=false, busy=false, loaded=false, editorRun=0, reportsRun=0, reportCursor, identity='';
   const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
   const date=value=>value?.toDate ? value.toDate().toLocaleString('ko-KR') : '';
-  const questionLabel=q=>`${String(q.no).replace(/^pdf-0*/,'')}번 · ${q.source}`;
+  const questionLabel=q=>`${window.SCHSubjects.number(q)}번 · ${q.source}`;
   const sourceText=q=>q.learnerExplanation||q.questionExplanation||q.recoveredExplanation||q.originalAnswerText||(q.bodyHtml?new DOMParser().parseFromString(q.bodyHtml,'text/html').body.textContent:'');
   function controls(){
     for(const id of ['publishCorrection','previewCorrection','withdrawCorrection'])$(id).disabled=busy||!loaded||!api.state.admin||!navigator.onLine;
@@ -28,11 +28,11 @@
   }
   $('adminLogin').onclick=async()=>{try{await api.login();}catch(e){$('adminAccount').textContent=api.errorMessage(e);}};
   $('adminLogout').onclick=async()=>{if(dirty&&!confirm('저장하지 않은 편집 내용을 닫고 로그아웃할까요?'))return;await api.auth.signOut();};
-  for(const subject of window.DAPCHIGI.subjects)$('adminSubject').add(new Option(subject.title,subject.id));
+  for(const subject of window.SCHSubjects.subjects)$('adminSubject').add(new Option(subject.title,subject.id));
   function search(){
     const sid=$('adminSubject').value, text=$('adminSearch').value.trim().toLowerCase();
-    const all=window.DAPCHIGI.subjects.find(s=>s.id===sid)?.items||[];
-    const rows=all.filter(item=>!text||String(item.no).replace(/^pdf-0*/,'')===text||`${item.no} ${item.source} ${item.stem}`.toLowerCase().includes(text));
+    const all=window.SCHSubjects.subjects.find(s=>s.id===sid)?.items||[];
+    const rows=all.filter(item=>!text||(/^\d+$/.test(text)?window.SCHSubjects.number(item)===text:`${item.no} ${item.source} ${item.stem}`.toLowerCase().includes(text)));
     $('adminResults').replaceChildren(...rows.slice(0,30).map(item=>{const b=node('button',questionLabel(item));b.type='button';b.onclick=()=>selectQuestion(item);return b;}));
     $('searchStatus').textContent=`${rows.length}개 문항${rows.length>30?' · 상위 30개 표시, 검색어를 더 입력하세요.':''}`;
   }

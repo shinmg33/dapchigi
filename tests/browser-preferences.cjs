@@ -44,10 +44,10 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8770/dapchigi/';
   await a.selectOption('#subject','path_cheonan1');await field(b,'subject','path_cheonan1');
   await a.locator('#jump').fill('4');await a.locator('#jump').press('Tab');await field(b,'jump','4');
   await b.locator('.memo-btn').click();await b.locator('.memo-box textarea').fill('진행 중인 메모 유지');
-  await a.selectOption('#subject','lm3');
-  await b.waitForFunction(()=>JSON.parse(localStorage.getItem('dapchigi.preferences.v1')).app.subject==='lm3');
+  await a.selectOption('#subject','lm');
+  await b.waitForFunction(()=>JSON.parse(localStorage.getItem('dapchigi.preferences.v1')).app.subject==='lm');
   assert.equal(await b.locator('.memo-box textarea').inputValue(),'진행 중인 메모 유지');
-  await b.locator('#toggleBar').focus();await field(b,'subject','lm3');
+  await b.locator('#toggleBar').focus();await field(b,'subject','lm');
   assert.equal(await b.evaluate(()=>JSON.parse(localStorage.getItem('dapchigi.notes.v1')).path_cheonan1['pdf-0004']),'진행 중인 메모 유지');
   // A second account starts with defaults rather than the first account's selection.
   await b.evaluate(()=>firebase.auth().signOut());

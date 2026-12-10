@@ -59,8 +59,8 @@
         if(kind==='preferences') {
           const imported=Preferences.clean(backup.study.preferences);
           for(const [sid,items]of Object.entries(imported))for(const [name,value]of Object.entries(items)) {
-            if(sid==='position'&&(!allowed.has(name)||!allowed.get(name).has(value)))continue;
-            if(sid==='app'&&name==='subject'&&!allowed.has(value))continue;
+            if(sid==='position'&&!window.SCHSubjects.find(window.SCHSubjects.subjects,name,value))continue;
+            if(sid==='app'&&name==='subject'&&!window.SCHSubjects.subjects.some(s=>s.id===window.SCHSubjects.viewId(value)))continue;
             (maps.preferences[sid]??={})[name]=value;count++;
           }
           continue;

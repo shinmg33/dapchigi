@@ -26,7 +26,7 @@
   }
   window.SCHReport={open(q,trigger){
     ++session;current=q;opener=trigger;busy=false;
-    $('reportQuestion').textContent=`${String(q.no).replace(/^pdf-0*/,'')}번 · ${q.source}`;
+    $('reportQuestion').textContent=`${window.SCHSubjects.number(q)}번 · ${q.source}`;
     let draft={};try{draft=JSON.parse(localStorage.getItem(draftKey()))||{};}catch{}
     $('reportCategory').value=C.categories.includes(draft.category)?draft.category:'해설';$('reportMessage').value=draft.message||'';
     $('reportStatus').textContent=!navigator.onLine?'오프라인입니다. 작성 내용은 이 기기에 임시 보관됩니다.':api.state.user?'':'제보를 보내려면 Google 계정으로 로그인해 주세요.';

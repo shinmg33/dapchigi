@@ -221,6 +221,7 @@
   setInterval(checkWhenVisible, 5 * 60 * 1000);
 
   for (const [id, subject] of Object.entries(manifest.subjects)) {
+    if (subject.group) continue;
     const option = document.createElement('option');
     option.value = id;
     option.textContent = `${subject.title} (${subject.count}문제)`;
