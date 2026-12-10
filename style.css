@@ -307,6 +307,19 @@ main { max-width: 900px; margin: 16px auto 80px; padding: 0 16px; }
 .source-region { margin: 12px 0; }
 .source-clip { position: relative; overflow: hidden; display: block; width: 100%; padding: 0; background: white; cursor: zoom-in; }
 .source-clip img { position: absolute; height: auto; max-width: none; margin: 0; border-radius: 0; }
+.structured-stem { white-space: pre-line; }
+.source-table-block { margin: 16px 0; max-width: 100%; min-width: 0; white-space: normal; font-weight: 400; }
+.source-table-scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+.source-table { width: 100%; border-collapse: collapse; font-size: .875rem; line-height: 1.6; text-align: left; }
+.source-table td, .source-table th { min-width: 100px; max-width: 400px; padding: 10px 12px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: break-word; }
+.source-table th { background: var(--bg); font-weight: 700; }
+.source-table tr:last-child > * { border-bottom: 0; }
+.source-table tr > :last-child { border-right: 0; }
+.table-retained-text { display: none !important; }
+.table-source-open { display: block; margin: 8px 0 0 auto; padding: 6px 10px; font-size: .8125rem; color: var(--muted); }
+.table-source-open::after { content: attr(aria-label); }
+.source-table-image::after { content: '표를 누르면 확대할 수 있습니다'; display: block; margin-top: 6px; color: var(--muted); font-size: .8125rem; }
+.source-table-image .source-clip { border-radius: 6px; }
 .source-region figcaption { margin-top: 4px; font-size: 12px; }
 .source-pages summary, .study-explanation summary { min-height: 36px; padding: 5px 0; cursor: pointer; }
 .study-explanation { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 8px; }

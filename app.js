@@ -321,7 +321,64 @@
     return out.join("");
   }
 
-  function renderStem(stem) {
+  // Layout offsets use Unicode code points. Keep every original text character
+  // in the DOM so existing highlight ranges still refer to the same content.
+  function renderTableText(text, layouts) {
+    const chars = Array.from(text), fragment = document.createDocumentFragment();
+    let cursor = 0;
+    for (const layout of layouts || []) {
+      fragment.append(chars.slice(cursor, layout.start).join(''));
+      const raw = chars.slice(layout.start, layout.end);
+      const block = el('div', {class:'source-table-block'});
+      if (layout.mode === 'source') {
+        block.append(el('span', {class:'table-retained-text', 'aria-hidden':'true'}, raw.join('')),
+          renderSourceFigure(layout.region, '원문 표'));
+        block.classList.add('source-table-image');
+      } else {
+        const table = el('table', {class:'source-table', 'aria-label':'원문에서 복원한 표'});
+        layout.cells.forEach((cells, rowIndex) => {
+          const row = el('tr');
+          if (layout.hiddenRows?.includes(rowIndex)) row.hidden = true;
+          cells.forEach(([a,b]) => {
+            const header = rowIndex < (layout.headerRows || 0);
+            const cell = el(header ? 'th' : 'td', header ? {scope:'col'} : {});
+            let pos = a;
+            for (const [start,end] of layout.markers || []) {
+              if (end <= a || start >= b) continue;
+              const from = Math.max(a,start), to = Math.min(b,end);
+              cell.append(raw.slice(pos,from).join(''),
+                el('span', {class:'table-retained-text', 'aria-hidden':'true'}, raw.slice(from,to).join('')));
+              pos = to;
+            }
+            cell.append(raw.slice(pos,b).join('')); row.append(cell);
+          });
+          table.append(row);
+        });
+        block.append(el('div', {class:'source-table-scroll', tabindex:'0', role:'region', 'aria-label':'표, 좌우로 스크롤할 수 있습니다'}, table));
+        if (layout.region) block.append(el('button', {type:'button', class:'table-source-open', 'aria-label':'표 원문 확대',
+          onclick:()=>openLightbox(layout.region.src,layout.region)}));
+      }
+      fragment.append(block); cursor = layout.end;
+    }
+    fragment.append(chars.slice(cursor).join(''));
+    return fragment;
+  }
+
+  function renderStem(stem, layouts) {
+    if (layouts?.length) {
+      const fragment = document.createDocumentFragment();
+      let offset = 0;
+      // Older stems used " / " as paragraph separators. Preserve their old
+      // rendered offsets, including in paragraphs before or after a table.
+      for (const part of stem.split(' / ')) {
+        const length = Array.from(part).length;
+        const local = layouts.filter(t=>t.start >= offset && t.end <= offset+length)
+          .map(t=>({...t,start:t.start-offset,end:t.end-offset}));
+        fragment.append(local.length ? el('div', {class:'stem structured-stem'}, renderTableText(part,local)) : renderStem(part));
+        offset += length + 3;
+      }
+      return fragment;
+    }
     const parts = stem.split(" / ");
     if (parts.length === 1 && !stem.includes(" | ")) return el("p", { class: "stem" }, stem);
     const frag = document.createDocumentFragment();
@@ -664,7 +721,7 @@
             })()
           : null,
       ]),
-      el("div", { class: "stem-zone", "data-hl-zone": item.learnerPreviousQuestion ? "learner-stem" : item.questionRevision ? "revised-stem" : "stem" }, renderStem(item.stem)),
+      el("div", { class: "stem-zone", "data-hl-zone": item.learnerPreviousQuestion ? "learner-stem" : item.questionRevision ? "revised-stem" : "stem" }, renderStem(item.stem, item.sourceTables?.question)),
     );
 
     if (linkedQuestion === item && !matches(item)) card.append(el('div', {class:'linked-question-notice'}, [
@@ -680,7 +737,7 @@
         renderSourceFigure(region, `${item.no}번 문제 그림 ${i+1}`))));
     } else if (item.images?.length && !item.hideQuestionFigures) {
       card.append(
-        el("div", { class: "images" }, item.images.map((src) =>
+        el("div", { class: "images" }, item.images.filter(src=>!item.sourceTableImages?.question?.includes(src)).map((src) =>
           zoomImage(src, `${item.no}번 문제 이미지`),
         )),
       );
@@ -863,10 +920,16 @@
           : el('a', {href:'?' + new URLSearchParams({subject:item.sid,question:part.no})}, `${part.no.replace(/^pdf-0*/, '')}번 · ${part.source}`)))),
       ]));
       expWrap.append(el('p', {class:'source-label'}, item.recoveredExplanation ? 'PDF에서 복구한 원문 해설' : '원문 해설'));
-      if (sourceText) expWrap.append(el('div', {class:'source-explanation', 'data-hl-zone':zone}, sourceText));
-      else if (item.imported && item.bodyHtml) expWrap.append(el('div', {'data-hl-zone':'explain', html:item.bodyHtml}));
+      if (sourceText) expWrap.append(el('div', {class:'source-explanation', 'data-hl-zone':zone},
+        renderTableText(sourceText, item.sourceTables?.explanation)));
+      else if (item.imported && item.bodyHtml) {
+        const original = el('div', {'data-hl-zone':'explain', html:item.bodyHtml});
+        const text = original.querySelector('.source-explanation');
+        if (text && item.sourceTables?.explanation?.length) text.replaceChildren(renderTableText(text.textContent,item.sourceTables.explanation));
+        expWrap.append(original);
+      }
       else expWrap.append(el('p', {class:'source-label'}, '원문에 별도 설명이 없습니다. 아래 원문에서 정답을 확인하세요.'));
-      if (item.images_a?.length) expWrap.append(el('div', {class:'images'}, item.images_a.map(src=>
+      if (item.images_a?.length) expWrap.append(el('div', {class:'images'}, item.images_a.filter(src=>!item.sourceTableImages?.explanation?.includes(src)).map(src=>
         zoomImage(src, `${item.no}번 해설 이미지`))));
       const answerSource = renderSourcePanel(item, true);
       if (answerSource) expWrap.append(answerSource);

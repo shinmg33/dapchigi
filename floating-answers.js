@@ -50,7 +50,9 @@
         dock.setAttribute('aria-label',`${title.textContent}${review?'':' 빠른 답안 선택'}`);
         numbers.replaceChildren();choices.replaceChildren();figures.replaceChildren();
         numbers.style.setProperty('--answer-columns',Math.min(5,item.choices.length));
-        const reference=item.questionFigureRegions?.length?item.questionFigureRegions:!item.hideQuestionFigures?(item.images||[]).map(src=>({src})):[];
+        const tableRegions=(item.sourceTables?.question||[]).flatMap(t=>t.region?[t.region]:[]);
+        const reference=[...tableRegions,...(item.questionFigureRegions?.length?item.questionFigureRegions:!item.hideQuestionFigures?
+          (item.images||[]).filter(src=>!item.sourceTableImages?.question?.includes(src)).map(src=>({src})):[])];
         figureToggle.hidden=!reference.length;
         reference.forEach((media,index)=>{
           const button=document.createElement('button');button.type='button';button.className='floating-reference';
