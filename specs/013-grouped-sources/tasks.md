@@ -17,3 +17,5 @@
 - [x] 55묶음의 138개 링크 및 탐색·동기화 수신 회귀 검사
 - [x] 1.9.1 ZIP 생성·무결성·PDF 제외 검사 및 배포/Downloads 검증 도구 준비
 - 배포 증빙: [GitHub Actions](https://github.com/shinmg33/dapchigi/actions) · [1.9.1 릴리스](https://github.com/shinmg33/dapchigi/releases/tag/v1.9.1)
+
+1.9.2 보완: 명시적으로 연 링크는 최초 로컬 조건에 포함되더라도 뒤늦은 클라우드 제외 조건 수신에 의해 바뀌지 않는다. 일반 학습의 원격 이동은 유지한다. 최종 배포 증빙은 [1.9.2 릴리스](https://github.com/shinmg33/dapchigi/releases/tag/v1.9.2)와 Actions에서 확인한다.

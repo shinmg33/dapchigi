@@ -76,6 +76,11 @@ const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../data.js'),'utf8').
   await page.locator('#toggleBar').click();await page.selectOption('#year','2026');
   assert.equal(await page.locator('.linked-question-notice').count(),0);
   assert.notEqual(await page.locator('.card').getAttribute('id'),'qpdf-0195');
+  // A link may initially fit local filters, before cloud filters arrive.
+  await open('an','pdf-0195',{year:'',filter:'all',scopeAll:'false',query:'',grade:''});
+  assert.equal(await page.locator('.linked-question-notice').count(),0);
+  await page.evaluate(()=>window.dispatchEvent(new CustomEvent('dapchigi:remote',{detail:{preferences:{app:{subject:'an',year:'2023',view:'single'},position:{an:'pdf-0005'}}}})));
+  await exact('an','pdf-0195');assert.equal(await page.locator('.linked-question-notice').count(),1);
   // Ordinary in-filter reloads must continue accepting remote navigation.
   await open('an','pdf-0196',{year:'2023',view:'single'});
   await page.evaluate(()=>window.dispatchEvent(new CustomEvent('dapchigi:remote',{detail:{preferences:{app:{subject:'an',year:'2023',view:'single'},position:{an:'pdf-0197'}}}})));

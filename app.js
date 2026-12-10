@@ -1374,7 +1374,7 @@
     const explicitQuestionLink=Boolean(targetQuestion && !urlParams.has('view'));
     if(targetQuestion){
       prefs.view='single';prefs.pos[targetQuestion.sid]=targetQuestion.no;
-      if(!matches(targetQuestion))linkedQuestion=targetQuestion;
+      if(explicitQuestionLink || !matches(targetQuestion))linkedQuestion=targetQuestion;
     }
     $('#search').value=query;
     const sel = $("#subject");
