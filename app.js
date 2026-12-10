@@ -321,13 +321,28 @@
     return out.join("");
   }
 
+  function renderReadableText(text) {
+    const fragment = document.createDocumentFragment();
+    // PDF extraction can place a list marker on its own line. Collapse only
+    // that gap visually; keep the original characters for saved highlights.
+    const bullets = /(^|\n)([ \t]*[•●◦▪▫‣])([ \t]*\r?\n(?:[ \t]*\r?\n)*[ \t]*)([^\s•●◦▪▫‣])/gu;
+    let cursor = 0;
+    for (const match of text.matchAll(bullets)) {
+      fragment.append(text.slice(cursor,match.index), match[1],
+        el('span', {class:'source-bullet-lead'}, match[2]+match[3]+match[4]));
+      cursor = match.index+match[0].length;
+    }
+    fragment.append(text.slice(cursor));
+    return fragment;
+  }
+
   // Layout offsets use Unicode code points. Keep every original text character
   // in the DOM so existing highlight ranges still refer to the same content.
   function renderTableText(text, layouts) {
     const chars = Array.from(text), fragment = document.createDocumentFragment();
     let cursor = 0;
     for (const layout of layouts || []) {
-      fragment.append(chars.slice(cursor, layout.start).join(''));
+      fragment.append(renderReadableText(chars.slice(cursor, layout.start).join('')));
       const raw = chars.slice(layout.start, layout.end);
       const block = el('div', {class:'source-table-block'});
       if (layout.mode === 'source') {
@@ -360,7 +375,7 @@
       }
       fragment.append(block); cursor = layout.end;
     }
-    fragment.append(chars.slice(cursor).join(''));
+    fragment.append(renderReadableText(chars.slice(cursor).join('')));
     return fragment;
   }
 
@@ -380,7 +395,7 @@
       return fragment;
     }
     const parts = stem.split(" / ");
-    if (parts.length === 1 && !stem.includes(" | ")) return el("p", { class: "stem" }, stem);
+    if (parts.length === 1 && !stem.includes(" | ")) return el("p", { class: "stem" }, renderReadableText(stem));
     const frag = document.createDocumentFragment();
     let textBuf = [];
     let rows = [];
@@ -389,7 +404,7 @@
       const p = el("p", { class: "stem" });
       textBuf.forEach((line, i) => {
         if (i > 0) p.append(document.createElement("br"));
-        p.append(line);
+        p.append(renderReadableText(line));
       });
       frag.append(p);
       textBuf = [];
@@ -672,7 +687,7 @@
       }
       if (!images.length && !pages.length && text) {
         details.append(el("p", { class: "source-label" }, "원문 페이지를 연결하지 못해 보관된 원문 텍스트를 표시합니다."),
-          el("div", { class: "source-explanation" }, text));
+          el("div", { class: "source-explanation" }, renderReadableText(text)));
       }
     };
     details.open = openSourcePanels.has(key);
@@ -925,7 +940,9 @@
       else if (item.imported && item.bodyHtml) {
         const original = el('div', {'data-hl-zone':'explain', html:item.bodyHtml});
         const text = original.querySelector('.source-explanation');
-        if (text && item.sourceTables?.explanation?.length) text.replaceChildren(renderTableText(text.textContent,item.sourceTables.explanation));
+        if (text && (item.sourceTables?.explanation?.length || !text.childElementCount)) {
+          text.replaceChildren(renderTableText(text.textContent,item.sourceTables?.explanation));
+        }
         expWrap.append(original);
       }
       else expWrap.append(el('p', {class:'source-label'}, '원문에 별도 설명이 없습니다. 아래 원문에서 정답을 확인하세요.'));
@@ -937,7 +954,7 @@
         expWrap.append(el('details', {class:'related-source-explanation'}, [
           el('summary', {}, `관련 원문 해설 · ${part.no}번`),
           el('p', {class:'source-label'}, part.source),
-          el('div', {class:'source-explanation'}, part.text),
+          el('div', {class:'source-explanation'}, renderReadableText(part.text)),
         ]));
       }
       if (item.aiExplanation) {

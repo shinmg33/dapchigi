@@ -308,6 +308,7 @@ main { max-width: 900px; margin: 16px auto 80px; padding: 0 16px; }
 .source-clip { position: relative; overflow: hidden; display: block; width: 100%; padding: 0; background: white; cursor: zoom-in; }
 .source-clip img { position: absolute; height: auto; max-width: none; margin: 0; border-radius: 0; }
 .structured-stem { white-space: pre-line; }
+.source-bullet-lead { white-space: nowrap; }
 .source-table-block { margin: 16px 0; max-width: 100%; min-width: 0; white-space: normal; font-weight: 400; }
 .source-table-scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
 .source-table { width: 100%; border-collapse: collapse; font-size: .875rem; line-height: 1.6; text-align: left; }
