@@ -66,6 +66,7 @@ let debugPages=[];
  const secondEmail=`other-${Date.now()}@example.test`;
  await a.evaluate(async({email,password})=>firebase.auth().createUserWithEmailAndPassword(email,password),{email:secondEmail,password});
  await a.waitForFunction(()=>document.querySelector('#cloudLogin').hidden);
+ if(await a.locator('#studyControls').isHidden())await a.locator('#toggleBar').click();
  await a.selectOption('#subject','lm');
  assert.equal(await a.locator('.result').count(),0,'other account has no previous answers');
  assert.equal(await a.locator('[data-collection="saved"] .collection-count').innerText(),'0');
