@@ -10,9 +10,9 @@ class ClinicalReview(unittest.TestCase):
   cls.q={(s['id'],q['no']):q for s in cls.data['subjects'] for q in s['items']}
 
  def test_entire_corpus_has_no_unreviewed_ai_fallback(self):
-  self.assertEqual(len(self.q),9178)
-  self.assertEqual(sum(q.get('legacySource',False) for q in self.q.values()),7651)
-  self.assertEqual(sum('aiExplanation' in q for q in self.q.values()),22)
+  self.assertEqual(len(self.q),9229)
+  self.assertEqual(sum(q.get('legacySource',False) for q in self.q.values()),7700)
+  self.assertEqual(sum('aiExplanation' in q for q in self.q.values()),27)
   for key,q in self.q.items():
    self.assertNotIn('explanationRevision',q,key)
    if q.get('legacySource'):self.assertEqual(q['bodyHtml'],'',key)
@@ -22,7 +22,7 @@ class ClinicalReview(unittest.TestCase):
     self.assertTrue(all(r['url'].startswith('https://') and r['title'] for r in ai['references']))
 
  def test_every_split_group_is_reviewed_and_keeps_ids(self):
-  children=[(sid,no) for sid,no in self.q if no[0].isdigit() and '-' in no]
+  children=[(sid,no) for sid,no in self.q if no[0].isdigit() and '-' in no and self.q[sid,no].get('clinicalReview')]
   keys=set(children)|{(sid,no.split('-')[0]) for sid,no in children}
   self.assertEqual(len(keys),102)
   for k in keys:

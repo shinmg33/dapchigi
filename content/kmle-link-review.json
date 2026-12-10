@@ -12286,6 +12286,17 @@
       "score": 26.9,
       "runnerUp": null
     },
+    "912-2": {
+      "target": "book-66/4309",
+      "title": "장폐색",
+      "term": "장폐색",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 22.7,
+      "runnerUp": null
+    },
     "923": {
       "target": "book-59/4075",
       "title": "비대 날문 협착증",
@@ -14325,6 +14336,17 @@
       "score": 28.1,
       "runnerUp": null
     },
+    "81-2": {
+      "target": "book-56/3991",
+      "title": "접촉피부염",
+      "term": "patch test",
+      "zones": [
+        "correct",
+        "opening"
+      ],
+      "score": 28.1,
+      "runnerUp": null
+    },
     "83": {
       "target": "book-56/3991",
       "title": "접촉피부염",
@@ -14440,6 +14462,17 @@
         "correct"
       ],
       "score": 26.77,
+      "runnerUp": null
+    },
+    "158-2": {
+      "target": "book-56/3988",
+      "title": "물집성 질환",
+      "term": "천포창",
+      "zones": [
+        "correct",
+        "opening"
+      ],
+      "score": 27.7,
       "runnerUp": null
     },
     "161": {
@@ -15743,10 +15776,9 @@
       "title": "뇌종양",
       "term": "수막종",
       "zones": [
-        "correct",
-        "opening"
+        "correct"
       ],
-      "score": 27.7,
+      "score": 26.7,
       "runnerUp": null
     },
     "207": {
@@ -15770,6 +15802,50 @@
       "score": 11.17,
       "runnerUp": null
     },
+    "221-2": {
+      "target": "book-56/3926",
+      "title": "뇌종양",
+      "term": "뇌종양",
+      "zones": [
+        "opening",
+        "stem"
+      ],
+      "score": 13.7,
+      "runnerUp": null
+    },
+    "221-3": {
+      "target": "book-56/3926",
+      "title": "뇌종양",
+      "term": "뇌종양",
+      "zones": [
+        "opening",
+        "stem"
+      ],
+      "score": 13.7,
+      "runnerUp": null
+    },
+    "221-4": {
+      "target": "book-56/3926",
+      "title": "뇌종양",
+      "term": "뇌종양",
+      "zones": [
+        "opening",
+        "stem"
+      ],
+      "score": 13.7,
+      "runnerUp": null
+    },
+    "221-5": {
+      "target": "book-56/3926",
+      "title": "뇌종양",
+      "term": "뇌종양",
+      "zones": [
+        "opening",
+        "stem"
+      ],
+      "score": 13.7,
+      "runnerUp": null
+    },
     "222": {
       "target": "book-56/3926",
       "title": "뇌종양",
@@ -15791,6 +15867,36 @@
         "stem"
       ],
       "score": 28.7,
+      "runnerUp": null
+    },
+    "239-2": {
+      "target": "book-56/3934",
+      "title": "의식장애와 두개내압항진",
+      "term": "brain herniation",
+      "zones": [
+        "stem"
+      ],
+      "score": 11.5,
+      "runnerUp": null
+    },
+    "239-3": {
+      "target": "book-56/3934",
+      "title": "의식장애와 두개내압항진",
+      "term": "brain herniation",
+      "zones": [
+        "stem"
+      ],
+      "score": 11.5,
+      "runnerUp": null
+    },
+    "239-4": {
+      "target": "book-56/3934",
+      "title": "의식장애와 두개내압항진",
+      "term": "brain herniation",
+      "zones": [
+        "stem"
+      ],
+      "score": 11.5,
       "runnerUp": null
     },
     "246": {
@@ -16543,11 +16649,9 @@
       "title": "거대적혈모구빈혈",
       "term": "거대적혈모구빈혈",
       "zones": [
-        "correct",
-        "opening",
-        "diagnosis"
+        "correct"
       ],
-      "score": 26.53,
+      "score": 24.53,
       "runnerUp": null
     },
     "pdf-0080": {

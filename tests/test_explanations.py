@@ -18,7 +18,7 @@ class Explanations(unittest.TestCase):
     def test_revised_explanations_and_source_continuations(self):
         self.assertEqual(sum('explanationRevision' in q for q in self.items.values()),0)
         # Three repaired split items now carry their verified text directly.
-        self.assertEqual(sum('recoveredExplanation' in q for q in self.items.values()),157)
+        self.assertEqual(sum('recoveredExplanation' in q for q in self.items.values()),154)
         eye=self.items['eye','pdf-0019']
         self.assertEqual(eye['aiExplanation']['label'],'AI 생성답변')
         text=' '.join(eye['aiExplanation']['paragraphs'])
@@ -60,7 +60,7 @@ class Explanations(unittest.TestCase):
             self.assertTrue(1<=q['sourceAnswerStartPage']<=len(doc['pages']),(sid,no))
         for doc in self.data['sourceDocuments'].values():
             for page in doc['pages']:self.assertTrue((ROOT/page).is_file(),page)
-        self.assertEqual(len(self.items),9178)
+        self.assertEqual(len(self.items),9229)
 
     def test_network_version_matches_offline_release(self):
         version=json.loads((ROOT/'version.json').read_text())

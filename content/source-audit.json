@@ -9,14 +9,14 @@
       "questionRevisions": 3
     },
     "em": {
-      "questions": 606,
+      "questions": 607,
       "reviewedAiExplanations": 6,
       "clinicalSourceRepairs": 26,
       "sourceRepairs": 3,
       "questionRevisions": 2
     },
     "og": {
-      "questions": 751,
+      "questions": 754,
       "reviewedAiExplanations": 0,
       "clinicalSourceRepairs": 2,
       "sourceRepairs": 3,
@@ -30,14 +30,14 @@
       "questionRevisions": 16
     },
     "su": {
-      "questions": 958,
+      "questions": 959,
       "reviewedAiExplanations": 0,
       "clinicalSourceRepairs": 2,
       "sourceRepairs": 9,
       "questionRevisions": 33
     },
     "ps": {
-      "questions": 508,
+      "questions": 510,
       "reviewedAiExplanations": 0,
       "clinicalSourceRepairs": 4,
       "sourceRepairs": 1,
@@ -58,17 +58,17 @@
       "questionRevisions": 15
     },
     "ent": {
-      "questions": 325,
+      "questions": 326,
       "reviewedAiExplanations": 0,
       "clinicalSourceRepairs": 0,
       "sourceRepairs": 1,
       "questionRevisions": 6
     },
     "derm": {
-      "questions": 372,
+      "questions": 380,
       "reviewedAiExplanations": 0,
       "clinicalSourceRepairs": 0,
-      "sourceRepairs": 10,
+      "sourceRepairs": 7,
       "questionRevisions": 42
     },
     "uro": {
@@ -79,8 +79,8 @@
       "questionRevisions": 8
     },
     "ns": {
-      "questions": 459,
-      "reviewedAiExplanations": 0,
+      "questions": 492,
+      "reviewedAiExplanations": 3,
       "clinicalSourceRepairs": 6,
       "sourceRepairs": 6,
       "questionRevisions": 18
@@ -110,7 +110,7 @@
     },
     "eye": {
       "questions": 451,
-      "reviewedAiExplanations": 4,
+      "reviewedAiExplanations": 6,
       "clinicalSourceRepairs": 0,
       "sourceRepairs": 0,
       "questionRevisions": 15,
@@ -118,7 +118,7 @@
       "multipleAnswerSlices": 84
     },
     "lm2": {
-      "questions": 119,
+      "questions": 121,
       "reviewedAiExplanations": 0,
       "clinicalSourceRepairs": 0,
       "sourceRepairs": 0,

@@ -92,7 +92,8 @@
   const scopeItems = () => scopeAll ? allItems : subject().items;
   const record = (no, sid = subject().id) => progress[sid]?.[no];
   const blindReview = () => filter === 'wrong' || filter === 'twice';
-  const visibleRecord = item => retrying.has(itemKey(item)) || (blindReview() && !attemptedHere.has(itemKey(item))) ? null : record(item.no, item.sid);
+  const staleGrading = item => Boolean(item.gradingVersion && record(item.no,item.sid) && record(item.no,item.sid).gradingVersion !== item.gradingVersion);
+  const visibleRecord = item => staleGrading(item) || retrying.has(itemKey(item)) || (blindReview() && !attemptedHere.has(itemKey(item))) ? null : record(item.no, item.sid);
   const getNote = (no, sid = subject().id) => notes[sid]?.[no] ?? "";
   const setNote = (no, val) => {
     const sid = subject().id;
@@ -222,7 +223,7 @@
   function grade(item, picked) {
     const ans = [...item.answer].sort().join(",");
     const ok = [...picked].sort().join(",") === ans;
-    setRecord(item.no, Study.afterAttempt(record(item.no,item.sid), picked, ok), item.sid);
+    setRecord(item.no, {...Study.afterAttempt(record(item.no,item.sid), picked, ok), ...(item.gradingVersion ? {gradingVersion:item.gradingVersion} : {})}, item.sid);
     attemptedHere.add(itemKey(item)); retrying.delete(itemKey(item));
     delete pending[itemKey(item)];
     rerenderCard(item);
@@ -633,7 +634,7 @@
 
     card.append(
       el("div", { class: "meta" }, [
-        el("span", { class: "no" }, `${item.imported ? Number(item.no.split("-").pop()) : item.no}번`),
+        el("span", { class: "no" }, `${item.imported ? item.no.replace(/^pdf-0*/, '') : item.no}번`),
         el("span", {}, item.source),
         isSingle() ? el("span", {}, `· ${scopeAll ? shortTitle(subjectById.get(item.sid).title) : item.section}`) : null,
         Study.wrongCount(record(item.no,item.sid)) ? el("span", { class: "wrong-count" }, `누적 오답 ${Study.wrongCount(record(item.no,item.sid))}회`) : null,
@@ -660,6 +661,7 @@
     );
 
     if (item.questionNotice) card.append(el('p', {class:'source-label question-notice'}, item.questionNotice));
+    if (staleGrading(item)) card.append(el('p', {class:'source-label grading-revised'}, '보기 또는 정답이 수정된 문항입니다. 이전 학습 기록은 보관되어 있으며, 현재 기준으로 다시 풀 수 있습니다.'));
     if (item.questionFigureRegions?.length) {
       card.append(el('div', {class:'question-figures'}, item.questionFigureRegions.map((region,i) =>
         renderSourceFigure(region, `${item.no}번 문제 그림 ${i+1}`))));
@@ -731,7 +733,7 @@
     if ((item.imported || item.legacySource) && !item.answer.length && showAnswer && !graded) {
       for (const [ok, label] of [[true, "맞혔어요"], [false, "복습할게요"]]) {
         actions.append(el("button", { type: "button", class: "ghost", onclick: () => {
-          setRecord(item.no, Study.afterAttempt(record(item.no,item.sid), pending[itemKey(item)] ?? [], ok, true), item.sid);
+          setRecord(item.no, {...Study.afterAttempt(record(item.no,item.sid), pending[itemKey(item)] ?? [], ok, true), ...(item.gradingVersion ? {gradingVersion:item.gradingVersion} : {})}, item.sid);
           attemptedHere.add(itemKey(item)); retrying.delete(itemKey(item));
           delete pending[itemKey(item)];
           rerenderCard(item);
@@ -840,6 +842,13 @@
         el('p', {}, item.answerResolution.note),
       ]));
       if (item.clinicalReview?.note) expWrap.append(el('p', {class:'source-label'}, item.clinicalReview.note));
+      if (item.sourceGroup?.length > 1) expWrap.append(el('details', {class:'related-source-explanation grouped-questions'}, [
+        el('summary', {}, `같은 원문에 묶인 문제 ${item.sourceGroup.length}개`),
+        el('p', {class:'source-label'}, '현재 문항의 보기와 정답에 맞춰 해설을 구분했습니다. 다른 문항은 각각 풀어볼 수 있습니다.'),
+        el('ul', {}, item.sourceGroup.map(part => el('li', {}, part.no === item.no
+          ? el('span', {'aria-current':'page'}, `${part.source} · 현재 문항`)
+          : el('a', {href:'?' + new URLSearchParams({subject:item.sid,question:part.no})}, part.source)))),
+      ]));
       expWrap.append(el('p', {class:'source-label'}, item.recoveredExplanation ? 'PDF에서 복구한 원문 해설' : '원문 해설'));
       if (sourceText) expWrap.append(el('div', {class:'source-explanation', 'data-hl-zone':zone}, sourceText));
       else if (item.imported && item.bodyHtml) expWrap.append(el('div', {'data-hl-zone':'explain', html:item.bodyHtml}));

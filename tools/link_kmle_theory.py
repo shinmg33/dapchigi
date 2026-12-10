@@ -247,7 +247,7 @@ def main():
     counter=collections.Counter({sid:len(v) for sid,v in links.items()})
     (ROOT/'kmle-links.js').write_text('globalThis.DAPCHIGI_KMLE_LINKS = '+json.dumps(links,ensure_ascii=False)+';\n',encoding='utf8')
     (ROOT/'content/kmle-link-review.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
-    print('Linked',sum(counter.values()),'of 9178 questions:',dict(counter))
+    print('Linked',sum(counter.values()),'of',sum(len(s['items']) for s in data['subjects']),'questions:',dict(counter))
 
 
 if __name__=='__main__':main()

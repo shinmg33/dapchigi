@@ -46,6 +46,6 @@ class FigureRevisionsTests(unittest.TestCase):
   self.assertEqual(qs['ob:142']['sourcePages'][0]['page'],70)
   self.assertIn('완관절 신전근 | 4 | 3',qs['rm:94']['stem'])
   self.assertIn('완관절 신전근 | 4 | 2',qs['rm:98']['stem'])
-  self.assertEqual(len(qs),9178)
+  self.assertEqual(len(qs),9229)
 
 if __name__=='__main__':unittest.main()

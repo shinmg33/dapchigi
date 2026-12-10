@@ -14,7 +14,7 @@ class LearnerReviewTests(unittest.TestCase):
  def test_current_bank_grading_and_real_multiple_answers(self):
   expected={('og','4'):[5],('og','117'):[3],('ob','299'):[3],('ent','243'):[1],('ns','50'):[3],('su','668'):[2,3,9,11],('cs','65'):[1,2,3,4],('su','6'):[3,4],('og','614'):[2,4]}
   for key,value in expected.items():self.assertEqual(self.items[key]['answer'],value,key)
-  self.assertEqual(len(self.items),9178)
+  self.assertEqual(len(self.items),9229)
   for key,q in self.items.items():
    self.assertEqual(len(q['answer']),len(set(q['answer'])),key)
    self.assertTrue(all(1<=a<=len(q['choices']) for a in q['answer']),key)

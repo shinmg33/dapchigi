@@ -20,6 +20,7 @@ from tools.learner_revisions import apply_learner_revisions, apply_learner_sourc
 from tools.figure_revisions import apply_figure_revisions
 from tools.clinical_review import apply_clinical_review, apply_explanation_policy
 from tools.choice_media import apply_choice_media
+from tools.grouped_review import apply_grouped_review
 
 ROOT = Path(__file__).parent
 CONTENT = ROOT / "content"
@@ -174,6 +175,7 @@ def main() -> None:
     clinical_reviews = json.loads((CONTENT / 'clinical-review.json').read_text(encoding='utf-8'))
     ai_reviews = json.loads((CONTENT / 'ai-explanations.json').read_text(encoding='utf-8'))
     choice_media = json.loads((CONTENT / 'choice-media.json').read_text(encoding='utf-8'))
+    grouped_reviews = json.loads((CONTENT / 'grouped-review.json').read_text(encoding='utf-8'))
     for subj in SUBJECTS:
         batches = sorted((CONTENT / subj["id"]).glob("b*.md"))
         items = []
@@ -219,6 +221,7 @@ def main() -> None:
         apply_clinical_review(items, clinical_reviews.get(subj['id'], {}), catalog)
         apply_explanation_policy(items, ai_reviews.get(subj['id'], {}), revisions.get(subj['id'], {}))
         apply_choice_media(items, choice_media.get(subj['id'], {}), catalog)
+        apply_grouped_review(items, grouped_reviews.get(subj['id'], {}), catalog)
         for item in items:
             file = source_file(item, subj['id'])
             if file in catalog:

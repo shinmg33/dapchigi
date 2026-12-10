@@ -52,7 +52,7 @@ class ImportTests(unittest.TestCase):
                     self.assertEqual(item["manualReview"], not bool(item["answer"]))
                     for answer in item["answer"]:
                         self.assertTrue(1 <= answer <= len(item["choices"]))
-        self.assertEqual(len(imports), 1527)
+        self.assertEqual(len(imports), 1529)
 
     def test_source_hashes_and_no_unresolved_boundaries(self):
         report = json.loads((ROOT / "content/import-report.json").read_text(encoding="utf-8"))

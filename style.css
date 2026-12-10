@@ -321,6 +321,10 @@ main { max-width: 900px; margin: 16px auto 80px; padding: 0 16px; }
 .choice-missing { display: block; font-size: .8125rem; color: var(--muted); }
 .ai-generated-explanation, .related-source-explanation { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 8px; }
 .ai-generated-explanation > summary, .related-source-explanation > summary { cursor: pointer; min-height: 44px; padding: 11px 0; color: var(--accent); font-weight: 600; }
+.grouped-questions ul { display: grid; gap: 8px; list-style: none; margin: 12px 0; padding: 0; }
+.grouped-questions a, .grouped-questions [aria-current] { display: block; padding: 12px; border: 1px solid var(--line); border-radius: 10px; overflow-wrap: anywhere; }
+.grouped-questions a { color: var(--accent); text-underline-offset: 3px; }
+.grouped-questions [aria-current] { color: var(--muted); }
 .ai-generated-explanation p, .ai-evidence { overflow-wrap: anywhere; }
 .ai-evidence { padding-left: 20px; font-size: .8125rem; }
 .ai-evidence li { margin-block: 8px; }
