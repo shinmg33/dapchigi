@@ -85,6 +85,8 @@
   // a question under "안 푼 문제" doesn't yank it away mid-view.
   let queue = [];
   let pos = 0;
+  // Explicit links may open one question outside the saved study filters.
+  let linkedQuestion = null;
   let openChatForItem = null;
   let toggleChatPane = () => {};
 
@@ -143,7 +145,9 @@
   }
   function applyRemotePreferences(map, reset=false) {
     const clean=Preferences.clean(map), values=clean.app;
+    const keepLinkedFocus = !reset && linkedQuestion && queue[pos] === linkedQuestion;
     if(reset){
+      linkedQuestion = null;
       Object.assign(prefs,{subject:subjects[0].id,reveal:false,sort:'default',view:matchMedia('(max-width: 640px)').matches?'single':'list',hlColor:'yellow',floatingAnswers:true,pos:{}});
       section='';year='';yearMode='since';gradeFilter='';query='';filter='all';scopeAll=false;
     }
@@ -155,6 +159,9 @@
     if('query'in values)query=values.query;if('filter'in values)filter=values.filter;
     if('scopeAll'in values)scopeAll=values.scopeAll;
     for(const [sid,no]of Object.entries(clean.position))if(subjectById.get(sid)?.items.some(it=>it.no===no))prefs.pos[sid]=no;
+    if(keepLinkedFocus){
+      prefs.subject=linkedQuestion.sid;prefs.pos[linkedQuestion.sid]=linkedQuestion.no;prefs.view='single';
+    }
     if(before===JSON.stringify([studySettings(),prefs.pos])&&!reset)return false;
     queue=[];pos=0;pending={};peeked.clear();attemptedHere.clear();retrying.clear();openSourcePanels.clear();
     $('#subject').value=subject().id;$('#sort').value=prefs.sort;$('#yearMode').value=yearMode;$('#search').value=query;
@@ -660,6 +667,12 @@
       el("div", { class: "stem-zone", "data-hl-zone": item.learnerPreviousQuestion ? "learner-stem" : item.questionRevision ? "revised-stem" : "stem" }, renderStem(item.stem)),
     );
 
+    if (linkedQuestion === item && !matches(item)) card.append(el('div', {class:'linked-question-notice'}, [
+      el('p', {}, '학습 조건 밖의 연결 문항입니다. 연도·학년 등 기존 학습 조건은 유지됩니다.'),
+      el('button', {type:'button',class:'ghost',onclick:()=>{
+        linkedQuestion=null;queue=[];render();commitPreferences([]);window.scrollTo({top:0});
+      }}, '학습 목록으로 돌아가기'),
+    ]));
     if (item.questionNotice) card.append(el('p', {class:'source-label question-notice'}, item.questionNotice));
     if (staleGrading(item)) card.append(el('p', {class:'source-label grading-revised'}, '보기 또는 정답이 수정된 문항입니다. 이전 학습 기록은 보관되어 있으며, 현재 기준으로 다시 풀 수 있습니다.'));
     if (item.questionFigureRegions?.length) {
@@ -846,8 +859,8 @@
         el('summary', {}, `같은 원문에 묶인 문제 ${item.sourceGroup.length}개`),
         el('p', {class:'source-label'}, '현재 문항의 보기와 정답에 맞춰 해설을 구분했습니다. 다른 문항은 각각 풀어볼 수 있습니다.'),
         el('ul', {}, item.sourceGroup.map(part => el('li', {}, part.no === item.no
-          ? el('span', {'aria-current':'page'}, `${part.source} · 현재 문항`)
-          : el('a', {href:'?' + new URLSearchParams({subject:item.sid,question:part.no})}, part.source)))),
+          ? el('span', {'aria-current':'page'}, `${part.no.replace(/^pdf-0*/, '')}번 · ${part.source} · 현재 문항`)
+          : el('a', {href:'?' + new URLSearchParams({subject:item.sid,question:part.no})}, `${part.no.replace(/^pdf-0*/, '')}번 · ${part.source}`)))),
       ]));
       expWrap.append(el('p', {class:'source-label'}, item.recoveredExplanation ? 'PDF에서 복구한 원문 해설' : '원문 해설'));
       if (sourceText) expWrap.append(el('div', {class:'source-explanation', 'data-hl-zone':zone}, sourceText));
@@ -985,6 +998,9 @@
   function rebuildQueue() {
     const keepKey = queue[pos] ? itemKey(queue[pos]) : `${prefs.subject}:${prefs.pos[prefs.subject]}`;
     queue = sortItems(scopeItems().filter(matches));
+    if(linkedQuestion && (scopeAll || linkedQuestion.sid===prefs.subject) && !queue.includes(linkedQuestion)){
+      queue.unshift(linkedQuestion);
+    }
     const idx = queue.findIndex((it) => itemKey(it) === keepKey);
     pos = idx >= 0 ? idx : 0;
   }
@@ -1047,7 +1063,7 @@
     const next = Math.min(Math.max(pos + delta, 0), queue.length - 1);
     if (next === pos || next < 0) return;
     pos = next;
-    renderSingle();
+    if(linkedQuestion){linkedQuestion=null;render();}else renderSingle();
     renderStats();
     commitPreferences([]); syncStudyURL();
     window.scrollTo({ top: 0 });
@@ -1090,6 +1106,7 @@
   function selectSubject(id) {
     if (!subjects.some((s) => s.id === id)) return;
     if (!scopeAll && prefs.subject === id && $("#subject").value === id) return;
+    linkedQuestion=null;
     if (scopeAll) filter = 'all';
     scopeAll = false;
     prefs.subject = id;
@@ -1163,6 +1180,7 @@
 
   function openCollection(kind, sid = '') {
     if (sid && !subjectById.has(sid)) return;
+    linkedQuestion=null;
     scopeAll = !sid; filter = kind; section = ''; year = ''; gradeFilter = ''; query = '';
     if (sid) prefs.subject = sid;
     queue = []; pos = 0; pending = {}; peeked.clear(); attemptedHere.clear(); retrying.clear();
@@ -1217,6 +1235,7 @@
   function resetAll() {
     const sid = subject().id;
     if (!confirm(`"${subject().title}"\n\n풀이 기록, 필터, 검색을 모두 지우고 첫 문제로 돌아갈까요?`)) return;
+    linkedQuestion=null;
     delete progress[subject().id];
     saveProgress();
     pending = {};
@@ -1351,7 +1370,12 @@
       else if(name==='query')query=value;else prefs[name]=value;
     }
     const urlQuestion=urlParams.get('question');
-    if(urlQuestion&&subject().items.some(q=>q.no===urlQuestion)){prefs.view='single';prefs.pos[prefs.subject]=urlQuestion;}
+    const targetQuestion=subjectById.get(prefs.subject)?.items.find(q=>q.no===urlQuestion);
+    const explicitQuestionLink=Boolean(targetQuestion && !urlParams.has('view'));
+    if(targetQuestion){
+      prefs.view='single';prefs.pos[targetQuestion.sid]=targetQuestion.no;
+      if(!matches(targetQuestion))linkedQuestion=targetQuestion;
+    }
     $('#search').value=query;
     const sel = $("#subject");
     for (const s of subjects) sel.append(el("option", { value: s.id }, `${s.title} (${s.items.length})`));
@@ -1406,17 +1430,20 @@
     fillYears();
     fillGrades();
     $("#section").addEventListener("change", (e) => {
+      linkedQuestion=null;
       section = e.target.value;
       render();
       window.scrollTo({ top: 0 });
     });
     $("#year").addEventListener("change", (e) => {
+      linkedQuestion=null;
       year = e.target.value;
       render();
       window.scrollTo({ top: 0 });
     });
     $("#yearMode").value = yearMode;
     $("#yearMode").addEventListener("change", (e) => {
+      linkedQuestion=null;
       yearMode = e.target.value === "exact" ? "exact" : "since";
       prefs.yearMode = yearMode;
       savePrefs();
@@ -1425,6 +1452,7 @@
       window.scrollTo({ top: 0 });
     });
     $("#grade")?.addEventListener("change", (e) => {
+      linkedQuestion=null;
       gradeFilter = e.target.value;
       render();
       window.scrollTo({ top: 0 });
@@ -1432,6 +1460,7 @@
     const sortSel = $("#sort");
     sortSel.value = prefs.sort || "default";
     sortSel.addEventListener("change", () => {
+      linkedQuestion=null;
       prefs.sort = sortSel.value;
       savePrefs();
       render();
@@ -1441,6 +1470,7 @@
     $("#view").addEventListener("click", (e) => {
       const btn = e.target.closest("button[data-view]");
       if (!btn || btn.dataset.view === prefs.view) return;
+      linkedQuestion=null;
       prefs.view = btn.dataset.view;
       savePrefs();
       render();
@@ -1460,6 +1490,7 @@
       const sid = subject().id;
       const wasAll = scopeAll;
       scopeAll = false; prefs.subject = sid;
+      linkedQuestion=null;
       filter = btn.dataset.filter;
       pending = {}; peeked.clear(); attemptedHere.clear(); retrying.clear(); openSourcePanels.clear();
       if (wasAll) { queue = []; section = ''; fillSections(); fillYears(); fillGrades(); }
@@ -1470,13 +1501,13 @@
     $('#reviewSubject').addEventListener('change', e => openCollection(filter,e.target.value));
     $('#leaveCollection').addEventListener('click', () => { const sid = subject().id; filter = 'all'; selectSubject(sid); });
 
-    $("#search").addEventListener("input", (e) => { query = e.target.value.trim().toLowerCase(); render(); });
+    $("#search").addEventListener("input", (e) => { linkedQuestion=null;query = e.target.value.trim().toLowerCase(); render(); });
 
     $("#prev").addEventListener("click", () => go(-1));
     $("#next").addEventListener("click", () => go(1));
     $("#jump").addEventListener("change", (e) => {
       const n = Number(e.target.value);
-      if (n >= 1 && n <= queue.length) { pos = n - 1; renderSingle(); renderStats(); }
+      if (n >= 1 && n <= queue.length) { pos = n - 1; if(linkedQuestion && queue[pos]!==linkedQuestion){linkedQuestion=null;render();}else renderSingle(); renderStats(); }
       else e.target.value = pos + 1;
     });
 
@@ -1528,6 +1559,8 @@
     $('#search').maxLength=500;
     $('#search').addEventListener('input',()=>commitPreferences(['query']));
     render();
+    // Record the explicit navigation so an older cloud position cannot replace it.
+    if(explicitQuestionLink || linkedQuestion)commitPreferences(['view']);
   }
 
   function bindSubjectCanvas() {

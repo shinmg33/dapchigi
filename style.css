@@ -976,3 +976,6 @@ dialog, .canvas-body, .chat-messages { overscroll-behavior: contain; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; animation-duration: 0s !important; animation-iteration-count: 1 !important; }
 }
 @media (pointer: fine) { html { overscroll-behavior: none; } }
+
+.linked-question-notice { margin: 12px 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--muted); font-size: .875rem; }
+.linked-question-notice p { margin: 0 0 8px; }

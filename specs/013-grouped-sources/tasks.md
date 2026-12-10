@@ -8,3 +8,12 @@
 - [x] Python 43개·Node 19개 검사 및 전체 원문 출처 검사
 - [x] 수정 문항 176개 브라우저 검증
 - [x] Pages 배포·ZIP 무결성·다운로드 폴더 및 공개 앱 확인
+
+1.9.1 후속 수정
+
+- [x] 2023년 이후 필터에서 195번 링크가 5번으로 바뀌는 오류 재현
+- [x] 필터를 유지하는 연결 문항 임시 표시·목록 복귀·문항 번호 표시
+- [x] Python 43개·Node 19개·학습 UI·해설 대조·업데이트 검사
+- [x] 55묶음의 138개 링크 및 탐색·동기화 수신 회귀 검사
+- [x] 1.9.1 ZIP 생성·무결성·PDF 제외 검사 및 배포/Downloads 검증 도구 준비
+- 배포 증빙: [GitHub Actions](https://github.com/shinmg33/dapchigi/actions) · [1.9.1 릴리스](https://github.com/shinmg33/dapchigi/releases/tag/v1.9.1)
