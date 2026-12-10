@@ -1,0 +1,114 @@
+{
+  "an": {
+    "pdf-0333": {
+      "sourceHash": "de83f29bbe1fff371f08b7abe4f32cfc20cfc3a521a10f71751240c41653cc65",
+      "file": "an.pdf",
+      "pdfHash": "d7461ca265b964a4a03510e215b1bbd0157969bc91bb0432343f68f777315a42",
+      "reviewedOn": "2026-12-10",
+      "gradingVersion": "editorial-2026-12-10-pdf-0333",
+      "changes": {
+        "answer": [
+          5
+        ],
+        "originalAnswerText": "해설:\n후방감압술을 위해서는 prone position(복와위)을 기본으로 하는 자세들을 취할 것으로 생각됩니다. 교과서에서 복와위 자세는 두개골의\n후두와수술 시, 후방 척추수술, 둔부, 대장부근, 하지수술때 주로 쓰인다고 언급하고 있습니다. 경추 수술의 경우 머리높임자세를 취할 수도\n있지만, 발문에 경추임을 제시하는 문구가 없고 복와위가 훨씬 일반적이니 복와위로 가정하고 문제를 풀었습니다.\n1) 수술 중 가장 흔한 자세는 앙와위(supine)자세입니다\n2) Trandelenberg자세에 대한 설명입니다\n3) 전형적 복와위에서는 위 그림처럼 pad나 frame을 대어주어 복부내장이 눌리지 않도록 하므로 불가피하게 복부장기가 압박을 받는다는 말도\n맞지 않고, 혈역학적인 부분도 ‘앙와위 때와 같이 양다리가 몸통과 같은 선상에 있다면 혈역학적 여력이 유지된다’고 교과서에 언급되어\n있습니다.\n4) 복원 피셜 답인데, 복와위에서 심박출량이 감소하기는 하지만, ‘머리가 높게 위치한다’는 부분도 애매하고, 동맥압, 우심방압, 폐동맥쐐기압은\n복와위에서 변화가 없습니다. 만약 머리높임자세라면 맞는 선지입니다.\n5) 복와위에서는 FRC와 산소분압이 증가하며, 환자가 적절하게 위치되어 있고 복압이 크지 않다면 폐기능은 앙와위나 측위보다 좋습니다."
+      },
+      "reason": "원문 141쪽의 ④ 취소선과 ⑤ 정정 표시를 누락했던 채점 오류.",
+      "note": "정답을 ⑤로 정정했습니다. 원문 답란의 ④는 취소되어 있고, 이후 작성자가 ⑤로 바로잡았습니다. 원문 해설도 복와위에서 흉부·복부 압박을 피하면 기능적 잔기량(FRC)과 산소화가 개선된다는 ⑤의 설명을 뒷받침합니다.",
+      "references": [
+        {
+          "title": "Effects of anaesthesia techniques and drugs on pulmonary function",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4613402/"
+        }
+      ]
+    },
+    "pdf-0340": {
+      "sourceHash": "9fbb1ed1f3643db35955ca1189ba7c58c2f73e441fc251143c00f18fc1c179c0",
+      "file": "an.pdf",
+      "pdfHash": "d7461ca265b964a4a03510e215b1bbd0157969bc91bb0432343f68f777315a42",
+      "reviewedOn": "2026-12-10",
+      "gradingVersion": "editorial-2026-12-10-pdf-0340",
+      "changes": {
+        "answer": [
+          5
+        ],
+        "choices": [
+          "Dobutamine",
+          "Dopamine",
+          "Phenylephrine",
+          "Epinephrine",
+          "Norepinephrine"
+        ]
+      },
+      "reason": "원문은 빈맥만을 이유로 phenylephrine을 선택했으나, 수액 후 지속되는 패혈성 쇼크의 일차 혈관수축제 권고와 맞지 않습니다.",
+      "note": "정답은 ⑤ Norepinephrine입니다. 발열·따뜻한 말단·고젖산혈증과 충분한 초기 수액 후에도 지속되는 저혈압은 패혈성 쇼크를 시사합니다. 이때 우선 투여하는 혈관수축제는 norepinephrine이며, 빈맥만으로 phenylephrine을 우선하지 않습니다.",
+      "references": [
+        {
+          "title": "Surviving Sepsis Campaign 2026 · 혈관수축제 권고",
+          "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+        }
+      ],
+      "sourceExplanationDisputed": true,
+      "aiExplanation": {
+        "reasonCode": "incorrect",
+        "reason": "원문이 빈맥을 이유로 ③을 선택하여 패혈성 쇼크의 일차 약제와 어긋나므로 보충했습니다.",
+        "reviewedOn": "2026-12-10",
+        "references": [
+          {
+            "title": "Surviving Sepsis Campaign 2026 · 혈관수축제 권고",
+            "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026"
+          }
+        ],
+        "paragraphs": [
+          "정답은 ⑤ norepinephrine입니다. 이 환자는 감염을 시사하는 발열, 분포성 쇼크를 시사하는 따뜻한 말단, 저관류를 시사하는 젖산 상승이 있으며 30 mL/kg 수액 후에도 평균동맥압이 55 mmHg 미만입니다. 패혈성 쇼크를 우선 생각하고 norepinephrine으로 혈압을 지지합니다.",
+          "Norepinephrine은 패혈성 쇼크의 일차 혈관수축제입니다. 심박수 122회/분이라는 사실만으로 이를 피하고 phenylephrine을 첫 약제로 고르지는 않습니다. Phenylephrine은 일상적인 일차 선택이 아닙니다.",
+          "Dobutamine은 충분한 혈량과 혈압을 확보해도 심장 기능 저하에 따른 저관류가 지속될 때 고려하는 강심제입니다. 이 지문은 우선 지속성 저혈압에 대한 혈관수축제를 묻습니다. Dopamine과 epinephrine도 이 상황의 우선 선택은 아닙니다."
+        ]
+      }
+    },
+    "pdf-0342": {
+      "sourceHash": "979e9f58075c4446d775e0edd483b56f4a6be318e61c62ece1959b53d5eab74c",
+      "file": "an.pdf",
+      "pdfHash": "d7461ca265b964a4a03510e215b1bbd0157969bc91bb0432343f68f777315a42",
+      "reviewedOn": "2026-12-10",
+      "gradingVersion": "editorial-2026-12-10-pdf-0342",
+      "changes": {
+        "answer": [
+          2
+        ]
+      },
+      "reason": "원문 146쪽의 답안 문장이 같은 쪽 교과서 표 20-24와 반대로 적혀 있습니다.",
+      "note": "정답은 ② 유기인산화합물 중독입니다. 같은 원문에 첨부된 교과서 표 20-24는 유기인산 중독을 수용체 하향 조절에, 장기간 부동고정을 상향 조절에 분류합니다. 따라서 ④라고 적힌 원문 답안 문장을 정정했습니다.",
+      "references": [
+        {
+          "title": "OpenAnesthesia · Neuromuscular Blockade: Basics",
+          "url": "https://www.openanesthesia.org/keywords/neuromuscular-blockade-basics/"
+        },
+        {
+          "title": "Intermediate syndrome following organophosphate insecticide poisoning",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18063499/"
+        }
+      ],
+      "sourceExplanationDisputed": true,
+      "aiExplanation": {
+        "reasonCode": "incorrect",
+        "reason": "원문 답안 문장과 첨부된 교과서 표가 서로 모순되어, 표의 수용체 조절 분류를 기준으로 정리했습니다.",
+        "reviewedOn": "2026-12-10",
+        "references": [
+          {
+            "title": "OpenAnesthesia · Neuromuscular Blockade: Basics",
+            "url": "https://www.openanesthesia.org/keywords/neuromuscular-blockade-basics/"
+          },
+          {
+            "title": "Intermediate syndrome following organophosphate insecticide poisoning",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18063499/"
+          }
+        ],
+        "paragraphs": [
+          "이 문제는 아세틸콜린 수용체가 감소하는 상황을 묻고 있으며, 원문에 실린 표 20-24의 분류에 따르면 정답은 ② 유기인산화합물 중독입니다. 지속적인 아세틸콜린에스테라아제 억제에 따른 수용체 탈감작·하향 조절을 연결해서 묻는 문항입니다.",
+          "장기간 부동고정, 화상, 탈신경 등은 접합부 외 수용체 증가와 관련이 있습니다. 비탈분극성 근이완제에 대한 저항성이 생길 수 있으므로 ④ 부동고정을 수용체 감소의 대표 상황으로 설명한 기존 문장은 잘못됐습니다.",
+          "다만 유기인산 중독 환자의 실제 근이완제 반응은 중독 단계, 접합부의 아세틸콜린 농도와 효소 활성 등에 따라 달라집니다. 이 문항의 수용체 조절 분류를 모든 급성 중독 환자의 투여량 감소로 일반화하지는 않습니다."
+        ]
+      }
+    }
+  }
+}

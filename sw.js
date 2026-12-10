@@ -8,6 +8,7 @@ const base = new URL('./', self.location.href);
 const files = ['index.html', 'style.css', 'data.js', 'filters.js', 'study-core.js', 'app.js', 'pwa.js',
   'offline-data.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
   'vendor/firebase.js', 'cloud-config.js', 'sync-core.js', 'cloud-sync.js', 'floating-answers.js',
+  'content-core.js', 'content-client.js', 'report-ui.js', 'content.css', 'admin.html', 'admin.js',
   'theory.html', 'theory.css', 'theory.js', 'theory-index.js', 'kmle-links.js', 'ui.js', 'preferences.js', 'image-sizes.js', 'assets/fonts/PretendardVariable.woff2', 'assets/fonts/OFL.txt', 'icons/library.svg'];
 const theoryBase = new URL(self.DAPCHIGI_THEORY_INDEX.base, base);
 const shellURLs = new Set(files.map(path => new URL(path, base).href));
@@ -64,8 +65,8 @@ self.addEventListener('fetch', event => {
   if (!url.pathname.startsWith(base.pathname)) return;
   const path = decodeURIComponent(url.pathname.slice(base.pathname.length));
   if (path.toLowerCase().endsWith('.pdf')) return;
-  if (event.request.mode === 'navigate' && (path === '' || path === 'index.html' || path === 'theory.html')) {
-    const page = path === 'theory.html' ? path : 'index.html';
+  if (event.request.mode === 'navigate' && (path === '' || path === 'index.html' || path === 'theory.html' || path === 'admin.html')) {
+    const page = path === 'theory.html' || path === 'admin.html' ? path : 'index.html';
     event.respondWith(caches.open(SHELL).then(cache => cache.match(new URL(page, base))).then(cached => cached || fetch(event.request)));
     return;
   }

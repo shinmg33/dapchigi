@@ -22,6 +22,7 @@ from tools.clinical_review import apply_clinical_review, apply_explanation_polic
 from tools.choice_media import apply_choice_media
 from tools.grouped_review import apply_grouped_review
 from tools.source_tables import apply_source_tables
+from tools.editorial_review import apply_editorial_review
 
 ROOT = Path(__file__).parent
 CONTENT = ROOT / "content"
@@ -178,6 +179,7 @@ def main() -> None:
     choice_media = json.loads((CONTENT / 'choice-media.json').read_text(encoding='utf-8'))
     grouped_reviews = json.loads((CONTENT / 'grouped-review.json').read_text(encoding='utf-8'))
     table_layouts = json.loads((CONTENT / 'source-tables.json').read_text(encoding='utf-8'))
+    editorial_reviews = json.loads((CONTENT / 'editorial-review.json').read_text(encoding='utf-8'))
     for subj in SUBJECTS:
         batches = sorted((CONTENT / subj["id"]).glob("b*.md"))
         items = []
@@ -242,6 +244,7 @@ def main() -> None:
                     'assets/img/cs/p0104_2.webp', 'assets/img/cs/p0001_2.webp',
                     'assets/img/cs/p0042_2.webp'}]
         apply_source_tables(items, table_layouts.get(subj['id'], {}), catalog)
+        apply_editorial_review(items, editorial_reviews.get(subj['id'], {}), catalog)
         subjects.append({**subj, "hasPdf": has_pdf, "items": items})
         print(f"{subj['id']}: {len(batches)}개 묶음, {len(items)}문제")
 

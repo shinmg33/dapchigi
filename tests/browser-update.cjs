@@ -104,6 +104,9 @@ const server=http.createServer((req,res)=>{
   const floatingOffline=await page.evaluate(async()=>{
    const response=await fetch('floating-answers.js');return response.ok&&(await response.text()).includes('SCHFloatingAnswers');
   });assert.equal(floatingOffline,true,'floating controls are available in the offline app shell');
+  for(const file of ['admin.html','admin.js','content-core.js','content-client.js','report-ui.js','content.css']){
+    assert(await page.evaluate(async file=>(await fetch(file)).ok,file),`${file} is available in the offline app shell`);
+  }
   await context.setOffline(false);
   await menu(true);await context.setOffline(true);await page.locator('#applyUpdate').click();
   assert.match(await page.locator('#updateStatus').textContent(),/인터넷 연결/);

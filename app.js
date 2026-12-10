@@ -94,7 +94,7 @@
   const scopeItems = () => scopeAll ? allItems : subject().items;
   const record = (no, sid = subject().id) => progress[sid]?.[no];
   const blindReview = () => filter === 'wrong' || filter === 'twice';
-  const staleGrading = item => Boolean(item.gradingVersion && record(item.no,item.sid) && record(item.no,item.sid).gradingVersion !== item.gradingVersion);
+  const staleGrading = item => Boolean(record(item.no,item.sid) && (record(item.no,item.sid).gradingVersion || '') !== (item.gradingVersion || ''));
   const visibleRecord = item => staleGrading(item) || retrying.has(itemKey(item)) || (blindReview() && !attemptedHere.has(itemKey(item))) ? null : record(item.no, item.sid);
   const getNote = (no, sid = subject().id) => notes[sid]?.[no] ?? "";
   const setNote = (no, val) => {
@@ -230,7 +230,7 @@
   function grade(item, picked) {
     const ans = [...item.answer].sort().join(",");
     const ok = [...picked].sort().join(",") === ans;
-    setRecord(item.no, {...Study.afterAttempt(record(item.no,item.sid), picked, ok), ...(item.gradingVersion ? {gradingVersion:item.gradingVersion} : {})}, item.sid);
+    setRecord(item.no, {...Study.afterAttempt(record(item.no,item.sid), picked, ok), gradingVersion:item.gradingVersion || ''}, item.sid);
     attemptedHere.add(itemKey(item)); retrying.delete(itemKey(item));
     delete pending[itemKey(item)];
     rerenderCard(item);
@@ -775,7 +775,7 @@
       if (!graded && selection.includes(n)) classes.push("selected");
 
       const media=item.choiceMedia?.[n], missing=item.choiceMediaMissing?.includes(n);
-      const body=el('span',{class:'choice-content'},el("span", { "data-hl-zone": `${item.learnerPreviousQuestion ? 'learner-' : item.questionRevision ? 'revised-' : ''}ch-${i}` }, text));
+      const body=el('span',{class:'choice-content'},el("span", { "data-hl-zone": `${item.editorialPreviousChoices && item.editorialPreviousChoices[i] !== text ? 'editorial-' : item.learnerPreviousQuestion ? 'learner-' : item.questionRevision ? 'revised-' : ''}ch-${i}` }, text));
       if(media)body.append(renderChoiceMedia(media,`${n}번 선택지 그림`));
       if(missing)body.append(el('span',{class:'choice-missing'},'원문 사진 미복원'));
       const btn = el("button", { class: classes.join(" "), type: "button", onclick: () => { if (!tool) pick(item, n); } }, [
@@ -818,7 +818,7 @@
     if ((item.imported || item.legacySource) && !item.answer.length && showAnswer && !graded) {
       for (const [ok, label] of [[true, "맞혔어요"], [false, "복습할게요"]]) {
         actions.append(el("button", { type: "button", class: "ghost", onclick: () => {
-          setRecord(item.no, {...Study.afterAttempt(record(item.no,item.sid), pending[itemKey(item)] ?? [], ok, true), ...(item.gradingVersion ? {gradingVersion:item.gradingVersion} : {})}, item.sid);
+          setRecord(item.no, {...Study.afterAttempt(record(item.no,item.sid), pending[itemKey(item)] ?? [], ok, true), gradingVersion:item.gradingVersion || ''}, item.sid);
           attemptedHere.add(itemKey(item)); retrying.delete(itemKey(item));
           delete pending[itemKey(item)];
           rerenderCard(item);
@@ -845,6 +845,8 @@
         if (filter === 'saved' && !isSaved(item)) render();
       } }, bookmarks[item.sid]?.[item.no] ? "보관 중" : "별도 보관");
     actions.append(bookmarkBtn);
+    const reportBtn = el('button', {type:'button', class:'ghost report-question', onclick:()=>window.SCHReport?.open(item,reportBtn)}, '문제 오류 제보');
+    actions.append(reportBtn);
     actions.append(el("span", { class: "saved-reason" }, getNote(item.no).trim() || getAiNote(item.no).trim() ? "메모로 자동 보관" : ""));
     actions.append(el("button", {
       type: "button",
@@ -890,6 +892,10 @@
     }
 
     if (showAnswer) {
+      if (item.editorialPreviousChoices) card.append(el('details',{class:'previous-question'},[
+        el('summary',{},'오탈자 수정 전 보기·기존 형광펜'),
+        ...item.editorialPreviousChoices.flatMap((text,i)=>text === item.choices[i] ? [] : [el('p',{},[`${i+1}. `,el('span',{'data-hl-zone':`ch-${i}`},text)])]),
+      ]));
       if (item.learnerPreviousQuestion) {
         const old = item.learnerPreviousQuestion;
         const prefix = old.revised ? 'revised-' : '';
@@ -922,11 +928,21 @@
         el('p', {class:'answer-line'}, item.answer.length
           ? `정답: ${item.answer.map(n=>CIRCLED[n-1] || n).join(', ')}` : '원문 해설에서 답을 확인하세요.'),
       ]);
-      if (item.answerResolution) expWrap.append(el('div', {class:'answer-resolution'}, [
+      if (item.adminCorrection) {
+        const d = item.adminCorrection;
+        expWrap.append(el('section', {class:'admin-correction'}, [
+          el('strong', {}, `관리자 정정 해설 · ${d.revision}판`),
+          el('p', {class:'source-label'}, d.reason),
+          el('div', {class:'source-explanation', 'data-hl-zone':`admin-explain-${d.revision}`}, renderReadableText(d.explanation)),
+          el('ul', {}, d.references.map(url=>el('li',{},el('a',{href:url,target:'_blank',rel:'noopener noreferrer'},url)))),
+        ]));
+      }
+      if (!item.adminCorrection && item.answerResolution) expWrap.append(el('div', {class:'answer-resolution'}, [
         el('strong', {}, item.answer.length ? '채점 기준 검토' : '원문 확인이 필요한 문항'),
         el('p', {}, item.answerResolution.note),
       ]));
-      if (item.clinicalReview?.note) expWrap.append(el('p', {class:'source-label'}, item.clinicalReview.note));
+      if (!item.adminCorrection && item.clinicalReview?.note) expWrap.append(el('p', {class:'source-label'}, item.clinicalReview.note));
+      if (!item.adminCorrection && item.editorialReview) expWrap.append(el('ul', {class:'ai-evidence'}, item.editorialReview.references.map(ref=>el('li',{},el('a',{href:ref.url,target:'_blank',rel:'noopener noreferrer'},ref.title)))));
       if (item.sourceGroup?.length > 1) expWrap.append(el('details', {class:'related-source-explanation grouped-questions'}, [
         el('summary', {}, `같은 원문에 묶인 문제 ${item.sourceGroup.length}개`),
         el('p', {class:'source-label'}, '현재 문항의 보기와 정답에 맞춰 해설을 구분했습니다. 다른 문항은 각각 풀어볼 수 있습니다.'),
@@ -934,8 +950,10 @@
           ? el('span', {'aria-current':'page'}, `${part.no.replace(/^pdf-0*/, '')}번 · ${part.source} · 현재 문항`)
           : el('a', {href:'?' + new URLSearchParams({subject:item.sid,question:part.no})}, `${part.no.replace(/^pdf-0*/, '')}번 · ${part.source}`)))),
       ]));
-      expWrap.append(el('p', {class:'source-label'}, item.recoveredExplanation ? 'PDF에서 복구한 원문 해설' : '원문 해설'));
-      if (sourceText) expWrap.append(el('div', {class:'source-explanation', 'data-hl-zone':zone},
+      const sourceSection = item.adminCorrection ? el('details', {class:'related-source-explanation'}, el('summary',{},'정정 전 해설·원문 확인')) : expWrap;
+      const sourceBody = item.sourceExplanationDisputed ? el('details', {class:'related-source-explanation disputed-explanation'}, [el('summary',{},'정정 전 원문 해설 (오류 포함)'),el('p',{class:'source-label'},'이 해설의 정답·근거는 위의 검토 내용으로 정정했습니다.')]) : sourceSection;
+      sourceBody.append(el('p', {class:'source-label'}, item.recoveredExplanation ? 'PDF에서 복구한 원문 해설' : '원문 해설'));
+      if (sourceText) sourceBody.append(el('div', {class:'source-explanation', 'data-hl-zone':zone},
         renderTableText(sourceText, item.sourceTables?.explanation)));
       else if (item.imported && item.bodyHtml) {
         const original = el('div', {'data-hl-zone':'explain', html:item.bodyHtml});
@@ -943,15 +961,19 @@
         if (text && (item.sourceTables?.explanation?.length || !text.childElementCount)) {
           text.replaceChildren(renderTableText(text.textContent,item.sourceTables?.explanation));
         }
-        expWrap.append(original);
+        sourceBody.append(original);
       }
-      else expWrap.append(el('p', {class:'source-label'}, '원문에 별도 설명이 없습니다. 아래 원문에서 정답을 확인하세요.'));
-      if (item.images_a?.length) expWrap.append(el('div', {class:'images'}, item.images_a.filter(src=>!item.sourceTableImages?.explanation?.includes(src)).map(src=>
+      else sourceBody.append(el('p', {class:'source-label'}, '원문에 별도 설명이 없습니다. 아래 원문에서 정답을 확인하세요.'));
+      if (sourceBody !== sourceSection) sourceSection.append(sourceBody);
+      if (item.editorialReview && item.originalAnswerText && item.bodyHtml) sourceSection.append(el('details',{class:'previous-question'},[
+        el('summary',{},'정리 전 원문 글·기존 형광펜'),el('div',{'data-hl-zone':'explain',html:item.bodyHtml}),
+      ]));
+      if (item.images_a?.length) sourceSection.append(el('div', {class:'images'}, item.images_a.filter(src=>!item.sourceTableImages?.explanation?.includes(src)).map(src=>
         zoomImage(src, `${item.no}번 해설 이미지`))));
       const answerSource = renderSourcePanel(item, true);
-      if (answerSource) expWrap.append(answerSource);
+      if (answerSource) sourceSection.append(answerSource);
       for (const part of item.relatedSourceExplanations || []) {
-        expWrap.append(el('details', {class:'related-source-explanation'}, [
+        sourceSection.append(el('details', {class:'related-source-explanation'}, [
           el('summary', {}, `관련 원문 해설 · ${part.no}번`),
           el('p', {class:'source-label'}, part.source),
           el('div', {class:'source-explanation'}, renderReadableText(part.text)),
@@ -959,7 +981,7 @@
       }
       if (item.aiExplanation) {
         const ai = item.aiExplanation;
-        expWrap.append(el('details', {class:'ai-generated-explanation'}, [
+        sourceSection.append(el('details', {class:'ai-generated-explanation'}, [
           el('summary', {}, 'AI 생성답변'),
           el('p', {class:'source-label'}, `${ai.reason} · 검토 ${ai.reviewedOn}`),
           ...ai.paragraphs.map(text=>el('p', {}, text)),
@@ -967,6 +989,7 @@
             el('a', {href:ref.url,target:'_blank',rel:'noopener noreferrer'},ref.title)))),
         ]));
       }
+      if (sourceSection !== expWrap) expWrap.append(sourceSection);
       const fullSource = renderFullSource(item);
       if (fullSource) expWrap.append(fullSource);
       const savedAi = getAiNote(item.no);
@@ -2007,7 +2030,7 @@
       const choices = (it.choices || []).map((c, i) => `${CIRCLED[i] ?? (i + 1) + "."} ${c}`).join("\n");
       const ans = (it.answer || []).map((n) => CIRCLED[n - 1] ?? n).join(", ");
       const tmp = document.createElement("div");
-      tmp.textContent = it.learnerExplanation || it.questionExplanation || it.recoveredExplanation || it.originalAnswerText || "";
+      tmp.textContent = it.adminCorrection?.explanation || (it.sourceExplanationDisputed ? it.answerResolution?.note : '') || it.learnerExplanation || it.questionExplanation || it.recoveredExplanation || it.originalAnswerText || "";
       if (!tmp.textContent && it.imported) tmp.innerHTML = it.bodyHtml || "";
       const exp = tmp.textContent.trim();
       const memo = getNote(it.no);
@@ -2201,6 +2224,29 @@
   window.addEventListener('beforeunload',event=>{if(aiDrafts.size){event.preventDefault();event.returnValue='';}});
   let deferredPreferences=null, deferredRemote=false;
   const editing=()=>document.activeElement?.matches('textarea,[contenteditable="true"],#search');
+  const contentUpdates = new Set();
+  function refreshCorrectedCards() {
+    if (editing()) return;
+    for (const key of contentUpdates) {
+      const item = window.SCHContent?.questions.get(key);
+      if (!item) continue;
+      delete pending[itemKey(item)];
+      if (staleGrading(item)) {peeked.delete(itemKey(item));attemptedHere.delete(itemKey(item));}
+      rerenderCard(item);
+    }
+    contentUpdates.clear(); renderStats(); floatingAnswers?.refresh?.();
+  }
+  window.addEventListener('sch:content-changed',event=>{
+    for (const item of event.detail) contentUpdates.add(window.SCHContentCore.key(item.sid,item.no));
+    refreshCorrectedCards();
+  });
+  document.addEventListener('focusout',()=>setTimeout(()=>{if(contentUpdates.size)refreshCorrectedCards();},0));
+  const adminLink = el('a',{href:'admin.html',class:'theory-nav',hidden:''},'문항 관리');
+  const contentStatus = el('span',{class:'content-status',role:'status'});
+  $('#appSettings .app-tools .tool-actions')?.append(adminLink);
+  $('#appSettings .app-tools')?.append(contentStatus);
+  function showContentStatus(){const state=window.SCHContent?.state;adminLink.hidden=!state?.admin;contentStatus.textContent=state?.status||'';}
+  window.addEventListener('sch:content-state',showContentStatus);showContentStatus();
   window.addEventListener('dapchigi:remote', event => {
     const nextOwner=localStorage.getItem('dapchigi.sync.owner')||'guest', ownerChanged=studyOwner!==nextOwner;
     if(ownerChanged){studyOwner=nextOwner;pending={};peeked.clear();attemptedHere.clear();retrying.clear();openMemos.clear();openAiEdits.clear();aiDrafts.clear();openSourcePanels.clear();deferredPreferences=null;deferredRemote=false;}

@@ -1,0 +1,94 @@
+// Real compat SDK + local Firebase emulators. No production test accounts or reports.
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {initializeTestEnvironment}=require('@firebase/rules-unit-testing');
+const {doc,setDoc}=require('firebase/firestore');
+const root=path.resolve(__dirname,'..'),base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8770/dapchigi/';
+const out=path.resolve(root,'../../work/content-review');fs.mkdirSync(out,{recursive:true});
+const errors=[],pages=[];let browser,env;
+(async()=>{
+ env=await initializeTestEnvironment({projectId:'demo-dapchigi',firestore:{host:'127.0.0.1',port:8080,rules:fs.readFileSync(path.join(root,'firestore.rules'),'utf8')}});
+ await env.clearFirestore();
+ const password='Local-tests-only-123!';
+ async function account(name){
+  const email=`${name}-${Date.now()}@example.test`;
+  const response=await fetch('http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:signUp?key=fake-api-key',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,password,returnSecureToken:true})});
+  const data=await response.json();assert.equal(response.status,200);
+  const verified=await fetch('http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:update?key=fake-api-key',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer owner'},body:JSON.stringify({localId:data.localId,emailVerified:true})});
+  assert.equal(verified.status,200,await verified.text());return {email,password,uid:data.localId};
+ }
+ const editor=await account('editor'),reporter=await account('reporter');
+ await env.withSecurityRulesDisabled(c=>setDoc(doc(c.firestore(),`admins/${editor.uid}`),{active:true}));
+ browser=await chromium.launch({headless:true});
+ const config='window.DAPCHIGI_CLOUD={apiKey:"fake-api-key",projectId:"demo-dapchigi",authDomain:"localhost"};';
+ const inject="auth.languageCode = 'ko'; if (!auth.emulatorConfig) { auth.useEmulator('http://127.0.0.1:9099',{disableWarnings:true}); db.useEmulator('127.0.0.1',8080); }";
+ async function page(mobile=false){
+  const context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1360,height:1000},colorScheme:mobile?'dark':'light',serviceWorkers:'block'});
+  await context.route('**/cloud-config.js',r=>r.fulfill({contentType:'application/javascript',body:config}));
+  for(const file of ['cloud-sync.js','content-client.js'])await context.route(`**/${file}`,r=>r.fulfill({contentType:'application/javascript',body:fs.readFileSync(path.join(root,file),'utf8').replace("auth.languageCode = 'ko';",inject)}));
+  const p=await context.newPage();pages.push(p);p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());
+  await p.addInitScript(()=>localStorage.setItem('dapchigi.prefs.v1',JSON.stringify({subject:'an',view:'single',filter:'all',year:'',grade:'',collapsed:true})));
+  return p;
+ }
+ const learner=await page(true),guest=await page(true),admin=await page();
+ async function open(p,no='pdf-0340'){await p.goto(base+'?'+new URLSearchParams({subject:'an',question:no}));await p.locator('#q'+no+' .stem-zone').waitFor();await p.waitForFunction(()=>window.SCHContent?.db);}
+ async function login(p,user){await p.evaluate(({email,password})=>firebase.auth().signInWithEmailAndPassword(email,password),user);await p.waitForFunction(()=>window.SCHContent.state.user?.emailVerified);}
+ // Source-checked corrections and opt-in AI content.
+ for(const [no,answer] of [['pdf-0333',5],['pdf-0340',5],['pdf-0342',2]]){
+  await open(guest,no);assert.equal(await guest.locator('.explain').count(),0);
+  await guest.locator('.choice').nth(answer-1).click();await guest.locator('.result.ok').waitFor();
+  assert.match(await guest.locator('.answer-line').innerText(),new RegExp(['①','②','③','④','⑤'][answer-1]));
+  if(no!=='pdf-0333'){assert.equal(await guest.locator('.disputed-explanation').getAttribute('open'),null);assert.equal(await guest.locator('.ai-generated-explanation').getAttribute('open'),null);}
+  if(no==='pdf-0333')assert.match(await guest.locator('[data-hl-zone="explain"]').textContent(),/답: ④/,'old explanation highlight zone is retained');
+  if(no==='pdf-0340')assert.equal(await guest.locator('[data-hl-zone="ch-4"]').textContent(),'Norpepinephrine','original spelling and highlights remain in a folded copy');
+ }
+ await guest.screenshot({path:path.join(out,'corrected-mobile.png'),fullPage:false});
+ // Guest can start drafting; sign-in is required to submit.
+ await open(learner);await learner.locator('.report-question').click();await learner.locator('#reportMessage').fill('원문과 답이 달라요. <img src=x onerror=alert(1)>');
+ assert(await learner.locator('#reportSend').isDisabled());await learner.locator('#reportClose').click();await learner.locator('.report-question').click();assert.match(await learner.locator('#reportMessage').inputValue(),/원문/);
+ await login(learner,reporter);await learner.locator('#reportSend').click();await learner.waitForFunction(()=>document.querySelector('#reportStatus').textContent.includes('접수했습니다'));
+ await learner.screenshot({path:path.join(out,'report-mobile.png'),fullPage:false});await learner.locator('#reportClose').click();
+ // Non-admin remains locked out, including direct navigation.
+ const memberAdmin=await learner.context().newPage();pages.push(memberAdmin);await memberAdmin.goto(base+'admin.html');await memberAdmin.waitForFunction(()=>window.SCHContent.state.user);assert(await memberAdmin.locator('#adminWorkspace').isHidden());await memberAdmin.close();
+ await admin.goto(base+'admin.html?subject=an&question=pdf-0340');await admin.waitForFunction(()=>window.SCHContent?.auth);await login(admin,editor);await admin.waitForFunction(()=>!document.querySelector('#adminWorkspace').hidden);
+ await admin.waitForFunction(()=>document.querySelector('#reportsList').textContent.includes('원문과 답이 달라요.'));
+ assert.equal(await admin.locator('.admin-report img').count(),0,'report text is not HTML');
+ await admin.locator('.admin-report select').selectOption('reviewing');await admin.locator('.admin-report textarea').fill('근거를 대조하고 있습니다.');await admin.getByRole('button',{name:'처리 상태 저장',exact:true}).click();await admin.getByText('저장했습니다.',{exact:true}).waitFor();
+ await learner.locator('.report-question').click();await learner.waitForFunction(()=>document.querySelector('#reportPrevious').textContent.includes('근거를 대조'));await learner.locator('#reportClose').click();
+ // Preserve a real learning attempt and memo on correction.
+ await learner.locator('.choice').nth(4).click();await learner.locator('.memo-btn').click();await learner.locator('.memo-box textarea').fill('보존할 메모');await learner.locator('.memo-box textarea').blur();
+ await admin.waitForFunction(()=>document.querySelector('#editorVersion').textContent.includes('없습니다'));
+ await admin.locator('#editExplanation').fill('관리자가 대조한 해설입니다.\n둘째 문단 <script>window.injected=true</script>');await admin.locator('#editReason').fill('테스트: 출처 대조');await admin.locator('[name=answerMode][value=replace]').check();await admin.locator('#editAnswers input[value="2"]').check();
+ await admin.locator('#previewCorrection').click();assert.match(await admin.locator('#correctionPreview').innerText(),/정답: 2/);
+ await admin.locator('#publishCorrection').click();await admin.waitForFunction(()=>document.querySelector('#editorStatus').textContent.includes('게시했습니다'));
+ await learner.waitForFunction(()=>document.querySelector('.grading-revised'));
+ assert.equal(await learner.locator('.result').count(),0);assert.equal(await learner.locator('.memo-box textarea').inputValue(),'보존할 메모');
+ assert.equal(await learner.evaluate(()=>JSON.parse(localStorage.getItem('dapchigi.progress.v1')).an['pdf-0340'].attempts),1);
+ await learner.getByRole('button',{name:'해설 보기',exact:true}).click();await learner.locator('.admin-correction').waitFor();assert.equal(await learner.evaluate(()=>window.injected),undefined);
+ await open(guest);await guest.waitForFunction(()=>window.SCHContent.questions.get('an~pdf-0340').answer[0]===2);await guest.getByRole('button',{name:'해설 보기',exact:true}).click();await guest.locator('.admin-correction').waitFor();
+ assert.equal(await guest.locator('.admin-correction script').count(),0);assert(await guest.locator('.related-source-explanation').first().isVisible());
+ // Public correction cache works offline without depending on a login.
+ await guest.context().setOffline(true);assert.equal(await guest.evaluate(()=>JSON.parse(localStorage.getItem('sch.content.corrections.v1.demo-dapchigi'))[0].answers[0]),2);
+ await guest.locator('.report-question').click();assert(await guest.locator('#reportSend').isDisabled());await guest.locator('#reportClose').click();await guest.context().setOffline(false);
+ // Reload with the remote correction client disabled: only the saved public cache can restore the answer.
+ await guest.context().route('**/content-client.js',r=>r.fulfill({contentType:'application/javascript',body:fs.readFileSync(path.join(root,'content-client.js'),'utf8').replace('if (!window.firebase || !config?.projectId)','if (true)')}));
+ await guest.reload();await guest.waitForFunction(()=>window.SCHContent?.questions.get('an~pdf-0340').answer[0]===2);
+ assert.equal(await guest.evaluate(()=>window.SCHContent.db),undefined);
+ await guest.getByRole('button',{name:'해설 보기',exact:true}).click();await guest.locator('.admin-correction').waitFor();
+ // Old revision cannot overwrite a newer edit, even from the same admin.
+ const conflict=await admin.evaluate(async()=>{try{const q=SCHContent.questions.get('an~pdf-0340'),d=SCHContent.corrections.get('an~pdf-0340');await SCHContent.saveCorrection(q,d,0);return 'unexpected';}catch(e){return e.message;}});assert.match(conflict,/다른 창/);
+ await admin.locator('#loadHistory').click();await admin.waitForFunction(()=>document.querySelector('#correctionHistory').textContent.includes('1판'));
+ await admin.screenshot({path:path.join(out,'admin-desktop.png'),fullPage:false});
+ // Re-answer corrected key, withdraw and verify the old grading is stale again.
+ await learner.locator('.choice').nth(1).click();await learner.locator('.result.ok').waitFor();
+ await admin.locator('#withdrawCorrection').click();await admin.waitForFunction(()=>document.querySelector('#editorStatus').textContent.includes('중단했습니다'));
+ await learner.waitForFunction(()=>document.querySelector('.grading-revised'));assert.equal(await learner.locator('.result').count(),0);
+ await learner.locator('.choice').nth(4).click();await learner.locator('.result.ok').waitFor();assert.equal(await learner.locator('.grading-revised').count(),0);
+ assert.equal(await learner.evaluate(()=>JSON.parse(localStorage.getItem('dapchigi.progress.v1')).an['pdf-0340'].attempts),3);
+ // Restore from history becomes a new audited revision, never overwrites history.
+ await admin.locator('#loadHistory').click();await admin.getByRole('button',{name:/1판 .*편집기에 불러오기/}).click();await admin.locator('#publishCorrection').click();await admin.waitForFunction(()=>document.querySelector('#editorVersion').textContent.includes('3판'));
+ // Administrator sign-out removes private report content and editor drafts from DOM.
+ await admin.locator('#adminLogout').click();await admin.waitForFunction(()=>document.querySelector('#adminWorkspace').hidden);assert.equal(await admin.locator('#reportsList').textContent(),'');assert.equal(await admin.locator('#editExplanation').inputValue(),'');
+ assert.deepEqual(errors,[]);for(const p of [learner,guest])assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'mobile overflow');
+ console.log(JSON.stringify({status:'passed',checks:['3 corrected source questions','guest draft and verified report','admin access isolation','private reply','publish to two devices including guest','XSS-safe text','memo and attempt preservation','offline cache','revision conflict','immutable history restore','withdrawal regrading','logout privacy','mobile layout']}));
+})().catch(async e=>{console.error(e);for(const p of pages)if(!p.isClosed())await p.screenshot({path:path.join(out,`failure-${pages.indexOf(p)}.png`),fullPage:false}).catch(()=>{});process.exitCode=1;}).finally(async()=>{await browser?.close();await env?.cleanup();});

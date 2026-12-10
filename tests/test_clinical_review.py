@@ -12,7 +12,7 @@ class ClinicalReview(unittest.TestCase):
  def test_entire_corpus_has_no_unreviewed_ai_fallback(self):
   self.assertEqual(len(self.q),9229)
   self.assertEqual(sum(q.get('legacySource',False) for q in self.q.values()),7700)
-  self.assertEqual(sum('aiExplanation' in q for q in self.q.values()),27)
+  self.assertEqual(sum('aiExplanation' in q for q in self.q.values()),29)
   for key,q in self.q.items():
    self.assertNotIn('explanationRevision',q,key)
    if q.get('legacySource'):self.assertEqual(q['bodyHtml'],'',key)

@@ -1,6 +1,76 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function member() { return request.auth != null && request.auth.token.email_verified == true; }
+    function admin() { return member() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)) && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true; }
+    function ids(d) { return d.sid is string && d.sid.matches('^[a-z0-9_]{1,60}$') && d.no is string && d.no.matches('^[a-zA-Z0-9_-]{1,60}$'); }
+    function url(u) { return u is string && u.size() <= 2000 && u.matches('^https://[^ /]+/?.*'); }
+    function references(r) {
+      return r is list && r.size() <= 5 && (r.size()<1 || url(r[0])) && (r.size()<2 || url(r[1]))
+        && (r.size()<3 || url(r[2])) && (r.size()<4 || url(r[3])) && (r.size()<5 || url(r[4]));
+    }
+    function correction(d, key) {
+      return d.keys().hasAll(['sid','no','basis','explanation','reason','references','answerMode','answers','enabled','revision','updatedAt'])
+        && d.keys().hasOnly(['sid','no','basis','explanation','reason','references','answerMode','answers','enabled','revision','updatedAt'])
+        && ids(d) && key == d.sid+'~'+d.no && d.basis is string && d.basis.matches('^[a-f0-9]{64}$')
+        && d.explanation is string && d.explanation.size()>0 && d.explanation.size()<=40000
+        && d.reason is string && d.reason.size()>0 && d.reason.size()<=1000 && references(d.references)
+        && d.answers is list && d.answers.size()==d.answers.toSet().size()
+        && d.answers.hasOnly([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20])
+        && ((d.answerMode=='keep' && d.answers.size()==0) || (d.answerMode=='replace' && d.answers.size()>0))
+        && d.enabled is bool && d.revision is int && d.revision>0 && d.updatedAt==request.time;
+    }
+    function auditMatches(key,d) {
+      let h=getAfter(/databases/$(database)/documents/corrections/$(key)/history/$(string(d.revision))).data;
+      return h.correction==d && h.editorUid==request.auth.uid && h.updatedAt==request.time;
+    }
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid==uid;
+      allow list, write: if false;
+    }
+    match /corrections/{key} {
+      allow read: if true;
+      allow create: if admin() && correction(request.resource.data,key) && request.resource.data.revision==1 && auditMatches(key,request.resource.data);
+      allow update: if admin() && correction(request.resource.data,key) && request.resource.data.revision==resource.data.revision+1 && auditMatches(key,request.resource.data);
+      allow delete: if false;
+      match /history/{revision} {
+        allow read: if admin();
+        allow create: if admin() && request.resource.data.keys().hasOnly(['correction','editorUid','updatedAt'])
+          && request.resource.data.editorUid==request.auth.uid && request.resource.data.updatedAt==request.time
+          && revision==string(request.resource.data.correction.revision)
+          && getAfter(/databases/$(database)/documents/corrections/$(key)).data==request.resource.data.correction;
+        allow update, delete: if false;
+      }
+    }
+    function report(d,key) {
+      return d.keys().hasAll(['uid','sid','no','category','message','status','moderatorNote','updatedAt','lastSubmittedAt'])
+        && d.keys().hasOnly(['uid','sid','no','category','message','status','moderatorNote','updatedAt','lastSubmittedAt'])
+        && ids(d) && d.uid==request.auth.uid && key==d.uid+'~'+d.sid+'~'+d.no
+        && d.category in ['정답','해설','문제·선지','그림·표','기타']
+        && d.message is string && d.message.size()>0 && d.message.size()<=4000
+        && d.status=='open' && d.moderatorNote=='' && d.updatedAt==request.time && d.lastSubmittedAt==request.time;
+    }
+    function rate() {
+      let p=/databases/$(database)/documents/reportLimits/$(request.auth.uid);
+      return (!exists(p) || request.time >= get(p).data.lastSubmittedAt+duration.value(10,'s'))
+        && getAfter(p).data.lastSubmittedAt==request.time;
+    }
+    match /reports/{key} {
+      allow read: if request.auth != null && (resource.data.uid==request.auth.uid || admin());
+      allow create: if member() && report(request.resource.data,key) && rate();
+      allow update: if (member() && resource.data.uid==request.auth.uid && report(request.resource.data,key) && rate())
+        || (admin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','moderatorNote','updatedAt'])
+          && request.resource.data.status in ['open','reviewing','resolved','dismissed']
+          && request.resource.data.moderatorNote is string && request.resource.data.moderatorNote.size()<=2000 && request.resource.data.updatedAt==request.time);
+      allow delete: if false;
+    }
+    match /reportLimits/{uid} {
+      allow get: if request.auth != null && request.auth.uid==uid;
+      allow create, update: if member() && request.auth.uid==uid && request.resource.data.keys().hasOnly(['lastSubmittedAt'])
+        && request.resource.data.lastSubmittedAt==request.time
+        && (!exists(/databases/$(database)/documents/reportLimits/$(uid)) || request.time>=resource.data.lastSubmittedAt+duration.value(10,'s'));
+      allow list, delete: if false;
+    }
     match /users/{uid}/records/{recordId} {
       function own() { return request.auth != null && request.auth.uid == uid; }
       function valid() {
