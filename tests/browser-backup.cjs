@@ -6,7 +6,7 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8767/dapchigi/';
  const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
  const a=await browser.newPage();
  await a.addInitScript(()=>{localStorage.setItem('dapchigi.progress.v1',JSON.stringify({path_cheonan1:{'pdf-0001':{picked:[5],ok:true}}}));localStorage.setItem('gemini.api.key','DO_NOT_EXPORT');localStorage.setItem('dapchigi.highlights.v1',JSON.stringify({path:{'2':[{zone:'source-explain',start:0,end:3,color:'yellow'},{zone:'revised-explain',start:0,end:4,color:'pink'},{zone:'recovered-explain',start:0,end:4,color:'green'},...['revised-stem','revised-ch-0','question-explain','learner-stem','learner-ch-1','learner-explain'].map(zone=>({zone,start:0,end:3,color:'yellow'}))]}}));});
- await a.goto(base+'?subject=path_cheonan1');
+ await a.goto(base+'?subject=path_cheonan1&question=pdf-0001');
  await a.evaluate(()=>{
    const bookmarks={path:{1:true}};
    localStorage.setItem('dapchigi.bookmarks.v1',JSON.stringify(bookmarks));
@@ -20,7 +20,7 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8767/dapchigi/';
  await a.locator('#toggleSettings').click();await a.locator('.quick-start summary').click();
  const download=await Promise.all([a.waitForEvent('download'),a.locator('#exportStudy').click()]);
  const file=await download[0].path();const exported=fs.readFileSync(file,'utf8');assert.ok(!exported.includes('DO_NOT_EXPORT'));
- const b=await browser.newPage();await b.goto(base+'?subject=path_cheonan1');
+ const b=await browser.newPage();await b.goto(base+'?subject=path_cheonan1&question=pdf-0001');
  b.on('dialog',d=>d.accept());
  await b.locator('#studyFile').setInputFiles(file);
  await b.waitForFunction(()=>document.querySelector('.result')?.textContent.includes('정답'));

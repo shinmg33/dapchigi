@@ -41,8 +41,9 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8770/dapchigi/';
   // Explicit resets to an empty string must propagate too.
   await a.selectOption('#year','');await a.selectOption('#grade','');await a.selectOption('#yearMode','since');
   await field(b,'year','');await field(b,'grade','');
-  await a.selectOption('#subject','path_cheonan1');await field(b,'subject','path_cheonan1');
-  await a.locator('#jump').fill('4');await a.locator('#jump').press('Tab');await field(b,'jump','4');
+  await a.selectOption('#sort','default');await field(b,'sort','default');
+  await a.selectOption('#subject','pathology');await field(b,'subject','pathology');
+  await a.locator('#jump').fill('72');await a.locator('#jump').press('Tab');await field(b,'jump','72');
   await b.locator('.memo-btn').click();await b.locator('.memo-box textarea').fill('진행 중인 메모 유지');
   await a.selectOption('#subject','lm');
   await b.waitForFunction(()=>JSON.parse(localStorage.getItem('dapchigi.preferences.v1')).app.subject==='lm');
