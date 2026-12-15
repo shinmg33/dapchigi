@@ -72,9 +72,9 @@
     '<p id="talkLoading" role="status"></p><div id="talkRows"></div><button id="moreTalk" hidden>더 보기</button>',
     '<form id="composer"><div id="replyBar" hidden><span id="replyTarget"></span><button id="replyCancel" type="button">답글 취소</button></div>',
     '<div class="who"><button type="button" id="talkName">아이디 만들기</button><label><input type="checkbox" id="talkAnonymous"> 익명</label><button type="button" id="wideComposer" aria-expanded="false">넓게 쓰기</button></div>',
-    '<textarea id="talkBody" rows="6" maxlength="2000" placeholder="이 문제에 대해 질문하거나 풀이를 남겨 보세요." aria-label="댓글 내용"></textarea><span id="talkLength">0 / 2,000</span>',
+    '<div id="talkBody" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="댓글 내용" aria-describedby="talkLength" data-placeholder="이 문제에 대해 질문하거나 풀이를 남겨 보세요."></div><span id="talkLength">0 / 2,000</span>',
     '<div id="talkPreview" hidden><img alt="전송할 사진"><button type="button" id="talkRedraw">다시 표시</button><button id="talkDetach" type="button">사진 제거</button></div>',
-    '<div id="stickerPreview" hidden></div><div id="stickers" hidden></div><div class="composer-actions"><button type="button" id="toggleEmotes" aria-expanded="false" aria-controls="stickers">이모티콘</button><button type="button" id="talkUpload">사진</button><input type="file" accept="image/jpeg,image/png,image/gif,image/webp,image/avif" hidden id="talkFile"><button type="button" id="talkPicture" title="문제 그림에 표시">그림에 표시</button><button type="submit" id="talkSend" class="talk-primary">등록</button></div>',
+    '<button type="button" id="removeEmote" hidden>이모티콘 제거</button><div id="stickers" hidden></div><div class="composer-actions"><button type="button" id="toggleEmotes" aria-expanded="false" aria-controls="stickers">이모티콘</button><button type="button" id="talkUpload">사진</button><input type="file" accept="image/jpeg,image/png,image/gif,image/webp,image/avif" hidden id="talkFile"><button type="button" id="talkPicture" title="문제 그림에 표시">그림에 표시</button><button type="submit" id="talkSend" class="talk-primary">등록</button></div>',
     '<p id="talkPrivacy">다른 이용자에게 보입니다. 환자 정보와 개인정보를 올리지 마세요.</p></form></div>',
     '<p id="talkNotice" role="status"></p>'
   ].join(''));
@@ -90,7 +90,7 @@
   subject.add(new Option('전체 과목',''));
   for(const s of groups.subjects)subject.add(new Option(title(s.id),s.id));
   const posts=()=>api.db.collection('talkPosts');
-  let selected='',unwatch,creditKeys=null,inventory=null,buying=false;
+  let caret,unwatch,creditKeys=null,inventory=null,buying=false;
   let uid='',ready=false,handle='',stopProfile,question,reply='',imageData='',order='desc';
   const params=new URLSearchParams(location.search);
   const target=params.get('comment'), targetThread=params.get('subject')+'~'+params.get('question');
@@ -103,6 +103,93 @@
   const logged=()=>uid && api.state.user?.uid===uid && api.auth?.currentUser?.uid===uid;
   const err=e=>!navigator.onLine?'인터넷 연결을 확인해 주세요.':e.code==='permission-denied'?'요청이 처리되지 않았습니다. 계정과 글 상태를 확인해 주세요.':e.code==='failed-precondition'?'목록을 준비하고 있습니다. 잠시 후 다시 시도해 주세요.':'잠시 후 다시 시도해 주세요.';
   const current=n=>n===run && talk.open && logged();
+  // Watch only questions near the viewport, including replies but not soft-deleted posts.
+  const cards=$('list'),nearby=new Set(),counts=new Map();
+  let countTimer;
+  function showCount(card,n){
+    const label=n?'댓글 '+n.toLocaleString('ko-KR')+'개':'댓글';
+    const jump=card.querySelector('.comment-jump');
+    jump.hidden=!n;
+    jump.setAttribute('aria-label',label+' 바로가기');
+    card.querySelector('.discuss-question').setAttribute('aria-label',label);
+    for(const tally of card.querySelectorAll('.comment-tally')){
+      tally.textContent=n?n.toLocaleString('ko-KR'):'';
+      tally.hidden=!n;
+    }
+  }
+  function watchCount(thread,entry){
+    const generation=session;
+    const valid=()=>counts.get(thread)===entry&&generation===session&&logged();
+    const query=posts().where('thread','==',thread).where('deleted','==',false).limit(60);
+    // The rules cap each query at 60. Rebuild later pages only when their boundary moves.
+    function page(after,base){
+      let edge,tail,closed=false;
+      const stop=(after?query.startAfter(after):query).onSnapshot({includeMetadataChanges:true},snap=>{
+        if(closed||!valid()||snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;
+        const last=snap.size===60?snap.docs.at(-1):null;
+        if(last&&edge===last.id)return;
+        tail?.();tail=null;edge=last?.id;
+        if(last){tail=page(last,base+snap.size);return;}
+        entry.n=base+snap.size;
+        showCount(entry.card,entry.n);
+        if(talk.open&&question&&key(question)===thread){
+          $('talkTotal').textContent='댓글 '+entry.n;
+          if($('moreTalk').hidden&&$('talkRows').childElementCount!==entry.n){
+            $('talkLoading').textContent='댓글이 변경되었습니다. 새로고침을 눌러 확인하세요.';
+          }
+        }
+      },()=>{
+        if(closed||!valid())return;
+        entry.stop();counts.delete(thread);showCount(entry.card,0);
+      });
+      return ()=>{closed=true;stop();tail?.();};
+    }
+    return page(null,0);
+  }
+  function syncCounts(){
+    const visible=new Map();
+    if(logged()&&api.db&&!document.hidden){
+      for(const card of nearby)if(card.isConnected)visible.set(key(card.dataset),card);
+      const only=cards.firstElementChild;
+      if(cards.childElementCount===1&&only.matches('.card'))visible.set(key(only.dataset),only);
+    }
+    for(const [thread,entry] of counts){
+      if(!visible.has(thread)){entry.stop();counts.delete(thread);}
+    }
+    for(const [thread,card] of visible){
+      let entry=counts.get(thread);
+      if(!entry){
+        entry={card};counts.set(thread,entry);
+        entry.stop=watchCount(thread,entry);
+      }else if(entry.card!==card){
+        entry.card=card;showCount(card,entry.n);
+      }
+    }
+  }
+  function scheduleCounts(){
+    clearTimeout(countTimer);
+    countTimer=setTimeout(syncCounts,100);
+  }
+  const observer=window.IntersectionObserver&&new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries){
+      if(isIntersecting&&target.isConnected)nearby.add(target);
+      else nearby.delete(target);
+    }
+    scheduleCounts();
+  },{rootMargin:'180px 0px'});
+  new MutationObserver(records=>{
+    for(const record of records){
+      for(const card of record.removedNodes)if(card.matches?.('.card')){
+        observer?.unobserve(card);nearby.delete(card);
+      }
+      for(const card of record.addedNodes)if(card.matches?.('.card')){
+        if(observer)observer.observe(card);else nearby.add(card);
+      }
+    }
+    scheduleCounts();
+  }).observe(cards,{childList:true});
+  document.addEventListener('visibilitychange',scheduleCounts);
+  window.addEventListener('online',scheduleCounts);
   function profile(){
     const box=$('communityProfile');
     box.replaceChildren();
@@ -177,6 +264,10 @@
     if(uid===next)return;
     const previouslySignedIn=!!uid;
     ++session;++run;
+    for(const entry of counts.values())entry.stop();
+    counts.clear();
+    for(const b of cards.querySelectorAll('.comment-jump:not([hidden])'))showCount(b.closest('.card'),0);
+    scheduleCounts();
     unwatch?.();unwatch=null;creditKeys=null;inventory=null;buying=false;if(shop.open)shop.close();
     stopProfile?.();stopProfile=null;uid=next;handle='';ready=false;busy=false;registering=false;
     $('memeGrid').replaceChildren();$('shopStatus').textContent='';$('talkName').textContent='아이디 만들기';$('stickers').replaceChildren();
@@ -220,7 +311,49 @@
     if(on){talk.scrollTop=0;area.focus({preventScroll:true});}
     else {$('wideComposer').focus({preventScroll:true});$('composer').scrollIntoView({block:'nearest'});}
   }
-  function countBody(){$('talkLength').textContent=area.value.length.toLocaleString('en-US')+' / 2,000';}
+  // The existing sticker field still authorizes exactly one owned emote.
+  // An invisible separator in plain text records its position for newer clients.
+  const marker='\u2063';
+  function draft(){
+    let body='',selected='';
+    function read(parent){
+      for(const node of parent.childNodes){
+        if(node.nodeType===Node.TEXT_NODE)body+=node.data.replaceAll(marker,'');
+        else if(node.dataset?.emote){
+          if(!selected){selected=node.dataset.emote;body+=marker;}
+        }else if(node.nodeName==='BR'){
+          if(node.nextSibling)body+='\n';
+        }else{
+          if(node.previousSibling&&/^(DIV|P)$/.test(node.nodeName))body+='\n';
+          read(node);
+        }
+      }
+    }
+    read(area);
+    return {body,selected};
+  }
+  function countBody(){
+    const {body,selected}=draft();
+    $('removeEmote').hidden=!selected;
+    $('talkLength').textContent=body.length.toLocaleString('en-US')+' / 2,000';
+    area.setAttribute('aria-invalid',String(body.length>2000));
+    area.classList.toggle('empty',!body);
+  }
+  function rememberCaret(){
+    const s=window.getSelection();
+    if(s?.rangeCount&&area.contains(s.anchorNode)&&area.contains(s.focusNode))caret=s.getRangeAt(0).cloneRange();
+  }
+  if(area.contentEditable!=='plaintext-only'){
+    // Keep pasted markup out of older browsers that only support rich editing.
+    area.contentEditable='true';
+    area.addEventListener('paste',e=>{
+      e.preventDefault();
+      if(ensure())document.execCommand('insertText',false,e.clipboardData.getData('text/plain'));
+    });
+  }
+  document.addEventListener('selectionchange',rememberCaret);
+  $('toggleEmotes').addEventListener('pointerdown',rememberCaret);
+  area.addEventListener('drop',e=>e.preventDefault());
   area.addEventListener('input',countBody);
   $('jumpComposer').onclick=$('wideComposer').onclick=()=>{writing(true);ensure();};
   area.addEventListener('pointerdown',e=>{if(!handle){e.preventDefault();askName();}});
@@ -286,16 +419,48 @@
   }
   $('openShop').onclick=openShop;$('shopClose').onclick=()=>shop.close();
   function selectSticker(name){
-    selected=name;
-    const box=$('stickerPreview');box.hidden=!name;box.replaceChildren();
-    if(name)box.append(sticker(name),button('이모티콘 제거',()=>selectSticker('')));
+    const range=caret?.cloneRange()||document.createRange();
+    if(!area.contains(range.commonAncestorContainer))range.selectNodeContents(area);
+    range.collapse(false);
+    const previous=area.querySelector('[data-emote]');
+    if(previous){
+      if(!name||previous.contains(range.startContainer))range.setStartBefore(previous);
+      previous.remove();
+    }
+    let token;
+    if(name){
+      token=make('span','inline-emote');
+      token.contentEditable='false';token.dataset.emote=name;
+      const picture=sticker(name);picture.draggable=false;picture.loading='eager';
+      token.append(picture);
+      range.insertNode(token);
+      range.setStartAfter(token);
+    }
+    range.collapse(true);
+    caret=range.cloneRange();
+    countBody();area.focus({preventScroll:true});
+    const s=window.getSelection();s.removeAllRanges();s.addRange(range);
+    (token||area).scrollIntoView({block:'nearest'});
+  }
+  $('removeEmote').onclick=()=>selectSticker('');
+  function messageText(r,cls){
+    const text=make('span',cls);
+    const body=r.body||'',pos=body.indexOf(marker);
+    const append=s=>text.append(s.replaceAll(marker,''));
+    const inline=r.sticker&&Object.hasOwn(emotes,r.sticker);
+    append(inline&&pos>=0?body.slice(0,pos):body);
+    if(inline){
+      text.append(sticker(r.sticker));
+      if(pos>=0)append(body.slice(pos+1));
+    }
+    return text;
   }
   function tray(show){
     $('stickers').hidden=!show;$('toggleEmotes').setAttribute('aria-expanded',String(show));
     if(!show)return;
     $('stickers').replaceChildren();
     for(const name of Object.keys(emotes).filter(owned)){
-      const b=button('',()=>{selectSticker(name);tray(false);area.focus();});
+      const b=button('',()=>{tray(false);selectSticker(name);});
       b.title=name;b.setAttribute('aria-label',name);b.append(sticker(name));$('stickers').append(b);
     }
     $('stickers').append(button('상점',openShop));$('stickers').scrollIntoView({block:'nearest'});
@@ -319,14 +484,14 @@
     reply=row?.id||'';$('replyBar').hidden=!reply;
     $('replyTarget').textContent=row?(row.author||'익명')+'님에게 답글':'';
     $('talkSend').textContent=reply?'답글 등록':'등록';
-    area.placeholder=reply?'답글을 입력하세요.':'이 문제에 대해 질문하거나 풀이를 남겨 보세요.';
+    area.dataset.placeholder=reply?'답글을 입력하세요.':'이 문제에 대해 질문하거나 풀이를 남겨 보세요.';
     if(row)writing(true);
     else if(wide)header();
   }
   $('replyCancel').onclick=()=>responding();
   function clearDraft(){
     if(wide)writing(false,false);
-    area.value='';countBody();selectSticker('');responding();attach('');tray(false);
+    area.replaceChildren();caret=null;countBody();responding();attach('');tray(false);
     $('talkAnonymous').checked=false;$('talkAnonymous').onchange();
   }
   function reset(){
@@ -334,7 +499,7 @@
     rows=[];mine.clear();votes.clear();cursor=null;
     $('talkRows').replaceChildren();$('talkLoading').textContent='';$('moreTalk').hidden=true;
   }
-  function hasDraft(){return !!(area.value.trim()||selected||imageData);}
+  function hasDraft(){return !!(draft().body.trim()||imageData);}
   function leave(){return !busy && (!hasDraft()||confirm('작성 중인 댓글과 첨부 사진을 지울까요?'));}
   function open(q=null){
     if(talk.open&&!leave())return;
@@ -434,8 +599,7 @@
     const tag=make('div','feed-tag');
     tag.append(make('strong','',label(q)),make('span','',r.reply?'답글':'댓글'),make('time','',when(r)),make('span','board-go','문제 보기 →'));
     const text=make('div','feed-preview');
-    if(r.body)text.append(make('span','feed-text',r.body));
-    if(r.sticker&&Object.hasOwn(emotes,r.sticker))text.append(sticker(r.sticker));
+    if(r.body||r.sticker)text.append(messageText(r,'feed-text'));
     if(r.photo)text.append(make('span','photo-chip','사진'));
     b.append(tag,text,make('div','feed-author',(r.author||'익명')+'  ·  추천 '+r.up+'   비추천 '+r.down));
     return b;
@@ -466,8 +630,7 @@
     if(missing)article.append(make('small','reply-missing','다른 페이지에 있거나 삭제된 댓글의 답글'));
     const top=byline(r);article.append(top);
     if(mine.has(r.id)||api.state.admin)top.append(button('삭제',()=>remove(r),'talk-delete'));
-    if(r.body)article.append(make('p','comment-text',r.body));
-    if(r.sticker&&Object.hasOwn(emotes,r.sticker))article.append(sticker(r.sticker));
+    if(r.body||r.sticker)article.append(messageText(r,'comment-text'));
     if(r.photo)article.append(photoButton(r));
     const actions=make('div','comment-actions');
     if(!r.reply)actions.append(button('답글',()=>{if(ensure())responding(r);},'answer-post'));
@@ -486,8 +649,9 @@
   function paint(){
     const active=rows.filter(r=>!r.deleted&&api.questions.has(r.thread));
     const box=$('talkRows');box.replaceChildren();
-    $('talkTotal').textContent=(question?'댓글 ':'최근 댓글 ')+active.length+($('moreTalk').hidden?'':'+');
-    $('talkLoading').textContent=active.length?'':!$('moreTalk').hidden?'더 보기를 눌러 다른 댓글을 확인하세요.':question?'아직 댓글이 없습니다. 첫 질문을 남겨 보세요.':'아직 댓글이 없습니다. 문제의 해설을 열고 댓글로 대화를 시작하세요.';
+    const total=question?counts.get(key(question))?.n:null;
+    $('talkTotal').textContent=(question?'댓글 ':'최근 댓글 ')+(total??(active.length+($('moreTalk').hidden?'':'+')));
+    $('talkLoading').textContent=active.length?'':!$('moreTalk').hidden?'더 보기를 눌러 다른 댓글을 확인하세요.':question?'아직 댓글이 없습니다. 첫 질문을 남겨 보세요.':'아직 댓글이 없습니다. 문제에서 댓글을 눌러 대화를 시작하세요.';
     if(!question){
       for(const r of active)box.append(feedPost(r,api.questions.get(r.thread)));
       return;
@@ -543,7 +707,8 @@
   $('composer').onsubmit=async e=>{
     e.preventDefault();
     if(!ensure())return;
-    const body=area.value.trim();
+    const {body:raw,selected}=draft(),body=raw.trim();
+    if(raw.length>2000){notice('댓글은 이모티콘을 포함해 2,000자 이내로 작성해 주세요.');area.focus();return;}
     if(!body&&!imageData&&!selected){notice('댓글을 쓰거나 이모티콘 또는 사진을 첨부해 주세요.');return;}
     if(handle==='관리자'&&!api.state.admin&&!$('talkAnonymous').checked){notice('관리자 권한을 확인할 수 없습니다. 계정을 확인하거나 익명으로 작성해 주세요.');return;}
     if(!navigator.onLine){notice('온라인에서 등록할 수 있습니다.');return;}

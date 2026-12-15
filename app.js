@@ -716,6 +716,7 @@
     const graded = Boolean(rec);
     const showAnswer = graded || (!blindReview() && !retrying.has(itemKey(item)) && prefs.reveal) || peeked.has(itemKey(item));
     const selection = pending[itemKey(item)] ?? [];
+    const openComments = () => window.SCHDiscussion.open(item);
 
     const card = el("article", {
       class: "card" + (item.structured ? " structured-card" : "") + (item.imported ? " imported-card" : "") + (item.photoQuestion ? " photo-card" : "") + (graded ? (rec.ok ? " done-ok" : " done-bad") : ""),
@@ -725,6 +726,8 @@
     card.append(
       el("div", { class: "meta" }, [
         el("span", { class: "no" }, `${Groups.number(item)}번`),
+        el('button',{type:'button',class:'comment-jump','data-icon':'chat',hidden:'',
+          'aria-haspopup':'dialog',onclick:openComments},el('span',{class:'comment-tally'})),
         el("span", {}, item.source),
         isSingle() ? el("span", {}, `· ${scopeAll ? shortTitle(subjectById.get(Groups.viewId(item.sid)).title) : item.section}`) : null,
         Study.wrongCount(record(item.no,item.sid)) ? el("span", { class: "wrong-count" }, `누적 오답 ${Study.wrongCount(record(item.no,item.sid))}회`) : null,
@@ -861,8 +864,8 @@
       } }, bookmarks[item.sid]?.[item.no] ? "보관 중" : "별도 보관");
     actions.append(bookmarkBtn);
     const reportBtn = el('button', {type:'button', class:'ghost report-question', onclick:()=>window.SCHReport?.open(item,reportBtn)}, '문제 오류 제보');
-    if(showAnswer)actions.append(el('button',{type:'button',class:'ghost discuss-question','data-icon':'chat',
-      'aria-haspopup':'dialog',onclick:()=>window.SCHDiscussion.open(item)},'댓글'));
+    actions.append(el('button',{type:'button',class:'ghost discuss-question','data-icon':'chat',
+      'aria-haspopup':'dialog',onclick:openComments},['댓글',el('span',{class:'comment-tally',hidden:''})]));
     actions.append(reportBtn);
     actions.append(el("span", { class: "saved-reason" }, getNote(item.no,item.sid).trim() || getAiNote(item.no,item.sid).trim() ? "메모로 자동 보관" : ""));
     actions.append(el("button", {
@@ -2422,7 +2425,7 @@
   let studyOwner = localStorage.getItem('dapchigi.sync.owner') || 'guest';
   window.addEventListener('beforeunload',event=>{if(aiDrafts.size){event.preventDefault();event.returnValue='';}});
   let deferredPreferences=null, deferredRemote=false;
-  const editing=()=>document.activeElement?.matches('textarea,[contenteditable="true"],#search');
+  const editing=()=>document.activeElement?.matches('textarea,[contenteditable="true"],[contenteditable="plaintext-only"],#search');
   const contentUpdates = new Set();
   function refreshCorrectedCards() {
     if (editing()) return;

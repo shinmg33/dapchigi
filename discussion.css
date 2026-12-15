@@ -39,6 +39,12 @@
 #progressDetails summary {font-weight:600}
 #communityProfile:not(:empty),#creditShop:not([hidden]) {display:flex; align-items:center; justify-content:space-between; font-size:.9rem; gap:8px; flex-wrap:wrap; padding:8px 0}
 #creditShop:not([hidden]) {color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:14px}
+.card .comment-tally {font-variant-numeric:tabular-nums; font-weight:700}
+.card .comment-jump[hidden],.card .comment-tally[hidden] {display:none}
+.meta .comment-jump:not([hidden]) {display:inline-flex; align-items:center; min-height:32px; min-width:40px; justify-content:center; padding:4px 9px; font-size:.8125rem; color:var(--accent); background:var(--accent-soft); border:0; border-radius:9px}
+.meta .comment-jump .ui-icon {width:16px; height:16px; margin:0 5px 0 0}
+.actions .discuss-question .comment-tally {margin-left:6px; padding:2px 6px; color:var(--accent); background:var(--accent-soft); border-radius:6px}
+@media(pointer:coarse){.meta .comment-jump:not([hidden]) {min-height:44px; min-width:44px}}
 body:has(.talk-modal[open]),body:has(#keyDialog[open]) {overflow:hidden}
 .talk-modal {width:min(48rem,calc(100% - 1.6rem)); max-height:90dvh; overscroll-behavior:contain; --gutter:22px; padding:0 var(--gutter) var(--gutter); line-height:1.55; font-size:.95rem; overflow-wrap:anywhere}
 .talk-modal button,.talk-modal input,.talk-modal textarea,.talk-modal select {font:inherit; min-width:0}
@@ -85,7 +91,7 @@ body:has(.talk-modal[open]),body:has(#keyDialog[open]) {overflow:hidden}
 .talk-row.reply {position:relative; padding:10px 12px 4px 38px; background:var(--surface)}
 .talk-row.reply::before {content:'↳'; color:var(--muted); position:absolute; top:9px; left:12px; font-size:1.2rem}
 .post-meta {min-height:30px; font-size:.875rem}
-.talk-row .comment-text {white-space:pre-wrap; line-height:1.7; margin:.18rem 0}
+.talk-row .comment-text {display:block; white-space:pre-wrap; line-height:1.7; margin:.18rem 0}
 .vote-pair {margin-left:auto; display:flex}
 #moreTalk {display:block; margin:14px auto}
 .content-dialog.discussion {width:min(58rem,calc(100% - 24px)); max-width:none; max-height:94dvh; padding:0 var(--gutter) var(--gutter)}
@@ -94,7 +100,12 @@ body:has(.talk-modal[open]),body:has(#keyDialog[open]) {overflow:hidden}
 .who input,.confirm-handle input {width:18px; height:18px; accent-color:var(--accent)}
 #talkName:disabled {opacity:1; color:var(--text); border:0; background:none; padding:0}
 #talkBody,#handle {background:var(--card); padding:10px 12px; margin-block:8px; font-size:1rem; min-height:44px; width:100%; border-radius:8px; border:1px solid var(--control-line); line-height:1.6}
-#talkBody {display:block; min-height:10.5rem; line-height:1.7; padding:14px; max-height:50dvh; resize:vertical; field-sizing:content; overflow-wrap:anywhere}
+#talkBody {display:block; min-height:10.5rem; line-height:1.7; padding:14px; max-height:50dvh; resize:vertical; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; word-break:normal; cursor:text}
+#talkBody.empty::before {content:attr(data-placeholder); color:var(--muted); pointer-events:none; float:left; height:0}
+#talkBody[aria-invalid=true]+#talkLength {color:var(--bad); font-weight:700}
+#talkBody .talk-emoji,.comment-text .talk-emoji {width:48px; height:44px; margin-inline:3px; vertical-align:middle}
+#talkBody .inline-emote {display:inline; user-select:all}
+#removeEmote {padding:5px 9px; margin-bottom:6px; font-size:.82rem; color:var(--muted)}
 #talkBody:focus {outline:2px solid var(--accent); outline-offset:1px}
 #talkLength {display:block; text-align:right; font-size:.78rem; color:var(--muted); font-variant-numeric:tabular-nums; margin:0 2px 7px}
 #composer .who {justify-content:flex-start; gap:12px}
@@ -112,7 +123,7 @@ body:has(.talk-modal[open]),body:has(#keyDialog[open]) {overflow:hidden}
 #handleForm:has(#handle[aria-invalid=true]) #handleStatus {color:var(--bad)}
 #registerHandle:disabled {opacity:.55}
 #registerHandle {width:100%; margin-top:16px}
-#talkPreview,#stickerPreview {display:flex; align-items:center; gap:8px; padding-bottom:10px; flex-wrap:wrap}
+#talkPreview {display:flex; align-items:center; gap:8px; padding-bottom:10px; flex-wrap:wrap}
 #talkPreview img {max-height:110px; max-width:100%}
 .comment-photo {display:block; padding:0; margin:8px 0; overflow:hidden; max-width:100%}
 .comment-photo:has(img) {padding:0; cursor:zoom-in}
@@ -123,7 +134,7 @@ body:has(.talk-modal[open]),body:has(#keyDialog[open]) {overflow:hidden}
 .feed-preview .talk-emoji {height:40px; width:44px; flex:none}
 .feed-preview .photo-chip {flex:none}
 .feed-text,.talk-row .comment-text,.sticker-alt {min-width:0; overflow-wrap:anywhere; word-break:normal}
-.talk-row>.talk-emoji {display:block; margin-block:5px; width:64px; height:58px; object-position:left center}
+.feed-preview .feed-text {white-space:pre-wrap}
 #jumpComposer {color:var(--accent); border:0; padding:4px 10px; background:var(--accent-soft)}
 .sticker-alt {font-size:.72rem}
 #stickers,#memeGrid,.picture-options {display:grid; gap:8px; grid-template-columns:repeat(auto-fill,minmax(88px,1fr)); margin:10px 0}
