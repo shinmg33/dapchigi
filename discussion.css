@@ -95,6 +95,10 @@ body:has(.talk-modal[open]),body:has(#keyDialog[open]) {overflow:hidden}
 #talkPrivacy {font-size:.8rem; color:var(--muted); margin:.65rem 0 0}
 #replyBar {color:var(--accent)}
 .choose-name {max-width:27rem}
+#handleStatus {margin:0 0 14px; font-size:.875rem; line-height:1.55; color:var(--accent)}
+#handle[aria-invalid=true] {border-color:var(--bad)}
+#handleForm:has(#handle[aria-invalid=true]) #handleStatus {color:var(--bad)}
+#registerHandle:disabled {opacity:.55}
 #registerHandle {width:100%; margin-top:16px}
 #talkPreview,#stickerPreview {display:flex; align-items:center; gap:8px; padding-bottom:10px; flex-wrap:wrap}
 #talkPreview img {max-height:110px; max-width:100%}

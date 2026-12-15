@@ -81,9 +81,10 @@
   const create=modal('chooseTitle','choose-name',[
     '<header><h2 id="chooseTitle">커뮤니티 아이디 만들기</h2><button id="cancelName">취소</button></header>',
     '<form id="handleForm"><p>글과 댓글에 표시할 아이디를 한 번만 정할 수 있습니다. 익명으로 작성할 때도 먼저 만들어 주세요.</p>',
-    '<label>아이디<input id="handle" type="text" minlength="2" maxlength="16" autocomplete="off" required placeholder="한글·영문·숫자·밑줄 2~16자"></label>',
+    '<label>아이디<input id="handle" type="text" maxlength="64" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="handleStatus" required placeholder="한글·영문·숫자·밑줄 2~16자"></label>',
+    '<p role="status" id="handleStatus"></p>',
     '<label class="confirm-handle"><input id="handleCheck" type="checkbox" required> 등록 후 변경할 수 없음을 확인했습니다.</label>',
-    '<p role="status" id="handleStatus"></p><button type="submit" class="talk-primary" id="registerHandle">이 아이디로 등록</button></form>'
+    '<button type="submit" class="talk-primary" id="registerHandle">이 아이디로 등록</button></form>'
   ].join(''));
   const area=$('talkBody'), subject=$('talkSubject');
   subject.add(new Option('전체 과목',''));
@@ -108,39 +109,70 @@
     $('talkName').disabled=!!handle || !ready;
     $('talkSend').disabled=busy||!ready;
   }
+  const handleInput=$('handle'), confirmation=$('handleCheck');
+  const normalizedName=()=>handleInput.value.trim().normalize('NFC');
+  let registering=false;
+  function nameError(name){
+    if(!/^[가-힣a-zA-Z0-9_]{2,16}$/.test(name))return '한글·영문·숫자·밑줄로 2~16자를 입력해 주세요.';
+    if(name==='관리자')return api.state.admin?'':'‘관리자’는 관리자 계정만 등록할 수 있습니다. 다른 아이디를 입력하거나 로그인 계정을 확인해 주세요.';
+    if(/^(익명|anonymous)/i.test(name))return '익명으로 시작하는 아이디는 사용할 수 없습니다. 글을 쓸 때 익명을 선택할 수 있어요.';
+    if(/^(운영자|관리자|admin|moderator|schlibrary)/i.test(name))return '운영진 명칭으로 시작하는 아이디는 사용할 수 없습니다.';
+    return '';
+  }
+  function validateName(){
+    const name=normalizedName(), error=nameError(name);
+    const invalid=!!handleInput.value&&!!error;
+    handleInput.setAttribute('aria-invalid',String(invalid));
+    $('handleStatus').textContent=registering?'등록 중…':invalid?error:name==='관리자'?'관리자 권한이 확인되었습니다.':'';
+    $('registerHandle').disabled=registering||!!error||!confirmation.checked;
+    handleInput.readOnly=confirmation.disabled=registering;
+    $('cancelName').textContent=registering?'닫기':'취소';
+    return !error&&confirmation.checked;
+  }
   function askName(){
     if(!logged()||!ready||handle||create.open)return;
-    $('handleForm').reset();$('handleStatus').textContent='';$('registerHandle').disabled=false;create.showModal();$('handle').focus();
+    if(!registering)$('handleForm').reset();
+    validateName();create.showModal();handleInput.focus();
   }
   $('cancelName').onclick=()=>create.close();
-  $('handle').oninput=()=>{$('handleCheck').checked=false;};
+  handleInput.oninput=()=>{confirmation.checked=false;validateName();};
+  confirmation.onchange=validateName;
   $('handleForm').onsubmit=async e=>{
     e.preventDefault();
-    if(!logged()||handle||!ready)return;
-    const name=$('handle').value.trim().normalize('NFC'), user=uid;
-    if(!/^[가-힣a-zA-Z0-9_]{2,16}$/.test(name)||/^(익명|운영자|관리자|admin|anonymous|moderator|schlibrary)/i.test(name)){
-      $('handleStatus').textContent='한글·영문·숫자·밑줄로 2~16자를 입력하세요. 익명과 운영자 명칭은 사용할 수 없습니다.';return;
-    }
+    if(!logged()||handle||!ready||registering||!validateName())return;
+    const name=normalizedName(), user=uid, gen=session;
     if(!navigator.onLine){$('handleStatus').textContent='온라인에서 등록해 주세요.';return;}
-    $('registerHandle').disabled=true;$('handleStatus').textContent='등록 중…';
+    registering=true;validateName();
     try{
       const w=api.db.batch();
       w.set(api.db.doc('talkProfiles/'+user),{name});
       w.set(api.db.doc('talkHandles/'+name.toLowerCase()),{uid:user});
       await w.commit();
-      if(uid!==user)return;
-      handle=name;profile();create.close();if(talk.open)area.focus();
+      if(session!==gen)return;
+      registering=false;handle=name;profile();create.close();
+      if(talk.open){notice('아이디를 등록했습니다. 댓글을 작성해 보세요.');area.focus();}
     }catch(ex){
-      if(uid===user)$('handleStatus').textContent=ex.code==='permission-denied'?'이미 사용 중이거나 등록할 수 없는 아이디입니다.':err(ex);
-    }finally{if(uid===user)$('registerHandle').disabled=false;}
+      if(session!==gen)return;
+      registering=false;validateName();
+      if(ex.code==='permission-denied'){
+        handleInput.setAttribute('aria-invalid','true');
+        $('handleStatus').textContent=nameError(name)||'이미 사용 중이거나 등록할 수 없는 아이디입니다. 다른 아이디를 입력해 주세요.';
+        handleInput.focus();
+      }else $('handleStatus').textContent=err(ex);
+    }
   };
+  let lastAdmin=false;
   function account(){
     const next=api.state.user?.uid||'';
+    if(lastAdmin!==api.state.admin){
+      lastAdmin=api.state.admin;
+      if(create.open&&normalizedName()==='관리자')validateName();
+    }
     if(uid===next)return;
     const previouslySignedIn=!!uid;
     ++session;++run;
     unwatch?.();unwatch=null;creditKeys=null;inventory=null;buying=false;if(shop.open)shop.close();
-    stopProfile?.();stopProfile=null;uid=next;handle='';ready=false;busy=false;
+    stopProfile?.();stopProfile=null;uid=next;handle='';ready=false;busy=false;registering=false;
     $('memeGrid').replaceChildren();$('shopStatus').textContent='';$('talkName').textContent='아이디 만들기';$('stickers').replaceChildren();
     if(create.open)create.close();
     $('handleForm').reset();$('handleStatus').textContent='';
@@ -473,6 +505,7 @@
     if(!ensure())return;
     const body=area.value.trim();
     if(!body&&!imageData&&!selected){notice('댓글을 쓰거나 밈콘 또는 사진을 첨부해 주세요.');return;}
+    if(handle==='관리자'&&!api.state.admin&&!$('talkAnonymous').checked){notice('관리자 권한을 확인할 수 없습니다. 계정을 확인하거나 익명으로 작성해 주세요.');return;}
     if(!navigator.onLine){notice('온라인에서 등록할 수 있습니다.');return;}
     const user=uid, q=question, gen=session, thread=key(q), ref=posts().doc();
     const data={thread,group:groups.viewId(q.sid),author:$('talkAnonymous').checked?'':handle,

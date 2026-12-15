@@ -109,7 +109,8 @@ service cloud.firestore {
     function talkId(id) { return id.matches('^[a-zA-Z0-9]{20}$'); }
     function validName(name) {
       return name is string && name.matches('^[가-힣a-zA-Z0-9_]{2,16}$')
-        && !name.lower().matches('^(익명|운영자|관리자|admin|anonymous|moderator|schlibrary).*');
+        && (!name.lower().matches('^(익명|운영자|관리자|admin|anonymous|moderator|schlibrary).*')
+          || (name=='관리자' && admin()));
     }
     match /talkProfiles/{uid} {
       allow get: if talkMember() && (uid==me() || admin());
@@ -175,6 +176,7 @@ service cloud.firestore {
         && d.body is string && d.body.size()<=2000 && (d.body.size()>0 || d.photo || d.sticker!='')
         && d.photo is bool && (!d.photo || existsAfter(photo(id))) && validReply(d)
         && exists(profile(me())) && (d.author=='' || d.author==get(profile(me())).data.name)
+        && (d.author!='관리자' || admin())
         && getAfter(owner(id)).data.uid==me() && getAfter(limitDoc()).data.id==id
         && getAfter(limitDoc()).data.at==request.time;
     }
