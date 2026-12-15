@@ -16,7 +16,7 @@ class QuestionReview(unittest.TestCase):
         cls.revisions = json.loads((ROOT / 'content/question-revisions.json').read_text(encoding='utf8'))
 
     def test_all_ids_and_reviewed_keys(self):
-        self.assertEqual(len(self.items), 9260)
+        self.assertEqual(len(self.items), 9262)
         for s in self.data['subjects']:
             directory = ROOT / 'content' / s['id']
             originals = [q for path in directory.glob('b*.questions.json') for q in json.loads(path.read_text(encoding='utf8'))]

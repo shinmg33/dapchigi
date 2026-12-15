@@ -13652,16 +13652,6 @@
       "score": 18.97,
       "runnerUp": null
     },
-    "26": {
-      "target": "book-71/4477",
-      "title": "폰빌레브란트병",
-      "term": "폰빌레브란트병",
-      "zones": [
-        "correct"
-      ],
-      "score": 24.47,
-      "runnerUp": null
-    },
     "27": {
       "target": "book-57/4013",
       "title": "비정상 자궁출혈",
@@ -16389,6 +16379,14 @@
         "section"
       ]
     },
+    "26": {
+      "target": "book-57/4013",
+      "title": "비정상 자궁출혈",
+      "term": "비정상 자궁출혈",
+      "zones": [
+        "section"
+      ]
+    },
     "28": {
       "target": "book-57/4013",
       "title": "비정상 자궁출혈",
@@ -16936,11 +16934,11 @@
       ]
     },
     "203": {
-      "target": "book-57/4014",
-      "title": "상피성 난소암",
-      "term": "난소암",
+      "target": "book-57/3998",
+      "title": "골반 종괴",
+      "term": "난소 낭종 꼬임, 파열",
       "zones": [
-        "correct"
+        "section"
       ]
     },
     "204": {
@@ -20266,6 +20264,17 @@
       "score": 17.2,
       "runnerUp": null
     },
+    "320": {
+      "target": "book-58/4041",
+      "title": "임신과 고혈압",
+      "term": "전자간증",
+      "zones": [
+        "correct",
+        "opening"
+      ],
+      "score": 27.77,
+      "runnerUp": null
+    },
     "323": {
       "target": "book-58/4041",
       "title": "임신과 고혈압",
@@ -21669,12 +21678,11 @@
       ]
     },
     "181": {
-      "target": "book-58/4042",
-      "title": "분만 전 태아안녕평가",
-      "term": "nst",
+      "target": "book-58/4031",
+      "title": "난산",
+      "term": "난산",
       "zones": [
-        "stem",
-        "opening"
+        "section"
       ]
     },
     "182": {
@@ -22232,14 +22240,6 @@
       ]
     },
     "318": {
-      "target": "book-58/4041",
-      "title": "임신과 고혈압",
-      "term": "임신 고혈압",
-      "zones": [
-        "section"
-      ]
-    },
-    "320": {
       "target": "book-58/4041",
       "title": "임신과 고혈압",
       "term": "임신 고혈압",
@@ -37291,6 +37291,18 @@
       "score": 22.77,
       "runnerUp": null
     },
+    "63-2": {
+      "target": "book-56/3965",
+      "title": "현훈",
+      "term": "어지럼증",
+      "zones": [
+        "section",
+        "opening",
+        "stem"
+      ],
+      "score": 19.77,
+      "runnerUp": null
+    },
     "10": {
       "target": "book-56/3964",
       "title": "감각신경성 난청",
@@ -44514,6 +44526,14 @@
       "zones": [
         "opening"
       ]
+    },
+    "208-2": {
+      "target": "book-56/3926",
+      "title": "뇌종양",
+      "term": "뇌수막종",
+      "zones": [
+        "stem"
+      ]
     }
   },
   "rm": {
@@ -45275,17 +45295,6 @@
     }
   },
   "cs": {
-    "24": {
-      "target": "book-66/4326",
-      "title": "기타 혈관 질환",
-      "term": "하지정맥류",
-      "zones": [
-        "opening",
-        "diagnosis"
-      ],
-      "score": 20.33,
-      "runnerUp": null
-    },
     "93": {
       "target": "book-66/4325",
       "title": "깊은정맥혈전증",
@@ -45409,6 +45418,14 @@
       "term": "<기흉>",
       "zones": [
         "section"
+      ]
+    },
+    "24": {
+      "target": "book-66/4326",
+      "title": "기타 혈관 질환",
+      "term": "하지정맥류",
+      "zones": [
+        "opening"
       ]
     },
     "25": {

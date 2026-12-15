@@ -53,8 +53,21 @@ const errors=[],pages=[];let browser,env;
  await admin.goto(base+'admin.html?subject=an&question=pdf-0340');await admin.waitForFunction(()=>window.SCHContent?.auth);await login(admin,editor);await admin.waitForFunction(()=>!document.querySelector('#adminWorkspace').hidden);
  await admin.waitForFunction(()=>document.querySelector('#reportsList').textContent.includes('원문과 답이 달라요.'));
  assert.equal(await admin.locator('.admin-report img').count(),0,'report text is not HTML');
+ assert.equal(await admin.locator('.reporter-id code').textContent(),reporter.uid);
  await admin.locator('.admin-report select').selectOption('reviewing');await admin.locator('.admin-report textarea').fill('근거를 대조하고 있습니다.');await admin.getByRole('button',{name:'처리 상태 저장',exact:true}).click();await admin.getByText('저장했습니다.',{exact:true}).waitFor();
  await learner.locator('.report-question').click();await learner.waitForFunction(()=>document.querySelector('#reportPrevious').textContent.includes('근거를 대조'));await learner.locator('#reportClose').click();
+ await learner.locator('#toggleSettings').click();
+ await learner.locator('#openAccount').click();
+ await learner.waitForFunction(()=>document.querySelector('#accountCredit').textContent==='1');
+ assert.equal(await learner.locator('#accountUid').textContent(),reporter.uid);
+ assert.equal(await learner.locator('#accountReports img').count(),0);
+ await learner.locator('.inbox-item summary').click();
+ assert.match(await learner.locator('.inbox-reply').innerText(),/근거를 대조/);
+ assert.match(await learner.locator('.inbox-item a').getAttribute('href'),/subject=an&question=pdf-0340/);
+ await learner.locator('#accountBadge').waitFor({state:'hidden'});
+ assert(await learner.locator('#accountDialog').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+ await learner.screenshot({path:path.join(out,'account-mobile.png')});
+ await learner.locator('#closeAccount').click();await learner.locator('#toggleSettings').click();
  // Preserve a real learning attempt and memo on correction.
  await learner.locator('.choice').nth(4).click();await learner.locator('.memo-btn').click();await learner.locator('.memo-box textarea').fill('보존할 메모');await learner.locator('.memo-box textarea').blur();
  await admin.waitForFunction(()=>document.querySelector('#editorVersion').textContent.includes('없습니다'));
@@ -79,6 +92,16 @@ const errors=[],pages=[];let browser,env;
  const conflict=await admin.evaluate(async()=>{try{const q=SCHContent.questions.get('an~pdf-0340'),d=SCHContent.corrections.get('an~pdf-0340');await SCHContent.saveCorrection(q,d,0);return 'unexpected';}catch(e){return e.message;}});assert.match(conflict,/다른 창/);
  await admin.locator('#loadHistory').click();await admin.waitForFunction(()=>document.querySelector('#correctionHistory').textContent.includes('1판'));
  await admin.screenshot({path:path.join(out,'admin-desktop.png'),fullPage:false});
+ // Use the emulator clock rule, without adjusting the test account's permissions.
+ const sentAt=await learner.evaluate(async()=>{
+   const s=await SCHContent.db.doc('reportLimits/'+SCHContent.state.user.uid).get();
+   return s.data().lastSubmittedAt.toMillis();
+ });
+ await learner.waitForFunction(t=>Date.now()-t>10500,sentAt,{polling:500});
+ await learner.evaluate(()=>SCHContent.submitReport(SCHContent.questions.get('an~pdf-0340'),'해설','같은 문항 추가 제보'));
+ await learner.waitForFunction(()=>document.querySelector('#accountReports').textContent.includes('같은 문항 추가 제보'));
+ assert.equal(await learner.locator('#accountCredit').textContent(),'1');
+ assert.equal(await learner.locator('.inbox-reply').count(),0);
  // Re-answer corrected key, withdraw and verify the old grading is stale again.
  await learner.locator('.choice').nth(1).click();await learner.locator('.result.ok').waitFor();
  await admin.locator('#withdrawCorrection').click();await admin.waitForFunction(()=>document.querySelector('#editorStatus').textContent.includes('중단했습니다'));
@@ -88,6 +111,13 @@ const errors=[],pages=[];let browser,env;
  // Restore from history becomes a new audited revision, never overwrites history.
  await admin.locator('#loadHistory').click();await admin.getByRole('button',{name:/1판 .*편집기에 불러오기/}).click();await admin.locator('#publishCorrection').click();await admin.waitForFunction(()=>document.querySelector('#editorVersion').textContent.includes('3판'));
  // Administrator sign-out removes private report content and editor drafts from DOM.
+ await learner.evaluate(()=>firebase.auth().signOut());
+ await learner.waitForFunction(()=>document.querySelector('#accountUid').textContent==='');
+ assert.equal(await learner.locator('#accountCredit').textContent(),'—');
+ assert.equal(await learner.locator('.inbox-item').count(),0);
+ await login(learner,editor);
+ await learner.waitForFunction(()=>document.querySelector('#accountCredit').textContent==='0');
+ assert.equal(await learner.locator('.inbox-item').count(),0);
  await admin.locator('#adminLogout').click();await admin.waitForFunction(()=>document.querySelector('#adminWorkspace').hidden);assert.equal(await admin.locator('#reportsList').textContent(),'');assert.equal(await admin.locator('#editExplanation').inputValue(),'');
  assert.deepEqual(errors,[]);for(const p of [learner,guest])assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'mobile overflow');
  console.log(JSON.stringify({status:'passed',checks:['3 corrected source questions','guest draft and verified report','admin access isolation','private reply','publish to two devices including guest','XSS-safe text','memo and attempt preservation','offline cache','revision conflict','immutable history restore','withdrawal regrading','logout privacy','mobile layout']}));

@@ -88,7 +88,9 @@
         const status=node('select');status.setAttribute('aria-label','제보 처리 상태');for(const [value,text] of Object.entries(C.statuses))status.add(new Option(text,value));status.value=r.status;
         const reply=node('textarea');reply.setAttribute('aria-label','제보자에게 전달할 답변');reply.maxLength=2000;reply.value=r.moderatorNote;reply.placeholder='제보자에게 전달할 답변 (선택)';
         const save=node('button','처리 상태 저장'),message=node('p');save.type='button';message.setAttribute('role','status');save.onclick=async()=>{save.disabled=true;try{await api.moderate(doc.id,status.value,reply.value);message.textContent='저장했습니다.';}catch(e){message.textContent=api.errorMessage(e);}finally{save.disabled=false;}};
-        box.append(b,node('p',`${r.category} · ${date(r.lastSubmittedAt)}`),node('p',r.message),status,reply,save,message);$('reportsList').append(box);
+        const reporter=node('div','제보자 ID ','reporter-id');
+        reporter.append(node('code',r.uid));
+        box.append(b,reporter,node('p',`${r.category} · ${date(r.lastSubmittedAt)}`),node('p',r.message),status,reply,save,message);$('reportsList').append(box);
       }
       reportCursor=snapshot.docs.at(-1);$('moreReports').hidden=snapshot.size<30;$('reportsStatus').textContent=$('reportsList').childElementCount?`${$('reportsList').childElementCount}건 표시`:'접수된 제보가 없습니다.';
     }catch(e){if(run===reportsRun)$('reportsStatus').textContent=api.errorMessage(e);}finally{$('moreReports').disabled=false;}

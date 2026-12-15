@@ -6,12 +6,12 @@ class AnswerResolutions(unittest.TestCase):
     def test_reviewed_keys_and_original_explanations(self):
         data=json.loads((ROOT/'data.js').read_text(encoding='utf-8').removeprefix('window.DAPCHIGI = ').rstrip(';\n'))
         items={(s['id'],str(i['no'])):i for s in data['subjects'] for i in s['items']}
-        self.assertEqual(len(items),9260)
+        self.assertEqual(len(items),9262)
         resolutions=json.loads((ROOT/'content/answer-resolutions.json').read_text(encoding='utf-8'))
         revisions=json.loads((ROOT/'content/explanation-revisions.json').read_text(encoding='utf-8'))
         grouped=json.loads((ROOT/'content/grouped-review.json').read_text(encoding='utf8'))
         overlays=[json.loads((ROOT/f'content/{name}.json').read_text(encoding='utf8'))
-                  for name in ['case-context','reading-repairs','ent-repairs','focus-repairs']]
+                  for name in ['case-context','reading-repairs','ent-repairs','focus-repairs','feedback-repairs']]
         for sid,entries in resolutions.items():
             for no,r in entries.items():
                 q=items[sid,no]

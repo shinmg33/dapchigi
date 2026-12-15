@@ -4,3 +4,46 @@
 .admin-page{max-width:1200px;margin:auto;padding:1rem 1.2rem 5rem}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}.admin-top h1{font-size:1.4rem;margin:0}.admin-auth{border-bottom:1px solid var(--line,#46505c);padding:1rem 0}.admin-columns{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2fr);gap:1.5rem;margin-top:1.5rem}.admin-box{padding:1.1rem;background:var(--card,#19232f);border:1px solid var(--line,#46505c);border-radius:14px;min-width:0}.admin-box h2{font-size:1.1rem;margin:0 0 1rem}.admin-report{border-top:1px solid var(--line,#46505c);padding:1rem 0;overflow-wrap:anywhere}.admin-report p{white-space:pre-wrap}.admin-report button{text-align:left;max-width:100%;overflow-wrap:anywhere}.admin-report select,.admin-report textarea{width:100%;box-sizing:border-box;margin:.4rem 0}.admin-report textarea{min-height:5rem;font:inherit}.admin-results{max-height:19rem;overflow-y:auto;display:grid;gap:.4rem;margin:.8rem 0}.admin-results button{text-align:left;padding:.7rem;overflow-wrap:anywhere}.admin-source{border-block:1px solid var(--line,#46505c);padding:.8rem 0;margin:1rem 0}.admin-source img{max-width:100%;height:auto;background:white;border-radius:8px;margin:.5rem 0}.admin-preview{padding:1rem;border:1px solid var(--line,#46505c);border-radius:10px;margin:1rem 0}.admin-answer-options label{display:flex;align-items:flex-start;gap:.6rem;margin:.6rem 0}.admin-answer-options input{margin-top:.35rem;flex:none}.admin-status{min-height:1.5em;overflow-wrap:anywhere}.admin-history{display:grid;gap:.5rem;margin-top:1rem}.admin-history button{text-align:left}.admin-original-text{max-height:32rem;overflow:auto;line-height:1.7}.admin-editor fieldset{border:1px solid var(--line,#46505c);border-radius:8px;min-width:0}.admin-editor legend{padding:0 .4rem}.admin-editor .inline-label{display:flex;align-items:center;gap:.5rem}.admin-danger{color:#ffb7af}.admin-page button,.content-dialog button{min-height:44px}.admin-page a{color:var(--accent,#8cb8ff)}
 @media(max-width:800px){.admin-columns{grid-template-columns:1fr}.admin-page{padding:1rem .75rem 4rem}.admin-box{padding:.9rem}.content-dialog{padding:1rem}.admin-reports{order:2}.admin-editor{order:1}}
 @media(prefers-color-scheme:light){.content-dialog,.admin-box{background:var(--card,#fff);color:var(--text,#162335)}}
+
+.account-entry {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px}
+.account-entry .panel-heading {margin:0}
+#openAccount {display:inline-flex; align-items:center; gap:8px; min-height:44px}
+#accountBadge {font-size:.8rem; color:var(--accent); font-weight:650}
+#toggleSettings.has-replies {position:relative}
+#toggleSettings.has-replies::after,.unread .inbox-state::before {content:""; width:8px; height:8px; border-radius:50%; background:var(--accent); display:inline-block}
+#toggleSettings.has-replies::after {position:absolute; top:4px; right:4px}
+#accountDialog {max-height:min(88dvh,52rem); overscroll-behavior:contain; line-height:1.55; overflow-wrap:anywhere}
+body:has(#accountDialog[open]) {overflow:hidden}
+#accountDialog .content-dialog-head {position:sticky; top:-1.4rem; z-index:1; background:var(--card); padding:.65rem 0; margin-top:-.65rem; border-bottom:1px solid var(--line)}
+#accountDialog h3 {margin:0; font-size:1rem}
+#accountOwner,#accountTotal,#accountStatus,.credit-help,.reporter-id,#accountInfo,.inbox-item small {font-size:.875rem; color:var(--muted)}
+#accountOwner {margin:1rem 0 .45rem}
+.account-progress {padding:1rem; border-radius:14px; background:color-mix(in srgb,var(--accent) 7%,var(--card)); font-variant-numeric:tabular-nums}
+.account-progress>div {display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+#accountPercent,#accountCredit,.inbox-item a,.inbox-reply strong,.inbox-state.answered {color:var(--accent)}
+#accountPercent {font-size:1.25rem}
+#accountProgress {display:block; width:100%; height:8px; border:0; border-radius:6px; overflow:hidden; margin:.6rem 0; accent-color:var(--accent); background:var(--line)}
+#accountProgress::-webkit-progress-bar {background:var(--line)}
+#accountProgress::-webkit-progress-value {background:var(--accent); border-radius:6px}
+#accountTotal {margin:0}
+.account-numbers {display:grid; grid-template-columns:repeat(3,1fr); text-align:center; margin:1rem 0 0; padding-top:1rem; border-top:1px solid var(--line)}
+.account-numbers div+div {border-left:1px solid var(--line)}
+.account-numbers dt {font-size:.84rem; color:var(--muted)}
+.account-numbers dd {font-size:1.25rem; font-weight:700; margin:.15rem 0 0}
+.account-inbox {margin-top:1.4rem}
+.credit-help {margin:.4rem 0; word-break:keep-all}
+#accountStatus {margin:1rem 0 .45rem}
+.inbox-item {border-top:1px solid var(--line); padding:.2rem 0}
+.inbox-item summary {display:grid; grid-template-columns:auto 1fr; column-gap:.65rem; align-items:baseline; font-size:.94rem}
+.inbox-item summary::-webkit-details-marker {display:none}
+.inbox-item small {grid-column:2}
+.inbox-state {display:flex; align-items:center; gap:5px; color:var(--muted); font-size:.85rem; font-weight:650}
+.inbox-state::after {content:"＋"}
+.inbox-item[open] .inbox-state::after {content:"−"}
+.inbox-item p {white-space:pre-wrap; margin:.3rem 0 0}
+.inbox-reply {margin:.15rem 0 1rem; padding:.85rem 1rem; border-radius:10px; background:color-mix(in srgb,var(--accent) 9%,var(--card))}
+.inbox-item a {display:inline-flex; align-items:center; min-height:44px}
+#accountInfo {border-top:1px solid var(--line); margin-top:1rem}
+.reporter-id {margin:.8rem 0}
+.reporter-id code,#accountUid {user-select:all; overflow-wrap:anywhere; color:var(--text)}
+@media(max-width:800px){#accountDialog .content-dialog-head {top:-1rem}.account-progress {padding:.85rem}}

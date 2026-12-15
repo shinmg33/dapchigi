@@ -632,6 +632,7 @@
     const img = el('img', {src:page.src, alt:label, loading:'lazy'});
     img.style.cssText = `width:${page.size[0]/width*100}%;left:${-x0/width*100}%;top:${-y0/height*100}%;`;
     const clip = el('button', {type:'button', class:'source-clip', 'aria-label':`${label} 확대`}, img);
+    if (page.faintScan) img.classList.add('faint-scan');
     clip.style.aspectRatio = `${width} / ${height}`;
     clip.style.maxWidth = `${Math.max(260, width*2)}px`;
     clip.addEventListener('click', () => {
@@ -964,6 +965,12 @@
           ? el('span', {'aria-current':'page'}, `${part.no.replace(/^pdf-0*/, '')}번 · ${part.source} · 현재 문항`)
           : el('a', {href:'?' + new URLSearchParams({subject:item.sid,question:part.no})}, `${part.no.replace(/^pdf-0*/, '')}번 · ${part.source}`)))),
       ]));
+      if (item.sourcePair) {
+        const other = window.SCHContent.questions.get(window.SCHContentCore.key(item.sid,item.sourcePair));
+        if (other) expWrap.append(el('p',{class:'source-pair'},el('a',{
+          href:'?' + new URLSearchParams({subject:other.sid,question:other.no})
+        }, `따로 풀기 · ${Groups.number(other)}번 · ${other.source}`)));
+      }
       const sourceSection = item.adminCorrection ? el('details', {class:'related-source-explanation'}, el('summary',{},'정정 전 해설·원문 확인')) : expWrap;
       if (item.sourceExplanationDisputed && item.aiExplanation) {
         sourceSection.append(el('p',{class:'review-caution'},'원문 해설에 주의가 필요합니다. ' + item.aiExplanation.reason));
@@ -1271,7 +1278,36 @@
     window.scrollTo({ top: 0 });
   }
 
+  function updateAccountStats() {
+    const dialog = $('#accountDialog');
+    if (!dialog?.open) return;
+    let solved = 0, wrong = 0;
+    for (const item of allItems) {
+      const r = record(item.no,item.sid);
+      if (!r) continue;
+      solved++;
+      if (Study.inWrongReview(r)) wrong++;
+    }
+    const total = allItems.length;
+    const format = n => n.toLocaleString('ko-KR');
+    const progressBar = $('#accountProgress');
+    progressBar.max = total || 1;
+    progressBar.value = solved;
+    const pct = total ? solved * 100 / total : 0;
+    $('#accountPercent').textContent = pct > 0 && pct < 0.1 ? '0.1% 미만' : (Math.floor(pct*10)/10) + '%';
+    $('#accountTotal').textContent = '전체 ' + format(total) + '문제 중 ' + format(total-solved) + '문제 남음';
+    $('#accountSolved').textContent = format(solved);
+    $('#accountWrong').textContent = format(wrong);
+  }
+  $('#openAccount')?.addEventListener('click', () => {
+    $('#accountDialog').showModal();
+    $('#accountDialog').scrollTop = 0;
+    updateAccountStats();
+  });
+  $('#closeAccount')?.addEventListener('click', () => $('#accountDialog').close());
+
   function renderStats() {
+    updateAccountStats();
     const items = scopeItems();
     const recs = items.map((it) => record(it.no,it.sid)).filter(Boolean);
     const ok = recs.filter((r) => r.ok).length;
@@ -1365,6 +1401,7 @@
     document.body.style.overflow = "hidden";
     lightboxZoom = 1;
     lightboxRegion = region;
+    box.querySelector("img").classList.toggle('faint-scan', Boolean(region?.faintScan));
     box.querySelector("img").onload = resizeLightbox;
     box.querySelector("img").src = src;
     box.hidden = false;
@@ -1413,6 +1450,7 @@
   // ---- events ----
 
   function onKey(e) {
+    if (e.target.closest('dialog')) return;
     if (e.key === "Escape") {
       if (!$("#lightbox").hidden) { closeLightbox(); return; }
       if (!$("#canvasModal").hidden) { $("#canvasModal").hidden = true; return; }

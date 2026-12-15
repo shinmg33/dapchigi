@@ -7,9 +7,9 @@ from pathlib import Path
 from tools.source_tables import apply_source_tables, explanation_text
 
 CONTENT = Path(__file__).resolve().parents[1] / 'content'
-REPAIRS = ['reading-repairs', 'ent-repairs', 'focus-repairs']
+REPAIRS = ['reading-repairs', 'ent-repairs', 'focus-repairs', 'feedback-repairs']
 TABLES = ['table-additions', 'ent-table-additions', 'focus-tables']
-SUPPLEMENTS = ['supplement-review', 'supplement-ent', 'supplement-more', 'supplement-pedi-em', 'supplement-split']
+SUPPLEMENTS = ['supplement-review', 'supplement-ent', 'supplement-more', 'supplement-pedi-em', 'supplement-feedback', 'supplement-split']
 EXPLANATIONS = ['learnerExplanation','questionExplanation','recoveredExplanation','originalAnswerText']
 
 
@@ -152,6 +152,9 @@ def apply_study_review(subjects, catalog):
                 changed.add(n)
         for n, change in updates.items():
             revise(by_id[n], change)
+            feedback = records['feedback-repairs'].get(sid,{}).get(n,{}).get('changes',{})
+            if set(feedback) & {'choices','answer','questionFigureRegions'}:
+                by_id[n]['gradingVersion'] = 'feedback-1.13'
         for n, r in records['case-context'].get(sid,{}).items():
             if not r.get('sourceExcerpt'):
                 continue
@@ -166,6 +169,11 @@ def apply_study_review(subjects, catalog):
             if n in by_id or not re.fullmatch(re.escape(r['peer']) + r'-\d+',n):
                 raise ValueError(f'{sid}:{n} invalid split ID')
             q = split_item(r,by_id[r['peer']],n)
+            if r.get('linkPair'):
+                parent = by_id[r['peer']]
+                if 'sourcePair' in parent:
+                    raise ValueError(f'{sid}:{n} duplicate linked variant')
+                parent['sourcePair'], q['sourcePair'] = n, r['peer']
             items.append(q)
             by_id[n] = q
             changed.add(n)

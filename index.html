@@ -56,7 +56,10 @@
   </section>
   <section id="appSettings" class="study-controls settings-controls" aria-labelledby="settingsHeading" hidden>
     <div class="controls-inner">
-        <h2 id="settingsHeading" class="panel-heading">설정</h2>
+        <div class="account-entry">
+          <h2 id="settingsHeading" class="panel-heading">설정</h2>
+          <button type="button" id="openAccount" aria-haspopup="dialog" aria-controls="accountDialog">내 계정 <span id="accountBadge" hidden></span></button>
+        </div>
         <div class="settings-grid">
           <section class="control-section" aria-labelledby="toolsHeading"><h2 id="toolsHeading">학습 도구</h2>
             <label class="toggle"><input type="checkbox" id="reveal" name="reveal"> 답 바로 보기</label>
@@ -76,6 +79,30 @@
     </div>
   </section>
   <section class="study-overview" aria-label="현재 학습 현황"><h2 class="active-subj-pill" id="activeSubjPill"></h2><div class="stats" id="stats" role="status"></div></section>
+
+  <dialog id="accountDialog" class="content-dialog" aria-labelledby="accountTitle">
+    <div class="content-dialog-head"><h2 id="accountTitle">내 계정</h2><button id="closeAccount" type="button" class="ghost" autofocus>닫기</button></div>
+    <p id="accountOwner"></p>
+    <section class="account-progress" aria-labelledby="accountStudy">
+      <div><h3 id="accountStudy">전체 진도율</h3><strong id="accountPercent"></strong></div>
+      <progress id="accountProgress" aria-label="전체 진도율"></progress>
+      <p id="accountTotal"></p>
+      <dl class="account-numbers">
+        <div><dt>푼 문제</dt><dd id="accountSolved">0</dd></div>
+        <div><dt>오답노트</dt><dd id="accountWrong">0</dd></div>
+        <div><dt>크레딧</dt><dd id="accountCredit">—</dd></div>
+      </dl>
+    </section>
+    <section class="account-inbox" aria-labelledby="inboxTitle">
+      <h3 id="inboxTitle">내 제보와 답변</h3>
+      <p class="credit-help">한 문제를 처음 제보하면 1크레딧이 쌓입니다. 같은 문제를 다시 제보하면 기존 내용이 갱신됩니다.</p>
+      <p role="status" id="accountStatus"></p>
+      <button type="button" id="accountLogin" hidden>Google로 로그인</button>
+      <button type="button" id="accountRetry" hidden>다시 불러오기</button>
+      <div id="accountReports"></div>
+    </section>
+    <details id="accountInfo" hidden><summary>내 계정 ID</summary><code id="accountUid"></code></details>
+  </dialog>
 
   <dialog id="installDialog" class="download-dialog" aria-labelledby="installTitle">
     <h2 id="installTitle">SCH library 설치</h2>

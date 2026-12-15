@@ -11,7 +11,7 @@ class LegacySources(unittest.TestCase):
         cls.subjects=json.loads((ROOT/'data.js').read_text(encoding='utf-8').removeprefix('window.DAPCHIGI = ').rstrip(';\n'))['subjects']
 
     def test_every_existing_id_has_sources_and_valid_rectangles(self):
-        self.assertEqual(sum(len(s['items']) for s in self.subjects[:14]),7731)
+        self.assertEqual(sum(len(s['items']) for s in self.subjects[:14]),7733)
         for s in self.subjects[:14]:
             expected={str(q['no']) for path in (ROOT/'content'/s['id']).glob('b*.questions.json') for q in load(path)}
             expected.update(c['no'] for r in load(ROOT/'content/grouped-review.json').get(s['id'],{}).values() for c in r.get('children',[]))
