@@ -60,17 +60,20 @@ body:has(.talk-modal[open]),body:has(#keyDialog[open]) {overflow:hidden}
 #talkLogin p {color:var(--muted); margin-bottom:1.25rem}
 #threadHead {background:var(--surface); padding:14px 16px; border-radius:10px; font-size:.9rem}
 #threadLabel {color:var(--accent)}
-#openProblem {float:right; font-size:.825rem}
 #threadStem {clear:both; margin:.4rem 0 0; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
-#feedTools label {display:flex; gap:10px; margin:0; align-items:center}
-#feedTools select {max-width:min(45vw,18rem); width:auto}
+#feedTools label {display:flex; gap:10px; margin:0; align-items:center; flex:1; min-width:0; white-space:nowrap}
+#feedTools select {max-width:22rem; flex:1; font-size:1rem}
+#feedTools p {flex-basis:100%; font-size:.85rem; color:var(--muted); margin:0}
 .discussion-controls {border-bottom:2px solid var(--accent); margin-top:14px; padding-bottom:6px}
 .discussion-controls h3 {font-size:.975rem; margin:0}
 #talkSort {display:flex}
 #talkSort button,.comment-actions button,.talk-delete,#replyCancel {border:none; background:none; padding:4px 9px; font-size:.82rem; color:var(--muted); font-weight:500}
 #talkSort button[aria-pressed=true],.comment-actions .upvote[aria-pressed=true] {color:var(--accent); background:var(--accent-soft); font-weight:700}
 .comment-actions .downvote[aria-pressed=true] {background:var(--bad-bg); color:var(--bad)}
-.discussion .feed-post {display:block; width:100%; text-align:left; border:0; border-bottom:1px solid var(--line); border-radius:0; background:none; padding:14px 6px; font-weight:400; line-height:1.6}
+.discussion .feed-post {display:block; width:100%; text-align:left; color:var(--text); text-decoration:none; border:0; border-bottom:1px solid var(--line); border-radius:0; background:none; padding:14px 6px; font-weight:400; line-height:1.6}
+.feed-tag .board-go {color:var(--accent); font-weight:600}
+.talk-row.board-hit {background:var(--accent-soft); box-shadow:inset 3px 0 var(--accent); padding-inline-start:14px}
+.talk-row.reply.board-hit {padding-inline-start:34px}
 .feed-post:hover,.comment-actions button:not(:disabled):hover {background:var(--surface)}
 .feed-tag strong {color:var(--accent)}
 .feed-tag span,.feed-tag time,.feed-author,.post-meta time,.post-meta .anonymous,.reply-missing,.photo-chip {font-size:.8rem; color:var(--muted)}
@@ -85,12 +88,21 @@ body:has(.talk-modal[open]),body:has(#keyDialog[open]) {overflow:hidden}
 .talk-row .comment-text {white-space:pre-wrap; line-height:1.7; margin:.18rem 0}
 .vote-pair {margin-left:auto; display:flex}
 #moreTalk {display:block; margin:14px auto}
-#composer {margin-top:18px; padding:14px; border:1px solid var(--line); background:var(--surface); border-radius:12px}
+.content-dialog.discussion {width:min(58rem,calc(100% - 24px)); max-width:none; max-height:94dvh; padding:0 var(--gutter) var(--gutter)}
+#composer {margin-top:18px; border-top:1px solid var(--line); padding-top:12px}
 .who label,.choose-name label.confirm-handle {display:flex; align-items:center; margin:0; gap:6px}
 .who input,.confirm-handle input {width:18px; height:18px; accent-color:var(--accent)}
 #talkName:disabled {opacity:1; color:var(--text); border:0; background:none; padding:0}
 #talkBody,#handle {background:var(--card); padding:10px 12px; margin-block:8px; font-size:1rem; min-height:44px; width:100%; border-radius:8px; border:1px solid var(--control-line); line-height:1.6}
-#talkBody {display:block; resize:vertical; min-height:84px; max-height:28dvh}
+#talkBody {display:block; min-height:10.5rem; line-height:1.7; padding:14px; max-height:50dvh; resize:vertical; field-sizing:content; overflow-wrap:anywhere}
+#talkBody:focus {outline:2px solid var(--accent); outline-offset:1px}
+#talkLength {display:block; text-align:right; font-size:.78rem; color:var(--muted); font-variant-numeric:tabular-nums; margin:0 2px 7px}
+#composer .who {justify-content:flex-start; gap:12px}
+#composer .who label {display:flex; align-items:center; gap:6px; margin:0; white-space:nowrap}
+#composer .who label input {margin:0}
+#composer #talkName:disabled {min-width:0; overflow:hidden; max-width:48%; text-overflow:ellipsis; white-space:nowrap}
+#wideComposer {margin-left:auto; color:var(--accent); border:0; background:var(--accent-soft)}
+#composer .composer-actions {gap:6px}
 #talkSend {margin-left:auto}
 #talkPrivacy {font-size:.8rem; color:var(--muted); margin:.65rem 0 0}
 #replyBar {color:var(--accent)}
@@ -140,7 +152,9 @@ body:has(.talk-modal[open]),body:has(#keyDialog[open]) {overflow:hidden}
  .talk-modal header {min-height:58px; margin-bottom:12px}
  .talk-modal button {min-height:42px; padding-inline:8px}
  #talkSort button,.comment-actions button {padding-inline:6px; font-size:.78rem}
- #composer {padding:10px}
+ .content-dialog.discussion {width:100%; max-height:100dvh; height:100dvh; border:0; border-radius:0; padding-bottom:max(12px,env(safe-area-inset-bottom))}
+ .discussion header {padding-top:max(8px,env(safe-area-inset-top))}
+ #composer {padding:10px 0 0}
  .composer-actions {gap:5px}
  .composer-actions button {padding-inline:7px; font-size:.8rem}
  #talkSend {min-width:54px}
@@ -150,4 +164,31 @@ body:has(.talk-modal[open]),body:has(#keyDialog[open]) {overflow:hidden}
  .talk-row.reply {padding-left:28px}
  .talk-row.reply::before {left:7px}
  .talk-modal .talk-primary {font-size:.875rem}
+}
+.content-dialog.discussion.writing[open] {
+  position:fixed; top:var(--writing-top,0); bottom:auto; margin:0 auto;
+  width:min(70rem,100%); height:var(--writing-height,100dvh); max-height:none;
+  border-radius:0; border-block:0; box-sizing:border-box; display:flex; flex-direction:column;
+  padding-bottom:max(10px,env(safe-area-inset-bottom));
+}
+.writing #talkMain>:not(#composer),.writing #wideComposer {display:none}
+.writing #talkMain,.writing #composer {display:flex; flex-direction:column; flex:1 0 auto}
+.writing header {margin-bottom:4px}
+.writing #composer {padding:0; margin:0; border:0}
+.writing #talkBody {field-sizing:fixed; flex:1 1 0; min-height:9rem; max-height:none; resize:none}
+.writing .who {min-height:44px}
+.writing #composer .who label {margin-left:auto}
+.writing .composer-actions {position:sticky; bottom:0; padding-block:4px; background:var(--card)}
+.writing #stickers {max-height:min(22dvh,185px)}
+.writing #talkPreview img {max-height:min(15dvh,100px)}
+.writing #replyBar {background:var(--surface); border-radius:8px; padding:0 10px}
+@media(max-width:380px){
+ #composer .composer-actions {gap:4px}
+ #composer .composer-actions button {padding-inline:6px; font-size:.78rem}
+ #composer .who {gap:6px}
+ #wideComposer {padding-inline:5px}
+}
+@media(max-height:500px){
+ .writing header {padding-block:2px; min-height:46px}
+ .writing #talkBody {min-height:6rem}
 }

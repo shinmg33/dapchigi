@@ -861,8 +861,9 @@
       } }, bookmarks[item.sid]?.[item.no] ? "보관 중" : "별도 보관");
     actions.append(bookmarkBtn);
     const reportBtn = el('button', {type:'button', class:'ghost report-question', onclick:()=>window.SCHReport?.open(item,reportBtn)}, '문제 오류 제보');
-    const discuss = el('button', {type:'button', class:'ghost discuss-question', 'aria-haspopup':'dialog', onclick:()=>window.SCHDiscussion.open(item)}, '댓글');
-    actions.append(discuss,reportBtn);
+    if(showAnswer)actions.append(el('button',{type:'button',class:'ghost discuss-question','data-icon':'chat',
+      'aria-haspopup':'dialog',onclick:()=>window.SCHDiscussion.open(item)},'댓글'));
+    actions.append(reportBtn);
     actions.append(el("span", { class: "saved-reason" }, getNote(item.no,item.sid).trim() || getAiNote(item.no,item.sid).trim() ? "메모로 자동 보관" : ""));
     actions.append(el("button", {
       type: "button",

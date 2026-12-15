@@ -64,17 +64,17 @@
     box.innerHTML=html;document.body.append(box);return box;
   }
   const talk=modal('discussionHeading','discussion',[
-    '<header><button id="talkBack" aria-label="커뮤니티 목록으로" hidden>← 목록</button><h2 id="discussionHeading">커뮤니티</h2><button id="talkClose">닫기</button></header>',
+    '<header><button id="talkBack" hidden>게시판</button><h2 id="discussionHeading">과목별 게시판</h2><button id="talkClose">닫기</button></header>',
     '<div id="talkLogin" hidden><h3>로그인하고 함께 공부하세요</h3><p>Google 계정으로 로그인한 이용자끼리 기출 문제와 풀이를 나눕니다.</p><button id="talkSignIn" class="talk-primary">Google로 로그인</button></div>',
-    '<div id="talkMain" hidden><div id="feedTools"><label>과목 <select id="talkSubject"></select></label><button id="feedRefresh">새로고침</button></div>',
-    '<section id="threadHead"><strong id="threadLabel"></strong><a id="openProblem">문제 열기 ↗</a><p id="threadStem"></p><button id="jumpComposer">댓글 쓰기</button></section>',
+    '<div id="talkMain" hidden><div id="feedTools"><label>과목 <select id="talkSubject"></select></label><button id="feedRefresh">새로고침</button><p>댓글을 누르면 해당 문제가 열립니다.</p></div>',
+    '<section id="threadHead"><strong id="threadLabel"></strong><p id="threadStem"></p><button id="jumpComposer">댓글 쓰기</button></section>',
     '<div class="discussion-controls"><h3 id="talkTotal">최근 댓글</h3><div id="talkSort"><button id="oldest">등록순</button><button id="newest">최신순</button><button id="talkRefresh">새로고침</button></div></div>',
     '<p id="talkLoading" role="status"></p><div id="talkRows"></div><button id="moreTalk" hidden>더 보기</button>',
     '<form id="composer"><div id="replyBar" hidden><span id="replyTarget"></span><button id="replyCancel" type="button">답글 취소</button></div>',
-    '<div class="who"><button type="button" id="talkName">아이디 만들기</button><label><input type="checkbox" id="talkAnonymous"> 익명</label></div>',
-    '<textarea id="talkBody" rows="3" maxlength="2000" placeholder="이 문제에 대해 질문하거나 풀이를 남겨 보세요." aria-label="댓글 내용"></textarea>',
+    '<div class="who"><button type="button" id="talkName">아이디 만들기</button><label><input type="checkbox" id="talkAnonymous"> 익명</label><button type="button" id="wideComposer" aria-expanded="false">넓게 쓰기</button></div>',
+    '<textarea id="talkBody" rows="6" maxlength="2000" placeholder="이 문제에 대해 질문하거나 풀이를 남겨 보세요." aria-label="댓글 내용"></textarea><span id="talkLength">0 / 2,000</span>',
     '<div id="talkPreview" hidden><img alt="전송할 사진"><button type="button" id="talkRedraw">다시 표시</button><button id="talkDetach" type="button">사진 제거</button></div>',
-    '<div id="stickerPreview" hidden></div><div id="stickers" hidden></div><div class="composer-actions"><button type="button" id="toggleEmotes" aria-expanded="false" aria-controls="stickers">밈콘</button><button type="button" id="talkUpload">사진</button><input type="file" accept="image/jpeg,image/png,image/gif,image/webp,image/avif" hidden id="talkFile"><button type="button" id="talkPicture">문제 그림에 표시</button><button type="submit" id="talkSend" class="talk-primary">등록</button></div>',
+    '<div id="stickerPreview" hidden></div><div id="stickers" hidden></div><div class="composer-actions"><button type="button" id="toggleEmotes" aria-expanded="false" aria-controls="stickers">이모티콘</button><button type="button" id="talkUpload">사진</button><input type="file" accept="image/jpeg,image/png,image/gif,image/webp,image/avif" hidden id="talkFile"><button type="button" id="talkPicture" title="문제 그림에 표시">그림에 표시</button><button type="submit" id="talkSend" class="talk-primary">등록</button></div>',
     '<p id="talkPrivacy">다른 이용자에게 보입니다. 환자 정보와 개인정보를 올리지 마세요.</p></form></div>',
     '<p id="talkNotice" role="status"></p>'
   ].join(''));
@@ -91,7 +91,13 @@
   for(const s of groups.subjects)subject.add(new Option(title(s.id),s.id));
   const posts=()=>api.db.collection('talkPosts');
   let selected='',unwatch,creditKeys=null,inventory=null,buying=false;
-  let uid='',ready=false,handle='',stopProfile,question,reply='',imageData='',order='desc',fromFeed=false;
+  let uid='',ready=false,handle='',stopProfile,question,reply='',imageData='',order='desc';
+  const params=new URLSearchParams(location.search);
+  const target=params.get('comment'), targetThread=params.get('subject')+'~'+params.get('question');
+  let targetId=/^[a-zA-Z0-9]{20}$/.test(target||'')?target:'';
+  let wide=false;
+  const boardKey='sch.community.board';
+  try{subject.value=sessionStorage.getItem(boardKey)||'';if(subject.selectedIndex<0)subject.selectedIndex=0;}catch{}
   let rows=[],mine=new Set(),votes=new Map(),cursor=null,run=0,session=0,busy=false;
   const notice=msg=>{$('talkNotice').textContent=msg;};
   const logged=()=>uid && api.state.user?.uid===uid && api.auth?.currentUser?.uid===uid;
@@ -196,7 +202,27 @@
   window.addEventListener('sch:content-state',account);
   $('talkSignIn').onclick=async()=>{try{await api.login();}catch(e){notice(api.errorMessage(e));}};
   $('talkName').onclick=askName;
-  $('jumpComposer').onclick=()=>{if(ensure()){area.focus();$('composer').scrollIntoView({block:'nearest'});}};
+  function fitComposer(){
+    if(!wide)return;
+    const v=window.visualViewport;
+    talk.style.setProperty('--writing-height',(v?.height||innerHeight)+'px');
+    talk.style.setProperty('--writing-top',(v?.offsetTop||0)+'px');
+  }
+  window.visualViewport?.addEventListener('resize',fitComposer);
+  window.visualViewport?.addEventListener('scroll',fitComposer);
+  function writing(on,focus=true){
+    wide=on;talk.classList.toggle('writing',on);
+    $('wideComposer').setAttribute('aria-expanded',String(on));
+    fitComposer();
+    if(!talk.open)return;
+    header();
+    if(!focus)return;
+    if(on){talk.scrollTop=0;area.focus({preventScroll:true});}
+    else {$('wideComposer').focus({preventScroll:true});$('composer').scrollIntoView({block:'nearest'});}
+  }
+  function countBody(){$('talkLength').textContent=area.value.length.toLocaleString('en-US')+' / 2,000';}
+  area.addEventListener('input',countBody);
+  $('jumpComposer').onclick=$('wideComposer').onclick=()=>{writing(true);ensure();};
   area.addEventListener('pointerdown',e=>{if(!handle){e.preventDefault();askName();}});
   area.addEventListener('beforeinput',e=>{if(!handle){e.preventDefault();askName();}});
   function ensure(){
@@ -213,14 +239,14 @@
   }
   const free=Object.keys(emotes).slice(0,10);
   const owned=name=>free.includes(name)||inventory?.has(name);
-  const shop=modal('shopTitle','meme-shop','<header><h2 id="shopTitle">밈콘 상점</h2><button id="shopClose">닫기</button></header><p id="balance"></p><p class="section-help">기본 10개는 무료예요. 나머지는 하나당 1크레딧으로 계속 쓸 수 있습니다. 같은 문제를 다시 제보해도 추가 적립되지는 않습니다.</p><p id="shopStatus" role="status"></p><div id="memeGrid"></div><small>밈 이미지 제공 · <a href="https://7tv.app/emotes" rel="noopener noreferrer" target="_blank">7TV</a></small>');
+  const shop=modal('shopTitle','meme-shop','<header><h2 id="shopTitle">이모티콘 상점</h2><button id="shopClose">닫기</button></header><p id="balance"></p><p class="section-help">기본 10개는 무료예요. 나머지는 하나당 1크레딧으로 계속 쓸 수 있습니다. 같은 문제를 다시 제보해도 추가 적립되지는 않습니다.</p><p id="shopStatus" role="status"></p><div id="memeGrid"></div><small>밈 이미지 제공 · <a href="https://7tv.app/emotes" rel="noopener noreferrer" target="_blank">7TV</a></small>');
   function wallet(){
     const available=inventory && creditKeys ? creditKeys.filter(k=>![...inventory.values()].includes(k)):null;
     const balance=available?String(available.length):'—';
     $('accountCredit').textContent=balance;
     $('creditShop').hidden=!uid;
     $('creditHistory').textContent=available?'적립 '+creditKeys.length+' · 사용 '+inventory.size:'크레딧 확인 중';
-    $('balance').textContent='잔여 크레딧 '+balance+'   ·   보유 밈콘 '+(10+(inventory?.size||0))+' / 42';
+    $('balance').textContent='잔여 크레딧 '+balance+'   ·   보유 이모티콘 '+(10+(inventory?.size||0))+' / 42';
     if(shop.open){
       for(const b of $('memeGrid').children){
         const code=b.dataset.name,have=owned(code);
@@ -244,7 +270,7 @@
       w.set(ref.collection('stickers').doc(name),{credit});
       await w.commit();if(session!==gen)return;
       inventory?.set(name,credit);
-      $('shopStatus').textContent=name+' 구매 완료 · 댓글의 밈콘에서 사용할 수 있습니다.';
+      $('shopStatus').textContent=name+' 구매 완료 · 댓글의 이모티콘에서 사용할 수 있습니다.';
     }catch(e){if(session===gen)$('shopStatus').textContent='구매하지 못했습니다. 다른 기기에서 사용한 크레딧인지 확인해 주세요.';}
     finally{if(session===gen){buying=false;wallet();}}
   }
@@ -262,7 +288,7 @@
   function selectSticker(name){
     selected=name;
     const box=$('stickerPreview');box.hidden=!name;box.replaceChildren();
-    if(name)box.append(sticker(name),button('밈콘 제거',()=>selectSticker('')));
+    if(name)box.append(sticker(name),button('이모티콘 제거',()=>selectSticker('')));
   }
   function tray(show){
     $('stickers').hidden=!show;$('toggleEmotes').setAttribute('aria-expanded',String(show));
@@ -294,11 +320,13 @@
     $('replyTarget').textContent=row?(row.author||'익명')+'님에게 답글':'';
     $('talkSend').textContent=reply?'답글 등록':'등록';
     area.placeholder=reply?'답글을 입력하세요.':'이 문제에 대해 질문하거나 풀이를 남겨 보세요.';
-    if(row){area.focus();$('composer').scrollIntoView({block:'nearest'});}
+    if(row)writing(true);
+    else if(wide)header();
   }
   $('replyCancel').onclick=()=>responding();
   function clearDraft(){
-    area.value='';selectSticker('');responding();attach('');tray(false);
+    if(wide)writing(false,false);
+    area.value='';countBody();selectSticker('');responding();attach('');tray(false);
     $('talkAnonymous').checked=false;$('talkAnonymous').onchange();
   }
   function reset(){
@@ -308,35 +336,35 @@
   }
   function hasDraft(){return !!(area.value.trim()||selected||imageData);}
   function leave(){return !busy && (!hasDraft()||confirm('작성 중인 댓글과 첨부 사진을 지울까요?'));}
-  function open(q=null,feed=false){
+  function open(q=null){
     if(talk.open&&!leave())return;
-    reset();question=q;fromFeed=feed;order='desc';
+    reset();question=q;order='desc';
     if(!talk.open)talk.showModal();
     talk.scrollTop=0;load();
   }
   $('communityOpen').onclick=()=>open();
-  $('talkBack').onclick=()=>open();
+  $('talkBack').onclick=()=>{if(wide)writing(false);else open();};
   $('talkClose').onclick=()=>{if(leave())talk.close();};
-  talk.oncancel=e=>{if(!leave())e.preventDefault();};
+  talk.oncancel=e=>{if(wide){e.preventDefault();writing(false);}else if(!leave())e.preventDefault();};
   talk.onclose=()=>{++run;question=null;reset();};
-  $('openProblem').onclick=e=>{if(!leave())e.preventDefault();};
+
   $('talkRefresh').onclick=$('feedRefresh').onclick=()=>load();
   $('newest').onclick=()=>{order='desc';load();};
   $('oldest').onclick=()=>{order='asc';load();};
   $('moreTalk').onclick=()=>load(true);
-  subject.onchange=()=>load();
+  subject.onchange=()=>{try{sessionStorage.setItem(boardKey,subject.value);}catch{}load();};
   function header(){
     const q=question;
-    $('discussionHeading').textContent=q?'문제 댓글':'커뮤니티';
+    $('discussionHeading').textContent=wide?(reply?'답글 쓰기':'댓글 쓰기'):q?'문제 댓글':'과목별 게시판';
     $('talkLogin').hidden=!!uid;$('talkMain').hidden=!uid;
     $('talkBack').hidden=!q||!uid;
-    $('talkBack').textContent=fromFeed?'← 목록':'커뮤니티';
+    $('talkBack').textContent=wide?'← 댓글':'게시판';
     $('feedTools').hidden=!!q;
     for(const id of ['threadHead','composer','talkSort'])$(id).hidden=!q;
     if(q){
       $('threadLabel').textContent=label(q);
       $('threadStem').textContent=q.stem||q.source;
-      $('openProblem').href='index.html?'+new URLSearchParams({subject:q.sid,question:q.no});
+
       $('talkPicture').hidden=!media.images(q).length;
       $('newest').setAttribute('aria-pressed',String(order==='desc'));
       $('oldest').setAttribute('aria-pressed',String(order==='asc'));
@@ -360,6 +388,7 @@
       query=query.orderBy('at',order).limit(40);
       if(more&&cursor)query=query.startAfter(cursor);
       const server={source:'server'};
+      const focus=q&&!more&&key(q)===targetThread&&targetId;
       const [docs,own,rating]=await Promise.all([
         query.get(server),
         q?api.db.collection('talkOwners').where('uid','==',uid).where('thread','==',key(q)).get(server):null,
@@ -370,9 +399,19 @@
       if(rating)votes=new Map(rating.docs.map(d=>[d.id,d.data().value]));
       const combined=new Map(rows.map(r=>[r.id,r]));
       for(const d of docs.docs)combined.set(d.id,{...d.data(),id:d.id});
+      if(focus&&!combined.has(focus)){
+        const selected=await posts().doc(focus).get(server).catch(()=>null);
+        if(!current(n))return;
+        if(selected?.exists&&selected.data().thread===key(q))combined.set(focus,{...selected.data(),id:focus});
+      }
       rows=[...combined.values()];
       cursor=docs.docs.at(-1);$('moreTalk').hidden=docs.size<40;
       paint();
+      if(focus){
+        const hit=$('talk-'+focus);
+        if(hit){hit.classList.add('board-hit');hit.scrollIntoView({block:'center'});}
+        targetId='';
+      }
     }catch(e){
       if(current(n))$('talkLoading').textContent=err(e);
     }
@@ -390,9 +429,10 @@
     return top;
   }
   function feedPost(r,q){
-    const b=button('',()=>open(q,true),'feed-post');
+    const b=make('a','feed-post');
+    b.href='index.html?'+new URLSearchParams({subject:q.sid,question:q.no,comment:r.id});
     const tag=make('div','feed-tag');
-    tag.append(make('strong','',label(q)),make('span','',r.reply?'답글':'댓글'),make('time','',when(r)));
+    tag.append(make('strong','',label(q)),make('span','',r.reply?'답글':'댓글'),make('time','',when(r)),make('span','board-go','문제 보기 →'));
     const text=make('div','feed-preview');
     if(r.body)text.append(make('span','feed-text',r.body));
     if(r.sticker&&Object.hasOwn(emotes,r.sticker))text.append(sticker(r.sticker));
@@ -447,7 +487,7 @@
     const active=rows.filter(r=>!r.deleted&&api.questions.has(r.thread));
     const box=$('talkRows');box.replaceChildren();
     $('talkTotal').textContent=(question?'댓글 ':'최근 댓글 ')+active.length+($('moreTalk').hidden?'':'+');
-    $('talkLoading').textContent=active.length?'':!$('moreTalk').hidden?'더 보기를 눌러 다른 댓글을 확인하세요.':question?'아직 댓글이 없습니다. 첫 질문을 남겨 보세요.':'아직 댓글이 없습니다. 문제 아래 댓글 버튼으로 대화를 시작하세요.';
+    $('talkLoading').textContent=active.length?'':!$('moreTalk').hidden?'더 보기를 눌러 다른 댓글을 확인하세요.':question?'아직 댓글이 없습니다. 첫 질문을 남겨 보세요.':'아직 댓글이 없습니다. 문제의 해설을 열고 댓글로 대화를 시작하세요.';
     if(!question){
       for(const r of active)box.append(feedPost(r,api.questions.get(r.thread)));
       return;
@@ -504,7 +544,7 @@
     e.preventDefault();
     if(!ensure())return;
     const body=area.value.trim();
-    if(!body&&!imageData&&!selected){notice('댓글을 쓰거나 밈콘 또는 사진을 첨부해 주세요.');return;}
+    if(!body&&!imageData&&!selected){notice('댓글을 쓰거나 이모티콘 또는 사진을 첨부해 주세요.');return;}
     if(handle==='관리자'&&!api.state.admin&&!$('talkAnonymous').checked){notice('관리자 권한을 확인할 수 없습니다. 계정을 확인하거나 익명으로 작성해 주세요.');return;}
     if(!navigator.onLine){notice('온라인에서 등록할 수 있습니다.');return;}
     const user=uid, q=question, gen=session, thread=key(q), ref=posts().doc();
