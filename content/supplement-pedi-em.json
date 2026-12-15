@@ -1,0 +1,448 @@
+{
+  "em": {
+    "219": {
+      "reasonCode": "insufficient",
+      "reason": "원문은 ④만 제시해 기침의 강도에 따라 처치가 달라지는 점을 보충했습니다.",
+      "paragraphs": [
+        "영아가 소리를 내며 힘차게 기침하는지부터 확인합니다. 기침이 효과적이면 스스로 기침하도록 두고 악화되는지 관찰합니다. 기침이 약해지거나 울지 못하고 청색증이 나타나면 심한 기도폐쇄를 의심합니다.",
+        "④는 의식이 있는 영아가 심한 기도폐쇄를 보일 때의 등 두드리기입니다. 119에 도움을 요청하고 등 두드리기 5회와 가슴 밀어내기 5회를 이물이 나오거나 반응이 없어질 때까지 반복합니다. 영아에게 ①의 복부 밀어내기는 시행하지 않습니다. 반응이 없어지면 심폐소생술을 시작합니다."
+      ],
+      "references": [
+        {
+          "title": "미국심장협회 · 영아의 이물 기도폐쇄 대응 순서(2025)",
+          "url": "https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-BLS-Infant-FBAO-250122.pdf"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "357": {
+      "reasonCode": "incorrect",
+      "reason": "원문의 정답 번호와 복원된 보기 모두 여성의 V2·V3 기준에 맞지 않습니다.",
+      "paragraphs": [
+        "여성은 나이에 관계없이 V2와 V3에서 J점의 새로운 ST 상승이 1.5 mm 이상이면 해당 기준을 충족합니다. 표준 심전도 감도는 10 mm/mV이므로 1.5 mm를 전압으로 환산하면 0.15 mV입니다.",
+        "지문과 보기는 mV로 적혀 있습니다. ④의 1.5 mV는 15 mm에 해당하며 원문 답 ①의 0.3 mV도 기준값과 다릅니다. 보기 중 정확한 기준은 없습니다. 이 기준은 좌심실비대나 좌각차단이 없는 상황에서 인접한 두 유도와 허혈 증상을 함께 해석할 때 사용합니다."
+      ],
+      "references": [
+        {
+          "title": "유럽심장학회 · 급성 관상동맥증후군 진료지침(2023)",
+          "url": "https://academic.oup.com/ehjacc/article/13/1/55/7280662"
+        },
+        {
+          "title": "미국 국립의학도서관 MedGen · 허혈성 심전도 변화의 전압 기준",
+          "url": "https://www.ncbi.nlm.nih.gov/medgen/859763"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "379": {
+      "reasonCode": "insufficient",
+      "reason": "원문에 기기 번호만 있어 병원 도착 전에 12유도 심전도가 필요한 이유를 보충했습니다.",
+      "paragraphs": [
+        "ST분절상승 심근경색이 의심되면 서로 인접한 유도에서 ST분절이 어떻게 변하는지 비교해야 합니다. ⑤ 12유도 심전도는 여러 방향에서 심장의 전기활동을 기록하므로 이 평가에 적합합니다.",
+        "현장에서 기록을 전송하고 이송할 병원에 미리 알리면 도착 전부터 재관류 치료를 준비할 수 있습니다. ① 호기말 이산화탄소 측정기로는 ST분절을 확인할 수 없습니다."
+      ],
+      "references": [
+        {
+          "title": "유럽심장학회 · 급성 관상동맥증후군 진료지침(2023)",
+          "url": "https://academic.oup.com/ehjacc/article/13/1/55/7280662"
+        },
+        {
+          "title": "미국심장협회 · 병원 전 단계의 심근경색 이송 지침",
+          "url": "https://www.heart.org/-/media/Files/Affiliates/MWA/MN-ML-EMS-Transport-Guideline.pdf"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "578": {
+      "reasonCode": "insufficient",
+      "reason": "원문은 정답 번호만 있어 사실을 전하는 방식과 정서적 지지를 구분했습니다.",
+      "paragraphs": [
+        "④처럼 병의 심각성을 축소하면 환자가 치료 선택에 필요한 정보를 충분히 받기 어렵습니다. 먼저 방해받지 않는 장소와 시간을 확보하고, 환자가 무엇을 얼마나 알고 싶은지 확인합니다.",
+        "쉬운 말로 핵심 사실을 전한 뒤 잠시 멈춰 환자의 반응을 살핍니다. ⑤처럼 앞으로도 돕겠다고 말하고 다음에 할 일을 함께 정하면 사실을 왜곡하지 않고도 환자를 지지할 수 있습니다."
+      ],
+      "references": [
+        {
+          "title": "미국가정의학회 · 나쁜 소식 전하기와 SPIKES 면담법",
+          "url": "https://www.aafp.org/afp/2018/0715/p99.pdf#page=2"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "580": {
+      "reasonCode": "insufficient",
+      "reason": "질문이 많은 환자를 어떻게 이해해야 하는지 원문에 설명이 없습니다.",
+      "paragraphs": [
+        "③처럼 질문이 많다는 것만으로는 면담을 어렵게 하는 요인이라고 판단하기 어렵습니다. 환자가 무엇을 걱정하고 어떤 정보를 더 필요로 하는지 드러내는 단서가 될 수 있습니다.",
+        "질문이 여러 개이면 먼저 목록을 함께 확인하고 오늘 논의할 우선순위를 정합니다. 불안이 커서 설명을 받아들이기 어렵거나 서로 기대하는 바가 다르면 그 부분을 먼저 확인합니다."
+      ],
+      "references": [
+        {
+          "title": "영국 NICE · 환자와 함께 결정하는 진료",
+          "url": "https://www.nice.org.uk/guidance/ng197/chapter/Recommendations"
+        },
+        {
+          "title": "미국가정의학회 · 개방형 질문과 환자의 말 요약하기",
+          "url": "https://www.aafp.org/afp/2017/0101/p29.pdf#page=2"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "581": {
+      "reasonCode": "insufficient",
+      "reason": "원문에 모호한 표현과 이해 확인의 차이를 보여 주는 예가 없습니다.",
+      "paragraphs": [
+        "⑤의 “정밀 검사”만으로는 어떤 검사를 왜 받는지 알기 어렵습니다. 검사 이름, 목적, 다음 단계를 환자가 이해할 수 있는 말로 구체적으로 설명하는 편이 좋습니다.",
+        "④는 환자가 이해한 내용을 자기 말로 다시 설명하는 방법입니다. 예를 들어 “제가 잘 설명했는지 확인하려고 합니다. 집에 가시면 어떻게 하실 예정인가요?”라고 묻고, 설명이 충분하지 않았던 부분을 보완합니다."
+      ],
+      "references": [
+        {
+          "title": "미국 의료연구품질청 · 환자의 이해를 확인하는 방법",
+          "url": "https://www.ahrq.gov/sites/default/files/wysiwyg/sdm/share-approach/share-teachback-guide.pdf#page=2"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "582": {
+      "reasonCode": "insufficient",
+      "reason": "원문은 ①만 표시해 단순 반복 요청과 이해 확인을 구분했습니다.",
+      "paragraphs": [
+        "①은 의사가 자신이 들은 내용을 환자와 대조하겠다는 말입니다. 이어서 중요한 증상과 경과를 요약하면 환자가 잘못 전달된 부분을 바로잡을 수 있습니다.",
+        "④처럼 다시 말해 달라고 요청하는 것도 상황에 따라 쓸 수 있지만, 무엇을 어떻게 이해했는지는 드러나지 않습니다. 시간 제약이 있다면 환자 말을 끊기 전에 먼저 논의할 문제를 함께 정합니다."
+      ],
+      "references": [
+        {
+          "title": "미국가정의학회 · 개방형 질문과 환자의 말 요약하기",
+          "url": "https://www.aafp.org/afp/2017/0101/p29.pdf#page=2"
+        },
+        {
+          "title": "영국 NICE · 환자와 함께 결정하는 진료",
+          "url": "https://www.nice.org.uk/guidance/ng197/chapter/Recommendations"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "583": {
+      "reasonCode": "insufficient",
+      "reason": "원문에 정답만 있어 요약을 이용한 면담 기법을 설명했습니다.",
+      "paragraphs": [
+        "③은 환자가 말한 가슴 통증, 무릎 통증, 기침을 한 문장으로 정리해 되돌려 줍니다. 환자는 빠진 증상이 있는지, 의사가 내용을 정확히 들었는지 확인할 수 있습니다.",
+        "⑤처럼 증상 표현을 탓하면 환자가 설명을 이어 가기 어려워집니다. “가슴이 불편하다고 하셨는데 어떤 느낌이었나요?”처럼 환자 본인의 표현으로 다시 설명할 기회를 줍니다."
+      ],
+      "references": [
+        {
+          "title": "미국가정의학회 · 개방형 질문과 환자의 말 요약하기",
+          "url": "https://www.aafp.org/afp/2017/0101/p29.pdf#page=2"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "585": {
+      "reasonCode": "insufficient",
+      "reason": "원문에 자기소개·호칭·사생활 보호의 공통 원칙이 설명되어 있지 않습니다.",
+      "paragraphs": [
+        "자신과 동행인의 역할을 밝히고 면담 목적을 알리며 환자가 원하는 호칭을 쓰는 행동은 환자를 면담의 주체로 대우하는 방식입니다. 이 행동들을 포괄하는 보기는 ① 존중입니다.",
+        "커튼을 치는 행동은 사생활 보호와도 관련됩니다. ② 비밀 유지는 주로 환자의 정보를 누가 알 수 있는지에 관한 원칙이므로 자기소개와 호칭 선택까지 설명하기에는 범위가 좁습니다."
+      ],
+      "references": [
+        {
+          "title": "영국 NICE · 환자의 존엄과 사생활을 존중하는 진료",
+          "url": "https://www.nice.org.uk/guidance/cg138/chapter/Recommendations"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "588": {
+      "reasonCode": "insufficient",
+      "reason": "원문에 개방형 질문과 유도 질문의 구별 근거가 없습니다.",
+      "paragraphs": [
+        "①은 “어지럽다”는 말이 어떤 느낌인지 환자 스스로 묘사하도록 합니다. 의사가 회전감이나 실신할 듯한 느낌 중 하나를 먼저 정해 두지 않아 구체적인 증상을 파악하기 좋습니다.",
+        "②와 ④는 의사가 기대하는 답을 암시합니다. ③은 호흡곤란, 소변량, 기침을 한꺼번에 물어 어느 질문에 답한 것인지 혼동하기 쉽습니다."
+      ],
+      "references": [
+        {
+          "title": "미국가정의학회 · 개방형 질문과 환자의 말 요약하기",
+          "url": "https://www.aafp.org/afp/2017/0101/p29.pdf#page=2"
+        },
+        {
+          "title": "미국 의료연구품질청 · 환자의 이해를 확인하는 방법",
+          "url": "https://www.ahrq.gov/sites/default/files/wysiwyg/sdm/share-approach/share-teachback-guide.pdf#page=2"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "589": {
+      "reasonCode": "insufficient",
+      "reason": "원문에 열린 질문을 구분하는 기준이 없습니다.",
+      "paragraphs": [
+        "①은 통증의 느낌이나 경과를 환자가 자유롭게 이야기할 수 있습니다. ②~⑤는 질문자가 이미 정한 증상이나 과거력의 유무를 확인하므로 “예”나 “아니요”로 답할 수 있습니다.",
+        "처음에는 환자가 자기 말로 설명하도록 하고, 이후 “숨을 깊이 쉴 때 더 아팠나요?”처럼 필요한 정보를 좁혀 물으면 두 질문 방식을 함께 활용할 수 있습니다."
+      ],
+      "references": [
+        {
+          "title": "미국가정의학회 · 개방형 질문과 환자의 말 요약하기",
+          "url": "https://www.aafp.org/afp/2017/0101/p29.pdf#page=2"
+        },
+        {
+          "title": "미국 의료연구품질청 · 환자의 이해를 확인하는 방법",
+          "url": "https://www.ahrq.gov/sites/default/files/wysiwyg/sdm/share-approach/share-teachback-guide.pdf#page=2"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  },
+  "pedi": {
+    "233": {
+      "reasonCode": "insufficient",
+      "reason": "원문은 증후군명과 검사명만 제시해 저신장과 심장질환의 연결 근거를 보충했습니다.",
+      "paragraphs": [
+        "키가 3백분위수 미만인 여아에게 대동맥 축착 수술력이 있습니다. 원인이 분명하지 않은 저신장과 좌측 심장 유출로 이상은 각각 터너증후군의 염색체 검사를 고려하는 단서입니다. 골연령이 역연령과 같아도 이 단서는 남습니다.",
+        "② 염색체 핵형검사로 X염색체의 수와 구조를 확인합니다. 세포마다 핵형이 다른 모자이크형도 있어 국제 진료지침에서는 일차 검사로 최소 30개의 중기 세포를 분석하도록 권고합니다."
+      ],
+      "references": [
+        {
+          "title": "국제 터너증후군 학회 · 터너증후군 진료지침(2024)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11759048/"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "304": {
+      "reasonCode": "insufficient",
+      "reason": "원문은 다른 보기만 과숙아 소견으로 묶어 솜털과 재태연령의 관계를 보충했습니다.",
+      "paragraphs": [
+        "①의 솜털은 태아가 자라면서 한동안 풍성해졌다가 만삭에 가까워지면서 줄어듭니다. 다만 매우 이른 시기에 태어난 아기는 솜털이 아직 충분히 생기지 않아 오히려 적을 수 있습니다.",
+        "재태연령이 늘면서 발바닥 주름은 앞쪽부터 발바닥 전체로 퍼지고 피부가 두꺼워집니다. 따라서 ②의 많은 발바닥 주름이나 ④의 양피지처럼 갈라지는 피부는 성숙도가 더 높은 쪽의 소견입니다."
+      ],
+      "references": [
+        {
+          "title": "New Ballard Score · 신생아 신체 성숙도 평가표",
+          "url": "https://www.ballardscore.com/scoresheet/scoresheet"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "378": {
+      "reasonCode": "insufficient",
+      "reason": "원문에 미숙성과 괴사성 장염의 관계가 설명되어 있지 않습니다.",
+      "paragraphs": [
+        "③처럼 미숙하게 태어난 것 자체가 중요한 위험인자입니다. 재태기간이 짧고 출생체중이 작을수록 괴사성 장염이 더 많이 발생하므로 ①은 위험의 방향을 거꾸로 설명했습니다.",
+        "만삭아에게도 발생할 수 있습니다. 다른 중증 질환이나 위험요인이 동반되는 경우가 있어 ⑤처럼 만삭아라는 사실만으로 배제할 수 없습니다."
+      ],
+      "references": [
+        {
+          "title": "미국 NICHD · 신생아 괴사성 장염의 위험인자",
+          "url": "https://www.nichd.nih.gov/health/topics/nec/conditioninfo/risk"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "435": {
+      "reasonCode": "insufficient",
+      "reason": "원문은 ⑤만 표시해 양막 파수 시점을 묻는 이유를 보충했습니다.",
+      "paragraphs": [
+        "⑤에서 중요한 단어는 “분만 직전”입니다. 양막이 터진 뒤 출생까지 시간이 길어지면 감염 위험을 고려해야 하지만, 분만 직전에 파수되었다는 정보만으로는 장시간 파수에 해당하지 않습니다.",
+        "예를 들어 신생아 B군 사슬알균 감염의 위험을 평가할 때는 파수에서 출생까지 18시간 이상 경과했는지와 분만 중 산모에게 발열이 있었는지를 확인합니다."
+      ],
+      "references": [
+        {
+          "title": "미국 CDC · 출생 전후 B군 사슬알균 감염 위험인자",
+          "url": "https://www.cdc.gov/group-b-strep/risk-factors/index.html"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "463": {
+      "reasonCode": "insufficient",
+      "reason": "원문 해설란이 비어 있어 홍역과 돌발진을 시간 순서로 구별했습니다.",
+      "paragraphs": [
+        "돌발진은 며칠간의 고열이 지나고 가슴·배·등에 발진이 나타나는 것이 전형적입니다. 발진은 대개 이틀 안에 사라지므로 짧게 지속된 뒤 소실된다는 ③이 가장 잘 맞습니다.",
+        "홍역의 코플릭 반점은 피부가 아니라 입안 점막에 먼저 보입니다. 그 뒤 머리카락 경계와 얼굴에서 발진이 시작해 아래쪽으로 퍼집니다. ④는 퍼지는 방향이, ⑤는 반점과 발진의 순서가 뒤바뀌었습니다."
+      ],
+      "references": [
+        {
+          "title": "영국 NHS · 돌발진의 경과",
+          "url": "https://www.nhs.uk/conditions/roseola/"
+        },
+        {
+          "title": "미국 CDC · 홍역의 증상과 발진 순서",
+          "url": "https://www.cdc.gov/measles/signs-symptoms/"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "473": {
+      "reasonCode": "insufficient",
+      "reason": "원문에 구강 소견과 발진의 진행 방향을 연결한 설명이 없습니다.",
+      "paragraphs": [
+        "발열에 기침, 콧물, 결막염이 동반되고 볼 점막에 모래알처럼 작은 회백색 반점이 있습니다. 이 코플릭 반점과 얼굴에서 몸통으로 내려오는 발진을 함께 보면 ③ 홍역에 합당합니다.",
+        "② 돌발진도 열과 발진이 나타나지만 보통 열이 가라앉을 무렵 몸통에서 발진이 시작됩니다. 사진이 작게 보이더라도 이 문제는 구강 소견과 발진의 방향을 글로 확인할 수 있습니다."
+      ],
+      "references": [
+        {
+          "title": "미국 CDC · 홍역의 증상과 발진 순서",
+          "url": "https://www.cdc.gov/measles/signs-symptoms/"
+        },
+        {
+          "title": "영국 NHS · 돌발진의 경과",
+          "url": "https://www.nhs.uk/conditions/roseola/"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "526": {
+      "reasonCode": "incorrect",
+      "reason": "원문은 항독소와 백신을 같은 뜻으로 적었습니다. 두 제제는 적응증이 달라 구분이 필요합니다.",
+      "paragraphs": [
+        "원문의 ①·②·⑤·⑥은 괄호의 vaccine, 즉 파상풍 백신을 기준으로 한 답입니다. 접종력이 불명확하거나 미접종 또는 기본접종 미완료이면 상처 유형과 관계없이 접종력을 보완합니다. ③·④는 기본접종을 마쳤다면 마지막 접종 후 지난 시간도 필요합니다.",
+        "파상풍 면역글로불린(TIG)은 항독소로 작용합니다. 깨끗하고 작은 상처에는 사용하지 않으므로 건강한 소아에서 TIG를 묻는다면 기본접종을 마치지 않았고 오염되거나 깊은 상처인 ②·⑤가 해당합니다."
+      ],
+      "references": [
+        {
+          "title": "미국 CDC · 상처 유형과 접종력에 따른 파상풍 예방",
+          "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "527": {
+      "reasonCode": "insufficient",
+      "reason": "원문은 앞의 표만 가리켜 면역글로불린이 필요하지 않은 네 경우를 구분했습니다.",
+      "paragraphs": [
+        "파상풍 면역글로불린(TIG)은 깨끗하고 작은 상처에 쓰지 않습니다. 따라서 이 범주에 해당하는 ①·②·③은 기본접종 횟수와 관계없이 선택합니다.",
+        "면역기능이 정상이고 3회로 기본접종을 완료했다고 보면 ⑤도 TIG 대상에서 제외됩니다. ④·⑥은 기본접종을 마치지 않았고 깊거나 오염된 상처입니다. 추가 백신 접종 여부는 TIG와 별도로 판단합니다."
+      ],
+      "references": [
+        {
+          "title": "미국 CDC · 상처 유형과 접종력에 따른 파상풍 예방",
+          "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "617": {
+      "reasonCode": "insufficient",
+      "reason": "원문에 가장 먼저 항문을 살피는 이유가 없습니다.",
+      "paragraphs": [
+        "단단한 변을 본 직후 휴지에 피가 조금 묻었고 설사, 발열, 복통이 없습니다. 변이 나오면서 항문 입구가 작게 찢어진 치열을 먼저 의심할 수 있어 ① 항문 시진으로 출혈 부위를 살핍니다.",
+        "눈에 보이는 피가 있었으므로 ② 대변 잠혈검사로 출혈 여부만 확인해도 위치는 알 수 없습니다. 출혈이 반복되거나 양이 많고 복통 등 다른 증상이 있으면 원인을 더 평가해야 합니다."
+      ],
+      "references": [
+        {
+          "title": "시애틀 어린이병원 · 소아 혈변과 항문열상",
+          "url": "https://www.seattlechildrens.org/conditions/a-z/stools---blood-in/"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "769": {
+      "reasonCode": "insufficient",
+      "reason": "원문이 정답 번호에서 끝나 제2심음의 분열과 잡음 위치를 설명했습니다.",
+      "paragraphs": [
+        "③ 심방중격결손을 가리키는 핵심 단서는 넓고 고정된 제2심음 분열입니다. 숨을 들이쉬고 내쉬어도 두 심음 사이 간격이 거의 달라지지 않는다는 뜻입니다.",
+        "심방 사이의 좌우 단락으로 우심실을 거쳐 폐동맥으로 가는 혈류가 늘면서 흉골 좌상연에서 부드러운 수축기 박출성 잡음이 들립니다. ② 심실중격결손에서 흔한 흉골 좌하연의 범수축기 잡음과 구별합니다."
+      ],
+      "references": [
+        {
+          "title": "MSD 매뉴얼 전문가판 · 심방중격결손의 청진 소견",
+          "url": "https://www.msdmanuals.com/professional/pediatrics/congenital-cardiovascular-anomalies/atrial-septal-defect-asd"
+        },
+        {
+          "title": "MSD 매뉴얼 전문가판 · 심실중격결손의 증상과 검사",
+          "url": "https://www.msdmanuals.com/professional/pediatrics/congenital-cardiovascular-anomalies/ventricular-septal-defect-vsd"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "773": {
+      "reasonCode": "insufficient",
+      "reason": "원문은 ③만 적어 큰 심잡음과 정상 심전도·흉부 사진이 양립하는 이유를 보충했습니다.",
+      "paragraphs": [
+        "좌측 흉골연에서 수축기 내내 들리는 잡음은 ③ 심실중격결손을 시사합니다. 작은 결손을 통해 좌심실에서 우심실로 혈액이 빠르게 흐르면 3~4도의 큰 잡음도 날 수 있습니다.",
+        "결손이 작으면 폐로 가는 혈액의 증가량도 적어 체중이 잘 늘고 심전도와 가슴 사진이 정상일 수 있습니다. 잡음의 세기만으로 단락의 크기를 판단하기 어렵습니다."
+      ],
+      "references": [
+        {
+          "title": "MSD 매뉴얼 전문가판 · 심실중격결손의 증상과 검사",
+          "url": "https://www.msdmanuals.com/professional/pediatrics/congenital-cardiovascular-anomalies/ventricular-septal-defect-vsd"
+        },
+        {
+          "title": "미국심장협회 · 심실중격결손과 좌우 단락",
+          "url": "https://www.heart.org/en/health-topics/congenital-heart-defects/about-congenital-heart-defects/ventricular-septal-defect-vsd"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "774": {
+      "reasonCode": "insufficient",
+      "reason": "영상이 복원되지 않았고 해설도 번호뿐이어서 지문에서 판단할 단서를 보충했습니다.",
+      "paragraphs": [
+        "생후 한 달에 흉골 좌하연에서 3도의 범수축기 잡음이 들렸습니다. 이 위치와 지속 시간은 ② 심실중격결손에서 흔히 관찰됩니다. 수유와 체중 증가가 양호해도 작은 결손은 가능합니다.",
+        "③ 심방중격결손은 보통 흉골 좌상연의 박출성 잡음과 고정된 제2심음 분열이 단서입니다. 이 문항에서는 빠진 영상의 내용을 추정하지 않고 청진 소견을 기준으로 구별할 수 있습니다."
+      ],
+      "references": [
+        {
+          "title": "MSD 매뉴얼 전문가판 · 심실중격결손의 증상과 검사",
+          "url": "https://www.msdmanuals.com/professional/pediatrics/congenital-cardiovascular-anomalies/ventricular-septal-defect-vsd"
+        },
+        {
+          "title": "MSD 매뉴얼 전문가판 · 심방중격결손의 청진 소견",
+          "url": "https://www.msdmanuals.com/professional/pediatrics/congenital-cardiovascular-anomalies/atrial-septal-defect-asd"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "775": {
+      "reasonCode": "insufficient",
+      "reason": "원문에 병적 잡음과 흔한 영아기 무해성 잡음을 구별하는 설명이 없습니다.",
+      "paragraphs": [
+        "③ 심실중격결손에 맞는 단서는 흉골 좌하연에서 들리는 3도의 범수축기 잡음입니다. 작은 결손이 있으면 생후 수 주 동안 수유량과 체중 증가가 양호하고 심부전 증상이 뚜렷하지 않을 수 있습니다.",
+        "① 생리적 폐동맥 분지 협착은 흉골 좌상연의 부드러운 잡음이 겨드랑이와 등으로 전달되는 양상이 흔합니다. ② Still 잡음은 낮고 음악적인 소리가 특징이며 보통 좀 더 큰 소아에서 들립니다."
+      ],
+      "references": [
+        {
+          "title": "MSD 매뉴얼 전문가판 · 심실중격결손의 증상과 검사",
+          "url": "https://www.msdmanuals.com/professional/pediatrics/congenital-cardiovascular-anomalies/ventricular-septal-defect-vsd"
+        },
+        {
+          "title": "미국가정의학회 · 소아 심잡음의 평가와 감별",
+          "url": "https://www.aafp.org/afp/2022/0300/p250"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "1181": {
+      "reasonCode": "insufficient",
+      "reason": "정답만 보면 단순 열성경련 때마다 예방약을 써야 한다고 오해할 수 있어 근거와 한계를 덧붙였습니다.",
+      "paragraphs": [
+        "“열이 있는 동안”이라는 표현은 간헐적 예방을 묻는 단서입니다. ④ 디아제팜을 발열기에 간헐적으로 사용한 연구에서 열성경련의 재발이 줄었습니다.",
+        "예방 효과가 있어도 약물 이상반응이 흔하고 대부분의 열성경련은 경과가 양호합니다. 그래서 단순 열성경련을 겪은 소아 모두에게 발열 때마다 예방약을 일상적으로 쓰도록 권하지는 않습니다. 진행 중인 경련을 멈추는 치료와도 목적이 다릅니다."
+      ],
+      "references": [
+        {
+          "title": "코크란 · 소아 열성경련 예방약의 효과와 이상반응",
+          "url": "https://www.cochrane.org/evidence/CD003031_prophylactic-drug-management-febrile-seizures-children"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "1291": {
+      "reasonCode": "insufficient",
+      "reason": "원문은 등교거부를 진단명처럼 나열해 불안장애와 행동 양상의 차이를 설명했습니다.",
+      "paragraphs": [
+        "① 특정 공포증, ③ 분리불안장애, ④ 선택적 함구증은 소아기에 나타날 수 있는 불안장애입니다. 분리불안이나 사회불안이 심하면 학교에 가기를 거부하는 행동도 나타날 수 있습니다.",
+        "원문 답 ⑤는 불안과 관련된 소아의 행동까지 넓게 포함한 것으로 읽을 수 있습니다. ② 등교거부 자체는 독립된 불안장애 진단명이 아니며 우울증이나 학교생활의 어려움 등 여러 원인도 살펴야 합니다."
+      ],
+      "references": [
+        {
+          "title": "MSD 매뉴얼 전문가판 · 소아·청소년 불안장애",
+          "url": "https://www.msdmanuals.com/professional/pediatrics/psychiatric-disorders-in-children-and-adolescents/overview-of-anxiety-disorders-in-children-and-adolescents"
+        },
+        {
+          "title": "MSD 매뉴얼 전문가판 · 등교 회피와 관련 질환",
+          "url": "https://www.msdmanuals.com/professional/pediatrics/behavioral-problems-in-children/school-avoidance"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  }
+}

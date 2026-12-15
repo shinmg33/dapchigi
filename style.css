@@ -904,7 +904,13 @@ body:not(.single) #list > .card { content-visibility: auto; contain-intrinsic-si
 .source-label { font-size: .8125rem; line-height: 1.6; }
 .answer-resolution { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .kmle-reference { border: 0; border-radius: 0; border-top: 1px solid var(--line); padding: 20px 0 0; }
-.kmle-reference a { font-weight: 550; }
+.kmle-reference { display:grid; gap:4px; }
+.kmle-reference strong { font-size:.9em; color:var(--muted); }
+.kmle-reference a, .theory-browse { display:flex; align-items:center; min-height:44px; width:fit-content; max-width:100%; overflow-wrap:anywhere; font-weight:550; }
+.theory-browse { color:var(--muted); margin-top:16px; font-size:.9em; text-underline-offset:3px; }
+.shared-case { margin:12px 0 16px; padding:12px 16px; background:var(--surface); border-left:3px solid var(--accent); line-height:1.75; }
+.shared-case > strong { display:block; color:var(--accent); margin-bottom:6px; font-size:.87em; }
+.shared-case p { white-space:pre-line; margin:0; }
 .images { margin: 16px 0; gap: 12px; }
 .images img { object-fit: contain; }
 .image-button { display: inline-block; max-width: 100%; padding: 0; min-height: 0; border: 0; border-radius: 8px; background: transparent; cursor: zoom-in; vertical-align: top; }
@@ -993,3 +999,21 @@ dialog, .canvas-body, .chat-messages { overscroll-behavior: contain; }
 
 .linked-question-notice { margin: 12px 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--muted); font-size: .875rem; }
 .linked-question-notice p { margin: 0 0 8px; }
+#jump { width: 4.25rem; padding-inline: 4px; text-align: center; appearance: textfield; -moz-appearance: textfield; }
+#jump::-webkit-inner-spin-button, #jump::-webkit-outer-spin-button { appearance: none; margin: 0; }
+#floatingMinimize { min-width: 0; flex: 1 1 auto; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+#floatingMinimize strong { color: var(--text); }
+#floatingMinimizeLabel { white-space: nowrap; }
+#floatingAnswers.is-minimized > :not(.floating-head), #floatingAnswers.is-minimized .floating-tools { display: none; }
+#floatingAnswers.is-minimized { padding-block: 0 env(safe-area-inset-bottom); }
+#floatingAnswers.is-minimized #floatingMinimize { width: 100%; }
+@media (max-width: 480px) {
+  .source-table-block:has(.source-table tr > :nth-child(4))::before { content: "표를 좌우로 밀어 보기"; display:block; font-size:.8rem; color:var(--muted); margin-bottom:6px; }
+}
+.shared-case, .review-caution { margin: 12px 0; padding: 12px 16px; border-inline-start: 3px solid var(--accent); background: color-mix(in srgb,var(--accent) 7%,transparent); border-radius: 4px 10px 10px 4px; overflow-wrap: anywhere; }
+.shared-case > strong { display: block; font-size: .86rem; color: var(--accent); margin-bottom: 6px; }
+.source-excerpt { margin: 12px 0; padding: 12px; border-inline-start: 2px solid var(--line); }
+.source-excerpt a { color: var(--accent); display:inline-block; padding-block:10px; text-underline-offset:3px; }
+.shared-case .stem { font-weight: 450; margin: 0; }
+.shared-case img { max-width: 100%; height: auto; }
+.review-caution { border-color: #cd8820; background: rgba(206,140,38,.10); font-size: .94em; }

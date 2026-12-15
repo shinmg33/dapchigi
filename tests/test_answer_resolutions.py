@@ -6,16 +6,21 @@ class AnswerResolutions(unittest.TestCase):
     def test_reviewed_keys_and_original_explanations(self):
         data=json.loads((ROOT/'data.js').read_text(encoding='utf-8').removeprefix('window.DAPCHIGI = ').rstrip(';\n'))
         items={(s['id'],str(i['no'])):i for s in data['subjects'] for i in s['items']}
-        self.assertEqual(len(items),9229)
+        self.assertEqual(len(items),9260)
         resolutions=json.loads((ROOT/'content/answer-resolutions.json').read_text(encoding='utf-8'))
         revisions=json.loads((ROOT/'content/explanation-revisions.json').read_text(encoding='utf-8'))
+        grouped=json.loads((ROOT/'content/grouped-review.json').read_text(encoding='utf8'))
+        overlays=[json.loads((ROOT/f'content/{name}.json').read_text(encoding='utf8'))
+                  for name in ['case-context','reading-repairs','ent-repairs','focus-repairs']]
         for sid,entries in resolutions.items():
             for no,r in entries.items():
                 q=items[sid,no]
                 expected=revisions.get(sid,{}).get(no,{}).get('answer',r['answer'])
-                grouped=json.loads((ROOT/'content/grouped-review.json').read_text(encoding='utf8'))
                 expected=grouped.get(sid,{}).get(no,{}).get('changes',{}).get('answer',expected)
-                self.assertEqual(q['answer'],expected)
+                for changes in overlays:
+                    overlay=changes.get(sid,{}).get(no,{})
+                    expected=overlay.get('changes',overlay).get('answer',expected)
+                self.assertEqual(q['answer'],expected,(sid,no))
                 self.assertTrue(all(1<=n<=len(q['choices']) for n in q['answer']))
                 self.assertEqual(q['manualReview'],not bool(expected))
                 self.assertTrue(q.get('originalAnswerText') or q['bodyHtml'] or q.get('sourceAnswerPages'))

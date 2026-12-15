@@ -25,7 +25,9 @@
     return {explanation, reason, references, answerMode, answers};
   }
   async function basis(q) {
-    const bytes = new TextEncoder().encode(JSON.stringify([q.stem, q.choices, q.answer]));
+    const basis = [q.stem, q.choices, q.answer];
+    if (q.sharedCase) basis.push(q.sharedCase);
+    const bytes = new TextEncoder().encode(JSON.stringify(basis));
     const hash = await crypto.subtle.digest('SHA-256', bytes);
     return Array.from(new Uint8Array(hash), n=>n.toString(16).padStart(2,'0')).join('');
   }

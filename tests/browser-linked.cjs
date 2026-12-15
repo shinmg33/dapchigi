@@ -19,8 +19,10 @@ const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../data.js'),'utf8').
   const exact=async(sid,no)=>{
    assert.equal(await page.locator('.card').count(),1);
    assert.equal(await page.locator('.card').getAttribute('id'),'q'+no);
-   assert.equal(new URL(page.url()).searchParams.get('subject'),sid);
-   assert.equal(new URL(page.url()).searchParams.get('question'),no);
+   const combined=['lm2','lm3','lm4'].includes(sid);
+   assert.equal(new URL(page.url()).searchParams.get('subject'),combined?'lm':sid);
+   assert.equal(new URL(page.url()).searchParams.get('question'),combined?sid+'-'+no:no);
+   assert.equal(await page.locator('.card').getAttribute('data-sid'),sid);
    const expected=data.subjects.find(s=>s.id===sid).items.find(q=>q.no===no);
    assert.ok((await page.locator('.meta').innerText()).replace(/\s+/g,' ').includes(expected.source.replace(/\s+/g,' ')),`${sid}:${no} source label`);
   };
@@ -50,6 +52,10 @@ const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../data.js'),'utf8').
   await exact('an','pdf-0005');assert.equal(await page.locator('.linked-question-notice').count(),0);
   assert.equal(await page.locator('#year').inputValue(),'2023');
   // Every published group link is exercised under filters excluding its target.
+  // Retain the real groups but avoid repeatedly downloading the entire question bank.
+  const fixture={...data,subjects:data.subjects.map(s=>({...s,items:s.items.filter(q=>q.sourceGroup?.length>1)})).filter(s=>s.items.length)};
+  const payload='window.DAPCHIGI = '+JSON.stringify(fixture)+';';
+  await page.route('**/data.js',route=>route.fulfill({contentType:'application/javascript',body:payload}));
   let links=0;
   for(const s of data.subjects){
    const groups=new Map();
@@ -62,12 +68,13 @@ const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../data.js'),'utf8').
     await page.locator('.grouped-questions summary').click();
     const href='?'+new URLSearchParams({subject:s.id,question:target.no});
     await page.locator(`.grouped-questions a[href="${href}"]`).click();
-    await page.waitForURL(url=>url.searchParams.get('question')===target.no);await page.locator('.stem-zone').waitFor();
+    await page.waitForURL(url=>url.searchParams.get('question')===(/^lm[234]$/.test(s.id)?s.id+'-'+target.no:target.no));await page.locator('.stem-zone').waitFor();
     await exact(s.id,target.no);
     assert.equal(await page.locator('#search').inputValue(),'no-matching-question-928473');
     assert.equal(await page.locator('.linked-question-notice').count(),1);links++;
    }
   }
+  await page.unroute('**/data.js');
   await page.setViewportSize({width:1440,height:900});
   await open('an','pdf-0195',{year:'2023',filter:'all',scopeAll:'false',query:'',grade:''});
   await exact('an','pdf-0195');await page.screenshot({path:path.resolve('work/linked-question-desktop.png')});

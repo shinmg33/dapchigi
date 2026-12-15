@@ -219,7 +219,7 @@
     if (filter === "twice" && !Study.inWrongReview(rec,true)) return false;
     if (filter === "saved" && !isSaved(item)) return false;
     if (!query) return true;
-    const hay = [item.source, item.section, item.stem, ...item.choices, item.bodyHtml, item.headerHtml, item.searchText || "", item.originalQuestionText || "", item.originalAnswerText || "", getNote(item.no,item.sid), getAiNote(item.no,item.sid)]
+    const hay = [item.source, item.section, item.sharedCase?.text, item.stem, ...item.choices, item.bodyHtml, item.headerHtml, item.searchText || "", item.originalQuestionText || "", item.learnerExplanation, item.originalAnswerText || "", getNote(item.no,item.sid), getAiNote(item.no,item.sid)]
       .join(" ")
       .replace(/<[^>]+>/g, "")
       .toLowerCase();
@@ -380,6 +380,18 @@
     return fragment;
   }
 
+  function readingZone(item, zone) {
+    return Object.hasOwn(item.priorReading || {}, zone) ? 'audit-' + zone : zone;
+  }
+  function renderSharedCase(shared) {
+    if (!shared) return document.createDocumentFragment();
+    return el('section',{class:'shared-case'},[
+      el('strong',{},'공통 자료'),
+      shared.text ? el('div',{'data-hl-zone':'shared-case'},renderStem(shared.text)) : null,
+      ...(shared.images || []).map((src,i)=>zoomImage(src, `공통 자료 ${i+1}`)),
+      ...(shared.regions || []).map((r,i)=>renderSourceFigure(r, `공통 자료 그림 ${i+1}`)),
+    ]);
+  }
   function renderStem(stem, layouts) {
     if (layouts?.length) {
       const fragment = document.createDocumentFragment();
@@ -737,7 +749,8 @@
             })()
           : null,
       ]),
-      el("div", { class: "stem-zone", "data-hl-zone": item.learnerPreviousQuestion ? "learner-stem" : item.questionRevision ? "revised-stem" : "stem" }, renderStem(item.stem, item.sourceTables?.question)),
+      renderSharedCase(item.sharedCase),
+      el("div", { class: "stem-zone", "data-hl-zone": readingZone(item,item.learnerPreviousQuestion ? "learner-stem" : item.questionRevision ? "revised-stem" : "stem") }, renderStem(item.stem, item.sourceTables?.question)),
     );
 
     if (linkedQuestion === item && !matches(item)) card.append(el('div', {class:'linked-question-notice'}, [
@@ -747,7 +760,7 @@
       }}, '학습 목록으로 돌아가기'),
     ]));
     if (item.questionNotice) card.append(el('p', {class:'source-label question-notice'}, item.questionNotice));
-    if (staleGrading(item)) card.append(el('p', {class:'source-label grading-revised'}, '보기 또는 정답이 수정된 문항입니다. 이전 학습 기록은 보관되어 있으며, 현재 기준으로 다시 풀 수 있습니다.'));
+    if (staleGrading(item)) card.append(el('p', {class:'source-label grading-revised'}, '지문, 보기 또는 채점 기준이 바뀐 문항입니다. 이전 학습 기록은 보관되어 있으며, 현재 기준으로 다시 풀 수 있습니다.'));
     if (item.questionFigureRegions?.length) {
       card.append(el('div', {class:'question-figures'}, item.questionFigureRegions.map((region,i) =>
         renderSourceFigure(region, `${item.no}번 문제 그림 ${i+1}`))));
@@ -776,7 +789,7 @@
       if (!graded && selection.includes(n)) classes.push("selected");
 
       const media=item.choiceMedia?.[n], missing=item.choiceMediaMissing?.includes(n);
-      const body=el('span',{class:'choice-content'},el("span", { "data-hl-zone": `${item.editorialPreviousChoices && item.editorialPreviousChoices[i] !== text ? 'editorial-' : item.learnerPreviousQuestion ? 'learner-' : item.questionRevision ? 'revised-' : ''}ch-${i}` }, text));
+      const body=el('span',{class:'choice-content'},el("span", { "data-hl-zone": readingZone(item,`${item.editorialPreviousChoices && item.editorialPreviousChoices[i] !== text ? 'editorial-' : item.learnerPreviousQuestion ? 'learner-' : item.questionRevision ? 'revised-' : ''}ch-${i}`) }, text));
       if(media)body.append(renderChoiceMedia(media,`${n}번 선택지 그림`));
       if(missing)body.append(el('span',{class:'choice-missing'},'원문 사진 미복원'));
       const btn = el("button", { class: classes.join(" "), type: "button", onclick: () => { if (!tool) pick(item, n); } }, [
@@ -952,9 +965,12 @@
           : el('a', {href:'?' + new URLSearchParams({subject:item.sid,question:part.no})}, `${part.no.replace(/^pdf-0*/, '')}번 · ${part.source}`)))),
       ]));
       const sourceSection = item.adminCorrection ? el('details', {class:'related-source-explanation'}, el('summary',{},'정정 전 해설·원문 확인')) : expWrap;
-      const sourceBody = item.sourceExplanationDisputed ? el('details', {class:'related-source-explanation disputed-explanation'}, [el('summary',{},'정정 전 원문 해설 (오류 포함)'),el('p',{class:'source-label'},'이 해설의 정답·근거는 위의 검토 내용으로 정정했습니다.')]) : sourceSection;
+      if (item.sourceExplanationDisputed && item.aiExplanation) {
+        sourceSection.append(el('p',{class:'review-caution'},'원문 해설에 주의가 필요합니다. ' + item.aiExplanation.reason));
+      }
+      const sourceBody = item.sourceExplanationDisputed ? el('details', {class:'related-source-explanation disputed-explanation'}, [el('summary',{},'정정 전 원문 해설 (오류 포함)')]) : sourceSection;
       sourceBody.append(el('p', {class:'source-label'}, item.recoveredExplanation ? 'PDF에서 복구한 원문 해설' : '원문 해설'));
-      if (sourceText) sourceBody.append(el('div', {class:'source-explanation', 'data-hl-zone':zone},
+      if (sourceText) sourceBody.append(el('div', {class:'source-explanation', 'data-hl-zone':readingZone(item,zone)},
         renderTableText(sourceText, item.sourceTables?.explanation)));
       else if (item.imported && item.bodyHtml) {
         const original = el('div', {'data-hl-zone':'explain', html:item.bodyHtml});
@@ -966,6 +982,13 @@
       }
       else sourceBody.append(el('p', {class:'source-label'}, '원문에 별도 설명이 없습니다. 아래 원문에서 정답을 확인하세요.'));
       if (sourceBody !== sourceSection) sourceSection.append(sourceBody);
+      if (item.sourceExcerpt) {
+        const part = item.sourceExcerpt;
+        sourceSection.append(el('section',{class:'source-excerpt'},[
+          el('a',{href:'?' + new URLSearchParams({subject:item.sid,question:part.no})},`참조한 해설 · ${part.no}번`),
+          el('div',{class:'source-explanation','data-hl-zone':'related-excerpt'},renderReadableText(part.text)),
+        ]));
+      }
       if (item.editorialReview && item.originalAnswerText && item.bodyHtml) sourceSection.append(el('details',{class:'previous-question'},[
         el('summary',{},'정리 전 원문 글·기존 형광펜'),el('div',{'data-hl-zone':'explain',html:item.bodyHtml}),
       ]));
@@ -984,10 +1007,19 @@
         const ai = item.aiExplanation;
         sourceSection.append(el('details', {class:'ai-generated-explanation'}, [
           el('summary', {}, 'AI 생성답변'),
-          el('p', {class:'source-label'}, `${ai.reason} · 검토 ${ai.reviewedOn}`),
+          el('p', {class:'source-label'}, (item.sourceExplanationDisputed ? '' : ai.reason+' · ')+`검토 ${ai.reviewedOn}`),
           ...ai.paragraphs.map(text=>el('p', {}, text)),
           el('ul', {class:'ai-evidence'}, ai.references.map(ref=>el('li', {},
             el('a', {href:ref.url,target:'_blank',rel:'noopener noreferrer'},ref.title)))),
+        ]));
+      }
+      if (item.priorReading) {
+        const marks = getHls(item.no,item.sid);
+        const previous = Object.entries(item.priorReading).filter(([zone])=>marks.some(h=>h.zone===zone));
+        if (previous.length) sourceSection.append(el('details',{class:'previous-question'},[
+          el('summary',{},'정리 전 글 · 기존 형광펜'),
+          ...previous.map(([zone,text])=>zone==='explain' ? el('div',{'data-hl-zone':zone,html:text}) :
+            el('div',{'data-hl-zone':zone}, zone.endsWith('stem') ? renderStem(text) : renderReadableText(text))),
         ]));
       }
       if (sourceSection !== expWrap) expWrap.append(sourceSection);
@@ -1060,16 +1092,19 @@
         }
         expWrap.append(aiBox);
       }
-      const theoryKey = window.DAPCHIGI_KMLE_LINKS?.[item.sid]?.[item.no];
-      const theory = window.DAPCHIGI_THEORY_INDEX?.entries[theoryKey];
-      if (theory) {
-        const book = window.DAPCHIGI_THEORY_INDEX.books.find(b => b.id === theory.book);
-        const href = 'theory.html?' + new URLSearchParams({id:theoryKey, from:`${item.sid}:${item.no}`});
-        expWrap.append(el('div', {class:'kmle-reference'}, [
-          el('strong', {}, '참고할 국시내용 : '),
-          el('a', {href}, `${book.title} · ${theory.title}`),
-        ]));
-      }
+      const targets = window.DAPCHIGI_KMLE_LINKS?.[item.sid]?.[item.no];
+      const theoryIndex = window.DAPCHIGI_THEORY_INDEX;
+      const from = item.sid + ':' + item.no;
+      const refs = [targets].flat().filter(id=>theoryIndex?.entries[id]).map(id=>{
+        const theory = theoryIndex.entries[id];
+        const book = theoryIndex.books.find(b=>b.id===theory.book);
+        const href = 'theory.html?' + new URLSearchParams({id,from});
+        return el('a',{href}, book.title + ' · ' + theory.title);
+      });
+      if (refs.length) expWrap.append(el('nav', {class:'kmle-reference','aria-label':'참고할 국시내용'}, [
+        el('strong', {}, '참고할 국시내용'), ...refs,
+      ]));
+      else expWrap.append(el('a',{class:'theory-browse',href:'theory.html?'+new URLSearchParams({from})},'국시 이론에서 직접 찾기'));
       card.append(expWrap);
     }
     applyCardHighlights(card, item.no);
@@ -2046,7 +2081,7 @@
       return [
         `[과목] ${s.title}`,
         `[문항] ${it.no}번 (${it.source || ""}) · 단원: ${it.section || ""}`,
-        `[문제]\n${it.stem}`,
+        `[문제]\n${it.sharedCase?.text ? it.sharedCase.text+'\n' : ''}${it.stem}`,
         choices ? `[선지]\n${choices}` : "",
         ans ? `[정답] ${ans}` : "",
         exp ? `[원문 해설]\n${exp}` : "",

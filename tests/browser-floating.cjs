@@ -2,7 +2,7 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict'),path=require('node:path');
 const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8770/dapchigi/';
 global.window={};require('../data.js');
-const data=window.DAPCHIGI,chosen={ns:['54','242','243'],pedi:['67'],em:['543','294'],derm:['329']};
+const data=window.DAPCHIGI,chosen={ns:['54','242','239-2'],pedi:['67'],em:['543','294'],derm:['329']};
 const fixture={...data,subjects:data.subjects.filter(s=>chosen[s.id]).map(s=>({...s,items:s.items.filter(i=>chosen[s.id].includes(String(i.no)))}))};
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
@@ -66,9 +66,9 @@ const fixture={...data,subjects:data.subjects.filter(s=>chosen[s.id]).map(s=>({.
    await page.locator('#floatingExpand').click();await page.locator('#floatingChoices [data-answer="5"]').click();
    assert.equal(await page.locator('#q543 .choice.selected').count(),2);assert.equal(await record('em','543'),null);
    await page.locator('#floatingSubmit').click();assert.equal((await record('em','543')).ok,true);
-   await open('ns','243');await shown();await nums.locator('[data-answer="1"]').click();
+   await open('ns','239-2');await shown();await nums.locator('[data-answer="1"]').click();
    assert.equal(await page.locator('#floatingSubmit').innerText(),'해설 확인');await page.locator('#floatingSubmit').click();
-   assert.equal(await record('ns','243'),null,'unknown key never creates an automatic grade');
+   assert.equal(await record('ns','239-2'),null,'unknown key never creates an automatic grade');
    await page.waitForFunction(()=>!document.getElementById('floatingAnswers').hidden&&document.getElementById('floatingAnswers').dataset.mode==='review');
    await open('pedi','67');await page.locator('#q67 > .choices').evaluate(n=>n.scrollIntoView({block:'center'}));await hidden();
    await open('derm','329');await shown();assert.equal(await nums.locator('button').count(),10);

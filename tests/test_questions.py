@@ -16,13 +16,14 @@ class QuestionReview(unittest.TestCase):
         cls.revisions = json.loads((ROOT / 'content/question-revisions.json').read_text(encoding='utf8'))
 
     def test_all_ids_and_reviewed_keys(self):
-        self.assertEqual(len(self.items), 9229)
+        self.assertEqual(len(self.items), 9260)
         for s in self.data['subjects']:
             directory = ROOT / 'content' / s['id']
             originals = [q for path in directory.glob('b*.questions.json') for q in json.loads(path.read_text(encoding='utf8'))]
             imported = directory / 'imported.questions.json'
             if imported.exists(): originals += json.loads(imported.read_text(encoding='utf8'))
             children={c['no'] for r in json.loads((ROOT/'content/grouped-review.json').read_text(encoding='utf8')).get(s['id'],{}).values() for c in r.get('children',[])}
+            children.update(r['no'] for r in json.loads((ROOT/'content/split-questions.json').read_text(encoding='utf8')) if r['sid']==s['id'])
             self.assertEqual({str(q['no']) for q in originals} | children, {q['no'] for q in s['items']}, s['id'])
         self.assertEqual(sum(map(len, self.revisions.values())), 309)
         for sid, entries in self.revisions.items():
@@ -48,7 +49,8 @@ class QuestionReview(unittest.TestCase):
         for (sid, no), q in self.items.items():
             self.assertNotRegex(q['stem'] + ' '.join(q['choices']), r'(?:정답\s*[:：]|복원 정답|\([OX○×]\))', (sid, no))
         self.assertNotIn('[21 해설]', self.items['ent', '169']['choices'])
-        self.assertEqual(len(self.items['ent', '169']['choices']), 4)
+        self.assertEqual(self.items['ent', '169']['choices'], ['알레르기 비염','축농증','만성 비후성 비염','편도 비대','아데노이드 비대'])
+        self.assertEqual(self.items['ent','169']['answer'],[4])
 
     def test_combination_and_real_ox_questions_are_not_split(self):
         q = self.items['os', 'pdf-0330']

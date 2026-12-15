@@ -43,9 +43,15 @@ class KMLETheory(unittest.TestCase):
         self.assertGreater(sum(map(len,self.links.values())),1000)
         for sid,records in self.links.items():
             for no,target in records.items():
-                self.assertIn((sid,no),items);self.assertIn(target,self.index['entries'])
-                if sid=='pm':self.assertIn(self.index['entries'][target]['book'],['book-65','book-68'])
-        for sid,no in [('eye','pdf-0035'),('eye','pdf-0037'),('em','81'),('su','955'),('uro','317')]:
+                self.assertIn((sid,no),items)
+                keys=target if isinstance(target,list) else [target]
+                self.assertTrue(keys)
+                self.assertEqual(len(keys),len(set(keys)))
+                for key in keys:
+                    self.assertIn(key,self.index['entries'])
+                    if sid=='pm':self.assertIn(self.index['entries'][key]['book'],['book-65','book-68'])
+        self.assertEqual(self.links['su']['955'],'book-61/4170')  # superior mesenteric embolism
+        for sid,no in [('eye','pdf-0035'),('eye','pdf-0037'),('em','81'),('uro','317')]:
             self.assertNotIn(no,self.links.get(sid,{}))
         self.assertEqual(self.links['eye']['pdf-0005'],'book-56/3942')
         self.assertEqual(self.links['eye']['pdf-0365'],'book-56/3947')

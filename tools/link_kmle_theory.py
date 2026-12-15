@@ -9,8 +9,12 @@ import html
 import json
 from pathlib import Path
 import re
+import sys
 
 ROOT = Path(__file__).resolve().parent.parent
+if __name__ == '__main__':
+    sys.path.insert(0, str(ROOT))
+from tools.theory_match import extend
 PREFERRED = {'pedi':['book-59','book-60'],'og':['book-57'],'ob':['book-58'],
              'su':['book-66','book-67'],'pm':['book-65','book-68']}
 MINOR = {'eye':'안과-','ent':'이비인후과-','derm':'피부과-','uro':'비뇨기과-',
@@ -25,7 +29,7 @@ OVERRIDES = {
  ('eye','pdf-0005'):'book-56/3942', ('eye','pdf-0365'):'book-56/3947',
  ('em','81'):None, ('em','170'):'book-67/4341',
  ('pedi','316'):'book-60/4114', ('pedi','590'):'book-60/4108',
- ('su','250'):None, ('su','955'):None, ('uro','317'):None,
+ ('su','250'):None, ('su','955'):'book-61/4170', ('uro','317'):None,
  ('og','37'):'book-57/4028',
  ('og','35'):'book-57/4013', ('og','39'):'book-57/4013',
  ('og','130'):'book-57/4027', ('og','285'):'book-57/4014', ('og','741'):'book-57/4020',
@@ -244,6 +248,10 @@ def main():
         if target:
             assert target in entries
             links[sid][no]=target;report[sid][no]={'target':target,'title':entries[target]['title'],'review':'Reviewed question focus rather than incidental disease or broad source section.'}
+    extra=extend(data,entries,SYNONYMS,OVERRIDES,links,report,main_explanation)
+    for sid,records in extra.items():
+        for no,targets in records.items():
+            links[sid][no]=[links[sid][no],*targets]
     counter=collections.Counter({sid:len(v) for sid,v in links.items()})
     (ROOT/'kmle-links.js').write_text('globalThis.DAPCHIGI_KMLE_LINKS = '+json.dumps(links,ensure_ascii=False)+';\n',encoding='utf8')
     (ROOT/'content/kmle-link-review.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8')

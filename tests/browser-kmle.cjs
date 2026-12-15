@@ -13,7 +13,7 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8770/dapchigi/';
   assert.equal(await page.locator('.kmle-reference').count(),0);
   await page.locator('.choice').nth(3).click();
   assert.equal(await page.locator('.kmle-reference').count(),1);
-  assert.match(await page.locator('.kmle-reference').innerText(),/참고할 국시내용 :.*망막 순환장애/);
+  assert.match(await page.locator('.kmle-reference').innerText(),/참고할 국시내용.*망막 순환장애/s);
   assert.equal(await page.locator('.explain').first().evaluate(el=>el.lastElementChild.className),'kmle-reference');
   const before=await page.evaluate(()=>localStorage.getItem('dapchigi.progress.v1'));
   await page.locator('.kmle-reference a').click();

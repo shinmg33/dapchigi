@@ -5,6 +5,12 @@
     create({enabled, state, select, submit, explain, preview, zoom}) {
       const dock=document.getElementById('floatingAnswers');
       const title=document.getElementById('floatingQuestion');
+      const minimize=document.getElementById('floatingMinimize');
+      function setMinimized(value) {
+        dock.classList.toggle('is-minimized',value);
+        minimize.setAttribute('aria-expanded',String(!value));
+        document.getElementById('floatingMinimizeLabel').textContent=value?'선지 다시 보기':'접기';
+      }
       const numbers=document.getElementById('floatingNumbers');
       const choices=document.getElementById('floatingChoices');
       const toggle=document.getElementById('floatingExpand');
@@ -44,14 +50,15 @@
         current={card,item};
         if(key===currentKey&&mode===currentMode)return;
         currentKey=key;currentMode=mode;dock.dataset.question=key;dock.dataset.mode=mode;
-        setExpanded(review&&side);setFigures(false);
+        setMinimized(false);setExpanded(review&&side);setFigures(false);
         numbers.tabIndex=choices.tabIndex=review?0:-1;
         title.textContent=`${card.querySelector('.no')?.textContent||item.no+'번'} · ${state(item).subject}${review?' · 선지 대조':''}`;
         dock.setAttribute('aria-label',`${title.textContent}${review?'':' 빠른 답안 선택'}`);
         numbers.replaceChildren();choices.replaceChildren();figures.replaceChildren();
         numbers.style.setProperty('--answer-columns',Math.min(5,item.choices.length));
         const tableRegions=(item.sourceTables?.question||[]).flatMap(t=>t.region?[t.region]:[]);
-        const reference=[...tableRegions,...(item.questionFigureRegions?.length?item.questionFigureRegions:!item.hideQuestionFigures?
+        const reference=[...(item.sharedCase?.regions||[]),...(item.sharedCase?.images||[]).map(src=>({src})),
+          ...tableRegions,...(item.questionFigureRegions?.length?item.questionFigureRegions:!item.hideQuestionFigures?
           (item.images||[]).filter(src=>!item.sourceTableImages?.question?.includes(src)).map(src=>({src})):[])];
         figureToggle.hidden=!reference.length;
         reference.forEach((media,index)=>{
@@ -158,6 +165,7 @@
         if(!side)reserve=Math.max(reserve,dock.getBoundingClientRect().height+16);
         document.documentElement.style.setProperty('--answer-dock-space',`${reserve}px`);
       }
+      minimize.addEventListener('click',()=>{setMinimized(!dock.classList.contains('is-minimized'));schedule();});
       toggle.addEventListener('click',()=>{setExpanded(!expanded);schedule();});
       figureToggle.addEventListener('click',()=>{setFigures(!figuresOpen);schedule();});
       dock.addEventListener('keydown',e=>{if(e.key==='Escape'&&(expanded||figuresOpen)){e.preventDefault();e.stopPropagation();setExpanded(false);setFigures(false);toggle.focus({preventScroll:true});schedule();}});

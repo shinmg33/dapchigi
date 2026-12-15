@@ -1,0 +1,582 @@
+{
+  "ent": {
+    "5": {
+      "reasonCode": "insufficient",
+      "reason": "원문에 정답 번호만 있어 양쪽 귀로 들을 때의 이점을 보충했습니다.",
+      "paragraphs": [
+        "두 귀에 도달하는 소리의 시간차와 크기 차이가 방향을 판단하는 단서입니다. 말하는 사람과 소음이 서로 다른 쪽에 있으면 한쪽 귀에 말소리가 더 선명하게 들릴 수 있어 두 귀의 정보를 활용하는 것이 유리합니다.",
+        "④는 큰 소리를 더 견디기 어려워진다는 뜻입니다. 이는 양이청의 이점에 해당하지 않습니다. ⑤의 표현도 양쪽 귀로 듣기만 하면 청취 가능한 주파수 범위가 반드시 넓어진다는 의미로 해석하면 곤란합니다."
+      ],
+      "references": [
+        {
+          "title": "미국언어청각협회 학술지 · 양이청과 소리의 방향 판단",
+          "url": "https://pubs.asha.org/doi/10.1044/2022_AJA-22-00006"
+        },
+        {
+          "title": "미국언어청각협회 학술지 · 소음 속 말소리 이해",
+          "url": "https://pubs.asha.org/doi/10.1044/2018_JSLHR-H-16-0444"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "9": {
+      "reasonCode": "insufficient",
+      "reason": "원문은 고막 천공만 설명해 화살표와 이소골의 관계를 보충했습니다.",
+      "paragraphs": [
+        "고막이 천공되어 중이 안을 볼 수 있는 사진입니다. 원문이 지목한 ① 등골(stapes)은 세 이소골 중 가장 안쪽에서 발판이 난원창에 닿는 뼈입니다. 추골은 고막에 붙어 있고 침골은 추골과 등골을 잇습니다.",
+        "이관은 중이와 비인두를 잇는 통로입니다. 광추는 고막 표면에서 관찰하는 빛 반사이므로 중이 안의 뼈와 구별합니다."
+      ],
+      "references": [
+        {
+          "title": "NCBI Bookshelf · 중이의 해부와 생리",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482338/"
+        },
+        {
+          "title": "이비인후과 진찰 · 고막과 이소골",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7315329/"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "11": {
+      "reasonCode": "insufficient",
+      "reason": "그림의 정답 위치를 찾는 기준이 빠져 있습니다.",
+      "paragraphs": [
+        "고막에 붙은 추골자루의 끝인 고막배꼽을 먼저 찾습니다. 여기서 고막의 앞아래쪽으로 펼쳐지는 삼각형의 빛 반사가 광추입니다. 그림에서 이 삼각형에 닿는 지시선은 ④입니다."
+      ],
+      "references": [
+        {
+          "title": "이비인후과 진찰 · 고막의 정상 빛 반사",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7315329/"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "19": {
+      "reasonCode": "incorrect",
+      "reason": "이전 답 ③은 외이도 연골부의 위치를 뒤바꾸었고 최신 원문도 정답 없음으로 정리합니다.",
+      "paragraphs": [
+        "외이도의 바깥쪽 약 1/3이 연골부이고 안쪽 약 2/3가 골부입니다. 모낭과 귀지샘은 연골부에 있지만 ③에서 이를 안쪽이라고 했으므로 문장 전체를 맞다고 할 수 없습니다.",
+        "외이도 감각에는 미주신경의 귀가지도 관여하므로 ②의 목록 역시 불완전합니다. 귀지는 약산성 보호막을 형성하며 면봉으로 자주 파내면 외이도 피부를 손상할 수 있어 ①과 ⑤도 맞지 않습니다."
+      ],
+      "references": [
+        {
+          "title": "NCBI Bookshelf · 외이의 해부와 감각신경",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470359/"
+        },
+        {
+          "title": "Canadian Family Physician · 외이도염과 귀지의 방어 기능",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11477254/"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "26": {
+      "reasonCode": "incorrect",
+      "reason": "원문 풀이의 공명 주파수 단위와 창의 역할을 바로잡았습니다.",
+      "paragraphs": [
+        "②의 500 Hz와 원문 해설의 2~4 Hz 모두 단위에 유의해야 합니다. 성인의 외이도 공명은 대략 수 kHz 대역에서 두드러지므로 2~4 kHz라고 써야 문맥이 맞습니다.",
+        "고막 진동은 추골 → 침골 → 등골 순으로 전달됩니다. 등골 발판은 난원창을 움직이고 정원창은 와우 안의 압력 변화를 수용합니다. 따라서 두 창을 거꾸로 쓴 ④와 이소골 순서가 바뀐 ⑤도 성립하지 않습니다. 원문에서 정답을 확정하지 못한 문항입니다."
+      ],
+      "references": [
+        {
+          "title": "NCBI Bookshelf · 외이도 구조",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470359/"
+        },
+        {
+          "title": "NCBI Bookshelf · 중이와 이소골",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482338/"
+        },
+        {
+          "title": "외이의 음향 특성과 외이도 공명 연구",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8293043/"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "36": {
+      "reasonCode": "incorrect",
+      "reason": "지문에 나열한 네 주파수와 원문 풀이의 가중평균식이 서로 다릅니다.",
+      "paragraphs": [
+        "우측 기도역치를 읽으면 500 Hz에서 50, 1,000 Hz에서 35, 2,000 Hz에서 35, 4,000 Hz에서 40 dB HL입니다. 원문 해설은 1,000 Hz에 두 배 가중치를 주어 (50 + 2 × 35 + 35) ÷ 4 = 38.75 dB HL로 계산했습니다.",
+        "지문에 명시된 네 주파수를 같은 비중으로 평균하면 (50 + 35 + 35 + 40) ÷ 4 = 40 dB HL입니다. 원문 답과의 차이는 골도·기도의 선택이나 반올림 때문이 아니라 계산에 포함한 주파수와 가중치 때문입니다."
+      ],
+      "references": [
+        {
+          "title": "대한이비인후과학회지 · 네 주파수 청력역치 평균의 예",
+          "url": "https://www.kjorl.org/upload/pdf/kjorl-hns-2020-00626.pdf#page=3"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "42": {
+      "reasonCode": "insufficient",
+      "reason": "월령에 따라 검사를 구별하는 이유가 빠져 있습니다.",
+      "paragraphs": [
+        "①의 일반적인 순음청력검사는 소리를 들을 때마다 정해진 방법으로 반응해야 합니다. 생후 3개월 아기에게 이 반응을 일관되게 기대하기는 어렵습니다.",
+        "임피던스검사는 중이의 기능을, 이음향방사는 주로 와우 외유모세포의 기능을, 청성뇌간반응과 청성지속반응은 청각 자극에 대한 전기생리학적 반응을 봅니다. 더 자란 아이는 발달 정도에 따라 시각강화나 놀이를 이용한 청력검사도 가능하므로 만 5세를 절대적인 기준으로 외울 필요는 없습니다."
+      ],
+      "references": [
+        {
+          "title": "미국언어청각협회 · 소아 청력검사의 종류와 발달 단계",
+          "url": "https://www.asha.org/practice-portal/clinical-topics/hearing-loss-in-children/"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "57": {
+      "reasonCode": "incorrect",
+      "reason": "원문 답은 B형인데 이전 해설은 C형을 권해 서로 충돌합니다.",
+      "paragraphs": [
+        "귀 통증과 함께 고막이 팽윤하고 중이에 액체가 차 있으면 압력을 바꿔도 고막이 잘 움직이지 않습니다. 외이도 용적이 정상이라는 전제에서 뚜렷한 봉우리가 없는 평평한 B형이 예상되므로 ④입니다.",
+        "C형은 압력이 음압 쪽으로 치우친 곳에 봉우리가 남습니다. 감기가 며칠 전에 시작되었다는 사실만으로 C형을 고르면 중이 삼출에 의한 운동성 저하를 놓칩니다."
+      ],
+      "references": [
+        {
+          "title": "미국이비인후과학회 · 고막운동성검사의 유형",
+          "url": "https://www.entnet.org/wp-content/uploads/files/Oto-Primary-Care-Print_0.pdf#page=45"
+        },
+        {
+          "title": "MSD 매뉴얼 · 급성 중이염",
+          "url": "https://www.msdmanuals.com/professional/ear-nose-and-throat-disorders/middle-ear-and-tympanic-membrane-disorders/otitis-media-acute"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "68": {
+      "reasonCode": "incorrect",
+      "reason": "원문에서 이석치환술을 수술이라고 표현해 두 선지의 해석이 충돌합니다.",
+      "paragraphs": [
+        "누울 때나 머리를 돌릴 때 수초간 반복되는 현훈과 양성 Dix–Hallpike 검사는 이석증에 맞습니다. ⑤처럼 뇌출혈이나 뇌종양이 이석증의 흔한 원인인 것은 아닙니다.",
+        "③의 이석치환술은 머리와 몸의 위치를 순서대로 바꾸어 이석이 반고리관에서 빠져나오도록 하는 치료입니다. 일반적인 Epley 술기는 수술이 아니므로 ③의 ‘수술’이라는 표현도 엄밀히는 잘못됐습니다."
+      ],
+      "references": [
+        {
+          "title": "미국이비인후과학회 ENT Health · 양성돌발두위현훈",
+          "url": "https://www.enthealth.org/conditions/benign-paroxysmal-positional-vertigo-bppv/"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "74": {
+      "reasonCode": "insufficient",
+      "reason": "원문에 ①만 있고 다른 보기의 함정을 설명하지 않습니다.",
+      "paragraphs": [
+        "①처럼 자신이나 주위가 도는 느낌은 말초 전정질환에서 흔합니다. 다만 회전감만으로 중추성 질환을 배제할 수는 없습니다.",
+        "이석증은 머리 위치에 따라 짧은 발작이 생기고, 메니에르병에서는 난청·이명이 동반될 수 있습니다. 전정신경염은 며칠 지속될 수 있어 말초성 현훈의 지속 시간을 하나로 규정할 수 없습니다. 서거나 걷기 어려울 정도의 심한 균형장애는 중추성 원인도 확인해야 할 소견입니다."
+      ],
+      "references": [
+        {
+          "title": "NCBI Bookshelf · 현훈의 발작 양상과 감별",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482356/"
+        },
+        {
+          "title": "미국이비인후과학회 ENT Health · 이석증",
+          "url": "https://www.enthealth.org/conditions/benign-paroxysmal-positional-vertigo-bppv/"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "83": {
+      "reasonCode": "incorrect",
+      "reason": "원문 ②의 예후 설명이 치료를 받는 환자에게도 적용되는 것으로 읽힙니다.",
+      "paragraphs": [
+        "고령의 당뇨 환자에서 외이도 통증·부종과 분비물이 함께 나타나면 두개저까지 침범할 수 있는 괴사성 외이도염을 고려합니다. 흔한 원인균은 녹농균이고, 감염 치료와 혈당 조절을 함께 설명한 ③이 타당합니다.",
+        "②는 두개저로 진행할 수 있다는 부분과 대개 사망한다는 부분을 나누어 읽어야 합니다. 중증 감염이지만 최근 연구들을 모은 문헌고찰에서는 1년 질환 관련 사망률이 2%였습니다. 원문의 복수정답에 포함되더라도 ②의 예후 표현을 그대로 적용하기는 어렵습니다."
+      ],
+      "references": [
+        {
+          "title": "MSD 매뉴얼 · 악성 외이도염",
+          "url": "https://www.msdmanuals.com/professional/ear%2C-nose%2C-and-throat-disorders/external-ear-disorders/malignant-external-otitis"
+        },
+        {
+          "title": "괴사성 외이도염의 진단과 치료에 관한 체계적 문헌고찰",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36759416/"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "84": {
+      "reasonCode": "incorrect",
+      "reason": "원문에서 예방적 항생제 사용을 일반화하고 재가온 온도를 높게 제시합니다.",
+      "paragraphs": [
+        "기출에서 고르는 ⑤의 문제는 괴사 범위가 아직 뚜렷하지 않은 초기부터 조직을 바로 제거한다는 점입니다. 손상 직후에는 회복 가능한 조직과 괴사 조직의 경계가 불분명할 수 있습니다.",
+        "재동결 위험이 없을 때 권장하는 물의 온도는 대체로 37~39°C입니다. 단순 동상에 일률적인 예방적 항생제를 쓰지 않으므로 원문의 ①·②도 현재 기준을 온전히 반영하지는 않습니다."
+      ],
+      "references": [
+        {
+          "title": "미국가정의학회 · 동상의 초기 평가와 재가온",
+          "url": "https://www.aafp.org/afp/afp-community-blog/understanding-and-managing-frostbite"
+        },
+        {
+          "title": "미국가정의학회 · 동상 치료 지침 요약",
+          "url": "https://www.aafp.org/afp/2020/0401/p440"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "85": {
+      "reasonCode": "incorrect",
+      "reason": "원문의 재가온 온도 상한과 항생제 설명을 보완했습니다.",
+      "paragraphs": [
+        "①에서 취할 원칙은 동상 부위를 지나치게 뜨겁지 않은 물로 부드럽게 데우는 것입니다. 감각이 둔해져 화상 위험이 있으므로 난로나 직접 열원은 피하고, 눈으로 문지르거나 압박하지 않습니다.",
+        "재동결 위험이 없다는 전제에서 물을 이용한 재가온의 권장 범위는 37~39°C입니다. 원문 42°C를 목표 온도로 삼지 않습니다. 세균 감염을 동반한 경우와 단순 동상에 예방적으로 항생제를 쓰는 경우도 구분해야 합니다."
+      ],
+      "references": [
+        {
+          "title": "미국 질병통제예방센터 · 동상 응급처치",
+          "url": "https://www.cdc.gov/winter-weather/prevention/preventing-frostbite.html"
+        },
+        {
+          "title": "미국가정의학회 · 동상의 초기 평가와 재가온",
+          "url": "https://www.aafp.org/afp/afp-community-blog/understanding-and-managing-frostbite"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "116": {
+      "reasonCode": "incorrect",
+      "reason": "원문 풀이에서 혀의 미각과 일반감각, 안면신경의 다른 감각 가지를 혼동하기 쉽습니다.",
+      "paragraphs": [
+        "안면신경의 고실끈신경은 혀 앞쪽 2/3의 미각을 전달합니다. 같은 부위의 촉각이나 통각은 주로 삼차신경의 아래턱가지에서 나오는 혀신경이 맡습니다. 혀 뒤쪽 1/3의 미각은 설인신경이 담당하므로 ①이 잘못됐습니다.",
+        "벨마비는 보통 한쪽 안면신경에 국한됩니다. 다른 뇌신경 이상이 뚜렷하면 별도의 원인을 찾아야 하므로 ⑤는 성립하지 않습니다. 귀의 수포와 통증을 동반하는 대상포진성 안면마비는 람세이헌트증후군을 시사합니다."
+      ],
+      "references": [
+        {
+          "title": "NCBI Bookshelf · 벨마비의 임상 특징과 감별",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482290/"
+        },
+        {
+          "title": "NCBI Bookshelf · 안면신경 해부와 가지",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554569/"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "127": {
+      "reasonCode": "insufficient",
+      "reason": "정답 그림만으로는 각 비갑개의 높이를 구별하기 어렵습니다.",
+      "paragraphs": [
+        "관상면 CT에서 중앙의 비중격을 찾고, 그 양옆에 바깥벽에서 안쪽으로 말려 들어오는 구조를 아래부터 비교합니다. 비강 바닥 가까이에 큰 하비갑개가 있고 그 위에 중비갑개가 보입니다. 화살표 끝은 이보다 더 위쪽에 있는 작은 ③ 상비갑개입니다.",
+        "갈고리돌기는 중비도 외측의 얇은 뼈입니다. 전두동은 이마뼈 안의 공기 공간이므로 화살표처럼 비강 안으로 돌출한 구조와 다릅니다."
+      ],
+      "references": [
+        {
+          "title": "NCBI Bookshelf · 비강의 해부학적 구조",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK544232/"
+        },
+        {
+          "title": "NCBI Bookshelf · 비갑개의 위치와 형태",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546636/"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "133": {
+      "reasonCode": "insufficient",
+      "reason": "원문에 정답 번호 외의 풀이가 없습니다.",
+      "paragraphs": [
+        "접형동의 위가쪽에는 시신경관과 내경동맥이 가까이 있고, 외측으로 함기화가 발달하면 상악신경이 지나는 정원공 주변도 접형동에 인접할 수 있습니다. 따라서 ①, ②, ④는 수술 전 영상에서 살펴볼 구조입니다.",
+        "③ 안면신경은 내이도를 지나 측두골 안의 안면신경관을 따라가다가 붓꼭지구멍으로 나옵니다. 이 주행을 떠올리면 접형동에 인접한 구조에서 제외할 수 있습니다."
+      ],
+      "references": [
+        {
+          "title": "접형동 주변 신경·혈관의 CT 해부 연구",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26014015/"
+        },
+        {
+          "title": "NCBI Bookshelf · 안면신경의 주행",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554569/"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "165": {
+      "reasonCode": "incorrect",
+      "reason": "원문은 급성 비부비동염의 주원인을 세균으로 설명하고 수술 전 항생제 사용 기간을 고정합니다.",
+      "paragraphs": [
+        "급성 비부비동염의 대부분은 바이러스성입니다. ①의 진균이 가장 흔하다는 주장은 틀리고, 해설에 나온 폐렴사슬알균 등은 세균성 비부비동염의 원인균으로 이해해야 합니다.",
+        "④의 출제 의도는 내과적 치료에도 만성 증상이 지속될 때 수술을 고려할 수 있다는 것입니다. 최근 성인 지침은 수술 전에 모두가 동일한 항생제 치료를 4~6주 받아야 한다는 획일적인 조건을 두지 않습니다."
+      ],
+      "references": [
+        {
+          "title": "미국 질병통제예방센터 · 성인 급성 비부비동염",
+          "url": "https://www.cdc.gov/antibiotic-use/hcp/clinical-care/adult-outpatient.html"
+        },
+        {
+          "title": "미국이비인후과학회 · 2025년 만성 비부비동염 수술 지침",
+          "url": "https://www.entnet.org/wp-content/uploads/2025/05/CPG_SurgeCRS_SummaryGuide_V6.pdf#page=1"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "209": {
+      "reasonCode": "incorrect",
+      "reason": "영상이 복원되지 않아 이물의 종류와 제거 시 마취 필요성을 확정할 수 없습니다.",
+      "paragraphs": [
+        "어린아이의 한쪽 콧물은 비강 이물을 의심할 단서입니다. 단추형 전지라면 점막 손상과 비중격 천공이 빠르게 진행할 수 있어 지체 없이 제거해야 한다는 점이 ②의 취지입니다.",
+        "한쪽 콧물만으로 단추형 전지임을 확정할 수 없습니다. 모든 비강 이물의 제거에 전신마취가 필요한 것도 아닙니다. 환아의 협조도, 이물의 위치와 종류, 직접 보면서 안전하게 제거할 수 있는지에 따라 방법이 달라집니다."
+      ],
+      "references": [
+        {
+          "title": "퀸즐랜드 소아응급 진료지침 · 비강 이물",
+          "url": "https://www.childrens.health.qld.gov.au/for-health-professionals/queensland-paediatric-emergency-care-qpec/queensland-paediatric-clinical-guidelines/foreign-body-nose"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "244": {
+      "reasonCode": "insufficient",
+      "reason": "정답 번호만 있어 상후두신경 손상과 성대마비의 차이를 설명합니다.",
+      "paragraphs": [
+        "상후두신경의 바깥가지는 윤상갑상근을 지배합니다. 이 근육이 수축하면 성대가 길어지고 긴장이 증가해 높은 음을 낼 수 있습니다. 따라서 손상 후 고음 발성이 어려워지는 ④가 맞습니다.",
+        "⑤는 근육의 이름은 맞지만 증상이 다릅니다. 성대를 열고 닫는 근육 대부분은 반회후두신경 지배를 받으므로 한쪽 성대의 뚜렷한 운동마비에는 이 신경의 손상을 우선 의심합니다."
+      ],
+      "references": [
+        {
+          "title": "NCBI Bookshelf · 후두신경",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557742/"
+        },
+        {
+          "title": "NCBI Bookshelf · 후두근의 기능",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545265/"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "250": {
+      "reasonCode": "incorrect",
+      "reason": "조합의 정답을 결정하는 두 근육과 상후두신경의 가지를 구분합니다.",
+      "paragraphs": [
+        "ㄱ의 윤상갑상근은 상후두신경 바깥가지의 지배를 받아 성대의 장력을 높입니다. ㄷ의 후윤상피열근은 반회후두신경의 지배를 받으며 성대를 여는 유일한 외전근입니다. 두 진술을 함께 고른 ③이 맞습니다.",
+        "상후두신경 안쪽가지는 주로 성대 위쪽의 감각을 전달하므로 ㄴ의 인두 수축과 연결할 수 없습니다. ㄹ은 윤상갑상근의 지배신경이 틀렸고, ㅁ의 피열간근은 성대 뒤쪽을 모아 닫는 데 관여합니다."
+      ],
+      "references": [
+        {
+          "title": "NCBI Bookshelf · 후두신경의 운동·감각 분포",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557742/"
+        },
+        {
+          "title": "NCBI Bookshelf · 후두근의 기능",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545265/"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "251": {
+      "reasonCode": "insufficient",
+      "reason": "정답 명칭만 있어 인접한 인두와 후두의 경계를 설명합니다.",
+      "paragraphs": [
+        "⑤ 후두개는 성문 위쪽에서 후두 입구를 이루는 연골입니다. 삼킬 때 기도를 보호하는 데 관여합니다.",
+        "혼동하기 쉬운 ② 이상와는 후두 입구 양옆으로 음식물이 지나가는 하인두의 공간입니다. 비인두와 편도는 인두 쪽 구조이고 이관은 비인두와 중이를 잇습니다."
+      ],
+      "references": [
+        {
+          "title": "NCBI Bookshelf · 후두의 구획과 구조",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538202/"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "255": {
+      "reasonCode": "insufficient",
+      "reason": "사진에서 후두개와 진성대를 직접 찾는 기준이 빠져 있습니다.",
+      "paragraphs": [
+        "사진 아래쪽을 가로지르는 넓고 둥근 잎 모양의 테두리가 가의 후두개입니다. 화면 중앙에서 검은 성문 틈을 양쪽으로 직접 둘러싸는 밝은 띠가 나의 진성대입니다. 따라서 ④입니다.",
+        "가성대는 진성대보다 위쪽에 있는 주름입니다. 화살표가 성문 틈의 가장자리에 직접 닿는지 확인하면 두 구조를 구분하기 쉽습니다."
+      ],
+      "references": [
+        {
+          "title": "NCBI Bookshelf · 후두의 구획과 구조",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538202/"
+        },
+        {
+          "title": "NCBI Bookshelf · 진성대와 가성대의 해부",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535342/"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "285": {
+      "reasonCode": "incorrect",
+      "reason": "원문의 연간 편도염 횟수를 소아의 수술 기준으로 그대로 적용하기 어렵습니다.",
+      "paragraphs": [
+        "기출에서 ①을 고르는 핵심은 반복되는 편도염입니다. 편도가 크다는 사실, 중이염을 두 번 앓았다는 사실, 일반 상기도 감염 횟수만으로 편도절제술을 결정하지는 않습니다.",
+        "소아에서 반복 감염을 이유로 수술을 논의할 때는 1년에 7회 이상, 2년간 해마다 5회 이상, 또는 3년간 해마다 3회 이상의 기록과 각 발병 당시의 진찰 소견 등을 확인합니다. 원문처럼 한 해에 네 번이라는 정보만으로 수술이 필요하다고 결론내리기 어렵습니다."
+      ],
+      "references": [
+        {
+          "title": "미국이비인후과학회 · 소아 편도절제술 권고",
+          "url": "https://www.entnet.org/resource/aao-hnsf-updated-cpg-tonsillectomy-press-release-fact-sheet/"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "286": {
+      "reasonCode": "insufficient",
+      "reason": "원문에 적응증 목록만 있어 조합을 고르는 기준을 보충합니다.",
+      "paragraphs": [
+        "4번처럼 편도 비대로 호흡이나 삼킴에 문제가 생긴 경우와 2번의 무증상 양측 비대는 구분해야 합니다. 단순 급성 편도염 한 차례도 통상적인 수술 근거로 부족합니다. 원문은 폐쇄 증상, 조직 진단의 필요성, 반복 편도염을 묶은 ⑤를 정답으로 제시합니다.",
+        "6번의 연간 횟수는 기출식 요약입니다. 소아에서는 최근 수년간 얼마나 자주 반복되었는지와 개별 감염의 진료 기록을 함께 검토하므로 한 해의 횟수만으로 수술을 결정하지 않습니다."
+      ],
+      "references": [
+        {
+          "title": "미국이비인후과학회 · 소아 편도절제술 권고",
+          "url": "https://www.entnet.org/resource/aao-hnsf-updated-cpg-tonsillectomy-press-release-fact-sheet/"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "292": {
+      "reasonCode": "insufficient",
+      "reason": "선지에 명시된 4주의 의미와 성대결절의 치료 순서를 구분합니다.",
+      "paragraphs": [
+        "목소리 남용에 따른 결절이라면 발성 습관을 점검하고 음성치료로 성대가 부딪히며 받는 부담을 줄이는 것이 우선입니다. 원인 교정과 보존적 치료에도 불편이 지속되는 병변에서 수술을 검토할 수 있습니다.",
+        "②처럼 일률적으로 4주를 수술 전환 시점으로 정하기는 어렵습니다. 항생제나 항암제가 단순 성대결절의 크기를 줄이는 표준치료도 아닙니다. 복원된 보기에는 일반적인 초기 치료 원칙을 정확히 적은 문장이 없습니다."
+      ],
+      "references": [
+        {
+          "title": "MSD 매뉴얼 · 성대결절과 성대폴립",
+          "url": "https://www.msdmanuals.com/professional/ear-nose-and-throat-disorders/laryngeal-disorders/vocal-fold-polyps-nodules-and-granulomas"
+        },
+        {
+          "title": "미국이비인후과학회 · 음성장애 진료 지침",
+          "url": "https://www.entnet.org/resource/aao-hnsf-updated-cpg-hoarseness-press-release-fact-sheet/"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "295": {
+      "reasonCode": "incorrect",
+      "reason": "원문에서 의문을 표시한 ①은 성대결절의 일반적인 초기 치료와 다릅니다.",
+      "paragraphs": [
+        "교사가 지속적인 쉰 목소리와 음성 피로를 호소하고 내시경에서 결절이 보인다면 반복되는 발성 부담이 핵심입니다. 발성 습관 교정과 음성치료가 우선이며, ①의 산소·수액·스테로이드 병용은 단순 성대결절의 표준치료가 아닙니다.",
+        "②의 보존적 치료 후 수술을 고려한다는 방향은 이해할 수 있지만, 4주가 지나면 곧바로 수술해야 한다는 기준은 없습니다. 증상의 지속과 발성 요구도, 치료 반응을 함께 판단합니다."
+      ],
+      "references": [
+        {
+          "title": "MSD 매뉴얼 · 성대결절과 성대폴립",
+          "url": "https://www.msdmanuals.com/professional/ear-nose-and-throat-disorders/laryngeal-disorders/vocal-fold-polyps-nodules-and-granulomas"
+        },
+        {
+          "title": "미국이비인후과학회 · 음성장애 진료 지침",
+          "url": "https://www.entnet.org/resource/aao-hnsf-updated-cpg-hoarseness-press-release-fact-sheet/"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "298": {
+      "reasonCode": "insufficient",
+      "reason": "한쪽 성대에 보이는 병변과 비슷한 선택지를 비교합니다.",
+      "paragraphs": [
+        "원문이 지적하는 것은 한쪽 성대에 국소적으로 돌출된 병변입니다. 이러한 편측 돌출은 ⑤ 성대폴립에서 흔합니다. 반복적인 과용에 의한 결절은 두 성대가 맞닿는 비슷한 위치에 양측성으로 생기는 경우가 많습니다.",
+        "접촉성 육아종은 흔히 성대 뒤쪽 피열연골의 성대돌기 부근에 생깁니다. 낭종도 한쪽에 생길 수 있어 실제로는 한쪽이라는 단서만으로 확정하지 않고 병변 모양과 점막파동을 함께 봅니다."
+      ],
+      "references": [
+        {
+          "title": "MSD 매뉴얼 · 폴립·결절·육아종의 감별표",
+          "url": "https://www.msdmanuals.com/professional/multimedia/table/differentiating-vocal-polyps-nodules-and-granulomas"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "304": {
+      "reasonCode": "incorrect",
+      "reason": "중증 호흡곤란이 있는 소아에서 원문처럼 영상검사를 먼저 하면 기도 확보가 지연될 수 있습니다.",
+      "paragraphs": [
+        "먹먹하게 변한 목소리와 심한 호흡곤란은 후두개염을 포함한 급성 상기도 폐쇄를 의심할 단서입니다. ⑤에서 구강 자극을 줄이자는 취지는 맞지만, 이 정도 호흡곤란에서 경부 촬영을 우선한다는 의미로 읽으면 위험합니다.",
+        "아이가 스스로 편하게 숨 쉬는 자세를 유지하게 하고 불필요한 자극을 피하면서 숙련된 기도 관리팀의 긴급 평가를 받아야 합니다. 중등도 이상 폐쇄에서는 기도가 안전하게 확보될 때까지 검사를 미룹니다. 준비 없이 직접 후두경으로 확인하자는 의미로 ③을 선택하는 것 역시 적절하지 않습니다."
+      ],
+      "references": [
+        {
+          "title": "멜버른 왕립어린이병원 · 급성 상기도 폐쇄 지침",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/Acute_Upper_Airway_Obstruction/"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "307": {
+      "reasonCode": "incorrect",
+      "reason": "이전 채점은 다음 증례의 답 ①을 반영했습니다. 해당 증례의 원문에는 ②와 ⑤ 두 의견이 있습니다.",
+      "paragraphs": [
+        "68세 환자의 측경부 종괴가 주변 조직에 고정되어 있다는 점은 악성 위험 소견입니다. ⑤ 인후두 내시경은 인두·후두·혀뿌리의 원발 병변을 찾는 진찰이고, ② 세침흡인은 종괴에서 세포를 얻어 진단하는 검사입니다.",
+        "악성 위험이 높으면 표적 진찰과 조영 CT 또는 MRI가 필요합니다. 진단이 불분명한 종괴에서는 열린 생검보다 세침흡인이 우선입니다. 발문에 이미 시행한 진찰이 제시되지 않아 ②와 ⑤ 중 무엇을 먼저 묻는지 불명확하지만 기관지 내시경 ①을 우선할 단서는 없습니다."
+      ],
+      "references": [
+        {
+          "title": "미국이비인후과학회 · 성인 경부 종괴 평가 지침",
+          "url": "https://www.entnet.org/resource/aao-hnsf-updated-cpg-neck-mass-press-release-fact-sheet/"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "310": {
+      "reasonCode": "insufficient",
+      "reason": "세침흡인과 영상검사의 목적이 달라 ‘먼저’라는 표현을 보충합니다.",
+      "paragraphs": [
+        "오래 지속된 인후통과 단단한 측경부 종괴는 두경부 악성 종양의 가능성을 높입니다. 종괴의 세포학적 진단을 위한 첫 검사라면 ① 절제생검으로 바로 들어가기보다 ⑤ 세침흡인이 우선입니다.",
+        "조영 CT나 MRI는 원발 부위와 주변 침범을 평가하는 데 중요합니다. 세침흡인이 모든 영상검사나 인후두 진찰에 항상 앞선다는 의미는 아닙니다."
+      ],
+      "references": [
+        {
+          "title": "미국이비인후과학회 · 성인 경부 종괴 평가 지침",
+          "url": "https://www.entnet.org/resource/aao-hnsf-updated-cpg-neck-mass-press-release-fact-sheet/"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "317": {
+      "reasonCode": "insufficient",
+      "reason": "표에 있는 적응증을 조합형 보기와 직접 연결했습니다.",
+      "paragraphs": [
+        "ㄱ의 상기도 종물과 ㄴ의 양측 성대마비는 공기가 지나는 길 자체를 좁힐 수 있습니다. ㄹ과 ㅁ에서는 기침이 약해 분비물이 고이거나 환기가 불충분해 장기간 기도 관리가 필요한지가 핵심입니다.",
+        "단순 코골이 ㄷ만으로 기관절개술을 시행하지 않습니다. 이를 제외한 ㄱ·ㄴ·ㄹ·ㅁ의 조합이 ⑤입니다. 뇌졸중이나 기관지폐렴이라는 진단만으로 수술이 필요한 것은 아닙니다."
+      ],
+      "references": [
+        {
+          "title": "NCBI Bookshelf · 기관절개술의 적응증",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559124/"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "319": {
+      "reasonCode": "incorrect",
+      "reason": "원문 ④의 고정 문제 외에도 ③의 정기적 커프 감압 지시는 현재 관리 원칙과 다릅니다.",
+      "paragraphs": [
+        "④처럼 목끈을 느슨하게 두면 관이 빠질 수 있습니다. 특히 초기에는 통로가 성숙하지 않아 다시 삽입하기 어려우므로 관을 단단히 고정하고 첫 교체는 환자 상태와 수술 방식에 맞추어 계획합니다. 모든 환자에게 24시간 안에 교체하는 것이 원칙은 아닙니다.",
+        "③도 매시간 정해진 시간만큼 커프 공기를 빼라는 처방으로 받아들이면 안 됩니다. 커프 압력을 측정해 조절하고, 감압은 호흡 보조의 필요성과 분비물 처리 능력 등을 검토한 뒤 감시하에 시행합니다."
+      ],
+      "references": [
+        {
+          "title": "세인트조지스 대학병원 · 기관절개관 교체",
+          "url": "https://www.stgeorges.nhs.uk/gps-and-clinicians/tracheostomy-guidelines/changing-a-tube/"
+        },
+        {
+          "title": "영국 기관절개 안전사업 · 커프 관리",
+          "url": "https://tracheostomy.org.uk/storage/files/Cuff%20management.pdf#page=2"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    "320": {
+      "reasonCode": "incorrect",
+      "reason": "원문 정답의 일률적인 매시간 감압은 현재 기관절개관 관리 원칙과 맞지 않습니다.",
+      "paragraphs": [
+        "원문은 기관 점막의 압박 손상을 막는 취지로 ③을 선택했습니다. 실제로는 커프 압력을 측정해 과도한 압박과 공기 누출을 모두 피하도록 조절하는 것이 핵심입니다.",
+        "커프를 감압할 때에는 호흡 상태와 분비물 관리 능력, 기계환기 필요성을 먼저 평가합니다. 매시간 15분씩 기계적으로 공기를 빼는 방식을 모든 환자에게 적용하면 환기가 불안정해질 수 있어 이 선택지를 현행 표준으로 외우지 않습니다."
+      ],
+      "references": [
+        {
+          "title": "영국 기관절개 안전사업 · 커프 관리",
+          "url": "https://tracheostomy.org.uk/storage/files/Cuff%20management.pdf#page=2"
+        },
+        {
+          "title": "세인트조지스 대학병원 · 커프 감압 평가 및 이탈 과정",
+          "url": "https://www.stgeorges.nhs.uk/gps-and-clinicians/tracheostomy-guidelines/weaning/"
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  }
+}

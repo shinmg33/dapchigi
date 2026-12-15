@@ -11,10 +11,11 @@ class LegacySources(unittest.TestCase):
         cls.subjects=json.loads((ROOT/'data.js').read_text(encoding='utf-8').removeprefix('window.DAPCHIGI = ').rstrip(';\n'))['subjects']
 
     def test_every_existing_id_has_sources_and_valid_rectangles(self):
-        self.assertEqual(sum(len(s['items']) for s in self.subjects[:14]),7700)
+        self.assertEqual(sum(len(s['items']) for s in self.subjects[:14]),7731)
         for s in self.subjects[:14]:
             expected={str(q['no']) for path in (ROOT/'content'/s['id']).glob('b*.questions.json') for q in load(path)}
             expected.update(c['no'] for r in load(ROOT/'content/grouped-review.json').get(s['id'],{}).values() for c in r.get('children',[]))
+            expected.update(r['no'] for r in load(ROOT/'content/split-questions.json') if r['sid']==s['id'])
             self.assertEqual({q['no'] for q in s['items']},expected)
             for q in s['items']:
                 self.assertTrue(q['legacySource'])
@@ -29,7 +30,8 @@ class LegacySources(unittest.TestCase):
                     # but its crop must never overlap the question's own crop.
                     for question in q['sourcePages']:
                         for answer in q['sourceAnswerPages']:
-                            if question['page']==answer['page']:
+                            # Side-by-side answer columns can share vertical coordinates.
+                            if question['page']==answer['page'] and min(question['rect'][2],answer['rect'][2])>max(question['rect'][0],answer['rect'][0]):
                                 self.assertLessEqual(min(question['rect'][3],answer['rect'][3])-max(question['rect'][1],answer['rect'][1]),0,(s['id'],q['no']))
 
     def test_missing_choices_recovered_without_turning_essays_into_choices(self):

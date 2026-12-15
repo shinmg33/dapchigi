@@ -49,7 +49,7 @@
     const run=++editorRun;q=api.originals.get(C.key(item.sid,item.no));loaded=false;dirty=false;published=null;revision=0;
     $('editor').hidden=false;$('editorTitle').textContent=questionLabel(q);$('editorStatus').textContent='현재 게시본 확인 중…';$('correctionHistory').replaceChildren();$('withdrawCorrection').hidden=true;
     $('questionLink').href='index.html?'+new URLSearchParams({subject:q.sid,question:q.no});
-    $('adminOriginal').textContent=`${q.stem}\n\n${q.choices.map((c,i)=>`${i+1}. ${c}`).join('\n')}\n\n앱 기본 정답: ${q.answer.join(', ')||'미지정'}\n\n원문 해설\n${sourceText(q)}`;
+    $('adminOriginal').textContent=`${q.sharedCase?.text ? q.sharedCase.text+'\n\n' : ''}${q.stem}\n\n${q.choices.map((c,i)=>`${i+1}. ${c}`).join('\n')}\n\n앱 기본 정답: ${q.answer.join(', ')||'미지정'}\n\n원문 해설\n${sourceText(q)}`;
     const images=[...new Set([...(q.sourceImages||[]),...(q.sourceAnswerImages||[])])];
     $('adminSourceImages').replaceChildren(...images.map(src=>{const img=node('img');img.src=src;img.alt='원문 문제·해설';img.loading='lazy';return img;}));
     $('editAnswers').replaceChildren(...q.choices.map((text,i)=>{const label=node('label'),input=node('input');input.type='checkbox';input.value=i+1;label.append(input,node('span',`${i+1}. ${text}`));return label;}));

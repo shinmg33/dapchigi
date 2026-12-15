@@ -1,0 +1,431 @@
+{
+  "pedi": {
+    "19": {
+      "changes": {
+        "originalQuestionText": "다음 중 B의 유형으로 발달하는 장기는? (복원자 기억으로는 사진 상 Neural type 이었던 것 같습니다.)\n① 체중\n② 가슴샘\n③ 유방\n④ 혈액량\n⑤ 두위",
+        "learnerExplanation": "- 일반형: S자형의 성장 (신장, 체중, 비장, 혈액량, 대부분의 내부 장기)\n- 신경형: 4세 경 성인의 80% 수준 도달 (뇌, 척수, 시각기, 두위)\n- 림프형: 10-12세쯔음 성인의 2배 → 18세쯔음 성인 수준으로 위축\n(가슴샘, 림프절, 편도)\n- 생식형: 사춘기부터 급속 성장 → 16-18세쯔음 성인 수준\n(생식기, 유선, 음모, 자궁, 전립샘)\n\n답 ⑤ Reference) 2022 KMLE 소아과 총론 pg. 20",
+        "questionSourceAfterAnswer": true
+      },
+      "reason": "문제 영역에 이어진 원문 해설을 분리하고 답안 노출을 방지"
+    },
+    "642": {
+      "changes": {
+        "originalQuestionText": "재태 주수 39주 5일 3.2kg 제왕절개로 출생한 생후 10일된 남아가 복부팽만으로 소아청소년과 외래로 내원하였다. 모유수유 중이다. 첫 태변 배출이 생후 3일 경에 소량 되었고, 잘 먹지 못한다고 한다. 신체 진찰에서 복부가 많이 불러있어고, 항문에 손가락을 넣었다가 뺐더니 대변과 함께 고약한 가스가 갑자기 밀려나왔다. 위 아기의 진단을 위해 필요한 검사에 대한 설명 중 옳은 것은?\n① 직장 수지 검사만으로 진단이 될 수 있다.\n② 단순 복부 촬영에서 골반 내 공기 음영이 증가된 것이 특징이다.\n③ 대장조영술 하기 전 충분한 전처치로 관장을 시행한다.\n④ 항문 직장 압력 검사 시행 시 직장 항문 억제 검사가 나타난다.\n⑤ 직장 흡인 생검이 진단의 gold standard이다.",
+        "learnerExplanation": "#17:\n1. 직장 수지 검사만으로 진단이 될 수 없습니다. 확진 검사는 직장 흡인 생검입니다.\n2. 단순 복부 촬영에서 골반 내 공기가 없어야 합니다.\n3. 관장과 같은 전처치를 시행할 경우, 무신경절 부위가 일시적으로 확장되어 이행 부위를 관찰할 수 없습니다. 따라서, 전처치를 시행해서는 안 됩니다.\n4. 직장 압력 검사를 했을 때, 직장-항문 억제 반사가 소실되어서, 압력이 상승합니다.\n\n답 ⑤ Reference) 2022 KMLE 소아과 각론 I pg. 161-162",
+        "questionSourceAfterAnswer": true
+      },
+      "reason": "문제 영역에 이어진 원문 해설을 분리하고 답안 노출을 방지"
+    },
+    "1126": {
+      "changes": {
+        "originalQuestionText": "6세 여아가 3개월 전부터 시작된 두통을 주소로 내원하였다. 두통은 아침에 잠에서 깨어나자마자 시작된다고 하며, 2일 전부터는 환아가 고개를 기울이고 다니기 시작하였다고 한다. 신체검사에서 빠른교대운동 (rapid alternating hand movement)에 어려움을 호소하였고, 안저검사에서 유두부종이 확인되었다. 다음 중 이 환아에게 필요한 검사는?\n①  뇌파검사\n②  시력검사\n③  뇌척수액검사\n④  수면다윈검사\n⑤  뇌자기공명영상검사",
+        "learnerExplanation": "풀이\n의심되는 진단\n-   3개월 전부터 시작된 두통 → 만성 두통(3개월 이상)\n-   고개를 기울이고 다니기 시작 → 사경(head tilt) 복시를 보상하기 위해서, 또는 소뇌 편도 하방 탈출에 따른 상부 경수 신경근의 자극 증상\n-   빠른교대운동 어려움 → 소뇌의 병변\n-   유두부종 → 뇌압상승 소견\n→  소뇌 종양이 의심되므로, 영상검사 시행(MRI)\n\n답 : 5\n참고",
+        "questionSourceAfterAnswer": true
+      },
+      "reason": "문제 영역에 이어진 원문 해설을 분리하고 답안 노출을 방지"
+    }
+  },
+  "pm": {
+    "808": {
+      "changes": {
+        "originalQuestionText": "20년 동안 같은 공장에서 근무했던 45세 남자환자가 보행 장애, 손발의 떨림, 행동 저하 등을 호소하며 내원하였다. 신경\n학적 검사에서 가면양 얼굴, 수지진전, 하지 감각이상의 소견이 관찰되었다. 이 환자의 직업과 관련이 높은 것은?\n①\n용접\n②\n도장\n③\n크리스탈 유리 제조\n④\n자동차 축전지 제조\n⑤\n주유소 근무자",
+        "learnerExplanation": "파킨슨병 증상을 나타낼 수 있는 질환은 두 가지로,\n1) 망간 만성 중독\n중추신경계 장애는 대개 노출 3개월-10년 후에 발현되며 3기로 구분함.\n① 제 1기 – 비특이적 증상; 망간신경증, 무기력, 무관심, 식욕감퇴, 권태, 불면증\n② 제 2기 – 가면양 얼굴, 언어장애 등의 파킨슨 증후군\n③ 제 3기 – 근긴장 항진 및 현저한 운동신지\n2) 무기 수은 중독\n-\n진전(hatter’s shake)이 신경독성의 첫 징후\n-\n진전, 보행실조, 운동완만이 나타나면 파킨슨증과 유사\n-\n감각신경의 말초신경병증은 원위부 지각이상으로 나타남.\n이 중 하지 감각이상과 같은 말초신경염 증상이 동반됐다는 점에서 무기 수은 중독을 고려해볼 수 있겠으나 파킨슨병 증상 자체가 진단\n조건이 아니며 가면양 얼굴과 같은 증상은 망간 중독에서 발생함.\n따라서 만성 망간 중독에 의한 증상으로, 가장 관련성 높은 직업은 용접.\n\n정답: ①"
+      },
+      "reason": "문제 영역에 이어진 원문 해설을 분리하고 답안 노출을 방지"
+    },
+    "947": {
+      "changes": {
+        "originalQuestionText": "?. 본인부담상한제 관련 옳은 것은? (해설자: 나승현)\n① 비급여를 포함한다.\n② 요양기관이 부담한다.\n③ 본인부담금 상한제는 일정 금액을 초과하는 본인부담금이 발생할 경우 그 차액을 보험자가 대신\n지급하는 제도다.\n④ 소득에 따른 차이가 없다.\n⑤ 상급병실(2·3 인실) 입원료 본인부담금도 상한액 계산에 포함된다.",
+        "learnerExplanation": "미복원 선지 해설자가 임의로 구성함.\n본인부담상한제는 1년간 낸 건강보험 본인부담금 총액이 개인별 상한액을 넘으면, 초과한 금액을 국\n민건강보험공단(보험자)이 부담하는 제도이다. 큰 병으로 의료비 부담이 과도해지는 것을 막기 위한\n장치이다.\n①  급여 항목의 본인부담금만 해당한다. 비급여, 선별급여, 전액본인부담, 상급병실(2·3인실) 입원료\n등은 제외된다. (⑤도 같은 이유로 ✗)\n②  X.요양기관이 아니라 공단이 부담한다. 같은 요양기관에서 최고 상한액을 넘으면 공단이 요양기관\n에 직접 지급하는 사전급여와, 다음 해 연간 합산해 돌려주는 사후환급이 있다.\n\n정답 : ③"
+      },
+      "reason": "문제 영역에 이어진 원문 해설을 분리하고 답안 노출을 방지"
+    },
+    "516": {
+      "changes": {
+        "stem": "다음의 각 건강문제에 대하여 BPRS 방식으로 우선순위 점수를 산정할 때 가장 높은 우선순위가 부여되는 것은?\n건강문제 | 문제의 심각성 | 문제의 크기 | 사업의 효과성 | 지역사회의 수용성\n결핵 | 5 | 10 | 7 | 9\n당뇨병 | 7 | 6 | 8 | 7\n치매 | 10 | 6 | 5 | 5\n식중독 | 3 | 8 | 10 | 9",
+        "originalQuestionText": "다음의 각 건강문제에 대하여 BPRS 방식으로 우선순위 점수를 산정할 때 가장 높은 우선순위가 부여되는 것은?\n건강문제 | 문제의 심각성 | 문제의 크기 | 사업의 효과성 | 지역사회의 수용성\n결핵 | 5 | 10 | 7 | 9\n당뇨병 | 7 | 6 | 8 | 7\n치매 | 10 | 6 | 5 | 5\n식중독 | 3 | 8 | 10 | 9\n① 결핵\n② 당뇨병\n③ 치매\n➃ 식중독\n⑤ 결핵과 식중독",
+        "learnerExplanation": "BPRS 계산법 = (A+2B)*C\nA : 문제의 크기 B : 문제의 심각도 C : 사업의 추정효과\n\n답 : 2\n결핵: 140\n당뇨병: 160\n치매: 130\n식중독: 140",
+        "questionSourceAfterAnswer": true
+      },
+      "reason": "문제 영역에 이어진 원문 해설을 분리하고 답안 노출을 방지"
+    }
+  },
+  "ns": {
+    "6": {
+      "changes": {
+        "originalQuestionText": "13.다음 그림에서 A를 통과하는 구조물이 아닌 것은?\nA-orbital fissure 추정, 아래 그림 나옴\n1. 시신경\n2. 눈돌림 신경\n3. 도르래 신경\n4. 갓돌림 신경\n5. 눈정맥",
+        "learnerExplanation": "해설자 : 이윤경\nSuperior orbital fissure 통과 구조물 : CN III (Oculomotor n., 동안신경), CN IV (Trochlear n., 도르래신경), CN V1 (Opthalmic n.의 1st br.), CN VI (Abducens n., 외전신경), Superior ophtalmic vein\nInferior orbital fissure 통과 구조물 : V2의 infraorbital n., zygomatic n., Inferior ophthalmic vein\n시신경은 Optic canal을 지납니다.\n\n답 : 1번",
+        "questionSourceAfterAnswer": true
+      },
+      "reason": "문제 영역에 이어진 원문 해설을 분리하고 답안 노출을 방지"
+    },
+    "28": {
+      "changes": {
+        "originalQuestionText": "14. GCS score 구하는 문제\n부르면 눈을 안 뜨고 자는 듯 하나 통증을 주면 눈을 뜨고 아파 라고 말한다. 이름을 물어보니 어눌한 발음으로 대답하지만 장소나 사람에 대해서는 모른다. 양측 상하지 근력이 grade3로 저하되어 있었다.\n1. 8점\n2. 9점\n3. 10점\n4. 11점\n5. 12점",
+        "learnerExplanation": "해설자 : 이윤경\nEye opening : 4점 (자발적으로 눈을 뜸), 3점 (목소리에 눈을 뜸), 2점 (통증자극에 눈을 뜸), 1점 (눈을 전혀 뜨지 않음)\nVerbal response : 5점 (지남력이 있는 정상적인 대화), 4점 (혼돈), 3점 (부적절한 단어들), 2점 (이해가 되지 않는 소리), 1점 (반응이 없음)\nMotor response : 6점 (명령에 따라 움직임), 5점 (통증이 있는 위치를 정확하게 피함), 4점 (통증 부위를 움찔함), 3점 (비정상적인 굽힘), 2점 (비정상적인 신전), 1점(반응 없음)\n해당 케이스의 경우 E2 + V4 + M4로 GCS score은 총 10점입니다.\n\n답 : 3번",
+        "questionSourceAfterAnswer": true
+      },
+      "reason": "문제 영역에 이어진 원문 해설을 분리하고 답안 노출을 방지"
+    },
+    "73": {
+      "changes": {
+        "stem": "우측 반신 마비를 주소로 내원한 환자. 내원 3시간 전 증상 발현했는데 검사가 지연되어 5시간 후에 CT 촬영과 내경동맥 조영술 실시하였다. 이 환자의 치료로 옳은 것은? / (Ct와 angiography 사진)",
+        "originalQuestionText": "우측 반신 마비를 주소로 내원한 환자. 내원 3시간 전 증상 발현했는데 검사가 지연되어 5시간 후에 CT 쵤영과 내경동맥 조영술 실시하였다. 이 환자의 치료로 옳은 것은?\n(Ct와 angiography 사진)\n1) ~~~ 뇌내출혈이 동반되어 있다\n2) 좌측 대뇌동맥 폐색 소견을 보인다.\n3) 우선 정맥 내 혈전 용해술을 시행해 보고 그 다음으로 동맥 내 혈전 제거술을 시행한다.\n4) 증상이 발생한지 4시간 되었으므로 혈전제거술은 도움이 되지 않는다.\n5) 출혈이 있을 수 있으므로 응고제를 투여한다.",
+        "learnerExplanation": "해설자 : 이윤경\n1번 선지 : 23년도 시험에서는 영상사진이 복원되지 않아 확실하지 않지만, 선배님 코멘트로는 3학년 신경외과학 본시 22-20 변형 문제같다고 합니다! 하단에 22-20년도에 복원된 영상사진 첨부하겠습니다. 뇌내출혈은 확인되지 않습니다.\n2번 선지 : 23년도 시험에서는 영상사진이 복원되지 않아 확실하지 않지만, 선배님 코멘트로는 3학년 신경외과학 본시 22-20 변형 문제같다고 합니다! 하단에 22-20년도에 복원된 영상사진 첨부하겠습니다. 좌측 대뇌동맥 폐쇄소견이 보입니다.\n3번 선지 : IV tPA는 4.5시간 이내에만 시행하며, 5시간 경과 시에는 바로 동맥 내 혈전제거술만 시행합니다. 현재 3시간 전에 증상이 발현했는데 검사가 지연되어 5시간 후에야 영상검사를 시행한 상황이므로 이미 tPA의 골든타임은 지났습니다. 바로 동맥 내 혈전제거술 시행해야 합니다.\n4번 선지 : 혈전제거술은 6시간 이내가 강력한 적응증이지만, perfusion mismatch가 있으면 24시간까지도 가능합니다\n5번 선지 : 급성 허혈성 뇌졸중 환자에게 응고제 투여하지 않습니다. 오히려 출혈 위험이 증가합니다.\n\n답 : 2번",
+        "questionSourceAfterAnswer": true
+      },
+      "reason": "문제 영역에 이어진 원문 해설을 분리하고 답안 노출을 방지"
+    },
+    "195": {
+      "changes": {
+        "stem": "55세 남자 환자, 갑작스럽게 발생한 두통과 어지러움을 주소로 내원하였다. 시행한 MRI(가-다) 및 CT 검사(라)이다. 개두술 및 종양 절제술 시행하였으며 수술 시야에서 종양의 형태는 (마)와 같았다. 다음 설명 중 옳은 것은?",
+        "originalQuestionText": "55세 남자 환자, 갑작스러게 발생한 두통과 어지러움을 주소로 내원하였다. 시행한 MRI(가-다) 및 CT 검사(라)이다. 개두술 및 종양 절제술 시행하였으며 수술 시야에서 종양의 형태는 (마)와 같았다. 다음 설명 중 옳은 것은?\n1) 임상적으로 악성이며 주로 조영증강이 되지는 않는다.\n2) 수술적 치료가 가장 좋은 방법이며, 주변부 혈관 및 신경 조직과 유착이 있더라도 가능한 제거하는 것이 좋다.\n3) 잔존 종양이 있는 경우 방사선 치료를 시행하는 것이 도움이 된다.\n4) 수술 중 종양 내용물이 주변부로 유출되는 경우 바이러스성 수막염이 발생할 수 있다.\n5) 아전 적출시 혈청 CA19-9의 수치가 재발 추적 관찰에 사용될 수 있다.",
+        "learnerExplanation": "3. 잔존 종양이 있으면 방사선 치료\n해설자 : 이윤경\nMRI 소견을 보면 glioblastoma로 생각됩니다 (heterogenous + irregular shape)\n교모세포종은 뉴런의 보조 세포인 glial cell에서 기원하며 예후가 매우 나쁜 원발 악성 뇌종양입니다.\nMRI에서 T1, T2, Gd 조영증강 모두 혼합음영이 나타나며, 종양의 necrosis와 주변의 edema가 나타나는 것이 특징입니다. 치료는 수술이며 잔존 종양이 있거나 완전 절제가 불가능한 경우 CCRT 후 temozolomide CT를 6 cycle 돌리는 것입니다.\n1번 선지 : 교모세포종은 악성이며 MRI에서 불규칙적이고 불균등한 조영증강이 흔히 나타납니다\n2번 선지 : 교모세포종은 주위 조직과 유착이 심해 무리한 절제는 신경학적 결손 위험이 커서 시행하지 않습니다. 최대한 안전하게 절제하는 것이 수술 원칙입니다\n3번 선지 : 수술 후 잔존 종양이 있거나 완전 절제가 불가능한 경우 방사선 치료와 항암화학요법을 병행하는 것이 표준 치료입니다\n4번 선지 : 내용물 유출과 바이러스 수막염은 관련이 없습니다. Epidermoid cyst나 dermoid cyst 등에선 화학적 수막염이 발생할 수 있겠습니다\n5번 선지 : CA 19-9 수치가 재발 추적에 사용되는 종양에는 Ependymoma가 있습니다\n\n답 : 3번",
+        "questionSourceAfterAnswer": true
+      },
+      "reason": "문제 영역에 이어진 원문 해설을 분리하고 답안 노출을 방지"
+    }
+  },
+  "uro": {
+    "193": {
+      "changes": {
+        "stem": "IPSS 검사지에서 환자의 저장증상 점수는 총 몇 점인가?",
+        "originalQuestionText": "IPSS 검사지에서 환자의 저장증상 점수는 총 몇 점인가?",
+        "learnerExplanation": "IPSS 구성\n저장증상(Storage symptoms)\n- Q2 빈뇨 (Frequency)\n- Q4 절박뇨 (Urgency)\n- Q7 야간뇨 (Nocturia)\n2+4+3=9점\n배뇨증상(Void/Obstructive symptoms)\n- Q1 잔뇨감 (Incomplete emptying)\n- Q3 간헐뇨 (Intermittency)\n- Q5 약뇨 (Weak stream)\n- Q6 요노력 (Straining)\nCf) Storage symptoms: frequency, urgency, nocturia, urge incontinence\nVoiding (obstructive) symptoms: weak stream, intermittency, straining, hesitancy, terminal dribbling\n\n답: ③ 9점",
+        "questionSourceAfterAnswer": true
+      },
+      "reason": "문제 영역에 이어진 원문 해설을 분리하고 답안 노출을 방지"
+    }
+  },
+  "eye": {
+    "pdf-0039": {
+      "changes": {
+        "choices": [
+          "각막지형도검사",
+          "전방각경검사",
+          "초음파검사",
+          "빛간섭단층촬영검사",
+          "자기공명영상검사"
+        ],
+        "originalAnswerText": "빛간섭단층촬영검사는 망막의 단면을 관찰하는 검사입니다",
+        "questionSourceAfterAnswer": true
+      },
+      "reason": "선지에 이어진 단원명·풀이와 복원자 주석을 구분하거나 오탈자를 교정"
+    },
+    "pdf-0045": {
+      "changes": {
+        "choices": [
+          "각막 (Cornea)",
+          "전방 (Anterior chamber)",
+          "후방 (Posterior chamber)",
+          "수정체 (Lens)",
+          "앞쪽 유리체 (Anterior vitreous)",
+          "전방각 (Anterior chamber angle)",
+          "망막 (Retina)",
+          "시신경유두 (Optic nerve head)"
+        ],
+        "images": [],
+        "images_a": [
+          "assets/img/imported/eye/pdf-0045-q-figure-25-1.jpg"
+        ],
+        "questionSourceAfterAnswer": true
+      },
+      "reason": "선지에 이어진 단원명·풀이와 복원자 주석을 구분하거나 오탈자를 교정"
+    },
+    "pdf-0345": {
+      "changes": {
+        "choices": [
+          "망막검영검사",
+          "자동굴절검사",
+          "직상검안경검사",
+          "각막곡률측정법",
+          "교차원주렌즈법"
+        ]
+      },
+      "reason": "선지에 이어진 단원명·풀이와 복원자 주석을 구분하거나 오탈자를 교정"
+    },
+    "pdf-0117": {
+      "changes": {
+        "choices": [
+          "각막궤양은 항진군제 치료가 필요하다.",
+          "가려움 증상이 심하다.",
+          "림프절비대가 진단에 중요하다.",
+          "전염성 질환이다.",
+          "Coxsackie virus 감염이다"
+        ],
+        "questionNotice": "사진 복원이 안 되었으나 21 년 기출 사진을 임의로 넣었습니다"
+      },
+      "reason": "선지에 이어진 단원명·풀이와 복원자 주석을 구분하거나 오탈자를 교정"
+    },
+    "pdf-0242": {
+      "changes": {
+        "choices": [
+          "망막에 생긴 노폐물 드루젠은 시세포 속에 쌓인다",
+          "드루젠은 자외선과 담배가 감소시키고, 채소와 과일이 증가시킨다.",
+          "건성황반변성은 습성황반변성으로 진행하지 않는다.",
+          "맥락막 신생혈관에서 망막으로 출혈되는 경우를 건성황반변성이라고 한다.",
+          "습성황반변성 치료는 혈관내피세포성장인자 항제를 유리체강 내로 주사하는 것이다"
+        ]
+      },
+      "reason": "선지에 이어진 단원명·풀이와 복원자 주석을 구분하거나 오탈자를 교정"
+    },
+    "pdf-0027": {
+      "changes": {
+        "images": [
+          "assets/img/imported/eye/pdf-0027-q-figure-18-1.jpg"
+        ],
+        "images_a": [
+          "assets/img/imported/eye/pdf-0027-q-figure-18-2.jpg",
+          "assets/img/imported/eye/pdf-0027-q-figure-18-3.jpg",
+          "assets/img/imported/eye/pdf-0027-q-figure-18-4.jpg",
+          "assets/img/imported/eye/pdf-0027-q-figure-18-5.jpg"
+        ],
+        "questionSourceAfterAnswer": true
+      },
+      "reason": "문제에 섞인 해설 영역의 그림을 채점 뒤로 이동"
+    }
+  },
+  "lm2": {
+    "pdf-0074": {
+      "changes": {
+        "stem": "고관절치환술을 받은 92 세 여자환자가 FFP 1 단위. RBC 1 단위를 수혈 (오후 3 시경 투여시작) 후 오후 6 시경 호흡곤란을 호소하고 산소포화도가 80%로 감소된 소견을 보였다. 수술 전 평가에서 심초음파 상 좌심방 비대소견이 있었다. 익일까지 호흡곤란 증상 이어져 촬영한 단순흉부사진(B)에서 수혈 전(A)에 보이지 않던 좌측 흉막삼출이 발견되었다. 수술 전 검사로 시행한 BNP 검사는 81 (정상치0-99)였으나, 수혈 후 검체로 시행한 검사에서 353 으로 증가소견 보였다. 본 환자에 대한 해석과 조치로 가장 적절한 것을 고르시오.",
+        "images": [],
+        "images_a": [
+          "assets/img/imported/lm2/pdf-0074-q-figure-61-1.jpg"
+        ],
+        "questionSourceAfterAnswer": true
+      },
+      "reason": "선지에 이어진 단원명·풀이와 복원자 주석을 구분하거나 오탈자를 교정"
+    },
+    "pdf-0040": {
+      "changes": {
+        "images": [
+          "assets/img/imported/lm2/pdf-0040-q-figure-34-1.jpg"
+        ],
+        "images_a": [
+          "assets/img/imported/lm2/pdf-0040-q-figure-34-2.jpg"
+        ],
+        "questionSourceAfterAnswer": true
+      },
+      "reason": "문제에 섞인 해설 영역의 그림을 채점 뒤로 이동"
+    },
+    "pdf-0094": {
+      "changes": {
+        "images": [],
+        "images_a": [
+          "assets/img/imported/lm2/pdf-0094-q-figure-76-1.jpg"
+        ],
+        "questionSourceAfterAnswer": true
+      },
+      "reason": "문제에 섞인 해설 영역의 그림을 채점 뒤로 이동"
+    }
+  },
+  "su": {
+    "364": {
+      "changes": {
+        "originalQuestionText": "60 세 여자환자가 유방검진을 위해 내원하였다. 환자의 과거력 및 현재 병력에 대해 청취하였고 다음과 같은 정보를 얻을 수 있었다. 이와 관련하여 유방암의 위험도에 대해 검진 수검자에게 설명을 하였다. 다음의 내용 중 옳지 않은 것은?\n① 환자는 10 세에 초경을 하였고 이는 유방암의 위험도를 높일 수 있다.\n② 환자는 45 세에 출산을 하였고 이는 유방암의 위험도를 높일 수 있다.\n③ 환자는 56 세에 폐경을 하였고 이는 유방암의 위험도를 높일 수 있다.\n④ 환자는 초음파에서 유방낭종이 있었고 이는 유방암의 위험도를 높일 수 있다.\n⑤ 환자는 모유수유를 하지 않았고 이는 유방암의 위험도를 높일 수 있다.",
+        "originalAnswerText": "답: 4번\n유방암은 에스트로겐의 노출과 관련이 높습니다.\n따라서 1,3번은 노출 기간이 길어짐으로 위험도가 높습니다. 5번 모유수유는 에스트로겐 노출 기간을 줄이는 효과가 있습니다. 35세 이후의 첫 출산은 유방암 위험이 높습니다. 4번 유방낭종은 비증식성 병변으로 유방암 위험과 관련이 없습니다.",
+        "answer": [
+          4
+        ],
+        "images": [],
+        "images_a": [],
+        "sourcePages": [
+          {
+            "src": "assets/sources/su/p0170.webp",
+            "page": 170,
+            "rect": [
+              0,
+              689.25,
+              595.32,
+              841.92
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          },
+          {
+            "src": "assets/sources/su/p0171.webp",
+            "page": 171,
+            "rect": [
+              0,
+              0,
+              595.32,
+              164
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "src": "assets/sources/su/p0171.webp",
+            "page": 171,
+            "rect": [
+              0,
+              171,
+              595.32,
+              249
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceCombined": false
+      },
+      "reason": "다음 문항이 끼어든 원문을 분리하고 해당 답과 해설만 연결"
+    },
+    "560": {
+      "changes": {
+        "originalQuestionText": "복강경 원위부 위 절제술 받은 환자. 수술 3일째 체온 38C, 4일째 BP 70/50, HR 125. 가장 먼저 시행할 것?\n① 정맥 수액 공급\n② CT\n③ 개복수술\n④ IV Dobutamine\n⑤ IV Dopamine",
+        "originalAnswerText": "답: 1번\n수술 후 조기 패혈증 쇼크를 보이는 환자입니다. 수술 후 3일째 발열과 저혈압, 빈맥으로 septic shock을 예상할 수 있고, 가장 먼저 해야 할 것은 수액 공급으로 환자 상태를 안정화시키는 것입니다.",
+        "images": [],
+        "images_a": [],
+        "sourcePages": [
+          {
+            "src": "assets/sources/su/p0276.webp",
+            "page": 276,
+            "rect": [
+              0,
+              648.93,
+              595.32,
+              841.92
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          },
+          {
+            "src": "assets/sources/su/p0277.webp",
+            "page": 277,
+            "rect": [
+              0,
+              0,
+              595.32,
+              79
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "src": "assets/sources/su/p0277.webp",
+            "page": 277,
+            "rect": [
+              0,
+              82,
+              595.32,
+              130
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceCombined": false,
+        "source": "2023 3학년 외과학 본시 / 36번"
+      },
+      "reason": "다음 문항이 끼어든 원문을 분리하고 해당 답과 해설만 연결"
+    }
+  },
+  "os": {
+    "pdf-0069": {
+      "changes": {
+        "images": [
+          "assets/img/imported/os/pdf-0069-q-figure-44-1.jpg"
+        ],
+        "images_a": [
+          "assets/img/imported/os/pdf-0069-q-figure-45-1.jpg"
+        ],
+        "questionSourceAfterAnswer": true
+      },
+      "reason": "문제에 섞인 해설 영역의 그림을 채점 뒤로 이동"
+    }
+  },
+  "em": {
+    "357": {
+      "changes": {
+        "answer": [],
+        "manualReview": true,
+        "flag": true,
+        "questionNotice": "원문 단위와 보기가 맞지 않아 해설을 확인한 뒤 직접 채점합니다."
+      },
+      "reason": "원문의 mV 단위와 보기의 수치가 일치하지 않아 자동채점 보류"
+    }
+  },
+  "lm4": {
+    "pdf-0127": {
+      "reason": "원문에서 선지와 겹쳐 잘려 있던 도표를 PDF 내장 이미지에서 복구",
+      "changes": {
+        "images": [
+          "assets/img/imported/lm4/pdf-0127-original-70.jpg"
+        ]
+      }
+    }
+  },
+  "cs": {
+    "44": {
+      "reason": "폐암 병기 지문 시작과 해설의 끝을 확인해 다른 문항이 나오지 않도록 분리",
+      "changes": {
+        "sourcePages": [
+          {
+            "src": "assets/sources/cs/p0036.webp",
+            "page": 36,
+            "rect": [
+              0,
+              625,
+              595.0,
+              841
+            ],
+            "size": [
+              595.0,
+              841.0
+            ]
+          },
+          {
+            "src": "assets/sources/cs/p0037.webp",
+            "page": 37,
+            "rect": [
+              0,
+              0,
+              595.0,
+              208
+            ],
+            "size": [
+              595.0,
+              841.0
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "src": "assets/sources/cs/p0037.webp",
+            "page": 37,
+            "rect": [
+              0,
+              209,
+              595.0,
+              403
+            ],
+            "size": [
+              595.0,
+              841.0
+            ]
+          }
+        ],
+        "sourcePageFallback": false,
+        "questionSourceAfterAnswer": false
+      }
+    }
+  }
+}

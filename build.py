@@ -23,6 +23,7 @@ from tools.choice_media import apply_choice_media
 from tools.grouped_review import apply_grouped_review
 from tools.source_tables import apply_source_tables
 from tools.editorial_review import apply_editorial_review
+from tools.study_review import apply_study_review
 
 ROOT = Path(__file__).parent
 CONTENT = ROOT / "content"
@@ -248,6 +249,7 @@ def main() -> None:
         subjects.append({**subj, "hasPdf": has_pdf, "items": items})
         print(f"{subj['id']}: {len(batches)}개 묶음, {len(items)}문제")
 
+    apply_study_review(subjects, catalog)
     js = "window.DAPCHIGI = " + json.dumps({"subjects": subjects, 'sourceDocuments': catalog}, ensure_ascii=False) + ";\n"
     (ROOT / "data.js").write_text(js, encoding="utf-8")
 

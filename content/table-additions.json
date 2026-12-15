@@ -1,0 +1,130 @@
+{
+  "derm": {
+    "233": {
+      "file": "derm.pdf",
+      "pdfHash": "09cc5d4ff1b716e96e73cdbd3e46dbaa9e4d806a095fe47ef338b9b41827d784",
+      "zones": {
+        "explanation": {
+          "textHash": "d20474ea0a6a61a2596fbe155c4271b6e569d76b49e8758d4f218948729910f4",
+          "tables": [
+            {
+              "start": 16,
+              "end": 519,
+              "mode": "source",
+              "region": {
+                "src": "assets/sources/derm/p0114.webp",
+                "page": 114,
+                "rect": [
+                  39.88,
+                  284.49,
+                  499.02,
+                  498.99
+                ],
+                "size": [
+                  595.32,
+                  841.92
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "pm": {
+    "813": {
+      "file": "pm/07.pdf",
+      "pdfHash": "ae2c4140b2f1bc6ebc383c6de14cb3decd13462d1b0297f92c9943459047faa9",
+      "zones": {
+        "explanation": {
+          "textHash": "79c6e14be7fbc925ebb517318b071738faff7b8e37dd807846b1e2e5762835a9",
+          "tables": [
+            {
+              "start": 192,
+              "end": 636,
+              "mode": "source",
+              "region": {
+                "src": "assets/sources/pm-07/p0010.webp",
+                "page": 10,
+                "rect": [
+                  34.0,
+                  305,
+                  562,
+                  596
+                ],
+                "size": [
+                  595.25,
+                  842.0
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "uro": {
+    "29": {
+      "file": "uro.pdf",
+      "pdfHash": "8ff0cb69efeb077c08ca877b8593c377aeedb17cb6e33758101cfbe12358acf5",
+      "zones": {
+        "explanation": {
+          "textHash": "880ff4dbe068d4188ecffaed3fd0ba6c0e123847f13e9359a0dbdbd55408c722",
+          "tables": [
+            {
+              "start": 98,
+              "end": 714,
+              "mode": "source",
+              "region": {
+                "src": "assets/sources/uro/p0015.webp",
+                "page": 15,
+                "rect": [
+                  40.06,
+                  340.4,
+                  483.38,
+                  624.56
+                ],
+                "size": [
+                  595.2,
+                  841.92
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "pedi": {
+    "29": {
+      "file": "pedi.pdf",
+      "pdfHash": "14c95742af6f775354d049d69ec9d207613ae1a25ae2e93198b3ab5b4c2f8768",
+      "zones": {
+        "explanation": {
+          "textHash": "633987588a2f23eab35088af0c83760d43ccb8bd763213e46424d5e4868307ab",
+          "tables": [
+            {
+              "start": 25,
+              "end": 240,
+              "mode": "source",
+              "region": {
+                "src": "assets/sources/pedi/p0022.webp",
+                "page": 22,
+                "rect": [
+                  38.277,
+                  474.88,
+                  563.6,
+                  549.92
+                ],
+                "size": [
+                  595.44,
+                  841.92
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

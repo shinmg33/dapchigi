@@ -73,6 +73,7 @@ class ImportTests(unittest.TestCase):
             expected = {path for item in subject['items'] for field in ['images', 'images_a', 'sourceImages', 'sourceAnswerImages'] for path in item.get(field, [])}
             expected |= {page['src'] for item in subject['items'] for field in ['sourcePages', 'sourceAnswerPages'] for page in item.get(field, [])}
             expected |= {path for item in subject['items'] for path in data.get('sourceDocuments', {}).get(item.get('sourceDocument'), {}).get('pages', [])}
+            expected |= {path for item in subject['items'] for path in item.get('sharedCase',{}).get('images',[])}
             self.assertEqual(set(offline['subjects'][subject['id']]['files']), expected)
         for path, digest in offline['assets'].items():
             self.assertFalse(path.lower().endswith('.pdf'))

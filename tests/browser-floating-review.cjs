@@ -3,7 +3,7 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict'),path=require('node:path');
 const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8770/dapchigi/';
 global.window={};require('../data.js');
-const data=window.DAPCHIGI,chosen={ns:['54','242','243'],pedi:['67','632'],em:['294','543']};
+const data=window.DAPCHIGI,chosen={ns:['54','242','239-2'],pedi:['67','632'],em:['294','543']};
 const fixture={...data,subjects:data.subjects.filter(s=>chosen[s.id]).map(s=>({...s,items:s.items.filter(i=>chosen[s.id].includes(String(i.no)))}))};
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
@@ -80,7 +80,7 @@ const fixture={...data,subjects:data.subjects.filter(s=>chosen[s.id]).map(s=>({.
    assert.equal(await dock.locator('[aria-pressed="true"]').count(),0);
    await page.locator('#q67 > .choices').evaluate(n=>n.scrollIntoView({block:'center'}));await dock.waitFor({state:'hidden'});
    // Unknown key and self-check: no invented correct/wrong choice.
-   await open('ns','243');await page.getByRole('button',{name:'해설 보기',exact:true}).click();await review('243');
+   await open('ns','239-2');await page.getByRole('button',{name:'해설 보기',exact:true}).click();await review('239-2');
    assert.equal(await dock.locator('.is-correct,.is-wrong').count(),0);
    assert.match(await page.locator('#floatingSelection').innerText(),/원문 해설로 답 확인/);
    // Multiple correct choices are all marked, without changing the record.

@@ -80,5 +80,5 @@ def apply_source_tables(items, reviews, catalog):
                 covered.setdefault(zone,[]).append(image['src'])
         staged[no]=(layouts,covered)
     for no,(layouts,covered) in staged.items():
-        by_id[no]['sourceTables']=layouts
-        if covered:by_id[no]['sourceTableImages']=covered
+        by_id[no].setdefault('sourceTables',{}).update(layouts)
+        if covered:by_id[no].setdefault('sourceTableImages',{}).update(covered)
