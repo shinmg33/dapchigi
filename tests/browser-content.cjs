@@ -65,6 +65,7 @@ const errors=[],pages=[];let browser,env;
  await learner.locator('.report-question').click();await learner.waitForFunction(()=>document.querySelector('#reportPrevious').textContent.includes('근거를 대조'));await learner.locator('#reportClose').click();
  await learner.locator('#toggleSettings').click();
  await learner.locator('#openAccount').click();
+ await learner.locator('[aria-controls="reportInbox"]').click();
  await learner.waitForFunction(()=>document.querySelector('#accountCredit').textContent==='1');
  assert.equal(await learner.locator('#accountUid').textContent(),reporter.uid);
  assert.equal(await learner.locator('#accountReports img').count(),0);

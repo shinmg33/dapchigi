@@ -50,7 +50,37 @@
   "Clap": "01F6NE9AER000CKKT9BSDYGT0J/2x_static",
   "HUH": "01FKKW7C1G0008TM5NY9QEFEDW/2x_static",
   "TrollDespair": "01EZPGMA6G00047EF100A1SBTF/2x",
-  "YEP": "01F6PPENA80002RDNAW6F35V4X/2x"
+  "YEP": "01F6PPENA80002RDNAW6F35V4X/2x",
+  "peepoStudy": "01HBWX0NJR0001YV9TYNC553SC/2x",
+  "peepoWrite": "01FDFQYNPG000CRRR5NK0H2H25/2x_static",
+  "peepoRead": "01FTKWGXY00009FNT3YE402PRH/2x_static",
+  "peepoNotes": "01F6SFQDAR00084KDG590SKXC4/2x",
+  "peepoCoffee": "01F6MAWT78000B5V5G2M2MJBDY/2x_static",
+  "peepoTea": "01FCGR0HN00001A3QAR5SE6WP8/2x_static",
+  "peepoSleep": "01F640EPQG0003B9G1Z40HFHWQ/2x_static",
+  "peepoCry": "01FC93557G000865A5YMK9D4S2/2x_static",
+  "peepoSweat": "01FCGQ45EG0008XKZT17QKXB47/2x_static",
+  "peepoPanic": "01GJTY7VY8000AXQX83F1Y557T/2x",
+  "peepoYay": "01FFJE496R0007P57XYW0BHR9M/2x_static",
+  "peepoHeart": "01G1CBC8J8000FJMA6W3D3GDAZ/2x",
+  "peepoFlower": "01F6VB74900002K1FKHYTFQYXA/2x",
+  "peepoPat": "01F6N7ZY4000052X5637DG0KTC/2x_static",
+  "peepoHug": "01GKC1A90R000DNQJZSNHW7SQA/2x_static",
+  "peepoDance": "01FA848H4R000406QJFVPHE25S/2x_static",
+  "peepoRun": "01F6Q045KR0005589X3BDQHRAY/2x_static",
+  "peepoCheer": "01GFKMBAHG0007SC7A230SCCYX/2x_static",
+  "peepoCool": "01F75FAZP8000F17N8G1SB2VDG/2x",
+  "peepoBye": "01F6Q09DJR00015Y8FNQBDEPQK/2x_static",
+  "peepoTalk": "01GAFVGT4R00000RRDBCNCTSPH/2x_static",
+  "peepoGiggles": "01F6NTA4X80007X1R6PNS21T6E/2x_static",
+  "peepoShrug": "01FBPKRJA800009CEJWPSC9Y52/2x",
+  "peepoRain": "01F623JTPG0007YWX0KMRQG4JW/2x_static",
+  "peepoWink": "01FCGRBK5G0001A3QAR5SE6WRD/2x_static",
+  "peepoPizza": "01F6SFKM7R0007A0569XY0Q8SD/2x_static",
+  "peepoCookie": "01GKSHTZBR000865GN6AY3WDEF/2x_static",
+  "peepoJuice": "01FENEEWK0000EM7RFQAJ79BV5/2x_static",
+  "peepoPopcorn": "01FB19MF9G000C0Z8TR69HN9RP/2x_static",
+  "peepoBored": "01FCGNA6YR0009035XEZ39B12Y/2x"
 });
   function make(tag,cls,text){
     const el=document.createElement(tag);if(cls)el.className=cls;if(text!=null)el.textContent=text;return el;
@@ -90,10 +120,10 @@
   subject.add(new Option('전체 과목',''));
   for(const s of groups.subjects)subject.add(new Option(title(s.id),s.id));
   const posts=()=>api.db.collection('talkPosts');
-  let caret,unwatch,creditKeys=null,inventory=null,buying=false;
+  let caret,unwatch,creditKeys=null,commentCredits=null,inventory=null,buying=false;
   let uid='',ready=false,handle='',stopProfile,question,reply='',imageData='',order='desc';
   const params=new URLSearchParams(location.search);
-  const target=params.get('comment'), targetThread=params.get('subject')+'~'+params.get('question');
+  let target=params.get('comment'), targetThread=params.get('subject')+'~'+params.get('question');
   let targetId=/^[a-zA-Z0-9]{20}$/.test(target||'')?target:'';
   let wide=false;
   const boardKey='sch.community.board';
@@ -268,7 +298,7 @@
     counts.clear();
     for(const b of cards.querySelectorAll('.comment-jump:not([hidden])'))showCount(b.closest('.card'),0);
     scheduleCounts();
-    unwatch?.();unwatch=null;creditKeys=null;inventory=null;buying=false;if(shop.open)shop.close();
+    unwatch?.();unwatch=null;creditKeys=null;commentCredits=null;inventory=null;buying=false;if(shop.open)shop.close();
     stopProfile?.();stopProfile=null;uid=next;handle='';ready=false;busy=false;registering=false;
     $('memeGrid').replaceChildren();$('shopStatus').textContent='';$('talkName').textContent='아이디 만들기';$('stickers').replaceChildren();
     if(create.open)create.close();
@@ -372,14 +402,16 @@
   }
   const free=Object.keys(emotes).slice(0,10);
   const owned=name=>free.includes(name)||inventory?.has(name);
-  const shop=modal('shopTitle','meme-shop','<header><h2 id="shopTitle">이모티콘 상점</h2><button id="shopClose">닫기</button></header><p id="balance"></p><p class="section-help">기본 10개는 무료예요. 나머지는 하나당 1크레딧으로 계속 쓸 수 있습니다. 같은 문제를 다시 제보해도 추가 적립되지는 않습니다.</p><p id="shopStatus" role="status"></p><div id="memeGrid"></div><small>밈 이미지 제공 · <a href="https://7tv.app/emotes" rel="noopener noreferrer" target="_blank">7TV</a></small>');
+  const shop=modal('shopTitle','meme-shop','<header><h2 id="shopTitle">이모티콘 상점</h2><button id="shopClose">닫기</button></header><p id="balance"></p><p class="section-help">기본 10개는 무료예요. 나머지는 하나당 1크레딧으로 계속 쓸 수 있습니다. 댓글·답글 등록과 문항별 첫 제보로 1크레딧씩 적립됩니다.</p><p id="shopStatus" role="status"></p><div id="memeGrid"></div><small>밈 이미지 제공 · <a href="https://7tv.app/emotes" rel="noopener noreferrer" target="_blank">7TV</a></small>');
   function wallet(){
-    const available=inventory && creditKeys ? creditKeys.filter(k=>![...inventory.values()].includes(k)):null;
+    const spent=new Set(inventory?.values());
+    const available=inventory&&creditKeys&&commentCredits?[...creditKeys,...commentCredits].filter(k=>!spent.has(k)):null;
     const balance=available?String(available.length):'—';
     $('accountCredit').textContent=balance;
     $('creditShop').hidden=!uid;
-    $('creditHistory').textContent=available?'적립 '+creditKeys.length+' · 사용 '+inventory.size:'크레딧 확인 중';
-    $('balance').textContent='잔여 크레딧 '+balance+'   ·   보유 이모티콘 '+(10+(inventory?.size||0))+' / 42';
+    const earnedComments=new Set([...(commentCredits||[]),...[...spent].filter(k=>!k.includes('~'))]);
+    $('creditHistory').textContent=available?'제보 '+creditKeys.length+' · 댓글 '+earnedComments.size+' · 사용 '+inventory.size:'크레딧 확인 중';
+    $('balance').textContent='잔여 크레딧 '+balance+'   ·   보유 이모티콘 '+(10+(inventory?.size||0))+' / '+Object.keys(emotes).length;
     if(shop.open){
       for(const b of $('memeGrid').children){
         const code=b.dataset.name,have=owned(code);
@@ -501,9 +533,10 @@
   }
   function hasDraft(){return !!(draft().body.trim()||imageData);}
   function leave(){return !busy && (!hasDraft()||confirm('작성 중인 댓글과 첨부 사진을 지울까요?'));}
-  function open(q=null){
+  function open(q=null,focus=null){
     if(talk.open&&!leave())return;
     reset();question=q;order='desc';
+    if(q&&focus){targetThread=key(q);targetId=focus;}
     if(!talk.open)talk.showModal();
     talk.scrollTop=0;load();
   }
@@ -732,6 +765,9 @@
       if(session===gen)notice(ex.code==='permission-denied'?'연속 등록은 3초 후에 가능합니다. 답글을 달 원문이 남아 있는지도 확인해 주세요.':err(ex));
     }finally{if(session===gen){busy=false;$('composer').inert=false;profile();}}
   };
-  window.SCHDiscussion={open,credits(user,keys){if(uid===user){creditKeys=keys;wallet();}}};
+  window.SCHDiscussion={open,messageText,when,
+    credits(user,keys){if(uid===user){creditKeys=keys;wallet();}},
+    commentCredits(user,keys){if(uid===user){commentCredits=keys;wallet();}}
+  };
   account();
 })();

@@ -62,7 +62,7 @@ let debugPages=[];
  await a.locator('#jump').fill('69');await a.locator('#jump').press('Tab');
  await a.locator('.bookmark-btn').click();
  await b.waitForFunction(()=>JSON.parse(localStorage.getItem('dapchigi.bookmarks.v1')).path_cheonan1?.['pdf-0001']===true);
- await a.locator('#cloudLogout').click();
+ await a.locator('#openAccount').click();await a.locator('#cloudLogout').click();await a.locator('#closeAccount').click();
  await a.waitForFunction(()=>!document.querySelector('#cloudLogin').hidden);
  const secondEmail=`other-${Date.now()}@example.test`;
  await a.evaluate(async({email,password})=>firebase.auth().createUserWithEmailAndPassword(email,password),{email:secondEmail,password});

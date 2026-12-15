@@ -86,11 +86,10 @@
   }
   function badge(){
     const n=reports?.filter(r=>r.moderatorNote && !seen(r)).length || 0;
-    $('accountBadge').hidden=!n;
-    $('accountBadge').textContent=n?'새 답변 '+n:'';
-    $('toggleSettings').classList.toggle('has-replies',!!n);
-    if(n)$('toggleSettings').title='내 계정에 새 답변 '+n+'건';
-    else $('toggleSettings').removeAttribute('title');
+    const count=$('reportUnread')||$('accountBadge');
+    count.hidden=!n;
+    count.textContent=n?String(n):'';
+    window.dispatchEvent(new Event('sch:report-badge'));
   }
   function row(r) {
     const q=api.questions.get(C.key(r.sid,r.no)), box=node('details',null,'inbox-item');
@@ -143,6 +142,7 @@
     stop?.();stop=null;
     uid=next;reports=null;failed=false;
     $('accountOwner').textContent=user?(user.displayName || user.email || 'Google 계정'):'이 기기의 학습 기록';
+    $('accountOwner').hidden=!!user;
     $('accountInfo').hidden=!uid;
     $('accountInfo').open=false;
     $('accountUid').textContent=uid;

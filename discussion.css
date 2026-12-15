@@ -7,10 +7,14 @@
   .compact-row .primary-nav {gap:0}
   .compact-row .primary-nav a,#communityOpen {padding-inline:6px; font-size:.81rem; min-width:44px}
 }
-@media(max-width:380px){
+@media(max-width:434px){
   .compact-row .brand span {display:none}
   .compact-row .brand {font-size:1rem}
   .compact-row .primary-nav a,#communityOpen {padding-inline:4px}
+}
+@media(max-width:350px){
+  .compact-row:has(#openAccount) .brand {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+  .compact-row:has(#openAccount) .primary-nav {margin:0 auto 0 0}
 }
 #hint:not([hidden]) {display:flex; align-items:center; justify-content:center; flex-wrap:wrap; margin:0 auto 36px; padding:0 16px; column-gap:20px; row-gap:10px}
 #hint span {display:inline-flex; align-items:center; gap:4px; font-size:.8125rem}

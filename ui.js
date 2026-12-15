@@ -2,6 +2,7 @@
 (() => {
   'use strict';
   const paths = {
+    user:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 7 0 0 1 16 0',
     menu:'M4 6h16M4 12h16M4 18h16', close:'m6 6 12 12M18 6 6 18',
     book:'M12 5v15M3 4c4-1 6 0 9 1 3-1 5-2 9-1v15c-4-1-6 0-9 1-3-1-5-2-9-1Z',
     bookmark:'M6 4h12v17l-6-4-6 4Z', note:'M14 3H5v18h14V8ZM14 3v6h5M8 13h8M8 17h5',

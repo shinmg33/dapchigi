@@ -145,23 +145,32 @@ service cloud.firestore {
       allow delete: if talkMember() && getAfter(post(id)).data.deleted;
     }
     // A unique, immutable receipt on each side prevents spending the same
-    // report twice or buying the same sticker twice, including across devices.
+    // report or comment twice or buying the same sticker twice, including across devices.
     function basic(code) { return code in ['','peepoHappy','peepoSad','peepoShy','peepoLove','peepoHey','peepoClap','peepoThink','peepoComfy','PepeHands','PepeLaugh']; }
-    function paid(code) { return code in ['Pepega','monkaS','monkaW','monkaHmm','Madge','Sadge','FeelsStrongMan','FeelsDankMan','pepeJAM','pepeD','Prayge','Bedge','Susge','Okayge','Clueless','Aware','COPIUM','NODDERS','PauseChamp','KEKW','OMEGALUL','LULW','PogU','POGGERS','GIGACHAD','5Head','catJAM','EZ','Clap','HUH','TrollDespair','YEP']; }
+    function paid(code) { return code in ['Pepega','monkaS','monkaW','monkaHmm','Madge','Sadge','FeelsStrongMan','FeelsDankMan','pepeJAM','pepeD','Prayge','Bedge','Susge','Okayge','Clueless','Aware','COPIUM','NODDERS','PauseChamp','KEKW','OMEGALUL','LULW','PogU','POGGERS','GIGACHAD','5Head','catJAM','EZ','Clap','HUH','TrollDespair','YEP','peepoStudy','peepoWrite','peepoRead','peepoNotes','peepoCoffee','peepoTea','peepoSleep','peepoCry','peepoSweat','peepoPanic','peepoYay','peepoHeart','peepoFlower','peepoPat','peepoHug','peepoDance','peepoRun','peepoCheer','peepoCool','peepoBye','peepoTalk','peepoGiggles','peepoShrug','peepoRain','peepoWink','peepoPizza','peepoCookie','peepoJuice','peepoPopcorn','peepoBored']; }
     function bought(code) { return /databases/$(database)/documents/talkInventory/$(me())/stickers/$(code); }
     function spent(key) { return /databases/$(database)/documents/talkInventory/$(me())/spent/$(key); }
     match /talkInventory/{uid}/stickers/{code} {
       allow read: if talkMember() && uid==me();
       allow create: if talkMember() && uid==me() && paid(code)
-        && request.resource.data.keys().hasOnly(['credit']) && realQuestion(request.resource.data.credit)
+        && request.resource.data.keys().hasOnly(['credit'])
+        && (talkId(request.resource.data.credit) || realQuestion(request.resource.data.credit))
         && getAfter(spent(request.resource.data.credit)).data.sticker==code;
     }
     match /talkInventory/{uid}/spent/{key} {
       allow read: if talkMember() && uid==me();
-      allow create: if talkMember() && uid==me() && realQuestion(key)
+      allow create: if talkMember() && uid==me()
         && request.resource.data.keys().hasOnly(['sticker']) && paid(request.resource.data.sticker)
-        && get(/databases/$(database)/documents/reports/$(uid+'~'+key)).data.uid==uid
+        && (talkId(key)
+          ? get(owner(key)).data.uid==me() && getAfter(post(key)).data.deleted==false
+          : realQuestion(key) && get(/databases/$(database)/documents/reports/$(uid+'~'+key)).data.uid==uid)
         && getAfter(bought(request.resource.data.sticker)).data.credit==key;
+    }
+    match /talkReads/{uid}/items/{id} {
+      allow read: if talkMember() && uid==me();
+      allow create,update: if talkMember() && uid==me() && talkId(id)
+        && request.resource.data=={'seen':true}
+        && talkId(get(post(id)).data.reply) && get(owner(get(post(id)).data.reply)).data.uid==me();
     }
     function validReply(d) {
       return d.reply=='' || (talkId(d.reply) && get(post(d.reply)).data.thread==d.thread

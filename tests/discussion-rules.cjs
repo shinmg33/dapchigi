@@ -78,6 +78,18 @@ const assert=require('node:assert/strict');
   await no(send(a,'alice',second));
   await no(send(b,'bob',second,{reply:id,thread:'ob~2'}));
   await ok(send(b,'bob',second,{author:'다른이',reply:id}));
+  const receipt=(db,uid,key)=>doc(db,'talkReads',uid,'items',key);
+  await no(setDoc(receipt(b,'alice',second),{seen:true}));
+  await no(setDoc(receipt(b,'bob',second),{seen:true}));
+  await no(setDoc(receipt(a,'alice',id),{seen:true}));
+  await no(setDoc(receipt(a,'alice',second),{seen:true,author:'anonymous'}));
+  await ok(setDoc(receipt(a,'alice',second),{seen:true}));
+  await ok(getDoc(receipt(a,'alice',second)));await no(getDoc(receipt(b,'alice',second)));
+  await no(purchase(a,'alice',second,'peepoStudy'));
+  await no(purchase(b,'bob',id,'peepoStudy'));
+  await no(purchase(b,'bob','Aa000000000000000008','peepoStudy'));
+  await ok(purchase(b,'bob',second,'peepoStudy'));
+  await no(purchase(b,'bob',second,'peepoCoffee'));
   for(const db of [other,guest]){
    await no(getDoc(doc(db,'talkPosts',id)));await no(getDoc(doc(db,'talkImages',id)));
   }
@@ -107,6 +119,7 @@ const assert=require('node:assert/strict');
     w.delete(doc(db,'talkImages',id));return w.commit();
   };
   await no(remove(b));await ok(remove(a));
+  await no(purchase(a,'alice',id,'peepoStudy'));
   await no(getDoc(doc(b,'talkImages',id)));
   await no(rate(b,'bob',1,1,0));
   console.log('Private identity, image access, one-time handles, replies, votes, ownership and deletion passed');
