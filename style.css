@@ -625,6 +625,20 @@ body.tool-eraser mark.hl { touch-action: manipulation; }
   gap: 8px;
 }
 .chat-settings[hidden] { display: none; }
+#chatSettings {overflow:auto; max-height:55dvh; flex:none; overscroll-behavior:contain}
+#tutorProvider {font-size:.95rem; min-width:0; max-width:60%; font-weight:700; padding:6px}
+.chat-head-btns {flex:none}
+#factSettings:not([hidden]),#geminiSettings:not([hidden]) {display:grid; grid-template-columns:minmax(0,1fr); gap:9px}
+#factSettings {line-height:1.62; font-size:.88rem}
+#factSettings p {color:var(--muted); margin:4px 0; overflow-wrap:anywhere}
+#factSettings summary,#factSettings a {color:var(--accent); font-weight:650; cursor:pointer}
+#chatSettings:has(#factGuide[open]):has(#factSettings:not([hidden])) {max-height:calc(100dvh - 68px)}
+#chatPane:has(#chatSettings:not([hidden]) #factSettings:not([hidden]) #factGuide[open]) :is(.chat-context,.chat-quick,.chat-messages,.chat-input-row) {display:none}
+#factSettings ol {padding-left:1.4rem; margin:6px 0}
+#factSettings li {margin-block:6px}
+#factSettings label {display:flex; align-items:center; gap:6px}
+#factSettings [type=checkbox] {width:18px; height:18px}
+#factModel,#geminiModel {width:100%; min-width:0; font-size:1rem}
 .chat-settings input { width: 100%; font-size: 13px; }
 .chat-settings-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; }
 .chat-settings-row select { flex: 1; font-size: 12px; padding: 4px 6px; }

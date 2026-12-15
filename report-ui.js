@@ -132,7 +132,8 @@
   }
   function draw(){
     status();badge();
-    $('accountCredit').textContent=reports ? reports.length.toLocaleString('ko-KR') : '—';
+    $('accountCredit').textContent='—';
+    window.SCHDiscussion?.credits(uid,reports?.map(r=>C.key(r.sid,r.no))||null);
     inbox.replaceChildren(...(reports || []).map(row));
   }
   function subscribe(force=false){

@@ -1,1 +1,12 @@
-{"indexes": [], "fieldOverrides": [{"collectionGroup": "records", "fieldPath": "payload", "indexes": []}]}
+{
+  "indexes": [
+    {"collectionGroup":"talkPosts","queryScope":"COLLECTION","fields":[{"fieldPath":"group","order":"ASCENDING"},{"fieldPath":"at","order":"DESCENDING"}]},
+    {"collectionGroup":"talkPosts","queryScope":"COLLECTION","fields":[{"fieldPath":"thread","order":"ASCENDING"},{"fieldPath":"at","order":"DESCENDING"}]},
+    {"collectionGroup":"talkPosts","queryScope":"COLLECTION","fields":[{"fieldPath":"thread","order":"ASCENDING"},{"fieldPath":"at","order":"ASCENDING"}]}
+  ],
+  "fieldOverrides": [
+    {"collectionGroup":"records","fieldPath":"payload","indexes":[]},
+    {"collectionGroup":"talkImages","fieldPath":"jpeg","indexes":[]},
+    {"collectionGroup":"talkPosts","fieldPath":"body","indexes":[]}
+  ]
+}

@@ -83,6 +83,7 @@
   };
   async function loadReports(more=false){
     const run=++reportsRun;if(!api.state.admin)return;$('reportsStatus').textContent='제보 확인 중…';$('moreReports').disabled=true;
+    const profiles=new Map();
     try{let query=api.db.collection('reports').orderBy('updatedAt','desc').limit(30);if(more&&reportCursor)query=query.startAfter(reportCursor);const snapshot=await query.get({source:'server'});if(run!==reportsRun||!api.state.admin)return;
       if(!more)$('reportsList').replaceChildren();for(const doc of snapshot.docs){const r=doc.data(),box=node('article',null,'admin-report'),item=api.questions.get(C.key(r.sid,r.no));const b=node('button',item?questionLabel(item):`${r.sid} · ${r.no}`);b.type='button';b.disabled=!item;b.onclick=()=>selectQuestion(item);
         const status=node('select');status.setAttribute('aria-label','제보 처리 상태');for(const [value,text] of Object.entries(C.statuses))status.add(new Option(text,value));status.value=r.status;
@@ -90,6 +91,10 @@
         const save=node('button','처리 상태 저장'),message=node('p');save.type='button';message.setAttribute('role','status');save.onclick=async()=>{save.disabled=true;try{await api.moderate(doc.id,status.value,reply.value);message.textContent='저장했습니다.';}catch(e){message.textContent=api.errorMessage(e);}finally{save.disabled=false;}};
         const reporter=node('div','제보자 ID ','reporter-id');
         reporter.append(node('code',r.uid));
+        if(!profiles.has(r.uid))profiles.set(r.uid,api.db.doc('talkProfiles/'+r.uid).get({source:'server'}));
+        profiles.get(r.uid).then(profile=>{
+          if(run===reportsRun&&api.state.admin&&profile.exists)reporter.prepend(node('strong',profile.data().name+' · '));
+        }).catch(()=>{ /* The original report ID stays available offline. */ });
         box.append(b,reporter,node('p',`${r.category} · ${date(r.lastSubmittedAt)}`),node('p',r.message),status,reply,save,message);$('reportsList').append(box);
       }
       reportCursor=snapshot.docs.at(-1);$('moreReports').hidden=snapshot.size<30;$('reportsStatus').textContent=$('reportsList').childElementCount?`${$('reportsList').childElementCount}건 표시`:'접수된 제보가 없습니다.';

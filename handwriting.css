@@ -1,0 +1,47 @@
+body:has(#inkEditor[open]) {overflow:hidden}
+#inkEditor {inset:0; margin:auto; width:100%; max-width:100%; height:100dvh; max-height:100dvh; border:0; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); background:var(--card); color:var(--text); overflow:hidden; box-sizing:border-box}
+#inkEditor[open] {display:flex; flex-direction:column}
+#inkEditor :is(header,footer,.inkTools,.inkColors,#inkPalette,#inkRGB,#inkPanel:not([hidden])) {display:flex; align-items:center; gap:6px; flex:none}
+#inkEditor :is(header,footer,.inkTools,.inkColors,#inkPanel) {justify-content:center; padding:4px 12px}
+#inkEditor header {border-bottom:1px solid var(--line); padding-block:8px}
+#inkEditor button {padding:6px 12px; border:none; min-height:38px; background:transparent; font-size:.9rem; color:var(--text); white-space:nowrap; border-radius:9px; touch-action:manipulation}
+#inkEditor button:disabled {opacity:.4}
+#inkEditor button[aria-pressed=true],#inkEditor #inkOptions[aria-expanded=true] {background:var(--accent-soft); color:var(--accent)}
+#inkEditor #inkDone {color:white; background:var(--accent-fill)}
+#inkTitle {margin-right:auto; font-size:.95rem; overflow:hidden; white-space:nowrap; text-overflow:ellipsis}
+#inkStatus,#inkTip {font-size:.8rem; color:var(--muted)}
+#inkStatus {text-align:right; flex-shrink:0; max-width:48%}
+#inkEditor #inkUndo,#inkEditor #inkRedo {font-size:1.35rem; line-height:1}
+#inkEditor .inkColors {padding-bottom:9px}
+#inkEditor #inkPalette button {padding:0; background:var(--ink); width:26px; height:26px; min-height:0; border-radius:50%; border:2px solid var(--card)}
+#inkEditor #inkPalette button[aria-pressed=true] {outline:2px solid var(--ink)}
+#inkEditor #inkColor {padding:0; width:34px; height:30px; flex:none; background:transparent; border:1px solid var(--line)}
+#inkEditor #inkSize {width:135px; padding:0; min-width:44px; accent-color:var(--accent)}
+#inkWidth {width:2ch; font-size:.82rem; font-variant-numeric:tabular-nums}
+#inkEditor #inkPanel {flex-wrap:wrap; padding:8px; background:var(--surface); gap:10px; font-size:.85rem; max-height:32dvh; overflow:auto}
+#inkPanel label {display:flex; align-items:center; gap:5px}
+#inkRGB input {width:60px; padding:5px; font-size:1rem}
+#inkEditor #inkClear {color:var(--bad)}
+#inkScroll {flex:auto; min-height:0; overflow:auto; overscroll-behavior:contain; background:#bdc6d2; position:relative; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
+#inkPaper {margin:8px auto 26px; width:calc(100% - 16px); position:relative; background:white; color:#14223b; touch-action:none; cursor:crosshair; box-shadow:0 2px 10px #13274720}
+#inkPaper[data-tool=move] {cursor:grab}
+#inkPaper svg {width:100%; height:100%; position:absolute; inset:0; touch-action:none; display:block; pointer-events:none}
+#inkPaper canvas {display:block; width:100%; pointer-events:none}
+#inkEditor footer {border-top:1px solid var(--line); gap:2px}
+#inkEditor #inkReveal {color:var(--accent); margin-right:auto}
+#inkTip {margin-right:auto}
+@media(max-width:650px){
+ #inkEditor :is(.inkTools,.inkColors,footer,#inkPalette) {gap:3px; padding-inline:4px}
+ #inkEditor button {font-size:.82rem; padding-inline:8px}
+ #inkEditor #inkSize {width:min(22vw,105px)}
+ #inkTip {font-size:.7rem; text-align:center}
+}
+@media(max-width:375px){
+ #inkEditor button {padding-inline:5px}
+ #inkEditor #inkPalette button {width:23px; height:23px}
+}
+@media(max-height:490px){
+ #inkEditor header {padding-block:1px}
+ #inkEditor :is(.inkTools,.inkColors,footer) {padding-block:1px}
+ #inkEditor button {min-height:30px; padding-block:2px}
+}

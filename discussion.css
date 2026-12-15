@@ -1,0 +1,149 @@
+/* The reading view keeps one compact navigation row, including on phones. */
+#communityOpen { min-height:44px; color:var(--muted); background:none; border:0; font-size:.875rem; font-weight:600; padding:8px 12px; white-space:nowrap }
+#communityOpen:hover { background:var(--surface); color:var(--accent) }
+@media(max-width:720px){
+  .compact-row {gap:3px}
+  .compact-row .brand-mark {display:none}
+  .compact-row .primary-nav {gap:0}
+  .compact-row .primary-nav a,#communityOpen {padding-inline:6px; font-size:.81rem; min-width:44px}
+}
+@media(max-width:380px){
+  .compact-row .brand span {display:none}
+  .compact-row .brand {font-size:1rem}
+  .compact-row .primary-nav a,#communityOpen {padding-inline:4px}
+}
+#hint:not([hidden]) {display:flex; align-items:center; justify-content:center; flex-wrap:wrap; margin:0 auto 36px; padding:0 16px; column-gap:20px; row-gap:10px}
+#hint span {display:inline-flex; align-items:center; gap:4px; font-size:.8125rem}
+#hint kbd {font-family:var(--font); min-width:24px; font-size:.75rem; font-weight:600; padding:1px 6px; border:1px solid var(--line); border-bottom-width:2px; color:var(--text); background:var(--card); border-radius:5px; line-height:1.65}
+#hint kbd:last-child {margin-right:3px}
+@media(hover:none) and (pointer:coarse){#hint:not([hidden]){display:none}}
+#keyFields {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 20px; margin-block:1rem}
+#keyFields label {display:flex; align-items:center; justify-content:space-between; gap:4px; margin:0; font-size:.875rem}
+#keyFields select {width:7rem; min-height:42px}
+#keyFields label:nth-child(5) {grid-column:1/-1; border-bottom:1px solid var(--line); padding-bottom:12px; margin-bottom:6px}
+#keyDialog .content-buttons {position:sticky; bottom:-1rem; background:var(--card); padding:10px 0}
+@media(max-width:560px){#keyFields{grid-template-columns:1fr}}
+.chat-msg.bot,.ai-saved-body {min-width:0; overflow-wrap:anywhere}
+.tutor-math {display:inline-block; vertical-align:middle; max-width:100%; overflow-x:auto; overflow-y:hidden; padding:.18em .04em; line-height:1.5}
+.tutor-math.block {display:block; padding:.6em 0}
+.tutor-math .katex {font-size:1.08em; text-align:left; overflow-wrap:normal; word-break:normal}
+.tutor-math .katex-display {margin:.3em 0; min-width:max-content}
+.tutor-math .katex * {box-sizing:content-box}
+.math-fallback {white-space:pre-wrap; overflow-wrap:anywhere}
+#subjectMeters {list-style:none; margin:0 0 18px; padding:0; font-size:.875rem; font-variant-numeric:tabular-nums}
+#subjectMeters li {display:grid; grid-template-columns:minmax(0,1fr) auto 4.2em; gap:5px 10px; align-items:center; margin:12px 0}
+#subjectMeters progress {width:100%; height:6px; accent-color:var(--accent); grid-column:1/-1}
+#subjectMeters span {color:var(--muted)}
+#subjectMeters b {text-align:right; color:var(--accent)}
+#progressDetails {margin-top:12px; border-bottom:1px solid var(--line)}
+#progressDetails summary {font-weight:600}
+#communityProfile:not(:empty),#creditShop:not([hidden]) {display:flex; align-items:center; justify-content:space-between; font-size:.9rem; gap:8px; flex-wrap:wrap; padding:8px 0}
+#creditShop:not([hidden]) {color:var(--muted); border-bottom:1px solid var(--line); padding-bottom:14px}
+body:has(.talk-modal[open]),body:has(#keyDialog[open]) {overflow:hidden}
+.talk-modal {width:min(48rem,calc(100% - 1.6rem)); max-height:90dvh; overscroll-behavior:contain; --gutter:22px; padding:0 var(--gutter) var(--gutter); line-height:1.55; font-size:.95rem; overflow-wrap:anywhere}
+.talk-modal button,.talk-modal input,.talk-modal textarea,.talk-modal select {font:inherit; min-width:0}
+.talk-modal button,.talk-modal select,#communityProfile button,#creditShop button {font-size:.875rem; font-weight:600; min-height:40px; padding:6px 12px; line-height:1.35}
+.talk-modal button:disabled {cursor:default}
+.talk-modal button[aria-pressed=true] {color:var(--accent); background:var(--accent-soft); border-color:var(--accent)}
+.talk-modal header,.talk-modal footer,.discussion-controls,.post-meta,.comment-actions,.composer-actions,.who,#replyBar,#feedTools,.feed-tag,.pen-tools {display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.talk-modal header,.talk-modal footer,.discussion-controls,.comment-actions,.who,#replyBar,#feedTools {justify-content:space-between}
+.talk-modal header {position:sticky; top:0; z-index:2; background:var(--card); margin-bottom:16px; min-height:64px; border-bottom:1px solid var(--line); padding-block:8px}
+.talk-modal header button {border:0; background:var(--surface)}
+.talk-modal header h2 {font-size:1.12rem; font-weight:700}
+.talk-modal p {margin:.5rem 0}
+.talk-modal a {color:var(--accent); text-underline-offset:3px}
+.talk-modal [role=status] {font-size:.875rem; color:var(--muted); margin:.6rem 0}
+.talk-modal [role=status]:empty {display:none}
+.talk-modal .talk-primary,.content-dialog .talk-primary {background:var(--accent-fill); color:#fff; border-color:var(--accent-fill); min-width:74px}
+.talk-modal .talk-primary:hover {filter:brightness(1.12)}
+#talkLogin {padding:2rem 0; text-align:center}
+#talkLogin p {color:var(--muted); margin-bottom:1.25rem}
+#threadHead {background:var(--surface); padding:14px 16px; border-radius:10px; font-size:.9rem}
+#threadLabel {color:var(--accent)}
+#openProblem {float:right; font-size:.825rem}
+#threadStem {clear:both; margin:.4rem 0 0; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
+#feedTools label {display:flex; gap:10px; margin:0; align-items:center}
+#feedTools select {max-width:min(45vw,18rem); width:auto}
+.discussion-controls {border-bottom:2px solid var(--accent); margin-top:14px; padding-bottom:6px}
+.discussion-controls h3 {font-size:.975rem; margin:0}
+#talkSort {display:flex}
+#talkSort button,.comment-actions button,.talk-delete,#replyCancel {border:none; background:none; padding:4px 9px; font-size:.82rem; color:var(--muted); font-weight:500}
+#talkSort button[aria-pressed=true],.comment-actions .upvote[aria-pressed=true] {color:var(--accent); background:var(--accent-soft); font-weight:700}
+.comment-actions .downvote[aria-pressed=true] {background:var(--bad-bg); color:var(--bad)}
+.discussion .feed-post {display:block; width:100%; text-align:left; border:0; border-bottom:1px solid var(--line); border-radius:0; background:none; padding:14px 6px; font-weight:400; line-height:1.6}
+.feed-post:hover,.comment-actions button:not(:disabled):hover {background:var(--surface)}
+.feed-tag strong {color:var(--accent)}
+.feed-tag span,.feed-tag time,.feed-author,.post-meta time,.post-meta .anonymous,.reply-missing,.photo-chip {font-size:.8rem; color:var(--muted)}
+.feed-tag time,.post-meta time {margin-left:auto}
+.feed-text {display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin:.25rem 0; font-size:1rem}
+.photo-chip,.my-post {display:inline-block; color:var(--accent); background:var(--accent-soft); padding:2px 6px; border-radius:5px; font-size:.75rem}
+.photo-chip {margin-left:6px}
+.talk-row {padding:10px 4px 4px; border-bottom:1px solid var(--line); scroll-margin-top:70px}
+.talk-row.reply {position:relative; padding:10px 12px 4px 38px; background:var(--surface)}
+.talk-row.reply::before {content:'↳'; color:var(--muted); position:absolute; top:9px; left:12px; font-size:1.2rem}
+.post-meta {min-height:30px; font-size:.875rem}
+.talk-row .comment-text {white-space:pre-wrap; line-height:1.7; margin:.18rem 0}
+.vote-pair {margin-left:auto; display:flex}
+#moreTalk {display:block; margin:14px auto}
+#composer {margin-top:18px; padding:14px; border:1px solid var(--line); background:var(--surface); border-radius:12px}
+.who label,.choose-name label.confirm-handle {display:flex; align-items:center; margin:0; gap:6px}
+.who input,.confirm-handle input {width:18px; height:18px; accent-color:var(--accent)}
+#talkName:disabled {opacity:1; color:var(--text); border:0; background:none; padding:0}
+#talkBody,#handle {background:var(--card); padding:10px 12px; margin-block:8px; font-size:1rem; min-height:44px; width:100%; border-radius:8px; border:1px solid var(--control-line); line-height:1.6}
+#talkBody {display:block; resize:vertical; min-height:84px; max-height:28dvh}
+#talkSend {margin-left:auto}
+#talkPrivacy {font-size:.8rem; color:var(--muted); margin:.65rem 0 0}
+#replyBar {color:var(--accent)}
+.choose-name {max-width:27rem}
+#registerHandle {width:100%; margin-top:16px}
+#talkPreview,#stickerPreview {display:flex; align-items:center; gap:8px; padding-bottom:10px; flex-wrap:wrap}
+#talkPreview img {max-height:110px; max-width:100%}
+.comment-photo {display:block; padding:0; margin:8px 0; overflow:hidden; max-width:100%}
+.comment-photo:has(img) {padding:0; cursor:zoom-in}
+.comment-photo img {max-width:min(100%,340px); max-height:260px; display:block; object-fit:contain}
+.talk-modal>img {max-width:100%; display:block; margin:auto}
+.talk-emoji {display:inline-block; width:auto; height:52px; object-fit:contain; max-width:100%; vertical-align:middle}
+.feed-preview {display:flex; align-items:center; gap:6px; min-width:0}
+.feed-preview .talk-emoji {height:40px; width:44px; flex:none}
+.feed-preview .photo-chip {flex:none}
+.feed-text,.talk-row .comment-text,.sticker-alt {min-width:0; overflow-wrap:anywhere; word-break:normal}
+.talk-row>.talk-emoji {display:block; margin-block:5px; width:64px; height:58px; object-position:left center}
+#jumpComposer {color:var(--accent); border:0; padding:4px 10px; background:var(--accent-soft)}
+.sticker-alt {font-size:.72rem}
+#stickers,#memeGrid,.picture-options {display:grid; gap:8px; grid-template-columns:repeat(auto-fill,minmax(88px,1fr)); margin:10px 0}
+#stickers {max-height:180px; overflow:auto; grid-template-columns:repeat(auto-fill,minmax(56px,1fr))}
+#stickers button {padding:3px}
+#memeGrid button {display:flex; flex-direction:column; gap:6px; align-items:center; padding:9px 2px; font-size:.7rem; background:var(--surface)}
+#memeGrid button:disabled {opacity:1; color:var(--muted)}
+#memeGrid b {font-size:.8rem; color:var(--accent)}
+#memeGrid button:disabled b {color:var(--muted)}
+#balance {color:var(--accent); font-weight:700}
+#shopStatus:not(:empty),#talkNotice:not(:empty) {position:sticky; bottom:0; background:var(--accent-soft); color:var(--accent); border-radius:8px; padding:10px; z-index:1}
+#shopStatus:not(:empty) {top:70px; bottom:auto}
+.picture-options {grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
+.picture-options canvas {width:100%; height:120px; object-fit:contain; display:block; margin-bottom:6px}
+.pens {display:flex; gap:2px}
+.pens button {padding:5px; min-width:36px; display:grid; place-items:center; border:1px solid transparent; background:transparent}
+.pens button::before {content:""; width:23px; height:23px; border-radius:50%; background:var(--ink); border:1px solid #8887}
+.pen-tools label {display:flex; align-items:center; margin:0; font-size:.84rem}
+.pen-tools input {max-width:100px}
+.artboard {position:relative; margin:14px auto; user-select:none; background:white}
+.artboard canvas {display:block; width:100%; height:auto}
+#penInk {position:absolute; inset:0; touch-action:none; cursor:crosshair; -webkit-touch-callout:none}
+@media(max-width:600px){
+ .talk-modal {--gutter:13px; width:calc(100% - 14px); max-height:94dvh}
+ .talk-modal header h2 {font-size:1rem}
+ .talk-modal header {min-height:58px; margin-bottom:12px}
+ .talk-modal button {min-height:42px; padding-inline:8px}
+ #talkSort button,.comment-actions button {padding-inline:6px; font-size:.78rem}
+ #composer {padding:10px}
+ .composer-actions {gap:5px}
+ .composer-actions button {padding-inline:7px; font-size:.8rem}
+ #talkSend {min-width:54px}
+ .pen-tools {gap:4px}
+ .pen-tools input {max-width:70px}
+ .pens button {padding:3px}
+ .talk-row.reply {padding-left:28px}
+ .talk-row.reply::before {left:7px}
+ .talk-modal .talk-primary {font-size:.875rem}
+}

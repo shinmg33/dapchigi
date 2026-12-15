@@ -1,11 +1,12 @@
 /* Only portable study choices belong in the account journal. */
 (function(root){
   'use strict';
-  const FIELDS=['subject','section','year','yearMode','grade','sort','view','filter','scopeAll','query','reveal','hlColor','floatingAnswers'];
-  const enums={yearMode:['since','exact'],sort:['default','qnum'],view:['list','single'],filter:['all','A','flag','unsolved','wrong','twice','saved'],hlColor:['yellow','green','pink']};
+  const FIELDS=['subject','section','year','yearMode','grade','sort','view','filter','scopeAll','query','reveal','hlColor','floatingAnswers','shortcuts'];
+  const enums={yearMode:['since','exact'],sort:['default','qnum'],view:['list','single'],filter:['all','A','flag','unsolved','wrong','twice','saved','ink'],hlColor:['yellow','green','pink']};
   function valid(sid,name,value){
     if(sid==='position')return /^[a-z0-9_]{1,60}$/.test(name)&&typeof value==='string'&&/^[a-zA-Z0-9_-]{1,60}$/.test(value);
     if(sid!=='app'||!FIELDS.includes(name))return false;
+    if(name==='shortcuts')return root.SCHStudyTools?.valid(value) ?? false;
     if(enums[name])return enums[name].includes(value);
     if(name==='scopeAll'||name==='reveal'||name==='floatingAnswers')return typeof value==='boolean';
     if(typeof value!=='string')return false;

@@ -45,6 +45,8 @@
   const bookmarks = load(BOOKMARK_KEY, {});
   const prefs = { subject: subjects[0]?.id, reveal: false, view: window.matchMedia("(max-width: 640px)").matches ? "single" : "list", sort: "default", collapsed: true, hlColor: "yellow", pos: {}, ...load(PREF_KEY, {}) };
   prefs.floatingAnswers = prefs.floatingAnswers !== false;
+  const shortcuts=window.SCHStudyTools;
+  if(!shortcuts.valid(prefs.shortcuts))prefs.shortcuts=shortcuts.defaults;
   let floatingAnswers, settingsOpen = false;
   // Apply the compact layout once for existing installations, then remember the user's choice.
   if (prefs.controlsVersion !== 2) {
@@ -124,7 +126,7 @@
   };
   function studySettings() {
     return {subject:prefs.subject, section, year, yearMode, grade:gradeFilter, sort:prefs.sort,
-      view:prefs.view, filter, scopeAll, query, reveal:prefs.reveal, hlColor:prefs.hlColor, floatingAnswers:prefs.floatingAnswers};
+      view:prefs.view, filter, scopeAll, query, reveal:prefs.reveal, hlColor:prefs.hlColor, floatingAnswers:prefs.floatingAnswers, shortcuts:prefs.shortcuts};
   }
   function commitPreferences(fields=Preferences.FIELDS, position=true) {
     savePrefs();
@@ -147,18 +149,19 @@
     const keepLinkedFocus = !reset && linkedQuestion && queue[pos] === linkedQuestion;
     if(reset){
       linkedQuestion = null;
-      Object.assign(prefs,{subject:subjects[0].id,reveal:false,sort:'default',view:matchMedia('(max-width: 640px)').matches?'single':'list',hlColor:'yellow',floatingAnswers:true,pos:{}});
+      Object.assign(prefs,{subject:subjects[0].id,reveal:false,sort:'default',view:matchMedia('(max-width: 640px)').matches?'single':'list',hlColor:'yellow',floatingAnswers:true,shortcuts:shortcuts.defaults,pos:{}});
       section='';year='';yearMode='since';gradeFilter='';query='';filter='all';scopeAll=false;
     }
     const before=JSON.stringify([studySettings(),prefs.pos]);
     if(values.subject&&subjectById.has(Groups.viewId(values.subject)))prefs.subject=Groups.viewId(values.subject);
-    for(const name of ['sort','view','reveal','hlColor','floatingAnswers'])if(name in values)prefs[name]=values[name];
+    for(const name of ['sort','view','reveal','hlColor','floatingAnswers','shortcuts'])if(name in values)prefs[name]=values[name];
     if('section'in values)section=values.section;if('year'in values)year=values.year;
     if('yearMode'in values)yearMode=values.yearMode;if('grade'in values)gradeFilter=values.grade;
     if('query'in values)query=values.query;if('filter'in values)filter=values.filter;
     if('scopeAll'in values)scopeAll=values.scopeAll;
     for(const [sid,no]of Object.entries(clean.position))if(Groups.find(subjects,sid,no))prefs.pos[sid]=no;
-    if(Groups.members.includes(values.subject)&&!clean.position.lm){const q=Groups.find(subjects,values.subject,prefs.pos[values.subject]);if(q)prefs.pos.lm=Groups.cursor(q);}
+    const group=Groups.viewId(values.subject);
+    if(Groups.members.includes(values.subject)&&!clean.position[group]){const q=Groups.find(subjects,values.subject,prefs.pos[values.subject]);if(q)prefs.pos[group]=Groups.cursor(q);}
     if(keepLinkedFocus){
       prefs.subject=Groups.viewId(linkedQuestion.sid);prefs.pos[prefs.subject]=Groups.cursor(linkedQuestion);prefs.view='single';
     }
@@ -169,7 +172,8 @@
     fillSections();fillYears();fillGrades();savePrefs();return true;
   }
   const isSingle = () => scopeAll || prefs.view === "single";
-  const isSaved = item => Study.isSaved(bookmarks[item.sid]?.[item.no], getNote(item.no,item.sid), getAiNote(item.no,item.sid));
+  const hasInk = item => window.SCHInkStore.has(item);
+  const isSaved = item => hasInk(item) || Study.isSaved(bookmarks[item.sid]?.[item.no], getNote(item.no,item.sid), getAiNote(item.no,item.sid));
 
   function setRecord(no, value, sid = subject().id) {
     progress[sid] ??= {};
@@ -202,7 +206,7 @@
   }
 
   const itemGrade = (item) => {
-    if(Groups.members.includes(item.sid))return item.sid.slice(-1);
+    if(Groups.viewId(item.sid)==='lm')return item.sid.slice(-1);
     const m = (item.source || "").match(/([1234])\s*학년/);
     return m ? m[1] : "";
   };
@@ -218,6 +222,7 @@
     if (filter === "wrong" && !Study.inWrongReview(rec)) return false;
     if (filter === "twice" && !Study.inWrongReview(rec,true)) return false;
     if (filter === "saved" && !isSaved(item)) return false;
+    if (filter === "ink" && !hasInk(item)) return false;
     if (!query) return true;
     const hay = [item.source, item.section, item.sharedCase?.text, item.stem, ...item.choices, item.bodyHtml, item.headerHtml, item.searchText || "", item.originalQuestionText || "", item.learnerExplanation, item.originalAnswerText || "", getNote(item.no,item.sid), getAiNote(item.no,item.sid)]
       .join(" ")
@@ -269,16 +274,8 @@
 
   function renderChatMd(src) {
     const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    const cleanLatex = (s) => s
-      .replace(/\$\\rightarrow\$|\\rightarrow/g, "→")
-      .replace(/\$\\leftarrow\$|\\leftarrow/g, "←")
-      .replace(/\$\\uparrow\$|\\uparrow/g, "↑")
-      .replace(/\$\\downarrow\$|\\downarrow/g, "↓")
-      .replace(/\$\\ge\$|\\ge\b/g, "≥")
-      .replace(/\$\\le\$|\\le\b/g, "≤")
-      .replace(/\$\\times\$|\\times/g, "×")
-      .replace(/\$([^$\n]{1,40})\$/g, "$1");
-    const inline = (s) => esc(cleanLatex(s))
+    const math = shortcuts.formulas(src);
+    const inline = (s) => esc(s)
       .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
       .replace(/(^|[^\w*])\*(?!\s)(.+?)(?<!\s)\*/g, "$1<em>$2</em>")
       .replace(/`([^`]+)`/g, "<code>$1</code>");
@@ -287,7 +284,7 @@
     let listTag = null;
     const closeList = () => { if (listTag) { out.push(`</${listTag}>`); listTag = null; } };
 
-    for (const raw of (src || "").split(/\r?\n/)) {
+    for (const raw of math.value.split(/\r?\n/)) {
       const line = raw.trim();
       if (!line) { closeList(); continue; }
       if (/^---+$/.test(line)) { closeList(); out.push("<hr>"); continue; }
@@ -319,7 +316,7 @@
       out.push(`<p>${inline(line)}</p>`);
     }
     closeList();
-    return out.join("");
+    return math.restore(out.join(""));
   }
 
   function renderReadableText(text) {
@@ -851,6 +848,9 @@
       },
     }, hasNote ? "메모 있음" : "메모");
     actions.append(memoBtn);
+    const writeBtn=el('button',{type:'button',class:'ghost open-ink','data-icon':'pen','aria-haspopup':'dialog',
+      title:'문제와 해설을 이어서 보고 손필기하기',onclick:()=>window.SCHInk.open(item,showAnswer||filter==='ink')},hasInk(item)?'손필기 있음':'손필기');
+    actions.append(writeBtn);
     const bookmarkBtn = el("button", { type: "button", class: "ghost bookmark-btn",
       "aria-pressed": String(bookmarks[item.sid]?.[item.no] === true), onclick: () => {
         bookmarks[item.sid] ??= {};
@@ -861,12 +861,13 @@
       } }, bookmarks[item.sid]?.[item.no] ? "보관 중" : "별도 보관");
     actions.append(bookmarkBtn);
     const reportBtn = el('button', {type:'button', class:'ghost report-question', onclick:()=>window.SCHReport?.open(item,reportBtn)}, '문제 오류 제보');
-    actions.append(reportBtn);
+    const discuss = el('button', {type:'button', class:'ghost discuss-question', 'aria-haspopup':'dialog', onclick:()=>window.SCHDiscussion.open(item)}, '댓글');
+    actions.append(discuss,reportBtn);
     actions.append(el("span", { class: "saved-reason" }, getNote(item.no,item.sid).trim() || getAiNote(item.no,item.sid).trim() ? "메모로 자동 보관" : ""));
     actions.append(el("button", {
       type: "button",
       class: "ghost ai-ask-btn",
-      title: "이 문제에 대해 Gemini AI 튜터에게 질문",
+      title: "이 문제에 대해 AI 튜터에게 질문",
       onclick: () => openChatForItem?.(item.no,item.sid),
     }, "AI 튜터"));
     if (graded) {
@@ -1177,7 +1178,8 @@
     const single = isSingle();
     document.body.classList.toggle("single", single);
     $("#pager").hidden = !single;
-    $("#hint").hidden = !single;
+    shortcuts.hint(prefs.shortcuts);
+    $("#hint").hidden = !single || !$("#hint").children.length;
     for (const b of $("#view").children) {
       b.classList.toggle("active", b.dataset.view === (single ? 'single' : 'list'));
       b.setAttribute('aria-pressed', String(b.dataset.view === (single ? 'single' : 'list')));
@@ -1187,13 +1189,14 @@
     $("#reveal").checked = !blindReview() && prefs.reveal;
     $('#floatingEnabled').checked = prefs.floatingAnswers;
     floatingAnswers?.refresh();
-    $("#collectionContext").hidden = !scopeAll && !blindReview();
-    $("#collectionLabel").hidden = blindReview();
-    $("#reviewSubjectField").hidden = !blindReview();
+    const canChooseSubject=blindReview()||filter==='ink';
+    $("#collectionContext").hidden = !scopeAll && !canChooseSubject;
+    $("#collectionLabel").hidden = canChooseSubject;
+    $("#reviewSubjectField").hidden = !canChooseSubject;
     $("#leaveCollection").hidden = !scopeAll;
     $("#collectionLabel").textContent = `전체 과목 · ${{wrong:'틀린 문제',twice:'두 번 이상 틀린 문제',saved:'별도 보관문제'}[filter] || ''}`;
     $("#reviewHint").hidden = !blindReview();
-    $('#empty').textContent = blindReview()
+    $('#empty').textContent = filter==='ink'?'손필기한 문제가 없습니다. 문제의 손필기 버튼을 눌러 보세요.':blindReview()
       ? '현재 조건에 맞는 오답이 없습니다. 다른 과목을 고르거나 학습 조건을 바꿔보세요.'
       : '조건에 맞는 문제가 없습니다. 학습 메뉴에서 연도·학년이나 문제 필터를 바꿔보세요.';
     for (const button of $('#filters').children) { button.classList.toggle('active',!scopeAll && button.dataset.filter === filter); button.setAttribute('aria-pressed',String(!scopeAll && button.dataset.filter === filter)); }
@@ -1298,6 +1301,15 @@
     $('#accountTotal').textContent = '전체 ' + format(total) + '문제 중 ' + format(total-solved) + '문제 남음';
     $('#accountSolved').textContent = format(solved);
     $('#accountWrong').textContent = format(wrong);
+    const rows=subjects.map(s=>{
+      const meter=Groups.completion(s,progress);
+      const pct=meter.solved===meter.total?100:Math.floor(meter.percent*10)/10;
+      return el('li',{},[
+        el('strong',{},shortTitle(s.title)),el('span',{},format(meter.solved)+' / '+format(meter.total)),
+        el('b',{},pct+'%'),el('progress',{'aria-label':shortTitle(s.title)+' 진도율',value:meter.solved,max:meter.total})
+      ]);
+    });
+    $('#subjectMeters').replaceChildren(...rows);
   }
   $('#openAccount')?.addEventListener('click', () => {
     $('#accountDialog').showModal();
@@ -1337,21 +1349,21 @@
   function renderCollections() {
     for (const button of document.querySelectorAll('[data-collection]')) {
       const kind = button.dataset.collection;
-      const count = allItems.filter(item => kind === 'saved' ? isSaved(item)
+      const count = allItems.filter(item => kind === 'ink'?hasInk(item):kind === 'saved' ? isSaved(item)
         : Study.inWrongReview(record(item.no,item.sid),kind === 'twice')).length;
       button.querySelector('.collection-count').textContent = count;
       button.classList.toggle('active',scopeAll && filter === kind);
       button.setAttribute('aria-pressed',String(scopeAll && filter === kind));
     }
-    if (blindReview()) {
-      const counts = subjects.map(s => ({subject:s,count:s.items.filter(item => Study.inWrongReview(record(item.no,item.sid),filter === 'twice')).length}));
+    if (blindReview()||filter==='ink') {
+      const counts = subjects.map(s => ({subject:s,count:s.items.filter(item => filter==='ink'?hasInk(item):Study.inWrongReview(record(item.no,item.sid),filter === 'twice')).length}));
       const select = $('#reviewSubject');
       select.replaceChildren(
         el('option',{value:''},`전체 과목 · ${counts.reduce((sum,row)=>sum+row.count,0)}문제`),
         ...counts.map(({subject:s,count})=>el('option',{value:s.id,title:s.title},`${count}문제 · ${shortTitle(s.title)}`))
       );
       select.value = scopeAll ? '' : prefs.subject;
-      $('#reviewSubjectField > span').textContent = filter === 'twice' ? '2회 이상 오답 과목' : '오답 과목';
+      $('#reviewSubjectField > span').textContent = filter==='ink'?'손필기 과목':filter === 'twice' ? '2회 이상 오답 과목' : '오답 과목';
     }
   }
 
@@ -1459,17 +1471,28 @@
     }
     if (!$("#lightbox").hidden) return;
     if (!$("#canvasModal").hidden) return;
-    if (e.target.closest("#topbar, #studyControls, #appSettings")) return;
+    if (e.target.closest("#studyControls, #appSettings")) return;
     if ([" ", "Enter"].includes(e.key) && e.target.closest("button, summary, a")) return;
-    if (!isSingle() || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.target.closest("input, select, textarea, [contenteditable], #floatingAnswers")) return;
+    if (e.target.closest("input, select, textarea, [contenteditable], #floatingAnswers, #chatPane")) return;
+    const action = shortcuts.match(e,prefs.shortcuts);
+    if (action<0) return;
+    if (action===4) {
+      e.preventDefault();
+      if (!$("#chatPane").hidden) { toggleChatPane(false); return; }
+      const active = e.target.closest(".card") || Array.from(document.querySelectorAll("#list .card")).find(card=>card.getBoundingClientRect().bottom>120);
+      if(active)openChatForItem(active.dataset.no,active.dataset.sid);
+      else toggleChatPane(true);
+      return;
+    }
+    if(!isSingle()) return;
     const item = queue[pos];
-    if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
-    else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+    e.preventDefault();
+    if (action===0) go(-1);
+    else if (action===1) go(1);
     else if (!item) return;
-    else if (/^[0-9]$/.test(e.key)) pick(item, e.key === "0" ? 10 : Number(e.key));
-    else if (e.key === "Enter") submitMulti(item);
-    else if (e.key === " ") { e.preventDefault(); togglePeek(item); }
+    else if (action===3) submitMulti(item);
+    else if (action===2) togglePeek(item);
+    else if (action>=5 && action-4<=item.choices.length) pick(item,action-4);
   }
 
   function bindSwipe() {
@@ -1539,7 +1562,7 @@
     }
     const urlParams=new URLSearchParams(location.search);
     const urlSubj=urlParams.get('subject');
-    if(Groups.members.includes(prefs.subject)){const old=prefs.subject;prefs.subject='lm';if(!prefs.pos.lm){const saved=Groups.find(subjects,old,prefs.pos[old]);if(saved)prefs.pos.lm=Groups.cursor(saved);}}
+    if(Groups.members.includes(prefs.subject)){const old=prefs.subject;prefs.subject=Groups.viewId(old);if(!prefs.pos[prefs.subject]){const saved=Groups.find(subjects,old,prefs.pos[old]);if(saved)prefs.pos[prefs.subject]=Groups.cursor(saved);}}
     if(urlSubj&&subjectById.has(Groups.viewId(urlSubj))&&Groups.viewId(urlSubj)!==prefs.subject){prefs.subject=Groups.viewId(urlSubj);section='';year='';gradeFilter='';scopeAll=false;filter='all';}
     for(const name of ['section','year','yearMode','grade','filter','scopeAll','query','sort','view']){
       if(!urlParams.has(name))continue;
@@ -1704,6 +1727,12 @@
       else if (!e.shiftKey && document.activeElement === buttons.at(-1)) { e.preventDefault(); buttons[0].focus(); }
     });
     window.addEventListener("resize", resizeLightbox);
+    shortcuts.setup(()=>prefs.shortcuts,value=>{
+      prefs.shortcuts=value;
+      commitPreferences(['shortcuts'],false);
+      shortcuts.hint(value);
+      if(!isSingle())$("#hint").hidden=true;
+    });
     document.addEventListener("keydown", onKey);
     bindSwipe();
     bindHighlightEvents();
@@ -1774,9 +1803,10 @@
         if (res) return res;
       }
       try { const stored=JSON.parse(localStorage.getItem(FB_KEY) || "{}")[sid];if(stored)return stored; } catch {}
-      if(sid==='lm'){
-        const old=await Promise.all(Groups.members.map(loadCanvas));
-        const combined={sid,html:old.filter(hasContent).map(d=>`<h3>진단검사의학 ${d.sid.slice(-1)}학년</h3>${migrateLegacy(d)}`).join('<hr>')};
+      if(subjectById.get(sid)?.members){
+        const old=await Promise.all(subjectById.get(sid).members.map(loadCanvas));
+        const heading=id=>sid==='lm'?'진단검사의학 '+id.slice(-1)+'학년':({path:'부천 병리학',path_cheonan1:'천안 병리학',path_cheonan2:'천안 병리학 사진'})[id];
+        const combined={sid,html:old.filter(hasContent).map(d=>`<h3>${heading(d.sid)}</h3>${migrateLegacy(d)}`).join('<hr>')};
         await saveCanvas(combined);return combined;
       }
       return {sid,note:'',images:[],drawing:''};
@@ -2012,6 +2042,71 @@
       try { localStorage.setItem(GEMINI_STORE, JSON.stringify(cfg)); } catch {}
     };
 
+    const provider=$('#tutorProvider'), factKey=$('#factKey'), factModel=$('#factModel');
+    const school=()=>provider.value==='sch';
+    const gateway='https://factchat-cloud.mindlogic.ai/v1/gateway/';
+    const factToken='sch.factchat.key', remember=$('#factRemember'), factStatus=$('#factStatus');
+    let generation=0;
+    provider.value=cfg.provider==='sch'?'sch':'gemini';
+    factKey.value=localStorage.getItem(factToken)||sessionStorage.getItem(factToken)||'';
+    remember.checked=!!localStorage.getItem(factToken);
+    function resetModels(){
+      ++generation;factModel.disabled=true;factModel.replaceChildren(new Option('연결 후 선택하세요',''));
+      factStatus.textContent='';$('#factLoad').disabled=false;
+    }
+    function forget(){
+      localStorage.removeItem(factToken);sessionStorage.removeItem(factToken);
+    }
+    function rememberKey(){
+      forget();
+      if(!factModel.disabled)(remember.checked?localStorage:sessionStorage).setItem(factToken,factKey.value.trim());
+    }
+    const factError=code=>({
+      401:'팩트챗 키가 만료됐거나 올바르지 않습니다. 새 키를 복사해 주세요.',
+      403:'학교 계정에서 API 또는 선택한 모델을 사용할 수 있는지 확인하세요.',
+      429:'사용 한도에 도달했습니다. 팩트챗에서 잔여량을 확인하세요.',
+      404:'사용할 수 없는 모델입니다. 모델을 다시 불러오세요.',
+      400:'이 모델에서 처리할 수 없는 요청입니다. 다른 대화 모델을 선택하세요.'
+    }[code]||'팩트챗 연결을 확인하지 못했습니다. 인터넷 연결을 확인하고 다시 시도하세요.');
+    async function loadFact(){
+      const key=factKey.value.trim();
+      resetModels();
+      if(!key||/^AIza/.test(key)){factStatus.textContent='순천향 팩트챗에서 발급한 API 키를 입력하세요.';return;}
+      const attempt=generation;
+      $('#factLoad').disabled=true;factStatus.textContent='학교 계정에서 사용 가능한 모델 확인 중…';
+      try{
+        const r=await fetch(gateway+'models/',{headers:{Authorization:'Bearer '+key},redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(18000)});
+        if(!r.ok)throw {status:r.status};
+        const data=await r.json();if(attempt!==generation)return;
+        const entries=Array.isArray(data)?data:data.data?.models||data.data||data.models||[];
+        const list=[...new Set(entries.map(v=>typeof v==='string'?v:v?.id||v?.model_id||v?.model)
+          .filter(id=>typeof id==='string'&&id.trim()&&id.length<180&&!/(?:embed|whisper|tts|dall-e|imagen|veo-|image|sora-|audio|moderation|transcri|rerank|realtime)/i.test(id)))].sort();
+        if(!list.length){factStatus.textContent='대화 모델이 없습니다. 학교 계정의 API 이용 권한을 확인하세요.';return;}
+        factModel.replaceChildren(...list.map(id=>new Option(id,id)));
+        factModel.value=list.includes(cfg.schoolModel)?cfg.schoolModel:list[0];
+        factModel.disabled=false;cfg.schoolModel=factModel.value;saveCfg();rememberKey();
+        $('#factGuide').open=false;factStatus.textContent='연결됨 · 대화 모델 '+list.length+'개';
+        settingsEl.scrollTop=0;
+      }catch(e){if(attempt===generation)factStatus.textContent=factError(e.status);}
+      finally{if(attempt===generation)$('#factLoad').disabled=false;}
+    }
+    function showProvider(){
+      $('#geminiSettings').hidden=school();$('#factSettings').hidden=!school();settingsEl.scrollTop=0;
+      if(school()&&factKey.value&&factModel.disabled&&!$('#factLoad').disabled)loadFact();
+    }
+    factKey.oninput=()=>{resetModels();forget();};
+    remember.onchange=rememberKey;
+    $('#factForget').onclick=()=>{forget();factKey.value='';remember.checked=false;resetModels();$('#factGuide').open=true;factStatus.textContent='이 기기에서 키를 삭제했습니다.';};
+    factModel.onchange=()=>{cfg.schoolModel=factModel.value;saveCfg();};
+    $('#factLoad').onclick=loadFact;
+    factKey.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();loadFact();}});
+    factKey.addEventListener('focus',()=>{if($('#factGuide').open)$('#factGuide').open=false;});
+    provider.onchange=()=>{
+      if(busy||(history.length&&!confirm('튜터를 바꾸면 현재 대화가 지워집니다. 바꿀까요?'))){provider.value=cfg.provider||'gemini';return;}
+      history=[];msgList.replaceChildren();cfg.provider=provider.value;saveCfg();
+      settingsEl.hidden=false;showProvider();
+    };
+
     const currentItem = () => {
       if (isSingle() && queue[pos]) return queue[pos];
       const s = subject();
@@ -2033,7 +2128,8 @@
       document.body.classList.toggle("chat-open", show);
       $("#toggleChat")?.classList.toggle("active", show);
       if (show) {
-        if (!cfg.key) settingsEl.hidden = false;
+        if (school()?factModel.disabled:!cfg.key) settingsEl.hidden = false;
+        showProvider();
         refreshCtx();
       }
     };
@@ -2042,7 +2138,7 @@
       targetNo = no;targetSid=sid;
       toggleChatPane(true);
       refreshCtx();
-      input.focus();
+      if (settingsEl.hidden) input.focus();
     };
 
     $("#toggleChat")?.addEventListener("click", () => toggleChatPane());
@@ -2059,7 +2155,7 @@
       saveCfg();
     });
     keyInput?.addEventListener("change", refreshModels);
-    if (cfg.key) refreshModels();
+    if (cfg.key&&!school()) refreshModels();
     modelSel?.addEventListener("change", () => {
       cfg.model = modelSel.value;
       saveCfg();
@@ -2130,7 +2226,11 @@
     const sendMessage = async (promptText) => {
       const q = (promptText ?? input.value).trim();
       if (!q || busy) return;
-      if (!cfg.key) {
+      const useSchool=school();
+      if (useSchool && (factModel.disabled||!factKey.value.trim())) {
+        settingsEl.hidden=false;factStatus.textContent='팩트챗 키를 입력한 뒤 모델 불러오기를 누르세요.';factKey.focus();return;
+      }
+      if (!useSchool && !cfg.key) {
         settingsEl.hidden = false;
         addMsg("bot", "먼저 ⚙️ 설정에 Gemini API Key를 입력해 주세요.", true);
         keyInput.focus();
@@ -2142,11 +2242,25 @@
       addMsg("user", q);
       const pendingEl = addMsg("bot", "생각 중…", false, false, activeNo);
       busy = true;
+      provider.disabled=true;
+      if(useSchool){settingsEl.hidden=true;$('#factSettings').inert=true;}
       sendBtn.disabled = true;
       const ac = new AbortController();
       const timer = setTimeout(() => ac.abort(new Error("응답 시간 초과 (45초)")), 45000);
 
       const callModel = async (modelId, contents) => {
+        if(useSchool){
+          const messages=[{role:'system',content:'의학 기출문제 학습을 돕는 한국어 튜터입니다. 근거와 감별 포인트를 명확히 설명하고 불확실한 내용은 단정하지 마세요. 수식은 $...$ 또는 $$...$$로 구분하세요.'},
+            ...contents.map(c=>({role:c.role==='model'?'assistant':'user',content:c.parts.map(p=>p.text).join('\n')}))];
+          const res=await fetch(gateway+'chat/completions',{method:'POST',signal:ac.signal,redirect:'error',referrerPolicy:'no-referrer',cache:'no-store',
+            headers:{Authorization:'Bearer '+factKey.value.trim(),'Content-Type':'application/json'},
+            body:JSON.stringify({model:modelId,messages,stream:false})});
+          if(!res.ok)throw {status:res.status};
+          const data=await res.json(),content=data.choices?.[0]?.message?.content;
+          if(typeof content==='string'&&content.trim())return content;
+          if(Array.isArray(content))return content.map(p=>p.text||'').join('\n');
+          throw {status:400};
+        }
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(cfg.key)}`;
         const res = await fetch(url, {
           method: "POST",
@@ -2154,7 +2268,7 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             systemInstruction: {
-              parts: [{ text: "당신은 대한민국 의과대학 내신 및 의사국가시험(KMLE) 전문 의학 교육 튜터입니다. 한국어로 명확하고 구조적으로 설명하고, 요청 시 핵심 감별 포인트와 두문자 암기법을 제시하세요. LaTeX 수식($...$, \\rightarrow 등) 대신 일반 유니코드 기호(→, ↑, ↓, ≥, ≤)를 사용하세요." }],
+              parts: [{ text: "당신은 대한민국 의과대학 내신 및 의사국가시험(KMLE) 전문 의학 교육 튜터입니다. 한국어로 명확하고 구조적으로 설명하고, 요청 시 핵심 감별 포인트와 두문자 암기법을 제시하세요. 수식은 인라인 $...$ 또는 별도 줄 $$...$$로 구분하고, 화학식에는 LaTeX의 \\ce{...}를 사용하세요." }],
             },
             contents,
           }),
@@ -2209,17 +2323,18 @@
           { role: "user", parts: [{ text: `${ctx}\n\n[질문]\n${q}` }] },
         ];
         const optionModels = [...(modelSel?.options || [])].map((o) => o.value);
-        const candidates = [cfg.model];
-        for (const m of ["gemini-3.8-flash", "gemini-3.5-flash-lite", ...optionModels]) {
+        const chosen=useSchool?factModel.value:cfg.model;
+        const candidates = [chosen];
+        if(!useSchool) for (const m of ["gemini-3.8-flash", "gemini-3.5-flash-lite", ...optionModels]) {
           if (m && !candidates.includes(m)) candidates.push(m);
         }
 
         let reply = "";
-        let usedModel = cfg.model;
+        let usedModel = chosen;
         let lastErr = null;
         for (const m of candidates.slice(0, 3)) {
           try {
-            if (m !== cfg.model) pendingEl.textContent = `${cfg.model} 혼잡 → ${m}로 전환 중…`;
+            if (m !== chosen) pendingEl.textContent = chosen+' 혼잡 → '+m+'로 전환 중…';
             reply = await callModel(m, contents);
             usedModel = m;
             lastErr = null;
@@ -2233,17 +2348,18 @@
         if (lastErr) throw lastErr;
 
         reply = reply.trim() || "(응답 없음)";
-        const prefix = usedModel !== cfg.model ? `> *${usedModel}로 자동 전환됨*\n\n` : "";
+        const prefix = usedModel !== chosen ? `> *${usedModel}로 자동 전환됨*\n\n` : "";
         pendingEl.innerHTML = renderChatMd(prefix + reply);
         attachCanvasBtn(pendingEl, reply, activeNo, activeSid);
         history.push({ role: "user", parts: [{ text: q }] });
         history.push({ role: "model", parts: [{ text: reply }] });
       } catch (err) {
         pendingEl.remove();
-        addMsg("bot", `오류: ${err?.message || err}`, true);
+        addMsg("bot", useSchool?factError(err.status):`오류: ${err?.message || err}`, true);
       } finally {
         clearTimeout(timer);
         busy = false;
+        provider.disabled=false;$('#factSettings').inert=false;
         sendBtn.disabled = false;
       }
     };
@@ -2363,6 +2479,15 @@
     explain:togglePeek,
     preview:renderChoiceMedia,
     zoom:media=>openLightbox(media.src,media.rect?media:null),
+  });
+  window.addEventListener('sch:ink',event=>{
+    if(event.detail.id)return;
+    if(filter==='ink'||filter==='saved'){render();return;}
+    renderCollections();
+    for(const btn of document.querySelectorAll('.open-ink')){
+      const q=btn.closest('.card').dataset;
+      btn.textContent=hasInk(q)?'손필기 있음':'손필기';window.SCHUI.decorate(btn);
+    }
   });
   init();
 })();

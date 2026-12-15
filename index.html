@@ -14,13 +14,16 @@
   <link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
   <title>SCH library</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="vendor/katex.min.css">
+  <link rel="stylesheet" href="discussion.css">
+  <link rel="stylesheet" href="handwriting.css">
 </head>
 <body>
   <a href="#list" class="skip-link">문제로 건너뛰기</a>
   <header class="topbar collapsed" id="topbar">
     <div class="topbar-row compact-row">
       <h1 class="brand" translate="no"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 6v20M13 6v20M21 7l5 18"/></svg>SCH <span>library</span></h1>
-      <nav class="primary-nav" aria-label="주요 화면"><a href="index.html" aria-current="page">문제<span class="desktop-label"> 풀이</span></a><a href="theory.html">이론<span class="desktop-label"> 정리</span></a></nav>
+      <nav class="primary-nav" aria-label="주요 화면"><a href="index.html" aria-current="page">문제<span class="desktop-label"> 풀이</span></a><a href="theory.html">이론<span class="desktop-label"> 정리</span></a><button type="button" id="communityOpen" aria-haspopup="dialog">커뮤니티</button></nav>
       <button type="button" id="updateBadge" class="update-badge" hidden title="최신 버전이 아닙니다. 눌러서 업데이트하세요.">새 버전 있음</button>
       <button id="toggleBar" type="button" class="ghost toggle-bar-btn" data-icon="menu" aria-label="학습 메뉴 펼치기" aria-expanded="false" aria-controls="studyControls"><span class="desktop-label">학습 메뉴</span></button>
       <button id="toggleSettings" type="button" class="ghost toggle-bar-btn" data-icon="settings" aria-label="설정 펼치기" aria-expanded="false" aria-controls="appSettings"><span class="desktop-label">설정</span></button>
@@ -48,8 +51,8 @@
       </section>
       <section id="collections" class="control-section collection-nav" aria-label="전체 과목 모아보기">
         <h2>전체 과목 모아보기</h2>
-        <div class="collection-buttons"><button type="button" data-collection="wrong" data-icon="review" aria-pressed="false">전체 오답 <span class="collection-count">0</span></button><button type="button" data-collection="twice" data-icon="repeat" aria-pressed="false">2회 이상 오답 <span class="collection-count">0</span></button><button type="button" data-collection="saved" data-icon="bookmark" aria-pressed="false">별도 보관 <span class="collection-count">0</span></button></div>
-        <p class="section-help">메모·저장한 AI 해설이 있는 문제도 자동으로 보관됩니다.</p>
+        <div class="collection-buttons"><button type="button" data-collection="wrong" data-icon="review" aria-pressed="false">전체 오답 <span class="collection-count">0</span></button><button type="button" data-collection="twice" data-icon="repeat" aria-pressed="false">2회 이상 오답 <span class="collection-count">0</span></button><button type="button" data-collection="saved" data-icon="bookmark" aria-pressed="false">별도 보관 <span class="collection-count">0</span></button><button type="button" data-collection="ink" data-icon="pen" aria-pressed="false">손필기 <span class="collection-count">0</span></button></div>
+        <p class="section-help">손필기·메모·저장한 AI 해설이 있는 문제도 자동으로 보관됩니다.</p>
       </section>
       <div class="controls-footer"><button id="closeControls" type="button" data-icon="check">접고 문제 풀기</button></div>
     </div>
@@ -66,7 +69,7 @@
             <label class="toggle"><input type="checkbox" id="floatingEnabled" name="floatingAnswers" checked aria-describedby="floatingHelp"> 문제·해설에서 플로팅 선택지</label>
             <p id="floatingHelp" class="section-help">긴 문제에서는 답을 고르고 제출합니다. 해설을 읽다가 선지가 화면 밖으로 사라지면 정답·내 선택과 함께 다시 표시합니다.</p>
             <div class="tool-group" id="hlTools" role="group" aria-label="형광펜 도구"><button type="button" id="hlPen" data-tool="pen" data-icon="pen" title="텍스트를 드래그해 형광펜 칠하기">형광펜</button><button type="button" id="hlColor" class="hl-color" data-color="yellow" title="형광펜 색상 변경" aria-label="형광펜 색상"></button><button type="button" id="hlEraser" data-tool="eraser" data-icon="eraser">지우개</button></div>
-            <div class="tool-actions"><button type="button" id="openCanvas" class="canvas-open-btn" data-icon="note">암기 캔버스</button><button type="button" id="toggleChat" class="chat-toggle-btn" data-icon="chat">AI 튜터</button><button id="reset" type="button" class="danger">과목 기록 초기화</button></div>
+            <div class="tool-actions"><button type="button" id="openCanvas" class="canvas-open-btn" data-icon="note">암기 캔버스</button><button type="button" id="editKeys" aria-haspopup="dialog">단축키 설정</button><button type="button" id="toggleChat" class="chat-toggle-btn" data-icon="chat">AI 튜터</button><button id="reset" type="button" class="danger">과목 기록 초기화</button></div>
           </section>
           <section class="control-section app-tools" aria-label="설치와 다운로드"><h2>앱 관리</h2><div class="tool-actions"><a class="theory-nav" href="theory.html" data-icon="book">국시 이론 정리</a><button type="button" id="installApp" data-icon="install">앱 설치</button><button type="button" id="openOffline" data-icon="download">과목 다운로드</button><button type="button" id="applyUpdate" data-icon="refresh">업데이트 확인</button></div><span id="updateStatus" role="status" aria-live="polite"></span><span id="connectionStatus" role="status"></span></section>
         </div>
@@ -90,9 +93,12 @@
       <dl class="account-numbers">
         <div><dt>푼 문제</dt><dd id="accountSolved">0</dd></div>
         <div><dt>오답노트</dt><dd id="accountWrong">0</dd></div>
-        <div><dt>크레딧</dt><dd id="accountCredit">—</dd></div>
+        <div><dt>잔여 크레딧</dt><dd id="accountCredit">—</dd></div>
       </dl>
     </section>
+    <details id="progressDetails"><summary>과목별 진도율</summary><ul id="subjectMeters"></ul></details>
+    <div id="communityProfile"></div>
+    <div id="creditShop" hidden><span id="creditHistory"></span><button type="button" id="openShop">밈콘 상점</button></div>
     <section class="account-inbox" aria-labelledby="inboxTitle">
       <h3 id="inboxTitle">내 제보와 답변</h3>
       <p class="credit-help">한 문제를 처음 제보하면 1크레딧이 쌓입니다. 같은 문제를 다시 제보하면 기존 내용이 갱신됩니다.</p>
@@ -146,7 +152,13 @@
 
   <main id="list" tabindex="-1" aria-label="문제 풀이"></main>
   <p id="empty" class="empty" hidden>조건에 맞는 문제가 없습니다. 학습 메뉴에서 연도·학년이나 문제 필터를 바꿔보세요.</p>
-  <p class="hint" id="hint" hidden>← → 이전/다음 · 숫자키 1~9 선지 선택 · 0 = ⑩ · Space 해설 열기/닫기</p>
+  <div class="hint" id="hint" hidden aria-label="학습 단축키"></div>
+  <dialog id="keyDialog" class="content-dialog" aria-labelledby="keyTitle">
+    <div class="content-dialog-head"><h2 id="keyTitle">학습 단축키</h2><button id="keyCancel" type="button">취소</button></div>
+    <p class="section-help" role="status" id="keyNote"></p>
+    <div id="keyFields"></div>
+    <div class="content-buttons"><button type="button" id="keyDefaults">기본값 복원</button><button type="button" class="talk-primary" id="keySave">변경 저장</button></div>
+  </dialog>
 
   <div id="canvasModal" class="canvas-modal" hidden role="dialog" aria-modal="true" aria-labelledby="canvasTitle">
     <div class="canvas-panel">
@@ -168,10 +180,10 @@
     </div>
   </div>
 
-  <aside id="chatPane" class="chat-pane" hidden aria-label="제미나이 AI 튜터">
+  <aside id="chatPane" class="chat-pane" hidden aria-label="AI 튜터">
     <div id="chatResizer" class="chat-resizer" title="드래그하여 창 너비 조절"></div>
     <div class="chat-head">
-      <strong>Gemini 튜터</strong>
+      <select id="tutorProvider" aria-label="AI 튜터 고르기"><option value="gemini">Gemini 튜터</option><option value="sch">무료 순천향 AI 튜터</option></select>
       <div class="chat-head-btns">
         <button type="button" id="chatSettingsBtn" class="ghost" title="API 키 및 모델 설정" aria-label="AI 설정" data-icon="settings"></button>
         <button type="button" id="chatClearBtn" class="ghost" title="대화 내역 지우기" aria-label="대화 내역 지우기" data-icon="trash"></button>
@@ -179,6 +191,25 @@
       </div>
     </div>
     <div id="chatSettings" class="chat-settings" hidden>
+      <div id="factSettings" hidden>
+        <details id="factGuide" open>
+          <summary>순천향 팩트챗 연결 방법</summary>
+          <ol>
+            <li><a href="https://sch.factchat.bot/auth?returnUrl=%2Fdashboard%2Fdevelopers" target="_blank" rel="noopener noreferrer">순천향 팩트챗 개발자 페이지 열기 ↗</a>를 누르고 학교 계정으로 로그인하세요.</li>
+            <li>로그인 후 개발자 화면이 열리지 않으면 위 링크를 다시 누르세요. API 키 관리에서 새 키를 만드세요. 이름이 필요하면 SCH library를 입력하세요.</li>
+            <li>발급된 키 전체를 복사해 아래 칸에 붙여넣으세요. 학교 비밀번호를 입력하거나 키를 다른 사람에게 공유하지 마세요.</li>
+            <li><b>모델 불러오기</b>를 누르고 원하는 모델을 선택한 뒤 질문하세요. 톱니바퀴에서 모델을 다시 바꿀 수 있습니다.</li>
+          </ol>
+          <p>학교 제공 범위에서 무료로 이용합니다. 발급 권한과 사용 한도는 학교 계정에서 확인하세요. 현재 문제 포함 시 문제·정답·해설·메모가 질문과 함께 팩트챗에 전송됩니다. 개인정보나 환자 정보는 입력하지 마세요.</p>
+        </details>
+        <input id="factKey" type="password" aria-label="순천향 팩트챗 API 키" autocomplete="off" spellcheck="false" placeholder="팩트챗 API 키 붙여넣기">
+        <label><input type="checkbox" id="factRemember"> 이 기기에서 키 기억하기</label>
+        <div class="chat-settings-row"><button id="factLoad">모델 불러오기</button><button id="factForget">키 삭제</button></div>
+        <p role="status" id="factStatus"></p>
+        <label for="factModel">대화 모델</label>
+        <select id="factModel" disabled><option value="">연결 후 선택하세요</option></select>
+      </div>
+      <div id="geminiSettings">
       <input type="password" id="geminiKey" name="geminiKey" autocomplete="off" spellcheck="false" aria-label="Gemini API 키 (이 기기에만 저장)" placeholder="Gemini API 키…">
       <div class="chat-settings-row">
         <select id="geminiModel" aria-label="Gemini 모델">
@@ -189,6 +220,7 @@
           <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
         </select>
         <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">API 키 발급 ↗</a>
+      </div>
       </div>
     </div>
     <div class="chat-context">
@@ -239,12 +271,19 @@
   <script src="study-core.js"></script>
   <script src="vendor/firebase.js"></script>
   <script src="cloud-config.js"></script>
+  <script src="vendor/katex.min.js"></script>
+  <script src="vendor/mhchem.min.js"></script>
+  <script src="study-tools.js"></script>
   <script src="preferences.js"></script>
   <script src="sync-core.js"></script>
   <script src="cloud-sync.js"></script>
   <script src="content-core.js"></script>
   <script src="content-client.js"></script>
   <script src="report-ui.js"></script>
+  <script src="talk-media.js"></script>
+  <script src="discussion.js"></script>
+  <script src="ink-store.js"></script>
+  <script src="handwriting.js"></script>
   <script src="theory-index.js"></script>
   <script src="kmle-links.js"></script>
   <script src="floating-answers.js"></script>

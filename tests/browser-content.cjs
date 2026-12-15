@@ -32,7 +32,14 @@ const errors=[],pages=[];let browser,env;
  }
  const learner=await page(true),guest=await page(true),admin=await page();
  async function open(p,no='pdf-0340'){await p.goto(base+'?'+new URLSearchParams({subject:'an',question:no}));await p.locator('#q'+no+' .stem-zone').waitFor();await p.waitForFunction(()=>window.SCHContent?.db);}
- async function login(p,user){await p.evaluate(({email,password})=>firebase.auth().signInWithEmailAndPassword(email,password),user);await p.waitForFunction(()=>window.SCHContent.state.user?.emailVerified);}
+ async function login(p,user){
+  await p.evaluate(({email,uid})=>{
+   if(!firebase.auth().emulatorConfig)throw Error('Tests require the local auth emulator');
+   const token=JSON.stringify({sub:uid,email,email_verified:true});
+   return firebase.auth().signInWithCredential(firebase.auth.GoogleAuthProvider.credential(token));
+  },user);
+  await p.waitForFunction(uid=>window.SCHContent.state.user?.uid===uid&&window.SCHContent.state.user?.emailVerified,user.uid);
+ }
  // Source-checked corrections and opt-in AI content.
  for(const [no,answer] of [['pdf-0333',5],['pdf-0340',5],['pdf-0342',2]]){
   await open(guest,no);assert.equal(await guest.locator('.explain').count(),0);
