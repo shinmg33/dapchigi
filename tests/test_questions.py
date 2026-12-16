@@ -16,12 +16,14 @@ class QuestionReview(unittest.TestCase):
         cls.revisions = json.loads((ROOT / 'content/question-revisions.json').read_text(encoding='utf8'))
 
     def test_all_ids_and_reviewed_keys(self):
-        self.assertEqual(len(self.items), 9262)
+        self.assertEqual(len(self.items), 9335)
         for s in self.data['subjects']:
             directory = ROOT / 'content' / s['id']
             originals = [q for path in directory.glob('b*.questions.json') for q in json.loads(path.read_text(encoding='utf8'))]
             imported = directory / 'imported.questions.json'
             if imported.exists(): originals += json.loads(imported.read_text(encoding='utf8'))
+            for file in ['neuro-supplement','exam-repairs']:
+                originals += json.loads((ROOT/'content'/f'{file}.json').read_text(encoding='utf8'))['new'].get(s['id'],[])
             children={c['no'] for r in json.loads((ROOT/'content/grouped-review.json').read_text(encoding='utf8')).get(s['id'],{}).values() for c in r.get('children',[])}
             children.update(r['no'] for r in json.loads((ROOT/'content/split-questions.json').read_text(encoding='utf8')) if r['sid']==s['id'])
             self.assertEqual({str(q['no']) for q in originals} | children, {q['no'] for q in s['items']}, s['id'])

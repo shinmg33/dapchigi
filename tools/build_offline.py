@@ -19,11 +19,16 @@ def main():
     for name in ['index.html', 'style.css', 'data.js', 'filters.js', 'study-core.js', 'app.js', 'pwa.js', 'sw.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'vendor/firebase.js', 'cloud-config.js', 'sync-core.js', 'cloud-sync.js', 'theory.html', 'theory.css', 'theory.js', 'theory-index.js', 'kmle-links.js', 'ui.js', 'preferences.js', 'image-sizes.js', 'assets/fonts/PretendardVariable.woff2', 'assets/fonts/OFL.txt', 'icons/library.svg']:
         digest.update((ROOT / name).read_bytes())
     for subject in data['subjects']:
+        # A shared question keeps its original cloud key in either course.
+        shared = [q for s in data['subjects'] for q in s['items'] if q.get('alsoIn') == subject['id']]
+        subject = {**subject, 'items': subject['items'] + shared}
         paths = sorted({path for item in subject['items'] for field in ['images', 'images_a', 'sourceImages', 'sourceAnswerImages'] for path in item.get(field, [])})
         paths = sorted(set(paths) | {page['src'] for item in subject['items'] for field in ['sourcePages', 'sourceAnswerPages'] for page in item.get(field, [])})
         paths = sorted(set(paths) | {media['src'] for item in subject['items'] for media in item.get('choiceMedia', {}).values()})
         paths = sorted(set(paths) | {path for item in subject['items'] for path in item.get('sharedCase',{}).get('images',[])})
         paths = sorted(set(paths) | {path for item in subject['items'] for path in data.get('sourceDocuments', {}).get(item.get('sourceDocument'), {}).get('pages', [])})
+        paths = sorted(set(paths) | {path for item in subject['items'] for paper in item.get('otherPapers', [])
+                                    for path in data['sourceDocuments'][paper['sourceDocument']]['pages']})
         total = 0
         for path in paths:
             file = (ROOT / path).resolve()

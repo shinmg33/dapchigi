@@ -3,35 +3,35 @@
   "subjects": {
     "pedi": {
       "questions": 1393,
-      "reviewedAiExplanations": 5,
+      "reviewedAiExplanations": 23,
       "clinicalSourceRepairs": 34,
       "sourceRepairs": 21,
       "questionRevisions": 3
     },
     "em": {
       "questions": 607,
-      "reviewedAiExplanations": 6,
+      "reviewedAiExplanations": 23,
       "clinicalSourceRepairs": 26,
       "sourceRepairs": 3,
       "questionRevisions": 2
     },
     "og": {
-      "questions": 754,
-      "reviewedAiExplanations": 0,
+      "questions": 756,
+      "reviewedAiExplanations": 25,
       "clinicalSourceRepairs": 2,
       "sourceRepairs": 3,
       "questionRevisions": 35
     },
     "ob": {
-      "questions": 490,
-      "reviewedAiExplanations": 0,
+      "questions": 494,
+      "reviewedAiExplanations": 8,
       "clinicalSourceRepairs": 0,
       "sourceRepairs": 3,
       "questionRevisions": 16
     },
     "su": {
-      "questions": 959,
-      "reviewedAiExplanations": 0,
+      "questions": 972,
+      "reviewedAiExplanations": 19,
       "clinicalSourceRepairs": 2,
       "sourceRepairs": 9,
       "questionRevisions": 33
@@ -45,21 +45,21 @@
     },
     "pm": {
       "questions": 992,
-      "reviewedAiExplanations": 1,
+      "reviewedAiExplanations": 2,
       "clinicalSourceRepairs": 0,
       "sourceRepairs": 87,
       "questionRevisions": 43
     },
     "path": {
-      "questions": 66,
+      "questions": 69,
       "reviewedAiExplanations": 0,
       "clinicalSourceRepairs": 0,
       "sourceRepairs": 1,
       "questionRevisions": 15
     },
     "ent": {
-      "questions": 326,
-      "reviewedAiExplanations": 0,
+      "questions": 327,
+      "reviewedAiExplanations": 33,
       "clinicalSourceRepairs": 0,
       "sourceRepairs": 1,
       "questionRevisions": 6
@@ -79,8 +79,8 @@
       "questionRevisions": 8
     },
     "ns": {
-      "questions": 492,
-      "reviewedAiExplanations": 3,
+      "questions": 524,
+      "reviewedAiExplanations": 11,
       "clinicalSourceRepairs": 6,
       "sourceRepairs": 6,
       "questionRevisions": 18
@@ -93,15 +93,15 @@
       "questionRevisions": 2
     },
     "cs": {
-      "questions": 110,
-      "reviewedAiExplanations": 0,
+      "questions": 111,
+      "reviewedAiExplanations": 1,
       "clinicalSourceRepairs": 0,
       "sourceRepairs": 0,
       "questionRevisions": 4
     },
     "an": {
-      "questions": 346,
-      "reviewedAiExplanations": 0,
+      "questions": 347,
+      "reviewedAiExplanations": 7,
       "clinicalSourceRepairs": 0,
       "sourceRepairs": 0,
       "questionRevisions": 3,
@@ -109,8 +109,8 @@
       "multipleAnswerSlices": 75
     },
     "eye": {
-      "questions": 451,
-      "reviewedAiExplanations": 6,
+      "questions": 458,
+      "reviewedAiExplanations": 22,
       "clinicalSourceRepairs": 0,
       "sourceRepairs": 0,
       "questionRevisions": 15,
@@ -119,7 +119,7 @@
     },
     "lm2": {
       "questions": 121,
-      "reviewedAiExplanations": 0,
+      "reviewedAiExplanations": 4,
       "clinicalSourceRepairs": 0,
       "sourceRepairs": 0,
       "questionRevisions": 14,
@@ -127,17 +127,17 @@
       "multipleAnswerSlices": 56
     },
     "lm3": {
-      "questions": 82,
+      "questions": 92,
       "reviewedAiExplanations": 0,
       "clinicalSourceRepairs": 0,
-      "sourceRepairs": 0,
+      "sourceRepairs": 1,
       "questionRevisions": 4,
       "pdfSlicesReplayed": 82,
       "multipleAnswerSlices": 36
     },
     "lm4": {
       "questions": 129,
-      "reviewedAiExplanations": 0,
+      "reviewedAiExplanations": 1,
       "clinicalSourceRepairs": 0,
       "sourceRepairs": 0,
       "questionRevisions": 13,
@@ -145,8 +145,8 @@
       "multipleAnswerSlices": 38
     },
     "os": {
-      "questions": 357,
-      "reviewedAiExplanations": 0,
+      "questions": 359,
+      "reviewedAiExplanations": 2,
       "clinicalSourceRepairs": 0,
       "sourceRepairs": 0,
       "questionRevisions": 21,
@@ -157,7 +157,7 @@
       "questions": 26,
       "reviewedAiExplanations": 0,
       "clinicalSourceRepairs": 0,
-      "sourceRepairs": 0,
+      "sourceRepairs": 5,
       "questionRevisions": 0,
       "pdfSlicesReplayed": 26,
       "multipleAnswerSlices": 12
@@ -170,6 +170,13 @@
       "questionRevisions": 0,
       "pdfSlicesReplayed": 17,
       "multipleAnswerSlices": 2
+    },
+    "neuro": {
+      "questions": 30,
+      "reviewedAiExplanations": 0,
+      "clinicalSourceRepairs": 0,
+      "sourceRepairs": 0,
+      "questionRevisions": 0
     }
   },
   "documents": {
@@ -221,6 +228,21 @@
     "ns.pdf": {
       "pages": 234,
       "sha256": "d9e13a986168fd110771fabb662976a0050d355a3e669aab8c8bf542fb3f10cc",
+      "pdfVerified": true
+    },
+    "ns25g2.pdf": {
+      "pages": 39,
+      "sha256": "caa3504772d0410c10777002fb12ca2e6ed7881174ddfae05a4854fd14b56ebc",
+      "pdfVerified": true
+    },
+    "ns26g2.pdf": {
+      "pages": 51,
+      "sha256": "6515b062472e21b4477503229fc8f4cfac5920bd6a8fbf955e598cdc913cbc90",
+      "pdfVerified": true
+    },
+    "ns26g4.pdf": {
+      "pages": 7,
+      "sha256": "44763906ecd8febdca65b8a057b650db0583d1d633ed9e79f313cc7ade287e4e",
       "pdfVerified": true
     },
     "ob.pdf": {

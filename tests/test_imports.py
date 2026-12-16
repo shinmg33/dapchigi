@@ -31,7 +31,7 @@ class ImportTests(unittest.TestCase):
 
     def test_generated_data_and_assets(self):
         data = json.loads((ROOT / "data.js").read_text(encoding="utf-8").removeprefix("window.DAPCHIGI = ").rstrip(";\n"))
-        self.assertEqual(len(data["subjects"]), 22)
+        self.assertEqual(len(data["subjects"]), 23)
         imports = []
         for subject in data["subjects"]:
             seen = set()
@@ -70,10 +70,14 @@ class ImportTests(unittest.TestCase):
         offline = json.loads((ROOT / 'offline-data.js').read_text(encoding='utf-8').removeprefix('globalThis.DAPCHIGI_OFFLINE = ').rstrip(';\n'))
         for subject in data['subjects']:
             self.assertFalse(subject['hasPdf'])
+            shared = [q for s in data['subjects'] for q in s['items'] if q.get('alsoIn') == subject['id']]
+            subject = {**subject, 'items': subject['items'] + shared}
             expected = {path for item in subject['items'] for field in ['images', 'images_a', 'sourceImages', 'sourceAnswerImages'] for path in item.get(field, [])}
             expected |= {page['src'] for item in subject['items'] for field in ['sourcePages', 'sourceAnswerPages'] for page in item.get(field, [])}
             expected |= {path for item in subject['items'] for path in data.get('sourceDocuments', {}).get(item.get('sourceDocument'), {}).get('pages', [])}
             expected |= {path for item in subject['items'] for path in item.get('sharedCase',{}).get('images',[])}
+            expected |= {path for item in subject['items'] for paper in item.get('otherPapers',[]) for path in data['sourceDocuments'][paper['sourceDocument']]['pages']}
+            expected |= {image['src'] for item in subject['items'] for image in item.get('choiceMedia',{}).values()}
             self.assertEqual(set(offline['subjects'][subject['id']]['files']), expected)
         for path, digest in offline['assets'].items():
             self.assertFalse(path.lower().endswith('.pdf'))

@@ -125,6 +125,9 @@ h1 { font-size: 20px; margin: 0; }
   color: var(--text);
 }
 .subject-tab.active .tab-count { color: var(--muted); }
+.exam-history { font-size: .82rem; color: var(--accent); }
+.exam-history summary { cursor: pointer; padding: .35rem .25rem; }
+.exam-history ul { color: var(--muted); margin: .25rem 0; padding-inline-start: 1.3rem; line-height: 1.65; }
 .active-subj-pill { background: linear-gradient(to right, var(--progress-fill) var(--solved-percent, 0%), var(--bg) var(--solved-percent, 0%)); }
 .collection-nav { padding: 10px 0; border-top: 1px solid var(--line); }
 .collection-heading, .collection-nav small { flex-basis: 100%; font-size: 13px; color: var(--muted); }

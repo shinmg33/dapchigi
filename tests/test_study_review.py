@@ -22,7 +22,7 @@ class ReadingTests(unittest.TestCase):
             changed=dict(q,answer=[99],bodyHtml='leak',aiExplanation='leak',learnerExplanation='leak',originalAnswerText='leak')
             self.assertEqual(learner_view(q),learner_view(changed),key)
         values=audit(self.data)
-        self.assertEqual(len(values),9262)
+        self.assertEqual(len(values),9335)
         for key,record in values.items():
             self.assertFalse({'broken-text','empty-prompt','possible-solution','missing-asset','empty-choice','single-choice','check-columns'} & set(record['problem']),key)
             self.assertNotIn('invalid-key',record['explanation'],key)

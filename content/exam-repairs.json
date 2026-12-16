@@ -1,0 +1,3390 @@
+{
+  "updates": {
+    "derm": {
+      "53": {
+        "source": "2025 4학년 피부과학 / 번호 미상",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "121": {
+        "source": "2025 4학년 피부과학 / 번호 미상",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "122": {
+        "source": "2025 4학년 피부과학 / 번호 미상",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "155": {
+        "source": "2025 4학년 피부과학 / 번호 미상",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "175": {
+        "source": "2025 4학년 피부과학 / 번호 미상",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "182": {
+        "source": "2025 4학년 피부과학 / 번호 미상",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "215": {
+        "source": "2025 4학년 피부과학 / 번호 미상",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "256": {
+        "source": "2025 4학년 피부과학 / 번호 미상",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "271": {
+        "source": "2025 4학년 피부과학 / 번호 미상",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "284": {
+        "source": "2025 4학년 피부과학 / 번호 미상",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "318": {
+        "source": "2025 4학년 피부과학 / 번호 미상",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true
+      }
+    },
+    "ns": {
+      "116": {
+        "source": "2011 4학년 신경외과학 / 번호 미상",
+        "year": 2011,
+        "mode": "B",
+        "unnumbered": true
+      },
+      "164": {
+        "source": "2021 3학년 신경외과학 / 번호 미상",
+        "year": 2021,
+        "mode": "B",
+        "unnumbered": true
+      },
+      "273": {
+        "source": "2021 3학년 신경외과학 / 번호 미상",
+        "year": 2021,
+        "mode": "B",
+        "unnumbered": true
+      },
+      "305": {
+        "source": "2021 3학년 신경외과학 / 번호 미상",
+        "year": 2021,
+        "mode": "B",
+        "unnumbered": true
+      },
+      "328": {
+        "source": "2021 3학년 신경외과학 / 번호 미상",
+        "year": 2021,
+        "mode": "B",
+        "unnumbered": true
+      },
+      "333": {
+        "source": "2021 3학년 신경외과학 / 번호 미상",
+        "year": 2021,
+        "mode": "B",
+        "unnumbered": true
+      },
+      "350": {
+        "source": "2021 3학년 신경외과학 / 번호 미상",
+        "year": 2021,
+        "mode": "B",
+        "unnumbered": true
+      },
+      "378": {
+        "source": "2021 3학년 신경외과학 / 번호 미상",
+        "year": 2021,
+        "mode": "B",
+        "unnumbered": true
+      },
+      "433": {
+        "year": 2026,
+        "source": "2026 4학년 신경외과학 / 66번"
+      },
+      "99": {
+        "source": "2020 3학년 신경외과학 / 25번",
+        "year": 2020,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "262": {
+        "source": "2020 3학년 신경외과학 / 32번",
+        "year": 2020,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "330": {
+        "source": "2020 3학년 신경외과학 / 22번",
+        "year": 2020,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "352": {
+        "source": "2020 3학년 신경외과학 / 31번",
+        "year": 2020,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "384": {
+        "source": "2020 3학년 신경외과학 / 20번",
+        "year": 2020,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "410": {
+        "source": "2020 3학년 신경외과학 / 27번",
+        "year": 2020,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "421": {
+        "source": "2020 3학년 신경외과학 / 35번",
+        "year": 2020,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "451": {
+        "source": "2020 3학년 신경외과학 / 38번",
+        "year": 2020,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "166": {
+        "learnerExplanation": "원문은 양측성이라는 점을 명시합니다. 따라서 주로 일측성이라고 설명한 ③이 옳지 않습니다."
+      },
+      "92": {
+        "learnerExplanation": "이 문항은 조영술을 위해 천자하는 혈관을 묻습니다. 원문에서 선택한 접근 혈관은 ⑤ 대퇴동맥(femoral artery)입니다. 다음 문항은 조영된 혈관 자체를 구분하는 문제입니다."
+      },
+      "206": {
+        "learnerExplanation": "원문은 병변의 위치를 기준으로 ③ 궁륭부 수막종으로 분류합니다. 이어지는 두 문항은 같은 질환의 치료에 관한 문제입니다."
+      },
+      "188-2": {
+        "learnerExplanation": "앞 문항에서 확인한 뇌하수체 종양의 시야 이상을 묻습니다. 원문에서 제시한 특징은 양쪽 눈에서 귀 쪽 시야가 소실되는 양이측 반맹입니다."
+      },
+      "167-2": {
+        "learnerExplanation": "원문에 근거 설명이 없어 해당 문항의 정답만 표시합니다. ④ 모야모야병(Moyamoya disease)\n아래의 AI 생성답변을 펼치면 이 문항의 풀이를 확인할 수 있습니다.",
+        "explanationOrigin": "원문 정답"
+      },
+      "40": {
+        "year": 2017
+      }
+    },
+    "og": {
+      "144": {
+        "source": "2026 4학년 산부인과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "160": {
+        "source": "2026 4학년 산부인과학 / 번호 미상 · 2022 4학년 산부인과학 / 29번",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true,
+        "examTags": [
+          {
+            "year": 2022,
+            "grade": "4"
+          }
+        ]
+      },
+      "531": {
+        "source": "2026 4학년 산부인과학 / 번호 미상 · 2020 4학년 산부인과학 / 21번",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true,
+        "examTags": [
+          {
+            "year": 2020,
+            "grade": "4"
+          }
+        ]
+      },
+      "548": {
+        "source": "2026 4학년 산부인과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "603": {
+        "source": "2022 4학년 산부인과학 / 번호 미상",
+        "year": 2022,
+        "mode": "B",
+        "unnumbered": true
+      },
+      "688": {
+        "source": "2026 4학년 산부인과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "119": {
+        "year": null,
+        "source": "4학년 산부인과학 / 33번 (원문 연도 30 · 확인 필요)",
+        "mode": "B"
+      },
+      "377": {
+        "source": "2013 2학년 여성생식의학 재시 / 02번",
+        "year": 2013,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "721": {
+        "source": "2012 2학년 여성생식의학 / R1번",
+        "year": 2012,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "42": {
+        "learnerExplanation": "질초음파로 자궁과 부속기의 이상을 확인하고 소변임신반응으로 임신 여부를 평가합니다. 혈액검사에는 CBC와 응고검사가 포함됩니다.",
+        "explanationOrigin": "공통 원문 표 해설"
+      },
+      "42-2": {
+        "learnerExplanation": "가·나·다·라가 모두 해당하는 조합은 ⑤입니다. 아래 원문 표에서 비정상 자궁출혈의 평가 항목을 대조할 수 있습니다.",
+        "explanationOrigin": "공통 원문 표 해설"
+      },
+      "725-2": {
+        "learnerExplanation": "원문에 근거 설명이 없어 해당 문항의 정답만 표시합니다. ④ 가장 흔한 증상은 묵직한 느낌과 압박감이다.\n아래의 AI 생성답변을 펼치면 이 문항의 풀이를 확인할 수 있습니다.",
+        "explanationOrigin": "원문 정답"
+      }
+    },
+    "pm": {
+      "946": {
+        "source": "2025 3학년 예방의학 / 번호 미상",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "947": {
+        "source": "2025 3학년 예방의학 / 번호 미상",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "657": {
+        "source": "2025 3학년 직업환경의학 / 번호 미상",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "658": {
+        "source": "2025 3학년 직업환경의학 / 번호 미상",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "659": {
+        "source": "2025 3학년 직업환경의학 / 번호 미상",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "660": {
+        "source": "2025 3학년 직업환경의학 / 번호 미상",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "661": {
+        "source": "2025 3학년 직업환경의학 / 번호 미상",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "662": {
+        "source": "2025 3학년 직업환경의학 / 번호 미상",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "663": {
+        "source": "2025 3학년 직업환경의학 / 번호 미상",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "664": {
+        "source": "2025 3학년 직업환경의학 / 번호 미상",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "3": {
+        "source": "2014 1학년 예방의학 중간 / 주11번",
+        "year": 2014,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "4": {
+        "source": "2017 1학년 예방의학 중간 / 주1번",
+        "year": 2017,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "11": {
+        "source": "2014 1학년 예방의학 중간 / 주3번",
+        "year": 2014,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "42": {
+        "source": "2013 1학년 예방의학 중간 / 주9번",
+        "year": 2013,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "45": {
+        "source": "2015 1학년 예방의학 중간 / 주7번",
+        "year": 2015,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "58": {
+        "source": "2014 1학년 예방의학 중간 / 주8번",
+        "year": 2014,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "78": {
+        "source": "2015 1학년 예방의학 중간 / 주1번",
+        "year": 2015,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "79": {
+        "source": "2014 1학년 예방의학 중간 / 주5번",
+        "year": 2014,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "80": {
+        "source": "2017 1학년 예방의학 중간 / 주3번",
+        "year": 2017,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "82": {
+        "source": "2014 1학년 예방의학 중간 / 주9번",
+        "year": 2014,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "93": {
+        "source": "2015 1학년 예방의학 중간 / 주5번",
+        "year": 2015,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "97": {
+        "source": "2017 1학년 예방의학 / 주6번",
+        "year": 2017,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "127": {
+        "source": "2014 1학년 예방의학 기말 / 주1번",
+        "year": 2014,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "147": {
+        "source": "2015 1학년 예방의학 중간 / 주6번",
+        "year": 2015,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "175": {
+        "source": "2013 1학년 예방의학 중간 / 주3번",
+        "year": 2013,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "214": {
+        "source": "2014 1학년 예방의학 중간 / 주2번",
+        "year": 2014,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "273": {
+        "source": "2013 1학년 예방의학 중간 / 주2번",
+        "year": 2013,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "301": {
+        "source": "2013 1학년 예방의학 중간 / 주4번",
+        "year": 2013,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "346": {
+        "source": "2013 1학년 예방의학 중간 / 주5번",
+        "year": 2013,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "359": {
+        "source": "2013 1학년 예방의학 기말 / 주6번",
+        "year": 2013,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "380": {
+        "source": "2013 1학년 예방의학 기말 / 주9번",
+        "year": 2013,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "408": {
+        "source": "2013 1학년 예방의학 기말 / 주11번",
+        "year": 2013,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "409": {
+        "source": "2013 1학년 예방의학 기말 / 주113번",
+        "year": 2013,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "412": {
+        "source": "2013 1학년 예방의학 기말 / 주12번",
+        "year": 2013,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "427": {
+        "source": "2013 1학년 예방의학 기말 / 주13번",
+        "year": 2013,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "435": {
+        "source": "2013 1학년 예방의학 기말 / 주16번",
+        "year": 2013,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "524": {
+        "source": "2013 1학년 예방의학 기말 / 주5번",
+        "year": 2013,
+        "mode": "B",
+        "unnumbered": false
+      }
+    },
+    "ps": {
+      "173": {
+        "source": "2026 4학년 성형외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true,
+        "sourcePageFallback": false,
+        "sourceCombined": false,
+        "sourcePages": [
+          {
+            "page": 65,
+            "src": "assets/sources/ps/p0065.webp",
+            "rect": [
+              22,
+              166,
+              576.276,
+              205
+            ],
+            "size": [
+              595.276,
+              841.89
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "page": 65,
+            "src": "assets/sources/ps/p0065.webp",
+            "rect": [
+              22,
+              205,
+              576.276,
+              269
+            ],
+            "size": [
+              595.276,
+              841.89
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 65
+      },
+      "192": {
+        "source": "2026 4학년 성형외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true,
+        "sourcePageFallback": false,
+        "sourceCombined": false,
+        "sourcePages": [
+          {
+            "page": 70,
+            "src": "assets/sources/ps/p0070.webp",
+            "rect": [
+              22,
+              758,
+              576.276,
+              798
+            ],
+            "size": [
+              595.276,
+              841.89
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "page": 71,
+            "src": "assets/sources/ps/p0071.webp",
+            "rect": [
+              22,
+              25,
+              576.276,
+              77
+            ],
+            "size": [
+              595.276,
+              841.89
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 71
+      },
+      "276": {
+        "source": "2026 4학년 성형외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true,
+        "sourcePageFallback": false,
+        "sourceCombined": false,
+        "sourcePages": [
+          {
+            "page": 99,
+            "src": "assets/sources/ps/p0099.webp",
+            "rect": [
+              22,
+              61,
+              576.276,
+              92
+            ],
+            "size": [
+              595.276,
+              841.89
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "page": 99,
+            "src": "assets/sources/ps/p0099.webp",
+            "rect": [
+              22,
+              92,
+              576.276,
+              139
+            ],
+            "size": [
+              595.276,
+              841.89
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 99
+      },
+      "283": {
+        "source": "2025 3학년 성형외과학 / 번호 미상 · 2022 3학년 성형외과학 / 20번",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true,
+        "examTags": [
+          {
+            "year": 2022,
+            "grade": "3"
+          }
+        ]
+      },
+      "353": {
+        "source": "2026 4학년 성형외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true,
+        "sourcePageFallback": false,
+        "sourceCombined": false,
+        "sourcePages": [
+          {
+            "page": 128,
+            "src": "assets/sources/ps/p0128.webp",
+            "rect": [
+              22,
+              55,
+              576.276,
+              82
+            ],
+            "size": [
+              595.276,
+              841.89
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "page": 128,
+            "src": "assets/sources/ps/p0128.webp",
+            "rect": [
+              22,
+              82,
+              576.276,
+              141
+            ],
+            "size": [
+              595.276,
+              841.89
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 128
+      },
+      "354": {
+        "source": "2021 4학년 성형외과학 본시 / 7번",
+        "year": 2021,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "452": {
+        "source": "2022 2학년 성형외과학 본시 / 16번",
+        "year": 2022,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "454": {
+        "source": "2022 2학년 성형외과학 본시 / 20번",
+        "year": 2022,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "455": {
+        "source": "2021 2학년 성형외과학 본시 / 2번",
+        "year": 2021,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "458": {
+        "source": "2021 2학년 성형외과학 본시 / 3번",
+        "year": 2021,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "459": {
+        "source": "2022 2학년 성형외과학 본시 / 30번",
+        "year": 2022,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "461": {
+        "source": "2021 2학년 성형외과학 본시 / 28번",
+        "year": 2021,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "464": {
+        "source": "2022 4학년 성형외과학 본시 / 21번",
+        "year": 2022,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "466": {
+        "source": "2021 4학년 성형외과학 본시 / 5번",
+        "year": 2021,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "467": {
+        "source": "2021 4학년 성형외과학 본시 / 7번",
+        "year": 2021,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "469": {
+        "source": "2021 4학년 성형외과학 본시 / 12번",
+        "year": 2021,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "470": {
+        "source": "2021 4학년 성형외과학 본시 / 15번",
+        "year": 2021,
+        "mode": "B",
+        "unnumbered": false
+      }
+    },
+    "rm": {
+      "4": {
+        "source": "2025 3학년 재활의학 / 번호 미상 · 2023 3학년 재활의학 / 06번",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true,
+        "examTags": [
+          {
+            "year": 2023,
+            "grade": "3"
+          }
+        ]
+      },
+      "52": {
+        "source": "2025 3학년 재활의학 / 번호 미상",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "68": {
+        "source": "2025 3학년 재활의학 / 번호 미상 · 2023 3학년 재활의학 / 30번",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true,
+        "examTags": [
+          {
+            "year": 2023,
+            "grade": "3"
+          }
+        ]
+      },
+      "84-2": {
+        "source": "2025 3학년 재활의학 / 번호 미상",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "111": {
+        "source": "2025 3학년 재활의학 / 번호 미상 · 2023 3학년 재활의학 / 05번",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true,
+        "examTags": [
+          {
+            "year": 2023,
+            "grade": "3"
+          }
+        ]
+      },
+      "169": {
+        "source": "2025 3학년 재활의학 / 번호 미상 · 2023 3학년 재활의학 / 19번",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true,
+        "examTags": [
+          {
+            "year": 2023,
+            "grade": "3"
+          }
+        ]
+      },
+      "175": {
+        "source": "2025 3학년 재활의학 / 번호 미상 · 2023 3학년 재활의학 / 03번",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true,
+        "examTags": [
+          {
+            "year": 2023,
+            "grade": "3"
+          }
+        ]
+      },
+      "218": {
+        "source": "2025 3학년 재활의학 / 번호 미상 · 2023 3학년 재활의학 / 22번",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true,
+        "examTags": [
+          {
+            "year": 2023,
+            "grade": "3"
+          }
+        ]
+      },
+      "52-2": {
+        "learnerExplanation": "수동운동이 어려울 정도로 근긴장도가 상당히 증가한 상태는 G3입니다. 이 문항에서는 ④입니다.",
+        "answerFigures": [
+          {
+            "page": 23,
+            "src": "assets/sources/rm/p0023.webp",
+            "rect": [
+              40,
+              204,
+              566,
+              234
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "explanationOrigin": "공통 표에서 해당 등급 발췌"
+      },
+      "52-3": {
+        "learnerExplanation": "걸리는 느낌 후 남은 관절가동범위의 절반 미만에서 최소 저항이 나타나는 단계는 G1+입니다. 이 문항에서는 ②입니다.",
+        "answerFigures": [
+          {
+            "page": 23,
+            "src": "assets/sources/rm/p0023.webp",
+            "rect": [
+              40,
+              134,
+              566,
+              174
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "explanationOrigin": "공통 표에서 해당 등급 발췌"
+      }
+    },
+    "su": {
+      "54": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "72": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "83": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "169": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "170": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "184": {
+        "source": "2021 3학년 외과학 / 번호 미상",
+        "year": 2021,
+        "mode": "B",
+        "unnumbered": true
+      },
+      "200": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "201": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "202": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "227": {
+        "source": "2021 3학년 외과학 / 번호 미상 · 2020 3학년 외과학 / 2번",
+        "year": 2021,
+        "mode": "B",
+        "unnumbered": true,
+        "examTags": [
+          {
+            "year": 2020,
+            "grade": "3"
+          }
+        ]
+      },
+      "234": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "255": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "256": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "257": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "316": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true,
+        "stem": "48세 폐경된 여자환자가 우측 유방암으로 진단받고 우측 유방보존술 및 감시림프절 생검술을 받았다. 수술 후 결과는 T2N2M0, stage IIIA로 확인되었다. 또한, 호르몬 수용체 양성, HER2 양성(3+), Ki-67 60%로 확인되었다. 이에이 환자에 대해 수술 후 치료를 시행할 예정이다. 적절하지 않은 것은?"
+      },
+      "377": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "378": {
+        "source": "2025 3학년 외과학 / 번호 미상",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "398": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true,
+        "stem": "갑상선 유두암으로 갑상선 전절제술을 받은 환자가 목소리가 쉽게 피로하며, 목소리가 예전처럼 안 올라간다고 하여 내원하였다. 다음 중 의심되는 신경 손상은?"
+      },
+      "426": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "427": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "451": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "473": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "494": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "495": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "528": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "541": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true,
+        "stem": "47세 남자환자가 위암으로 복강경 원위부위절제술 및 위공장문합술을 받고 퇴원하였다. 아이스크림을 먹은 후 복통과 설사 및 현기증 증세로 응급실에 내원하였다. 이 환자의 증상 및 치료에 대한 설명으로 옳은 것은?"
+      },
+      "561": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "572": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true,
+        "stem": "멕켈 게실에 대한 설명으로 가장 맞는 것은?"
+      },
+      "625": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "626": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "696": {
+        "source": "2025 3학년 외과학 / 번호 미상",
+        "year": 2025,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "698": {
+        "source": "2021 3학년 외과학 / 번호 미상",
+        "year": 2021,
+        "mode": "B",
+        "unnumbered": true
+      },
+      "744": {
+        "source": "2021 3학년 외과학 / 번호 미상",
+        "year": 2021,
+        "mode": "B",
+        "unnumbered": true
+      },
+      "750": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true,
+        "stem": "다음은 무엇에 관한 설명인가?\n간세포암(Hepatocellular carcinoma)의 치료로써 간이식은 영상학적으로 혈관침범과 원격전이가 없는 5 cm 이하의 단일 종괴 또는 3 cm 이하의 3개 이하의 다수 종양의 경우 매우 효과적인 치료법이다."
+      },
+      "767": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "778": {
+        "source": "2021 4학년 외과학 / 34번",
+        "year": 2021,
+        "mode": "B",
+        "unnumbered": false
+      },
+      "787": {
+        "source": "2020 3학년 외과학 / 번호 미상",
+        "year": 2020,
+        "mode": "B",
+        "unnumbered": true
+      },
+      "806": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true,
+        "stem": "간내담석에 대해 옳은 것은?"
+      },
+      "815": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "852": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true,
+        "stem": "췌장암 설명 중 맞는 것은?"
+      },
+      "853": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true,
+        "stem": "Whipple's operation 후 합병증으로 거리가 먼 것은?"
+      },
+      "868": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true,
+        "stem": "62세 여성이 상복부 통증과 황달로 내원했다. 2개월 동안 체중이 5 kg 감소했다. 다음 ERCP와 MRI 소견에서 가장 의심되는 질환은?\n영상 사진 없음. 복원된 소견 — ERCP: AoV(Ampulla of Vater) 불룩한 소견 / MRI: pancreatic duct dilatation, CBD dilatation."
+      },
+      "907": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "912": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "913": {
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": true
+      },
+      "867": {
+        "sourcePages": [
+          {
+            "page": 422,
+            "src": "assets/sources/su/p0422.webp",
+            "rect": [
+              22,
+              110,
+              576.32,
+              534
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "page": 422,
+            "src": "assets/sources/su/p0422.webp",
+            "rect": [
+              22,
+              534,
+              576.32,
+              718
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 422,
+        "source": "2025 3학년 외과학 / 18번",
+        "stem": "43세 남자 배액관에서 피가 나서 응급실 방문하였다. 3주 전 췌장머리암으로 췌십이지장절제를 했고, 췌공장문합부 누출로 배액관 삽입 후 퇴원함. 내원 직후 명치통증과 의식이 혼미해졌다. CT와 angiography 사진은 다음과 같다. 올바른 처치는? / BP 80/60, HR 129, RR 20, 체온 36.1 / WBC 18,300 Hb 6.8 Plt 112,000"
+      },
+      "430": {
+        "source": "2026 4학년 외과학 / 52-1번",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": false,
+        "stem": "72세 여자가 우측 서혜부 아래쪽의 종괴와 통증을 주소로 내원하였다. 신체진찰에서 종괴는서혜인대 아래에 위치하며 대퇴정맥의 내측에서 촉지되었다. 가장 가능성이 높은 진단은?"
+      },
+      "237": {
+        "source": "2026 4학년 외과학 / 52-2번",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": false,
+        "stem": "장기이식의 성공률을 획기적으로 향상시키며 현대 장기이식 시대를 연 약물에 대한 설명이다. 이 약물은 calcineurin을 억제하여 IL-2 전사를 감소시키고 T세포 활성화를 억제한다. 해당 약물은?"
+      },
+      "238": {
+        "source": "2026 4학년 외과학 / 52-3번",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": false,
+        "answer": [
+          5
+        ],
+        "manualReview": false,
+        "questionNotice": "일부 보기는 원문에서도 표현이 불확실합니다.",
+        "gradingVersion": "source-26-52-3",
+        "stem": "56세 남자가 신장이식 후 tacrolimus, prednisolone, mycophenolate mofetil을 복용 중이다. 이식 2주 후 혈청 크레아티닌이 2.3으로 증가하여 시행한 이식신장 Doppler에서 resistive index 0.82로 저항이 증가한 것이 확인되었고, 혈장 tacrolimus trough level은 25.4 ng/mL였다. 가장 적절한 처치는?"
+      },
+      "317": {
+        "source": "2026 4학년 외과학 / 52-4번",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": false,
+        "stem": "52세 여자가 최근 수주간 발생한 좌측 유방의 급속한 종창과 발적을주소로 내원하였다. 진찰에서 peau d'orange 소견과 광범위한 피부 침범이 관찰되었으며 조직검사에서 침윤성 유관암으로 진단되었다. 원격전이는 없었다. 가장 적절한 치료는? - 선지 다를 수 있음"
+      },
+      "950": {
+        "source": "2026 4학년 외과학 / 52-5번",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": false,
+        "stem": "CVI(Chronic venous insufficiency)의 CEAP 분류에서 C2에 해당하는 것은?"
+      },
+      "318": {
+        "source": "2026 4학년 외과학 / 52-6번",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": false,
+        "stem": "침윤성 유방암으로 수술을 받은 환자에서 보조 항암화학요법 시행 여부를 결정할 때 다음 중 가장 중요한 인자는?"
+      },
+      "73": {
+        "source": "2026 4학년 외과학 / 44번",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": false,
+        "choices": [
+          "즉시 경장영양을 시작한다.",
+          "가스가 배출되면 경장영양을 시작한다.",
+          "경정맥으로 영양을 공급한다."
+        ],
+        "answer": [
+          1
+        ],
+        "manualReview": false,
+        "gradingVersion": "source-26-44",
+        "stem": "수술 후 기계삽관 중인 환자에게 영양을 공급하는 적절한 방법은?"
+      },
+      "235": {
+        "source": "2026 4학년 외과학 / 14번",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": false,
+        "stem": "1970년대 후반 토양곰팡이에서 추출한 ( )은 11개의 아미노산 cyclo peptide로 구성되어 있으며, IL-2를 억제하여 림프구의 작용을 줄이고, 이식 후 면역억제제로 성적이 우수하다. ( )는?"
+      },
+      "236": {
+        "source": "2026 4학년 외과학 / 45번",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": false,
+        "stem": "1970년대 등장해 장기 이식 성공률을 크게 높인 곰팡이 유래 면역억제제는?"
+      },
+      "258": {
+        "source": "2026 4학년 외과학 / 9번",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": false,
+        "stem": "24세 여자 자가검진에서 유방덩이가 만져져서 검진받았다. 유방통과 유방분비물은 없고 V/S은 정상이다. 초음파 사진은 양성의심되는 모양에 안쪽이 약간 hyperechoic하다. 그외 추가로 호소하는 증상 없으며 가족력도 없다. 진단은?"
+      },
+      "429": {
+        "source": "2026 4학년 외과학 / 33번",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": false,
+        "stem": "82세 여환 좌측 서혜부 통증으로 내원. 대퇴동맥 내측, 서혜부 인대 하측 덩이 만져짐. 진단은?"
+      },
+      "542": {
+        "source": "2026 4학년 외과학 / 16번",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": false,
+        "stem": "65세 여성, 복통과 구토를 주소로 내원하였다. 6년전 위하부 절제술, 림프절 절제술, 위공장문합술 과거력 있으며 신체진찰상 복부 팽만 및 명치 부분 압통이 존재한다. 복통은 담즙섞인 구토한 뒤 호전 양상을 보였다. 진단은?"
+      },
+      "627": {
+        "source": "2026 4학년 외과학 / 23번",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": false,
+        "stem": "74세 남자가 갑작스러운 복통으로 응급실에 왔다. 복부 CT에서 장폐색이 보이고 대장내시경에서 구불결장에 종양으로 의심되는 병변이 보인다. 처치는?"
+      },
+      "906": {
+        "source": "2026 4학년 외과학 / 34번",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": false,
+        "stem": "복부대동맥류의 직경이 6.0 cm인 환자의 치료는?"
+      },
+      "951": {
+        "source": "2026 4학년 외과학 / 31번",
+        "year": 2026,
+        "mode": "A",
+        "unnumbered": false,
+        "stem": "몇주 전 동정맥루 만든 esrd 환자, 손이 차고 아프고 궤양이 생겼다. 통증은 투석하면 심해진다. 손 thrill, bruit 강하고 capillary refill time 늘어나있다. 다음 할거?"
+      },
+      "178": {
+        "stem": "다음 외상 환자에서 적절한 수혈 방법은? 아래 원문 그림과 보기를 확인하세요."
+      },
+      "799": {
+        "stem": "아래 원문 그림의 지문과 보기를 읽고 옳지 않은 설명을 고르세요."
+      }
+    },
+    "uro": {
+      "358": {
+        "source": "2021 2학년 신장요로생식학 / 번호 미상",
+        "year": 2021,
+        "mode": "B",
+        "unnumbered": true
+      },
+      "361": {
+        "source": "2021 2학년 신장요로생식학 / 번호 미상",
+        "year": 2021,
+        "mode": "B",
+        "unnumbered": true
+      },
+      "362": {
+        "source": "2021 2학년 신장요로생식학 / 번호 미상",
+        "year": 2021,
+        "mode": "B",
+        "unnumbered": true
+      },
+      "363": {
+        "source": "2021 2학년 신장요로생식학 / 번호 미상",
+        "year": 2021,
+        "mode": "B",
+        "unnumbered": true
+      },
+      "364": {
+        "source": "2021 2학년 신장요로생식학 / 번호 미상",
+        "year": 2021,
+        "mode": "B",
+        "unnumbered": true
+      },
+      "365": {
+        "source": "2021 2학년 신장요로생식학 / 번호 미상",
+        "year": 2021,
+        "mode": "B",
+        "unnumbered": true
+      },
+      "366": {
+        "source": "2021 2학년 신장요로생식학 / 번호 미상",
+        "year": 2021,
+        "mode": "B",
+        "unnumbered": true
+      },
+      "367": {
+        "source": "2021 2학년 신장요로생식학 / 번호 미상",
+        "year": 2021,
+        "mode": "B",
+        "unnumbered": true
+      }
+    },
+    "em": {
+      "45": {
+        "unnumbered": true
+      },
+      "141": {
+        "unnumbered": true
+      },
+      "168": {
+        "unnumbered": true
+      },
+      "459": {
+        "unnumbered": true
+      },
+      "460": {
+        "unnumbered": true
+      },
+      "294-3": {
+        "learnerExplanation": "원문에 근거 설명이 없어 해당 문항의 정답만 표시합니다. ⑨ N-acetylcysteine\n아래의 AI 생성답변을 펼치면 이 문항의 풀이를 확인할 수 있습니다.",
+        "explanationOrigin": "원문 정답"
+      },
+      "294-4": {
+        "learnerExplanation": "원문에 근거 설명이 없어 해당 문항의 정답만 표시합니다. ④ Ethanol\n아래의 AI 생성답변을 펼치면 이 문항의 풀이를 확인할 수 있습니다.",
+        "explanationOrigin": "원문 정답"
+      }
+    },
+    "pedi": {
+      "706": {
+        "unnumbered": true
+      },
+      "479": {
+        "learnerExplanation": "① 피부와 점막을 모두 침범할 수 있다는 설명이 맞습니다.\n1) 피부와 점막을 모두 침범함\n2) 재발 아프타 궤양의 원인으로는 외상, 정신적 스트레스, 비타민B12 결핍, 엽산 결핍 등이 있음\n3) 신생아기에는 HSV-1 과 HSV-2에 의해 발생하며 신생아기 이후에는 대부분 HSV-1에 의해 발생함\n4) 피부병변은 수포가 무리를 지어 나타났다가 상처 없이 회복됨\n5) 초감염의 대부분은 불현성 감염",
+        "sourceAnswerPages": [
+          {
+            "page": 260,
+            "src": "assets/sources/pedi/p0260.webp",
+            "rect": [
+              22,
+              198,
+              576.44,
+              361
+            ],
+            "size": [
+              595.44,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 260,
+        "explanationOrigin": "두 문항 공통 해설"
+      },
+      "479-2": {
+        "learnerExplanation": "⑤ 초감염은 대부분 불현성 감염입니다.\n1) 피부와 점막을 모두 침범함\n2) 재발 아프타 궤양의 원인으로는 외상, 정신적 스트레스, 비타민B12 결핍, 엽산 결핍 등이 있음\n3) 신생아기에는 HSV-1 과 HSV-2에 의해 발생하며 신생아기 이후에는 대부분 HSV-1에 의해 발생함\n4) 피부병변은 수포가 무리를 지어 나타났다가 상처 없이 회복됨\n5) 초감염의 대부분은 불현성 감염",
+        "sourceAnswerPages": [
+          {
+            "page": 260,
+            "src": "assets/sources/pedi/p0260.webp",
+            "rect": [
+              22,
+              198,
+              576.44,
+              361
+            ],
+            "size": [
+              595.44,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 260,
+        "explanationOrigin": "두 문항 공통 해설"
+      },
+      "243-2": {
+        "learnerExplanation": "부모가 모두 보인자일 때 자녀가 이환될 확률이 25%인 상염색체 열성 유전입니다. 아래 원문 도표에서 가계도와 유전 양상을 비교할 수 있습니다.",
+        "answerFigures": [
+          {
+            "page": 136,
+            "src": "assets/sources/pedi/p0136.webp",
+            "rect": [
+              41,
+              416,
+              527,
+              575
+            ],
+            "size": [
+              595.44,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "page": 136,
+            "src": "assets/sources/pedi/p0136.webp",
+            "rect": [
+              22,
+              361,
+              576.44,
+              579
+            ],
+            "size": [
+              595.44,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 136
+      },
+      "52": {
+        "answerFigures": [
+          {
+            "page": 36,
+            "src": "assets/sources/pedi/p0036.webp",
+            "rect": [
+              39,
+              33,
+              486,
+              564
+            ],
+            "size": [
+              595.44,
+              841.92
+            ]
+          }
+        ]
+      },
+      "1125-2": {
+        "learnerExplanation": "두통과 구토가 심해지면서 실조보행과 일자보행 장애가 나타났습니다. 앞 증례의 해설처럼 소뇌를 포함한 뇌의 구조적 병변을 확인하는 검사입니다. 이 문항은 뇌자기공명영상이 ③입니다.",
+        "sourceAnswerPages": [
+          {
+            "page": 564,
+            "src": "assets/sources/pedi/p0564.webp",
+            "rect": [
+              22,
+              339,
+              576.44,
+              418
+            ],
+            "size": [
+              595.44,
+              841.92
+            ]
+          },
+          {
+            "page": 564,
+            "src": "assets/sources/pedi/p0564.webp",
+            "rect": [
+              22,
+              642,
+              576.44,
+              670
+            ],
+            "size": [
+              595.44,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 564,
+        "explanationOrigin": "앞 증례 해설을 현재 보기에 맞춰 정리"
+      }
+    },
+    "an": {
+      "pdf-0297": {
+        "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">답: ②\n</div>",
+        "searchText": "원문 해설답: ②\n",
+        "sourceAnswerImages": [],
+        "sourceAnswerPages": [
+          {
+            "page": 125,
+            "src": "assets/sources/an/p0125.webp",
+            "rect": [
+              22,
+              190,
+              576.0,
+              237
+            ],
+            "size": [
+              595.0,
+              841.0
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 125
+      }
+    },
+    "eye": {
+      "pdf-0090": {
+        "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">답:\n생체 방어막, 윤활, 산소 공급, 시력 유지</div>",
+        "searchText": "원문 해설답:\n생체 방어막, 윤활, 산소 공급, 시력 유지",
+        "sourceAnswerImages": [],
+        "sourceAnswerPages": [
+          {
+            "page": 48,
+            "src": "assets/sources/eye/p0048.webp",
+            "rect": [
+              22,
+              655,
+              576.32,
+              691
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 48
+      },
+      "pdf-0133": {
+        "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">해설:\n위 사진은 herpes simplex keratitis 이다.\n1 번 : 바이러스성 질환이다.\n2 번 : 물리적으로 바이러스 제거 혹은 항바이러스제 투여\n3 번 : 일반적으로 무증상이다.\n4 번 : 발열, 자외선 장기노출, 외상, 정신적 스트레스 등에 의해 재발이 흔히 일어난다.\n5 번 : 국소 또는 전신 면역저하와 관련이 있다.\n답: ④</div>",
+        "searchText": "원문 해설해설:\n위 사진은 herpes simplex keratitis 이다.\n1 번 : 바이러스성 질환이다.\n2 번 : 물리적으로 바이러스 제거 혹은 항바이러스제 투여\n3 번 : 일반적으로 무증상이다.\n4 번 : 발열, 자외선 장기노출, 외상, 정신적 스트레스 등에 의해 재발이 흔히 일어난다.\n5 번 : 국소 또는 전신 면역저하와 관련이 있다.\n답: ④",
+        "sourceAnswerImages": [],
+        "sourceAnswerPages": [
+          {
+            "page": 69,
+            "src": "assets/sources/eye/p0069.webp",
+            "rect": [
+              22,
+              660,
+              576.32,
+              788
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 69
+      },
+      "pdf-0179": {
+        "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">해설:\n답: 인공수정체 또는 인공수정체 낭내</div>",
+        "searchText": "원문 해설해설:\n답: 인공수정체 또는 인공수정체 낭내",
+        "sourceAnswerImages": [],
+        "sourceAnswerPages": [
+          {
+            "page": 84,
+            "src": "assets/sources/eye/p0084.webp",
+            "rect": [
+              22,
+              262,
+              576.32,
+              296
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 84,
+        "images_a": []
+      },
+      "pdf-0318": {
+        "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">해설:\n④ Vertical 이 아닌 Nasal (horizontal) step 소견입니다.\n답: ④</div>",
+        "searchText": "원문 해설해설:\n④ Vertical 이 아닌 Nasal (horizontal) step 소견입니다.\n답: ④",
+        "sourceAnswerImages": [],
+        "sourceAnswerPages": [
+          {
+            "page": 134,
+            "src": "assets/sources/eye/p0134.webp",
+            "rect": [
+              22,
+              644,
+              576.32,
+              694
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 134
+      },
+      "pdf-0375": {
+        "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">해설:\n①동양인에서 흔합니다.\n답: ③\n1 약시가 있다면 약시 치료가 필요하다.\n2 즉시 수술이 필요하며 재발없이 완치된다.\n3 우안의 외안근 마비가 의심되므로 약 1 년 후 수술을 고려한다.\n4 원시가 있어 발생한 외사시이므로 안경을 쓰면 정위로 회복된다.\n5 눈은 정위이나 얼굴에 살이 많고 콧대가 낮아 사시처럼 보이는 경우이므로 치료, 추적 관찰은 필요없다.\n답. 1 번   (3-3. 외안근과 사시)\n일단 이 환아는 간헐적외사시입니다.\n간헐적으로 한쪽눈이 귀쪽으로 돌아간다는점\n그리고 사진은 안나왔지만 가림검사에서 가렸다가 드러난 눈이 안쪽으로 움직인 사진을 제시했을 것 같네요.\n1 번선지. 소아입니다. 7~8 세 이전 뇌의 시각발달이 일어나는 시기에 복시가 일어나면, 대뇌가 한쪽 눈의 이상을 무시해버리는\n억제가 일어납니다. 억제가 만성화되면 억제된쪽의 시각피질 발달이 지연되고 약시가 생길 수 있습니다.\n약시가 생길 수 있다는 점이 간헐적 내사시의 특징은 아니지만, 환아가 소아라는 점에서 나머지 선지를 제끼고 이 선지를\n고르면 될 것 같습니다.\n2 번선지. 간헐적 외사시는 재발률이 많아서 발견된다고 바로 수술하지 않습니다.\n3 번선지. 마비사시\n4 번선지. 조절성내사시\n5 번선지. 거짓내사시</div>",
+        "searchText": "원문 해설해설:\n①동양인에서 흔합니다.\n답: ③\n1 약시가 있다면 약시 치료가 필요하다.\n2 즉시 수술이 필요하며 재발없이 완치된다.\n3 우안의 외안근 마비가 의심되므로 약 1 년 후 수술을 고려한다.\n4 원시가 있어 발생한 외사시이므로 안경을 쓰면 정위로 회복된다.\n5 눈은 정위이나 얼굴에 살이 많고 콧대가 낮아 사시처럼 보이는 경우이므로 치료, 추적 관찰은 필요없다.\n답. 1 번   (3-3. 외안근과 사시)\n일단 이 환아는 간헐적외사시입니다.\n간헐적으로 한쪽눈이 귀쪽으로 돌아간다는점\n그리고 사진은 안나왔지만 가림검사에서 가렸다가 드러난 눈이 안쪽으로 움직인 사진을 제시했을 것 같네요.\n1 번선지. 소아입니다. 7~8 세 이전 뇌의 시각발달이 일어나는 시기에 복시가 일어나면, 대뇌가 한쪽 눈의 이상을 무시해버리는\n억제가 일어납니다. 억제가 만성화되면 억제된쪽의 시각피질 발달이 지연되고 약시가 생길 수 있습니다.\n약시가 생길 수 있다는 점이 간헐적 내사시의 특징은 아니지만, 환아가 소아라는 점에서 나머지 선지를 제끼고 이 선지를\n고르면 될 것 같습니다.\n2 번선지. 간헐적 외사시는 재발률이 많아서 발견된다고 바로 수술하지 않습니다.\n3 번선지. 마비사시\n4 번선지. 조절성내사시\n5 번선지. 거짓내사시",
+        "sourceAnswerImages": [],
+        "sourceAnswerPages": [
+          {
+            "page": 155,
+            "src": "assets/sources/eye/p0155.webp",
+            "rect": [
+              22,
+              583,
+              576.32,
+              805
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          },
+          {
+            "page": 156,
+            "src": "assets/sources/eye/p0156.webp",
+            "rect": [
+              22,
+              51,
+              576.32,
+              179
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 155
+      },
+      "pdf-0395": {
+        "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">해설:\n① 굴절부등약시가 맞습니다. 굴절부등약시는 양쪽 눈의 굴절 정도에 차이가 있어서 한쪽 눈은 잘 보이고, 한쪽 눈은 심한\n원시나 근시로 잘 보이지 않을 때, 잘 보이는 눈만 사용하고 잘 안 보이는 눈은 사용하지 않아 약시가 된 것을 말합니다. 아이가\n시력교정이 안되는 것은 약시가 생겨서 그런 것으로 보입니다.\n② 깨끗한 상에 의한 지속적인 시자극이 시피질, 뇌로 전달되지 않아서 능동적으로 억제되어 발생합니다.\n③ 난시,근시 등에서도 약시가 발생할 수 있습니다.\n➃ 안경착용과 좋은눈가림법으로 안좋은 눈을 계속 사용하도록 하는 방법으로 치료합니다.\n⑤ 일찍 발견할수록 치료 결과가 좋습니다.\n답: ③⑤(공식 답)</div>",
+        "searchText": "원문 해설해설:\n① 굴절부등약시가 맞습니다. 굴절부등약시는 양쪽 눈의 굴절 정도에 차이가 있어서 한쪽 눈은 잘 보이고, 한쪽 눈은 심한\n원시나 근시로 잘 보이지 않을 때, 잘 보이는 눈만 사용하고 잘 안 보이는 눈은 사용하지 않아 약시가 된 것을 말합니다. 아이가\n시력교정이 안되는 것은 약시가 생겨서 그런 것으로 보입니다.\n② 깨끗한 상에 의한 지속적인 시자극이 시피질, 뇌로 전달되지 않아서 능동적으로 억제되어 발생합니다.\n③ 난시,근시 등에서도 약시가 발생할 수 있습니다.\n➃ 안경착용과 좋은눈가림법으로 안좋은 눈을 계속 사용하도록 하는 방법으로 치료합니다.\n⑤ 일찍 발견할수록 치료 결과가 좋습니다.\n답: ③⑤(공식 답)",
+        "sourceAnswerImages": [],
+        "sourceAnswerPages": [
+          {
+            "page": 162,
+            "src": "assets/sources/eye/p0162.webp",
+            "rect": [
+              22,
+              613,
+              576.32,
+              756
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 162
+      }
+    },
+    "lm3": {
+      "pdf-0015": {
+        "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">답: ( ④ )\n해설: 코딩 DNA의 단일 염기 치환이므로 c.86C&gt;T이다. 아미노산이 다른 아미노산으로 바뀌었으니 미스센스 변이이고,\np.(원래 아미노산)(번호)(바뀐 아미노산)으로 쓴다. ① &#x27;=&#x27;는 동의변이(아미노산 불변), ②·③ Ter와 *는 종결코돈\n(nonsense), ⑤ r.은 RNA 표기라 소문자로 쓰고 T 대신 u를 씀(r.86c&gt;u).\n핵심 정리 – 유전자 변이 표기 (학생출제문제 풀이 원문)\n· [5주차 3번] Exon 3, NM_002345.4 기준 123번째 염기 C→T, 41번째 Glutamine이 종결코돈으로 → 답\nNM_002345.4:c.123C&gt;T, p.Gln41*\n· 풀이: Coding DNA 서열에서의 단일 염기 치환을 의미하므로 c.123C&gt;T가 맞는 표현이다. 또한 41번째 glutamine이\nstop codon으로 변하였는데, 이는 nonsense(무의미 변이)이다. 조기 종결은 * or Ter로 표기할 수 있어 p.Gln41*이\n적절한 표현이다.\n· Nonsense 변이는 조기 종결 → truncated protein(불완전 단백질) → NMD(nonsense-mediated decay)로 mRNA 자체\n가 빨리 분해될 수 있어 protein 발현 자체가 현저히 감소할 수 있음.\n· 오답 보기: g.123C&gt;T, p.Gln41Lys / c.123C&gt;T, p.Gln41Gln / c.123C&gt;T, p.Gln41fs / r.123c&gt;u\n· [5주차 4번] 프로모터 CpG island 과메틸화 + c.921+1G&gt;A, 종양억제유전자 → 답: 프로모터 메틸화는 전사를 억제하\n여 mRNA와 단백질 발현량을 감소시킬 수 있고, splice-site 변이는 비정상적 mRNA를 만들어 기능 상실 단백질 또\n는 조기 종결 단백질을 만들 수 있다.\n· 풀이: CpG island가 프로모터 부근에서 과메틸화되면 전사인자가 프로모터에 정상적으로 결합하기 어려워져 전사 개\n시가 억제 → mRNA 발현량 저하 → 단백질 발현 감소. 921+1에서 +1은 intron의 첫 번째 염기(5′ donor site)로\nsplice-site variant이다. 비정상적인 splicing → 비정상 mRNA → frameshift 또는 조기 stop codon → 단백질 기능\n상실. 특히 tumor suppressor gene에서 이런 변화는 기능 상실 및 tumor growth 촉진을 야기 가능.\n(근거: 학생출제문제 5주차 3·4번)</div>",
+        "searchText": "원문 해설답: ( ④ )\n해설: 코딩 DNA의 단일 염기 치환이므로 c.86C>T이다. 아미노산이 다른 아미노산으로 바뀌었으니 미스센스 변이이고,\np.(원래 아미노산)(번호)(바뀐 아미노산)으로 쓴다. ① '='는 동의변이(아미노산 불변), ②·③ Ter와 *는 종결코돈\n(nonsense), ⑤ r.은 RNA 표기라 소문자로 쓰고 T 대신 u를 씀(r.86c>u).\n핵심 정리 – 유전자 변이 표기 (학생출제문제 풀이 원문)\n· [5주차 3번] Exon 3, NM_002345.4 기준 123번째 염기 C→T, 41번째 Glutamine이 종결코돈으로 → 답\nNM_002345.4:c.123C>T, p.Gln41*\n· 풀이: Coding DNA 서열에서의 단일 염기 치환을 의미하므로 c.123C>T가 맞는 표현이다. 또한 41번째 glutamine이\nstop codon으로 변하였는데, 이는 nonsense(무의미 변이)이다. 조기 종결은 * or Ter로 표기할 수 있어 p.Gln41*이\n적절한 표현이다.\n· Nonsense 변이는 조기 종결 → truncated protein(불완전 단백질) → NMD(nonsense-mediated decay)로 mRNA 자체\n가 빨리 분해될 수 있어 protein 발현 자체가 현저히 감소할 수 있음.\n· 오답 보기: g.123C>T, p.Gln41Lys / c.123C>T, p.Gln41Gln / c.123C>T, p.Gln41fs / r.123c>u\n· [5주차 4번] 프로모터 CpG island 과메틸화 + c.921+1G>A, 종양억제유전자 → 답: 프로모터 메틸화는 전사를 억제하\n여 mRNA와 단백질 발현량을 감소시킬 수 있고, splice-site 변이는 비정상적 mRNA를 만들어 기능 상실 단백질 또\n는 조기 종결 단백질을 만들 수 있다.\n· 풀이: CpG island가 프로모터 부근에서 과메틸화되면 전사인자가 프로모터에 정상적으로 결합하기 어려워져 전사 개\n시가 억제 → mRNA 발현량 저하 → 단백질 발현 감소. 921+1에서 +1은 intron의 첫 번째 염기(5′ donor site)로\nsplice-site variant이다. 비정상적인 splicing → 비정상 mRNA → frameshift 또는 조기 stop codon → 단백질 기능\n상실. 특히 tumor suppressor gene에서 이런 변화는 기능 상실 및 tumor growth 촉진을 야기 가능.\n(근거: 학생출제문제 5주차 3·4번)",
+        "sourceAnswerImages": [],
+        "sourceAnswerPages": [
+          {
+            "page": 11,
+            "src": "assets/sources/lm3/p0011.webp",
+            "rect": [
+              22,
+              166,
+              576.32,
+              555
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 11,
+        "images_a": []
+      }
+    },
+    "os": {
+      "pdf-0103": {
+        "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">정답: ③\n해설:\n척추 골수염의 특징입니다. 발병 6~8주 후 골단판이 파괴되고, 척추체가 붕괴되며 신생골이 형성됩니다.\n① 40~65세 성인에 호발, 요추를 가장 잘 침범.\n② 화농성 균주의 동맥을 통한 확산이 M/C.\n③ 맞습니다.\n④ S. aureus가 M/C.\n⑤ 가장 적합하지만, T1 저신호 T2 고신호.\n[출처: 2021 이현욱 – 골감염 수업자료]\n</div>",
+        "searchText": "원문 해설정답: ③\n해설:\n척추 골수염의 특징입니다. 발병 6~8주 후 골단판이 파괴되고, 척추체가 붕괴되며 신생골이 형성됩니다.\n① 40~65세 성인에 호발, 요추를 가장 잘 침범.\n② 화농성 균주의 동맥을 통한 확산이 M/C.\n③ 맞습니다.\n④ S. aureus가 M/C.\n⑤ 가장 적합하지만, T1 저신호 T2 고신호.\n[출처: 2021 이현욱 – 골감염 수업자료]\n",
+        "sourceAnswerImages": [],
+        "sourceAnswerPages": [
+          {
+            "page": 68,
+            "src": "assets/sources/os/p0068.webp",
+            "rect": [
+              22,
+              392,
+              576.32,
+              584
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 68
+      },
+      "pdf-0139": {
+        "bodyHtml": "<p class=\"source-label\">원문 해설</p><div class=\"source-explanation\">정답: 건열골절 (avulsion fracture)\n해설 :\n외상 후에 인대나 힘줄이 붙는 자리에 작은 골편이 보이면 건열골절입니다. 유도는 상대 도복을 꽉 잡고 있다가 손가락이 갑자기 펴지면서 다치는\n경우가 많습니다.\n골편 위치에 따라 진단이 달라집니다.\n원위지골 기저부 배측 : 골성 추지, DIP 신전이 안 됨\n원위지골 기저부 수장측 : FDP 건열, DIP 굴곡이 안 됨\n중위지골 기저부 수장측 : volar plate 건열골절, PIP 과신전 손상\n엄지 MCP 척측 : UCL 손상\n이물질은 관통상 병력이 있고 뼈 구조가 보이지 않으며, 석회화는 외상과 관계가 없고 떨어져 나간 자리가 없다는 점으로 구별합니다.</div>",
+        "searchText": "원문 해설정답: 건열골절 (avulsion fracture)\n해설 :\n외상 후에 인대나 힘줄이 붙는 자리에 작은 골편이 보이면 건열골절입니다. 유도는 상대 도복을 꽉 잡고 있다가 손가락이 갑자기 펴지면서 다치는\n경우가 많습니다.\n골편 위치에 따라 진단이 달라집니다.\n원위지골 기저부 배측 : 골성 추지, DIP 신전이 안 됨\n원위지골 기저부 수장측 : FDP 건열, DIP 굴곡이 안 됨\n중위지골 기저부 수장측 : volar plate 건열골절, PIP 과신전 손상\n엄지 MCP 척측 : UCL 손상\n이물질은 관통상 병력이 있고 뼈 구조가 보이지 않으며, 석회화는 외상과 관계가 없고 떨어져 나간 자리가 없다는 점으로 구별합니다.",
+        "sourceAnswerImages": [],
+        "sourceAnswerPages": [
+          {
+            "page": 86,
+            "src": "assets/sources/os/p0086.webp",
+            "rect": [
+              22,
+              142,
+              576.32,
+              284
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 86
+      }
+    }
+  },
+  "new": {
+    "su": [
+      {
+        "no": "958",
+        "section": "번호 미상",
+        "year": 2026,
+        "source": "2026 3학년 외과학 / 번호 미상",
+        "header": "**[2026 3학년 외과학 / 번호 미상]**",
+        "mode": "A",
+        "flag": false,
+        "choices": [
+          "미복원",
+          "팽대부암의 예후는 다른 췌두부암이나 원위부 담도암에 비하여 양호하여 stage I의 5년 생존율은 40~70% 정도로 보고되고 있다.",
+          "미복원",
+          "미복원",
+          "팽대부암은 방사선치료와 항암치료에 반응을 잘하기 때문에 수술 전 검사에서 림프절 전이가 발견되더라도 최소한의 절제만 한 후 항암치료와 방사선치료를 진행한다."
+        ],
+        "answer": [
+          5
+        ],
+        "answerText": "⑤",
+        "manualReview": false,
+        "images": [],
+        "images_a": [],
+        "stem": "팽대부암에 대해 적절하지 않은 것은?",
+        "structured": true,
+        "legacySource": true,
+        "headerHtml": "",
+        "bodyHtml": "",
+        "originalAnswerText": "원문 정답은 ⑤입니다. 이전 기출은 옳은 설명을 물었고 이 문항은 적절하지 않은 설명을 묻습니다. 원문에서 인용한 과거 기출의 ②는 이 문항의 정답 번호가 아닙니다.\n5) AoV cancer의 치료는 Pancreaticoduodenectomy가 표준치료입니다.",
+        "originalQuestionText": "팽대부암에 대해 적절하지 않은 것은?\n① 미복원\n② 팽대부암의 예후는 다른 췌두부암이나 원위부 담도암에 비하여 양호하여 stage I의 5년 생존율은 40~70% 정도로 보고되고 있다.\n③ 미복원\n④ 미복원\n⑤ 팽대부암은 방사선치료와 항암치료에 반응을 잘하기 때문에 수술 전 검사에서 림프절 전이가 발견되더라도 최소한의 절제만 한 후 항암치료와 방사선치료를 진행한다.",
+        "pdfPage": 422,
+        "sourceDocument": "su.pdf",
+        "sourcePages": [
+          {
+            "page": 422,
+            "src": "assets/sources/su/p0422.webp",
+            "rect": [
+              22,
+              726,
+              576.32,
+              767
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          },
+          {
+            "page": 423,
+            "src": "assets/sources/su/p0423.webp",
+            "rect": [
+              22,
+              82,
+              576.32,
+              186
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "page": 423,
+            "src": "assets/sources/su/p0423.webp",
+            "rect": [
+              22,
+              186,
+              576.32,
+              330
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 423,
+        "sourceMatch": "document-region",
+        "explanationPolicy": "source-first-v1",
+        "unnumbered": true,
+        "questionNotice": "복원 자료에 ①, ③, ④의 내용이 없습니다."
+      }
+    ],
+    "path": [
+      {
+        "no": "67",
+        "section": "번호 미상",
+        "year": 2014,
+        "source": "2014 3학년 병리학 / 번호 미상",
+        "header": "**[2014 3학년 병리학 / 번호 미상]**",
+        "mode": "B",
+        "flag": false,
+        "choices": [],
+        "answer": [],
+        "answerText": "",
+        "manualReview": true,
+        "images": [],
+        "images_a": [],
+        "stem": "Hyperchromasia의 의미를 설명하시오.",
+        "structured": true,
+        "legacySource": true,
+        "headerHtml": "",
+        "bodyHtml": "",
+        "originalAnswerText": "Cancer cell의 핵이 진해지고 커지는 변화",
+        "originalQuestionText": "Hyperchromasia의 의미를 설명하시오.\n",
+        "pdfPage": 25,
+        "sourceDocument": "path.pdf",
+        "sourcePages": [
+          {
+            "page": 25,
+            "src": "assets/sources/path/p0025.webp",
+            "rect": [
+              22,
+              51,
+              576.32,
+              86
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "page": 25,
+            "src": "assets/sources/path/p0025.webp",
+            "rect": [
+              22,
+              86,
+              576.32,
+              111
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 25,
+        "sourceMatch": "document-region",
+        "explanationPolicy": "source-first-v1",
+        "unnumbered": true
+      }
+    ],
+    "an": [
+      {
+        "no": "extra-125-254",
+        "section": "마취통증의학",
+        "year": 2026,
+        "source": "2026 4학년 마취통증의학 / 번호 미상",
+        "header": "**[2026 4학년 마취통증의학 / 번호 미상]**",
+        "mode": "A",
+        "flag": false,
+        "choices": [],
+        "answer": [],
+        "answerText": "",
+        "manualReview": true,
+        "images": [],
+        "images_a": [],
+        "stem": "척수의 뒤뿔(dorsal horn)을 통한 통증 신경전달이 억제되는 기전을 설명하시오.",
+        "structured": true,
+        "legacySource": true,
+        "headerHtml": "",
+        "bodyHtml": "",
+        "originalAnswerText": "통증의 중추신경계 전달 및 진통 기전을 묻는 문항이었을 것으로 보입니다. 말초에서 유해 자극을 감지한 1차 감각 신경은 척수의\nDorsal horn으로 들어와 2차 신경과 시냅스를 형성합니다.\n마약성 진통제(Opioids)나 아미노산계 억제성 신경전달물질(GABA 등), 뇌에서 내려오는Descending inhibitory pathway가 활성화되면\nDorsal horn 부위에 작용합니다. 이를 통해 Substance P나 Glutamate와 같은 흥분성 신경전달물질의 유리(방출)를 막아 Dorsal horn을\n통한 통증의 신경전달이 억제됩니다.",
+        "originalQuestionText": "척수의 뒤뿔(dorsal horn)을 통한 통증 신경전달이 억제되는 기전을 설명하시오.\n",
+        "pdfPage": 125,
+        "sourceDocument": "an.pdf",
+        "sourcePages": [
+          {
+            "page": 125,
+            "src": "assets/sources/an/p0125.webp",
+            "rect": [
+              22,
+              251,
+              576.0,
+              279
+            ],
+            "size": [
+              595.0,
+              841.0
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "page": 125,
+            "src": "assets/sources/an/p0125.webp",
+            "rect": [
+              22,
+              279,
+              576.0,
+              349
+            ],
+            "size": [
+              595.0,
+              841.0
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 125,
+        "sourceMatch": "document-region",
+        "explanationPolicy": "source-first-v1",
+        "unnumbered": true,
+        "questionNotice": "일부 보기만 남아 원문 해설의 주제를 서술형으로 정리했습니다."
+      }
+    ],
+    "eye": [
+      {
+        "no": "extra-048-748",
+        "section": "안과학",
+        "year": null,
+        "source": "3학년 안과학 / 주관식 2번",
+        "header": "**[3학년 안과학 / 주관식 2번]**",
+        "mode": "B",
+        "flag": false,
+        "choices": [],
+        "answer": [],
+        "answerText": "쇼그렌 증후군",
+        "manualReview": true,
+        "images": [],
+        "images_a": [],
+        "stem": "41세 여자 수년 전부터 눈 통증, 이물감이 있다. 셔머 검사 2mm/2mm 였으며 Anti Ro ab 검출되었다. 의심되는 진단은?",
+        "structured": true,
+        "legacySource": true,
+        "headerHtml": "",
+        "bodyHtml": "",
+        "originalAnswerText": "답: 쇼그렌 증후군",
+        "originalQuestionText": "41세 여자 수년 전부터 눈 통증, 이물감이 있다. 셔머 검사 2mm/2mm 였으며 Anti Ro ab 검출되었다. 의심되는 진단은?\n",
+        "pdfPage": 48,
+        "sourceDocument": "eye.pdf",
+        "sourcePages": [
+          {
+            "page": 48,
+            "src": "assets/sources/eye/p0048.webp",
+            "rect": [
+              22,
+              745,
+              576.32,
+              799
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "page": 49,
+            "src": "assets/sources/eye/p0049.webp",
+            "rect": [
+              22,
+              35,
+              576.32,
+              72
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 49,
+        "sourceMatch": "document-region",
+        "explanationPolicy": "source-first-v1",
+        "unnumbered": false
+      },
+      {
+        "no": "extra-070-38",
+        "section": "안과학",
+        "year": 2018,
+        "source": "2018 3학년 안과학 / 번호 미상",
+        "header": "**[2018 3학년 안과학 / 번호 미상]**",
+        "mode": "B",
+        "flag": false,
+        "choices": [
+          "결막염의 특이한 증상이다.",
+          "일반적으로 각막 가장자리로 갈수록 색이 연해진다.",
+          "결막 충혈은 혈관수축제에 잘 반응하지 않는다.",
+          "섬모체 충혈은 결막충혈보다 일반적으로 색이 밝다.",
+          "섬모체 충혈은 결막낭 쪽으로 갈수록 색이 진해진다."
+        ],
+        "answer": [
+          2
+        ],
+        "answerText": "②",
+        "manualReview": false,
+        "images": [],
+        "images_a": [],
+        "stem": "결막의 혈관은 문제가 발생하면 쉽게 충혈된다. 결막 충혈의 특징에 대해 바르게 설명한 것은?",
+        "structured": true,
+        "legacySource": true,
+        "headerHtml": "",
+        "bodyHtml": "",
+        "originalAnswerText": "결막 충혈은 꼭 결막염이 아니더라도 외안부 이물이나 외상, 교감신경 흥분제 등에 의해서도 나타납니다. 결막염 충혈은 결막에\n모세혈관 구조가 많아지고, 각막윤부보다는 결막낭 쪽 모세혈관 충혈이 두드러집니다. 모양체 충혈/섬모체 충혈은 각막염으로\n인해 발생하며, 각막 윤부에 모세혈관 충혈이 심하게 나타납니다.\n각막부종의 경우 전반적으로 결막에 충혈이 있고 부어 있으며, 각막이 간유리처럼 전반적으로 흐리게 되어 있습니다.\n",
+        "originalQuestionText": "결막의 혈관은 문제가 발생하면 쉽게 충혈된다. 결막 충혈의 특징에 대해 바르게 설명한 것은?\n① 결막염의 특이한 증상이다.\n② 일반적으로 각막 가장자리로 갈수록 색이 연해진다.\n③ 결막 충혈은 혈관수축제에 잘 반응하지 않는다.\n④ 섬모체 충혈은 결막충혈보다 일반적으로 색이 밝다.\n⑤ 섬모체 충혈은 결막낭 쪽으로 갈수록 색이 진해진다.",
+        "pdfPage": 70,
+        "sourceDocument": "eye.pdf",
+        "sourcePages": [
+          {
+            "page": 70,
+            "src": "assets/sources/eye/p0070.webp",
+            "rect": [
+              22,
+              35,
+              576.32,
+              147
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "page": 70,
+            "src": "assets/sources/eye/p0070.webp",
+            "rect": [
+              22,
+              160,
+              576.32,
+              272
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 70,
+        "sourceMatch": "document-region",
+        "explanationPolicy": "source-first-v1",
+        "unnumbered": true
+      },
+      {
+        "no": "extra-084-328",
+        "section": "안과학",
+        "year": null,
+        "source": "2학년 안과학 / 주관식 19번",
+        "header": "**[2학년 안과학 / 주관식 19번]**",
+        "mode": "B",
+        "flag": false,
+        "choices": [],
+        "answer": [],
+        "answerText": "",
+        "manualReview": true,
+        "images": [],
+        "images_a": [],
+        "stem": "백내장 수술 시 초음파 유화술이 백내장낭외적출술에 비해 가지는 장점은(3가지) ?",
+        "structured": true,
+        "legacySource": true,
+        "headerHtml": "",
+        "bodyHtml": "",
+        "originalAnswerText": "답: 1. 절개 부위가 2mm로 작다. (3-4. 수정체, 굴절광학, 안외상)",
+        "originalQuestionText": "백내장 수술 시 초음파 유화술이 백내장낭외적출술에 비해 가지는 장점은(3가지) ?\n",
+        "pdfPage": 84,
+        "sourceDocument": "eye.pdf",
+        "sourcePages": [
+          {
+            "page": 84,
+            "src": "assets/sources/eye/p0084.webp",
+            "rect": [
+              22,
+              325,
+              576.32,
+              359
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "page": 84,
+            "src": "assets/sources/eye/p0084.webp",
+            "rect": [
+              22,
+              387,
+              576.32,
+              406
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 84,
+        "sourceMatch": "document-region",
+        "explanationPolicy": "source-first-v1",
+        "unnumbered": false,
+        "questionNotice": "세 가지를 묻지만 원문에는 한 가지만 복원되어 있습니다."
+      },
+      {
+        "no": "extra-134-726",
+        "section": "안과학",
+        "year": 2025,
+        "source": "2025 3학년 안과학 / 번호 미상",
+        "header": "**[2025 3학년 안과학 / 번호 미상]**",
+        "mode": "A",
+        "flag": false,
+        "choices": [
+          "homonymous hemianopsia",
+          "paracentral scotoma",
+          "bjerrum scotoma",
+          "nasal step",
+          "미복원"
+        ],
+        "answer": [
+          1
+        ],
+        "answerText": "①",
+        "manualReview": false,
+        "images": [],
+        "images_a": [],
+        "stem": "다음의 시야검사 소견 중 녹내장의 확률이 가장 낮은 소견은?",
+        "structured": true,
+        "legacySource": true,
+        "headerHtml": "",
+        "bodyHtml": "",
+        "originalAnswerText": "녹내장에서 나타날 수 있는 대표적인 소견:\nParacentral scotoma: 중심부근암점\nBjerrum scotoma: 비에룸암점, 궁상암점\nNasal step: 코쪽계단 (horizontal)\nSeidel scotoma: 생리적 맹점에 붙은 짧은 쉼표 모양 꼬리\n녹내장의 경우 시야손실이 망막신경섬유의 배열을 따라 발생하여, 수평 경선을 기준으로 위·아래 시야가 다르게 침범되는\n경향이 있기 때문에 두 눈에서 같은 쪽 시야의 절반이 소실되는 동측반맹 (homonymous hemianopsia)은 녹내장성 시야결손과\n다릅니다.\n",
+        "originalQuestionText": "다음의 시야검사 소견 중 녹내장의 확률이 가장 낮은 소견은?\n① homonymous hemianopsia\n② paracentral scotoma\n③ bjerrum scotoma\n④ nasal step\n⑤ 미복원",
+        "pdfPage": 134,
+        "sourceDocument": "eye.pdf",
+        "sourcePages": [
+          {
+            "page": 134,
+            "src": "assets/sources/eye/p0134.webp",
+            "rect": [
+              22,
+              723,
+              576.32,
+              804
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          },
+          {
+            "page": 135,
+            "src": "assets/sources/eye/p0135.webp",
+            "rect": [
+              22,
+              35,
+              576.32,
+              69
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "page": 135,
+            "src": "assets/sources/eye/p0135.webp",
+            "rect": [
+              22,
+              82,
+              576.32,
+              256
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 135,
+        "sourceMatch": "document-region",
+        "explanationPolicy": "source-first-v1",
+        "unnumbered": true,
+        "questionNotice": "다섯 번째 보기는 원문에 복원되지 않았습니다.",
+        "answerResolution": {
+          "note": "원문에 ④라고 인쇄됐지만, 해설이 지목하는 동측반맹은 이 문항에서 ①입니다. 기출 변형으로 바뀐 보기 순서를 반영했습니다."
+        }
+      },
+      {
+        "no": "extra-156-210",
+        "section": "안과학",
+        "year": 2023,
+        "source": "2023 3학년 안과학 / 번호 미상",
+        "header": "**[2023 3학년 안과학 / 번호 미상]**",
+        "mode": "B",
+        "flag": false,
+        "choices": [
+          "안경을 쓰면 나아져 보인다.",
+          "경과 관찰을 할 수 있다.",
+          "미복원",
+          "미복원",
+          "미복원"
+        ],
+        "answer": [],
+        "answerText": "",
+        "manualReview": true,
+        "images": [],
+        "images_a": [],
+        "stem": "간헐적 사시에 대한 설명으로 옳은 것은?",
+        "structured": true,
+        "legacySource": true,
+        "headerHtml": "",
+        "bodyHtml": "",
+        "originalAnswerText": "간헐적 외사시에 대한 문제인 것 같습니다…\n<간헐적 외사시> - 진단\n1. 교대가림검사 (Alternate cover test)\n원거리(6 m)와 근거리(33 cm)에서 시행\n• ●\n각 편위각을 측정하여 type 분류\n2. 가림 후 검사 (Patch test)\n• 한쪽 눈을 30 분~1 시간 가려 융합 억제 → 근거리 편위 증가 여부로 simulated divergence excess 구별\n3. 입체시 검사 (Stereoacuity test)\n• 초기엔 정상, 진행 시 저하\n4. 감각 검사\n• Worth 4-dot test, Bagolini test 등으로 억제(suppression) 여부 확인\n< 간헐적 외사시 > - 치료\n1. 비수술적 치료\n• 융합 훈련 (orthoptic exercises)\n특히 convergence insufficiency type 에서 효과적\n• 굴절 이상 교정\n근시: 적절한 안경 교정\n• o\n원시: 과교정 피함 (융합력 약화 가능)\n프리즘 안경\n• o\n억제 감소 및 융합 유지 보조용\n• 가림 요법 (occlusion therapy)\n• 약시 예방 및 융합 회복 목적 (특히 어린이)\n2. 수술적 치료\n• 적응증\n• 외편위 빈도 증가 (50% 이상 시간에서 사시)\n• 융합 상실 및 입체시 저하\n• 미용적 문제\n수술 방법\n• o\n양측 외직근 후전술 (bilateral lateral rectus recession)\n→ 가장 흔함\n• 한쪽 외직근 후전 + 내직근 절제 (unilateral recess-resect)\n→ 비대칭 사시나 우세안이 뚜렷한 경우\n• 예후\n• 장기적으로 70~80%에서 정위 유지\n• 일부는 재발하여 재수술 필요",
+        "originalQuestionText": "간헐적 사시에 대한 설명으로 옳은 것은?\n① 안경을 쓰면 나아져 보인다.\n② 경과 관찰을 할 수 있다.\n③ 미복원\n④ 미복원\n⑤ 미복원",
+        "pdfPage": 156,
+        "sourceDocument": "eye.pdf",
+        "sourcePages": [
+          {
+            "page": 156,
+            "src": "assets/sources/eye/p0156.webp",
+            "rect": [
+              22,
+              207,
+              576.32,
+              320
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "page": 156,
+            "src": "assets/sources/eye/p0156.webp",
+            "rect": [
+              22,
+              320,
+              576.32,
+              808
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 156,
+        "sourceMatch": "document-region",
+        "explanationPolicy": "source-first-v1",
+        "unnumbered": true,
+        "questionNotice": "일부 보기와 정답이 불확실합니다. 원문 해설을 확인하는 복습용 문항입니다.",
+        "questionSourceAfterAnswer": true
+      },
+      {
+        "no": "extra-163-38",
+        "section": "안과학",
+        "year": null,
+        "source": "3학년 안과학 / 주관식 5번",
+        "header": "**[3학년 안과학 / 주관식 5번]**",
+        "mode": "B",
+        "flag": false,
+        "choices": [],
+        "answer": [],
+        "answerText": "거짓사시",
+        "manualReview": true,
+        "images": [],
+        "images_a": [],
+        "stem": "만 1세 여아가 사진찍을마다 눈이 몰린다고 내원하였다 교대가림 검사상 눈은 정위였으며 사진에서도 동공반사점은 양안 같은 위치, 각막중심에서 보였다 진단은?",
+        "structured": true,
+        "legacySource": true,
+        "headerHtml": "",
+        "bodyHtml": "",
+        "originalAnswerText": "눈은 정위지만, 외견상으로는 사시처럼 보임\n얼굴에 살이 많고 눈이 작고 콧대가 낮은 유아에서 눈이 몰려 보여 내사시처럼 보임\n답: 거짓사시",
+        "originalQuestionText": "만 1세 여아가 사진찍을마다 눈이 몰린다고 내원하였다 교대가림 검사상 눈은 정위였으며 사진에서도 동공반사점은 양안 같은 위치, 각막중심에서 보였다 진단은?\n",
+        "pdfPage": 163,
+        "sourceDocument": "eye.pdf",
+        "sourcePages": [
+          {
+            "page": 163,
+            "src": "assets/sources/eye/p0163.webp",
+            "rect": [
+              22,
+              35,
+              576.32,
+              85
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "page": 163,
+            "src": "assets/sources/eye/p0163.webp",
+            "rect": [
+              22,
+              98,
+              576.32,
+              163
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 163,
+        "sourceMatch": "document-region",
+        "explanationPolicy": "source-first-v1",
+        "unnumbered": false
+      },
+      {
+        "no": "extra-163-179",
+        "section": "안과학",
+        "year": 2021,
+        "source": "2021 4학년 안과학 / 주관식 1번",
+        "header": "**[2021 4학년 안과학 / 주관식 1번]**",
+        "mode": "B",
+        "flag": false,
+        "choices": [],
+        "answer": [],
+        "answerText": "마비성 사시",
+        "manualReview": true,
+        "images": [],
+        "images_a": [],
+        "stem": "당뇨가 있는 50세 남자환자가 사물이 두개로 보여 왔다. 검사시 정면주시시 우안 내사시를 보이며 우안의 외전만 안되었다. 진단명을 쓰시오.",
+        "structured": true,
+        "legacySource": true,
+        "headerHtml": "",
+        "bodyHtml": "",
+        "originalAnswerText": "당뇨 있고 복시도 있다는 점으로 미루어 보아 마비성 사시에 가까워 보입니다.\n마비사시 원인 3가지: 원인으로 젊은 사람에서 trauma, 40~50 대에서 뇌혈관 순환장애(CN3 손상에서 동공 침범 X, 당뇨,\n고혈압, 흡연), 두개강내 염증, 그리고 뇌종양 등의 mass effect가 있습니다.\n답: 마비성 사시",
+        "originalQuestionText": "당뇨가 있는 50세 남자환자가 사물이 두개로 보여 왔다. 검사시 정면주시시 우안 내사시를 보이며 우안의 외전만 안되었다. 진단명을 쓰시오.\n",
+        "pdfPage": 163,
+        "sourceDocument": "eye.pdf",
+        "sourcePages": [
+          {
+            "page": 163,
+            "src": "assets/sources/eye/p0163.webp",
+            "rect": [
+              22,
+              176,
+              576.32,
+              226
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "page": 163,
+            "src": "assets/sources/eye/p0163.webp",
+            "rect": [
+              22,
+              239,
+              576.32,
+              335
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 163,
+        "sourceMatch": "document-region",
+        "explanationPolicy": "source-first-v1",
+        "unnumbered": false
+      }
+    ],
+    "lm3": [
+      {
+        "no": "extra-011-580",
+        "section": "진단검사의학",
+        "year": 2025,
+        "source": "2025 3학년 진단검사의학 / 번호 미상",
+        "header": "**[2025 3학년 진단검사의학 / 번호 미상]**",
+        "mode": "A",
+        "flag": false,
+        "choices": [
+          "Albumin/globulin 0.6",
+          "fibrinogen 감소",
+          "혈청단백전기영동에서 polyclonal gammopathy 소견이다.",
+          "Bilirubin 증가",
+          "칼슘수치 감소"
+        ],
+        "answer": [
+          1
+        ],
+        "answerText": "①",
+        "manualReview": false,
+        "images": [],
+        "images_a": [],
+        "stem": "전기영동검사 소견이다. 이 질환에서 나타날 수 있는 소견은?",
+        "structured": true,
+        "legacySource": true,
+        "headerHtml": "",
+        "bodyHtml": "",
+        "originalAnswerText": "γ 영역의 좁고 높은 단클론 spike(M-spike) → monoclonal gammopathy, 다발골수종 소견이다. 글로불린(M단백)\n이 증가해 albumin/globulin 비가 역전된다(정상 1.2~2.2 → 1 미만).\n· ② 피브리노겐은 혈청 전기영동과 무관(혈청에는 피브리노겐이 없음)\n· ③ γ 영역의 좁고 뾰족한 spike이므로 monoclonal gammopathy. polyclonal은 감염·염증에서 보이는 넓고 완만한 γ\n증가\n· ④ 빌리루빈 증가는 골수종 소견이 아님\n· ⑤ 골수종은 골파괴로 고칼슘혈증(감소 아님) – 본3 23-09에서도 같은 오답 보기\n핵심 정리 – 단백 전기영동 (1-6,7 임상화학검사 서브노트)\n· 전기영동을 해 보면 알부민, 알파, 베타, 감마 등의 분획이 나눠지는데 맨 왼쪽 알부민을 제외한 나머지 알파·베타·감\n마는 모두 글로불린의 분획임. 각 분획의 증감 패턴을 활용해 환자의 상태를 rule out할 때 도움을 받을 수 있음.\n· F 그래프는 paraprotein을 보기 위한 검사로 감마 분획이 높게 올라 있는 monoclonal gammopathy 소견, 다발성 골\n수종에서 흔히 보임.\n· F와 감별해야 할 그래프가 E 그래프의 polyclonal gammopathy 소견으로, 악성 질환이 아닌 감염이나 염증 등에서 보\n이는 완만하게 증가된 소견.\n· Albumin에서 globulin으로 가면서 특정 분획이 증가된 fragmentation을 보일 경우, 거기에 해당하는 물질을 과도하\n게 생성하는 monoclonal gammopathy가 있다는 것을 추정해 볼 수 있음.\n· Protein immunofixation: paraprotein을 구체적으로 보기 위해 각 밴드마다 고유의 항체를 붙이고 감마 글로불린 중\n어떤 분획이 증가했는지 확인. 기출: Ig heavy chain(G, A, M) 중 G type, light chain(κ, λ) 중 κ type → 'IgG, kappa\ntype monoclonal gammopathy'(poly가 아니라 mono인 것 숙지 – 교수님 강조). 올해는 immunofixation 사진보다\n전기영동 소견을 더 중요하게 볼 것.\n· 기출(M-spike 사진): 정상인은 albumin이 더 많지만 M-spike가 있으면 globulin이 albumin보다 높아 A/G 비가 역전\n됨(multiple myeloma의 중요한 소견). 주로 multiple myeloma에서 볼 수 있음. 직접법이 아니라 간접법으로 전해\n질을 측정할 때 가성저나트륨혈증. 면역고정전기영동은 M-단백을 확진하는 데 이용되며 경쇄와 중쇄의 유형을 알\n수 있음.\n(근거: 1-6,7 임상화학검사 – IV. 단백 3) Protein Electrophoresis, 단원별 기출 정리)",
+        "originalQuestionText": "전기영동검사 소견이다. 이 질환에서 나타날 수 있는 소견은?\n① Albumin/globulin 0.6\n② fibrinogen 감소\n③ 혈청단백전기영동에서 polyclonal gammopathy 소견이다.\n④ Bilirubin 증가\n⑤ 칼슘수치 감소",
+        "pdfPage": 11,
+        "sourceDocument": "lm3.pdf",
+        "sourcePages": [
+          {
+            "page": 11,
+            "src": "assets/sources/lm3/p0011.webp",
+            "rect": [
+              22,
+              577,
+              576.32,
+              614
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          },
+          {
+            "page": 12,
+            "src": "assets/sources/lm3/p0012.webp",
+            "rect": [
+              22,
+              64,
+              576.32,
+              479
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "page": 12,
+            "src": "assets/sources/lm3/p0012.webp",
+            "rect": [
+              22,
+              501,
+              576.32,
+              746
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          },
+          {
+            "page": 13,
+            "src": "assets/sources/lm3/p0013.webp",
+            "rect": [
+              22,
+              65,
+              576.32,
+              313
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 12,
+        "sourceMatch": "document-region",
+        "explanationPolicy": "source-first-v1",
+        "unnumbered": true,
+        "questionNotice": "출제 자료에서 빠진 보기를 보완한 복원안을 사용했습니다.",
+        "questionFigureRegions": [
+          {
+            "page": 12,
+            "src": "assets/sources/lm3/p0012.webp",
+            "rect": [
+              53,
+              70,
+              314,
+              250
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ]
+      },
+      {
+        "no": "extra-013-339",
+        "section": "진단검사의학",
+        "year": 2025,
+        "source": "2025 3학년 진단검사의학 / 번호 미상",
+        "header": "**[2025 3학년 진단검사의학 / 번호 미상]**",
+        "mode": "A",
+        "flag": false,
+        "choices": [
+          "빈혈에서 감소한다.",
+          "피브리노겐 감소증에서 감소한다.",
+          "유전 구형 적혈구증에서 증가한다.",
+          "감염 염증이 있을때 감소한다",
+          "호지킨 림프종에서 높은 경우 좋은 예후를 시사한다."
+        ],
+        "answer": [
+          2
+        ],
+        "answerText": "②",
+        "manualReview": false,
+        "images": [],
+        "images_a": [],
+        "stem": "ESR에 대한 설명으로 옳은 것은?",
+        "structured": true,
+        "legacySource": true,
+        "headerHtml": "",
+        "bodyHtml": "",
+        "originalAnswerText": "ESR은 항응고 혈액에서 적혈구가 1시간 동안 가라앉는 거리다. 피브리노겐·글로불린 같은 혈장 단백이 적혈구 표\n면의 음전하를 줄여 rouleaux 형성을 촉진하면 증가한다. 그래서 피브리노겐이 감소하면 ESR도 감소한다.\n· ① 빈혈: 적혈구가 적으면 더 빨리 가라앉아 증가\n· ③ 구형·겸상적혈구 등 모양 이상: rouleaux 형성이 어려워 감소\n· ④ 감염·염증: 급성기 단백(피브리노겐) 증가로 증가\n· ⑤ 호지킨 림프종에서 ESR 상승은 불량 예후 인자\n· 그 외 증가: 다발골수종, 임신, 고령, 여성 / 감소: 적혈구증가증, 저피브리노겐혈증, 극심한 백혈구 증가",
+        "originalQuestionText": "ESR에 대한 설명으로 옳은 것은?\n① 빈혈에서 감소한다.\n② 피브리노겐 감소증에서 감소한다.\n③ 유전 구형 적혈구증에서 증가한다.\n④ 감염 염증이 있을때 감소한다\n⑤ 호지킨 림프종에서 높은 경우 좋은 예후를 시사한다.",
+        "pdfPage": 13,
+        "sourceDocument": "lm3.pdf",
+        "sourcePages": [
+          {
+            "page": 13,
+            "src": "assets/sources/lm3/p0013.webp",
+            "rect": [
+              22,
+              336,
+              576.32,
+              462
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "page": 13,
+            "src": "assets/sources/lm3/p0013.webp",
+            "rect": [
+              22,
+              485,
+              576.32,
+              635
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 13,
+        "sourceMatch": "document-region",
+        "explanationPolicy": "source-first-v1",
+        "unnumbered": true
+      },
+      {
+        "no": "extra-013-661",
+        "section": "진단검사의학",
+        "year": 2025,
+        "source": "2025 3학년 진단검사의학 / 번호 미상",
+        "header": "**[2025 3학년 진단검사의학 / 번호 미상]**",
+        "mode": "A",
+        "flag": false,
+        "choices": [
+          "46,XY,del(5)(q13)",
+          "46,XX,del(4)(p15.3)",
+          "46,XX,del(5)(p15.2)",
+          "45,XX,der(14;21)(q10;q10)",
+          "46,XX,der(14;21)(q10;q10),+21"
+        ],
+        "answer": [
+          4
+        ],
+        "answerText": "④",
+        "manualReview": false,
+        "images": [],
+        "images_a": [],
+        "stem": "다음 염색체 이상 중 정상 표현형인 사람의 유전자 서열은?",
+        "structured": true,
+        "legacySource": true,
+        "headerHtml": "",
+        "bodyHtml": "",
+        "originalAnswerText": "45,XX,der(14;21)(q10;q10)은 acrocentric 염색체인 14번과 21번 사이의 로버트슨 전좌다. 유전정보가 거의 없는\np arm만 떨어져 나가 유전물질 증감이 없는 균형 재배열이므로 표현형은 정상이다(전좌형 보인자). ⑤\n46,XX,der(14;21)(q10;q10),+21은 21번 장완이 하나 더 있는 전좌형 다운증후군이다.\n①~③은 결실(deletion)이 일어난 불균형 재배열로 표현형에 이상이 생긴다. ② 46,XX,del(4)(p15.3)은 Wolf-Hirschhorn\n증후군, ③ 46,XX,del(5)(p15.2)는 Cri-du-chat 증후군이다(세포유전 서브노트 22-7 풀이).\n핵심 정리 – 세포유전검사 (1-4세포유전검사 서브노트)\n· 염색체는 p arm 길이에 따라 Metacentric(p, q arm 길이 비슷), Submetacentric(p arm이 q arm보다 짧음), Acrocentric\n으로 구분.\n· Acrocentric: p arm이 매우 짧고(거의 X), 이 짧은 p arm에는 유의미한 유전정보가 없어 날아가더라도 전체 유전자에\n큰 영향을 주지 못함. 13~15, 21, 22번 염색체가 해당(이 파트 유일 강조) → 45,XX,der(14;21)(q10;q10)에서 정상적\n인 표현형을 기대할 수 있는 이유.\n· 균형 재배열(balanced): 재배열이 유전자의 양에 영향을 주지 않음 / 불균형 재배열(unbalanced): 재배열로 인해 유전\n자의 소실 또는 획득이 일어남.\n· 로버트슨전좌(Robertsonian, ppt 빨간 글씨): acrocentric chromosome 간의 전좌(두 염색체 모두 acrocentric이어야\n함). 두 개의 acrocentric 염색체의 p arm이 떨어져 나가고 남은 q arm 두 개가 붙어 '하나의 염색체'가 됨 =\nder(14;21)(q10q10)(q10은 동원체). 유전적으로 의미 없는 p arm이 떨어져 나간 것이므로 표현형은 정상.\n· 14번-21번 로버트슨전좌 보인자가 정상 배우자를 만나면 생식세포 6가지 중 태어나는 것은 3가지: 정상 / 균형 재배\n열된 전좌(보인자) / 전좌로 인한 다운증후군(46,XY,der(14;21)(q10q10),+21).\n· 일반적인 비분리로 다운증후군 환아를 출산한 부부가 다음 출산 시 다시 낳을 위험성은 약 1%. 부모 중 전좌형 보인\n자가 있었다면 훨씬 높은 재발위험 → 다운증후군 환아가 태어나면 반드시 부모 염색체검사. (de novo면 다음 자녀\n특별히 위험 X, 전좌형 보인자 부모면 위험 증가)\n· 기출 22-7 오답: 46,XY,del(5)(q13), 46,XX,del(4)(p15.3)(Wolf-Hirschhorn), 46,XX,del(5)(p15.2)(Cri-du-chat) → deletion\n이 발생해 표현형에 영향.\n· 염색체 명명법(ISCN, 올해 강조점 추가): add = 특정 염색체 팔의 끝(말단)에 비정상적인 유전 물질이 부착되어 길이\n가 길어졌음. 예) 46,XX,add(1)(p36) / idem = 여러 클론에서 하위 클론이 주요 클론의 모든 염색체 이상을 그대로\n가질 때 반복하지 않고 쓰는 기호 / .ish = FISH 결과(야마, 정의만 알면 풀 수 있는 정도)\n(근거: 1-4세포유전검사 – Ⅰ. 염색체 구조, Ⅱ. 염색체 이상, Ⅲ. 염색체 명명법, 기출정리)",
+        "originalQuestionText": "다음 염색체 이상 중 정상 표현형인 사람의 유전자 서열은?\n① 46,XY,del(5)(q13)\n② 46,XX,del(4)(p15.3)\n③ 46,XX,del(5)(p15.2)\n④ 45,XX,der(14;21)(q10;q10)\n⑤ 46,XX,der(14;21)(q10;q10),+21",
+        "pdfPage": 13,
+        "sourceDocument": "lm3.pdf",
+        "sourcePages": [
+          {
+            "page": 13,
+            "src": "assets/sources/lm3/p0013.webp",
+            "rect": [
+              22,
+              658,
+              576.32,
+              766
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          },
+          {
+            "page": 14,
+            "src": "assets/sources/lm3/p0014.webp",
+            "rect": [
+              22,
+              65,
+              576.32,
+              221
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "page": 14,
+            "src": "assets/sources/lm3/p0014.webp",
+            "rect": [
+              22,
+              243,
+              576.32,
+              760
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 14,
+        "sourceMatch": "document-region",
+        "explanationPolicy": "source-first-v1",
+        "unnumbered": true,
+        "questionNotice": "출제 자료에서 빠진 보기를 보완한 복원안을 사용했습니다."
+      },
+      {
+        "no": "extra-015-92",
+        "section": "진단검사의학",
+        "year": 2025,
+        "source": "2025 3학년 진단검사의학 / 번호 미상",
+        "header": "**[2025 3학년 진단검사의학 / 번호 미상]**",
+        "mode": "A",
+        "flag": false,
+        "choices": [
+          "일반 혈액배양 검사의 배양 기간은 7일이다.",
+          "일반적인 혈액배양으로 Mycobacterium과 진균도 검출할 수 있다.",
+          "균혈증 진단의 양성률을 높이기 위해 채혈량과 채혈 횟수를 늘리는 것이 중요하다.",
+          "1세 미만의 영아에서는 1회만 채혈한다.",
+          "말초혈액 채혈 없이 카테터에서 채혈하는 것이 권장된다."
+        ],
+        "answer": [
+          3
+        ],
+        "answerText": "③",
+        "manualReview": false,
+        "images": [],
+        "images_a": [],
+        "stem": "혈액배양 검사에 대한 설명으로 옳은 것은?",
+        "structured": true,
+        "legacySource": true,
+        "headerHtml": "",
+        "bodyHtml": "",
+        "originalAnswerText": "혈액배양의 양성률을 높이려면 채혈량과 횟수를 늘려야 한다(1회로는 오염 구분 X).\n· ① 일반(routine) 혈액배양은 호기성·혐기성 배양병으로 장비를 이용해 5일 배양한다(7일 아님)\n· ② Mycobacterium과 Fungi는 별도의 배양이 필요하다\n· ④ 소아는 채혈량이 적으므로(blood volume의 1% 미만) 최소한 두 번은 채혈한다\n· ⑤ 오염 가능성 때문에 말초혈액 채혈 없이 카테터에서만 채혈하는 것은 피해야 한다(말초혈액과 동시에 채혈)\n핵심 정리 – Blood culture (1-3 임상미생물검사 서브노트)\n· Blood에서 균이 나오면 위험: 그람음성균 치사율 10%, Candida 등 yeast 치사율 30%.\n· 목적: 균혈증 확인, 원인균 확인과 동정, 감수성 프로파일 제공. 균혈증 확률이 낮은 환자는 검사 자제(예: 다른 요소 없\n는 단순 발열) – 채혈 과정의 contamination으로 3% 정도 위양성, 불필요한 치료.\n· 양성률을 높이려면 채혈량과 횟수 증가. 1회로는 오염 구분 X.\n· 피부 상재균의 오염 → 상재균이면서도 감염을 일으킬 수 있으므로(commensal pathogen) 감염인지 오염인지 감별:\nBacillus spp. / Corynebacterium spp. / Propionibacterium spp. / coagulase-negative staphylococci / viridans\ngroup streptococci / Aerococcus spp. / Micrococcus spp.\n· 위음성: 항응고제에 의한 일부 세균 증식 억제(Neisseria, S. moniliformis, Peptostreptococcus, M. catarrhalis, G.\nvaginalis), 증식이 매우 까다롭거나 매우 천천히 증식하는 세균.\n· 카테터 채혈: 오염 가능성으로 말초혈액 채혈 없이 카테터에서만 채혈은 피해야 함 → 말초혈액이랑 동시에 채혈.\n· 시기·양: 항생제 투여 전 / 1회당 20 cc(호기성, 혐기성 각 10 cc), 총 40~60 cc / 2~4회(2회 이상). 과거의 30분 간격\n채혈 내용은 요즘은 없음.\n· Routine blood culture: aerobic and anaerobic culture, 5일 배양(장비 이용). Mycobacterium과 Fungi는 별도의 배양.\n· 소아: 채혈량 blood volume의 1% 미만, 최소한 두 번은 채혈. Aerobic culture 0.5~5 cc, 5 cc 미만은 pediatric bottle.\n특별한 경우(무산소성 감염 의심)가 아니라면 무산소성 배양은 하지 않음.\n(근거: 1-3 임상미생물검사 – 3. Laboratory Diagnosis by Organ System, Blood culture)",
+        "originalQuestionText": "혈액배양 검사에 대한 설명으로 옳은 것은?\n① 일반 혈액배양 검사의 배양 기간은 7일이다.\n② 일반적인 혈액배양으로 Mycobacterium과 진균도 검출할 수 있다.\n③ 균혈증 진단의 양성률을 높이기 위해 채혈량과 채혈 횟수를 늘리는 것이 중요하다.\n④ 1세 미만의 영아에서는 1회만 채혈한다.\n⑤ 말초혈액 채혈 없이 카테터에서 채혈하는 것이 권장된다.",
+        "pdfPage": 15,
+        "sourceDocument": "lm3.pdf",
+        "sourcePages": [
+          {
+            "page": 15,
+            "src": "assets/sources/lm3/p0015.webp",
+            "rect": [
+              22,
+              89,
+              576.32,
+              346
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "page": 15,
+            "src": "assets/sources/lm3/p0015.webp",
+            "rect": [
+              22,
+              369,
+              576.32,
+              763
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          },
+          {
+            "page": 16,
+            "src": "assets/sources/lm3/p0016.webp",
+            "rect": [
+              22,
+              65,
+              576.32,
+              113
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 15,
+        "sourceMatch": "document-region",
+        "explanationPolicy": "source-first-v1",
+        "unnumbered": true,
+        "questionNotice": "출제 자료에서 빠진 보기를 보완한 복원안을 사용했습니다."
+      },
+      {
+        "no": "extra-016-139",
+        "section": "진단검사의학",
+        "year": 2025,
+        "source": "2025 3학년 진단검사의학 / 번호 미상",
+        "header": "**[2025 3학년 진단검사의학 / 번호 미상]**",
+        "mode": "A",
+        "flag": false,
+        "choices": [
+          "PCR",
+          "Sanger sequencing",
+          "NGS",
+          "미복원",
+          "미복원"
+        ],
+        "answer": [],
+        "answerText": "",
+        "manualReview": true,
+        "images": [],
+        "images_a": [],
+        "stem": "다음 중 생화학 검사를 고르시오.",
+        "structured": true,
+        "legacySource": true,
+        "headerHtml": "",
+        "bodyHtml": "",
+        "originalAnswerText": "답: ( 판단 불가 )\nPCR, Sanger sequencing, NGS는 모두 핵산을 대상으로 하는 분자유전검사다. 원본 학생문제(13주차 2번, Sanger\n기법 고르기)의 보기가 PCR/Sanger/전기영동/크로마토그래피/Western blot이었으므로, 미복원 보기 중 전기영동·크로\n마토그래피 같은 화학적 분석법이 답이었을 가능성이 있다.\n핵심 정리 – 분자유전검사 (1-5 분자유전검사 서브노트)\n· 분자유전검사의 종류: Basic Target Amplification, PCR-Hybridization, PCR-RFLP, PCR-RFMP, PCR-PAGE, Methylation-\nSpecific PCR, PCR-SSCP, Sequencing(Sanger), Nested-PCR, Real-time PCR, Chromosome, ISH, FISH, SISH, MLPA\n등.\n· PCR의 원리: 세 가지 과정의 반복으로 특정 서열을 증폭. Denaturation(94~96℃, DNA 수소결합을 끊고 이중가닥 분\n리) → Annealing(68℃, 프라이머가 붙어 가닥 연장 시작점) → Elongation(72℃, polymerase에 의한 DNA 가닥 연\n장). 제일 중요한 건 프라이머(보통 20 bp, 비특이적 결합을 피하려고 좀 길게).\n· rRT-PCR(COVID-19): target genes E, RdRp, N, S. RNA는 불안정해 cDNA로 바꿔서 증폭(random primers, oligo dT,\nreverse transcriptase). Real-time PCR은 5′에 형광물질 F, 3′에 억제물질 Q → 증폭되며 Q가 떨어져 형광 발현을 실\n시간 측정. Ct = threshold와 증폭곡선이 만나는 cycle 수, 처음 핵산이 많을수록 Ct가 작음(반비례). Ct cut-off 안에\nthreshold를 넘으면 양성.\n· Sanger sequencing: 해상도가 높아 CNV(결실·중복)는 확인할 수 없음 → 유전자의 양을 측정하는 MLPA 사용(FAP 케\n이스: APC exon 9-16 deletion).\n· MLPA: 탐침자를 표적지에 교잡시킨 후 ligation시키고 그 산물을 PCR로 증폭해 표적지의 존재 여부/농도를 확인.\nSanger로 확인되지 않는 CNV를 발견하는 방법.\n· NGS 종류: Whole genome sequencing(인트론·엑손 모두) / Whole exome sequencing(엑손만) / Targeted gene\npanel(필요한 유전자만).\n· NGS Depth of coverage(짤야): 특정 염기 반복 리딩 수, 커질수록 검사의 정확도가 증가.\n· Microarray: RNA expression array, array CGH(aCGH), Genotyping/SNP array, DNA methylation array. SNP array로\n중복·결실 정보.\n· 화학검사(분광광도법, CIA, 전기영동, 크로마토그래피, 질량분석)는 핵산이 아닌 물질의 농도·분획을 측정 – 2번 문제\n의 핵심 정리 참고\n(근거: 1-5 분자유전검사 – 2. 분자유전검사의 종류, 7. Microarray, 9. PCR, 10. case, 11. NGS)",
+        "originalQuestionText": "다음 중 생화학 검사를 고르시오.\n① PCR\n② Sanger sequencing\n③ NGS\n④ 미복원\n⑤ 미복원",
+        "pdfPage": 16,
+        "sourceDocument": "lm3.pdf",
+        "sourcePages": [
+          {
+            "page": 16,
+            "src": "assets/sources/lm3/p0016.webp",
+            "rect": [
+              22,
+              136,
+              576.32,
+              262
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "page": 16,
+            "src": "assets/sources/lm3/p0016.webp",
+            "rect": [
+              22,
+              285,
+              576.32,
+              747
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          },
+          {
+            "page": 17,
+            "src": "assets/sources/lm3/p0017.webp",
+            "rect": [
+              22,
+              65,
+              576.32,
+              113
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 16,
+        "sourceMatch": "document-region",
+        "explanationPolicy": "source-first-v1",
+        "unnumbered": true,
+        "questionNotice": "④와 ⑤가 빠져 원문에서도 정답을 확정하지 못했습니다.",
+        "questionSourceAfterAnswer": true
+      },
+      {
+        "no": "extra-017-139",
+        "section": "진단검사의학",
+        "year": 2025,
+        "source": "2025 3학년 진단검사의학 / 번호 미상",
+        "header": "**[2025 3학년 진단검사의학 / 번호 미상]**",
+        "mode": "A",
+        "flag": false,
+        "choices": [
+          "강직성 척추염은 HLA-질병 연관성이 보고된 최초의 사례이며 HLA-B27이 질병감수성과 강력한 연관성이 있는 것이 입증되었다.",
+          "만성소화장애증(Celiac disease) 환자의 95%는 HLA-DQ2를 발현하며, HLA가 병인에 관여하는 기전은 글루텐 제시를 통한 T세포 반응 유도이다.",
+          "류마티스관절염은 DRB1 대립유전자의 β-chain 67~74번 공통 구조(shared epitope)가 질병연관성에 관여하는 것으로 알려져 있다.",
+          "제1형 당뇨병은 HLA class I 유전자가 전체 유전 요인의 약 40%를 설명하며, 가장 흔하게 감수성을 보이는 대립유전자는 HLA-A02:01이다.",
+          "탈력 발작이 동반된 기면증 환자의 88–98%에서 HLA-DQB1*06:02가 양성이며, 환자–대조군 연구에서 해당 대립유전자의 발현과 관련된 교차비는 100 이상으로 보고되었다."
+        ],
+        "answer": [
+          4
+        ],
+        "answerText": "④",
+        "manualReview": false,
+        "images": [],
+        "images_a": [],
+        "stem": "HLA와 질병 연관성에 대한 설명으로 옳지 않은 것을 고르시오.",
+        "structured": true,
+        "legacySource": true,
+        "headerHtml": "",
+        "bodyHtml": "",
+        "originalAnswerText": "제1형 당뇨병의 주요 원인 유전자는 HLA class II 부위다(전체 유전 요인의 약 42%). 가장 흔한 감수성 대립유전\n자는 DQB1*03:02이고, DQB1*06:02는 저항성을 보인다. class I(HLA-A, -B)은 일부만 기여한다.\n· ① 강직성 척추염: HLA-질병 연관성의 최초 보고, HLA-B27(1973년 교차비 84)\n· ② Celiac disease: 95%가 DQ2(나머지 DQ8), 글루텐을 제시해 T세포 반응을 유도\n· ③ 류마티스관절염: DRB1 β-chain 67~74번 공유 에피토프(LLEQKRAA/LLEQRRAA)\n· ⑤ 탈력발작을 동반한 기면증: 88~98%가 DQB1*06:02 양성, 교차비 100 이상\n· HLA 구조: class I(A·B·C) = α중쇄 + β₂-microglobulin, 모든 유핵세포와 혈소판에 발현, CD8⁺ T세포와 상호작용 / class\nII(DR·DQ·DP) = α·β 사슬, B세포·대식세포·수지상세포 등에 발현, CD4⁺ T세포와 상호작용 / 6번 염색체 단완, 일배\n체형으로 유전(드물게 재조합)\n(근거: 학생출제문제 7주차 3번(박주현) – 교수님 HLA 출제 예고)",
+        "originalQuestionText": "HLA와 질병 연관성에 대한 설명으로 옳지 않은 것을 고르시오.\n① 강직성 척추염은 HLA-질병 연관성이 보고된 최초의 사례이며 HLA-B27이 질병감수성과 강력한 연관성이 있는 것이 입증되었다.\n② 만성소화장애증(Celiac disease) 환자의 95%는 HLA-DQ2를 발현하며, HLA가 병인에 관여하는 기전은 글루텐 제시를 통한 T세포 반응 유도이다.\n③ 류마티스관절염은 DRB1 대립유전자의 β-chain 67~74번 공통 구조(shared epitope)가 질병연관성에 관여하는 것으로 알려져 있다.\n④ 제1형 당뇨병은 HLA class I 유전자가 전체 유전 요인의 약 40%를 설명하며, 가장 흔하게 감수성을 보이는 대립유전자는 HLA-A02:01이다.\n⑤ 탈력 발작이 동반된 기면증 환자의 88–98%에서 HLA-DQB1*06:02가 양성이며, 환자–대조군 연구에서 해당 대립유전자의 발현과 관련된 교차비는 100 이상으로 보고되었다.",
+        "pdfPage": 17,
+        "sourceDocument": "lm3.pdf",
+        "sourcePages": [
+          {
+            "page": 17,
+            "src": "assets/sources/lm3/p0017.webp",
+            "rect": [
+              22,
+              136,
+              576.32,
+              369
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "page": 17,
+            "src": "assets/sources/lm3/p0017.webp",
+            "rect": [
+              22,
+              392,
+              576.32,
+              597
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 17,
+        "sourceMatch": "document-region",
+        "explanationPolicy": "source-first-v1",
+        "unnumbered": true
+      },
+      {
+        "no": "extra-017-697",
+        "section": "학생 출제 연습문제",
+        "year": null,
+        "source": "3학년 진단검사의학 / 15주차 학생 출제 연습문제 1번",
+        "header": "**[3학년 진단검사의학 / 15주차 학생 출제 연습문제 1번]**",
+        "mode": "B",
+        "flag": false,
+        "choices": [
+          "2019 ACR/EULAR 기준에 따르면 ANA 역가가 1:40 이상이면 진단을 위한 필수 조건을 만족한다.",
+          "항SS-A/Ro 항체는 약물 유도성 루푸스(Drug-induced lupus)에서 가장 특징적으로 나타난다.",
+          "항dsDNA 항체는 루푸스에 매우 특이적이며, 수치의 변화가 질병의 활성도를 반영한다.",
+          "항Sm 항체는 민감도가 매우 높아 루푸스 선별 검사로 가장 먼저 권장된다.",
+          "루푸스 활성기에는 면역복합체 형성이 감소하여 혈청 보체(C3, C4) 농도가 상승한다."
+        ],
+        "answer": [
+          3
+        ],
+        "answerText": "③",
+        "manualReview": false,
+        "images": [],
+        "images_a": [],
+        "stem": "전신홍반루푸스(SLE)에 대한 설명 중 가장 적절한 것은?",
+        "structured": true,
+        "legacySource": true,
+        "headerHtml": "",
+        "bodyHtml": "",
+        "originalAnswerText": "항dsDNA 항체는 SLE 진단에 있어 매우 높은 특이도를 가지며 질병의 활성도에 따라 수치가 변하여 루푸스 신염\n(Nephritis)의 경과 관찰과 치료 반응을 확인하는 지표로 사용된다.\n· ① 2019 ACR/EULAR 기준에서 필수 항목(Entry criterion)인 ANA 역가는 1:80 이상이다.\n· ② 약물 유도성 루푸스에서 가장 특징적인 항체는 항히스톤(Anti-histone) 항체이다. 항SS-A/Ro 항체는 쇼그렌 증후\n군이나 신생아 루푸스 등과 관련이 깊다.\n· ④ 항Sm 항체는 루푸스 진단 특이도는 매우 높으나, 민감도가 25~30% 정도로 낮기 때문에 선별 검사로는 부적절하\n다. 선별 검사로는 민감도가 높은 ANA 검사가 우선된다.\n· ⑤ 루푸스 활성기에는 면역복합체가 형성되면서 이를 제거하기 위해 보체가 과도하게 소모된다. 따라서 혈청 보체(C3,\nC4) 농도는 상승하는 것이 아니라 감소한다.",
+        "originalQuestionText": "전신홍반루푸스(SLE)에 대한 설명 중 가장 적절한 것은?\n① 2019 ACR/EULAR 기준에 따르면 ANA 역가가 1:40 이상이면 진단을 위한 필수 조건을 만족한다.\n② 항SS-A/Ro 항체는 약물 유도성 루푸스(Drug-induced lupus)에서 가장 특징적으로 나타난다.\n③ 항dsDNA 항체는 루푸스에 매우 특이적이며, 수치의 변화가 질병의 활성도를 반영한다.\n④ 항Sm 항체는 민감도가 매우 높아 루푸스 선별 검사로 가장 먼저 권장된다.\n⑤ 루푸스 활성기에는 면역복합체 형성이 감소하여 혈청 보체(C3, C4) 농도가 상승한다.",
+        "pdfPage": 17,
+        "sourceDocument": "lm3.pdf",
+        "sourcePages": [
+          {
+            "page": 17,
+            "src": "assets/sources/lm3/p0017.webp",
+            "rect": [
+              22,
+              694,
+              576.32,
+              767
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          },
+          {
+            "page": 18,
+            "src": "assets/sources/lm3/p0018.webp",
+            "rect": [
+              22,
+              65,
+              576.32,
+              125
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "page": 18,
+            "src": "assets/sources/lm3/p0018.webp",
+            "rect": [
+              22,
+              148,
+              576.32,
+              333
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 18,
+        "sourceMatch": "document-region",
+        "explanationPolicy": "source-first-v1",
+        "unnumbered": false,
+        "questionNotice": "자료에 수록된 연습문제입니다. 실제 출제 연도는 확인되지 않았습니다."
+      },
+      {
+        "no": "extra-018-359",
+        "section": "학생 출제 연습문제",
+        "year": null,
+        "source": "3학년 진단검사의학 / 15주차 학생 출제 연습문제 2번",
+        "header": "**[3학년 진단검사의학 / 15주차 학생 출제 연습문제 2번]**",
+        "mode": "B",
+        "flag": false,
+        "choices": [
+          "미세다발혈관염(MPA)은 주로 항PR3 항체(C-ANCA)와 강력한 연관성을 보인다.",
+          "간접면역형광법(IIF)에서 C-ANCA 패턴을 보이면 주로 항MPO 항체와 관련이 있다.",
+          "2017년 가이드라인은 ANCA 연관 혈관염 의심 시 PR3와 MPO 항체 특이 검사를 일차 선별 검사로 권고한다.",
+          "항PR3 항체 검사는 베체트병(Behcet's disease)의 확진을 위해 반드시 수행해야 한다.",
+          "ANCA 연관 혈관염은 주로 대동맥과 같은 대혈관(Large vessel)을 침범하는 질환이다."
+        ],
+        "answer": [
+          3
+        ],
+        "answerText": "③",
+        "manualReview": false,
+        "images": [],
+        "images_a": [],
+        "stem": "항호중구세포질항체(ANCA) 및 혈관염 진단 검사에 대한 설명으로 옳은 것은?",
+        "structured": true,
+        "legacySource": true,
+        "headerHtml": "",
+        "bodyHtml": "",
+        "originalAnswerText": "2017년 개정된 가이드라인(Gating strategy)에 따르면, ANCA 연관 혈관염이 의심될 때 과거처럼 간접면역형광법\n(IIF)을 먼저 하기보다, 위양성이 적고 효율적인 PR3-ANCA와 MPO-ANCA 특이 면역검사를 일차적 선별 검사로 사용하\n도록 권고하고 있다.\n· ① 미세다발혈관염(MPA)은 주로 항MPO 항체(P-ANCA 패턴)와 연관된다. 항PR3 항체(C-ANCA)는 육아종증다발혈관\n염(GPA)과 더 깊은 관련이 있다.\n· ② C-ANCA(세포질형) 패턴은 주로 항PR3 항체와 관련이 있고, P-ANCA(핵주변형) 패턴이 항MPO 항체와 관련이 있\n다.\n· ④ 항PR3 항체 검사는 베체트병이 아닌 육아종증다발혈관염(GPA)의 진단에 사용된다. 베체트병은 주로 구강 궤양, 성\n기 궤양 등의 임상 증상과 HLA-B51 검사 등으로 진단한다.\n· ⑤ ANCA 연관 혈관염(GPA, MPA, EGPA)은 주로 세동맥, 모세혈관, 세정맥 등을 침범하는 소혈관(Small vessel) 혈관염\n이다. 대동맥을 침범하는 것은 타카야스 동맥염과 같은 대혈관 혈관염이다.",
+        "originalQuestionText": "항호중구세포질항체(ANCA) 및 혈관염 진단 검사에 대한 설명으로 옳은 것은?\n① 미세다발혈관염(MPA)은 주로 항PR3 항체(C-ANCA)와 강력한 연관성을 보인다.\n② 간접면역형광법(IIF)에서 C-ANCA 패턴을 보이면 주로 항MPO 항체와 관련이 있다.\n③ 2017년 가이드라인은 ANCA 연관 혈관염 의심 시 PR3와 MPO 항체 특이 검사를 일차 선별 검사로 권고한다.\n④ 항PR3 항체 검사는 베체트병(Behcet's disease)의 확진을 위해 반드시 수행해야 한다.\n⑤ ANCA 연관 혈관염은 주로 대동맥과 같은 대혈관(Large vessel)을 침범하는 질환이다.",
+        "pdfPage": 18,
+        "sourceDocument": "lm3.pdf",
+        "sourcePages": [
+          {
+            "page": 18,
+            "src": "assets/sources/lm3/p0018.webp",
+            "rect": [
+              22,
+              356,
+              576.32,
+              482
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "page": 18,
+            "src": "assets/sources/lm3/p0018.webp",
+            "rect": [
+              22,
+              504,
+              576.32,
+              725
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 18,
+        "sourceMatch": "document-region",
+        "explanationPolicy": "source-first-v1",
+        "unnumbered": false,
+        "questionNotice": "자료에 수록된 연습문제입니다. 실제 출제 연도는 확인되지 않았습니다."
+      },
+      {
+        "no": "extra-018-751",
+        "section": "학생 출제 연습문제",
+        "year": null,
+        "source": "3학년 진단검사의학 / 15주차 학생 출제 연습문제 3번",
+        "header": "**[3학년 진단검사의학 / 15주차 학생 출제 연습문제 3번]**",
+        "mode": "B",
+        "flag": false,
+        "choices": [
+          "항핵항체 (anti-nuclear antibody, ANA)",
+          "인슐린 자가항체 (Insulin autoantibody, IAA)",
+          "항평활근항체 (anti-smooth muscle antibody, SMA)",
+          "항미토콘드리아 항체 (anti-mitochondrial antibody, AMA)",
+          "항갑상선글로불린 항체 (anti-thyroglobulin autoantibody, anti-Tg)"
+        ],
+        "answer": [
+          2
+        ],
+        "answerText": "②",
+        "manualReview": false,
+        "images": [],
+        "images_a": [],
+        "stem": "제1형 당뇨병 진단에 유용한 섬세포 자가항체를 고르시오.",
+        "structured": true,
+        "legacySource": true,
+        "headerHtml": "",
+        "bodyHtml": "",
+        "originalAnswerText": "제1형 당뇨병 진단에 유용한 섬세포 자가항체는 다음과 같이 5개이다.\n· 인슐린 자가항체 (Insulin autoantibody, IAA)\n· 섬세포 세포질 자가항체 (Islet cell cytoplasmic autoantibody, ICA)\n· 글루탐산 탈탄산분해효소 자가항체 (Glutamic acid decarboxylase autoantibody, GADA)\n· 인슐린종-2 연관 자가항체 (Insulinoma-2-associated autoantibody, IA-2A)\n· 아연 수송체-8 자가항체 (Zinc transporter-8 autoantibody, ZnT8A)",
+        "originalQuestionText": "제1형 당뇨병 진단에 유용한 섬세포 자가항체를 고르시오.\n① 항핵항체 (anti-nuclear antibody, ANA)\n② 인슐린 자가항체 (Insulin autoantibody, IAA)\n③ 항평활근항체 (anti-smooth muscle antibody, SMA)\n④ 항미토콘드리아 항체 (anti-mitochondrial antibody, AMA)\n⑤ 항갑상선글로불린 항체 (anti-thyroglobulin autoantibody, anti-Tg)",
+        "pdfPage": 18,
+        "sourceDocument": "lm3.pdf",
+        "sourcePages": [
+          {
+            "page": 18,
+            "src": "assets/sources/lm3/p0018.webp",
+            "rect": [
+              22,
+              748,
+              576.32,
+              766
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          },
+          {
+            "page": 19,
+            "src": "assets/sources/lm3/p0019.webp",
+            "rect": [
+              22,
+              65,
+              576.32,
+              179
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "page": 19,
+            "src": "assets/sources/lm3/p0019.webp",
+            "rect": [
+              22,
+              202,
+              576.32,
+              334
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 19,
+        "sourceMatch": "document-region",
+        "explanationPolicy": "source-first-v1",
+        "unnumbered": false,
+        "questionNotice": "자료에 수록된 연습문제입니다. 실제 출제 연도는 확인되지 않았습니다."
+      },
+      {
+        "no": "extra-019-360",
+        "section": "학생 출제 연습문제",
+        "year": null,
+        "source": "3학년 진단검사의학 / 15주차 학생 출제 연습문제 4번",
+        "header": "**[3학년 진단검사의학 / 15주차 학생 출제 연습문제 4번]**",
+        "mode": "B",
+        "flag": false,
+        "choices": [
+          "자가면역 간염에서는 ANA가 검출되지 않는다.",
+          "원발쓸개관간경화증(PBC)에서 진단에 중요한 항체는 ANCA이다.",
+          "그레이브스병에서 anti-TPO Ab가 검출되어도 anti-TSH receptor Ab에 대한 검사는 필수적이다.",
+          "중증근무력증은 니코틴성 아세틸콜린 수용체에 대한 자가항체에 의해 발생하는 경우가 가장 흔하다.",
+          "원발경화담관염(PSC)은 AMA 양성이다."
+        ],
+        "answer": [
+          4
+        ],
+        "answerText": "④",
+        "manualReview": false,
+        "images": [],
+        "images_a": [],
+        "stem": "장기 특이 자가면역질환의 검사에 대해 올바른 것을 고르시오.",
+        "structured": true,
+        "legacySource": true,
+        "headerHtml": "",
+        "bodyHtml": "",
+        "originalAnswerText": "· ① 자가면역 간질환에서 ANA가 검출될 수 있다.\n· ② 원발쓸개관간경화증(PBC)에서 진단에 중요한 항체는 AMA이다.\n· ③ 그레이브스병에서 goiter, 안구 돌출을 포함한 임상 양상과 함께 anti-TPO Ab, anti-Tg Ab가 검출되면 anti-TSH\nreceptor Ab에 대한 검사 필요없이 진단할 수 있다.\n· ④ 정답\n· ⑤ 원발경화담관염은 ANA, p-ANCA 양성일 수 있으나 AMA는 음성이다.",
+        "originalQuestionText": "장기 특이 자가면역질환의 검사에 대해 올바른 것을 고르시오.\n① 자가면역 간염에서는 ANA가 검출되지 않는다.\n② 원발쓸개관간경화증(PBC)에서 진단에 중요한 항체는 ANCA이다.\n③ 그레이브스병에서 anti-TPO Ab가 검출되어도 anti-TSH receptor Ab에 대한 검사는 필수적이다.\n④ 중증근무력증은 니코틴성 아세틸콜린 수용체에 대한 자가항체에 의해 발생하는 경우가 가장 흔하다.\n⑤ 원발경화담관염(PSC)은 AMA 양성이다.",
+        "pdfPage": 19,
+        "sourceDocument": "lm3.pdf",
+        "sourcePages": [
+          {
+            "page": 19,
+            "src": "assets/sources/lm3/p0019.webp",
+            "rect": [
+              22,
+              357,
+              576.32,
+              483
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "page": 19,
+            "src": "assets/sources/lm3/p0019.webp",
+            "rect": [
+              22,
+              505,
+              576.32,
+              636
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 19,
+        "sourceMatch": "document-region",
+        "explanationPolicy": "source-first-v1",
+        "unnumbered": false,
+        "questionNotice": "자료에 수록된 연습문제입니다. 실제 출제 연도는 확인되지 않았습니다."
+      }
+    ],
+    "os": [
+      {
+        "no": "extra-068-587",
+        "section": "정형외과학",
+        "year": 2026,
+        "source": "2026 4학년 정형외과학 / 번호 미상",
+        "header": "**[2026 4학년 정형외과학 / 번호 미상]**",
+        "mode": "A",
+        "flag": false,
+        "choices": [
+          "방추형(fusiform) 종창",
+          "굴곡건 주행을 따른 압통",
+          "손가락을 약간 굴곡한 자세 유지",
+          "수동 신전(passive extension) 시 심한 통증",
+          "손가락 끝 이상감각"
+        ],
+        "answer": [
+          5
+        ],
+        "answerText": "⑤",
+        "manualReview": false,
+        "images": [],
+        "images_a": [],
+        "stem": "네 번째 손가락 전체가 부어 있는 환자에서 화농성 굴곡건 활막염의 대표적인 징후에 해당하지 않는 것은?",
+        "structured": true,
+        "legacySource": true,
+        "headerHtml": "",
+        "bodyHtml": "",
+        "originalAnswerText": "화농성 굴곡건 활막염의 Kanavel's sign은 fusiform swelling, 약간 굴곡된 자세, 굴곡건을 따른 압통, passive extension 시 심한 통증 4가지입니다.\n이 중 passive extension 시 통증은 초기부터 나타나서 진단에 큰 도움이 됩니다.\n⑤ 손가락 끝 이상감각은 Kanavel's sign이 아닙니다. 손가락 끝 pulp가 팽팽하고 욱신거리면 felon을 생각합니다.\n가시 같은 관통상 후에 잘 생기고 원인균은 S. aureus가 가장 흔합니다. 48시간 이내면 IV 항생제와 부목으로 볼 수 있지만, 좋아지지 않거나 늦게\n오면 절개 배농을 해야 합니다.",
+        "originalQuestionText": "네 번째 손가락 전체가 부어 있는 환자에서 화농성 굴곡건 활막염의 대표적인 징후에 해당하지 않는 것은?\n① 방추형(fusiform) 종창\n② 굴곡건 주행을 따른 압통\n③ 손가락을 약간 굴곡한 자세 유지\n④ 수동 신전(passive extension) 시 심한 통증\n⑤ 손가락 끝 이상감각",
+        "pdfPage": 68,
+        "sourceDocument": "os.pdf",
+        "sourcePages": [
+          {
+            "page": 68,
+            "src": "assets/sources/os/p0068.webp",
+            "rect": [
+              22,
+              584,
+              576.32,
+              687
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "page": 68,
+            "src": "assets/sources/os/p0068.webp",
+            "rect": [
+              22,
+              697,
+              576.32,
+              798
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 68,
+        "sourceMatch": "document-region",
+        "explanationPolicy": "source-first-v1",
+        "unnumbered": true,
+        "questionNotice": "원문에 사진이 없어 기록된 소견으로 대신했습니다."
+      },
+      {
+        "no": "extra-086-312",
+        "section": "정형외과학",
+        "year": 2026,
+        "source": "2026 4학년 정형외과학 / 번호 미상",
+        "header": "**[2026 4학년 정형외과학 / 번호 미상]**",
+        "mode": "A",
+        "flag": false,
+        "choices": [],
+        "answer": [],
+        "answerText": "심수지굴건 건열골절",
+        "manualReview": true,
+        "images": [],
+        "images_a": [],
+        "stem": "농구를 하다가 4번째 손가락 외상을 입고 내원한 환자이다. DIP flexion이 잘 안 되고 DIP flexion을 시킬 때 심한 통증을 호소했다. 진단은?",
+        "structured": true,
+        "legacySource": true,
+        "headerHtml": "",
+        "bodyHtml": "",
+        "originalAnswerText": "정답: 심수지굴건 건열골절\n해설 :\n손가락을 구부린 채로 상대 유니폼을 잡고 있다가 손가락이 강제로 펴지면서 FDP가 원위지골 기저부 수장측에서 떨어지는 손상입니다. 뼛조각이\n같이 떨어지면 건열골절이 됩니다.\n4번째 손가락에서 가장 흔합니다\nPIP를 잡아 고정하고 DIP를 구부려 보라고 했을 때 안 구부러지면 FDP 손상입니다. 원칙적으로 수술을 합니다.",
+        "originalQuestionText": "농구를 하다가 4번째 손가락 외상을 입고 내원한 환자이다. DIP flexion이 잘 안 되고 DIP flexion을 시킬 때 심한 통증을 호소했다. 진단은?\n",
+        "pdfPage": 86,
+        "sourceDocument": "os.pdf",
+        "sourcePages": [
+          {
+            "page": 86,
+            "src": "assets/sources/os/p0086.webp",
+            "rect": [
+              22,
+              309,
+              576.32,
+              357
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerPages": [
+          {
+            "page": 86,
+            "src": "assets/sources/os/p0086.webp",
+            "rect": [
+              22,
+              368,
+              576.32,
+              455
+            ],
+            "size": [
+              595.32,
+              841.92
+            ]
+          }
+        ],
+        "sourceAnswerStartPage": 86,
+        "sourceMatch": "document-region",
+        "explanationPolicy": "source-first-v1",
+        "unnumbered": true,
+        "questionNotice": "원문에 X선 사진이 포함되어 있지 않습니다."
+      }
+    ]
+  }
+}

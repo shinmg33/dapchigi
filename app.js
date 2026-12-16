@@ -13,9 +13,9 @@
   const Groups = window.SCHSubjects;
   const subjects = Groups.subjects;
   const subjectById = new Map(subjects.map(s => [s.id, s]));
-  const allItems = subjects.flatMap(s => s.items);
+  const allItems = Groups.unique(subjects);
   const itemKey = item => `${item.sid}:${item.no}`;
-  const cardId = item => !isSingle() && Groups.members.includes(item.sid) ? `q${item.sid}-${item.no}` : `q${item.no}`;
+  const cardId = item => !isSingle() ? 'q'+Groups.cursor(item,subject().id) : 'q'+item.no;
   const $ = (sel) => document.querySelector(sel);
   const el = (tag, attrs = {}, children = []) => {
     const node = document.createElement(tag);
@@ -137,7 +137,7 @@
   function syncStudyURL() {
     if(location.protocol==='file:')return;
     const params=new URLSearchParams();params.set('subject',subject().id);
-    if(isSingle()&&queue[pos])params.set('question',Groups.cursor(queue[pos]));
+    if(isSingle()&&queue[pos])params.set('question',Groups.cursor(queue[pos],subject().id));
     const defaults={section:'',year:'',yearMode:'since',grade:'',filter:'all',scopeAll:false,query:'',sort:'default'};
     for(const [name,fallback]of Object.entries(defaults))if(studySettings()[name]!==fallback)params.set(name,String(studySettings()[name]));
     params.set('view',prefs.view);
@@ -164,7 +164,8 @@
     const group=Groups.viewId(values.subject);
     if(Groups.members.includes(values.subject)&&!clean.position[group]){const q=Groups.find(subjects,values.subject,prefs.pos[values.subject]);if(q)prefs.pos[group]=Groups.cursor(q);}
     if(keepLinkedFocus){
-      prefs.subject=Groups.viewId(linkedQuestion.sid);prefs.pos[prefs.subject]=Groups.cursor(linkedQuestion);prefs.view='single';
+      if(!subjectById.get(prefs.subject)?.items.includes(linkedQuestion))prefs.subject=Groups.viewId(linkedQuestion.sid);
+      prefs.pos[prefs.subject]=Groups.cursor(linkedQuestion,prefs.subject);prefs.view='single';
     }
     if(before===JSON.stringify([studySettings(),prefs.pos])&&!reset)return false;
     queue=[];pos=0;pending={};peeked.clear();attemptedHere.clear();retrying.clear();openSourcePanels.clear();
@@ -183,10 +184,27 @@
     saveProgress();
   }
 
+  function selectedExam(item) {
+    if (!year && !gradeFilter) return null;
+    const tags = item.examTags || [];
+    const accepts = t => (!gradeFilter || gradeFilter === t.grade) &&
+      window.DapchigiFilters.matchesYear(t,year,yearMode);
+    const paper = item.otherPapers?.find(accepts);
+    const tag = tags.find(accepts);
+    if (paper && (!tag || paper.year > tag.year)) {
+      return {...paper,number:paper.source.split('/ ').pop().replace(/번$/,'')};
+    }
+    return tag;
+  }
+  function unnumbered(item) {
+    const exam=selectedExam(item);
+    return exam ? !exam.number || exam.number==='추가 복원' : item.unnumbered;
+  }
   function examSortKey(item) {
+    if(unnumbered(item))return [4,99999,9];
     const src = item.source || "";
     const m = src.match(/\/\s*([R주단]?-?\d+|\?)\s*번/);
-    const tok = m ? m[1] : "";
+    const tok = selectedExam(item)?.number || (m ? m[1] : "");
     const numM = tok.match(/\d+/);
     const num = numM ? Number(numM[0]) : 99999;
     const kind = tok.startsWith("R") ? 1 : /^[주단]/.test(tok) ? 2 : numM ? 0 : 3;
@@ -196,7 +214,7 @@
   }
 
   function sortItems(items) {
-    if (prefs.sort !== "qnum") return items;
+    if (prefs.sort !== "qnum") return window.DapchigiFilters.placeUnnumbered(items,unnumbered,q=>selectedExam(q)?.year??q.year);
     return [...items].sort((a, b) => {
       const ka = examSortKey(a), kb = examSortKey(b);
       for (let i = 0; i < 3; i++) {
@@ -215,8 +233,7 @@
   function matches(item) {
     const rec = record(item.no, item.sid);
     if (section && item.section !== section) return false;
-    if (!window.DapchigiFilters.matchesYear(item, year, yearMode)) return false;
-    if (gradeFilter && itemGrade(item) !== gradeFilter) return false;
+    if (!window.DapchigiFilters.matchesYear(item, year, yearMode, gradeFilter, itemGrade(item))) return false;
     if (filter === "A" && item.mode !== "A") return false;
     if (filter === "flag" && !item.flag) return false;
     if (filter === "unsolved" && rec) return false;
@@ -712,6 +729,17 @@
     return details;
   }
 
+  function examHistory(item) {
+    const tags=item.examTags;
+    if(!tags?.length || tags.length===1 && !selectedExam(item))return null;
+    const format=t=>[t.year+'년',t.grade && t.grade+'학년',t.number?t.number+'번':'번호 미상'].filter(Boolean).join(' ');
+    const current=selectedExam(item);
+    return el('details',{class:'exam-history'},[
+      el('summary',{},current ? format(current) : '출제 이력 '+tags.length+'건'),
+      el('ul',{},tags.map(t=>el('li',{},format(t))))
+    ]);
+  }
+
   function renderCard(item) {
     const rec = visibleRecord(item);
     const multi = item.answer.length > 1;
@@ -727,10 +755,12 @@
 
     card.append(
       el("div", { class: "meta" }, [
-        el("span", { class: "no" }, `${Groups.number(item)}번`),
+        el("span", { class: "no" }, `${!scopeAll && item.alsoIn===subject().id ? shortTitle(subjectById.get(item.sid).title)+' ' : ''}${Groups.number(item)}번`),
         el('button',{type:'button',class:'comment-jump','data-icon':'chat',hidden:'',
           'aria-haspopup':'dialog',onclick:openComments},el('span',{class:'comment-tally'})),
         el("span", {}, item.source),
+        examHistory(item),
+        ...(item.otherPapers || []).filter(p=>p.source!==item.source).map(p=>el('span',{class:'source-label'},'· '+p.source)),
         isSingle() ? el("span", {}, `· ${scopeAll ? shortTitle(subjectById.get(Groups.viewId(item.sid)).title) : item.section}`) : null,
         Study.wrongCount(record(item.no,item.sid)) ? el("span", { class: "wrong-count" }, `누적 오답 ${Study.wrongCount(record(item.no,item.sid))}회`) : null,
         item.mode === "A" ? el("span", { class: "badge a" }, "최근 3개년") : null,
@@ -983,7 +1013,7 @@
         sourceSection.append(el('p',{class:'review-caution'},'원문 해설에 주의가 필요합니다. ' + item.aiExplanation.reason));
       }
       const sourceBody = item.sourceExplanationDisputed ? el('details', {class:'related-source-explanation disputed-explanation'}, [el('summary',{},'정정 전 원문 해설 (오류 포함)')]) : sourceSection;
-      sourceBody.append(el('p', {class:'source-label'}, item.recoveredExplanation ? 'PDF에서 복구한 원문 해설' : '원문 해설'));
+      sourceBody.append(el('p', {class:'source-label'}, item.explanationOrigin || (item.recoveredExplanation ? 'PDF에서 복구한 원문 해설' : '원문 해설')));
       if (sourceText) sourceBody.append(el('div', {class:'source-explanation', 'data-hl-zone':readingZone(item,zone)},
         renderTableText(sourceText, item.sourceTables?.explanation)));
       else if (item.imported && item.bodyHtml) {
@@ -1010,6 +1040,18 @@
         zoomImage(src, `${item.no}번 해설 이미지`))));
       const answerSource = renderSourcePanel(item, true);
       if (answerSource) sourceSection.append(answerSource);
+      for (const [i,figure] of (item.answerFigures || []).entries()) {
+        sourceSection.append(renderSourceFigure(figure, `${item.no}번 해설 그림 ${i+1}`));
+      }
+      for (const paper of item.otherPapers || []) {
+        const ref={...paper, sid:item.sid, no:item.no+'@'+paper.sourceDocument};
+        const label=paper.answer.length ? ' · 해당 원문 정답 '+paper.answer.map(n=>CIRCLED[n-1]).join(', ') : '';
+        sourceSection.append(el('details',{class:'related-source-explanation other-paper'},[
+          el('summary',{},'추가 원문 · '+paper.source),
+          el('p',{class:'source-label'},'원문에 따라 보기 순서나 표현이 다를 수 있습니다.'+label),
+          renderSourcePanel(ref),renderSourcePanel(ref,true)
+        ]));
+      }
       for (const part of item.relatedSourceExplanations || []) {
         sourceSection.append(el('details', {class:'related-source-explanation'}, [
           el('summary', {}, `관련 원문 해설 · ${part.no}번`),
@@ -1152,7 +1194,7 @@
     const saved = Groups.find(subjects,prefs.subject,prefs.pos[prefs.subject]);
     const keepKey = queue[pos] ? itemKey(queue[pos]) : saved ? itemKey(saved) : '';
     queue = sortItems(scopeItems().filter(matches));
-    if(linkedQuestion && (scopeAll || Groups.viewId(linkedQuestion.sid)===Groups.viewId(prefs.subject)) && !queue.includes(linkedQuestion)){
+    if(linkedQuestion && (scopeAll || subject().items.includes(linkedQuestion)) && !queue.includes(linkedQuestion)){
       queue.unshift(linkedQuestion);
     }
     const idx = queue.findIndex((it) => itemKey(it) === keepKey);
@@ -1175,7 +1217,7 @@
     $("#activeSubjPill").textContent = shortTitle(subject().title);
     $("#subject").value = subject().id;
     document.title = `SCH library · ${shortTitle(subject().title)}`;
-    prefs.pos[subject().id] = Groups.cursor(item);
+    prefs.pos[subject().id] = Groups.cursor(item,subject().id);
     if(Groups.members.includes(item.sid))prefs.pos[item.sid] = item.no;
     savePrefs();
   }
@@ -1245,7 +1287,7 @@
             role: "button",
             "aria-pressed": String(s.id === curId),
             class: "subject-tab" + (s.id === curId ? " active" : ""),
-            title: `${s.title} · ${solved}/${total} 풀이 (${Math.round(percent)}%)`,
+            title: `${s.term} · ${s.title} · ${solved}/${total} 풀이 (${Math.round(percent)}%)`,
             "aria-label": `${shortTitle(s.title)}, ${total}문항 중 ${solved}문항 풀이, ${Math.round(percent)}퍼센트`,
             onclick: () => selectSubject(s.id),
           },
@@ -1287,7 +1329,7 @@
     window.scrollTo({ top: 0 });
   }
 
-  const ranges=[...new Set(allItems.map(q=>q.year).filter(Number.isInteger))].sort((a,b)=>b-a);
+  const ranges=[...new Set(allItems.flatMap(window.DapchigiFilters.yearsOf))].sort((a,b)=>b-a);
   const progressYear=$('#progressYear');
   function yearOptions(label){
     return [el('option',{value:''},label),...ranges.map(y=>el('option',{value:y},y+'년 이후'))];
@@ -1310,12 +1352,12 @@
     const dialog = $('#accountDialog');
     if (!dialog?.open) return;
     const since=progressYear.value;
-    let solved=0,wrong=0,total=0;
+    const pool=since?allItems.filter(q=>window.DapchigiFilters.matchesYear(q,since)):allItems;
+    const {solved,total}=Groups.completion({items:pool},progress);
+    const wrong=pool.filter(q=>inCollection(q,'wrong')).length;
     const rows=subjects.map(s=>{
       const items=since?s.items.filter(q=>window.DapchigiFilters.matchesYear(q,since)):s.items;
       const meter=Groups.completion({items},progress);
-      total+=meter.total;solved+=meter.solved;
-      wrong+=items.filter(q=>inCollection(q,'wrong')).length;
       return el('li',{},[
         el('strong',{},shortTitle(s.title)),el('span',{},format(meter.solved)+' / '+format(meter.total)),
         el('b',{},meter.total?percentText(meter.percent):'—'),
@@ -1583,9 +1625,10 @@
 
   function resetAll() {
     const sid = subject().id;
-    if (!confirm(`"${subject().title}"\n\n풀이 기록, 필터, 검색을 모두 지우고 첫 문제로 돌아갈까요?`)) return;
+    const shared=subject().items.some(q=>q.alsoIn)?'\n다른 과목과 공유하는 문항의 기록도 함께 초기화됩니다.':'';
+    if (!confirm(`"${subject().title}"\n\n풀이 기록, 필터, 검색을 모두 지우고 첫 문제로 돌아갈까요?${shared}`)) return;
     linkedQuestion=null;
-    for(const id of subject().members || [subject().id])delete progress[id];
+    for(const q of subject().items)if(progress[q.sid])delete progress[q.sid][q.no];
     saveProgress();
     pending = {};
     peeked = new Set();
@@ -1687,7 +1730,7 @@
 
   function fillYears() {
     const sel = $("#year");
-    const years = [...new Set(scopeItems().map((it) => it.year).filter(Boolean))].sort((a, b) => b - a);
+    const years = [...new Set(scopeItems().flatMap(window.DapchigiFilters.yearsOf))].sort((a, b) => b - a);
     if(yearMode==='since'&&ranges.includes(Number(year))&&!years.includes(Number(year))){
       years.push(Number(year));years.sort((a,b)=>b-a);
     }
@@ -1705,11 +1748,11 @@
   function fillGrades() {
     const sel = $("#grade");
     if (!sel) return;
-    const grades = [...new Set(scopeItems().map(itemGrade).filter(Boolean))].sort();
+    const grades = [...new Set(scopeItems().flatMap(q=>[itemGrade(q),...window.DapchigiFilters.papers(q).map(p=>p.grade)]).filter(Boolean))].sort();
     sel.replaceChildren(
       el("option", { value: "" }, "전체 학년"),
       ...grades.map((g) => {
-        const n = scopeItems().filter((it) => itemGrade(it) === g).length;
+        const n = scopeItems().filter(it=>window.DapchigiFilters.matchesYear(it,'',yearMode,g,itemGrade(it))).length;
         return el("option", { value: g }, `${g}학년 (${n})`);
       }),
     );
@@ -1738,12 +1781,15 @@
     const targetQuestion=Groups.find(subjects,urlSubj || prefs.subject,urlQuestion);
     const explicitQuestionLink=Boolean(targetQuestion && !urlParams.has('view'));
     if(targetQuestion){
-      prefs.view='single';prefs.pos[Groups.viewId(targetQuestion.sid)]=Groups.cursor(targetQuestion);
+      prefs.view='single';prefs.pos[prefs.subject]=Groups.cursor(targetQuestion,prefs.subject);
       if(explicitQuestionLink || !matches(targetQuestion))linkedQuestion=targetQuestion;
     }
     $('#search').value=query;
     const sel = $("#subject");
-    for (const s of subjects) sel.append(el("option", { value: s.id }, `${s.title} (${s.items.length})`));
+    for(const term of new Set(subjects.map(s=>s.term))){
+      sel.append(el('optgroup',{label:term},subjects.filter(s=>s.term===term).map(s=>
+        el("option", { value: s.id }, `${s.title} (${s.items.length})`))));
+    }
     sel.value = subject().id;
     sel.hidden = false;
     sel.addEventListener("change", () => selectSubject(sel.value));

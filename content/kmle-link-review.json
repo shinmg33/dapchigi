@@ -3711,9 +3711,10 @@
       "term": "두통",
       "zones": [
         "section",
+        "opening",
         "stem"
       ],
-      "score": 14.13,
+      "score": 15.13,
       "runnerUp": null
     },
     "1129": {
@@ -13663,6 +13664,17 @@
       "score": 18.97,
       "runnerUp": null
     },
+    "42-2": {
+      "target": "book-57/4013",
+      "title": "비정상 자궁출혈",
+      "term": "비정상 자궁출혈",
+      "zones": [
+        "section",
+        "opening"
+      ],
+      "score": 18.97,
+      "runnerUp": null
+    },
     "43": {
       "target": "book-57/4013",
       "title": "비정상 자궁출혈",
@@ -16481,14 +16493,6 @@
       "term": "비정상 자궁출혈",
       "zones": [
         "section"
-      ]
-    },
-    "42-2": {
-      "target": "book-57/4000",
-      "title": "무월경 총론",
-      "term": "무월경",
-      "zones": [
-        "stem"
       ]
     },
     "44": {
@@ -23317,6 +23321,17 @@
       "score": 18.9,
       "runnerUp": null
     },
+    "316": {
+      "target": "book-66/4316",
+      "title": "유방암",
+      "term": "유방암",
+      "zones": [
+        "section",
+        "stem"
+      ],
+      "score": 18.7,
+      "runnerUp": null
+    },
     "317": {
       "target": "book-66/4316",
       "title": "유방암",
@@ -25051,9 +25066,10 @@
       "term": "췌장암",
       "zones": [
         "section",
-        "opening"
+        "opening",
+        "stem"
       ],
-      "score": 18.7,
+      "score": 19.7,
       "runnerUp": "book-61/4146"
     },
     "854": {
@@ -26871,14 +26887,6 @@
       "target": "book-66/4315",
       "title": "양성 유방질환",
       "term": "양성 유방 질환",
-      "zones": [
-        "section"
-      ]
-    },
-    "316": {
-      "target": "book-66/4316",
-      "title": "유방암",
-      "term": "유방암",
       "zones": [
         "section"
       ]
@@ -42321,9 +42329,10 @@
       "title": "뇌종양",
       "term": "수막종",
       "zones": [
-        "correct"
+        "correct",
+        "opening"
       ],
-      "score": 26.7,
+      "score": 27.7,
       "runnerUp": null
     },
     "207": {
@@ -42601,6 +42610,106 @@
       ],
       "score": 27.63,
       "runnerUp": null
+    },
+    "457": {
+      "target": "book-56/3929",
+      "title": "출혈성 뇌졸중",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "458": {
+      "target": "book-56/3927",
+      "title": "뇌혈관 해부학",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "459": {
+      "target": "book-56/3936",
+      "title": "외상성 뇌손상",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "460": {
+      "target": "book-56/3934",
+      "title": "의식장애와 두개내압항진",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "461": {
+      "target": "book-56/3926",
+      "title": "뇌종양",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "462": {
+      "target": "book-67/4341",
+      "title": "척수 손상",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "463": {
+      "target": "book-56/3926",
+      "title": "뇌종양",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "464": {
+      "target": "book-59/4733",
+      "title": "소아청소년기 뇌혈관질환",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "465": {
+      "target": "book-67/4341",
+      "title": "척수 손상",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "466": {
+      "target": "book-56/3937",
+      "title": "이상운동질환",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "467": {
+      "target": "book-54/3877",
+      "title": "고프로락틴혈증",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "468": {
+      "target": "book-56/3927",
+      "title": "뇌혈관 해부학",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "469": {
+      "target": "book-56/3934",
+      "title": "의식장애와 두개내압항진",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "470": {
+      "target": "book-56/3978",
+      "title": "추간판 탈출증",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "471": {
+      "target": "book-56/3927",
+      "title": "뇌혈관 해부학",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "472": {
+      "target": "book-56/3979",
+      "title": "척추협착증",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "473": {
+      "target": "book-56/3926",
+      "title": "뇌종양",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "474": {
+      "target": "book-56/3980",
+      "title": "경추질환",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "476": {
+      "target": "book-56/3980",
+      "title": "경추질환",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "477": {
+      "target": "book-56/3981",
+      "title": "기타 척추질환",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
     },
     "1": {
       "target": "book-56/3932",
@@ -43068,6 +43177,14 @@
       "target": "book-56/3929",
       "title": "출혈성 뇌졸중",
       "term": "거미막하출혈",
+      "zones": [
+        "opening"
+      ]
+    },
+    "120": {
+      "target": "book-56/3929",
+      "title": "출혈성 뇌졸중",
+      "term": "뇌동맥류",
       "zones": [
         "opening"
       ]
@@ -43860,7 +43977,7 @@
     "313": {
       "target": "book-56/3980",
       "title": "경추질환",
-      "term": "cervicalmyelopathy",
+      "term": "경추척수병증",
       "zones": [
         "stem"
       ]
@@ -44524,6 +44641,15 @@
       "title": "출혈성 뇌졸중",
       "term": "거미막하출혈",
       "zones": [
+        "opening"
+      ]
+    },
+    "167-2": {
+      "target": "book-59/4733",
+      "title": "소아청소년기 뇌혈관질환",
+      "term": "모야모야병",
+      "zones": [
+        "correct",
         "opening"
       ]
     },
@@ -45859,6 +45985,11 @@
     }
   },
   "an": {
+    "extra-125-254": {
+      "target": "book-56/3932",
+      "title": "신경계의 구조와 기능",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
     "pdf-0004": {
       "target": "book-67/4328",
       "title": "쇼크",
@@ -46815,6 +46946,41 @@
       ],
       "score": 22.77,
       "runnerUp": null
+    },
+    "extra-048-748": {
+      "target": "book-56/3946",
+      "title": "눈꺼풀, 눈물, 안와 질환",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "extra-070-38": {
+      "target": "book-56/3938",
+      "title": "결막 질환",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "extra-084-328": {
+      "target": "book-56/3940",
+      "title": "백내장",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "extra-134-726": {
+      "target": "book-56/3941",
+      "title": "녹내장",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "extra-156-210": {
+      "target": "book-56/3947",
+      "title": "외안근 질환",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "extra-163-38": {
+      "target": "book-56/3947",
+      "title": "외안근 질환",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "extra-163-179": {
+      "target": "book-56/3947",
+      "title": "외안근 질환",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
     },
     "pdf-0005": {
       "target": "book-56/3942",
@@ -48218,10 +48384,9 @@
     "pdf-0318": {
       "target": "book-56/3941",
       "title": "녹내장",
-      "term": "녹내장성",
+      "term": "녹내장",
       "zones": [
-        "stem",
-        "opening"
+        "stem"
       ]
     },
     "pdf-0319": {
@@ -49210,6 +49375,31 @@
       "score": 20.33,
       "runnerUp": null
     },
+    "extra-011-580": {
+      "target": "book-71/4460",
+      "title": "다발골수종 및 기타 혈액암",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "extra-013-661": {
+      "target": "book-60/4117",
+      "title": "염색체 이상 질환",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "extra-017-697": {
+      "target": "book-55/3912",
+      "title": "전신홍반루푸스",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "extra-018-359": {
+      "target": "book-55/3916",
+      "title": "혈관염",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "extra-018-751": {
+      "target": "book-54/3884",
+      "title": "당뇨병의 임상양상과 진단",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
     "pdf-0012": {
       "target": "book-67/4333",
       "title": "수혈 부작용",
@@ -49350,6 +49540,14 @@
       "zones": [
         "stem",
         "opening"
+      ]
+    },
+    "extra-019-360": {
+      "target": "book-55/3911",
+      "title": "자가면역질환의 개요",
+      "term": "자가면역질환",
+      "zones": [
+        "stem"
       ]
     }
   },
@@ -49885,6 +50083,11 @@
       ],
       "score": 28.83,
       "runnerUp": null
+    },
+    "extra-086-312": {
+      "target": "book-56/3972",
+      "title": "골절 총론",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
     },
     "pdf-0118": {
       "target": "book-56/3969",
@@ -50981,6 +51184,158 @@
       "zones": [
         "stem"
       ]
+    }
+  },
+  "neuro": {
+    "1": {
+      "target": "book-56/3932",
+      "title": "신경계의 구조와 기능",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "2": {
+      "target": "book-56/3965",
+      "title": "현훈",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "3": {
+      "target": "book-56/3928",
+      "title": "허혈성 뇌졸중",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "4": {
+      "target": "book-56/3937",
+      "title": "이상운동질환",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "5": {
+      "target": "book-56/3937",
+      "title": "이상운동질환",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "6": {
+      "target": "book-56/3937",
+      "title": "이상운동질환",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "7": {
+      "target": "book-56/3928",
+      "title": "허혈성 뇌졸중",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "8": {
+      "target": "book-56/3928",
+      "title": "허혈성 뇌졸중",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "9": {
+      "target": "book-56/3925",
+      "title": "뇌수막염",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "10": {
+      "target": "book-59/4083",
+      "title": "중추 신경계의 감염 질환",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "11": {
+      "target": "book-59/4081",
+      "title": "발작 질환",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "12": {
+      "target": "book-56/3932",
+      "title": "신경계의 구조와 기능",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "13": {
+      "target": "book-56/3932",
+      "title": "신경계의 구조와 기능",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "14": {
+      "target": "book-56/3948",
+      "title": "시신경염",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "15": {
+      "target": "book-56/3935",
+      "title": "신경근육 질환",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "16": {
+      "target": "book-56/3934",
+      "title": "의식장애와 두개내압항진",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "17": {
+      "target": "book-60/4105",
+      "title": "소아의 발달",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "18": {
+      "target": "book-69/4424",
+      "title": "수면-각성장애",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "19": {
+      "target": "book-56/3932",
+      "title": "신경계의 구조와 기능",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "20": {
+      "target": "book-56/3925",
+      "title": "뇌수막염",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "21": {
+      "target": "book-69/4424",
+      "title": "수면-각성장애",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "22": {
+      "target": "book-56/3947",
+      "title": "외안근 질환",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "23": {
+      "target": "book-56/3935",
+      "title": "신경근육 질환",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "24": {
+      "target": "book-56/3932",
+      "title": "신경계의 구조와 기능",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "25": {
+      "target": "book-56/3933",
+      "title": "신경학적 진찰",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "26": {
+      "target": "book-56/3937",
+      "title": "이상운동질환",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "27": {
+      "target": "book-56/3931",
+      "title": "발작 및 뇌전증",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "28": {
+      "target": "book-56/3928",
+      "title": "허혈성 뇌졸중",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "29": {
+      "target": "book-56/3965",
+      "title": "현훈",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
+    },
+    "30": {
+      "target": "book-56/3932",
+      "title": "신경계의 구조와 기능",
+      "review": "Reviewed question focus rather than incidental disease or broad source section."
     }
   },
   "path": {

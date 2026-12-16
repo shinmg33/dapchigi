@@ -9,11 +9,17 @@ import json
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parent.parent
+SUPPLEMENTS={
+    'ns26g4.pdf':'2026년도 의학과 4학년 신경외과-해설.pdf',
+    'ns25g2.pdf':'2025학년도 의학과 2학년 신경외과학 해설.pdf',
+    'ns26g2.pdf':'본2 -26년도 신경계통학.pdf',
+}
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pdf', action='store_true')
+    parser.add_argument('--supplement-dir', type=Path, help='Folder containing the three original neurology papers')
     args=parser.parse_args()
     data=json.loads((ROOT/'data.js').read_text(encoding='utf-8').removeprefix('window.DAPCHIGI = ').rstrip(';\n'))
     result={'scope':'source extraction and page coverage; not independent medical review','subjects':{},'documents':{}}
@@ -38,6 +44,8 @@ def main():
         if args.pdf:
             import pymupdf as fitz
             source=ROOT/'pdf'/file
+            if args.supplement_dir and file in SUPPLEMENTS:
+                source=args.supplement_dir/SUPPLEMENTS[file]
             assert hashlib.sha256(source.read_bytes()).hexdigest()==doc['sha256'],file
             with fitz.open(source) as pdf:assert len(pdf)==len(doc['pages']),file
             record['pdfVerified']=True

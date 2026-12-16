@@ -10,8 +10,8 @@ class ClinicalReview(unittest.TestCase):
   cls.q={(s['id'],q['no']):q for s in cls.data['subjects'] for q in s['items']}
 
  def test_entire_corpus_has_no_unreviewed_ai_fallback(self):
-  self.assertEqual(len(self.q),9262)
-  self.assertEqual(sum(q.get('legacySource',False) for q in self.q.values()),7733)
+  self.assertEqual(len(self.q),9335)
+  self.assertEqual(sum(q.get('legacySource',False) for q in self.q.values()),7806)
   self.assertEqual(sum('aiExplanation' in q for q in self.q.values()),187)
   for key,q in self.q.items():
    self.assertNotIn('explanationRevision',q,key)

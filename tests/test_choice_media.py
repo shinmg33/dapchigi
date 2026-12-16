@@ -10,8 +10,8 @@ class ChoiceMedia(unittest.TestCase):
         items={(s['id'],q['no']):q for s in data['subjects'] for q in s['items']}
         offline=json.loads((ROOT/'offline-data.js').read_text(encoding='utf8').removeprefix('globalThis.DAPCHIGI_OFFLINE = ').rstrip(';\n'))
         reviewed={k:q for k,q in items.items() if q.get('choiceMedia')}
-        self.assertEqual(len(reviewed),15)
-        self.assertEqual(sum(len(q['choiceMedia']) for q in reviewed.values()),67)
+        self.assertEqual(len(reviewed),16)
+        self.assertEqual(sum(len(q['choiceMedia']) for q in reviewed.values()),72)
         for (sid,no),q in reviewed.items():
             self.assertEqual(set(map(int,q['choiceMedia']))|set(q['choiceMediaMissing']),set(range(1,len(q['choices'])+1)))
             for media in q['choiceMedia'].values():

@@ -29,7 +29,7 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8768/';
  await p.goto(base+'?subject=lm3'); await p.locator('.card').waitFor();await p.locator('.subject-progress > summary').click();
  const gauge=await p.locator('.subject-tab').evaluateAll(buttons=>buttons.map(b=>({text:b.textContent,pct:parseFloat(b.style.getPropertyValue('--solved-percent')),width:parseFloat(getComputedStyle(b,'::before').width)/b.clientWidth*100})));
  const g=gauge.find(b=>b.text.includes('진단검사'));
- assert.ok(Math.abs(g.pct-145/332*100)<.01); assert.ok(Math.abs(g.width-g.pct)<1);
+ assert.ok(Math.abs(g.pct-145/342*100)<.01); assert.ok(Math.abs(g.width-g.pct)<1);
  assert.ok(g.pct<100,'combined progress includes all three grades');
  await p.locator('#subjectTabs').screenshot({path:path.resolve('work/study-gauges-desktop.png')});
  assert.equal(await p.locator('[data-collection="saved"] .collection-count').innerText(),'2','pre-existing notes automatically saved');

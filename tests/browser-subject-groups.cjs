@@ -21,14 +21,14 @@ const root=path.resolve(__dirname,'..'),base=process.env.DAPCHIGI_BASE_URL||'htt
  }
  const a=await setup(true);
  assert.equal(await a.locator('#subject option[value=lm]').count(),1);assert.equal(await a.locator('#subject option[value=lm2],#subject option[value=lm3],#subject option[value=lm4]').count(),0);
- assert.equal(await a.locator('.card').getAttribute('data-sid'),'lm3');assert.equal(await a.locator('.no').innerText(),'122번');assert.match(await a.locator('#stats').innerText(),/3\/332/);
+ assert.equal(await a.locator('.card').getAttribute('data-sid'),'lm3');assert.equal(await a.locator('.no').innerText(),'122번');assert.match(await a.locator('#stats').innerText(),/3\/342/);
  assert.equal(await a.locator('.stem-zone mark').getAttribute('class'),'hl hl-green');await a.locator('.memo-btn').click();assert.match(await a.locator('.memo-box textarea').inputValue(),/lm3/);await a.locator('.memo-btn').click();
  await a.locator('#toggleBar').click();
- for(const [grade,count,sid] of [['2',121,'lm2'],['3',82,'lm3'],['4',129,'lm4']]){
+ for(const [grade,count,sid] of [['2',121,'lm2'],['3',92,'lm3'],['4',129,'lm4']]){
   await a.selectOption('#grade',grade);assert.equal(await a.locator('#total').innerText(),String(count));assert.equal(await a.locator('.card').getAttribute('data-sid'),sid);
  }
  await a.selectOption('#grade','');await a.locator('[data-view=list]').click();
- assert.equal(await a.locator('.card').count(),332);assert.equal(await a.locator('#qlm2-pdf-0001').count(),1);assert.equal(await a.locator('#qlm3-pdf-0001').count(),1);assert.equal(await a.locator('#qlm4-pdf-0001').count(),1);
+ assert.equal(await a.locator('.card').count(),342);assert.equal(await a.locator('#qlm2-pdf-0001').count(),1);assert.equal(await a.locator('#qlm3-pdf-0001').count(),1);assert.equal(await a.locator('#qlm4-pdf-0001').count(),1);
  assert(await a.evaluate(()=>{const ids=[...document.querySelectorAll('[id]')].map(n=>n.id);return ids.length===new Set(ids).size;}));
  for(const [sid,color] of [['lm2','yellow'],['lm3','green'],['lm4','pink']]){
   const card=a.locator(`#q${sid}-pdf-0001`);assert.equal(await card.locator('.stem-zone mark').getAttribute('class'),`hl hl-${color}`);
@@ -38,7 +38,7 @@ const root=path.resolve(__dirname,'..'),base=process.env.DAPCHIGI_BASE_URL||'htt
  await a.locator('[data-collection=wrong]').click();await a.selectOption('#reviewSubject','lm');assert.equal(await a.locator('#total').innerText(),'2');assert.equal(await a.locator('#reviewSubject option[value=lm]').count(),1);
  await a.goto(base+'?subject=lm4&question=pdf-0001');await a.locator('.card[data-sid=lm4]').waitFor();assert.equal(await a.locator('.no').innerText(),'204번');assert.match(a.url(),/subject=lm&question=lm4-pdf-0001/);
  await a.locator('.report-question').click();assert.match(await a.locator('#reportQuestion').innerText(),/^204번/);await a.locator('#reportClose').click();
- await a.locator('#toggleSettings').click();await a.locator('#openOffline').click();assert.equal(await a.locator('#offlineSubject').inputValue(),'lm');assert.equal(await a.locator('#offlineSubject option[value=lm2],#offlineSubject option[value=lm3],#offlineSubject option[value=lm4]').count(),0);assert.match(await a.locator('#offlineSubject option[value=lm]').innerText(),/332/);await a.locator('#closeOffline').click();
+ await a.locator('#toggleSettings').click();await a.locator('#openOffline').click();assert.equal(await a.locator('#offlineSubject').inputValue(),'lm');assert.equal(await a.locator('#offlineSubject option[value=lm2],#offlineSubject option[value=lm3],#offlineSubject option[value=lm4]').count(),0);assert.match(await a.locator('#offlineSubject option[value=lm]').innerText(),/342/);await a.locator('#closeOffline').click();
  await a.locator('#openCanvas').click();await a.waitForFunction(()=>document.querySelector('#canvasEditor').textContent.includes('기존 캔버스'));for(const sid of ['lm2','lm3','lm4'])assert.match(await a.locator('#canvasEditor').innerText(),new RegExp(sid+' 기존 캔버스'));await a.locator('#closeCanvas').click();await a.locator('#closeSettings').click();
  await a.goto(base+'?subject=lm');await a.locator('#toggleBar').click();await a.locator('#filters [data-filter=all]').click();await a.selectOption('#grade','3');
  const email=`lm-${Date.now()}@example.test`,password='Local-tests-only-123!';await a.evaluate(({email,password})=>firebase.auth().createUserWithEmailAndPassword(email,password),{email,password});await a.waitForFunction(()=>SCHContent.state.user);
@@ -47,8 +47,8 @@ const root=path.resolve(__dirname,'..'),base=process.env.DAPCHIGI_BASE_URL||'htt
  await b.waitForFunction(()=>document.querySelector('#subject').value==='lm'&&document.querySelector('#grade').value==='3'&&document.querySelector('.card')?.dataset.no==='pdf-0002');
  assert.equal(await b.locator('.card').getAttribute('data-sid'),'lm3');assert.equal(await b.locator('.no').innerText(),'123번');
  await b.reload();await b.locator('.card[data-sid=lm3][data-no=pdf-0002]').waitFor();assert.equal(await b.locator('#grade').inputValue(),'3');
- const offline=await b.evaluate(()=>DAPCHIGI_OFFLINE.subjects.lm);assert.equal(offline.count,332);assert.equal(offline.files.length,new Set(offline.files).size);
+ const offline=await b.evaluate(()=>DAPCHIGI_OFFLINE.subjects.lm);assert.equal(offline.count,342);assert.equal(offline.files.length,new Set(offline.files).size);
  assert(await b.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert.deepEqual(errors,[]);
  await b.screenshot({path:path.resolve(root,'../../work/content-review/lm-mobile.png'),fullPage:false});
- console.log('Grouped subject passed: 332 questions, grade counts, legacy links/cursors, isolated progress/notes/highlights, unique list cards, combined wrong review/download, old canvases, two-device preferences and reload.');
+ console.log('Grouped subject passed: 342 questions, grade counts, legacy links/cursors, isolated progress/notes/highlights, unique list cards, combined wrong review/download, old canvases, two-device preferences and reload.');
  }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

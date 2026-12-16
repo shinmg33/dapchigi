@@ -7,7 +7,13 @@
   ];
   const members=sets.flatMap(g=>g.parts);
   const viewId=sid=>sets.find(g=>g.parts.includes(sid))?.id||sid;
-  const cursor=q=>members.includes(q.sid)?`${q.sid}-${q.no}`:String(q.no);
+  const cursor=(q,view)=>members.includes(q.sid)||(q.alsoIn && q.alsoIn===view)?`${q.sid}-${q.no}`:String(q.no);
+  // Course terms are independent of the year and grade printed on an exam.
+  const terms=[
+    {label:'3학년 2학기',ids:['pedi','em','og','ob','su','ps','pm','pathology','ent','derm','uro','ns','rm','cs','an','eye','lm','os']},
+    {label:'3학년 1학기',ids:['neuro']}
+  ];
+  const unique=subjects=>[...new Set(subjects.flatMap(s=>s.items))];
   const number=q=>q.displayNo || String(q.no).replace(/^pdf-0*/,'');
   function group(source){
     for(const s of source)for(const q of s.items)q.sid=s.id;
@@ -21,17 +27,26 @@
       merged.items.forEach((q,i)=>q.displayNo=String(i+1));
       result.push(merged);
     }
+    for (const s of result) {
+      s.term=terms.find(t=>t.ids.includes(s.id))?.label || '기타';
+    }
+    // Only the view contains additional references. Never change the storage list.
+    for (const q of unique(result)) {
+      if (!q.alsoIn) continue;
+      const i=result.findIndex(s=>s.id===q.alsoIn);
+      if(i>=0) result[i]={...result[i],items:[...result[i].items,q]};
+    }
     return result;
   }
   function find(subjects,sid,position){
     const subject=subjects.find(s=>s.id===viewId(sid));
-    return subject?.items.find(q=>cursor(q)===position || (q.sid===sid && String(q.no)===String(position)));
+    return subject?.items.find(q=>cursor(q,subject.id)===position || (q.sid===sid && String(q.no)===String(position)));
   }
   function completion(subject,progress){
     const total=subject.items.length,solved=subject.items.filter(q=>Boolean(progress[q.sid]?.[q.no])).length;
     return {total,solved,percent:total?solved/total*100:0};
   }
-  const api={members,viewId,cursor,number,group,find,completion};
+  const api={members,viewId,cursor,number,group,find,completion,unique};
   if(typeof module==='object'&&module.exports)module.exports=api;
   root.SCHSubjects=api;
   if(root.DAPCHIGI)api.subjects=group(root.DAPCHIGI.subjects);

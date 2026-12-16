@@ -24,6 +24,9 @@ from tools.grouped_review import apply_grouped_review
 from tools.source_tables import apply_source_tables
 from tools.editorial_review import apply_editorial_review
 from tools.study_review import apply_study_review
+from tools.neuro_supplement import apply_neuro_supplement
+from tools.exam_repairs import apply_exam_repairs
+from tools.exam_tags import apply_exam_tags
 
 ROOT = Path(__file__).parent
 CONTENT = ROOT / "content"
@@ -250,6 +253,9 @@ def main() -> None:
         print(f"{subj['id']}: {len(batches)}개 묶음, {len(items)}문제")
 
     apply_study_review(subjects, catalog)
+    apply_neuro_supplement(subjects, catalog)
+    apply_exam_repairs(subjects)
+    apply_exam_tags(subjects)
     js = "window.DAPCHIGI = " + json.dumps({"subjects": subjects, 'sourceDocuments': catalog}, ensure_ascii=False) + ";\n"
     (ROOT / "data.js").write_text(js, encoding="utf-8")
 

@@ -1,0 +1,55 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8783/dapchigi/';
+(async()=>{
+ const browser=await chromium.launch({headless:true});
+ try{
+  const p=await browser.newPage({viewport:{width:390,height:845},hasTouch:true,serviceWorkers:'block'});
+  const errors=[];
+  p.on('pageerror',e=>{errors.push(e.message);console.log(e.message)});
+  p.setDefaultTimeout(7000);
+  await p.route('**/cloud-config.js',r=>r.fulfill({contentType:'application/javascript',body:'window.DAPCHIGI_CLOUD=null;'}));
+  const go=async (sid,no,extra='')=>{
+   await p.goto(base+'?subject='+sid+'&question='+no+'&view=single'+extra);
+   await p.locator('#list .card').first().waitFor();
+   const q=p.locator('#list .card').first();
+   assert.equal(await q.getAttribute('data-no'),no.replace(/^(?:ns|lm3)-/,''));
+   assert.equal(await p.inputValue('#subject'),sid);
+   assert.equal(await p.locator('.linked-question-notice').count(),0);
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  };
+  await go('ns','457');
+  assert.equal(await p.locator('#subject optgroup[label="3학년 1학기"] option[value="neuro"]').count(),1);
+  assert.equal(await p.locator('#subject optgroup[label="3학년 2학기"] option[value="ns"]').count(),1);
+  assert.equal(await p.locator('.question-figures img').count(),1);
+  await go('neuro','ns-26','&year=2025&yearMode=exact&grade=2');
+  assert.equal(await p.locator('#list .choice-media').count(),5);
+  await p.locator('#list .choice').nth(1).click();
+  await p.locator('#list .choice.correct').waitFor();
+  assert.equal(await p.evaluate(()=>JSON.parse(localStorage['dapchigi.progress.v1']).ns[26].ok),true);
+  await go('ns','26','&year=2025&yearMode=exact&grade=2');
+  assert.equal(await p.locator('#list .choice.correct').count(),1);
+  await go('neuro','24','&year=2026&yearMode=exact&grade=2');
+  assert.match(await p.locator('#list .choice').nth(3).innerText(),/T2.*T1.*확산.*FLAIR/);
+  await p.locator('#list .choice').nth(3).click();
+  assert.equal(await p.locator('#list .choice.correct').count(),1);
+  await go('ps','276','&year=2026&yearMode=exact&grade=4');
+  assert.match(await p.locator('.meta').innerText(),/번호 미상/);
+  await p.getByRole('button',{name:'해설 보기',exact:true}).first().click();
+  assert.match(await p.locator('.explain').innerText(),/입천장올림근/);
+  await go('lm','lm3-extra-011-580','&year=2025&yearMode=exact&grade=3');
+  assert.equal(await p.locator('.question-figures img').count(),1);
+  await p.setViewportSize({width:1280,height:800});
+  await go('pedi','138','&year=2022&yearMode=exact&grade=2');
+  assert.match(await p.locator('.exam-history summary').innerText(),/2022년 2학년 16번/);
+  await p.locator('#list .choice').nth(2).click();
+  await go('pedi','138','&year=2023&yearMode=exact&grade=4');
+  assert.equal(await p.locator('#list .choice.correct').count(),1);
+  assert.match(await p.locator('.exam-history summary').innerText(),/2023년 4학년 02번/);
+  await go('pedi','479-2','&year=2021&yearMode=exact&grade=3');
+  await p.locator('#list .choice').nth(4).click();
+  assert.match(await p.locator('.explain').innerText(),/불현성 감염/);
+  assert.deepEqual(errors,[]);
+  console.log('Semester groups, shared attempts, original answers, image choices, history filters and separated explanations passed.');
+ } finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1});
