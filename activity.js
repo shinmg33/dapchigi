@@ -116,12 +116,14 @@
     }
     render('replyList',received,allReady,true);render('myComments',mine,ownReady,false);
   }
+  let suspended=false;
   function subscribe(force=false){
     const next=api.state.user?.uid||'';
     if(!force&&next===user)return;
     const run=++generation;
     stop.forEach(f=>f());stop=[];parts=[];reads=owners=previous=creditSignature=null;
-    failed=writing=false;user=next;dismiss();showTab('accountHome');
+    if(!suspended||user!==next){dismiss();showTab('accountHome');}
+    suspended=false;failed=writing=false;user=next;
     $('readReplies').disabled=false;$('earningHelp').hidden=!user;
     draw();
     if(!user||!api.db)return;
@@ -170,7 +172,12 @@
     }));
     stop.push(()=>parts.forEach(p=>p.close()));
   }
-  window.addEventListener('online',()=>{if(failed)subscribe(true);});
+  window.addEventListener('sch:sync-paused',()=>{
+    if(!user||writing)return;
+    suspended=true;++generation;stop.forEach(f=>f());stop=[];
+  });
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&suspended)subscribe(true);});
+  window.addEventListener('online',()=>{if(failed&&!document.hidden)subscribe(true);});
   window.addEventListener('sch:content-state',()=>subscribe());
   subscribe(true);
 })();

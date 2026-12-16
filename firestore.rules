@@ -218,7 +218,44 @@ service cloud.firestore {
         ? removeComment(id,request.resource.data,resource.data)
         : voteChange(id,request.resource.data,resource.data));
     }
-    match /users/{uid}/handwriting/{page} {
+      // Store only one recent visit per account. No email, display name or device ID.
+      match /dailyUsers/{uid} {
+        allow read: if admin();
+        allow create, update: if member() && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['seenAt'])
+          && request.resource.data.seenAt == request.time;
+      }
+      match /serviceStats/firestore {
+        allow read: if admin();
+        allow create, update: if admin()
+          && request.resource.data.keys().hasOnly(['since','asOf','reads','writes','deletes'])
+          && request.resource.data.since is int && request.resource.data.asOf is int
+          && request.resource.data.since <= request.resource.data.asOf
+          && request.resource.data.asOf <= request.time.toMillis()
+          && request.resource.data.reads is int && request.resource.data.reads >= 0
+          && request.resource.data.writes is int && request.resource.data.writes >= 0
+          && request.resource.data.deletes is int && request.resource.data.deletes >= 0;
+      }
+      match /users/{uid}/studyCache/{page} {
+        function mine() { return request.auth != null && request.auth.uid == uid; }
+        function validBundle(d) {
+          return page.matches('^p[0-9]{1,3}$')
+            && d.keys().hasOnly(['part','generation','body'])
+            && d.part is int && d.part >= 0 && d.part < 350 && page == 'p' + string(d.part)
+            && d.body is string && d.body.size() <= 730000
+            && d.generation is string && d.generation.matches('^[0-9a-f]{64}$');
+        }
+        function validIndex(d) {
+          return page=='index' && d.keys().hasOnly(['version','since','count','pages','digest'])
+            && d.version==1 && d.since is int && d.since>=0 && d.since<=request.time.toMillis()
+            && d.pages is int && d.pages>0 && d.pages<=350
+            && d.count is int && d.count>=60 && d.count<=d.pages*100
+            && d.digest is string && d.digest.matches('^[0-9a-f]{64}$');
+        }
+        allow read: if mine();
+        allow create, update: if mine() && (validIndex(request.resource.data) || validBundle(request.resource.data));
+      }
+      match /users/{uid}/handwriting/{page} {
       function ownPage() { return talkMember() && me()==uid; }
       function validSheet(d) {
         return page.matches('^[a-z0-9_]{1,60}~[a-zA-Z0-9_-]{1,60}$')

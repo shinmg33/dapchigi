@@ -1,5 +1,6 @@
 /* Offline app shell and content-addressed subject images. No API calls cached. */
 importScripts('./offline-data.js');
+importScripts('./study-assets.js');
 importScripts('./theory-index.js');
 const RELEASE = self.DAPCHIGI_OFFLINE.version;
 const SHELL = `dapchigi-shell-${RELEASE}`;
@@ -11,6 +12,7 @@ const files = ['index.html', 'style.css', 'data.js', 'filters.js', 'study-core.j
   'discussion.js', 'activity.js', 'discussion.css', 'talk-media.js', 'ink-store.js', 'handwriting.js', 'handwriting.css', 'study-tools.js', 'vendor/katex.min.js', 'vendor/mhchem.min.js', 'vendor/katex.min.css', 'vendor/katex-LICENSE.txt', 'content-core.js', 'content-client.js', 'report-ui.js', 'content.css', 'admin.html', 'admin.js', 'subject-groups.js',
   'theory.html', 'theory.css', 'theory.js', 'theory-index.js', 'kmle-links.js', 'ui.js', 'preferences.js', 'image-sizes.js', 'assets/fonts/PretendardVariable.woff2', 'assets/fonts/OFL.txt', 'icons/library.svg'];
 const theoryBase = new URL(self.DAPCHIGI_THEORY_INDEX.base, base);
+files.push('study-assets.js','sync-pages.js','usage.js');
 const shellURLs = new Set(files.map(path => new URL(path, base).href));
 let assetIndex;
 async function cachedImage(cache, key, hash) {
@@ -62,8 +64,9 @@ self.addEventListener('fetch', event => {
     })());
     return;
   }
-  if (!url.pathname.startsWith(base.pathname)) return;
-  const path = decodeURIComponent(url.pathname.slice(base.pathname.length));
+  const external = SCHAssets.external(url.pathname);
+  if (!external && !url.pathname.startsWith(base.pathname)) return;
+  const path = decodeURIComponent(external ? SCHAssets.key(url.pathname) : url.pathname.slice(base.pathname.length));
   if (path.toLowerCase().endsWith('.pdf')) return;
   if (event.request.mode === 'navigate' && (path === '' || path === 'index.html' || path === 'theory.html' || path === 'admin.html')) {
     const page = path === 'theory.html' || path === 'admin.html' ? path : 'index.html';
@@ -83,7 +86,8 @@ self.addEventListener('fetch', event => {
     const cached = await cachedImage(cache, key.href, hash);
     if (cached) return cached;
     try {
-      const response = await fetch(event.request);
+      const mapped = SCHAssets.path(path);
+      const response = await fetch(!external && mapped!==path ? mapped : event.request);
       if (response.ok) {
         const saving = cache.put(key.href, response.clone()).catch(() => {});
         event.waitUntil(saving);

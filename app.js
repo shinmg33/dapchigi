@@ -23,7 +23,7 @@
       if (k === "class") node.className = v;
       else if (k === "html") node.innerHTML = v;
       else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
-      else node.setAttribute(k, v);
+      else node.setAttribute(k, k==='src' && tag==='img' ? SCHAssets.path(v) : v);
     }
     for (const c of [].concat(children)) if (c != null) node.append(c);
     window.SCHUI?.decorate(node);
@@ -1616,7 +1616,7 @@
     lightboxRegion = region;
     box.querySelector("img").classList.toggle('faint-scan', Boolean(region?.faintScan));
     box.querySelector("img").onload = resizeLightbox;
-    box.querySelector("img").src = src;
+    box.querySelector("img").src = SCHAssets.path(src);
     box.hidden = false;
     $("#lightboxViewport").scrollTo(0, 0);
     resizeLightbox();

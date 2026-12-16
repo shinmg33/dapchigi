@@ -162,3 +162,20 @@ body:has(#notebook[open]) {overflow:hidden}
   #notebookList .notebook-ink {margin:0 0 10px 14px;padding:6px 10px}
   #accountPercent {font-size:1.08rem}
 }
+.usage-head {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.usage-head h2 {margin:0;font-size:1.15rem}
+#usageMeters {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px;margin:14px 0;font-variant-numeric:tabular-nums}
+#usageMeters > div {display:grid;align-content:start;gap:6px;border:1px solid var(--line,#657386);border-radius:12px;padding:14px}
+#usageMeters strong {font-size:1.4rem}
+#usageMeters progress {width:100%;accent-color:var(--accent,#659cff);height:10px}
+#usageMeters span,#usageMeters small {font-size:.86rem;color:var(--muted,inherit)}
+#adminUsage summary {cursor:pointer}
+.report-filter {display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:15px;padding:4px;background:var(--bg);border-radius:12px}
+.report-filter button[aria-pressed="true"] {color:#fff;background:#3059a7;border-color:#4f77c8}
+.report-filter button[aria-pressed="false"] {background:transparent;color:inherit;border-color:transparent}
+.admin-report .reply-summary {white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0;padding:12px;border-left:3px solid var(--accent,#6198ee);background:var(--bg)}
+.admin-report .reply-form {display:grid;gap:8px}
+.admin-report .reply-form[hidden] {display:none}
+.admin-report .reply-form textarea {min-height:120px;resize:vertical}
+.admin-report .reply-summary[hidden] {display:none}
+@media(max-width:540px){#usageMeters{grid-template-columns:repeat(2,minmax(0,1fr))}#usageMeters > div{padding:10px}#usageMeters strong{font-size:1.1rem}}

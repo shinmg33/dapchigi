@@ -21,6 +21,7 @@
     const next=admin?user.uid:'';
     if(identity!==next){
       identity=next;++editorRun;++reportsRun;loaded=false;dirty=false;q=null;published=null;
+      completed=false;reportCursor=null;$('reportsStatus').textContent='';$('moreReports').hidden=true;
       $('reportsList').replaceChildren();$('correctionHistory').replaceChildren();$('correctionForm').reset();$('correctionPreview').replaceChildren();$('editor').hidden=true;
       if(next){search();loadReports();const params=new URLSearchParams(location.search);const selected=api.questions.get(C.key(params.get('subject'),params.get('question')));if(selected)selectQuestion(selected);}
     }
@@ -51,7 +52,7 @@
     $('questionLink').href='index.html?'+new URLSearchParams({subject:q.sid,question:q.no});
     $('adminOriginal').textContent=`${q.sharedCase?.text ? q.sharedCase.text+'\n\n' : ''}${q.stem}\n\n${q.choices.map((c,i)=>`${i+1}. ${c}`).join('\n')}\n\n앱 기본 정답: ${q.answer.join(', ')||'미지정'}\n\n원문 해설\n${sourceText(q)}`;
     const images=[...new Set([...(q.sourceImages||[]),...(q.sourceAnswerImages||[])])];
-    $('adminSourceImages').replaceChildren(...images.map(src=>{const img=node('img');img.src=src;img.alt='원문 문제·해설';img.loading='lazy';return img;}));
+    $('adminSourceImages').replaceChildren(...images.map(src=>{const img=node('img');img.src=SCHAssets.path(src);img.alt='원문 문제·해설';img.loading='lazy';return img;}));
     $('editAnswers').replaceChildren(...q.choices.map((text,i)=>{const label=node('label'),input=node('input');input.type='checkbox';input.value=i+1;label.append(input,node('span',`${i+1}. ${text}`));return label;}));
     fill(null);$('editorVersion').textContent='';
     try{
@@ -81,27 +82,111 @@
       if(snapshot.empty)$('correctionHistory').textContent='정정 이력이 없습니다.';
     }catch(e){$('editorStatus').textContent=api.errorMessage(e);}
   };
-  async function loadReports(more=false){
-    const run=++reportsRun;if(!api.state.admin)return;$('reportsStatus').textContent='제보 확인 중…';$('moreReports').disabled=true;
-    const profiles=new Map();
-    try{let query=api.db.collection('reports').orderBy('updatedAt','desc').limit(30);if(more&&reportCursor)query=query.startAfter(reportCursor);const snapshot=await query.get({source:'server'});if(run!==reportsRun||!api.state.admin)return;
-      if(!more)$('reportsList').replaceChildren();for(const doc of snapshot.docs){const r=doc.data(),box=node('article',null,'admin-report'),item=api.questions.get(C.key(r.sid,r.no));const b=node('button',item?questionLabel(item):`${r.sid} · ${r.no}`);b.type='button';b.disabled=!item;b.onclick=()=>selectQuestion(item);
-        const status=node('select');status.setAttribute('aria-label','제보 처리 상태');for(const [value,text] of Object.entries(C.statuses))status.add(new Option(text,value));status.value=r.status;
-        const reply=node('textarea');reply.setAttribute('aria-label','제보자에게 전달할 답변');reply.maxLength=2000;reply.value=r.moderatorNote;reply.placeholder='제보자에게 전달할 답변 (선택)';
-        const save=node('button','처리 상태 저장'),message=node('p');save.type='button';message.setAttribute('role','status');save.onclick=async()=>{save.disabled=true;try{await api.moderate(doc.id,status.value,reply.value);message.textContent='저장했습니다.';}catch(e){message.textContent=api.errorMessage(e);}finally{save.disabled=false;}};
-        const reporter=node('div','제보자 ID ','reporter-id');
-        reporter.append(node('code',r.uid));
-        if(!profiles.has(r.uid))profiles.set(r.uid,api.db.doc('talkProfiles/'+r.uid).get({source:'server'}));
-        profiles.get(r.uid).then(profile=>{
-          if(run===reportsRun&&api.state.admin&&profile.exists)reporter.prepend(node('strong',profile.data().name+' · '));
-        }).catch(()=>{ /* The original report ID stays available offline. */ });
-        box.append(b,reporter,node('p',`${r.category} · ${date(r.lastSubmittedAt)}`),node('p',r.message),status,reply,save,message);$('reportsList').append(box);
-      }
-      reportCursor=snapshot.docs.at(-1);$('moreReports').hidden=snapshot.size<30;$('reportsStatus').textContent=$('reportsList').childElementCount?`${$('reportsList').childElementCount}건 표시`:'접수된 제보가 없습니다.';
-    }catch(e){if(run===reportsRun)$('reportsStatus').textContent=api.errorMessage(e);}finally{$('moreReports').disabled=false;}
+  let completed=false;
+  const terminal=status=>status==='resolved'||status==='dismissed';
+  const list=$('reportsList');
+  const unsaved=()=>list.querySelector('[data-editing="true"]');
+  const saving=()=>list.querySelector('[aria-busy="true"]');
+  function showCount(note=''){
+    const n=list.childElementCount;
+    const text=n?n+'건 표시':!$('moreReports').hidden?'이전 제보를 더 확인할 수 있습니다.':
+      completed?'답변 완료된 제보가 없습니다.':'처리할 제보가 없습니다.';
+    $('reportsStatus').textContent=[note,text].filter(Boolean).join(' · ');
   }
+  function reportCard(doc,profiles){
+    const r=doc.data(),box=node('article',null,'admin-report'),item=api.questions.get(C.key(r.sid,r.no));
+    const b=node('button',item?questionLabel(item):r.sid+' · '+r.no);
+    b.type='button';b.disabled=!item;b.onclick=()=>selectQuestion(item);
+    const reporter=node('div','제보자 ID ','reporter-id');
+    reporter.append(node('code',r.uid));
+    if(!profiles.has(r.uid))profiles.set(r.uid,api.db.doc('talkProfiles/'+r.uid).get({source:'server'}));
+    profiles.get(r.uid).then(profile=>{
+      if(box.isConnected&&api.state.admin&&profile.exists)reporter.prepend(node('strong',profile.data().name+' · '));
+    }).catch(()=>{});
+    const heading=node('p'),summary=node('div',null,'reply-summary');
+    const edit=node('button','답변 수정'),form=node('div',null,'reply-form'),status=node('select');
+    edit.type='button';status.setAttribute('aria-label','제보 처리 상태');
+    for(const [value,text] of Object.entries(C.statuses))status.add(new Option(text,value));
+    const reply=node('textarea');
+    reply.setAttribute('aria-label','제보자에게 전달할 답변');reply.maxLength=2000;
+    reply.placeholder='어떻게 처리했는지 제보자에게 알려 주세요.';
+    const save=node('button'),message=node('p'),cancel=node('button','취소');
+    save.type=cancel.type='button';message.setAttribute('role','status');
+    function update(){
+      const changed=reply.value.trim()!==r.moderatorNote||status.value!==r.status;
+      box.dataset.editing=String(changed);
+      save.disabled=!changed;
+      if(terminal(status.value))save.textContent=completed?'수정한 답변 보내기':'답변 보내고 완료';
+      else if(completed)save.textContent='처리할 제보로 이동';
+      else if(reply.value.trim()!==r.moderatorNote)save.textContent=status.value==='open'?'답변 보내고 완료':'중간 답변 보내기';
+      else save.textContent='처리 상태 저장';
+    }
+    function display(editing){
+      heading.textContent=C.statuses[r.status]+' · '+r.category+' · '+date(r.lastSubmittedAt);
+      summary.hidden=!r.moderatorNote||editing;
+      summary.textContent='전달된 답변\n'+r.moderatorNote;
+      form.hidden=!editing;edit.hidden=editing;cancel.hidden=!r.moderatorNote;
+      status.value=r.status;reply.value=r.moderatorNote;update();
+    }
+    edit.onclick=()=>{display(true);reply.focus();};
+    cancel.onclick=()=>{display(false);message.textContent='';};
+    status.onchange=reply.oninput=()=>{message.textContent='';update();};
+    save.onclick=async()=>{
+      let next=status.value;
+      const note=reply.value.trim();
+      if(next==='open'&&!completed&&note&&note!==r.moderatorNote)next='resolved';
+      if(!note&&(terminal(next)||r.moderatorNote)){
+        message.textContent='제보자에게 보낼 답변을 작성해 주세요.';reply.focus();return;
+      }
+      const sent=note&&note!==r.moderatorNote;
+      box.setAttribute('aria-busy','true');
+      save.disabled=cancel.disabled=reply.disabled=status.disabled=true;
+      try{
+        await api.moderate(doc.id,next,note,r);
+        if(!box.isConnected||!api.state.admin)return;
+        r.status=next;r.moderatorNote=note;
+        const result=sent?'제보자의 내 제보에 답변을 전달했습니다.':'처리 상태를 저장했습니다.';
+        if(terminal(next)!==completed){
+          box.remove();showCount(result+(completed?' 처리할 제보로 이동했습니다.':' 답변 완료로 이동했습니다.'));
+        }else{
+          display(!note);message.textContent=result;
+        }
+      }catch(e){message.textContent=api.errorMessage(e);}
+      finally{
+        box.removeAttribute('aria-busy');cancel.disabled=reply.disabled=status.disabled=false;update();
+      }
+    };
+    form.append(status,reply,save,cancel);
+    box.append(b,reporter,heading,node('p',r.message),summary,edit,form,message);
+    display(!r.moderatorNote);
+    return box;
+  }
+  async function loadReports(more=false,done=completed){
+    if(!api.state.admin)return;
+    if(saving()){$('reportsStatus').textContent='답변을 저장하고 있습니다.';return;}
+    if(!more&&unsaved()&&!confirm('보내지 않은 답변이 있습니다. 작성을 취소하고 목록을 바꿀까요?'))return;
+    const run=++reportsRun;
+    completed=done;
+    $('pendingReports').setAttribute('aria-pressed',String(!done));
+    $('doneReports').setAttribute('aria-pressed',String(done));
+    if(!more){list.replaceChildren();reportCursor=null;$('moreReports').hidden=true;}
+    $('reportsStatus').textContent='제보 확인 중…';$('moreReports').disabled=true;
+    try{
+      const states=done?['resolved','dismissed']:['open','reviewing'];
+      let query=api.db.collection('reports').where('status','in',states).orderBy('updatedAt','desc').limit(30);
+      if(more&&reportCursor)query=query.startAfter(reportCursor);
+      const snapshot=await query.get({source:'server'});
+      if(run!==reportsRun||!api.state.admin)return;
+      const profiles=new Map();
+      for(const doc of snapshot.docs)list.append(reportCard(doc,profiles));
+      reportCursor=snapshot.docs.at(-1);$('moreReports').hidden=snapshot.size<30;showCount();
+    }catch(e){if(run===reportsRun)$('reportsStatus').textContent=api.errorMessage(e);}
+    finally{if(run===reportsRun)$('moreReports').disabled=false;}
+  }
+  $('pendingReports').onclick=()=>{if(completed)loadReports(false,false);};
+  $('doneReports').onclick=()=>{if(!completed)loadReports(false,true);};
   $('refreshReports').onclick=()=>loadReports();$('moreReports').onclick=()=>loadReports(true);
   window.addEventListener('sch:content-state',authState);window.addEventListener('online',controls);window.addEventListener('offline',controls);
-  window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
+  window.addEventListener('beforeunload',e=>{if(dirty||unsaved()||saving()){e.preventDefault();e.returnValue='';}});
   api.ready.then(authState);authState();
 })();

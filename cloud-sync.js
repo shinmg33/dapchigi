@@ -23,6 +23,7 @@
   let connected=false,retry,monitor,revision=0,failures=0,reason='',quotaUntil=0;
   const checkpoint=()=> 'dapchigi.sync.checkpoint.'+owner;
   let lastFull=0, checking=false;
+  let pauseTimer,positionAt=0;
   const $ = id => document.getElementById(id);
   const status = text => { $('syncStatus').textContent = text; };
   const persist = () => localStorage.setItem(journalKey(owner), JSON.stringify(journal.serialize()));
@@ -99,7 +100,11 @@
       return;
     }
     status(pending ? '학습 동기화 중… '+pending+'건' : '모든 변경사항 동기화됨');
-    if (pending&&!flushing) timer = setTimeout(flush, 600);
+    if (pending&&!flushing) {
+      const positionsOnly=[...journal.dirty].every(id=>id.startsWith('preferences~position~'));
+      const delay=positionsOnly ? Math.max(600,Math.min(2400,positionAt+10000-Date.now())) : 600;
+      timer = setTimeout(flush, delay);
+    }
   }
   function reconnect(error){
     ++revision;stop?.();stop=null;checking=false;
@@ -117,15 +122,26 @@
   }
   // A checkpoint is saved only after a complete server snapshot has been
   // merged locally. Server time includes late uploads from offline devices.
-  function listen(full=false){
+  async function listen(full=false){
     if(!user||!db)return;
     clearTimeout(retry);clearTimeout(monitor);
     stop?.();stop=null;
     const seq=++revision;
     connected=false;checking=true;reason='';schedule();
-    const records=db.collection('users').doc(user.uid).collection('records');
-    const since=full?null:read(checkpoint(),null);
-    const incremental=Number.isSafeInteger(since)&&since>=0&&Object.keys(journal.entries).length>0;
+    const uid=user.uid,records=db.collection('users').doc(uid).collection('records');
+    let since=full?null:read(checkpoint(),null),base=null;
+    if(!full&&(!Number.isSafeInteger(since)||since<0||!Object.keys(journal.entries).length)){
+      since=null;
+      try { base=await StudyPages.restore(db,uid); }
+      catch(e){
+        if(seq!==revision)return;
+        if(e.code==='resource-exhausted')return reconnect(e);
+        // A missing or unreadable cache must never block normal synchronization.
+      }
+      if(seq!==revision||user?.uid!==uid)return;
+      if(base)since=base.since;
+    }
+    const incremental=Number.isSafeInteger(since)&&since>=0;
     const query=incremental?records.where('syncedAt','>=',firebase.firestore.Timestamp.fromMillis(since)):records;
     let initial=true;
     monitor=setTimeout(async()=>{
@@ -145,20 +161,35 @@
     stop=query.onSnapshot({includeMetadataChanges:true},snapshot=>{
       if(seq!==revision||snapshot.metadata.fromCache||snapshot.metadata.hasPendingWrites)return;
       const first=initial;initial=false;
-      let changed=false, high=0;
+      let changed=false, high=first&&base?base.since:0;
       const docs=first?snapshot.docs:snapshot.docChanges().filter(c=>c.type!=='removed').map(c=>c.doc);
+      // Apply deltas over a verified snapshot before merging with this device.
+      // A locally pending change is never copied into the shared cache.
+      const complete=first&&(!incremental||base)?new Map():null;
+      if(first&&base)for(const r of base.rows)complete.set(window.DapchigiSyncCore.key(r.kind,r.sid,r.no),r);
       for(const d of docs){
         const {syncedAt,...entry}=d.data();
         high=Math.max(high,Math.floor(syncedAt?.toMillis?.()||0));
+        if(complete)complete.set(d.id,entry);
+        else mergeEntry(d.id,entry);
+      }
+      if(complete)for(const [id,entry] of complete)mergeEntry(id,entry);
+      function mergeEntry(id,entry){
         changed=journal.merge(entry)||changed;
-        if(journal.dirty.has(d.id)&&journal.entries[d.id]?.op===entry.op){
-          journal.acknowledge(d.id,entry.op);changed=true;
+        if(journal.dirty.has(id)&&journal.entries[id]?.op===entry.op){
+          journal.acknowledge(id,entry.op);changed=true;
         }
       }
       try{
         if(changed){persist();apply();}
         if(first||high>0)localStorage.setItem(checkpoint(),JSON.stringify(Math.max(high,read(checkpoint(),0))));
       }catch(e){reconnect(e);return;}
+      if(complete&&complete.size>=60&&(!base||docs.length>=100)){
+        StudyPages.publish(db,uid,[...complete.values()],high,()=>user?.uid===uid).catch(()=>{
+          // Optional acceleration only. The authoritative records are untouched.
+        });
+      }
+      base=null;
       if(first&&!incremental)lastFull=Date.now();
       // Do not leave a large initial query attached. A reconnect of that
       // listener could otherwise download the entire history again.
@@ -190,6 +221,7 @@
     try {
       const records=db.collection('users').doc(uid).collection('records');
       const ids=[...activeJournal.dirty];
+      if(ids.some(id=>id.startsWith('preferences~position~')))positionAt=Date.now();
       for(let i=0;i<ids.length;i+=20){
         if(current!==generation||activeJournal!==journal||!connected)break;
         const group=ids.slice(i,i+20).filter(id=>activeJournal.dirty.has(id))
@@ -223,6 +255,7 @@
     }
   }
   async function accountChanged(next) {
+    clearTimeout(pauseTimer);positionAt=0;
     generation++;revision++;connected=checking=false;reason='';failures=quotaUntil=lastFull=0;
     clearTimeout(monitor);clearTimeout(retry);
     stop?.(); stop = null;
@@ -258,7 +291,17 @@
     if(!connected&&!checking&&Date.now()>quotaUntil)listen();else schedule();
   }
   window.addEventListener('focus',resume);
-  document.addEventListener('visibilitychange',()=>document.hidden?flush():resume());
+  document.addEventListener('visibilitychange',()=>{
+    clearTimeout(pauseTimer);
+    if(!document.hidden){resume();return;}
+    flush();
+    pauseTimer=setTimeout(()=>{
+      if(!user||!document.hidden||flushing||journal.dirty.size||!connected)return;
+      ++revision;stop?.();stop=null;connected=checking=false;
+      clearTimeout(retry);clearTimeout(monitor);
+      window.dispatchEvent(new Event('sch:sync-paused'));
+    },60000);
+  });
   window.addEventListener('pagehide',flush);
   window.addEventListener('pageshow',e=>{if(e.persisted)resume();});
   window.addEventListener('sch:quota',()=>reconnect({code:'resource-exhausted'}));

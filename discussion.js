@@ -237,8 +237,15 @@
         if(group.totals&&entry.n===undefined)updateCount(thread,group.totals.get(thread));
       }
     }
+    // Keep at most one adjacent group briefly for back-and-forth scrolling.
+    const spare=visible.size&&[...watchers.keys()].reverse().find(ids=>!wanted.has(ids));
     for(const [ids,w] of watchers){
-      if(!wanted.has(ids)){w.stop();watchers.delete(ids);}
+      if(wanted.has(ids)){clearTimeout(w.expire);w.expire=null;continue;}
+      const release=()=>{
+        if(watchers.get(ids)===w){w.stop();watchers.delete(ids);}
+      };
+      if(ids===spare)w.expire??=setTimeout(release,15000);
+      else{clearTimeout(w.expire);release();}
     }
   }
   function scheduleCounts(){

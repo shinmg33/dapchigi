@@ -13,6 +13,8 @@ FILES = ['index.html', 'style.css', 'data.js', 'filters.js', 'study-core.js', 'a
          'discussion.js', 'activity.js', 'discussion.css', 'talk-media.js', 'ink-store.js', 'handwriting.js', 'handwriting.css', 'study-tools.js', 'vendor/katex.min.js', 'vendor/mhchem.min.js', 'vendor/katex.min.css', 'vendor/katex-LICENSE.txt', 'content-core.js', 'content-client.js', 'report-ui.js', 'content.css', 'admin.html', 'admin.js', 'subject-groups.js']
 
 
+FILES.extend(['study-assets.js','sync-pages.js','usage.js'])
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--zip', type=Path)
@@ -24,17 +26,18 @@ def main():
     offline = json.loads((ROOT / 'offline-data.js').read_text(encoding='utf-8').removeprefix('globalThis.DAPCHIGI_OFFLINE = ').rstrip(';\n'))
     paths = FILES + sorted(offline['assets'])
     assert all(not path.lower().endswith('.pdf') for path in paths)
-    runtime_size = sum((ROOT/path).stat().st_size for path in paths)
+    web = [path for path in paths if not path.startswith('assets/img/')]
+    runtime_size = sum((ROOT/path).stat().st_size for path in web)
     assert runtime_size < 1_000_000_000, f'Runtime exceeds GitHub Pages size budget: {runtime_size} bytes'
     print(f'Runtime size: {runtime_size / 1e6:.1f} MB', flush=True)
     if args.dist:
         args.dist.mkdir(parents=True, exist_ok=True)
-        for path in paths:
+        for path in web:
             target = args.dist / path
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / path, target)
         assert not list(args.dist.rglob('*.pdf')), 'Distribution directory contains a PDF'
-        print(f'Static site: {args.dist.resolve()} ({len(paths)} files, no PDFs)')
+        print(f'Static site: {args.dist.resolve()} ({len(web)} files, no PDFs)')
     if args.zip:
         args.zip.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(args.zip, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:

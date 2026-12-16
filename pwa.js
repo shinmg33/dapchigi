@@ -292,7 +292,7 @@
           try {
             const key = keyFor(path);
             if (!await cache.match(key)) {
-              const response = await fetch(new URL(path, base), {signal: abort.signal, cache: 'reload'});
+              const response = await fetch(new URL(SCHAssets.path(path), base), {signal: abort.signal, cache: 'reload'});
               if (!response.ok || response.headers.has('X-Dapchigi-Offline-Missing')) throw new Error('인터넷 연결을 확인하고 다시 저장해 주세요.');
               await cache.put(key, response);
             }

@@ -36,7 +36,7 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8770/dapchigi/';
  await snap('ink-mobile');
  await p.locator('#inkDone').click();await p.reload();await p.locator('.open-ink').filter({hasText:'있음'}).waitFor();
  await p.locator('#toggleBar').click();await p.locator('[data-collection=ink]').click();
- assert.equal(await p.locator('#reviewSubject option').count(),19);assert.equal(await p.locator('#q49').count(),1);
+ assert.equal(await p.locator('#reviewSubject option').count(),await p.evaluate(()=>SCHSubjects.subjects.length+1));assert.equal(await p.locator('#q49').count(),1);
  await p.locator('#toggleBar').click();await p.setViewportSize({width:1024,height:960});
  await p.locator('.open-ink').first().click();await surface.waitFor();assert.equal(await p.locator('#inkPaper path').count(),2);
  assert.equal(await p.locator('#inkPaper path').first().getAttribute('d'),line);

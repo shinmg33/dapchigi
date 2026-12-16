@@ -249,7 +249,7 @@
     for(const {src} of layout.parts){
       if(!src||loaded.has(src))continue;
       if(!/^assets\/(img|sources)\/[^?#\\]+$/i.test(src)||src.includes('..'))throw Error('파일 주소 확인 필요');
-      const img=new Image();img.src=src;
+      const img=new Image();img.src=SCHAssets.path(src);
       await img.decode();if(id!==operation)return;
       loaded.set(src,img);
     }

@@ -24,7 +24,7 @@
   }
   function dimensions(img) {
     const sizes=window.SCH_IMAGE_SIZES; if(!sizes||!img.getAttribute('src'))return;
-    const raw=img.getAttribute('src'); let size=sizes.main[raw];
+    const raw=window.SCHAssets?.key(img.getAttribute('src')) || img.getAttribute('src'); let size=sizes.main[raw];
     if(!size){try{
       const url=new URL(raw,location.href), local=new URL('.',location.href);
       const relative=decodeURIComponent(url.pathname.slice(local.pathname.length));

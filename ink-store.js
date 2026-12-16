@@ -125,6 +125,10 @@
   }
   window.addEventListener('sch:content-state',switchAccount);
   window.addEventListener('online',schedule);
+  window.addEventListener('sch:sync-paused',()=>{
+    if([...records.values()].some(r=>r.dirty||r.sending))return;
+    ++watchId;stop?.();stop=null;online=false;clearTimeout(retry);
+  });
   window.addEventListener('sch:sync-ready',async()=>{await ready;if(!stop&&owner!=='guest')watch();});
   window.addEventListener('focus',schedule);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();});

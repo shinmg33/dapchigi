@@ -87,11 +87,20 @@
       return value.revision;
     });
   }
-  async function moderate(id, status, moderatorNote) {
+  async function moderate(id, status, moderatorNote, previous) {
     signedIn(true);
     if (!Object.hasOwn(C.statuses,status) || moderatorNote.length > 2000) throw new Error('처리 상태와 답변을 확인해 주세요.');
     const ref = db.doc(`reports/${id}`);
-    await db.runTransaction(async tx => { const report = await tx.get(ref); if (!report.exists) throw new Error('제보를 찾을 수 없습니다.'); tx.update(ref,{status,moderatorNote:moderatorNote.trim(),updatedAt:stamp()}); });
+    await db.runTransaction(async tx => {
+      const report=await tx.get(ref);
+      if(!report.exists)throw new Error('제보를 찾을 수 없습니다.');
+      const old=report.data(),note=moderatorNote.trim();
+      if(previous&&(!previous.lastSubmittedAt.isEqual(old.lastSubmittedAt)||previous.status!==old.status||previous.moderatorNote!==old.moderatorNote))
+        throw new Error('제보가 변경됐습니다. 작성한 답변을 복사하고 새로 불러와 확인해 주세요.');
+      if(old.status===status&&old.moderatorNote===note)return;
+      if(!note&&(old.moderatorNote||['resolved','dismissed'].includes(status)))throw new Error('제보자에게 보낼 답변을 작성해 주세요.');
+      tx.update(ref,{status,moderatorNote:note,updatedAt:stamp()});
+    });
   }
   const api = window.SCHContent = {state, questions, originals, corrections, login, errorMessage, submitReport, saveCorrection, moderate,
     get db(){return db;}, get auth(){return auth;}, getHash};

@@ -1,5 +1,6 @@
 {
   "indexes": [
+    {"collectionGroup":"reports","queryScope":"COLLECTION","fields":[{"fieldPath":"status","order":"ASCENDING"},{"fieldPath":"updatedAt","order":"DESCENDING"}]},
     {"collectionGroup":"talkPosts","queryScope":"COLLECTION","fields":[{"fieldPath":"group","order":"ASCENDING"},{"fieldPath":"at","order":"DESCENDING"}]},
     {"collectionGroup":"talkPosts","queryScope":"COLLECTION","fields":[{"fieldPath":"thread","order":"ASCENDING"},{"fieldPath":"at","order":"DESCENDING"}]},
     {"collectionGroup":"talkPosts","queryScope":"COLLECTION","fields":[{"fieldPath":"thread","order":"ASCENDING"},{"fieldPath":"at","order":"ASCENDING"}]}

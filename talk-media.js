@@ -36,7 +36,7 @@
   }
   async function draw(canvas,region,max) {
     const img=new Image();
-    img.src=region.src;
+    img.src=SCHAssets.path(region.src);
     await img.decode();
     const W=img.naturalWidth,H=img.naturalHeight;
     if(!W||!H || W*H>55000000)throw Error('사진이 너무 크거나 읽을 수 없습니다.');
