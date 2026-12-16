@@ -32,6 +32,14 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8770/dapchigi/';
   await a.locator('#floatingEnabled').uncheck();await a.locator('#toggleBar').click();
   await b.waitForFunction(()=>!document.querySelector('#floatingEnabled').checked);
   await b.reload();await field(b,'year',years[0]);await field(b,'grade',grades[0]);await settled(a);await settled(b);
+  assert(await b.evaluate(()=>Number(localStorage.getItem('dapchigi.sync.checkpoint.'+firebase.auth().currentUser.uid))>0));
+  await b.evaluate(()=>window.dispatchEvent(new Event('sch:quota')));
+  await a.selectOption('#year',years[1]);await settled(a);
+  assert.match(await b.locator('#syncStatus').textContent(),/한도/);
+  await b.locator('#openAccount').click();await b.locator('#syncNow').click();
+  await field(b,'year',years[1]);await settled(b);
+  await b.locator('#closeAccount').click();
+  await a.selectOption('#year',years[0]);await field(b,'year',years[0]);await settled(a);await settled(b);
   assert.equal(await b.locator('#floatingEnabled').isChecked(),false,'floating setting syncs and survives reload');
   // Two offline devices edit different fields; both changes must survive reconnection.
   await contexts[0].setOffline(true);await contexts[1].setOffline(true);

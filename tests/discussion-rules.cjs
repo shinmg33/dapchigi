@@ -19,7 +19,9 @@ const assert=require('node:assert/strict');
   await ok(setDoc(page(a),note));await ok(getDoc(page(a)));
   await no(getDoc(page(b)));await no(getDoc(page(guest)));await no(setDoc(page(b),note));
   await no(setDoc(page(a),{...note,clock:3}));await no(setDoc(page(a),{...note,uid:'alice'}));
-  await no(deleteDoc(page(a)));await ok(setDoc(page(a),{...note,body:'',clock:5}));
+  await no(setDoc(page(a),{...note,clock:8,syncedAt:new Date(0)}));
+  await ok(setDoc(page(a),{...note,clock:8,syncedAt:serverTimestamp()}));
+  await no(deleteDoc(page(a)));await ok(setDoc(page(a),{...note,body:'',clock:9}));
   const send=(db,uid,key,data={})=>{
    const w=writeBatch(db);
    const r={thread,group:'ob',at:serverTimestamp(),body:'질문',sticker:'',reply:'',author:'',photo:false,up:0,down:0,deleted:false,...data};

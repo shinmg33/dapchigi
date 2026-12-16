@@ -20,6 +20,9 @@
     } else journal.capture(kind, read(keys[kind], {}), firstMigration);
   }
   let user = null, db, auth, stop, flushing = false, timer, generation = 0;
+  let connected=false,retry,monitor,revision=0,failures=0,reason='',quotaUntil=0;
+  const checkpoint=()=> 'dapchigi.sync.checkpoint.'+owner;
+  let lastFull=0, checking=false;
   const $ = id => document.getElementById(id);
   const status = text => { $('syncStatus').textContent = text; };
   const persist = () => localStorage.setItem(journalKey(owner), JSON.stringify(journal.serialize()));
@@ -90,46 +93,145 @@
     clearTimeout(timer);
     if (!user) { status('이 기기에 저장 중 · 로그인하면 기록과 학습 조건이 연결됩니다'); return; }
     if (!navigator.onLine) { status('오프라인 · 연결되면 기록과 학습 조건을 전송합니다'); return; }
-    status(journal.dirty.size ? '학습 동기화 중…' : '모든 변경사항 동기화됨');
-    if (journal.dirty.size) timer = setTimeout(flush, 600);
+    const pending=journal.dirty.size;
+    if(reason||!connected){
+      status((reason||'서버 연결 확인 중…')+(pending?' · 전송 대기 '+pending+'건':''));
+      return;
+    }
+    status(pending ? '학습 동기화 중… '+pending+'건' : '모든 변경사항 동기화됨');
+    if (pending&&!flushing) timer = setTimeout(flush, 600);
+  }
+  function reconnect(error){
+    ++revision;stop?.();stop=null;checking=false;
+    connected=false;
+    clearTimeout(monitor);clearTimeout(retry);
+    if(!user)return;
+    const quota=error?.code==='resource-exhausted'||/quota exceeded/i.test(error?.message||'');
+    if(quota)quotaUntil=Date.now()+180000;
+    reason=quota?'서버 사용량 한도 도달 · 자동 재시도 예정':
+      error?.code==='permission-denied'?'계정 동기화 권한을 확인해 주세요':
+      error?.name==='QuotaExceededError'?'기기 저장 공간 부족 · 기록을 내보내 주세요':'서버 응답 대기 · 자동 재시도 예정';
+    schedule();
+    const wait=quota?180000:Math.min(120000,4000*2**Math.min(5,failures++));
+    retry=setTimeout(()=>{if(navigator.onLine&&user)listen();},wait);
+  }
+  // A checkpoint is saved only after a complete server snapshot has been
+  // merged locally. Server time includes late uploads from offline devices.
+  function listen(full=false){
+    if(!user||!db)return;
+    clearTimeout(retry);clearTimeout(monitor);
+    stop?.();stop=null;
+    const seq=++revision;
+    connected=false;checking=true;reason='';schedule();
+    const records=db.collection('users').doc(user.uid).collection('records');
+    const since=full?null:read(checkpoint(),null);
+    const incremental=Number.isSafeInteger(since)&&since>=0&&Object.keys(journal.entries).length>0;
+    const query=incremental?records.where('syncedAt','>=',firebase.firestore.Timestamp.fromMillis(since)):records;
+    let initial=true;
+    monitor=setTimeout(async()=>{
+      if(seq!==revision||connected)return;
+      // The realtime SDK may retry a throttled stream without forwarding 429.
+      // Only probe public revision metadata after a long production timeout.
+      let error;
+      if(navigator.onLine&&location.hostname==='shinmg33.github.io'&&window.DAPCHIGI_CLOUD?.projectId==='dapchigi-shinmg33'){
+        try{
+          const result=await fetch('https://firestore.googleapis.com/v1/projects/dapchigi-shinmg33/databases/(default)/documents/corrections?pageSize=1&mask.fieldPaths=revision',
+            {cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(5000)});
+          if(result.status===429)error={code:'resource-exhausted'};
+        }catch{}
+      }
+      if(seq===revision&&!connected)reconnect(error);
+    },15000);
+    stop=query.onSnapshot({includeMetadataChanges:true},snapshot=>{
+      if(seq!==revision||snapshot.metadata.fromCache||snapshot.metadata.hasPendingWrites)return;
+      const first=initial;initial=false;
+      let changed=false, high=0;
+      const docs=first?snapshot.docs:snapshot.docChanges().filter(c=>c.type!=='removed').map(c=>c.doc);
+      for(const d of docs){
+        const {syncedAt,...entry}=d.data();
+        high=Math.max(high,Math.floor(syncedAt?.toMillis?.()||0));
+        changed=journal.merge(entry)||changed;
+        if(journal.dirty.has(d.id)&&journal.entries[d.id]?.op===entry.op){
+          journal.acknowledge(d.id,entry.op);changed=true;
+        }
+      }
+      try{
+        if(changed){persist();apply();}
+        if(first||high>0)localStorage.setItem(checkpoint(),JSON.stringify(Math.max(high,read(checkpoint(),0))));
+      }catch(e){reconnect(e);return;}
+      if(first&&!incremental)lastFull=Date.now();
+      // Do not leave a large initial query attached. A reconnect of that
+      // listener could otherwise download the entire history again.
+      if((!incremental&&Object.keys(journal.entries).length)||
+         (snapshot.size>=100&&high>since)){
+        listen();return;
+      }
+      connected=true;checking=false;reason='';quotaUntil=0;failures=0;
+      clearTimeout(monitor);clearTimeout(retry);
+      if(first)window.dispatchEvent(new Event('sch:sync-ready'));
+      schedule();
+    },error=>{if(seq===revision)reconnect(error);});
+  }
+  const serverRecord=entry=>({...entry,syncedAt:firebase.firestore.FieldValue.serverTimestamp()});
+  async function sendOne(ref,entry){
+    return db.runTransaction(async tx=>{
+      const snap=await tx.get(ref);
+      if(!snap.exists||(entry.clock!==0&&newer(entry,snap.data()))){
+        tx.set(ref,serverRecord(entry));return null;
+      }
+      const {syncedAt,...data}=snap.data();return data;
+    },{maxAttempts:3});
   }
   async function flush() {
-    if (!user || flushing || !navigator.onLine) return;
+    if (!user || flushing || !navigator.onLine || !connected) return;
     flushing = true;
     const current = generation, uid = user.uid, activeJournal = journal;
     let failed = false;
     try {
-      for (const id of [...activeJournal.dirty]) {
-        if (current !== generation) break;
-        const entry = activeJournal.entries[id];
-        const ref = firebase.firestore().collection('users').doc(uid).collection('records').doc(id);
-        const remote = await db.runTransaction(async tx => {
-          const snap = await tx.get(ref);
-          if (!snap.exists || (entry.clock !== 0 && newer(entry, snap.data()))) { tx.set(ref, entry); return null; }
-          return snap.data();
-        }, {maxAttempts: 3});
-        if (current !== generation) break;
-        if (remote && activeJournal.merge(remote)) apply();
-        activeJournal.acknowledge(id, entry.op);
+      const records=db.collection('users').doc(uid).collection('records');
+      const ids=[...activeJournal.dirty];
+      for(let i=0;i<ids.length;i+=20){
+        if(current!==generation||activeJournal!==journal||!connected)break;
+        const group=ids.slice(i,i+20).filter(id=>activeJournal.dirty.has(id))
+          .map(id=>({id,entry:activeJournal.entries[id],ref:records.doc(id)}));
+        if(!group.length)continue;
+        // Existing security rules reject older revisions. Only seeds and
+        // actual conflicts require reading the remote record before writing.
+        let resolve=group.some(g=>g.entry.clock===0);
+        if(!resolve){
+          try{
+            await db.runTransaction(async tx=>{
+              for(const {ref,entry} of group)tx.set(ref,serverRecord(entry));
+            },{maxAttempts:2});
+          }catch(e){if(e.code!=='permission-denied')throw e;resolve=true;}
+        }
+        for(const {id,entry,ref} of group){
+          if(current!==generation||activeJournal!==journal)return;
+          const remote=resolve?await sendOne(ref,entry):null;
+          if(current!==generation||activeJournal!==journal)return;
+          if(remote&&activeJournal.merge(remote))apply();
+          activeJournal.acknowledge(id,entry.op);
+        }
         persist();
       }
     } catch (error) {
       failed = true;
-      if (current === generation) status(`동기화 대기 · ${error.code === 'permission-denied' ? '계정 연결을 확인해 주세요' : '연결 후 다시 시도합니다'}`);
+      if (current === generation) reconnect(error);
     } finally {
       flushing = false;
-      if (!failed) schedule();
-      if (failed && user) timer = setTimeout(flush, 15000);
+      if (!failed||current!==generation) schedule();
     }
   }
   async function accountChanged(next) {
-    generation++;
+    generation++;revision++;connected=checking=false;reason='';failures=quotaUntil=lastFull=0;
+    clearTimeout(monitor);clearTimeout(retry);
     stop?.(); stop = null;
     clearTimeout(timer);
     user = next;
     $('cloudLogin').hidden = !!user;
     $('cloudLogout').hidden = !user;
-    $('cloudAccount').textContent = user ? `${user.displayName || user.email} · 학습 연결됨` : 'Google 계정으로 학습 이어가기';
+    if($('syncFull'))$('syncFull').hidden = !user;
+    $('cloudAccount').textContent = user ? `${user.displayName || user.email} · Google 로그인` : 'Google 계정으로 학습 이어가기';
     if (!user) { schedule(); return; }
     if (owner !== user.uid) {
       persist();
@@ -144,20 +246,22 @@
       localStorage.setItem('dapchigi.sync.owner', owner);
       persist(); apply();
     }
-    const current = generation;
-    status('다른 기기의 기록과 학습 조건을 가져오는 중…');
-    stop = db.collection('users').doc(user.uid).collection('records').onSnapshot(snapshot => {
-      if (current !== generation) return;
-      let changed = false;
-      snapshot.docChanges().forEach(change => { if (change.type !== 'removed') changed = journal.merge(change.doc.data()) || changed; });
-      if (changed) { persist(); apply(); }
-      if (!snapshot.metadata.fromCache) schedule();
-    }, () => status('동기화에 연결하지 못했습니다. 기기 기록은 유지됩니다.'));
-    if (!navigator.onLine) schedule();
+    listen();
   }
-  window.addEventListener('online', () => { db?.enableNetwork().then(schedule); schedule(); });
-  window.addEventListener('offline', () => { db?.disableNetwork(); schedule(); });
-  window.addEventListener('focus', () => { if (user) schedule(); });
+  window.addEventListener('online', () => { db?.enableNetwork().then(()=>listen());schedule(); });
+  window.addEventListener('offline', () => {
+    ++revision;stop?.();stop=null;connected=checking=false;
+    clearTimeout(monitor);clearTimeout(retry);db?.disableNetwork();schedule();
+  });
+  function resume(){
+    if(!user||!navigator.onLine||document.hidden)return;
+    if(!connected&&!checking&&Date.now()>quotaUntil)listen();else schedule();
+  }
+  window.addEventListener('focus',resume);
+  document.addEventListener('visibilitychange',()=>document.hidden?flush():resume());
+  window.addEventListener('pagehide',flush);
+  window.addEventListener('pageshow',e=>{if(e.persisted)resume();});
+  window.addEventListener('sch:quota',()=>reconnect({code:'resource-exhausted'}));
   window.addEventListener('storage', event => {
     if (event.key === journalKey(owner) && event.newValue) {
       const other = JSON.parse(event.newValue);
@@ -179,7 +283,15 @@
     }
   });
   $('cloudLogout').addEventListener('click', () => auth?.signOut());
-  $('syncNow').addEventListener('click', () => { if (user) flush(); else $('cloudLogin').click(); });
+  function syncNow(full){
+    if (!user) return $('cloudLogin').click();
+    if(!navigator.onLine||checking)return schedule();
+    const compare=full&&Date.now()-lastFull>60000;
+    window.SCHInkStore?.sync?.(compare);
+    listen(compare);
+  }
+  $('syncNow').addEventListener('click',()=>syncNow(false));
+  $('syncFull')?.addEventListener('click',()=>syncNow(true));
   if (window.DAPCHIGI_CLOUD && location.protocol !== 'file:') {
     firebase.initializeApp(window.DAPCHIGI_CLOUD);
     auth = firebase.auth(); db = firebase.firestore();

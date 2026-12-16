@@ -20,9 +20,10 @@ setLogLevel('silent');
  await assertFails(publish(admin,{...value,revision:3}));await assertFails(publish(admin,{...value,revision:2},'editor',false));
  await assertSucceeds(publish(admin,{...value,enabled:false,revision:2}));
  await assertFails(setDoc(doc(admin,`${p}/history/1`),{editorUid:'editor'}));await assertFails(deleteDoc(doc(admin,p)));await assertFails(deleteDoc(doc(admin,`${p}/history/1`)));
- const report={uid:'reporter',sid:'an',no:'test-review',category:'해설',message:'Please review the source.',status:'open',moderatorNote:'',lastSubmittedAt:serverTimestamp(),updatedAt:serverTimestamp()},rp='reports/reporter~an~test-review';
+ const report={uid:'reporter',sid:'an',no:'pdf-0340',category:'해설',message:'Please review the source.',status:'open',moderatorNote:'',lastSubmittedAt:serverTimestamp(),updatedAt:serverTimestamp()},rp='reports/reporter~an~pdf-0340';
+ await assertFails(submit(a,{...report,no:'test-review'},true,'reports/reporter~an~test-review'));
  function submit(db,data=report,limit=true,rpath=rp){const batch=writeBatch(db);batch.set(doc(db,rpath),data);if(limit)batch.set(doc(db,`reportLimits/${data.uid}`),{lastSubmittedAt:serverTimestamp()});return batch.commit();}
- await assertFails(submit(guest));await assertFails(submit(b));await assertFails(submit(a,report,false));await assertFails(submit(unverified,{...report,uid:'unverified'},true,'reports/unverified~an~test-review'));
+ await assertFails(submit(guest));await assertFails(submit(b));await assertFails(submit(a,report,false));await assertFails(submit(unverified,{...report,uid:'unverified'},true,'reports/unverified~an~pdf-0340'));
  await assertFails(submit(a,{...report,status:'resolved'}));await assertFails(submit(a,{...report,message:'x'.repeat(4001)}));await assertFails(submit(a,{...report,category:'forged'}));
  await assertSucceeds(submit(a));await assertFails(submit(a,{...report,message:'Immediate repeated submission'}));
  await assertSucceeds(getDoc(doc(a,rp)));await assertSucceeds(getDoc(doc(admin,rp)));await assertFails(getDoc(doc(b,rp)));await assertFails(getDoc(doc(guest,rp)));

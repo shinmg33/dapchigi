@@ -135,6 +135,15 @@
   const current=n=>n===run && talk.open && logged();
   // Watch only questions near the viewport, including replies but not soft-deleted posts.
   const cards=$('list'),nearby=new Set(),counts=new Map();
+  // A live query costs at least one read even for a question with no replies.
+  // Keep one stable subscription per nearby set of 20 questions while browsing.
+  const commentGroups=new Map(),watchers=new Map(),dense=new Set();
+  for(const subject of window.DAPCHIGI.subjects){
+    for(let i=0;i<subject.items.length;i+=20){
+      const block=subject.items.slice(i,i+20).map(q=>subject.id+'~'+q.no);
+      for(const id of block)commentGroups.set(id,block);
+    }
+  }
   let countTimer;
   function showCount(card,n){
     const label=n?'댓글 '+n.toLocaleString('ko-KR')+'개':'댓글';
@@ -146,6 +155,38 @@
       tally.textContent=n?n.toLocaleString('ko-KR'):'';
       tally.hidden=!n;
     }
+  }
+  function updateCount(thread,n){
+    const entry=counts.get(thread);
+    if(!entry)return;
+    entry.n=n;showCount(entry.card,n);
+    if(talk.open&&question&&key(question)===thread){
+      $('talkTotal').textContent='댓글 '+n;
+      if($('moreTalk').hidden&&$('talkRows').childElementCount!==n){
+        $('talkLoading').textContent='댓글이 변경되었습니다. 새로고침을 눌러 확인하세요.';
+      }
+    }
+  }
+  function watchGroup(ids){
+    const group={};
+    watchers.set(ids,group);
+    group.stop=posts().where('thread','in',ids).limit(60).onSnapshot({includeMetadataChanges:true},s=>{
+      if(watchers.get(ids)!==group||!logged()||s.metadata.fromCache||s.metadata.hasPendingWrites)return;
+      // A busy block falls back to the paged query for visible threads only.
+      if(s.size===60){
+        dense.add(ids);group.stop();watchers.delete(ids);syncCounts();return;
+      }
+      const totals=group.totals=new Map(ids.map(id=>[id,0]));
+      for(const doc of s.docs){
+        const {thread,deleted}=doc.data();
+        if(!deleted)totals.set(thread,totals.get(thread)+1);
+      }
+      for(const [thread,n] of totals)updateCount(thread,n);
+    },()=>{
+      if(watchers.get(ids)!==group)return;
+      watchers.delete(ids);dense.add(ids);syncCounts();
+    });
+    return group;
   }
   function watchCount(thread,entry){
     const generation=session;
@@ -160,14 +201,7 @@
         if(last&&edge===last.id)return;
         tail?.();tail=null;edge=last?.id;
         if(last){tail=page(last,base+snap.size);return;}
-        entry.n=base+snap.size;
-        showCount(entry.card,entry.n);
-        if(talk.open&&question&&key(question)===thread){
-          $('talkTotal').textContent='댓글 '+entry.n;
-          if($('moreTalk').hidden&&$('talkRows').childElementCount!==entry.n){
-            $('talkLoading').textContent='댓글이 변경되었습니다. 새로고침을 눌러 확인하세요.';
-          }
-        }
+        updateCount(thread,base+snap.size);
       },()=>{
         if(closed||!valid())return;
         entry.stop();counts.delete(thread);showCount(entry.card,0);
@@ -184,16 +218,27 @@
       if(cards.childElementCount===1&&only.matches('.card'))visible.set(key(only.dataset),only);
     }
     for(const [thread,entry] of counts){
-      if(!visible.has(thread)){entry.stop();counts.delete(thread);}
+      if(!visible.has(thread)){entry.stop?.();counts.delete(thread);}
     }
+    const wanted=new Set();
     for(const [thread,card] of visible){
       let entry=counts.get(thread);
       if(!entry){
         entry={card};counts.set(thread,entry);
-        entry.stop=watchCount(thread,entry);
       }else if(entry.card!==card){
         entry.card=card;showCount(card,entry.n);
       }
+      const ids=commentGroups.get(thread);
+      if(!ids||dense.has(ids)){
+        entry.stop??=watchCount(thread,entry);
+      }else{
+        wanted.add(ids);
+        const group=watchers.get(ids)||watchGroup(ids);
+        if(group.totals&&entry.n===undefined)updateCount(thread,group.totals.get(thread));
+      }
+    }
+    for(const [ids,w] of watchers){
+      if(!wanted.has(ids)){w.stop();watchers.delete(ids);}
     }
   }
   function scheduleCounts(){
@@ -294,7 +339,9 @@
     if(uid===next)return;
     const previouslySignedIn=!!uid;
     ++session;++run;
-    for(const entry of counts.values())entry.stop();
+    for(const entry of counts.values())entry.stop?.();
+    for(const w of watchers.values())w.stop();
+    watchers.clear();dense.clear();
     counts.clear();
     for(const b of cards.querySelectorAll('.comment-jump:not([hidden])'))showCount(b.closest('.card'),0);
     scheduleCounts();

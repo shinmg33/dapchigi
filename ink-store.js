@@ -6,7 +6,7 @@
   const identifier=q=>q.sid+'~'+q.no;
   const account=()=>api.state.user?.uid||'guest';
   const changed=(id='',status='')=>window.dispatchEvent(new CustomEvent('sch:ink',{detail:{id,status}}));
-  let owner,ready,stop,waiting,session=0,online=false;
+  let owner,ready,stop,waiting,session=0,online=false,cursor=null,watchId=0,retry;
   const database=new Promise((resolve,reject)=>{
     const req=indexedDB.open('sch-notebooks',1);
     req.onupgradeneeded=()=>req.result.createObjectStore('sheets',{keyPath:['owner','id']}).createIndex('owner','owner');
@@ -45,11 +45,17 @@
       const {id,clock,op,body}=row;
       row.sending=true;
       try{
-        await api.db.doc('users/'+owner+'/handwriting/'+id).set({clock,op,body});
+        await api.db.doc('users/'+owner+'/handwriting/'+id).set({clock,op,body,syncedAt:firebase.firestore.FieldValue.serverTimestamp()});
         if(run!==session||row!==records.get(id))continue;
         row.dirty=false;row.failed=false;row.sending=false;
         await put(row);changed(id,status(row));
-      }catch{if(run===session)changed(id,'동기화 보류 · 연결을 확인하세요');}
+      }catch(e){
+        if(run===session){
+          changed(id,'동기화 보류 · 연결을 확인하세요');
+          if(e.code==='resource-exhausted')window.dispatchEvent(new Event('sch:quota'));
+          if(e.code!=='permission-denied'){clearTimeout(retry);retry=setTimeout(schedule,60000);return;}
+        }
+      }
       finally{row.sending=false;}
     }
   }
@@ -66,29 +72,60 @@
       }
     }catch{/* Still allow drawing and exporting if browser storage is blocked. */}
     if(run!==session)return;
-    for(const r of rows){r.sending=false;records.set(r.id,r);}
+    for(const r of rows){
+      if(r.id==='@cursor'){cursor=r.time;continue;}
+      r.sending=false;records.set(r.id,r);
+    }
     changed();
-    if(user==='guest'||!api.db)return;
-    stop=api.db.collection('users/'+user+'/handwriting').onSnapshot({includeMetadataChanges:true},snap=>{
-      if(run!==session||snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;
-      let refresh=false;
-      for(const d of snap.docChanges()){
-        const {id}=d.doc, data=d.doc.data(), old=records.get(id);
-        if(!data||!newer(data,old))continue;
+    watch();
+  }
+  function watch(full=false){
+    if(owner==='guest'||!api.db||account()!==owner)return;
+    const seq=++watchId,user=owner,ref=api.db.collection('users/'+user+'/handwriting');
+    clearTimeout(retry);stop?.();online=false;
+    const delta=!full&&Number.isSafeInteger(cursor)&&cursor>=0;
+    const query=delta?ref.where('syncedAt','>=',firebase.firestore.Timestamp.fromMillis(cursor)):ref;
+    let first=true;
+    stop=query.onSnapshot({includeMetadataChanges:true},async snap=>{
+      if(seq!==watchId||snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;
+      const initial=first,updates=[];first=false;
+      let high=cursor||0;
+      for(const d of initial?snap.docs:snap.docChanges().filter(c=>c.type!=='removed').map(c=>c.doc)){
+        const {id}=d,{syncedAt,...data}=d.data(),old=records.get(id);
+        high=Math.max(high,Math.floor(syncedAt?.toMillis?.()||0));
+        if(!newer(data,old))continue;
         const row={owner:user,id,...data,dirty:false};
-        records.set(id,row);put(row).catch(()=>{});
-        refresh=true;
+        records.set(id,row);updates.push(row);
       }
-      online=true;if(refresh)changed();schedule();
-    },()=>{if(run===session){online=false;changed('','동기화 보류');}});
+      if(updates.length)changed();
+      // Persist the position in the same IndexedDB transaction as the sheets.
+      if(updates.length||high!==cursor){
+        try{
+          await transact(true,s=>{
+            for(const row of updates)if(records.get(row.id)===row)s.put(row);
+            s.put({owner:user,id:'@cursor',time:high});
+          });
+          if(seq!==watchId)return;
+          cursor=Math.max(cursor||0,high);
+          if(!delta&&initial&&snap.size>0){watch();return;}
+        }catch{if(seq!==watchId)return;}
+      }
+      online=true;schedule();
+    },e=>{
+      if(seq!==watchId)return;
+      stop=null;online=false;changed('','동기화 보류');
+      if(e.code==='resource-exhausted')window.dispatchEvent(new Event('sch:quota'));
+      if(e.code!=='permission-denied')retry=setTimeout(()=>watch(),180000);
+    });
   }
   function switchAccount(){
     const next=account();if(next===owner)return;
-    owner=next;online=false;++session;stop?.();stop=null;records.clear();
+    owner=next;online=false;++session;++watchId;clearTimeout(retry);cursor=null;stop?.();stop=null;records.clear();
     ready=load(owner,session);changed('','account');
   }
   window.addEventListener('sch:content-state',switchAccount);
   window.addEventListener('online',schedule);
+  window.addEventListener('sch:sync-ready',async()=>{await ready;if(!stop&&owner!=='guest')watch();});
   window.addEventListener('focus',schedule);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();});
   switchAccount();
@@ -105,6 +142,7 @@
       if(records.get(id)!==row)return;
       changed(id,status(row));if(refresh)changed();schedule();
     },
+    async sync(full){const run=session;await ready;if(run===session)watch(full);},
     flush,
   };
 })();

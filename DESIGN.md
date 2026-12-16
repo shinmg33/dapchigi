@@ -13,6 +13,8 @@ UI UX Pro Max design-system searches `medical education study reading` and the n
 
 ## Shared tokens
 
+Handwriting review, 2026-12-16. UI UX Pro Max (2201485) informed touch sizes, Impeccable (637e3ad) guided tablet and phone layouts, and Vercel (18e8440, checklist 434b7f9) informed accessible names, focus visibility and keyboard handling. The sheet uses an adjustable toolbar, a separate settings panel, pen and highlighter presets, direct line drawing, a distraction-free view and unobstructed note space. See the [Goodnotes preset guide](https://support.goodnotes.com/hc/en-us/articles/7353743265039-Add-and-manage-writing-tool-color-presets), [Flexcil pen toolbar](https://support.flexcil.com/hc/en-us/articles/8164459936537-Pen-toolbar) and [Samsung Notes handwriting guide](https://www.samsung.com/us/support/answer/ANS10003634/).
+
 - Light: paper `#f5f6f8`, surface `#ffffff`, ink `#202b3d`, secondary ink `#596579`, line `#d9dfe8`, blue `#2559b8`.
 - Dark: paper `#111820`, surface `#19222e`, ink `#edf1f7`, secondary ink `#a6b3c6`, line `#354356`, blue `#92b6ff`. Saturated action fill remains separately contrast-safe.
 - Semantic success and error have their own foreground/background pairs and visible text labels. Answer colors never carry meaning alone.

@@ -1,47 +1,142 @@
 body:has(#inkEditor[open]) {overflow:hidden}
-#inkEditor {inset:0; margin:auto; width:100%; max-width:100%; height:100dvh; max-height:100dvh; border:0; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); background:var(--card); color:var(--text); overflow:hidden; box-sizing:border-box}
-#inkEditor[open] {display:flex; flex-direction:column}
-#inkEditor :is(header,footer,.inkTools,.inkColors,#inkPalette,#inkRGB,#inkPanel:not([hidden])) {display:flex; align-items:center; gap:6px; flex:none}
-#inkEditor :is(header,footer,.inkTools,.inkColors,#inkPanel) {justify-content:center; padding:4px 12px}
-#inkEditor header {border-bottom:1px solid var(--line); padding-block:8px}
-#inkEditor button {padding:6px 12px; border:none; min-height:38px; background:transparent; font-size:.9rem; color:var(--text); white-space:nowrap; border-radius:9px; touch-action:manipulation}
-#inkEditor button:disabled {opacity:.4}
-#inkEditor button[aria-pressed=true],#inkEditor #inkOptions[aria-expanded=true] {background:var(--accent-soft); color:var(--accent)}
-#inkEditor #inkDone {color:white; background:var(--accent-fill)}
-#inkTitle {margin-right:auto; font-size:.95rem; overflow:hidden; white-space:nowrap; text-overflow:ellipsis}
-#inkStatus,#inkTip {font-size:.8rem; color:var(--muted)}
-#inkStatus {text-align:right; flex-shrink:0; max-width:48%}
-#inkEditor #inkUndo,#inkEditor #inkRedo {font-size:1.35rem; line-height:1}
-#inkEditor .inkColors {padding-bottom:9px}
-#inkEditor #inkPalette button {padding:0; background:var(--ink); width:26px; height:26px; min-height:0; border-radius:50%; border:2px solid var(--card)}
-#inkEditor #inkPalette button[aria-pressed=true] {outline:2px solid var(--ink)}
-#inkEditor #inkColor {padding:0; width:34px; height:30px; flex:none; background:transparent; border:1px solid var(--line)}
-#inkEditor #inkSize {width:135px; padding:0; min-width:44px; accent-color:var(--accent)}
-#inkWidth {width:2ch; font-size:.82rem; font-variant-numeric:tabular-nums}
-#inkEditor #inkPanel {flex-wrap:wrap; padding:8px; background:var(--surface); gap:10px; font-size:.85rem; max-height:32dvh; overflow:auto}
-#inkPanel label {display:flex; align-items:center; gap:5px}
-#inkRGB input {width:60px; padding:5px; font-size:1rem}
+#inkEditor {
+  inset:0; margin:0; width:100%; max-width:100%; height:100dvh; max-height:100dvh;
+  --desk:#e7ebf1; --grid:#70859e27; --shade:#0c193724;
+  border:0; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background:var(--card); color:var(--text); overflow:hidden; box-sizing:border-box;
+  font-variant-numeric:tabular-nums; overscroll-behavior:contain;
+}
+@media(prefers-color-scheme:dark){#inkEditor{--desk:#101722;--grid:#9ab7df20;--shade:#0006}}
+#inkEditor[open] {display:flex;flex-direction:column}
+#inkEditor [hidden]{display:none!important}
+#inkEditor :is(header,footer,.ink-group,.ink-strip,.inkTools,.inkColors,#inkPalette,#inkSizes,.ink-heading,.ink-size-row,.ink-mix,#inkRGB,.ink-switch) {display:flex;align-items:center;flex:none}
+#inkEditor :is(header,footer) {padding:5px clamp(10px,2vw,28px);gap:6px}
+#inkEditor header {border-bottom:1px solid var(--line)}
+#inkEditor button {display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid transparent;background:none;min-height:44px;min-width:44px;white-space:nowrap;padding:0 9px;color:var(--text);font-size:.9rem;font-weight:550;border-radius:10px;touch-action:manipulation;flex:none}
+#inkEditor button svg {width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#inkEditor button:disabled {opacity:.36;cursor:default}
+@media(hover:hover){#inkEditor button:enabled:hover {background:var(--surface);color:var(--accent)}}
+#inkEditor :is(button,input,#inkScroll):focus-visible {outline:2px solid var(--accent);outline-offset:-2px}
+#inkEditor button:is([aria-pressed=true],[aria-expanded=true]) {color:var(--accent);background:var(--accent-soft)}
+#inkEditor #inkDone {padding-inline:18px;background:var(--accent-fill);color:white;font-weight:650}
+.ink-info {flex:1;min-width:0;padding-right:6px}
+#inkTitle,#inkStatus {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.4}
+#inkTitle {font-size:.96rem}
+#inkStatus,#inkTip {color:var(--muted);font-size:.8rem}
+#inkStatus::before {content:'';display:inline-block;width:6px;height:6px;background:currentColor;border-radius:50%;vertical-align:middle;margin-right:6px}
+#inkStatus[data-state=ok]::before {background:#21ac85}
+#inkStatus[data-state=warning] {color:var(--bad);white-space:normal}
+#inkEditor .ink-strip {gap:16px;justify-content:center;padding:6px 12px;background:var(--card);z-index:1;box-shadow:0 2px 9px var(--shade)}
+#inkEditor.bottom .ink-strip {order:2;box-shadow:0 -2px 9px var(--shade)}
+#inkEditor.bottom footer {order:3}
+#inkEditor.focused :is(.ink-strip,footer) {display:none!important}
+#inkEditor .inkTools {gap:4px}
+#inkEditor .inkTools button {position:relative;font-size:.82rem}
+#inkEditor .inkTools button[aria-pressed=true] {font-weight:700}
+#inkEditor .inkTools button[aria-pressed=true]::after {content:"";position:absolute;bottom:2px;width:16px;height:3px;background:currentColor;border-radius:2px}
+#inkEditor :is(.inkColors,#inkSizes) {position:relative}
+#inkEditor :is(.inkColors,#inkSizes)::before {position:absolute;left:-9px;content:'';width:1px;height:26px;background:var(--line)}
+#inkEditor :is(#inkPalette,#inkSizes) button,#inkEditor #inkMix {padding:0;border:none;background:none}
+#inkEditor #inkPalette button::before,#inkMix::before {content:'';width:23px;height:23px;border:1px solid #848fa66e;box-sizing:border-box;border-radius:50%;background:var(--ink)}
+#inkEditor #inkPalette button[aria-pressed=true]::before,#inkMix.custom::before {outline:2px solid var(--text);outline-offset:3px}
+#inkEditor #inkMix::before {background:radial-gradient(circle,var(--card) 38%,transparent 44%),conic-gradient(#fb6488,#ffcd53,#6acb94,#50a6f8,#aa71fa,#fb6488)}
+#inkEditor #inkMix.custom::before {background:var(--stroke)}
+#inkEditor #inkSizes button::before {content:'';width:24px;height:var(--size);border-radius:12px;background:currentColor}
+#inkEditor #inkSizes [aria-pressed=true] {background:var(--accent-soft);color:var(--accent)}
+#inkEditor #inkPanel {
+  position:absolute;z-index:3;top:calc(60px + env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));
+  width:min(355px,calc(100% - 20px));max-height:calc(100dvh - 74px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  background:var(--card);border:1px solid var(--line);box-shadow:0 12px 36px var(--shade);border-radius:16px;padding:0 16px 10px;overflow:auto;
+  overscroll-behavior:contain;font-size:.9rem;
+}
+.ink-heading {justify-content:space-between;position:sticky;top:0;z-index:1;padding:6px 0;background:var(--card)}
+#inkPanel .ink-size-row {gap:12px}
+#inkSize {padding:0;flex:1;min-width:50px;accent-color:var(--accent);height:44px}
+#inkWidth {width:3ch;text-align:right;font-weight:650}
+#inkSample {display:grid;place-items:center;height:50px;border:1px solid var(--line);border-radius:8px;background:white}
+#inkSample span {height:var(--weight);width:75%;border-radius:24px;transform:rotate(-3deg);background:var(--stroke)}
+#inkSample.eraser span {width:var(--weight);background:#cad5e7;outline:1px solid #678}
+#inkEditor .ink-mix {gap:10px;padding-block:12px;border-bottom:1px solid var(--line)}
+#inkColor {width:44px;height:44px;flex:none;padding:2px;border:1px solid var(--line);background:none}
+#inkEditor #inkRGB {flex:1;min-width:0;gap:6px}
+#inkRGB label {display:flex;align-items:center;gap:4px;flex:1;min-width:0;font-size:.8rem}
+#inkRGB input {width:100%;min-width:0;min-height:44px;padding:5px;font-size:1rem;border-radius:6px;appearance:textfield}
+#inkRGB input::-webkit-inner-spin-button {appearance:none}
+#inkEditor .ink-switch {min-height:44px;gap:10px;cursor:pointer}
+#inkEditor .ink-switch input {accent-color:var(--accent);width:20px;height:20px;margin:0}
+#inkEditor #inkExport,#inkEditor #inkClear {width:100%;margin-top:6px}
+#inkEditor #inkExport {background:var(--accent-soft);color:var(--accent)}
 #inkEditor #inkClear {color:var(--bad)}
-#inkScroll {flex:auto; min-height:0; overflow:auto; overscroll-behavior:contain; background:#bdc6d2; position:relative; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
-#inkPaper {margin:8px auto 26px; width:calc(100% - 16px); position:relative; background:white; color:#14223b; touch-action:none; cursor:crosshair; box-shadow:0 2px 10px #13274720}
+#inkScroll {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background-color:var(--desk);background-image:radial-gradient(var(--grid) .9px,transparent 1px);background-size:16px 16px;position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#inkPaper {margin:18px auto 38px;width:calc(100% - 16px);position:relative;background:white;color:#14223b;touch-action:none;cursor:crosshair;box-shadow:0 3px 16px var(--shade);border-radius:4px;overflow:hidden}
 #inkPaper[data-tool=move] {cursor:grab}
-#inkPaper svg {width:100%; height:100%; position:absolute; inset:0; touch-action:none; display:block; pointer-events:none}
-#inkPaper canvas {display:block; width:100%; pointer-events:none}
-#inkEditor footer {border-top:1px solid var(--line); gap:2px}
-#inkEditor #inkReveal {color:var(--accent); margin-right:auto}
-#inkTip {margin-right:auto}
-@media(max-width:650px){
- #inkEditor :is(.inkTools,.inkColors,footer,#inkPalette) {gap:3px; padding-inline:4px}
- #inkEditor button {font-size:.82rem; padding-inline:8px}
- #inkEditor #inkSize {width:min(22vw,105px)}
- #inkTip {font-size:.7rem; text-align:center}
+#inkPaper svg {width:100%;height:100%;position:absolute;inset:0;touch-action:none;display:block;pointer-events:none}
+#inkPaper canvas {display:block;width:100%;pointer-events:none}
+#inkEditor footer {border-top:1px solid var(--line);padding-block:3px}
+#inkEditor #inkReveal {color:var(--accent);font-weight:650;background:var(--accent-soft)}
+#inkTip {text-align:center;flex:1}
+#inkEditor #inkFit {min-width:62px}
+@media(max-width:980px){
+ #inkEditor .inkTools button span {display:none}
+ #inkEditor .inkTools {gap:2px}
 }
-@media(max-width:375px){
- #inkEditor button {padding-inline:5px}
- #inkEditor #inkPalette button {width:23px; height:23px}
+@media(max-width:750px){
+ #inkEditor :is(header,footer) {padding:4px 8px;gap:0}
+ #inkEditor .ink-strip {padding:3px;gap:0;flex-wrap:wrap}
+ #inkEditor .inkTools {flex-basis:100%;justify-content:center;gap:6px}
+ #inkEditor .inkTools button span {display:block}
+ #inkEditor .inkTools button {padding:0 8px}
+ #inkEditor .inkColors::before {display:none}
+ #inkEditor #inkSizes {margin-left:14px}
+ #inkTitle {font-size:.86rem}
+ #inkStatus {font-size:.72rem}
+ #inkPaper {margin-top:10px}
+ #inkEditor #inkDone {padding-inline:12px}
 }
-@media(max-height:490px){
- #inkEditor header {padding-block:1px}
- #inkEditor :is(.inkTools,.inkColors,footer) {padding-block:1px}
- #inkEditor button {min-height:30px; padding-block:2px}
+@media(max-width:480px){
+ #inkEditor .inkTools {gap:0}
+ #inkEditor .inkTools button {flex:1;gap:4px;padding:0 3px;font-size:.78rem}
+ #inkEditor .inkTools button span {display:none}
+ #inkEditor .inkTools button[aria-pressed=true] {flex:1.5}
+ #inkEditor .inkTools button[aria-pressed=true] span {display:inline}
+ #inkEditor .inkTools button svg {width:18px}
+ #inkEditor #inkSizes {margin-left:10px}
+ #inkPalette button:nth-child(n+5) {display:none}
+ #inkEditor #inkSizes::before {left:-5px}
+ #inkTip {font-size:0}
 }
+@media(max-width:380px){
+ #inkEditor #inkPalette button:nth-child(n+4) {display:none}
+ #inkEditor .inkTools button span {display:none}
+ #inkEditor .inkTools button {min-width:44px}
+ #inkEditor #inkDone {padding-inline:8px}
+}
+@media(max-height:520px){
+ #inkEditor .inkTools button[aria-pressed=true] span {display:none}
+ #inkEditor .ink-strip {flex-wrap:nowrap}
+ #inkEditor .inkTools {flex-basis:auto;gap:0}
+ #inkEditor .inkTools button span {display:none}
+ #inkEditor .inkColors {margin-left:9px}
+ #inkEditor .inkColors::before {display:none}
+ #inkEditor .inkTools button {min-width:44px}
+ #inkEditor #inkSizes {margin-left:12px}
+ #inkTip {font-size:0}
+}
+@media(max-height:520px) and (max-width:680px){
+ #inkEditor #inkSizes {display:none!important}
+ #inkEditor #inkPalette button:nth-child(n+4) {display:none}
+}
+@media(max-height:520px) and (max-width:420px){
+ #inkEditor #inkPalette {display:none!important}
+}
+@media(min-width:681px) and (max-width:750px) and (max-height:520px){#inkEditor .ink-strip {gap:0}}
+#inkEditor .ink-mix {flex-wrap:nowrap}
+#inkEditor #inkPanel {box-sizing:border-box}
+#inkEditor #inkPalette button {order:var(--priority,1)}
+#inkEditor #inkPalette [aria-pressed=true]::after {content:"";width:5px;height:9px;border:solid white;border-width:0 2px 2px 0;position:absolute;transform:translateY(-1px) rotate(45deg)}
+#inkEditor #inkPalette [data-bright][aria-pressed=true]::after {border-color:#162134}
+#inkEditor .ink-info {min-width:0}
+#inkEditor .ink-group {gap:2px}
+#inkEditor #inkPanel button {max-width:100%}
+#inkEditor #inkPanel #inkRGB input {padding-inline:3px}
+#inkEditor #inkSample {overflow:hidden}

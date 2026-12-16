@@ -1,6 +1,6 @@
 const fs=require('node:fs');
 const {initializeTestEnvironment,assertSucceeds,assertFails}=require('@firebase/rules-unit-testing');
-const {doc,setDoc,getDoc,deleteDoc}=require('firebase/firestore');
+const {doc,setDoc,getDoc,deleteDoc,serverTimestamp}=require('firebase/firestore');
 (async()=>{
  const env=await initializeTestEnvironment({projectId:'demo-dapchigi',firestore:{host:'127.0.0.1',port:8080,rules:fs.readFileSync(require('node:path').join(__dirname,'../firestore.rules'),'utf8')}});
  const own=env.authenticatedContext('alice').firestore();
@@ -9,6 +9,8 @@ const {doc,setDoc,getDoc,deleteDoc}=require('firebase/firestore');
  const path='users/alice/records/progress~an~pdf-0001';
  const record={kind:'progress',sid:'an',no:'pdf-0001',payload:'{"ok":true}',clock:Date.now(),op:'test-1'};
  await assertSucceeds(setDoc(doc(own,path),record));
+ await assertFails(setDoc(doc(own,path),{...record,syncedAt:new Date(0)}));
+ await assertSucceeds(setDoc(doc(own,path),{...record,syncedAt:serverTimestamp()}));
  await assertSucceeds(getDoc(doc(own,path)));
  await assertFails(getDoc(doc(stranger,path)));
  await assertFails(getDoc(doc(guest,path)));

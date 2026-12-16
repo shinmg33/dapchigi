@@ -15,6 +15,7 @@
   const notify = () => window.dispatchEvent(new CustomEvent('sch:content-state', {detail:{...state}}));
   const stamp = () => firebase.firestore.FieldValue.serverTimestamp();
   const errorMessage = error => {
+    if(error.code==='resource-exhausted'||/quota exceeded/i.test(error.message||''))return '서버 사용량 한도에 도달했습니다. 잠시 후 다시 시도해 주세요.';
     if (error.code === 'permission-denied') return '이 작업을 할 권한이 없습니다. 로그인 계정과 관리자 권한을 확인해 주세요.';
     if (error.code === 'unavailable' || !navigator.onLine) return '인터넷 연결을 확인해 주세요. 아직 서버에 저장되지 않았습니다.';
     if (error.code?.startsWith('auth/')) return error.code === 'auth/popup-closed-by-user' ? '로그인이 취소되었습니다.' : 'Google 로그인 창을 열 수 없습니다. 팝업 차단 설정과 인터넷 연결을 확인해 주세요.';
@@ -62,7 +63,10 @@
     const limit = db.doc(`reportLimits/${uid}`), ref = db.doc(`reports/${uid}~${C.key(q.sid, q.no)}`);
     await db.runTransaction(async tx => {
       const last = await tx.get(limit);
-      if (last.exists && Date.now() - last.data().lastSubmittedAt.toMillis() < 10000) throw new Error('연속 제보는 10초 후 다시 제출해 주세요.');
+      if(last.exists){
+        const wait=last.data().lastSubmittedAt.toMillis()+10000-Date.now();
+        if(wait>0&&wait<=10000)throw Object.assign(new Error('연속 제보는 10초 간격으로 가능합니다.'),{retryAfter:wait});
+      }
       if (auth.currentUser?.uid !== uid) throw new Error('로그인 계정이 변경되었습니다. 다시 제출해 주세요.');
       tx.set(limit, {lastSubmittedAt:stamp()});
       tx.set(ref, {uid, sid:q.sid, no:String(q.no), category, message, status:'open', moderatorNote:'',
