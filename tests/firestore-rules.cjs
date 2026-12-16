@@ -29,6 +29,10 @@ const {doc,setDoc,getDoc,deleteDoc,serverTimestamp}=require('firebase/firestore'
  const preference={...record,kind:'preferences',sid:'app',no:'year',payload:'"2024"'};
  await assertSucceeds(setDoc(doc(own,preferencePath),preference));
  await assertSucceeds(getDoc(doc(own,preferencePath)));
+ const statsPath='users/alice/records/preferences~app~progressYear';
+ await assertSucceeds(setDoc(doc(own,statsPath),{...preference,no:'progressYear'}));
+ await assertFails(getDoc(doc(stranger,statsPath)));
+ await assertFails(setDoc(doc(stranger,statsPath),{...preference,no:'progressYear'}));
  const floatingPath='users/alice/records/preferences~app~floatingAnswers';
  await assertSucceeds(setDoc(doc(own,floatingPath),{...preference,no:'floatingAnswers',payload:'false'}));
  await assertFails(getDoc(doc(stranger,floatingPath)));

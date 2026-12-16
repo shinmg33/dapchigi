@@ -21,6 +21,10 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8770/dapchigi/';
   async function settled(p){await p.waitForFunction(()=>document.querySelector('#syncStatus').textContent.includes('모든 변경'),null,{timeout:45000});}
   async function field(p,id,value){await p.waitForFunction(({id,value})=>document.getElementById(id).value===value,{id,value},{timeout:45000});}
   await a.selectOption('#subject','eye');await field(b,'subject','eye');
+  await a.locator('#openAccount').click();
+  await a.selectOption('#progressYear','2023');await field(b,'progressYear','2023');
+  assert.equal(await b.locator('#year').inputValue(),'');
+  await a.locator('#closeAccount').click();
   const years=await a.locator('#year option').evaluateAll(n=>n.map(x=>x.value).filter(Boolean));
   const grades=await a.locator('#grade option').evaluateAll(n=>n.map(x=>x.value).filter(Boolean));
   assert.ok(years.length>1&&grades.length>1);
@@ -64,6 +68,7 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8770/dapchigi/';
   await b.waitForFunction(()=>document.querySelector('#subject').value===DAPCHIGI.subjects[0].id);
   assert.equal(await b.locator('#year').inputValue(),'');assert.equal(await b.locator('#grade').inputValue(),'');
   assert.equal(await b.locator('#floatingEnabled').isChecked(),true,'a different account gets the default enabled setting');
+  assert.equal(await b.locator('#progressYear').inputValue(),'');
   assert.deepEqual(await b.evaluate(()=>JSON.parse(localStorage.getItem('dapchigi.notes.v1'))),{});
   assert.deepEqual(errors,[]);
   console.log('Preference sync passed: desktop/phone, reload, offline field merge, empty reset, question position, active memo preservation and account isolation.');

@@ -142,10 +142,11 @@
     for(const [name,fallback]of Object.entries(defaults))if(studySettings()[name]!==fallback)params.set(name,String(studySettings()[name]));
     params.set('view',prefs.view);
     const next=location.pathname+'?'+params+location.hash;
-    if(next!==location.pathname+location.search+location.hash)history.replaceState(null,'',next);
+    if(next!==location.pathname+location.search+location.hash)history.replaceState(history.state,'',next);
   }
   function applyRemotePreferences(map, reset=false) {
     const clean=Preferences.clean(map), values=clean.app;
+    if(reset||'progressYear' in values)setProgressYear(values.progressYear||'');
     const keepLinkedFocus = !reset && linkedQuestion && queue[pos] === linkedQuestion;
     if(reset){
       linkedQuestion = null;
@@ -219,16 +220,17 @@
     if (filter === "A" && item.mode !== "A") return false;
     if (filter === "flag" && !item.flag) return false;
     if (filter === "unsolved" && rec) return false;
-    if (filter === "wrong" && !Study.inWrongReview(rec)) return false;
-    if (filter === "twice" && !Study.inWrongReview(rec,true)) return false;
-    if (filter === "saved" && !isSaved(item)) return false;
-    if (filter === "ink" && !hasInk(item)) return false;
-    if (!query) return true;
+    if (isCollection(filter) && !inCollection(item,filter)) return false;
+    return matchesSearch(item,query);
+  }
+
+  function matchesSearch(item,term) {
+    if (!term) return true;
     const hay = [item.source, item.section, item.sharedCase?.text, item.stem, ...item.choices, item.bodyHtml, item.headerHtml, item.searchText || "", item.originalQuestionText || "", item.learnerExplanation, item.originalAnswerText || "", getNote(item.no,item.sid), getAiNote(item.no,item.sid)]
       .join(" ")
       .replace(/<[^>]+>/g, "")
       .toLowerCase();
-    return hay.includes(query);
+    return hay.includes(term);
   }
 
   // ---- answering ----
@@ -1193,7 +1195,7 @@
     $("#reveal").checked = !blindReview() && prefs.reveal;
     $('#floatingEnabled').checked = prefs.floatingAnswers;
     floatingAnswers?.refresh();
-    const canChooseSubject=blindReview()||filter==='ink';
+    const canChooseSubject=isCollection(filter);
     $("#collectionContext").hidden = !scopeAll && !canChooseSubject;
     $("#collectionLabel").hidden = canChooseSubject;
     $("#reviewSubjectField").hidden = !canChooseSubject;
@@ -1285,34 +1287,53 @@
     window.scrollTo({ top: 0 });
   }
 
+  const ranges=[...new Set(allItems.map(q=>q.year).filter(Number.isInteger))].sort((a,b)=>b-a);
+  const progressYear=$('#progressYear');
+  function yearOptions(label){
+    return [el('option',{value:''},label),...ranges.map(y=>el('option',{value:y},y+'년 이후'))];
+  }
+  progressYear.replaceChildren(...yearOptions('전체 진도율'));
+  function setProgressYear(value){
+    progressYear.value=ranges.includes(Number(value))?value:'';
+    prefs.progressYear=progressYear.value;
+  }
+  setProgressYear(load('dapchigi.preferences.v1',{}).app?.progressYear??prefs.progressYear);
+  progressYear.onchange=()=>{
+    setProgressYear(progressYear.value);
+    savePrefs();
+    window.DAPCHIGI_SYNC?.capturePreferences({progressYear:progressYear.value},{});
+    updateAccountStats();
+  };
+  const format=n=>n.toLocaleString('ko-KR');
+  const percentText=pct=>pct>0&&pct<0.1?'0.1% 미만':(Math.floor(pct*10)/10)+'%';
   function updateAccountStats() {
     const dialog = $('#accountDialog');
     if (!dialog?.open) return;
-    let solved = 0, wrong = 0;
-    for (const item of allItems) {
-      const r = record(item.no,item.sid);
-      if (!r) continue;
-      solved++;
-      if (Study.inWrongReview(r)) wrong++;
-    }
-    const total = allItems.length;
-    const format = n => n.toLocaleString('ko-KR');
+    const since=progressYear.value;
+    let solved=0,wrong=0,total=0;
+    const rows=subjects.map(s=>{
+      const items=since?s.items.filter(q=>window.DapchigiFilters.matchesYear(q,since)):s.items;
+      const meter=Groups.completion({items},progress);
+      total+=meter.total;solved+=meter.solved;
+      wrong+=items.filter(q=>inCollection(q,'wrong')).length;
+      return el('li',{},[
+        el('strong',{},shortTitle(s.title)),el('span',{},format(meter.solved)+' / '+format(meter.total)),
+        el('b',{},meter.total?percentText(meter.percent):'—'),
+        el('progress',{'aria-label':shortTitle(s.title)+' 진도율',value:meter.solved,max:meter.total||1})
+      ]);
+    });
     const progressBar = $('#accountProgress');
+    const title=since?since+'년 이후 진도율':'전체 진도율';
+    $('#progressLabel').textContent=title;
+    progressBar.setAttribute('aria-label',title);
     progressBar.max = total || 1;
     progressBar.value = solved;
     const pct = total ? solved * 100 / total : 0;
-    $('#accountPercent').textContent = pct > 0 && pct < 0.1 ? '0.1% 미만' : (Math.floor(pct*10)/10) + '%';
-    $('#accountTotal').textContent = '전체 ' + format(total) + '문제 중 ' + format(total-solved) + '문제 남음';
+    $('#accountPercent').textContent=percentText(pct);
+    $('#accountTotal').textContent=(since?'':'전체 ')+format(total)+'문제 중 '+format(total-solved)+'문제 남음';
     $('#accountSolved').textContent = format(solved);
     $('#accountWrong').textContent = format(wrong);
-    const rows=subjects.map(s=>{
-      const meter=Groups.completion(s,progress);
-      const pct=meter.solved===meter.total?100:Math.floor(meter.percent*10)/10;
-      return el('li',{},[
-        el('strong',{},shortTitle(s.title)),el('span',{},format(meter.solved)+' / '+format(meter.total)),
-        el('b',{},pct+'%'),el('progress',{'aria-label':shortTitle(s.title)+' 진도율',value:meter.solved,max:meter.total})
-      ]);
-    });
+    $('#progressDetails summary').textContent=(since?since+'년 이후 ':'')+'과목별 진도율';
     $('#subjectMeters').replaceChildren(...rows);
   }
   $('#openAccount')?.addEventListener('click', () => {
@@ -1350,42 +1371,176 @@
     if (reason) reason.textContent = getNote(no,sid).trim() || getAiNote(no,sid).trim() ? '메모로 자동 보관' : '';
   }
 
+  const isCollection=k=>['wrong','twice','saved','ink'].includes(k);
+  function inCollection(item,kind){
+    if(kind==='ink')return hasInk(item);
+    if(kind==='saved')return isSaved(item);
+    return Study.inWrongReview(record(item.no,item.sid),kind==='twice');
+  }
   function renderCollections() {
+    if(notebook.open)drawNotebook();
     for (const button of document.querySelectorAll('[data-collection]')) {
       const kind = button.dataset.collection;
-      const count = allItems.filter(item => kind === 'ink'?hasInk(item):kind === 'saved' ? isSaved(item)
-        : Study.inWrongReview(record(item.no,item.sid),kind === 'twice')).length;
+      const count = allItems.filter(item=>inCollection(item,kind)).length;
       button.querySelector('.collection-count').textContent = count;
       button.classList.toggle('active',scopeAll && filter === kind);
       button.setAttribute('aria-pressed',String(scopeAll && filter === kind));
     }
-    if (blindReview()||filter==='ink') {
-      const counts = subjects.map(s => ({subject:s,count:s.items.filter(item => filter==='ink'?hasInk(item):Study.inWrongReview(record(item.no,item.sid),filter === 'twice')).length}));
+    if (isCollection(filter)) {
+      const counts = subjects.map(s => ({subject:s,count:s.items.filter(item=>inCollection(item,filter)).length}));
       const select = $('#reviewSubject');
       select.replaceChildren(
         el('option',{value:''},`전체 과목 · ${counts.reduce((sum,row)=>sum+row.count,0)}문제`),
         ...counts.map(({subject:s,count})=>el('option',{value:s.id,title:s.title},`${count}문제 · ${shortTitle(s.title)}`))
       );
       select.value = scopeAll ? '' : prefs.subject;
-      $('#reviewSubjectField > span').textContent = filter==='ink'?'손필기 과목':filter === 'twice' ? '2회 이상 오답 과목' : '오답 과목';
+      $('#reviewSubjectField > span').textContent = {ink:'손필기 과목',saved:'별도 보관 과목',twice:'2회 이상 오답 과목',wrong:'오답 과목'}[filter];
     }
   }
 
-  function openCollection(kind, sid = '') {
+  function openCollection(kind, sid = '', target=null) {
     if (sid && !subjectById.has(sid)) return;
     linkedQuestion=null;
     scopeAll = !sid; filter = kind; section = ''; year = ''; gradeFilter = ''; query = '';
     if (sid) prefs.subject = sid;
     queue = []; pos = 0; pending = {}; peeked.clear(); attemptedHere.clear(); retrying.clear();
     openMemos.clear(); openAiEdits.clear(); openSourcePanels.clear();
+    if(target){
+      prefs.view='single';year=notebookYear.value;yearMode='since';
+      $('#yearMode').value=yearMode;
+      query=notebookSearch.value.trim().toLowerCase();
+      queue=[target];
+      if(!$('#studyControls').hidden)$('#toggleBar').click();
+      if(!$('#appSettings').hidden)$('#toggleSettings').click();
+    }
     $('#subject').value = subject().id;
     $('#activeSubjPill').textContent = shortTitle(subject().title);
     document.title = `SCH library · ${shortTitle(subject().title)}`;
-    $('#search').value = '';
+    $('#search').value = query;
     fillSections(); fillYears(); fillGrades(); render();
-    commitPreferences(['subject','section','year','grade','query','filter','scopeAll']);
+    commitPreferences(['subject','section','year','grade','query','filter','scopeAll',...(target?['yearMode','view']:[])]);
     window.scrollTo({top:0});
   }
+
+  // A full-window review page shares the active journal and the regular
+  // grading queue, so opening it needs no second download or database query.
+  const notebook=$('#notebook'),notebookYear=$('#notebookYear'),notebookSearch=$('#notebookSearch');
+  const notebookSubject=$('#notebookSubject'),notebookList=$('#notebookList');
+  const shelves=[...notebook.querySelectorAll('[data-shelf]')];
+  let shelf='wrong',limitRows=40,results=[],returnToAccount=false,bookScroll=0;
+  notebookYear.replaceChildren(...yearOptions('전체 연도'));
+  notebookSubject.replaceChildren(el('option',{value:''},'전체 과목'),
+    ...subjects.map(s=>el('option',{value:s.id},shortTitle(s.title))));
+
+  function notebookRow(q){
+    const r=record(q.no,q.sid),hasPen=hasInk(q),tags=[];
+    if(Study.wrongCount(r)&&!r.excludeWrong)tags.push(el('span',{class:'misses'},'오답 '+Study.wrongCount(r)+'회'));
+    if(bookmarks[q.sid]?.[q.no])tags.push(el('span',{},'보관'));
+    if(getNote(q.no,q.sid).trim()||getAiNote(q.no,q.sid).trim())tags.push(el('span',{},'메모'));
+    if(hasPen)tags.push(el('span',{},'손필기'));
+    const title=shortTitle(subjectById.get(Groups.viewId(q.sid)).title)+' '+Groups.number(q)+'번';
+    const preview=String(q.stem||q.sharedCase?.text||q.originalQuestionText||'그림 문제').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+    const open=el('button',{class:'notebook-question',type:'button',onclick:()=>studyFromBook(q)},[
+      el('span',{class:'notebook-meta'},[el('strong',{},title),...tags]),
+      el('span',{class:'notebook-stem'},preview.slice(0,240)),
+      el('small',{},q.source||q.section),
+    ]);
+    const li=el('li',{},[open,window.SCHUI.icon('right')]);
+    if(hasPen)li.append(el('button',{type:'button',class:'notebook-ink','data-icon':'pen',
+      'aria-label':title+' 손필기 열기',onclick:()=>window.SCHInk.open(q,true)},'필기 열기'));
+    return li;
+  }
+  function showBookRows(){
+    const start=notebookList.childElementCount;
+    notebookList.append(...results.slice(start,limitRows).map(notebookRow));
+    $('#notebookMore').hidden=limitRows>=results.length;
+  }
+  function drawNotebook(){
+    const since=notebookYear.value,term=notebookSearch.value.trim().toLowerCase();
+    const items=(subjectById.get(notebookSubject.value)?.items||allItems);
+    const buckets={wrong:[],twice:[],saved:[],ink:[]};
+    for(const q of items){
+      if(!window.DapchigiFilters.matchesYear(q,since))continue;
+      const kinds=[];
+      for(const k of ['wrong','twice','saved','ink'])if(inCollection(q,k))kinds.push(k);
+      if(kinds.length&&matchesSearch(q,term))for(const k of kinds)buckets[k].push(q);
+    }
+    for(const b of shelves){
+      b.setAttribute('aria-pressed',String(shelf===b.dataset.shelf));
+      b.querySelector('b').textContent=format(buckets[b.dataset.shelf].length);
+    }
+    results=sortItems(buckets[shelf]);
+    const filtered=Boolean(notebookSubject.value||since||term);
+    $('#notebookCount').textContent=format(results.length)+'문제';
+    $('#notebookReset').hidden=!filtered;
+    $('#notebookStart').disabled=!results.length;
+    $('#notebookStart').textContent=shelf==='wrong'||shelf==='twice'?'다시 풀기':'문제 보기';
+    $('#notebookEmpty').hidden=results.length>0;
+    $('#notebookEmpty').textContent=filtered?'조건에 맞는 문제가 없습니다.':{
+      wrong:'현재 틀린 문제가 없습니다.',twice:'두 번 이상 틀린 문제가 없습니다.',
+      saved:'문제를 보관하거나 메모를 남기면 여기에 모입니다.',ink:'문제에 손필기를 남기면 여기에 모입니다.'
+    }[shelf];
+    const top=notebook.scrollTop;
+    notebookList.replaceChildren();showBookRows();notebook.scrollTop=top;
+  }
+  function resetBookList(){
+    limitRows=40;drawNotebook();notebook.scrollTop=0;
+  }
+  function showNotebook(){
+    if(notebook.open)return;
+    notebook.showModal();drawNotebook();notebook.scrollTop=bookScroll;
+    document.title='오답노트 · SCH library';
+  }
+  function hideNotebook(){
+    if(!notebook.open)return;
+    bookScroll=notebook.scrollTop;notebook.close();
+    document.title='SCH library · '+shortTitle(subject().title);
+    if(returnToAccount){
+      $('#openAccount').click();$('#openNotebook').focus({preventScroll:true});
+    }
+  }
+  function openNotebook(source){
+    returnToAccount=source==='account';
+    if(returnToAccount)$('#accountDialog').close();
+    const resume=source==='study';
+    shelf=resume&&isCollection(filter)?filter:'wrong';
+    notebookSubject.value=resume&&!scopeAll?subject().id:'';
+    notebookYear.value=resume?year:returnToAccount?progressYear.value:'';
+    notebookSearch.value=resume?query:'';
+    limitRows=40;bookScroll=0;
+    if(location.hash!=='#review')history.pushState({notebook:true},'','#review');
+    showNotebook();
+  }
+  function leaveNotebook(){
+    if(history.state?.notebook)history.back();
+    else{history.replaceState(null,'',location.href.split('#')[0]);hideNotebook();}
+  }
+  function studyFromBook(q){
+    if(!q)return;
+    returnToAccount=false;
+    hideNotebook();
+    history.pushState(null,'',location.href.split('#')[0]);
+    openCollection(shelf,notebookSubject.value,q);
+    $('#list').focus({preventScroll:true});
+  }
+  $('#openNotebook').onclick=()=>openNotebook('account');
+  $('#menuNotebook').onclick=()=>openNotebook('menu');
+  $('#backToNotebook').onclick=()=>openNotebook('study');
+  $('#notebookBack').onclick=leaveNotebook;
+  notebook.oncancel=e=>{e.preventDefault();leaveNotebook();};
+  function followNotebookLink(){
+    if(location.hash==='#review')showNotebook();
+    else if(notebook.open){hideNotebook();syncStudyURL();}
+  }
+  window.addEventListener('popstate',followNotebookLink);
+  window.addEventListener('hashchange',followNotebookLink);
+  $('#notebookStart').onclick=()=>studyFromBook(results[0]);
+  $('#notebookMore').onclick=()=>{limitRows+=40;showBookRows();};
+  for(const b of shelves)b.onclick=()=>{shelf=b.dataset.shelf;resetBookList();};
+  notebookSubject.onchange=notebookYear.onchange=notebookSearch.oninput=resetBookList;
+  $('#notebookReset').onclick=()=>{
+    notebookSubject.value=notebookYear.value=notebookSearch.value='';resetBookList();
+  };
 
   let lightboxZoom = 1, lightboxFocus = null, previousOverflow = "", lightboxRegion = null;
   function resizeLightbox() {
@@ -1533,6 +1688,9 @@
   function fillYears() {
     const sel = $("#year");
     const years = [...new Set(scopeItems().map((it) => it.year).filter(Boolean))].sort((a, b) => b - a);
+    if(yearMode==='since'&&ranges.includes(Number(year))&&!years.includes(Number(year))){
+      years.push(Number(year));years.sort((a,b)=>b-a);
+    }
     sel.replaceChildren(
       el("option", { value: "" }, "전체 연도"),
       ...years.map((y) => {
@@ -2451,6 +2609,10 @@
   window.addEventListener('sch:content-state',showContentStatus);showContentStatus();
   window.addEventListener('dapchigi:remote', event => {
     const nextOwner=localStorage.getItem('dapchigi.sync.owner')||'guest', ownerChanged=studyOwner!==nextOwner;
+    if(ownerChanged){
+      notebookSearch.value=notebookSubject.value=notebookYear.value='';
+      shelf='wrong';bookScroll=0;limitRows=40;results=[];notebookList.replaceChildren();
+    }
     if(ownerChanged){studyOwner=nextOwner;pending={};peeked.clear();attemptedHere.clear();retrying.clear();openMemos.clear();openAiEdits.clear();aiDrafts.clear();openSourcePanels.clear();deferredPreferences=null;deferredRemote=false;}
     for(const [kind,target]of Object.entries({progress,notes,ainotes:aiNotes,highlights,bookmarks})){
       for(const key of Object.keys(target))delete target[key];Object.assign(target,event.detail[kind]||{});
@@ -2494,4 +2656,5 @@
     }
   });
   init();
+  if(location.hash==='#review')showNotebook();
 })();

@@ -196,7 +196,7 @@
       (item.questionFigureRegions?.length?item.questionFigureRegions:item.hideQuestionFigures?[]:item.images||[]).forEach(image);
       item.choices.forEach((choice,i)=>{paragraph((i+1)+'. '+choice);if(item.choiceMedia?.[i+1])image(item.choiceMedia[i+1]);});
     }
-    const notes=Math.ceil(y)+20,split=notes+276;y=split+22;
+    const split=Math.ceil(y)+10;y=split+10;
     paragraph('해설    '+(item.answer.length?'정답  '+item.answer.map(i=>'①②③④⑤⑥⑦⑧⑨⑩'[i-1]||i).join('  '):'원문 확인'),true);
     const correction=item.adminCorrection?.explanation;
     const text=correction||item.learnerExplanation||item.questionExplanation||item.recoveredExplanation;
@@ -205,17 +205,30 @@
       if(!text)paragraph(item.originalAnswerText||item.answerText);
       (item.images_a||[]).forEach(image);
     }
-    return {parts,split,notes,answerNotes:Math.ceil(y)+20,height:Math.ceil(y+340),revision:item.adminCorrection?.revision||0};
+    return {parts,split,height:Math.ceil(y)+24,revision:item.adminCorrection?.revision||0};
+  }
+  // Old sheets include two writing pads. Trim only unused space. Move the
+  // answer and its annotations together, keeping a crossing stroke intact.
+  function compactSheet(page,marks){
+    if(!page.notes||!page.answerNotes)return page;
+    const {parts,split,notes,answerNotes,height,revision}=page;
+    let top=notes,bottom=answerNotes;
+    const below=[];
+    for(const stroke of marks){
+      let lo=Infinity,hi=0;
+      for(const [,y] of stroke.p){lo=Math.min(y,lo);hi=Math.max(y,hi);}
+      const edge=Math.ceil(hi+stroke.w/2+10);
+      if(lo<split)top=Math.max(top,edge);
+      else below.push(stroke);
+      bottom=Math.max(bottom,edge);
+    }
+    const shift=Math.max(0,split-top);
+    for(const p of parts)if(p.y>=split)p.y-=shift;
+    for(const stroke of below)for(const point of stroke.p)point[1]-=shift;
+    return {parts,split:split-shift,height:Math.min(height,bottom)-shift,revision};
   }
   function paint(ctx,images,all){
     ctx.fillStyle='white';ctx.fillRect(0,0,1000,layout.height);
-    ctx.fillStyle='#e8eef7';ctx.fillRect(0,layout.split,1000,3);
-    for(const [start,end] of [[layout.notes,layout.split],[layout.answerNotes,layout.height]]){
-      if(!start||(!all&&start>=layout.split))continue;
-      ctx.fillStyle='#f8fafc';ctx.fillRect(30,start,940,end-start-24);
-      ctx.fillStyle='#b8c8df';
-      for(let y=start+22;y<end-34;y+=28)for(let x=52;x<962;x+=28)ctx.fillRect(x,y,2,2);
-    }
     for(const p of layout.parts){
       if(p.y>=layout.split&&!all)continue;
       if(p.src){
@@ -432,7 +445,7 @@
     try{
       const row=await store.read(item);await document.fonts.ready;if(run!==operation)return;
       const saved=row?.body?JSON.parse(row.body):null;
-      strokes=saved?.strokes||[];layout=saved?.layout||makeLayout(item);
+      strokes=saved?.strokes||[];layout=saved?.layout?compactSheet(saved.layout,strokes):makeLayout(item);
       await background(run);if(run!==operation)return;
       render();resize(1);box.scrollTo(0,0);
       showStatus(store.status(item));

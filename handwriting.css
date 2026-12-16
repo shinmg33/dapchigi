@@ -1,12 +1,12 @@
 body:has(#inkEditor[open]) {overflow:hidden}
 #inkEditor {
   inset:0; margin:0; width:100%; max-width:100%; height:100dvh; max-height:100dvh;
-  --desk:#e7ebf1; --grid:#70859e27; --shade:#0c193724;
+  --desk:#e7ebf1;  --shade:#0c193724;
   border:0; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   background:var(--card); color:var(--text); overflow:hidden; box-sizing:border-box;
   font-variant-numeric:tabular-nums; overscroll-behavior:contain;
 }
-@media(prefers-color-scheme:dark){#inkEditor{--desk:#101722;--grid:#9ab7df20;--shade:#0006}}
+@media(prefers-color-scheme:dark){#inkEditor{--desk:#101722;--shade:#0006}}
 #inkEditor[open] {display:flex;flex-direction:column}
 #inkEditor [hidden]{display:none!important}
 #inkEditor :is(header,footer,.ink-group,.ink-strip,.inkTools,.inkColors,#inkPalette,#inkSizes,.ink-heading,.ink-size-row,.ink-mix,#inkRGB,.ink-switch) {display:flex;align-items:center;flex:none}
@@ -67,7 +67,7 @@ body:has(#inkEditor[open]) {overflow:hidden}
 #inkEditor #inkExport,#inkEditor #inkClear {width:100%;margin-top:6px}
 #inkEditor #inkExport {background:var(--accent-soft);color:var(--accent)}
 #inkEditor #inkClear {color:var(--bad)}
-#inkScroll {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background-color:var(--desk);background-image:radial-gradient(var(--grid) .9px,transparent 1px);background-size:16px 16px;position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#inkScroll {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background-color:var(--desk);position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #inkPaper {margin:18px auto 38px;width:calc(100% - 16px);position:relative;background:white;color:#14223b;touch-action:none;cursor:crosshair;box-shadow:0 3px 16px var(--shade);border-radius:4px;overflow:hidden}
 #inkPaper[data-tool=move] {cursor:grab}
 #inkPaper svg {width:100%;height:100%;position:absolute;inset:0;touch-action:none;display:block;pointer-events:none}

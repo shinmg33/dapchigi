@@ -1,7 +1,7 @@
 /* Only portable study choices belong in the account journal. */
 (function(root){
   'use strict';
-  const FIELDS=['subject','section','year','yearMode','grade','sort','view','filter','scopeAll','query','reveal','hlColor','floatingAnswers','shortcuts'];
+  const FIELDS=['subject','section','year','progressYear','yearMode','grade','sort','view','filter','scopeAll','query','reveal','hlColor','floatingAnswers','shortcuts'];
   const enums={yearMode:['since','exact'],sort:['default','qnum'],view:['list','single'],filter:['all','A','flag','unsolved','wrong','twice','saved','ink'],hlColor:['yellow','green','pink']};
   function valid(sid,name,value){
     if(sid==='position')return /^[a-z0-9_]{1,60}$/.test(name)&&typeof value==='string'&&/^[a-zA-Z0-9_-]{1,60}$/.test(value);
@@ -11,7 +11,7 @@
     if(name==='scopeAll'||name==='reveal'||name==='floatingAnswers')return typeof value==='boolean';
     if(typeof value!=='string')return false;
     if(name==='subject')return /^[a-z0-9_]{1,60}$/.test(value);
-    if(name==='year')return value===''||/^20\d{2}$/.test(value)||/^19\d{2}$/.test(value);
+    if(name==='year'||name==='progressYear')return value===''||/^20\d{2}$/.test(value)||/^19\d{2}$/.test(value);
     if(name==='grade')return value===''||/^[1-6]$/.test(value);
     return value.length<=(name==='query'?500:300);
   }

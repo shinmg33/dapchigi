@@ -50,7 +50,7 @@
         <div class="filters" id="filters" role="group" aria-label="문제 필터"><button type="button" data-filter="all" class="active">전체</button><button type="button" data-filter="A">최근 3개년</button><button type="button" data-filter="unsolved">안 푼 문제</button><button type="button" data-filter="wrong">틀린 문제</button><button type="button" data-filter="flag">재검토</button></div>
       </section>
       <section id="collections" class="control-section collection-nav" aria-label="전체 과목 모아보기">
-        <h2>전체 과목 모아보기</h2>
+        <div class="control-heading"><h2>전체 과목 모아보기</h2><button type="button" id="menuNotebook" data-icon="review">오답노트</button></div>
         <div class="collection-buttons"><button type="button" data-collection="wrong" data-icon="review" aria-pressed="false">전체 오답 <span class="collection-count">0</span></button><button type="button" data-collection="twice" data-icon="repeat" aria-pressed="false">2회 이상 오답 <span class="collection-count">0</span></button><button type="button" data-collection="saved" data-icon="bookmark" aria-pressed="false">별도 보관 <span class="collection-count">0</span></button><button type="button" data-collection="ink" data-icon="pen" aria-pressed="false">손필기 <span class="collection-count">0</span></button></div>
         <p class="section-help">손필기·메모·저장한 AI 해설이 있는 문제도 자동으로 보관됩니다.</p>
       </section>
@@ -87,14 +87,14 @@
     <p id="accountOwner"></p>
     <div id="communityProfile"></div>
     <section class="account-progress" aria-labelledby="accountStudy">
-      <div><h3 id="accountStudy">전체 진도율</h3><strong id="accountPercent"></strong></div>
+      <div><h3 id="accountStudy"><label class="progress-range"><span id="progressLabel">전체 진도율</span><select id="progressYear" aria-label="진도율 기준 연도"></select></label></h3><strong id="accountPercent" aria-live="polite"></strong></div>
       <progress id="accountProgress" aria-label="전체 진도율"></progress>
       <p id="accountTotal"></p>
-      <dl class="account-numbers">
-        <div><dt>푼 문제</dt><dd id="accountSolved">0</dd></div>
-        <div><dt>오답노트</dt><dd id="accountWrong">0</dd></div>
-        <div><dt>잔여 크레딧</dt><dd id="accountCredit">—</dd></div>
-      </dl>
+      <div class="account-numbers">
+        <div><span>푼 문제</span><strong id="accountSolved">0</strong></div>
+        <button type="button" id="openNotebook" aria-controls="notebook"><span>오답노트</span><strong id="accountWrong">0</strong></button>
+        <div><span>잔여 크레딧</span><strong id="accountCredit">—</strong></div>
+      </div>
     </section>
     <details id="progressDetails"><summary>과목별 진도율</summary><ul id="subjectMeters"></ul></details>
     <div id="creditShop" hidden><span id="creditHistory"></span><button type="button" id="openShop">이모티콘 상점</button></div>
@@ -152,7 +152,31 @@
     <p class="download-note">풀이 기록은 이 브라우저에 저장됩니다. 기기 저장 공간 정리로 내려받은 자료가 삭제되면 다시 저장해 주세요. AI 튜터는 인터넷 연결이 필요합니다.</p>
   </dialog>
 
+  <dialog id="notebook" aria-labelledby="notebookTitle">
+    <header class="notebook-head">
+      <div><button id="notebookBack" type="button" data-icon="left" aria-label="돌아가기"></button><h2 id="notebookTitle">오답노트</h2>
+        <button id="notebookStart" type="button">다시 풀기</button></div>
+    </header>
+    <div class="notebook-body">
+      <div class="notebook-tabs" role="group" aria-label="모아볼 문제">
+        <button type="button" data-shelf="wrong" data-icon="review"><span>틀린 문제</span><b>0</b></button>
+        <button type="button" data-shelf="twice" data-icon="repeat"><span>2회 이상</span><b>0</b></button>
+        <button type="button" data-shelf="saved" data-icon="bookmark"><span>별도 보관</span><b>0</b></button>
+        <button type="button" data-shelf="ink" data-icon="pen"><span>손필기</span><b>0</b></button>
+      </div>
+      <div class="notebook-filters">
+        <select id="notebookSubject" aria-label="오답노트 과목"></select>
+        <select id="notebookYear" aria-label="오답노트 기준 연도"></select>
+        <label><input type="search" id="notebookSearch" placeholder="문제·메모 검색" aria-label="문제·메모 검색" maxlength="500" autocomplete="off"></label>
+      </div>
+      <div class="notebook-summary"><strong id="notebookCount" role="status"></strong><button id="notebookReset" type="button">조건 초기화</button></div>
+      <ul id="notebookList"></ul>
+      <p id="notebookEmpty" hidden></p>
+      <button id="notebookMore" type="button" hidden>더 보기</button>
+    </div>
+  </dialog>
   <div id="collectionContext" class="collection-context" hidden>
+    <button id="backToNotebook" type="button" data-icon="review">오답노트</button>
     <span id="collectionLabel"></span>
     <label id="reviewSubjectField" class="review-subject" hidden><span>오답 과목</span><select id="reviewSubject" name="reviewSubject" title="과목을 바꾸면 연도·학년·단원·검색 조건을 초기화하고 해당 과목의 오답을 모두 봅니다."></select></label>
     <button type="button" id="leaveCollection">이 과목으로 돌아가기</button>
