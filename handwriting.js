@@ -198,7 +198,7 @@
     }
     const split=Math.ceil(y)+10;y=split+10;
     paragraph('해설    '+(item.answer.length?'정답  '+item.answer.map(i=>'①②③④⑤⑥⑦⑧⑨⑩'[i-1]||i).join('  '):'원문 확인'),true);
-    const correction=item.adminCorrection?.explanation;
+    const correction=item.adminCorrection?.explanation || (item.sourceExplanationDisputed && item.answerResolution?.note);
     const text=correction||item.learnerExplanation||item.questionExplanation||item.recoveredExplanation;
     if(text)paragraph(text);
     if(!correction&&!clips('sourceAnswer')){

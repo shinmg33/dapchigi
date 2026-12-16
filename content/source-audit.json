@@ -3,7 +3,7 @@
   "subjects": {
     "pedi": {
       "questions": 1393,
-      "reviewedAiExplanations": 23,
+      "reviewedAiExplanations": 24,
       "clinicalSourceRepairs": 34,
       "sourceRepairs": 21,
       "questionRevisions": 3
@@ -47,7 +47,7 @@
       "questions": 992,
       "reviewedAiExplanations": 2,
       "clinicalSourceRepairs": 0,
-      "sourceRepairs": 87,
+      "sourceRepairs": 86,
       "questionRevisions": 43
     },
     "path": {

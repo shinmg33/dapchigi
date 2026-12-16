@@ -2426,7 +2426,7 @@
         `[문제]\n${it.sharedCase?.text ? it.sharedCase.text+'\n' : ''}${it.stem}`,
         choices ? `[선지]\n${choices}` : "",
         ans ? `[정답] ${ans}` : "",
-        exp ? `[원문 해설]\n${exp}` : "",
+        exp ? `[${it.adminCorrection || it.sourceExplanationDisputed ? '검토된 해설' : '원문 해설'}]\n${exp}` : "",
         memo ? `[학생 메모]\n${memo}` : "",
       ].filter(Boolean).join("\n\n");
     };

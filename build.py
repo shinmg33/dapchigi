@@ -247,8 +247,8 @@ def main() -> None:
                 item['images'] = [p for p in item['images'] if p not in {
                     'assets/img/cs/p0104_2.webp', 'assets/img/cs/p0001_2.webp',
                     'assets/img/cs/p0042_2.webp'}]
-        apply_source_tables(items, table_layouts.get(subj['id'], {}), catalog)
         apply_editorial_review(items, editorial_reviews.get(subj['id'], {}), catalog)
+        apply_source_tables(items, table_layouts.get(subj['id'], {}), catalog)
         subjects.append({**subj, "hasPdf": has_pdf, "items": items})
         print(f"{subj['id']}: {len(batches)}개 묶음, {len(items)}문제")
 

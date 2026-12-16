@@ -17,8 +17,9 @@ class Explanations(unittest.TestCase):
 
     def test_revised_explanations_and_source_continuations(self):
         self.assertEqual(sum('explanationRevision' in q for q in self.items.values()),0)
-        # Three repaired split items now carry their verified text directly.
-        self.assertEqual(sum('recoveredExplanation' in q for q in self.items.values()),160)
+        # The continuation for PM 916 belonged to the next two questions.
+        self.assertNotIn('recoveredExplanation',self.items['pm','916'])
+        self.assertEqual(sum('recoveredExplanation' in q for q in self.items.values()),159)
         eye=self.items['eye','pdf-0019']
         self.assertEqual(eye['aiExplanation']['label'],'AI 생성답변')
         text=' '.join(eye['aiExplanation']['paragraphs'])

@@ -112,19 +112,38 @@
     "481-2": {
       "sourceHash": "6e2b20293c62c32c60dbec5f3594cf4c1d06c53f11275148364324336d039f04",
       "reasonCode": "incorrect",
-      "reason": "원문의 EBV 검사 해석과 비장 파열·스테로이드 관련 표현을 구분했습니다.",
-      "reviewedOn": "2026-12-08",
+      "reason": "안와 주위 부종이 EBV와 무관하다는 대목과 검사 시점에 대한 설명을 바로잡았습니다.",
+      "reviewedOn": "2026-12-16",
       "paragraphs": [
-        "Anti-VCA IgG는 EBV 급성 감염기에 나타나며 이후 평생 지속할 수 있습니다. 따라서 급성 단핵구증에서 양성일 수 있지만 IgG 양성 하나만으로 새 감염을 확진하지는 않습니다. Anti-VCA IgM 및 EBNA 항체와 함께 해석합니다.",
+        "고열과 인후통, 목 림프절 비대, 말초 혈액의 비정형 림프구가 전염성 단핵구증을 시사합니다. ③은 이 아이에게 실제 부종이 있었다는 말이 아니라 이 질환의 초기 소견을 묻는 보기입니다.",
+        "③ 소아 환자 61명 중 25명(41%)에게 눈꺼풀 부종이 나타났습니다. 이는 경과 중의 빈도이며, 첫 증상이 눈꺼풀 부종이었던 소아는 2명입니다. 별도로 9~33세 26명을 전향적으로 관찰한 연구에서는 14명에게 Hoagland 징후가 있었고, 연구진은 초기 진단에 도움이 되는 흔한 징후로 평가했습니다.",
+        "⑤도 근거가 있습니다. 증상이 시작될 무렵부터 anti-VCA IgG가 흔히 검출된다는 문헌이 있습니다. 다만 p23을 표적으로 할 때보다 p18을 이용할 때 검출이 늦어질 수 있습니다. 항체 수치가 발병 2~4주에 정점에 이른다는 사실만으로 4일째의 양성률을 알 수는 없습니다. 검사법이 제시되지 않은 이 문제에서는 ③을 더 확실한 답으로 판단했습니다. IgG는 이후에도 지속되므로 단독 양성으로 초감염을 확진할 수 없습니다.",
+        "① 발진이 대부분에게 나타나지는 않습니다. ② 대표적인 중증 합병증은 비장 파열입니다. ④ 혈중 EBV DNA는 검출되는 기간이 짧을 수 있고 검사 시기와 검체에 따라 결과가 달라집니다. 특정 연구의 양성률만으로 이 환자의 음성 가능성이 높다고 판단하기 어렵습니다.",
         "비장 파열은 드물지만 중대한 합병증입니다. “가장 흔한 합병증”과는 다릅니다. 단순한 전염성 단핵구증에 스테로이드를 일상적으로 쓰거나 비장 파열 자체를 스테로이드 치료 대상으로 묶지 않습니다. 파열이 의심되는 급성 복통은 긴급 평가가 필요합니다."
       ],
       "references": [
         {
-          "title": "CDC: EBV 검사 해석",
-          "url": "https://www.cdc.gov/epstein-barr/php/laboratories/"
+          "title": "소아 61명의 임상 소견 · 눈꺼풀 부종 25명",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7563853/"
         },
         {
-          "title": "AAFP: 전염성 단핵구증 근거 검토",
+          "title": "Bronz 등 · Hoagland 징후 전향 연구",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36224451/"
+        },
+        {
+          "title": "CDC · EBV 항체의 출현과 해석",
+          "url": "https://www.cdc.gov/epstein-barr/php/laboratories/index.html"
+        },
+        {
+          "title": "Dunmire 등 · 검사 항원별 항체 검출 시기와 혈중 EBV DNA",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4670567/"
+        },
+        {
+          "title": "De Paschale와 Clerici · 증상 시작 무렵의 항체 검출",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3782265/"
+        },
+        {
+          "title": "AAFP · 전염성 단핵구증 근거 검토",
           "url": "https://www.aafp.org/pubs/afp/issues/2023/0100/infectious-mononucleosis.html"
         }
       ]

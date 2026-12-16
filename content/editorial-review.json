@@ -110,5 +110,141 @@
         ]
       }
     }
+  },
+  "pedi": {
+    "481-2": {
+      "sourceHash": "c1f1d08118d5e73fa2dd8d3c7757553011016ec31afdce857f1723e7fbb3188e",
+      "file": "pedi.pdf",
+      "pdfHash": "14c95742af6f775354d049d69ec9d207613ae1a25ae2e93198b3ab5b4c2f8768",
+      "reviewedOn": "2026-12-16",
+      "changes": {
+        "answer": [
+          3
+        ]
+      },
+      "reason": "안와 주위 부종에 대한 원문 오류와 발병 4일째 혈청검사 해석을 재검토했습니다.",
+      "note": "③을 단일 최선답으로 채점합니다. EBV 전염성 단핵구증 초기에 양쪽 윗눈꺼풀이 붓는 Hoagland 징후가 나타날 수 있습니다. 원문 복원 답은 ⑤이지만, anti-VCA IgG는 검사법에 따라 검출 시기가 달라 증상 4일째에 양성일 가능성이 높다고 단정하기 어렵습니다. 학교 공식 정답은 확인되지 않았습니다.",
+      "references": [
+        {
+          "title": "소아 61명의 임상 소견 · 눈꺼풀 부종 25명",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7563853/"
+        },
+        {
+          "title": "Bronz 등 · Hoagland 징후 전향 연구",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36224451/"
+        },
+        {
+          "title": "CDC · EBV 항체의 출현과 해석",
+          "url": "https://www.cdc.gov/epstein-barr/php/laboratories/index.html"
+        },
+        {
+          "title": "Dunmire 등 · 검사 항원별 항체 검출 시기와 혈중 EBV DNA",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4670567/"
+        }
+      ],
+      "sourceExplanationDisputed": true,
+      "gradingVersion": "editorial-2026-12-16-pedi-481-2"
+    },
+    "1307": {
+      "sourceHash": "3364a60d7581833b69da1c4927d4e1680db780e067ded8c68895d3a9b4b42b31",
+      "file": "pedi.pdf",
+      "pdfHash": "14c95742af6f775354d049d69ec9d207613ae1a25ae2e93198b3ab5b4c2f8768",
+      "reviewedOn": "2026-12-16",
+      "changes": {
+        "answer": [
+          2
+        ]
+      },
+      "reason": "2025년 복원 해설과 2023년 유사 기출의 상충하는 설명을 대조했습니다.",
+      "note": "앱은 ②를 유지합니다. 원문에는 ④가 적혀 있지만, 현재 분류에서는 독성표피괴사용해(TEN)를 다형홍반과 구별합니다. ②는 2023년 유사 문항(앱 1308번) 해설이 인용한 교재의 표현에 따른 시험 대비용 최선답입니다. 모든 환자에게 예외 없이 한 종류의 병변만 생긴다는 뜻으로 일반화하지 마세요. 학교 공식 정답은 확인되지 않았습니다.",
+      "references": [
+        {
+          "title": "DermNet · 다형홍반과 SJS/TEN의 구별",
+          "url": "https://dermnetnz.org/topics/erythema-multiforme"
+        },
+        {
+          "title": "AAFP · 다형홍반의 원인과 임상 양상",
+          "url": "https://www.aafp.org/afp/2019/0715/p82"
+        }
+      ],
+      "sourceExplanationDisputed": true,
+      "aiExplanation": {
+        "reasonCode": "incorrect",
+        "reason": "원문에서 다형홍반과 SJS/TEN을 같은 질환 범주로 설명한 부분을 바로잡았습니다.",
+        "reviewedOn": "2026-12-16",
+        "paragraphs": [
+          "④ 과거에는 다형홍반과 스티븐스-존슨증후군(SJS), 독성표피괴사용해(TEN)를 연속선상에 놓기도 했습니다. 현재는 다형홍반을 SJS/TEN과 별개의 질환으로 분류합니다.",
+          "② 이 문항의 핵심은 질환명에 쓰인 ‘다형’과 개별 환자의 병변 양상을 구별하는 것입니다. 같은 자료의 2023년 13번 해설은 홍창의 소아과학 12판 1402쪽을 인용하며 한 환자에서 한 형태가 보이는 점을 특징으로 설명합니다. 실제 병변은 시간에 따라 구진에서 과녁 모양으로 변할 수 있습니다.",
+          "① 보통 급성으로 나타납니다. ③ 대표적인 유발 감염은 단순포진바이러스(HSV)입니다. ⑤ 구강 등 점막을 침범할 수 있습니다."
+        ],
+        "references": [
+          {
+            "title": "DermNet · 다형홍반과 SJS/TEN의 구별",
+            "url": "https://dermnetnz.org/topics/erythema-multiforme"
+          },
+          {
+            "title": "AAFP · 다형홍반의 원인과 임상 양상",
+            "url": "https://www.aafp.org/afp/2019/0715/p82"
+          }
+        ]
+      }
+    }
+  },
+  "pm": {
+    "916": {
+      "sourceHash": "888dce7687504165837e76b50be23619c5e051bf4734072a73b8fdca1157fb84",
+      "file": "pm/12.pdf",
+      "pdfHash": "06c4016fde074a629f9603b5a2416d38ed1ac9a98a684ed41acb22ac78b2f286",
+      "reviewedOn": "2026-12-16",
+      "changes": {
+        "answer": [
+          2
+        ]
+      },
+      "reason": "다음 문제와 그 해설을 분리하고 WHO 조사표와 대조했습니다.",
+      "note": "② 신체계측은 2단계입니다. WHO STEPS는 1단계 설문, 2단계 신체계측(혈압 포함), 3단계 생화학 검사로 구성됩니다. 원문에서 혈압을 3단계, 혈액검사를 4단계로 나눈 설명은 잘못됐습니다.",
+      "references": [
+        {
+          "title": "WHO STEPS 조사표 · 2단계 신체계측과 3단계 생화학 검사",
+          "url": "https://extranet.who.int/ncdsmicrodata/index.php/catalog/782/download/5453/STEPS_Instrument_V3.2.pdf#page=17"
+        }
+      ],
+      "sourceExplanationDisputed": true,
+      "answerEnd": {
+        "page": 17,
+        "y": 325
+      }
+    }
+  },
+  "ns": {
+    "68": {
+      "sourceHash": "de924f4f048c352d9e84c6e357da4b9435142682df6cfa2707b85e1650c74bc1",
+      "file": "ns.pdf",
+      "pdfHash": "d9e13a986168fd110771fabb662976a0050d355a3e669aab8c8bf542fb3f10cc",
+      "reviewedOn": "2026-12-16",
+      "changes": {
+        "answer": [
+          4
+        ],
+        "originalAnswerText": "정답 ④\n고혈압성 뇌내출혈 (ICH)\n항목\t내용\n기전\t고혈압 → Lipohyalinosis → Charcot-Bouchard miliary aneurysm 형성 → 파열\n호발 연령\t50~60대\n호발 부위 순서\tBasal ganglia(putamen+int.capsule) > Thalamus > Pons > Cerebellum\n치료\t기본: 보존적(약물) 치료 수술 효과 좋지 않아 적응증에 해당하지 않으면 하지 않음 예외: 소뇌출혈 → 수술 예후 가장 좋음 ★★\n④ 뇌출혈 제거술의 경우, 출혈의 위치, 출혈량, 신경학적 상태 등을 종합적으로 고려하여 수술 적응증에 해당하는 경우에만 수술을 진행하고 대부분의 경우 보존적 치료를 우선적으로 시행\n① 원발성 뇌내출혈의 경우 만성 고혈압(sustained HTN)이 자발성 뇌출혈의 가장 흔한 원인에 해당함\n② 출혈 부위별 나타나는 특징\n부위\t특징 증상\nPutaminal(피각)\t반신마비+감각소실+시야결손+안구편위 진행성 신경학적 결손 / 뇌실 파급 드묾\nThalamic(시상)\t뇌실 바로 옆 → 수두증 빈번 반대측 반신마비·감각소실 피각보다 서서히 발생\nPontine(뇌교)\tpin-point pupil → 전형적 소견: 동공 축소+높은 열+사지 이완성\nCerebellar(소뇌)\t후두통·구토(m/c) 운동실조(병소측으로 넘어짐) 수평 안구진탕 동공 정상 or 축소 수두증 → 수술로 예후 가장 좋음 ★\n③ 뇌혈관조영술은 속발성(secondary) 원인 중 뇌동맥류, 뇌동정맥기형, 모야모야병 등을 진단하는 데 가장 도움이 되는 검사에 해당\n⑤ 수술적 치료의 목적은 혈종 제거를 통해 두개강 내압을 낮추고, 뇌관류압을 개선하며, 독성물질의 원인을 제거하여 이차적 뇌손상을 방지하는 데 있음"
+      },
+      "reason": "원문 36쪽에서 다음 혈관 문제의 정답과 그림을 분리했습니다.",
+      "note": "옳지 않은 설명은 ④입니다. 모든 환자에게 즉시 혈종 제거술을 시행한다는 부분이 틀렸습니다. ⑤는 수술의 목적을 설명한 보기입니다.",
+      "references": [
+        {
+          "title": "AHA/ASA · 자발성 뇌내출혈 진료지침의 수술 적응증",
+          "url": "https://professional.heart.org/en/-/media/CPR2-Files/Private/2022-Guideline-for-the-Management-of-Patients-With-Spontaneous-Intracerebral-Hemorrhage-1.pdf#page=42"
+        }
+      ],
+      "sourceExplanationDisputed": false,
+      "answerEnd": {
+        "page": 36,
+        "y": 520,
+        "discardImages": [
+          "assets/img/ns/p0068_1.webp"
+        ]
+      },
+      "gradingVersion": "editorial-2026-12-16-ns-68"
+    }
   }
 }
