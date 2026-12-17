@@ -36,7 +36,7 @@ test('course term, record identity and original paper grade stay independent',()
     assert.ok(view(q.alsoIn).items.includes(q));
     assert.equal(groups.find(views,q.alsoIn,groups.cursor(q,q.alsoIn)),q);
   }
-  assert.equal(all.length,9335);
+  assert.equal(all.length,9497);
   assert.equal(view('neuro').items.length,55);
   assert.equal(view('ns').items.length,524);
   const history={ns:{26:{ok:true}}};

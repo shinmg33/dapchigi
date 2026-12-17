@@ -14610,6 +14610,17 @@
       "score": 25.13,
       "runnerUp": null
     },
+    "244-2": {
+      "target": "book-53/3855",
+      "title": "매독",
+      "term": "매독",
+      "zones": [
+        "correct",
+        "opening"
+      ],
+      "score": 25.13,
+      "runnerUp": null
+    },
     "245": {
       "target": "book-57/4015",
       "title": "성폭행",
@@ -14642,6 +14653,17 @@
       ],
       "score": 25.2,
       "runnerUp": "book-57/4015"
+    },
+    "285-3": {
+      "target": "book-61/4149",
+      "title": "복수",
+      "term": "복수",
+      "zones": [
+        "correct",
+        "opening"
+      ],
+      "score": 25.13,
+      "runnerUp": null
     },
     "307": {
       "target": "book-57/4011",
@@ -16295,16 +16317,27 @@
       "score": 27.7,
       "runnerUp": null
     },
+    "712-1": {
+      "target": "book-57/4009",
+      "title": "요실금",
+      "term": "요실금",
+      "zones": [
+        "correct",
+        "opening",
+        "diagnosis"
+      ],
+      "score": 28.7,
+      "runnerUp": null
+    },
     "712": {
       "target": "book-57/4009",
       "title": "요실금",
       "term": "요실금",
       "zones": [
         "opening",
-        "stem",
         "diagnosis"
       ],
-      "score": 23.7,
+      "score": 22.7,
       "runnerUp": null
     },
     "715": {
@@ -16432,6 +16465,14 @@
         "section"
       ]
     },
+    "31-2": {
+      "target": "book-57/4013",
+      "title": "비정상 자궁출혈",
+      "term": "비정상 자궁출혈",
+      "zones": [
+        "section"
+      ]
+    },
     "32": {
       "target": "book-57/4013",
       "title": "비정상 자궁출혈",
@@ -16448,7 +16489,31 @@
         "section"
       ]
     },
+    "33-2": {
+      "target": "book-57/4013",
+      "title": "비정상 자궁출혈",
+      "term": "비정상 자궁출혈",
+      "zones": [
+        "section"
+      ]
+    },
+    "33-3": {
+      "target": "book-57/4013",
+      "title": "비정상 자궁출혈",
+      "term": "비정상 자궁출혈",
+      "zones": [
+        "section"
+      ]
+    },
     "34": {
+      "target": "book-57/4013",
+      "title": "비정상 자궁출혈",
+      "term": "비정상 자궁출혈",
+      "zones": [
+        "section"
+      ]
+    },
+    "35-2": {
       "target": "book-57/4013",
       "title": "비정상 자궁출혈",
       "term": "비정상 자궁출혈",
@@ -17218,6 +17283,14 @@
         "section"
       ]
     },
+    "258-2": {
+      "target": "book-57/3998",
+      "title": "골반 종괴",
+      "term": "양성 난소종양",
+      "zones": [
+        "section"
+      ]
+    },
     "259": {
       "target": "book-57/3998",
       "title": "골반 종괴",
@@ -17419,6 +17492,22 @@
       ]
     },
     "284": {
+      "target": "book-57/4014",
+      "title": "상피성 난소암",
+      "term": "난소 상피종양",
+      "zones": [
+        "section"
+      ]
+    },
+    "285-1": {
+      "target": "book-57/4014",
+      "title": "상피성 난소암",
+      "term": "난소 상피종양",
+      "zones": [
+        "section"
+      ]
+    },
+    "285-4": {
       "target": "book-57/4014",
       "title": "상피성 난소암",
       "term": "난소 상피종양",
@@ -17829,6 +17918,22 @@
       ]
     },
     "338": {
+      "target": "book-57/4023",
+      "title": "자궁경부 상피내종양의 진단과 치료",
+      "term": "자궁목 상피내종양 (Cervical intraepithelial neoplasia, CIN)",
+      "zones": [
+        "section"
+      ]
+    },
+    "338-2": {
+      "target": "book-57/4023",
+      "title": "자궁경부 상피내종양의 진단과 치료",
+      "term": "자궁목 상피내종양 (Cervical intraepithelial neoplasia, CIN)",
+      "zones": [
+        "section"
+      ]
+    },
+    "338-3": {
       "target": "book-57/4023",
       "title": "자궁경부 상피내종양의 진단과 치료",
       "term": "자궁목 상피내종양 (Cervical intraepithelial neoplasia, CIN)",
@@ -18774,6 +18879,14 @@
         "section"
       ]
     },
+    "553-2": {
+      "target": "book-57/4007",
+      "title": "불임의 평가",
+      "term": "불임",
+      "zones": [
+        "section"
+      ]
+    },
     "554": {
       "target": "book-57/4007",
       "title": "불임의 평가",
@@ -19246,6 +19359,30 @@
         "section"
       ]
     },
+    "666-2": {
+      "target": "book-57/4028",
+      "title": "폐경",
+      "term": "폐경",
+      "zones": [
+        "section"
+      ]
+    },
+    "666-3": {
+      "target": "book-57/4028",
+      "title": "폐경",
+      "term": "폐경",
+      "zones": [
+        "section"
+      ]
+    },
+    "666-4": {
+      "target": "book-57/4028",
+      "title": "폐경",
+      "term": "폐경",
+      "zones": [
+        "section"
+      ]
+    },
     "670": {
       "target": "book-57/4028",
       "title": "폐경",
@@ -19426,6 +19563,28 @@
       "score": 19.17,
       "runnerUp": null
     },
+    "40-2": {
+      "target": "book-58/4044",
+      "title": "임신에 대한 모체의 적응",
+      "term": "임신에 대한 모체의 적응",
+      "zones": [
+        "section",
+        "opening"
+      ],
+      "score": 19.17,
+      "runnerUp": null
+    },
+    "40-3": {
+      "target": "book-58/4044",
+      "title": "임신에 대한 모체의 적응",
+      "term": "임신에 대한 모체의 적응",
+      "zones": [
+        "section",
+        "opening"
+      ],
+      "score": 19.17,
+      "runnerUp": null
+    },
     "43": {
       "target": "book-58/4044",
       "title": "임신에 대한 모체의 적응",
@@ -19471,6 +19630,28 @@
       "runnerUp": null
     },
     "97": {
+      "target": "book-58/4037",
+      "title": "산전 진단",
+      "term": "융모막융모생검",
+      "zones": [
+        "correct",
+        "opening"
+      ],
+      "score": 27.97,
+      "runnerUp": null
+    },
+    "97-2": {
+      "target": "book-58/4037",
+      "title": "산전 진단",
+      "term": "융모막융모생검",
+      "zones": [
+        "correct",
+        "opening"
+      ],
+      "score": 27.97,
+      "runnerUp": null
+    },
+    "97-3": {
       "target": "book-58/4037",
       "title": "산전 진단",
       "term": "융모막융모생검",
@@ -19556,17 +19737,6 @@
       "runnerUp": null
     },
     "167": {
-      "target": "book-58/4030",
-      "title": "정상 분만진통",
-      "term": "정상 분만",
-      "zones": [
-        "section",
-        "opening"
-      ],
-      "score": 18.77,
-      "runnerUp": null
-    },
-    "170": {
       "target": "book-58/4030",
       "title": "정상 분만진통",
       "term": "정상 분만",
@@ -19927,6 +20097,18 @@
       "score": 28.83,
       "runnerUp": null
     },
+    "277-2": {
+      "target": "book-58/4049",
+      "title": "자궁외 임신",
+      "term": "자궁외 임신",
+      "zones": [
+        "section",
+        "correct",
+        "opening"
+      ],
+      "score": 28.83,
+      "runnerUp": null
+    },
     "278": {
       "target": "book-58/4049",
       "title": "자궁외 임신",
@@ -20113,6 +20295,17 @@
       "runnerUp": null
     },
     "297": {
+      "target": "book-58/4040",
+      "title": "유산",
+      "term": "유산",
+      "zones": [
+        "section",
+        "opening"
+      ],
+      "score": 18.63,
+      "runnerUp": null
+    },
+    "297-2": {
       "target": "book-58/4040",
       "title": "유산",
       "term": "유산",
@@ -20638,6 +20831,50 @@
       "score": 26.27,
       "runnerUp": null
     },
+    "479-2": {
+      "target": "book-57/4019",
+      "title": "임신융모질환",
+      "term": "포상기태",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 20.27,
+      "runnerUp": null
+    },
+    "481": {
+      "target": "book-57/4019",
+      "title": "임신융모질환",
+      "term": "포상기태",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 20.27,
+      "runnerUp": null
+    },
+    "481-2": {
+      "target": "book-57/4019",
+      "title": "임신융모질환",
+      "term": "포상기태",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 20.27,
+      "runnerUp": null
+    },
+    "481-3": {
+      "target": "book-57/4019",
+      "title": "임신융모질환",
+      "term": "포상기태",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 20.27,
+      "runnerUp": null
+    },
     "326": {
       "target": "book-58/4041",
       "title": "임신과 고혈압",
@@ -20969,6 +21206,22 @@
         "section"
       ]
     },
+    "74-2": {
+      "target": "book-58/4036",
+      "title": "산전 관리",
+      "term": "산전 관리",
+      "zones": [
+        "section"
+      ]
+    },
+    "74-3": {
+      "target": "book-58/4036",
+      "title": "산전 관리",
+      "term": "산전 관리",
+      "zones": [
+        "section"
+      ]
+    },
     "75": {
       "target": "book-58/4036",
       "title": "산전 관리",
@@ -21009,6 +21262,14 @@
         "section"
       ]
     },
+    "80-2": {
+      "target": "book-58/4036",
+      "title": "산전 관리",
+      "term": "산전 관리",
+      "zones": [
+        "section"
+      ]
+    },
     "81": {
       "target": "book-58/4036",
       "title": "산전 관리",
@@ -21021,6 +21282,14 @@
       "target": "book-58/4036",
       "title": "산전 관리",
       "term": "산전 관리",
+      "zones": [
+        "section"
+      ]
+    },
+    "83-1": {
+      "target": "book-58/4038",
+      "title": "기형학",
+      "term": "기형학",
       "zones": [
         "section"
       ]
@@ -21346,6 +21615,14 @@
         "section"
       ]
     },
+    "127-2": {
+      "target": "book-58/4042",
+      "title": "분만 전 태아안녕평가",
+      "term": "임신 중 태아감시",
+      "zones": [
+        "section"
+      ]
+    },
     "128": {
       "target": "book-58/4042",
       "title": "분만 전 태아안녕평가",
@@ -21371,6 +21648,22 @@
       ]
     },
     "132": {
+      "target": "book-58/4042",
+      "title": "분만 전 태아안녕평가",
+      "term": "임신 중 태아감시",
+      "zones": [
+        "section"
+      ]
+    },
+    "132-2": {
+      "target": "book-58/4042",
+      "title": "분만 전 태아안녕평가",
+      "term": "임신 중 태아감시",
+      "zones": [
+        "section"
+      ]
+    },
+    "132-3": {
       "target": "book-58/4042",
       "title": "분만 전 태아안녕평가",
       "term": "임신 중 태아감시",
@@ -21626,6 +21919,22 @@
         "section"
       ]
     },
+    "170": {
+      "target": "book-58/4030",
+      "title": "정상 분만진통",
+      "term": "정상 분만",
+      "zones": [
+        "section"
+      ]
+    },
+    "170-2": {
+      "target": "book-58/4030",
+      "title": "정상 분만진통",
+      "term": "정상 분만",
+      "zones": [
+        "section"
+      ]
+    },
     "171": {
       "target": "book-58/4030",
       "title": "정상 분만진통",
@@ -21666,7 +21975,31 @@
         "section"
       ]
     },
+    "177-2": {
+      "target": "book-58/4030",
+      "title": "정상 분만진통",
+      "term": "정상 분만",
+      "zones": [
+        "section"
+      ]
+    },
     "178": {
+      "target": "book-58/4030",
+      "title": "정상 분만진통",
+      "term": "정상 분만",
+      "zones": [
+        "section"
+      ]
+    },
+    "178-2": {
+      "target": "book-58/4030",
+      "title": "정상 분만진통",
+      "term": "정상 분만",
+      "zones": [
+        "section"
+      ]
+    },
+    "178-3": {
       "target": "book-58/4030",
       "title": "정상 분만진통",
       "term": "정상 분만",
@@ -21794,6 +22127,14 @@
         "section"
       ]
     },
+    "194-2": {
+      "target": "book-58/4043",
+      "title": "분만 중 태아안녕평가",
+      "term": "전자태아심박동자궁수축감시검사",
+      "zones": [
+        "stem"
+      ]
+    },
     "195": {
       "target": "book-58/4031",
       "title": "난산",
@@ -21842,6 +22183,14 @@
         "section"
       ]
     },
+    "201-2": {
+      "target": "book-58/4031",
+      "title": "난산",
+      "term": "난산",
+      "zones": [
+        "section"
+      ]
+    },
     "202": {
       "target": "book-58/4031",
       "title": "난산",
@@ -21851,6 +22200,22 @@
       ]
     },
     "203": {
+      "target": "book-58/4031",
+      "title": "난산",
+      "term": "난산",
+      "zones": [
+        "section"
+      ]
+    },
+    "203-2": {
+      "target": "book-58/4031",
+      "title": "난산",
+      "term": "난산",
+      "zones": [
+        "section"
+      ]
+    },
+    "203-3": {
       "target": "book-58/4031",
       "title": "난산",
       "term": "난산",
@@ -22024,6 +22389,14 @@
         "section"
       ]
     },
+    "237-2": {
+      "target": "book-58/4029",
+      "title": "과숙임신",
+      "term": "지연임신",
+      "zones": [
+        "section"
+      ]
+    },
     "239": {
       "target": "book-58/4029",
       "title": "과숙임신",
@@ -22071,6 +22444,48 @@
       "term": "양수 및 태반 이상",
       "zones": [
         "section"
+      ]
+    },
+    "254-2": {
+      "target": "book-58/4039",
+      "title": "양수, 태반, 탯줄 이상",
+      "term": "양수 및 태반 이상",
+      "zones": [
+        "section"
+      ]
+    },
+    "254-3": {
+      "target": "book-58/4039",
+      "title": "양수, 태반, 탯줄 이상",
+      "term": "양수 및 태반 이상",
+      "zones": [
+        "section"
+      ]
+    },
+    "254-4": {
+      "target": "book-58/4039",
+      "title": "양수, 태반, 탯줄 이상",
+      "term": "양수 및 태반 이상",
+      "zones": [
+        "section"
+      ]
+    },
+    "254-5": {
+      "target": "book-58/4037",
+      "title": "산전 진단",
+      "term": "양수천자",
+      "zones": [
+        "correct",
+        "opening"
+      ]
+    },
+    "254-6": {
+      "target": "book-58/4037",
+      "title": "산전 진단",
+      "term": "양수천자",
+      "zones": [
+        "correct",
+        "opening"
       ]
     },
     "255": {
@@ -22184,6 +22599,22 @@
       ]
     },
     "299": {
+      "target": "book-58/4040",
+      "title": "유산",
+      "term": "유산",
+      "zones": [
+        "section"
+      ]
+    },
+    "299-2": {
+      "target": "book-58/4040",
+      "title": "유산",
+      "term": "유산",
+      "zones": [
+        "section"
+      ]
+    },
+    "299-3": {
       "target": "book-58/4040",
       "title": "유산",
       "term": "유산",
@@ -22434,6 +22865,22 @@
         "section"
       ]
     },
+    "395-2": {
+      "target": "book-58/4035",
+      "title": "산욕기 질환",
+      "term": "산욕기 관리",
+      "zones": [
+        "section"
+      ]
+    },
+    "395-3": {
+      "target": "book-58/4035",
+      "title": "산욕기 질환",
+      "term": "산욕기 관리",
+      "zones": [
+        "section"
+      ]
+    },
     "397": {
       "target": "book-58/4035",
       "title": "산욕기 질환",
@@ -22618,14 +23065,6 @@
       ]
     },
     "480": {
-      "target": "book-57/4019",
-      "title": "임신융모질환",
-      "term": "임신융모질환",
-      "zones": [
-        "section"
-      ]
-    },
-    "481": {
       "target": "book-57/4019",
       "title": "임신융모질환",
       "term": "임신융모질환",
@@ -24863,11 +25302,22 @@
       "term": "담낭염",
       "zones": [
         "section",
-        "opening",
-        "diagnosis"
+        "correct",
+        "opening"
       ],
-      "score": 23.7,
+      "score": 28.7,
       "runnerUp": "book-61/4133"
+    },
+    "797-2": {
+      "target": "book-66/4304",
+      "title": "담낭절제술",
+      "term": "담낭절제술",
+      "zones": [
+        "correct",
+        "opening"
+      ],
+      "score": 27.83,
+      "runnerUp": "book-66/4302"
     },
     "798": {
       "target": "book-66/4302",
@@ -24983,6 +25433,17 @@
       "runnerUp": null
     },
     "843": {
+      "target": "book-61/4143",
+      "title": "급성 췌장염",
+      "term": "급성 췌장염",
+      "zones": [
+        "section",
+        "stem"
+      ],
+      "score": 16.33,
+      "runnerUp": null
+    },
+    "843-2": {
       "target": "book-61/4143",
       "title": "급성 췌장염",
       "term": "급성 췌장염",
@@ -25128,6 +25589,28 @@
       ],
       "score": 26.7,
       "runnerUp": "book-61/4134"
+    },
+    "893": {
+      "target": "book-53/4736",
+      "title": "패혈증",
+      "term": "패혈증",
+      "zones": [
+        "opening",
+        "diagnosis"
+      ],
+      "score": 20.2,
+      "runnerUp": null
+    },
+    "902-2": {
+      "target": "book-66/4325",
+      "title": "깊은정맥혈전증",
+      "term": "심부정맥혈전",
+      "zones": [
+        "correct",
+        "opening"
+      ],
+      "score": 27.9,
+      "runnerUp": null
     },
     "908": {
       "target": "book-66/4321",
@@ -25991,6 +26474,14 @@
         "stem"
       ]
     },
+    "147-1": {
+      "target": "book-67/4336",
+      "title": "소화기계 합병증",
+      "term": "수술 후 소화기계 합병증",
+      "zones": [
+        "section"
+      ]
+    },
     "147": {
       "target": "book-67/4336",
       "title": "소화기계 합병증",
@@ -26427,6 +26918,14 @@
       ]
     },
     "229": {
+      "target": "book-67/4327",
+      "title": "뱀물림과 동물물림",
+      "term": "뱀 물림",
+      "zones": [
+        "section"
+      ]
+    },
+    "229-2": {
       "target": "book-67/4327",
       "title": "뱀물림과 동물물림",
       "term": "뱀 물림",
@@ -28170,6 +28669,14 @@
       ]
     },
     "566": {
+      "target": "book-66/4309",
+      "title": "장폐색",
+      "term": "장폐색",
+      "zones": [
+        "section"
+      ]
+    },
+    "566-2": {
       "target": "book-66/4309",
       "title": "장폐색",
       "term": "장폐색",
@@ -36923,6 +37430,17 @@
       "score": 18.77,
       "runnerUp": null
     },
+    "154-2": {
+      "target": "book-56/3957",
+      "title": "부비동염",
+      "term": "부비동염",
+      "zones": [
+        "section",
+        "opening"
+      ],
+      "score": 18.77,
+      "runnerUp": null
+    },
     "155": {
       "target": "book-56/3957",
       "title": "부비동염",
@@ -37741,6 +38259,30 @@
       ]
     },
     "146": {
+      "target": "book-56/3959",
+      "title": "비출혈 및 비강/비중격 질환",
+      "term": "비출혈",
+      "zones": [
+        "section"
+      ]
+    },
+    "146-2": {
+      "target": "book-56/3959",
+      "title": "비출혈 및 비강/비중격 질환",
+      "term": "비출혈",
+      "zones": [
+        "section"
+      ]
+    },
+    "146-3": {
+      "target": "book-56/3959",
+      "title": "비출혈 및 비강/비중격 질환",
+      "term": "비출혈",
+      "zones": [
+        "section"
+      ]
+    },
+    "146-4": {
       "target": "book-56/3959",
       "title": "비출혈 및 비강/비중격 질환",
       "term": "비출혈",
@@ -44983,12 +45525,28 @@
         "stem"
       ]
     },
+    "76-2": {
+      "target": "book-67/4341",
+      "title": "척수 손상",
+      "term": "spinalcordinjury",
+      "zones": [
+        "stem"
+      ]
+    },
     "77": {
       "target": "book-67/4341",
       "title": "척수 손상",
       "term": "sacralsparing",
       "zones": [
         "opening"
+      ]
+    },
+    "82-2": {
+      "target": "book-67/4341",
+      "title": "척수 손상",
+      "term": "척수손상",
+      "zones": [
+        "stem"
       ]
     },
     "83": {
@@ -45035,9 +45593,25 @@
     "86": {
       "target": "book-67/4341",
       "title": "척수 손상",
-      "term": "중심척수증후군",
+      "term": "척수손상",
+      "zones": [
+        "stem"
+      ]
+    },
+    "86-2": {
+      "target": "book-56/3980",
+      "title": "경추질환",
+      "term": "척수증",
       "zones": [
         "stem",
+        "opening"
+      ]
+    },
+    "86-3": {
+      "target": "book-67/4341",
+      "title": "척수 손상",
+      "term": "brownsequard",
+      "zones": [
         "opening"
       ]
     },
@@ -45081,6 +45655,30 @@
         "stem"
       ]
     },
+    "99-2": {
+      "target": "book-67/4341",
+      "title": "척수 손상",
+      "term": "spinalcordinjury",
+      "zones": [
+        "stem"
+      ]
+    },
+    "99-3": {
+      "target": "book-67/4341",
+      "title": "척수 손상",
+      "term": "spinalcordinjury",
+      "zones": [
+        "stem"
+      ]
+    },
+    "99-4": {
+      "target": "book-67/4341",
+      "title": "척수 손상",
+      "term": "spinalcordinjury",
+      "zones": [
+        "stem"
+      ]
+    },
     "100": {
       "target": "book-67/4341",
       "title": "척수 손상",
@@ -45106,7 +45704,74 @@
         "correct"
       ]
     },
+    "102-2": {
+      "target": "book-67/4341",
+      "title": "척수 손상",
+      "term": "autonomicdysreflexia",
+      "zones": [
+        "correct"
+      ]
+    },
+    "102-4": {
+      "target": "book-67/4341",
+      "title": "척수 손상",
+      "term": "autonomicdysreflexia",
+      "zones": [
+        "correct"
+      ]
+    },
+    "102-5": {
+      "target": "book-67/4341",
+      "title": "척수 손상",
+      "term": "autonomicdysreflexia",
+      "zones": [
+        "correct"
+      ]
+    },
+    "102-6": {
+      "target": "book-67/4341",
+      "title": "척수 손상",
+      "term": "autonomicdysreflexia",
+      "zones": [
+        "correct"
+      ]
+    },
+    "102-7": {
+      "target": "book-67/4341",
+      "title": "척수 손상",
+      "term": "autonomicdysreflexia",
+      "zones": [
+        "correct"
+      ]
+    },
     "104": {
+      "target": "book-67/4341",
+      "title": "척수 손상",
+      "term": "척수손상",
+      "zones": [
+        "stem",
+        "opening"
+      ]
+    },
+    "104-2": {
+      "target": "book-67/4341",
+      "title": "척수 손상",
+      "term": "척수손상",
+      "zones": [
+        "stem",
+        "opening"
+      ]
+    },
+    "104-3": {
+      "target": "book-67/4341",
+      "title": "척수 손상",
+      "term": "척수손상",
+      "zones": [
+        "stem",
+        "opening"
+      ]
+    },
+    "104-4": {
       "target": "book-67/4341",
       "title": "척수 손상",
       "term": "척수손상",
@@ -45263,6 +45928,16 @@
         "opening"
       ]
     },
+    "163-2": {
+      "target": "book-59/4086",
+      "title": "뇌성마비",
+      "term": "뇌성마비",
+      "zones": [
+        "correct",
+        "stem",
+        "opening"
+      ]
+    },
     "164": {
       "target": "book-59/4086",
       "title": "뇌성마비",
@@ -45272,7 +45947,24 @@
         "opening"
       ]
     },
+    "164-2": {
+      "target": "book-59/4086",
+      "title": "뇌성마비",
+      "term": "뇌성마비",
+      "zones": [
+        "stem",
+        "opening"
+      ]
+    },
     "166": {
+      "target": "book-59/4086",
+      "title": "뇌성마비",
+      "term": "뇌성마비",
+      "zones": [
+        "stem"
+      ]
+    },
+    "166-2": {
       "target": "book-59/4086",
       "title": "뇌성마비",
       "term": "뇌성마비",
@@ -45315,6 +46007,14 @@
       ]
     },
     "172": {
+      "target": "book-59/4086",
+      "title": "뇌성마비",
+      "term": "뇌성마비",
+      "zones": [
+        "stem"
+      ]
+    },
+    "172-2": {
       "target": "book-59/4086",
       "title": "뇌성마비",
       "term": "뇌성마비",
@@ -45375,6 +46075,15 @@
       "target": "book-56/3979",
       "title": "척추협착증",
       "term": "척추관협착증",
+      "zones": [
+        "stem",
+        "opening"
+      ]
+    },
+    "209-3": {
+      "target": "book-56/3937",
+      "title": "이상운동질환",
+      "term": "이상운동",
       "zones": [
         "stem",
         "opening"
@@ -49598,6 +50307,17 @@
       "score": 25.4,
       "runnerUp": null
     },
+    "pdf-0090-2": {
+      "target": "book-61/4138",
+      "title": "만성 B형 간염",
+      "term": "만성 B형 간염",
+      "zones": [
+        "correct",
+        "opening"
+      ],
+      "score": 25.4,
+      "runnerUp": null
+    },
     "pdf-0093": {
       "target": "book-61/4138",
       "title": "만성 B형 간염",
@@ -50058,9 +50778,21 @@
       "title": "슬관절 질환",
       "term": "십자인대",
       "zones": [
-        "correct"
+        "correct",
+        "opening"
       ],
-      "score": 26.77,
+      "score": 27.77,
+      "runnerUp": null
+    },
+    "pdf-0279-2": {
+      "target": "book-56/3974",
+      "title": "슬관절 질환",
+      "term": "십자인대",
+      "zones": [
+        "correct",
+        "opening"
+      ],
+      "score": 27.77,
       "runnerUp": null
     },
     "pdf-0306": {
@@ -50161,7 +50893,25 @@
         "opening"
       ]
     },
+    "pdf-0023-2": {
+      "target": "book-59/4086",
+      "title": "뇌성마비",
+      "term": "뇌성마비",
+      "zones": [
+        "stem",
+        "opening"
+      ]
+    },
     "pdf-0024": {
+      "target": "book-59/4086",
+      "title": "뇌성마비",
+      "term": "뇌성마비",
+      "zones": [
+        "stem",
+        "opening"
+      ]
+    },
+    "pdf-0024-2": {
       "target": "book-59/4086",
       "title": "뇌성마비",
       "term": "뇌성마비",
@@ -50346,6 +51096,15 @@
         "opening"
       ]
     },
+    "pdf-0125-2": {
+      "target": "book-56/3970",
+      "title": "급성 외상성 견관절 탈구",
+      "term": "어깨관절탈구",
+      "zones": [
+        "correct",
+        "opening"
+      ]
+    },
     "pdf-0126": {
       "target": "book-56/3970",
       "title": "급성 외상성 견관절 탈구",
@@ -50355,6 +51114,14 @@
       ]
     },
     "pdf-0127": {
+      "target": "book-56/3972",
+      "title": "골절 총론",
+      "term": "골절의치료",
+      "zones": [
+        "opening"
+      ]
+    },
+    "pdf-0127-2": {
       "target": "book-56/3972",
       "title": "골절 총론",
       "term": "골절의치료",
@@ -50444,6 +51211,15 @@
       ]
     },
     "pdf-0146": {
+      "target": "book-56/3976",
+      "title": "수근관 증후군",
+      "term": "수근관증후군",
+      "zones": [
+        "correct",
+        "opening"
+      ]
+    },
+    "pdf-0146-2": {
       "target": "book-56/3976",
       "title": "수근관 증후군",
       "term": "수근관증후군",
@@ -50741,6 +51517,14 @@
       ]
     },
     "pdf-0202": {
+      "target": "book-67/4341",
+      "title": "척수 손상",
+      "term": "spinalcordinjury",
+      "zones": [
+        "stem"
+      ]
+    },
+    "pdf-0202-2": {
       "target": "book-67/4341",
       "title": "척수 손상",
       "term": "spinalcordinjury",
@@ -51079,7 +51863,24 @@
         "opening"
       ]
     },
+    "pdf-0337-2": {
+      "target": "book-56/3972",
+      "title": "골절 총론",
+      "term": "골절의치유",
+      "zones": [
+        "correct",
+        "opening"
+      ]
+    },
     "pdf-0339": {
+      "target": "book-56/3972",
+      "title": "골절 총론",
+      "term": "골절의치료",
+      "zones": [
+        "stem"
+      ]
+    },
+    "pdf-0339-2": {
       "target": "book-56/3972",
       "title": "골절 총론",
       "term": "골절의치료",
@@ -51104,6 +51905,23 @@
       "zones": [
         "correct",
         "opening"
+      ]
+    },
+    "pdf-0343-2": {
+      "target": "book-56/3973",
+      "title": "급성 구획 증후군",
+      "term": "구획증후군",
+      "zones": [
+        "correct",
+        "opening"
+      ]
+    },
+    "pdf-0343-3": {
+      "target": "book-56/3972",
+      "title": "골절 총론",
+      "term": "지방색전",
+      "zones": [
+        "correct"
       ]
     },
     "pdf-0344": {

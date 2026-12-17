@@ -998,9 +998,13 @@
       if (item.sourceGroup?.length > 1) expWrap.append(el('details', {class:'related-source-explanation grouped-questions'}, [
         el('summary', {}, `같은 원문에 묶인 문제 ${item.sourceGroup.length}개`),
         el('p', {class:'source-label'}, '현재 문항의 보기와 정답에 맞춰 해설을 구분했습니다. 다른 문항은 각각 풀어볼 수 있습니다.'),
-        el('ul', {}, item.sourceGroup.map(part => el('li', {}, part.no === item.no
-          ? el('span', {'aria-current':'page'}, `${part.no.replace(/^pdf-0*/, '')}번 · ${part.source} · 현재 문항`)
-          : el('a', {href:'?' + new URLSearchParams({subject:item.sid,question:part.no})}, `${part.no.replace(/^pdf-0*/, '')}번 · ${part.source}`)))),
+        el('ul', {}, item.sourceGroup.map(part => {
+          const target = window.SCHContent.questions.get(window.SCHContentCore.key(item.sid,part.no));
+          const label = `${Groups.number(target || part)}번 · ${part.source}`;
+          return el('li', {}, part.no === item.no
+            ? el('span', {'aria-current':'page'}, label+' · 현재 문항')
+            : el('a', {href:'?' + new URLSearchParams({subject:item.sid,question:part.no})}, label));
+        })),
       ]));
       if (item.sourcePair) {
         const other = window.SCHContent.questions.get(window.SCHContentCore.key(item.sid,item.sourcePair));

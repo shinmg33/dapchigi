@@ -6,7 +6,7 @@ class AnswerResolutions(unittest.TestCase):
     def test_reviewed_keys_and_original_explanations(self):
         data=json.loads((ROOT/'data.js').read_text(encoding='utf-8').removeprefix('window.DAPCHIGI = ').rstrip(';\n'))
         items={(s['id'],str(i['no'])):i for s in data['subjects'] for i in s['items']}
-        self.assertEqual(len(items),9335)
+        self.assertEqual(len(items),9497)
         resolutions=json.loads((ROOT/'content/answer-resolutions.json').read_text(encoding='utf-8'))
         revisions=json.loads((ROOT/'content/explanation-revisions.json').read_text(encoding='utf-8'))
         grouped=json.loads((ROOT/'content/grouped-review.json').read_text(encoding='utf8'))

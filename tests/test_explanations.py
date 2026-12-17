@@ -61,7 +61,7 @@ class Explanations(unittest.TestCase):
             self.assertTrue(1<=q['sourceAnswerStartPage']<=len(doc['pages']),(sid,no))
         for doc in self.data['sourceDocuments'].values():
             for page in doc['pages']:self.assertTrue((ROOT/page).is_file(),page)
-        self.assertEqual(len(self.items),9335)
+        self.assertEqual(len(self.items),9497)
 
     def test_network_version_matches_offline_release(self):
         version=json.loads((ROOT/'version.json').read_text())

@@ -24,7 +24,12 @@
       if(result.some(r=>r.id===group.id))continue;
       const parts=group.parts.map(id=>source.find(p=>p.id===id)).filter(Boolean);
       const merged={id:group.id,title:group.title,hasPdf:false,members:parts.map(p=>p.id),items:parts.flatMap(p=>p.items)};
-      merged.items.forEach((q,i)=>q.displayNo=String(i+1));
+      let serial=0;
+      for(const q of merged.items){
+        const part=q.examVariant;
+        if(!part || part.index===1) serial++;
+        q.displayNo=part ? `${serial}-${part.index}` : String(serial);
+      }
       result.push(merged);
     }
     for (const s of result) {
