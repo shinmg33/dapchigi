@@ -15,6 +15,8 @@
     search:'M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
     settings:'M4 7h16M4 17h16M8 4v6M16 14v6', trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7',
     image:'M3 3h18v18H3ZM3 16l5-5 4 4 4-5 5 6M8 7h.01',
+    eliminate:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12h8',
+    restore:'M8 4 3 9l5 5M3 9h11a6 6 0 0 1 0 12h-4',
     left:'m14 5-7 7 7 7', right:'m10 5 7 7-7 7', check:'m4 12 5 5L20 6'
   };
   function icon(name) {

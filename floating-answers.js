@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   window.SCHFloatingAnswers = {
-    create({enabled, state, select, submit, explain, preview, zoom}) {
+    create({enabled, state, select, submit, explain, preview, zoom, addElimination, paintElimination}) {
       const dock=document.getElementById('floatingAnswers');
       const title=document.getElementById('floatingQuestion');
       const minimize=document.getElementById('floatingMinimize');
@@ -30,7 +30,7 @@
         toggle.setAttribute('aria-expanded',String(value));
         toggle.textContent=value?'선지 접기':'선지 펼치기';
         if(value){
-          const selected=choices.querySelector('[aria-pressed="true"]');
+          const selected=choices.querySelector('[data-answer][aria-pressed="true"]');
           choices.scrollTop=selected?selected.offsetTop-choices.firstElementChild.offsetTop:0;
         }
       }
@@ -87,6 +87,7 @@
               select(item,n);schedule();
             });
             row.append(button);
+            if(!review)addElimination(row,item,n);
             if(media){
               const enlarge=document.createElement('button');enlarge.type='button';enlarge.className='floating-zoom';enlarge.textContent='확대';
               enlarge.setAttribute('aria-label',`${n}번 선택지 그림 확대`);enlarge.addEventListener('click',()=>zoom(media));row.append(enlarge);
@@ -143,7 +144,8 @@
           const correct=review&&item.answer.includes(n),wrong=review&&selected&&item.answer.length>0&&!correct;
           const pressed=String(selected);
           if(button.getAttribute('aria-pressed')!==pressed)button.setAttribute('aria-pressed',pressed);
-          button.disabled=review;
+          if(!review)paintElimination(button.parentElement,item,n);
+          button.disabled=review||button.parentElement.classList.contains('is-eliminated');
           button.classList.toggle('is-correct',correct);button.classList.toggle('is-wrong',wrong);
           const label=button.querySelector('.floating-answer-status');
           const text=review?[correct?'정답':'',selected?'내 선택':'',wrong?'오답':''].filter(Boolean).join(' · '):'';

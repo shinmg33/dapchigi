@@ -168,7 +168,7 @@
       prefs.pos[prefs.subject]=Groups.cursor(linkedQuestion,prefs.subject);prefs.view='single';
     }
     if(before===JSON.stringify([studySettings(),prefs.pos])&&!reset)return false;
-    queue=[];pos=0;pending={};peeked.clear();attemptedHere.clear();retrying.clear();openSourcePanels.clear();
+    queue=[];pos=0;clearDrafts();peeked.clear();attemptedHere.clear();retrying.clear();openSourcePanels.clear();
     $('#subject').value=subject().id;$('#sort').value=prefs.sort;$('#yearMode').value=yearMode;$('#search').value=query;
     $('#hlColor').dataset.color=prefs.hlColor;
     fillSections();fillYears();fillGrades();savePrefs();return true;
@@ -252,18 +252,73 @@
 
   // ---- answering ----
 
+  // Elimination is scratch work for one attempt. It never becomes a
+  // submitted answer, a wrong answer, or an entry in the sync journal.
+  const eliminated = new Map();
+  function clearDraft(item) {
+    const key=itemKey(item);
+    delete pending[key];
+    eliminated.delete(key);
+  }
+  function clearDrafts() {
+    pending={};
+    eliminated.clear();
+  }
+  function solutionVisible(item) {
+    return (!blindReview() && !retrying.has(itemKey(item)) && prefs.reveal) || peeked.has(itemKey(item));
+  }
+  function crossedOut(item,n) {
+    return eliminated.get(itemKey(item))?.has(n) && !solutionVisible(item);
+  }
+  function paintElimination(row,item,n) {
+    const control=row.querySelector('.eliminate-btn');
+    if(!control)return;
+    const off=!!crossedOut(item,n);
+    if(control.getAttribute('aria-pressed')===String(off))return;
+    row.classList.toggle('is-eliminated',off);
+    const choice=row.querySelector('.choice,[data-answer]');
+    choice.disabled=off;
+    if(off)choice.classList.remove('selected');
+    control.title=off?'소거 취소':'오답으로 보고 소거';
+    control.setAttribute('aria-label',n+'번 선지 '+(off?'소거 취소':'소거'));
+    control.setAttribute('aria-pressed',String(off));
+    control.replaceChildren(window.SCHUI.icon(off?'restore':'eliminate'));
+  }
+  function addElimination(row,item,n) {
+    const btn=el('button',{type:'button',class:'eliminate-btn','data-eliminate':n,onclick:()=>{
+      if(tool || visibleRecord(item) || solutionVisible(item))return;
+      const key=itemKey(item);
+      const set=eliminated.get(key)||new Set();
+      if(set.has(n))set.delete(n);
+      else {
+        set.add(n);
+        if(pending[key])pending[key]=pending[key].filter(v=>v!==n);
+      }
+      if(set.size)eliminated.set(key,set);else eliminated.delete(key);
+      // Keep focus, highlight ranges, expanded images and scroll position.
+      const card=document.getElementById(cardId(item));
+      const original=card?.querySelector('.choices [data-eliminate="'+n+'"]');
+      if(original)paintElimination(original.parentElement,item,n);
+      paintElimination(row,item,n);
+      floatingAnswers?.refresh();
+    }});
+    row.classList.add('can-eliminate');
+    row.append(btn);
+    paintElimination(row,item,n);
+  }
+
   function grade(item, picked) {
     const ans = [...item.answer].sort().join(",");
     const ok = [...picked].sort().join(",") === ans;
     setRecord(item.no, {...Study.afterAttempt(record(item.no,item.sid), picked, ok), gradingVersion:item.gradingVersion || ''}, item.sid);
     attemptedHere.add(itemKey(item)); retrying.delete(itemKey(item));
-    delete pending[itemKey(item)];
+    clearDraft(item);
     rerenderCard(item);
     renderStats();
   }
 
   function pick(item, n) {
-    if (visibleRecord(item) || n < 1 || n > item.choices.length) return;
+    if (visibleRecord(item) || n < 1 || n > item.choices.length || crossedOut(item,n)) return;
     if (item.answer.length === 1) return grade(item, [n]);
     const cur = new Set(pending[itemKey(item)] ?? []);
     cur.has(n) ? cur.delete(n) : cur.add(n);
@@ -283,7 +338,7 @@
 
   function retry(item) {
     retrying.add(itemKey(item)); attemptedHere.delete(itemKey(item));
-    delete pending[itemKey(item)];
+    clearDraft(item);
     peeked.delete(itemKey(item));
     rerenderCard(item);
     renderStats();
@@ -408,7 +463,51 @@
       ...(shared.regions || []).map((r,i)=>renderSourceFigure(r, `공통 자료 그림 ${i+1}`)),
     ]);
   }
-  function renderStem(stem, layouts) {
+  function renderStem(stem, layouts, key) {
+    if (!layouts?.length && key) {
+      const blocks = shortcuts.statementBlocks(stem,key);
+      if (blocks) {
+        const fragment=document.createDocumentFragment();
+        // Match the legacy renderer's text nodes. Titles and inferred markers
+        // must not shift even a single character in existing pen selections.
+        const retain=t=>el('span',{hidden:'','aria-hidden':'true'},t.replaceAll(' / ',''));
+        for (const block of blocks) {
+          if (block.plain!==undefined) {
+            const plain=block.plain.replace(/(?: \/ )+$/,'');
+            if (plain.trim())fragment.append(renderStem(plain));
+            else fragment.append(retain(plain));
+            continue;
+          }
+          const list=el('ol',{class:'statement-list',role:'list','aria-label':'보기'});
+          for (const row of block.rows) {
+            const line=el('li',{class:'statement-line'});
+            const content=el('span',{class:'statement-text'});
+            if(row.label){
+              const inferred=!row.marker || row.lead || row.marker.endsWith(',');
+              const label=el('span',{class:'statement-label'});
+              if(inferred){
+                label.dataset.symbol=row.label+'.';
+                label.setAttribute('aria-label',row.label);
+                if(row.lead)content.append(row.lead);
+                if(row.marker)content.append(retain(row.marker));
+              }else label.append(row.marker);
+              line.append(label);
+            }else line.classList.add('unmarked');
+            const lines=row.body.split(' / ');
+            lines.forEach((part,i)=>{
+              if(i && part.trim() && lines[i-1].trim())content.append(el('br'));
+              content.append(renderReadableText(part));
+            });
+            line.append(content);
+            list.append(line);
+          }
+          const box=el('div',{class:'statement-box'});
+          if(block.caption)box.append(retain(block.caption));
+          box.append(list);fragment.append(box);
+        }
+        return fragment;
+      }
+    }
     if (layouts?.length) {
       const fragment = document.createDocumentFragment();
       let offset = 0;
@@ -744,7 +843,7 @@
     const rec = visibleRecord(item);
     const multi = item.answer.length > 1;
     const graded = Boolean(rec);
-    const showAnswer = graded || (!blindReview() && !retrying.has(itemKey(item)) && prefs.reveal) || peeked.has(itemKey(item));
+    const showAnswer = graded || solutionVisible(item);
     const selection = pending[itemKey(item)] ?? [];
     const openComments = () => window.SCHDiscussion.open(item);
 
@@ -783,7 +882,7 @@
           : null,
       ]),
       renderSharedCase(item.sharedCase),
-      el("div", { class: "stem-zone", "data-hl-zone": readingZone(item,item.learnerPreviousQuestion ? "learner-stem" : item.questionRevision ? "revised-stem" : "stem") }, renderStem(item.stem, item.sourceTables?.question)),
+      el("div", { class: "stem-zone", "data-hl-zone": readingZone(item,item.learnerPreviousQuestion ? "learner-stem" : item.questionRevision ? "revised-stem" : "stem") }, renderStem(item.stem, item.sourceTables?.question, itemKey(item))),
     );
 
     if (linkedQuestion === item && !matches(item)) card.append(el('div', {class:'linked-question-notice'}, [
@@ -831,6 +930,7 @@
       ]);
       if (graded) btn.disabled = true;
       const row=el('li',{class:media?'choice-with-media':''},btn);
+      if(!showAnswer)addElimination(row,item,n);
       if(media)row.append(el('button',{type:'button',class:'choice-zoom', 'aria-label':`${n}번 선택지 그림 확대`,onclick:()=>openLightbox(media.src,media)},'확대'));
       list.append(row);
     });
@@ -867,7 +967,7 @@
         actions.append(el("button", { type: "button", class: "ghost", onclick: () => {
           setRecord(item.no, {...Study.afterAttempt(record(item.no,item.sid), pending[itemKey(item)] ?? [], ok, true), gradingVersion:item.gradingVersion || ''}, item.sid);
           attemptedHere.add(itemKey(item)); retrying.delete(itemKey(item));
-          delete pending[itemKey(item)];
+          clearDraft(item);
           rerenderCard(item);
           renderStats();
         } }, label));
@@ -1314,7 +1414,7 @@
     scopeAll = false;
     prefs.subject = id;
     $("#subject").value = id;
-    pending = {};
+    clearDrafts();
     peeked = new Set();
     attemptedHere.clear(); retrying.clear(); openMemos.clear(); openAiEdits.clear();
     queue = [];
@@ -1449,7 +1549,7 @@
     linkedQuestion=null;
     scopeAll = !sid; filter = kind; section = ''; year = ''; gradeFilter = ''; query = '';
     if (sid) prefs.subject = sid;
-    queue = []; pos = 0; pending = {}; peeked.clear(); attemptedHere.clear(); retrying.clear();
+    queue = []; pos = 0; clearDrafts(); peeked.clear(); attemptedHere.clear(); retrying.clear();
     openMemos.clear(); openAiEdits.clear(); openSourcePanels.clear();
     if(target){
       prefs.view='single';year=notebookYear.value;yearMode='since';
@@ -1634,7 +1734,7 @@
     linkedQuestion=null;
     for(const q of subject().items)if(progress[q.sid])delete progress[q.sid][q.no];
     saveProgress();
-    pending = {};
+    clearDrafts();
     peeked = new Set();
     filter = "all";
     scopeAll = false; prefs.subject = sid;
@@ -1907,7 +2007,7 @@
       scopeAll = false; prefs.subject = sid;
       linkedQuestion=null;
       filter = btn.dataset.filter;
-      pending = {}; peeked.clear(); attemptedHere.clear(); retrying.clear(); openSourcePanels.clear();
+      clearDrafts(); peeked.clear(); attemptedHere.clear(); retrying.clear(); openSourcePanels.clear();
       if (wasAll) { queue = []; section = ''; fillSections(); fillYears(); fillGrades(); }
       for (const b of $("#filters").children) b.classList.toggle("active", b === btn);
       render();
@@ -2640,7 +2740,7 @@
     for (const key of contentUpdates) {
       const item = window.SCHContent?.questions.get(key);
       if (!item) continue;
-      delete pending[itemKey(item)];
+      clearDraft(item);
       if (staleGrading(item)) {peeked.delete(itemKey(item));attemptedHere.delete(itemKey(item));}
       rerenderCard(item);
     }
@@ -2663,7 +2763,7 @@
       notebookSearch.value=notebookSubject.value=notebookYear.value='';
       shelf='wrong';bookScroll=0;limitRows=40;results=[];notebookList.replaceChildren();
     }
-    if(ownerChanged){studyOwner=nextOwner;pending={};peeked.clear();attemptedHere.clear();retrying.clear();openMemos.clear();openAiEdits.clear();aiDrafts.clear();openSourcePanels.clear();deferredPreferences=null;deferredRemote=false;}
+    if(ownerChanged){studyOwner=nextOwner;clearDrafts();peeked.clear();attemptedHere.clear();retrying.clear();openMemos.clear();openAiEdits.clear();aiDrafts.clear();openSourcePanels.clear();deferredPreferences=null;deferredRemote=false;}
     for(const [kind,target]of Object.entries({progress,notes,ainotes:aiNotes,highlights,bookmarks})){
       for(const key of Object.keys(target))delete target[key];Object.assign(target,event.detail[kind]||{});
     }
@@ -2684,14 +2784,15 @@
     state:item=>{
       const rec=visibleRecord(item);
       return {subject:shortTitle(subjectById.get(Groups.viewId(item.sid)).title),answered:Boolean(rec),
-        revealed:(!blindReview()&&!retrying.has(itemKey(item))&&prefs.reveal)||peeked.has(itemKey(item)),
+        revealed:solutionVisible(item),
         selected:rec?.picked||pending[itemKey(item)]||[]};
     },
     select:(item,n)=>{
-      if(visibleRecord(item))return;
+      if(visibleRecord(item)||crossedOut(item,n))return;
       if(item.answer.length===1){pending[itemKey(item)]=[n];rerenderCard(item);}else pick(item,n);
     },
     submit:submitMulti,
+    addElimination,paintElimination,
     explain:togglePeek,
     preview:renderChoiceMedia,
     zoom:media=>openLightbox(media.src,media.rect?media:null),

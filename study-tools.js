@@ -82,5 +82,89 @@
       .replace(/\\(?:frac|dfrac|tfrac)\{[^{}\n]*\}\{[^{}\n]*\}|\\(?:ce|mathrm|text|sqrt)\{[^{}\n]*\}|\\(?:leftrightarrow|rightleftharpoons|rightarrow|leftarrow|uparrow|downarrow|Rightarrow|to|geq?|leq?|approx|neq|times|pm|cdot|infty|alpha|beta|gamma|delta|Delta|mu|sigma|theta|pi|Omega|phi|rho|tau|lambda|circ|%)(?![a-zA-Z])/g,raw=>math(raw,raw,false));
     return {value,restore:s=>s.replace(/\ue000(\d+)\ue001/g,(_,i)=>html[i])};
   }
-  window.SCHStudyTools={defaults:defaults.join(','),valid,match,hint,setup,formulas};
+  // Most choice banks end with the last statement. Some PDF columns place
+  // the question *after* the bank, without even a space before the prompt.
+  const afterStatements = {
+    'pm:107':'우리나라의 사망 원인', 'pm:126':'전염병의 집단유행',
+    'pm:378':'다음은 바람직한', 'pm:384':'보건의료체계의 구성요소',
+    'pm:413':'다음은 보건의료자원', 'pm:439':'의료의 질 관리 정책',
+    'pm:448':'사회보험으로 행해지는', 'pm:451':'민간보험이 아닌',
+    'pm:453':'우리나라에서 사회보험으로', 'pm:456':'다음 보기에서',
+    'pm:489':'Andersen 의료이용', 'uro:82':'R1.', 'uro:351':'R4.'
+  };
+  const sentenceStarts = {
+    'os:pdf-0189':['74세 여자환자가','환자는 버스를','주치의가 시행한'],
+    'os:pdf-0190':['74세 여자 환자가','환자는 최근',null,'보행 모습을 촬영한']
+  };
+  const sequences=['ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ','가나다라마바사아자차카타파하','ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz','123456789'];
+  // Never treat clinical measurements, figure references, or a list of
+  // separate questions as statements just because it contains numbers.
+  const numbered = new Set(['ent:286','rm:99-2','rm:99-3','rm:103-3','rm:103-4','rm:209-3','path:15']);
+  function statementBlocks(text,key=''){
+    if(!text || text.includes(' | '))return null;
+    // A few restorations lost just the labels, or retained only the caption.
+    const labels=({'em:566':'가나다라마','ob:485':'가나다라'})[key];
+    if(labels){
+      const [plain,...lines]=text.split(' / ');
+      if(lines.length===labels.length && lines.every(Boolean))
+        return [{plain},{rows:lines.map((body,i)=>({label:labels[i],marker:'',body}))}];
+    }
+    if(key==='pm:820'||key==='path:6'||key==='su:506'){
+      const match=/ \/ (<보기> \/ |보기[ ):：]+)([\s\S]+)/.exec(text);
+      if(match)return [{plain:text.slice(0,match.index)},{caption:match[1],rows:match[2].split(' / ').map(body=>({body}))}];
+    }
+    const end=afterStatements[key]?text.lastIndexOf(afterStatements[key]):text.length;
+    if(end<0)return null;
+    const main=text.slice(0,end);
+    const tokens=[];
+    const pattern=/(?<!\S)(?:\(([ㄱ-ㅎ가나다라마바사아자차카타파하A-Za-z1-9])\)|([ㄱ-ㅎ가나다라마바사아자차카타파하A-Za-z1-9])(?:[.)]|[ \t]*[:：]|,(?= 영상 검사가)))(?=\s)/gu;
+    for(const match of main.matchAll(pattern)){
+      const label=match[1]||match[2];
+      if(/\d/.test(label)&&!numbered.has(key))continue;
+      if(/[A-Za-z]/.test(label)&&match[0].endsWith(')'))continue;
+      tokens.push({label,marker:match[0],index:match.index,start:match.index});
+    }
+    const sets=[];
+    for(let i=0;i<tokens.length;i++){
+      const order=sequences.find(seq=>seq[0]===tokens[i].label);
+      if(!order)continue;
+      let j=i+1;
+      while(j<tokens.length && tokens[j].label===order[j-i])j++;
+      const pair=key==='pm:489'||key==='pm:822'||key==='os:pdf-0186'||key==='path:15';
+      if(j-i<(pair?2:3))continue;
+      const rows=tokens.slice(i,j);
+      // These inline labels sit mid-sentence. Keep the introductory words
+      // with their own row instead of leaving them on the preceding line.
+      for(const [r,anchor] of (sentenceStarts[key]||[]).entries()){
+        if(!anchor)continue;
+        const pos=main.lastIndexOf(anchor,rows[r]?.index);
+        if(!rows[r]||pos<0||(r&&pos<=rows[r-1].index))return null;
+        rows[r].start=pos;
+      }
+      sets.push(rows);
+      i=j-1;
+    }
+    if(!sets.length)return null;
+    const blocks=[];
+    for(let n=0;n<sets.length;n++){
+      const set=sets[n], rows=[];
+      let caption='';
+      if(!n){
+        const before=main.slice(0,set[0].start);
+        caption=before.match(/(?:^|(?<=\s))(?:<보기>|보\s*기\s*[:：]?)(?:\s| \/ )*$/u)?.[0]||'';
+        const plain=before.slice(0,before.length-caption.length);
+        if(plain)blocks.push({plain});
+      }
+      for(const [i,t] of set.entries()){
+        const stop=set[i+1]?.start??sets[n+1]?.[0].start??end;
+        const body=text.slice(t.index+t.marker.length,stop);
+        if(!body.replaceAll(' / ','').trim())return null;
+        rows.push({label:t.label,marker:t.marker,lead:text.slice(t.start,t.index),body});
+      }
+      blocks.push({caption,rows});
+    }
+    if(end<text.length)blocks.push({plain:text.slice(end)});
+    return blocks;
+  }
+  window.SCHStudyTools={defaults:defaults.join(','),valid,match,hint,setup,formulas,statementBlocks};
 })();

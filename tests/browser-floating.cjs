@@ -21,7 +21,7 @@ const fixture={...data,subjects:data.subjects.filter(s=>chosen[s.id]).map(s=>({.
    async function hidden(){await dock.waitFor({state:'hidden'});}
    await open('ns','242');await shown();
    assert.equal(await page.locator('#floatingEnabled').isChecked(),true);
-   assert.equal(await nums.locator('button').count(),5);
+   assert.equal(await nums.locator('[data-answer]').count(),5);
    assert.deepEqual(await nums.locator('.floating-copy').allTextContents(),fixture.subjects.find(s=>s.id==='ns').items.find(q=>q.no==='242').choices,'compact dock includes the actual choice text');
    assert.equal(await page.locator('#floatingSubmit').isDisabled(),true);
    const before=await page.evaluate(()=>scrollY);
@@ -29,7 +29,7 @@ const fixture={...data,subjects:data.subjects.filter(s=>chosen[s.id]).map(s=>({.
    assert.equal(await record('ns','242'),null,'number selection must not grade');
    assert.equal(await page.locator('#q242 .choice.selected').count(),1);
    await page.locator('#floatingExpand').click();assert.equal(await page.locator('#floatingChoices').isVisible(),true);
-   assert.equal(await page.locator('#floatingChoices button').nth(2).getAttribute('aria-pressed'),'true');
+   assert.equal(await page.locator('#floatingChoices [data-answer]').nth(2).getAttribute('aria-pressed'),'true');
    assert.ok(await page.locator('#floatingChoices').evaluate(n=>n.scrollTop>0),'open at the selected full choice');
    assert.equal(await page.evaluate(()=>scrollY),before,'reading position stays when expanding');
    await page.screenshot({path:path.resolve(`work/floating-expanded-${scheme}.png`),fullPage:false});
@@ -71,9 +71,9 @@ const fixture={...data,subjects:data.subjects.filter(s=>chosen[s.id]).map(s=>({.
    assert.equal(await record('ns','239-2'),null,'unknown key never creates an automatic grade');
    await page.waitForFunction(()=>!document.getElementById('floatingAnswers').hidden&&document.getElementById('floatingAnswers').dataset.mode==='review');
    await open('pedi','67');await page.locator('#q67 > .choices').evaluate(n=>n.scrollIntoView({block:'center'}));await hidden();
-   await open('derm','329');await shown();assert.equal(await nums.locator('button').count(),10);
+   await open('derm','329');await shown();assert.equal(await nums.locator('[data-answer]').count(),10);
    await page.setViewportSize({width:320,height:568});await open('em','294');await shown();
-   assert.equal(await nums.locator('button').count(),13);
+   assert.equal(await nums.locator('[data-answer]').count(),13);
    const shortY=await page.evaluate(()=>scrollY);
    await nums.locator('[data-answer="13"]').scrollIntoViewIfNeeded();
    assert.ok((await nums.locator('[data-answer="13"]').boundingBox()).y<568);
