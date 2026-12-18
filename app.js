@@ -236,14 +236,14 @@
     if (!window.DapchigiFilters.matchesYear(item, year, yearMode, gradeFilter, itemGrade(item))) return false;
     if (filter === "A" && item.mode !== "A") return false;
     if (filter === "flag" && !item.flag) return false;
-    if (filter === "unsolved" && rec) return false;
+    if (filter === "unsolved" && rec && !staleGrading(item)) return false;
     if (isCollection(filter) && !inCollection(item,filter)) return false;
     return matchesSearch(item,query);
   }
 
   function matchesSearch(item,term) {
     if (!term) return true;
-    const hay = [item.source, item.section, item.sharedCase?.text, item.stem, ...item.choices, item.bodyHtml, item.headerHtml, item.searchText || "", item.originalQuestionText || "", item.learnerExplanation, item.originalAnswerText || "", getNote(item.no,item.sid), getAiNote(item.no,item.sid)]
+    const hay = [item.source, item.section, item.sharedCase?.text, item.stem, ...item.choices, item.adminCorrection?.explanation, item.bodyHtml, item.headerHtml, item.searchText || "", item.originalQuestionText || "", item.learnerExplanation, item.originalAnswerText || "", getNote(item.no,item.sid), getAiNote(item.no,item.sid)]
       .join(" ")
       .replace(/<[^>]+>/g, "")
       .toLowerCase();
@@ -308,6 +308,7 @@
   }
 
   function grade(item, picked) {
+    if (!item.answer.length || contentUpdates.has(window.SCHContentCore.key(item.sid,item.no))) return;
     const ans = [...item.answer].sort().join(",");
     const ok = [...picked].sort().join(",") === ans;
     setRecord(item.no, {...Study.afterAttempt(record(item.no,item.sid), picked, ok), gradingVersion:item.gradingVersion || ''}, item.sid);
@@ -453,6 +454,14 @@
 
   function readingZone(item, zone) {
     return Object.hasOwn(item.priorReading || {}, zone) ? 'audit-' + zone : zone;
+  }
+  function stemZone(item) {
+    return readingZone(item,item.learnerPreviousQuestion ? 'learner-stem' : item.questionRevision ? 'revised-stem' : 'stem');
+  }
+  function choiceZone(item,i) {
+    const prefix = item.editorialPreviousChoices && item.editorialPreviousChoices[i] !== item.choices[i]
+      ? 'editorial-' : item.learnerPreviousQuestion ? 'learner-' : item.questionRevision ? 'revised-' : '';
+    return readingZone(item,`${prefix}ch-${i}`);
   }
   function renderSharedCase(shared) {
     if (!shared) return document.createDocumentFragment();
@@ -840,6 +849,10 @@
   }
 
   function renderCard(item) {
+    const original = item.adminCorrection && window.SCHContent.originals.get(window.SCHContentCore.key(item.sid,item.no));
+    const editedStem = original && original.stem !== item.stem;
+    const editedChoices = original && JSON.stringify(original.choices) !== JSON.stringify(item.choices);
+    const ungraded = item.stemMissing || item.adminCorrection?.answerMode === 'ungraded';
     const rec = visibleRecord(item);
     const multi = item.answer.length > 1;
     const graded = Boolean(rec);
@@ -863,7 +876,7 @@
         isSingle() ? el("span", {}, `· ${scopeAll ? shortTitle(subjectById.get(Groups.viewId(item.sid)).title) : item.section}`) : null,
         Study.wrongCount(record(item.no,item.sid)) ? el("span", { class: "wrong-count" }, `누적 오답 ${Study.wrongCount(record(item.no,item.sid))}회`) : null,
         item.mode === "A" ? el("span", { class: "badge a" }, "최근 3개년") : null,
-        item.flag ? el("span", { class: "badge flag" }, item.imported ? "원문 답 확인" : "기존 답안 재검토") : null,
+        item.flag ? el("span", { class: "badge flag" }, item.stemMissing ? "발문 미복원" : ungraded ? "채점 제외" : item.imported ? "원문 답 확인" : "기존 답안 재검토") : null,
         subject().hasPdf
           ? (() => {
               const basePdf = item.pdfFile ? `pdf/${item.pdfFile}` : `pdf/${subject().id}.pdf`;
@@ -882,7 +895,9 @@
           : null,
       ]),
       renderSharedCase(item.sharedCase),
-      el("div", { class: "stem-zone", "data-hl-zone": readingZone(item,item.learnerPreviousQuestion ? "learner-stem" : item.questionRevision ? "revised-stem" : "stem") }, renderStem(item.stem, item.sourceTables?.question, itemKey(item))),
+      // Table offsets and statement locations refer to the original text only.
+      el("div", { class: editedStem ? "stem-zone structured-stem" : "stem-zone", "data-hl-zone": editedStem ? 'admin-stem-'+window.SCHContentCore.readingId(item.stem) : stemZone(item) },
+        editedStem ? renderStem(item.stem) : renderStem(item.stem, item.sourceTables?.question, itemKey(item))),
     );
 
     if (linkedQuestion === item && !matches(item)) card.append(el('div', {class:'linked-question-notice'}, [
@@ -891,7 +906,10 @@
         linkedQuestion=null;queue=[];render();commitPreferences([]);window.scrollTo({top:0});
       }}, '학습 목록으로 돌아가기'),
     ]));
-    if (item.questionNotice) card.append(el('p', {class:'source-label question-notice'}, item.questionNotice));
+    if (ungraded) card.append(el('p',{class:'source-label question-notice'},item.stemMissing
+      ? '어떤 내용을 묻는지 확인할 수 없어 채점하지 않습니다. 복원된 자료는 참고용입니다.'
+      : '정답이 확정되지 않아 채점하지 않습니다. 해설을 확인해 주세요.'));
+    else if (item.questionNotice && !editedStem && !editedChoices) card.append(el('p', {class:'source-label question-notice'}, item.questionNotice));
     if (staleGrading(item)) card.append(el('p', {class:'source-label grading-revised'}, '지문, 보기 또는 채점 기준이 바뀐 문항입니다. 이전 학습 기록은 보관되어 있으며, 현재 기준으로 다시 풀 수 있습니다.'));
     if (item.questionFigureRegions?.length) {
       card.append(el('div', {class:'question-figures'}, item.questionFigureRegions.map((region,i) =>
@@ -905,7 +923,7 @@
     }
 
     const list = el("ol", { class: "choices" });
-    if (!item.choices.length) {
+    if (!item.choices.length && !ungraded) {
       card.append(el("p", { class: "no-choices" }, item.legacySource
         ? "보기를 선택하지 않는 문항입니다. 해설 확인 후 학습 결과를 기록하세요."
         : item.imported
@@ -921,7 +939,9 @@
       if (!graded && selection.includes(n)) classes.push("selected");
 
       const media=item.choiceMedia?.[n], missing=item.choiceMediaMissing?.includes(n);
-      const body=el('span',{class:'choice-content'},el("span", { "data-hl-zone": readingZone(item,`${item.editorialPreviousChoices && item.editorialPreviousChoices[i] !== text ? 'editorial-' : item.learnerPreviousQuestion ? 'learner-' : item.questionRevision ? 'revised-' : ''}ch-${i}`) }, text));
+      const zone = editedChoices && original.choices[i] !== text
+        ? `admin-ch-${i}-${window.SCHContentCore.readingId(text)}` : choiceZone(item,i);
+      const body=el('span',{class:'choice-content'},el("span", { "data-hl-zone": zone, ...(editedChoices ? {class:'structured-stem'} : {}) }, text));
       if(media)body.append(renderChoiceMedia(media,`${n}번 선택지 그림`));
       if(missing)body.append(el('span',{class:'choice-missing'},'원문 사진 미복원'));
       const btn = el("button", { class: classes.join(" "), type: "button", onclick: () => { if (!tool) pick(item, n); } }, [
@@ -937,7 +957,7 @@
     card.append(list);
     const questionSource = renderSourcePanel(item);
     if (questionSource && !item.questionSourceAfterAnswer) card.append(questionSource);
-    if ((item.imported || item.legacySource) && item.choices.length && !item.answer.length) {
+    if (!ungraded && (item.imported || item.legacySource) && item.choices.length && !item.answer.length) {
       card.append(el("p", { class: "no-choices" }, "원문 답을 확인해야 하는 문항입니다. 해설 확인 후 직접 결과를 기록할 수 있습니다."));
     }
 
@@ -962,7 +982,7 @@
       }},historyRecord.excludeWrong ? '오답노트에 다시 포함' : '오답노트에서 제외'));
       if (historyRecord.excludeWrong) actions.append(el('span',{class:'saved-reason'},'오답노트에서 제외됨'));
     }
-    if ((item.imported || item.legacySource) && !item.answer.length && showAnswer && !graded) {
+    if (!ungraded && (item.imported || item.legacySource) && !item.answer.length && showAnswer && !graded) {
       for (const [ok, label] of [[true, "맞혔어요"], [false, "복습할게요"]]) {
         actions.append(el("button", { type: "button", class: "ghost", onclick: () => {
           setRecord(item.no, {...Study.afterAttempt(record(item.no,item.sid), pending[itemKey(item)] ?? [], ok, true), gradingVersion:item.gradingVersion || ''}, item.sid);
@@ -1044,6 +1064,15 @@
     }
 
     if (showAnswer) {
+      if (editedStem || editedChoices) {
+        // Keep the old ranges available without applying them to different text.
+        card.append(el('details',{class:'previous-question'},[
+          el('summary',{},'정정 전 지문·보기와 기존 형광펜'),
+          editedStem ? el('div',{'data-hl-zone':stemZone(original)},renderStem(original.stem,original.sourceTables?.question,itemKey(original))) : null,
+          ...original.choices.flatMap((text,i)=>text === item.choices[i] ? [] :
+            [el('p',{},[`${i+1}. `,el('span',{'data-hl-zone':choiceZone(original,i)},text)])]),
+        ]));
+      }
       if (item.editorialPreviousChoices) card.append(el('details',{class:'previous-question'},[
         el('summary',{},'오탈자 수정 전 보기·기존 형광펜'),
         ...item.editorialPreviousChoices.flatMap((text,i)=>text === item.choices[i] ? [] : [el('p',{},[`${i+1}. `,el('span',{'data-hl-zone':`ch-${i}`},text)])]),
@@ -1078,12 +1107,12 @@
       const zone = item.learnerExplanation ? 'learner-explain' : item.questionExplanation ? 'question-explain' : item.recoveredExplanation ? 'recovered-explain' : 'source-explain';
       const expWrap = el('div', {class:'explain' + (item.learnerExplanation ? ' learner-explanation' : '')}, [
         el('p', {class:'answer-line'}, item.answer.length
-          ? `정답: ${item.answer.map(n=>CIRCLED[n-1] || n).join(', ')}` : '원문 해설에서 답을 확인하세요.'),
+          ? `정답: ${item.answer.map(n=>CIRCLED[n-1] || n).join(', ')}` : ungraded ? '채점 제외 · 정답 미확정' : '원문 해설에서 답을 확인하세요.'),
       ]);
       if (item.adminCorrection) {
         const d = item.adminCorrection;
         expWrap.append(el('section', {class:'admin-correction'}, [
-          el('strong', {}, `관리자 정정 해설 · ${d.revision}판`),
+          el('strong', {}, `${d.editorName?'커뮤니티 직접 수정':'정정 해설'} · ${d.revision}판`),
           el('p', {class:'source-label'}, d.reason),
           el('div', {class:'source-explanation', 'data-hl-zone':`admin-explain-${d.revision}`}, renderReadableText(d.explanation)),
           el('ul', {}, d.references.map(url=>el('li',{},el('a',{href:url,target:'_blank',rel:'noopener noreferrer'},url)))),
@@ -1185,10 +1214,11 @@
       if (sourceSection !== expWrap) expWrap.append(sourceSection);
       const fullSource = renderFullSource(item);
       if (fullSource) expWrap.append(fullSource);
-      const reporterName = item.adminCorrection?.reporterName;
-      if (typeof reporterName === 'string' && /^[가-힣a-zA-Z0-9_]{2,16}$/.test(reporterName)) {
+      const {editorName,reporterName}=item.adminCorrection||{};
+      const name=editorName||reporterName;
+      if (typeof name === 'string' && /^[가-힣a-zA-Z0-9_]{2,16}$/.test(name)) {
         expWrap.append(el('small', {class:'report-credit'}, [
-          el('bdi', {}, reporterName), '님의 제보로 수정된 페이지입니다.',
+          el('bdi', {}, name), editorName?'님이 직접 수정한 페이지입니다.':'님의 제보로 수정된 페이지입니다.',
         ]));
       }
       const savedAi = getAiNote(item.no,item.sid);
@@ -2536,7 +2566,7 @@
         `[문제]\n${it.sharedCase?.text ? it.sharedCase.text+'\n' : ''}${it.stem}`,
         choices ? `[선지]\n${choices}` : "",
         ans ? `[정답] ${ans}` : "",
-        exp ? `[${it.adminCorrection || it.sourceExplanationDisputed ? '검토된 해설' : '원문 해설'}]\n${exp}` : "",
+        exp ? `[${it.adminCorrection?.editorName?'커뮤니티 수정 해설':it.adminCorrection || it.sourceExplanationDisputed ? '검토된 해설' : '원문 해설'}]\n${exp}` : "",
         memo ? `[학생 메모]\n${memo}` : "",
       ].filter(Boolean).join("\n\n");
     };

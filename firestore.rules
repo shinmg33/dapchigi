@@ -15,13 +15,24 @@ service cloud.firestore {
     function cleanText(s,limit) {
       return s is string && s.size()>0 && s.size()<=limit && s==s.trim();
     }
-    function choice(c,i) { return c.size()<=i || cleanText(c[i],2000); }
+    // Each published option must be a trimmed string. Validate all types and
+    // boundaries together, then bound each option without 20 nested calls.
+    // A round trip rejects non-strings and the reserved separator in input.
     function choices(c) {
-      return c is list && c.size()<=20
-        && choice(c,0) && choice(c,1) && choice(c,2) && choice(c,3) && choice(c,4)
-        && choice(c,5) && choice(c,6) && choice(c,7) && choice(c,8) && choice(c,9)
-        && choice(c,10) && choice(c,11) && choice(c,12) && choice(c,13) && choice(c,14)
-        && choice(c,15) && choice(c,16) && choice(c,17) && choice(c,18) && choice(c,19);
+      let n=c.size();
+      let flat=c.join('␟');
+      return n<=20 && (n==0 || (flat.split('␟')==c
+        && !('␟'+flat+'␟').matches('(?s).*(␟␟|␟\\s|\\s␟).*')
+        && (n<1 || c[0].size()<=2000) && (n<2 || c[1].size()<=2000)
+        && (n<3 || c[2].size()<=2000) && (n<4 || c[3].size()<=2000)
+        && (n<5 || c[4].size()<=2000) && (n<6 || c[5].size()<=2000)
+        && (n<7 || c[6].size()<=2000) && (n<8 || c[7].size()<=2000)
+        && (n<9 || c[8].size()<=2000) && (n<10 || c[9].size()<=2000)
+        && (n<11 || c[10].size()<=2000) && (n<12 || c[11].size()<=2000)
+        && (n<13 || c[12].size()<=2000) && (n<14 || c[13].size()<=2000)
+        && (n<15 || c[14].size()<=2000) && (n<16 || c[15].size()<=2000)
+        && (n<17 || c[16].size()<=2000) && (n<18 || c[17].size()<=2000)
+        && (n<19 || c[18].size()<=2000) && (n<20 || c[19].size()<=2000)));
     }
     function answerSet(a,count) {
       // Retain only selected numbers in canonical order, without duplicates.
@@ -36,7 +47,7 @@ service cloud.firestore {
         && (!('stem' in d) || cleanText(d.stem,8000))
         && missing is bool && missing==(d.get('stem','')=='원문에 발문이 복원되지 않았습니다.')
         && (!missing || d.answerMode=='ungraded')
-        && (!('choices' in d) || (d.answerMode!='keep' && choices(d.choices)))
+        && (!('choices' in d) || (d.answerMode!='keep' && d.choices is list && choices(d.choices)))
         && d.answers is list && ((d.answerMode in ['keep','ungraded'] && d.answers.size()==0)
           || (d.answerMode=='replace' && answerSet(d.answers,'choices' in d ? d.choices.size() : 20)));
     }

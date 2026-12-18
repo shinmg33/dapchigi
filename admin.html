@@ -1,7 +1,30 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><title>문항 관리 · SCH library</title><link rel="icon" href="icons/library.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="content.css"></head>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><title>문항 관리 · SCH library</title><link rel="icon" href="icons/library.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="content.css">
+<style>
+  #editor {scroll-margin-block-start:1rem}
+  .admin-page .section-help {line-height:1.6;overflow-wrap:anywhere}
+  .admin-report .edit-report {width:100%;margin-block:.6rem;text-align:center;background:var(--accent-soft);color:var(--accent);border-color:transparent}
+  .admin-report .reply-form {background:var(--bg);padding:.7rem;border-radius:.7rem}
+  .admin-report .reply-form p {margin:0}
+  #reportEditContext {border-left:4px solid var(--accent);background:var(--accent-soft);white-space:normal}
+  #reportEditMessage {white-space:pre-wrap;margin-bottom:0}
+  #missingPromptNotice {padding:1rem;background:var(--warn-bg);color:var(--warn);border-radius:.7rem;line-height:1.65}
+  #missingPromptNotice p {margin:.25rem 0 .7rem}
+  #correctionForm textarea {border:1px solid var(--control-line);border-radius:.6rem;background:var(--bg);color:var(--text)}
+  #correctionForm textarea:read-only {color:var(--muted)}
+  #editAnswers label {overflow-wrap:anywhere;line-height:1.5}
+  #correctionPreview {white-space:normal}
+  #correctionPreview section {background:var(--bg);margin-block:.7rem;padding:.8rem;border-radius:.6rem}
+  #correctionPreview section:last-of-type {background:var(--accent-soft)}
+  #correctionPreview p {white-space:pre-wrap;line-height:1.65;margin:.4rem 0}
+  #correctionPreview .compare-explanation {max-height:17rem;overflow:auto}
+  #adminSourceImages figure {margin:1rem 0}
+  #adminSourceImages img {display:block;max-height:34rem;object-fit:contain}
+  #adminSourceImages figcaption {font-size:.9rem;color:var(--muted)}
+  .admin-page button {white-space:normal;height:auto;overflow-wrap:anywhere}
+</style></head>
 <body><main class="admin-page"><header class="admin-top"><h1>SCH library · 문항 관리</h1><a href="index.html">문제풀이로 돌아가기</a></header>
-<section class="admin-auth" aria-label="관리자 계정"><p id="adminAccount" role="status">계정 확인 중…</p><div class="content-buttons"><button id="adminLogin" type="button">Google로 로그인</button><button id="adminLogout" type="button" hidden>로그아웃</button></div><p id="adminAccess" class="section-help">등록된 관리자만 해설을 정정하고 제보를 검토할 수 있습니다.</p><p id="adminNetwork" class="content-status" role="status"></p></section>
+<section class="admin-auth" aria-label="관리자 계정"><p id="adminAccount" role="status">계정 확인 중…</p><div class="content-buttons"><button id="adminLogin" type="button">Google로 로그인</button><button id="adminLogout" type="button" hidden>로그아웃</button></div><p id="adminAccess" class="section-help">등록된 관리자만 제보와 수정 이력을 검토할 수 있습니다.</p><p id="adminNetwork" class="content-status" role="status"></p></section>
 <section id="adminUsage" class="admin-box" hidden aria-labelledby="usageTitle">
 <div class="usage-head"><h2 id="usageTitle">서비스 이용 현황</h2><button id="usageRefresh" type="button">사용량 새로고침</button></div>
 <p id="usageTime" class="section-help" role="status"></p>
@@ -28,12 +51,46 @@
   <button type="button" id="pendingReports" aria-controls="reportsList" aria-pressed="true">처리할 제보</button>
   <button type="button" id="doneReports" aria-controls="reportsList" aria-pressed="false">답변 완료</button>
 </div>
-<p class="section-help">보낸 답변은 제보자의 내 계정 → 내 제보에 표시됩니다.</p>
+<p class="section-help">문항을 고칠 때는 ‘수정안 작성’을 선택하세요. 일반 답변은 제보자에게만 보이며 문항과 채점은 그대로 유지됩니다.</p>
 <p id="reportsStatus" role="status"></p><div id="reportsList"></div><button type="button" id="moreReports" hidden>이전 제보 더 보기</button></section>
 <section class="admin-box admin-editor"><h2>문항 찾기</h2><label>과목<select id="adminSubject"></select></label><label>번호·출처·문제 내용<input id="adminSearch" type="search" placeholder="예: 342 또는 22-8" autocomplete="off"></label><div id="adminResults" class="admin-results"></div><p id="searchStatus" class="section-help"></p>
 <div id="editor" hidden><h2 id="editorTitle"></h2><a id="questionLink" target="_blank" rel="noopener">문제풀이 화면에서 확인 ↗</a><p id="editorVersion" class="section-help"></p><details class="admin-source"><summary>문제·보기와 원문 해설 확인</summary><div id="adminOriginal" class="admin-original-text"></div><div id="adminSourceImages"></div></details>
-<section id="reportEditContext" class="admin-preview" hidden><strong>제보자 확인이 필요한 수정안</strong><p id="reportEditMessage"></p></section>
-<form id="correctionForm"><label>정정 해설<textarea id="editExplanation" rows="10" maxlength="40000" required placeholder="학습자에게 표시할 해설을 입력하세요. HTML 없이 일반 텍스트로 저장됩니다."></textarea></label><label>정정 이유<textarea id="editReason" rows="3" maxlength="1000" required placeholder="원문 오류나 변경 근거를 적어 주세요."></textarea></label><label>참고 링크 (https, 한 줄에 하나, 최대 5개)<textarea id="editReferences" rows="3"></textarea></label><fieldset><legend>채점 정답</legend><label class="inline-label"><input type="radio" name="answerMode" value="keep" checked> 앱 기본 정답 유지</label><label class="inline-label"><input type="radio" name="answerMode" value="replace"> 정답 변경</label><div id="editAnswers" class="admin-answer-options"></div></fieldset>
-<div class="content-buttons"><button type="button" id="previewCorrection">미리보기</button><button type="submit" id="publishCorrection">정정 내용 게시</button><button type="button" id="withdrawCorrection" class="ghost admin-danger" hidden>게시 중단</button></div><p class="section-help" id="correctionHelp">게시하면 모든 사용자의 해설에 반영됩니다. 정답 변경 시 이전 풀이 기록은 보관하고 다시 풀도록 안내합니다.</p><p id="editorStatus" class="admin-status" role="status" aria-live="polite"></p><div id="correctionPreview" class="admin-preview" hidden></div></form>
+<section id="reportEditContext" class="admin-preview" hidden>
+  <strong>제보자 확인이 필요한 수정안</strong><p id="reportEditMessage"></p>
+  <button type="button" id="loadSuggestion" hidden>제보자 수정안 불러오기</button>
+  <button type="button" id="loadProposal" hidden>이전 수정안 불러오기</button>
+</section>
+<form id="correctionForm">
+  <section id="missingPromptNotice" hidden>
+    <strong>원문에 질문이 빠졌을 수 있습니다</strong>
+    <p id="missingPromptDetail"></p>
+    <button id="splitMissingPrompt" type="button">보기 분리하고 채점 보류하기</button>
+  </section>
+  <label>문제 지문·발문<textarea id="editStem" rows="4" maxlength="8000" placeholder="문제 설명과 질문을 입력하세요."></textarea></label>
+  <label class="inline-label"><input id="editStemMissing" type="checkbox" aria-describedby="editMissingHelp">원문 발문 미복원</label>
+  <p id="editMissingHelp" class="section-help">질문을 확인할 수 없을 때 선택하세요. 발문 대신 미복원 안내를 표시하고 자동 채점을 보류합니다. 남아 있는 선택지는 보기 칸에서 정리하세요.</p>
+  <label>보기 <textarea id="editChoices" rows="6" aria-describedby="editChoiceHelp" placeholder="번호 없이 한 줄에 보기 하나씩 입력하세요."></textarea></label>
+  <p id="editChoiceHelp" class="section-help"></p>
+  <fieldset>
+    <legend>채점 정답</legend>
+    <label class="inline-label"><input type="radio" name="answerMode" value="keep" checked> 앱 기본 정답 유지</label>
+    <label class="inline-label"><input type="radio" name="answerMode" value="replace"> 정답 변경</label>
+    <div id="editAnswers" class="admin-answer-options"></div>
+    <label class="inline-label"><input type="radio" name="answerMode" value="ungraded"> 채점 보류</label>
+    <p id="editGradingHelp" class="section-help" role="status"></p>
+  </fieldset>
+  <label>정정 해설<textarea id="editExplanation" rows="7" maxlength="40000" required placeholder="학습자에게 표시할 해설을 입력하세요. HTML 없이 일반 텍스트로 저장됩니다."></textarea></label>
+  <label>정정 이유<textarea id="editReason" rows="3" maxlength="1000" required placeholder="무엇을 왜 바꾸는지 적어 주세요. 이 내용도 공개됩니다."></textarea></label>
+  <label>참고 링크 (https, 한 줄에 하나, 최대 5개)<textarea id="editReferences" rows="2"></textarea></label>
+  <div class="content-buttons">
+    <button type="button" id="previewCorrection">미리보기</button>
+    <button type="submit" id="publishCorrection">정정 내용 게시</button>
+    <button type="button" id="publishReviewed" hidden>승인된 내용 게시</button>
+    <button type="button" id="withdrawCorrection" class="ghost admin-danger" hidden>게시 중단</button>
+  </div>
+  <p class="section-help" id="correctionHelp">검색에서 연 문항입니다. 게시하면 모든 사용자에게 즉시 반영됩니다. 제보자의 확인을 받으려면 제보 목록에서 수정안을 작성하세요.</p>
+  <p id="editorStatus" class="admin-status" role="status" aria-live="polite"></p>
+  <div id="correctionPreview" class="admin-preview" hidden></div>
+</form>
 <div class="content-buttons"><button type="button" id="reloadCorrection" class="ghost">현재 게시본 다시 불러오기</button><button type="button" id="loadHistory" class="ghost">정정 이력 보기</button></div><div id="correctionHistory" class="admin-history"></div></div></section></div>
 </main><script src="study-assets.js"></script><script src="data.js"></script><script src="subject-groups.js"></script><script src="vendor/firebase.js"></script><script src="cloud-config.js"></script><script src="content-core.js"></script><script src="content-client.js"></script><script src="usage.js"></script><script src="admin.js"></script></body></html>

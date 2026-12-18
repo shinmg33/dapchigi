@@ -6,6 +6,36 @@
   'use strict';
   const categories = ['정답', '해설', '문제·선지', '그림·표', '기타'];
   const statuses = {open:'접수', reviewing:'검토 중', resolved:'해결', dismissed:'검토 완료'};
+  const MISSING_STEM = '원문에 발문이 복원되지 않았습니다.';
+  const questionCue = /[?？]|(?:고르|선택하|쓰|기술하|구하|표시하|설명하|답하|서술하)(?:시오|십시오|세요|라)|(?:다음|아래|위)\s*(?:보기|그림|표|사진)\s*(?:에서|중|을|를)|다음\s*중|(?:옳은|맞는|틀린|적절한|않은)\s*것[은을]/;
+  // Only offer a split for a plausible run of alternatives. Never silently
+  // turn a vignette, dose (mg/kg), or numbered sub-questions into choices.
+  function splitStatements(q) {
+    if (q?.choices?.length || typeof q?.stem !== 'string' || questionCue.test(q.stem)) return [];
+    const stem = q.stem.trim();
+    const pieces = stem.split(/\s+\/\s+|\r?\n+|\s+(?=[①-⑳])/u).filter(s=>s.trim());
+    const numbered = pieces.every((s,i)=>s.trim().startsWith(String.fromCodePoint(0x2460+i))) ||
+      pieces.every((s,i)=>Number(s.trim().match(/^(\d{1,2})[.)]\s+/)?.[1])===i+1);
+    const parts = pieces.map(s=>numbered ? s.trim().replace(/^(?:[①-⑳]|\d{1,2}[.)])\s*/u,'') : s.trim());
+    return parts.length >= 2 && parts.length <= 20 && parts.every(s=>s && s.length <= 2000) ? parts : [];
+  }
+  function missingPrompt(q) {
+    if (!q) return false;
+    if (q.stemMissing === true || q.stem === MISSING_STEM) return true;
+    const stem = String(q.stem || '').trim();
+    if (questionCue.test(stem) || q.sharedCase) return false;
+    const choices = q.choices?.length ? q.choices : splitStatements(q);
+    if (choices.length < 2) return false;
+    if (!stem) return true;
+    const text = [q.learnerExplanation,q.questionExplanation,q.recoveredExplanation,q.originalAnswerText,
+      typeof q.bodyHtml === 'string' ? q.bodyHtml.replace(/<[^>]*>|&nbsp;/g,'') : '']
+      .filter(Boolean).join('\n').replace(/\s+/g,'');
+    // Uncertain answers, missing pictures, and a missing *choice* are distinct
+    // from a source that explicitly says the question itself is unavailable.
+    if (/(?:발문|질문|문제|지문)(?:자체)?[은는이가]?(?:복원[이가]?(?:안|되지않|되질않|못|불가)|미복원|누락)|(?:발문|질문|지문)[은는이가]?없|(?:선지|보기|선택지)(?:랑|와|과)?(?:그림|사진)?만(?:있|남|복원)/.test(text)) return true;
+    return !q.choices?.length && choices.length >= 3 && stem.startsWith('①') &&
+      choices.every((_,i)=>stem.includes(String.fromCodePoint(0x2460+i)));
+  }
   const key = (sid, no) => `${sid}~${no}`;
   const validId = value => typeof value === 'string' && /^[a-zA-Z0-9_-]{1,60}$/.test(value);
   function reference(url) {
@@ -17,12 +47,36 @@
     const reason = String(draft.reason || '').trim();
     const references = [...new Set((draft.references || []).map(x=>String(x).trim()).filter(Boolean))];
     const answerMode = draft.answerMode;
-    const answers = answerMode === 'keep' ? [] : [...new Set(draft.answers || [])].sort((a,b)=>a-b);
+    const answers = answerMode === 'replace' ? [...new Set(draft.answers || [])].sort((a,b)=>a-b) : [];
+    const edits = {};
+    if (Object.hasOwn(draft,'stem')) {
+      if (typeof draft.stem !== 'string' || !draft.stem.trim() || draft.stem.trim().length > 8000)
+        throw new Error('발문을 8,000자 이내로 입력해 주세요.');
+      edits.stem = draft.stem.trim();
+    }
+    if (Object.hasOwn(draft,'choices')) {
+      if (!Array.isArray(draft.choices) || draft.choices.length > 20 ||
+          Array.from(draft.choices).some(s=>typeof s !== 'string' || !s.trim() || s.trim().length > 2000))
+        throw new Error('빈 보기를 지우고 각 보기를 2,000자 이내로 입력해 주세요. 최대 20개까지 가능합니다.');
+      if (answerMode === 'keep') throw new Error('보기를 변경하면 정답을 다시 선택하거나 채점에서 제외해 주세요.');
+      edits.choices = draft.choices.map(s=>s.trim());
+      choiceCount = edits.choices.length;
+    }
+    if (Object.hasOwn(draft,'stemMissing')) {
+      if (typeof draft.stemMissing !== 'boolean') throw new Error('발문 복원 여부를 확인해 주세요.');
+      edits.stemMissing = draft.stemMissing;
+    }
+    if (edits.stemMissing || edits.stem === MISSING_STEM) {
+      if (answerMode !== 'ungraded') throw new Error('발문이 미복원된 문항은 채점에서 제외해 주세요.');
+      if (edits.stem && edits.stem !== MISSING_STEM) throw new Error('발문을 입력하려면 발문 미복원 표시를 해제해 주세요.');
+      edits.stemMissing = true;
+      edits.stem = MISSING_STEM;
+    }
     if (!explanation || explanation.length > 40000) throw new Error('정정 해설을 40,000자 이내로 입력해 주세요.');
     if (!reason || reason.length > 1000) throw new Error('정정 이유를 1,000자 이내로 입력해 주세요.');
     if (references.length > 5 || references.some(x=>!reference(x))) throw new Error('참고 링크는 https 주소로 최대 5개까지 입력해 주세요.');
-    if (!['keep','replace'].includes(answerMode) || (answerMode === 'replace' && (!answers.length || answers.some(n=>!Number.isInteger(n) || n<1 || n>choiceCount || n>20)))) throw new Error('현재 보기에 해당하는 정답을 선택해 주세요.');
-    return {explanation, reason, references, answerMode, answers};
+    if (!['keep','replace','ungraded'].includes(answerMode) || (answerMode === 'replace' && (!answers.length || answers.some(n=>!Number.isInteger(n) || n<1 || n>choiceCount || n>20)))) throw new Error('현재 보기에 해당하는 정답을 선택해 주세요.');
+    return {explanation, reason, references, answerMode, answers, ...edits};
   }
   async function basis(q) {
     const basis = [q.stem, q.choices, q.answer];
@@ -33,16 +87,69 @@
   }
   function valid(d, q, hash) {
     if (!d || d.sid !== q.sid || String(d.no) !== String(q.no) || d.basis !== hash || !Number.isSafeInteger(d.revision) || d.revision < 1 || typeof d.enabled !== 'boolean') return false;
-    try { const clean = normalize(d, q.choices.length); return ['explanation','reason','references','answerMode','answers'].every(k=>JSON.stringify(clean[k]) === JSON.stringify(d[k])); }
+    if (d.editorName !== undefined && (d.reporterName !== undefined || typeof d.editorName !== 'string' || !/^[가-힣a-zA-Z0-9_]{2,16}$/.test(d.editorName))) return false;
+    if (d.choices && fixedChoices(q) && JSON.stringify(q.choices)!==JSON.stringify(d.choices)) return false;
+    if (q.stemMissing && !d.stem && d.stemMissing===false) return false;
+    try { const clean = normalize(d, q.choices.length); return Object.keys(clean).every(k=>JSON.stringify(clean[k]) === JSON.stringify(d[k])); }
     catch { return false; }
+  }
+  const fixedChoices = q => !!(Object.keys(q.choiceMedia||{}).length || q.choiceMediaMissing?.length);
+  function explanationOf(q) {
+    const text=q.adminCorrection?.explanation||q.learnerExplanation||q.questionExplanation||q.recoveredExplanation||q.originalAnswerText;
+    if(text)return text.trim();
+    // Only shipped source markup is parsed, never text from public edits.
+    return q.bodyHtml && typeof DOMParser!=='undefined'
+      ? new DOMParser().parseFromString(q.bodyHtml,'text/html').body.textContent.trim() : '';
+  }
+  // The preview, public write and receipt all use a complete patch relative
+  // to the immutable question, even when this is the second or later edit.
+  function comparePatch(base,current,patch,category) {
+    const clean=normalize(patch,base.choices.length);
+    const next=effective(base,{...clean,enabled:true});
+    if(fixedChoices(base)&&JSON.stringify(base.choices)!==JSON.stringify(next.choices))
+      throw Error('그림과 번호가 연결된 보기는 순서나 내용을 변경할 수 없어요.');
+    if(next.stemMissing && clean.answerMode!=='ungraded' || base.stemMissing && !next.stemMissing && !clean.stem)
+      throw Error('복원한 발문을 입력하거나 채점을 보류해 주세요.');
+    const before=explanationOf(current);
+    const beforeAnswerMode=current.adminCorrection?.answerMode||(current.stemMissing?'ungraded':'keep');
+    const beforeAnswers=current.answer.slice().sort((a,b)=>a-b);
+    const answers=next.answer.slice().sort((a,b)=>a-b);
+    if((current.stem||'').trim()===(next.stem||'').trim() &&
+       !!current.stemMissing===next.stemMissing && JSON.stringify(current.choices)===JSON.stringify(next.choices) &&
+       JSON.stringify(beforeAnswers)===JSON.stringify(answers) &&
+       (beforeAnswerMode==='ungraded')===(clean.answerMode==='ungraded')){
+      if(['문제·선지','그림·표','정답'].includes(category))
+        throw Error('해설만 바뀌었어요. 제보한 발문, 보기 또는 채점 기준을 수정해 주세요.');
+      if(before===clean.explanation)throw Error('발문, 보기, 정답 또는 해설에서 바꿀 내용을 입력해 주세요.');
+    }
+    return {beforeStem:current.stem||'',beforeChoices:current.choices.slice(),beforeStemMissing:!!current.stemMissing,
+      beforeAnswers,beforeAnswerMode,before,stem:next.stem||'',choices:next.choices,stemMissing:next.stemMissing,
+      answers,answerMode:clean.answerMode,explanation:clean.explanation,references:clean.references,reason:clean.reason,patch:clean};
+  }
+  // A compact content label for study records, never a publication guard.
+  // A change to the explanation alone must not invalidate a previous attempt.
+  function readingId(text) {
+    let id = 2166136261;
+    for (let i = 0; i < text.length; i++) id = Math.imul(id ^ text.charCodeAt(i),16777619);
+    return (id >>> 0).toString(36);
   }
   function effective(base, correction) {
     const active = correction?.enabled ? correction : null;
-    const answer = active?.answerMode === 'replace' ? active.answers.slice() : base.answer.slice();
+    const stem = active?.stem ?? base.stem;
+    const choices = (active?.choices ?? base.choices).slice();
+    const stemMissing = active?.stemMissing ?? (active?.stem ? false : !!base.stemMissing);
+    const ungraded = active?.answerMode === 'ungraded' || stemMissing;
+    const replace = active?.answerMode === 'replace';
+    const answer = ungraded ? [] : (replace ? active.answers : base.answer).slice();
     const changed = JSON.stringify(answer.slice().sort((a,b)=>a-b)) !== JSON.stringify(base.answer.slice().sort((a,b)=>a-b));
-    return {answer, gradingVersion:changed ? `admin-${active.basis}-${answer.join('-')}` : base.gradingVersion,
-      manualReview:active?.answerMode === 'replace' ? false : base.manualReview,
-      flag:active?.answerMode === 'replace' ? false : base.flag, adminCorrection:active};
+    const edited = stem !== base.stem || JSON.stringify(choices) !== JSON.stringify(base.choices);
+    const suffix = edited ? '-q'+readingId(JSON.stringify([stem,choices])) : '';
+    const gradingVersion = active && (edited || changed || ungraded)
+      ? `admin-${active.basis}-${ungraded ? 'ungraded' : answer.join('-')}${suffix}` : base.gradingVersion;
+    return {stem, choices, stemMissing, answer, gradingVersion,
+      manualReview:ungraded ? true : replace ? false : base.manualReview,
+      flag:ungraded ? true : replace ? false : base.flag, adminCorrection:active};
   }
-  return {key, validId, reference, normalize, basis, valid, effective, categories, statuses};
+  return {key, validId, reference, normalize, basis, valid, effective, categories, statuses,
+    MISSING_STEM, missingPrompt, splitStatements, readingId, fixedChoices, explanationOf, comparePatch};
 });

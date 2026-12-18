@@ -1,6 +1,7 @@
 'use strict';
 // All externally visible results are committed with the matching submission and base revision.
 const C = require('../../content-core.js');
+const {isDeepStrictEqual:equal}=require('node:util');
 const {randomUUID}=require('node:crypto');
 const ms=t=>t?.toMillis?.()||0;
 const same=(a,b)=>!!a && !!b && a.isEqual(b);
@@ -9,7 +10,29 @@ const live=(r,j)=>r && j && same(j.submission,r.lastSubmittedAt) && r.status==='
   r.automation?.phase===j.phase && !r.moderatorNote;
 const duration=12*60_000;
 const automated=['review','write','retry'];
-function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, daily=30, perUser=6}) {
+const fresh=r=>r.status==='open'&&!r.automation&&!r.proposal&&!r.vote;
+function beforeActivation(r,since){
+  const submitted=r.lastSubmittedAt;
+  if(Number.isInteger(submitted.seconds)&&Number.isInteger(since.seconds))
+    return submitted.seconds===since.seconds?submitted.nanoseconds<since.nanoseconds:submitted.seconds<since.seconds;
+  return ms(submitted)<ms(since);
+}
+function compare(q,old,draft,report){
+  return C.comparePatch(q,{...q,...C.effective(q,old)},draft,report.category);
+}
+// Older proposals included only answers and explanation. Never publish a
+// change that was not visible to the person who approved the proposal.
+function matches(q,old,draft,report){
+  try{
+    const expected=compare(q,old,draft,report), {id,...shown}=report.proposal;
+    if('patch' in shown)return equal(expected,shown);
+    const {before,beforeAnswers,answers,explanation,reason,references}=expected;
+    return expected.stem===expected.beforeStem&&equal(expected.choices,expected.beforeChoices)&&
+      expected.stemMissing===expected.beforeStemMissing&&expected.answerMode!=='ungraded'&&
+      equal(shown,{before:before||'원문 해설 없음',beforeAnswers,answers,explanation,reason,references});
+  }catch{return false;}
+}
+function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, daily=30, perUser=6, includeBacklog=false}) {
   const ref=(name,id)=>db.doc(name+'/'+id);
   const read=async(tx,name,id)=>(await tx.get(ref(name,id))).data();
   async function start(){
@@ -24,15 +47,18 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, 
     const lease=randomUUID();
     return db.runTransaction(async tx=>{
       const r=await read(tx,'reports',id);
-      if(!r||!r.lastSubmittedAt || ms(r.lastSubmittedAt)<ms(since) || r.moderatorNote ||
+      if(!r?.lastSubmittedAt?.toMillis||r.moderatorNote||r.approvalRequested||r.proposal?.manual||
          id!==r.uid+'~'+C.key(r.sid,r.no) || !C.validId(r.sid)||!C.validId(r.no))return;
-      const fresh=r.status==='open' && !r.automation;
-      if(!fresh && (r.status!=='reviewing'||!automated.includes(r.automation?.phase)))return;
+      const backlog=beforeActivation(r,since), isNew=fresh(r);
+      if(backlog&&!includeBacklog)return;
+      if(!isNew && (r.status!=='reviewing'||!automated.includes(r.automation?.phase)))return;
       const j=await read(tx,'reviewJobs',id);
       const current=same(j?.submission,r.lastSubmittedAt);
       const t=now();
-      if(!fresh && (!live(r,j)||ms(j.until)>t))return;
-      if(fresh && current)return;
+      // Opt-in only admits old unanswered open submissions. A pre-existing
+      // reviewing job belongs to another flow, even if its lease expired.
+      if(!isNew && (!live(r,j)||ms(j.until)>t||(backlog&&!j.backlog)))return;
+      if(isNew && current)return;
       const key=C.key(r.sid,r.no);
       const old=await read(tx,'corrections',key);
       const counter='all-'+day(t), user=counter+'-'+r.uid;
@@ -41,9 +67,9 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, 
       const blocked=used>=daily || spent>=perUser;
       const phase=blocked?'retry':'review';
       const expiry=blocked?Date.parse(day(t)+'T00:00:00+09:00')+86400000+10_000:t+duration;
-      const job={submission:r.lastSubmittedAt,phase,until:time(expiry),lease,
+      const job={submission:r.lastSubmittedAt,phase,until:time(expiry),lease,...(backlog?{backlog:true}:{}),
         instruction:current?j.instruction||'':'',attempts:current?j.attempts||0:0,revision:old?.revision||0};
-      if(fresh)tx.delete(ref('reportReviews',id));
+      if(isNew)tx.delete(ref('reportReviews',id));
       tx.set(ref('reviewJobs',id),job);
       tx.update(ref('reports',id),{status:'reviewing',updatedAt:stamp(),
         automation:blocked?{phase}:{phase,reviewAt:stamp()}});
@@ -68,18 +94,13 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, 
     });
   }
   // The correction stays private until the submitting account accepts this exact proposal.
-  function propose(tx,id,r,q,old,job,patch,basis,actor,reply) {
-    const clean=C.normalize(patch,q.choices.length);
-    const active=old?.enabled?old:null;
-    const proposal={id:randomUUID(),before:active?.explanation||q.learnerExplanation||q.questionExplanation||
-        q.recoveredExplanation||q.originalAnswerText||'원문 해설 없음',
-      beforeAnswers:C.effective(q,active).answer,answers:clean.answerMode==='replace'?clean.answers:q.answer,
-      explanation:clean.explanation,reason:clean.reason,references:clean.references};
+  function propose(tx,id,r,job,comparison,basis,actor,reply) {
+    const proposal={id:randomUUID(),...comparison};
     const {vote,voteId,votedAt,...current}=r;
     tx.set(ref('reports',id),{...current,proposal,status:'reviewing',moderatorNote:'',
       automation:{...r.automation,phase:'approval'},updatedAt:stamp()});
     tx.set(ref('reviewJobs',id),{...job,phase:'approval',instruction:'',proposalId:proposal.id,
-      patch:clean,basis,actor,reply});
+      patch:comparison.patch,basis,actor,reply});
     tx.delete(ref('reportReviews',id));
     return true;
   }
@@ -94,24 +115,26 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, 
       const allowed=(await read(tx,'admins',a.actor))?.active===true;
       const finish=state=>tx.update(ref('reportDrafts',id),{state,updatedAt:stamp()});
       if(!allowed || !q || !same(r?.lastSubmittedAt,a.lastSubmittedAt) || !['open','reviewing'].includes(r.status)
-        || r.automation?.phase==='approval' || r.sid!==a.sid || r.no!==a.no || (old?.revision||0)!==a.expectedRevision){
+        || r.approvalRequested || ['approval','requested'].includes(r.automation?.phase)
+        || r.sid!==a.sid || r.no!==a.no || (old?.revision||0)!==a.expectedRevision){
         finish('obsolete');return;
       }
-      let patch;
-      try{patch=C.normalize(a.draft,q.choices.length);}catch{finish('invalid');return;}
       const basis=await C.basis(q);
+      if(old&&!C.valid(old,q,basis)){finish('obsolete');return;}
+      let comparison;
+      try{comparison=compare(q,old,a.draft,r);}catch{finish('invalid');return;}
       finish('sent');
-      propose(tx,id,r,q,old,{submission:r.lastSubmittedAt,revision:a.expectedRevision},patch,basis,
+      propose(tx,id,r,{submission:r.lastSubmittedAt,revision:a.expectedRevision},comparison,basis,
         a.actor,'확인하신 관리자 수정안을 문항에 반영했습니다.');
     });
   }
   async function vote(id){
     const submitted=(await ref('reports',id).get()).data();
-    if(!['O','X'].includes(submitted?.vote))return;
+    if(!['O','X'].includes(submitted?.vote)||submitted.proposal?.manual||submitted.approvalRequested)return;
     if(submitted.vote==='O')await checkRelease();
     return db.runTransaction(async tx=>{
       const r=await read(tx,'reports',id), j=await read(tx,'reviewJobs',id);
-      if(!live(r,j)||j.phase!=='approval'||!r.proposal||j.proposalId!==r.voteId||
+      if(!live(r,j)||j.phase!=='approval'||!r.proposal||r.proposal.manual||r.approvalRequested||j.proposalId!==r.voteId||
           r.proposal.id!==r.voteId||r.vote!==submitted.vote||!same(r.lastSubmittedAt,submitted.lastSubmittedAt))return;
       const key=C.key(r.sid,r.no), q=questions.get(key);
       const current=await read(tx,'corrections',key);
@@ -122,15 +145,19 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, 
         /^[가-힣a-zA-Z0-9_]{2,16}$/.test(r.reporterName)&&
         (await read(tx,'talkProfiles',r.uid))?.name===r.reporterName&&
         (r.reporterName!=='관리자'||(await read(tx,'admins',r.uid))?.active===true));
-      const stale=!validCredit||!allowed||!q||await C.basis(q)!==j.basis||(current?.revision||0)!==j.revision;
+      const stale=!validCredit||!allowed||!q||await C.basis(q)!==j.basis||(current?.revision||0)!==j.revision||
+        !matches(q,current,j.patch,r);
       const {proposal,vote,voteId,votedAt,...rest}=r;
       if(r.vote==='X'||stale){
         tx.set(ref('reportReviews',id),{state:'pending',sid:r.sid,no:r.no,
           reason:r.vote==='X'?'제보자가 관리자 검토를 요청했습니다.':!validCredit?'제보자의 등록 닉네임을 확인할 수 없습니다.':'검토 중 문항, 정정본 또는 관리자 권한이 달라졌습니다.',
           proposal:proposal.explanation,question:'수정 방향을 지정하거나 그대로 안내할까요?',
           lastSubmittedAt:r.lastSubmittedAt,updatedAt:stamp(),notify:'pending'});
-        tx.set(ref('reports',id),{...rest,automation:{...r.automation,phase:'decision'},updatedAt:stamp()});
-        tx.set(ref('reviewJobs',id),{submission:j.submission,phase:'decision',instruction:''});
+        // A rejected but still current draft remains available to the admin
+        // editor. The decision phase prevents a second vote on the old id.
+        tx.set(ref('reports',id),{...rest,...(!stale?{proposal}:{}),
+          automation:{...r.automation,phase:'decision'},updatedAt:stamp()});
+        tx.set(ref('reviewJobs',id),{submission:j.submission,phase:'decision',instruction:'',...(j.backlog?{backlog:true}:{})});
         return;
       }
       const revision=j.revision+1;
@@ -142,7 +169,7 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, 
       tx.create(db.doc('corrections/'+key+'/history/'+revision),
         {correction:value,editorUid:j.actor,updatedAt:stamp()});
       tx.set(ref('reports',id),{...rest,status:'resolved',moderatorNote:j.reply,
-        automation:{...r.automation,phase:'applied'},updatedAt:stamp()});
+        appliedProposal:proposal,appliedRevision:revision,automation:{...r.automation,phase:'applied'},updatedAt:stamp()});
       tx.set(ref('reviewJobs',id),{submission:j.submission,phase:'applied',instruction:'',proposalId:j.proposalId,votedAt});
     });
   }
@@ -154,22 +181,27 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, 
       await checkRelease();
       const basis=q?await C.basis(q):null;
       const problem=!q||old&&!C.valid(old,q,basis);
-      const answer=problem?{reason:'현재 문항이나 이전 정정의 기준이 변경됐습니다.'}:
-        await decide({q,old:old?.enabled?old:null,category:r.category,message:r.message,instruction:job.instruction},
+      const result=problem?{reason:'현재 문항이나 이전 정정의 기준이 변경됐습니다.'}:
+        r.suggestion&&!job.instruction?{reason:'제보자가 보낸 수정안이 있습니다.',question:'수정안을 불러와 원문과 비교해 주세요.'}:
+        await decide({q,old:old?.enabled?old:null,category:r.category,message:r.message,followUp:r.followUp,instruction:job.instruction},
           ()=>guarded(task,({change})=>change('write')));
-      if(!answer)return; // lost ownership
-      if(answer.patch)await checkRelease();
+      if(!result)return; // lost ownership
+      if(result.patch)await checkRelease();
       return await guarded(task,async({tx,change,j,r:latest})=>{
+        let answer=result;
         const current=await read(tx,'corrections',key);
         if((current?.revision||0)!==j.revision){
           return change('retry',{}, {until:time(now()+5000)});
         }
         if(answer.patch){
           if(j.phase!=='write'||problem)throw Error('invalid phase');
-          return propose(tx,id,latest,q,current,j,answer.patch,basis,'sch-codex',answer.reply);
+          let comparison;
+          try{comparison=compare(q,current,answer.patch,latest);}
+          catch(e){answer={reason:e.message};}
+          if(comparison)return propose(tx,id,latest,j,comparison,basis,'sch-codex',answer.reply);
         }
         if(answer.duplicate && current?.enabled && !problem)
-          return change('applied',{status:'resolved',moderatorNote:'같은 내용이 이미 정정되어 있어요. 최신 해설을 확인해 주세요.'},{instruction:''});
+          return change('duplicate',{status:'resolved',moderatorNote:'기존 정정과 같은 내용입니다. 이번 제보로 새로 바뀐 부분은 없습니다.'},{instruction:''});
         tx.set(ref('reportReviews',id),{state:'pending',sid:r.sid,no:r.no,
           reason:answer.reason||'정정 근거가 불분명합니다.',proposal:answer.proposal||'',
           question:answer.question||'그대로 안내할까요? 다시 검토할 부분을 지정할 수도 있습니다.',
@@ -222,6 +254,6 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, 
         tx.update(doc,{notify:'done'});
     });
   }
-  return {start,processReport,action,notify,manual,vote};
+  return {start,processReport,action,notify,manual,vote,includeBacklog};
 }
-module.exports={queue};
+module.exports={queue,fresh,beforeActivation};

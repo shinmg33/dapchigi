@@ -102,6 +102,73 @@ test('first activation excludes existing reports and stays stable across restart
   assert.equal(f.get(job),undefined);
 });
 
+test('opt-in backlog admits only previously unanswered open reports and leaves the activation date intact',async()=>{
+  const f=setup({includeBacklog:true});
+  const excluded=[
+    {status:'dismissed'}, {status:'resolved'}, {moderatorNote:'이미 답변함'},
+    {status:'reviewing'}, {status:'reviewing',automation:{phase:'approval'}},
+    {status:'reviewing',automation:{phase:'retry'}}, {approvalRequested:true}, {proposal:{id:'proposal'}},
+    {automation:{phase:'review'}}, {vote:'O'}
+  ].map((fields,i)=>f.submit('other'+i,fields));
+  const expiry='reviewJobs/'+excluded[5],expired={phase:'retry',submission:f.stamp(),until:time(0)};
+  f.db.data.set(expiry,expired);
+  f.submit();f.advance(100);
+  const since=await f.worker.start();
+  for(const target of excluded){
+    const original=f.get('reports/'+target);
+    await f.worker.processReport(target,since);
+    assert.equal(f.get('reports/'+target),original);
+  }
+  assert.equal(f.get(expiry),expired);
+  await Promise.all([f.worker.processReport(id,since),f.restart().processReport(id,since)]);
+  assert.equal(f.get(job).backlog,true);
+  assert.equal(f.get(report).automation.phase,'approval');
+  assert.equal(f.get(correction),undefined);
+  assert.equal(f.get('reviewUsage/all-2026-12-18').count,1);
+  assert.ok(since.isEqual(await f.restart({includeBacklog:false}).start()));
+  await respond(f);assert.equal(f.get(report).appliedRevision,1);
+  assert.ok(!('reporterName' in f.get(correction)));
+});
+
+test('an opt-in backlog retry survives restart without letting a default worker acquire the old submission',async()=>{
+  const f=setup({includeBacklog:true,decide:async()=>{throw Error('offline');}});
+  f.submit();f.advance(100);
+  const since=await f.worker.start();
+  await assert.rejects(f.worker.processReport(id,since),/offline/);
+  f.advance(60001);
+  await f.restart({includeBacklog:false,decide:approve}).processReport(id,since);
+  assert.equal(f.get(report).automation.phase,'retry');
+  await f.restart({decide:approve}).processReport(id,since);
+  assert.equal(f.get(report).automation.phase,'approval');
+  assert.equal(f.get(correction),undefined);
+});
+
+test('the live listener schedules old unanswered submissions only in opt-in mode',async()=>{
+  const {watch}=require('../tools/review-worker/start.cjs');
+  for(const includeBacklog of [false,true]){
+    const f=setup(),calls=[];
+    f.submit();f.advance(100);const since=await f.worker.start();
+    const answered=f.submit('answered',{lastSubmittedAt:time(0),moderatorNote:'이전 답변'});
+    const incoming=f.submit('fresh');
+    f.db.collection=name=>({where:()=>({onSnapshot:callback=>{
+      const keys=name==='reports'?[answered,id,incoming]:[];
+      callback({docChanges:()=>keys.map(key=>({type:'added',doc:{id:key,data:()=>f.get('reports/'+key)}}))});
+      return ()=>{};
+    }})});
+    let complete;
+    const seen=new Promise(resolve=>{complete=resolve;});
+    const stop=watch(f.db,{includeBacklog,processReport:async target=>{
+      calls.push(target);
+      if(target===incoming)complete();
+    }},since,()=>{});
+    let timer;
+    try{
+      await Promise.race([seen,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('listener timeout')),4000);})]);
+      assert.deepEqual(calls,includeBacklog?[id,incoming]:[incoming]);
+    }finally{clearTimeout(timer);stop();}
+  }
+});
+
 test('a single dot is reviewed once under competing listeners and committed with private reply and history',async()=>{
   let calls=0,checks=0;
   const f=setup({checkRelease:async()=>{checks++;},decide:async(input,writing)=>{
@@ -215,7 +282,7 @@ test('expired lease cannot write the outcome owned by a replacement worker',asyn
 });
 
 test('a concurrent correction is preserved and reviewed against the new base on retry',async()=>{
-  const other={...patch,sid:'ob',no:'115',revision:2,enabled:true,basis:await C.basis(question)};
+  const other={...patch,explanation:'다른 창에서 수정한 해설',sid:'ob',no:'115',revision:2,enabled:true,basis:await C.basis(question)};
   const f=setup({decide:async(input,writing)=>{
     await writing();f.db.data.set(correction,other);return fixed;
   }});
@@ -325,6 +392,7 @@ test('only the matching approval can publish and rejections or conflicts reach a
     assert.equal(f.get(review).state,'pending');
     assert.equal(f.get(correction)?.revision,reject?undefined:9);
     assert.ok(!f.get(report).vote);
+    assert.equal(!!f.get(report).proposal,reject);
   }
 });
 
@@ -338,6 +406,98 @@ test('a manual proposal also waits for the reporting user',async()=>{
   assert.equal(f.get(review),undefined);
   await respond(f);
   assert.equal(f.get(history+'1').editorUid,'editor');
+});
+
+test('the approved receipt shows the real question, choices, grading and revision that were published',async()=>{
+  const f=setup({decide:async(input,writing)=>{
+    assert.equal(input.followUp,'세 번째 보기가 빠졌습니다.');
+    assert.ok(!('previousNote' in input));
+    await writing();
+    return {...fixed,patch:{...patch,stem:'고르세요.',choices:['C','D','E'],answers:[3],answerMode:'replace'}};
+  }});
+  const since=await f.worker.start();
+  const old={...patch,stem:'정정된 발문',choices:['A','D'],answers:[2],answerMode:'replace',
+    sid:'ob',no:'115',revision:3,enabled:true,basis:await C.basis(question)};
+  f.db.data.set(correction,old);
+  await f.worker.processReport(f.submit('reader',{category:'문제·선지',followUp:'세 번째 보기가 빠졌습니다.',previousNote:'이전 회신'}),since);
+  const p=f.get(report).proposal;
+  assert.equal(f.get(correction),old);
+  assert.equal(p.beforeStem,old.stem);assert.deepEqual(p.beforeChoices,old.choices);
+  assert.deepEqual(p.beforeAnswers,[2]);assert.deepEqual(p.answers,[3]);
+  assert.equal(f.get(report).appliedProposal,undefined);
+  await respond(f);
+  const receipt=f.get(report);
+  assert.deepEqual(receipt.appliedProposal,p);assert.equal(receipt.appliedRevision,4);
+  assert.ok(!receipt.proposal&&!receipt.vote);
+  const next=C.effective(question,f.get(correction));
+  assert.equal(next.stem,p.stem);assert.deepEqual(next.choices,p.choices);assert.deepEqual(next.answer,p.answers);
+  assert.deepEqual(f.get(history+'4').correction,f.get(correction));
+});
+
+test('a manual proposal with an unrecovered stem has no answer even if the base question did',async()=>{
+  const f=await pending();
+  f.db.data.set('admins/editor',{active:true});
+  f.db.data.set('reportDrafts/'+id,{state:'requested',sid:'ob',no:'115',actor:'editor',
+    expectedRevision:0,draft:{...patch,stemMissing:true,answerMode:'ungraded'},lastSubmittedAt:f.get(report).lastSubmittedAt});
+  await f.worker.manual(id);
+  const p=f.get(report).proposal;
+  assert.equal(p.stem,C.MISSING_STEM);assert.ok(p.stemMissing);assert.deepEqual(p.answers,[]);
+  assert.deepEqual(p.beforeAnswers,[1]);assert.equal(p.answerMode,'ungraded');
+  await respond(f);
+  assert.equal(f.get(report).appliedProposal.stemMissing,true);
+  assert.deepEqual(C.effective(question,f.get(correction)).answer,[]);
+});
+
+test('unchanged content and explanation-only edits for missing choices go back for review',async()=>{
+  for(const category of ['문제·선지','그림·표','정답','해설']){
+    const f=setup(),since=await f.worker.start();
+    const old={...patch,sid:'ob',no:'115',revision:1,enabled:true,basis:await C.basis(question),
+      explanation:category==='해설'?patch.explanation:'이전 해설'};
+    f.db.data.set(correction,old);
+    await f.worker.processReport(f.submit('reader',{category}),since);
+    assert.equal(f.get(report).automation.phase,'decision');
+    assert.equal(f.get(review).state,'pending');assert.ok(!f.get(report).proposal);
+    assert.equal(f.get(correction),old);
+    f.db.data.set('admins/editor',{active:true});
+    f.db.data.set('reportDrafts/'+id,{state:'requested',sid:'ob',no:'115',actor:'editor',
+      expectedRevision:1,draft:patch,lastSubmittedAt:f.get(report).lastSubmittedAt});
+    await f.worker.manual(id);
+    assert.equal(f.get('reportDrafts/'+id).state,'invalid');
+  }
+});
+
+test('an approval cannot publish content different from the preview or consume an in-app manual proposal',async()=>{
+  for(const manual of [true,false]){
+    const f=setup(),since=await f.worker.start();
+    await f.worker.processReport(f.submit(),since);
+    const p=f.get(report).proposal;
+    if(manual)f.change(report,{proposal:{...p,manual:true}});
+    else f.change(job,{patch:{...patch,stem:'보지 못한 발문'}});
+    await respond(f);
+    assert.equal(f.get(correction),undefined);
+    assert.equal(f.get(report).automation.phase,manual?'approval':'decision');
+  }
+});
+
+test('a submitted suggestion is reviewed by an administrator and is never written directly by the worker',async()=>{
+  const f=setup({decide:()=>assert.fail('a private draft must not be forwarded to the model')});
+  const since=await f.worker.start();
+  await f.worker.processReport(f.submit('reader',{suggestion:patch}),since);
+  assert.equal(f.get(review).state,'pending');assert.equal(f.get(report).automation.phase,'decision');
+  assert.equal(f.get(correction),undefined);assert.deepEqual(f.get(report).suggestion,patch);
+});
+
+test('an old manual draft cannot override a newer request already accepted in the browser',async()=>{
+  for(const fields of [{approvalRequested:true},{automation:{phase:'requested'}}]){
+    const f=await pending();
+    f.change(report,fields);
+    f.db.data.set('admins/editor',{active:true});
+    f.db.data.set('reportDrafts/'+id,{state:'requested',sid:'ob',no:'115',actor:'editor',
+      expectedRevision:0,draft:patch,lastSubmittedAt:f.get(report).lastSubmittedAt});
+    await f.worker.manual(id);
+    assert.equal(f.get('reportDrafts/'+id).state,'obsolete');
+    assert.equal(f.get(report).proposal,undefined);
+  }
 });
 
 test('dismissal sends only the explicit reply and cannot close a resubmitted report',async()=>{

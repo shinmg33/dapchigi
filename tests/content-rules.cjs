@@ -1,5 +1,11 @@
 const fs=require('node:fs'),path=require('node:path');
-const {initializeTestEnvironment,assertSucceeds,assertFails}=require('@firebase/rules-unit-testing');
+const {initializeTestEnvironment,assertSucceeds:rulesSucceeds,assertFails}=require('@firebase/rules-unit-testing');
+async function assertSucceeds(operation,scenario='a permitted Firestore operation') {
+  const failure=new Error('Rules rejected '+scenario);
+  Error.captureStackTrace(failure,assertSucceeds);
+  try {return await rulesSucceeds(operation);}
+  catch (cause) {failure.cause=cause;throw failure;}
+}
 const {doc,setDoc,updateDoc,getDoc,getDocs,collection,query,where,deleteDoc,deleteField,writeBatch,serverTimestamp,Timestamp,setLogLevel}=require('firebase/firestore');
 setLogLevel('silent');
 (async()=>{
@@ -61,7 +67,7 @@ setLogLevel('silent');
    {stem:'원문에 발문이 복원되지 않았습니다.'},{references:['javascript:alert(1)']},{references:['https://name@example.com']},
    {explanation:' '},{reason:' '},{updatedAt:Timestamp.fromMillis(0)}
  ])await assertFails(direct(a,fields));
- await assertSucceeds(direct(a));
+ await assertSucceeds(direct(a),'first direct edit with restored stem and three choices');
  await assertSucceeds(getDoc(doc(guest,publicPath)));
  await assertFails(getDoc(doc(a,publicPath+'/history/1')));
  await assertFails(getDoc(doc(b,publicPath+'/history/1')));
@@ -74,9 +80,10 @@ setLogLevel('silent');
  await assertFails(direct(a,{revision:3,stem:'새 발문?'}));
  await env.withSecurityRulesDisabled(c=>setDoc(doc(c.firestore(),'talkProfiles/stranger'),{name:'다른학생'}));
  await assertSucceeds(direct(b,{revision:2,editorName:'다른학생',stem:'원문에 발문이 복원되지 않았습니다.',
-   stemMissing:true,answerMode:'ungraded',answers:[]},'stranger'));
+   stemMissing:true,answerMode:'ungraded',answers:[]},'stranger'),'second editor marking a missing stem');
  await assertFails(direct(a,{revision:2,stem:'덮어쓰기?'}));
- await assertSucceeds(direct(a,{revision:3,choices:Array.from({length:20},(_,i)=>String(i+1)),answers:[1,10,20]}));
+ await assertSucceeds(direct(a,{revision:3,choices:Array.from({length:20},(_,i)=>String(i+1)),answers:[1,10,20],
+   references:Array.from({length:5},(_,i)=>'https://example.org/'+i)}),'maximum 20 choices and five references in a direct edit');
  await assertSucceeds(getDoc(doc(admin,publicPath+'/history/2')));
  await assertFails(submit(a,{...report,no:'test-review'},true,'reports/reporter~an~test-review'));
  await assertFails(submit(guest));await assertFails(submit(b));await assertFails(submit(a,report,false));await assertFails(submit(unverified,{...report,uid:'unverified'},true,'reports/unverified~an~pdf-0340'));
@@ -140,7 +147,7 @@ setLogLevel('silent');
  await assertFails(publishApproved({reporterName:'다른학생'}));
  await assertFails(publishApproved({},{reportId:'stranger~an~pdf-0340'}));
  await assertFails(publishApproved({},{}));
- await assertSucceeds(publishApproved());
+ await assertSucceeds(publishApproved(),'publishing the approved patch, attribution and report in one batch');
  await assertSucceeds(updateDoc(doc(admin,rp),{moderatorNote:'추가 안내',updatedAt:serverTimestamp()}));
  const forged=writeBatch(admin);forged.update(doc(admin,rp),{message:'Change the reporter words',updatedAt:serverTimestamp()});await assertFails(forged.commit());
  await env.withSecurityRulesDisabled(async c=>{

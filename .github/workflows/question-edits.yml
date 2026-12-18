@@ -31,5 +31,19 @@ jobs:
           PY
       - run: npm ci --no-audit --no-fund
       - run: npm test
-      - run: node tests/browser-report-progress.cjs
-      - run: npx firebase emulators:exec --only firestore --project demo-dapchigi 'npm run test:rules && node tests/content-rules.cjs'
+      - name: Check report dialog
+        run: node tests/browser-report-progress.cjs
+        if: always()
+      - name: Check publication rules
+        if: always()
+        run: npx firebase emulators:exec --only firestore --project demo-dapchigi 'npm run test:rules && node tests/content-rules.cjs'
+      - name: Test question editing in Chrome
+        if: always()
+        run: |
+          python3 -u tools/dev.py --port 8770 &
+          npx firebase emulators:exec --only auth,firestore --project demo-dapchigi 'node tests/browser-content.cjs'
+      - name: Check review permissions
+        if: always()
+        run: |
+          export FIRESTORE_EMULATOR_JAR=$(find ~/.cache/firebase/emulators -name 'cloud-firestore-emulator-*.jar' -print -quit)
+          node tests/browser-review-rules.cjs

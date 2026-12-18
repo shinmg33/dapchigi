@@ -203,7 +203,7 @@ async function test(browser,url){
     beforeAnswers:[2],answers:[1,3],reason:'원문과 대조했어요.',references:['https://example.org/one']};
   const request={phase:'approval',proposal,submitted:-180000000,at:-179997000};
   const otherRequest={...request,no:'114',proposal:{...proposal,id:'2f5b3e2a-5392-4814-9e96-10314529aa38'}};
-  const agree=detail.getByRole('button',{name:'잘 수정되었습니다. 이대로 등록합니다',exact:true});
+  const agree=detail.getByRole('button',{name:'이대로 반영하기',exact:true});
   const hold=detail.getByRole('button',{name:'관리자의 검토가 필요합니다',exact:true});
   const later=detail.getByRole('button',{name:'나중에',exact:true});
   const votes=()=>page.evaluate(()=>window.feed.votes);

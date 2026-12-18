@@ -28,7 +28,7 @@
   }
   // A timestamp, a new revision number or an inactive draft doesn't change what the student reads.
   const visibleCorrection = d => d?.enabled
-    ? JSON.stringify([d.explanation, d.reason, d.references, d.answerMode, d.answers, d.reporterName]) : null;
+    ? JSON.stringify([d.stem,d.choices,d.stemMissing,d.explanation,d.reason,d.references,d.answerMode,d.answers,d.reporterName,d.editorName]) : null;
   async function apply(rows, persist = false) {
     const run = ++serial, next = new Map();
     await Promise.all(rows.map(async d => {
@@ -64,7 +64,7 @@
     if (!auth) throw new Error('계정 연결을 사용할 수 없습니다. 웹사이트에서 다시 열어 주세요.');
     await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
   }
-  async function submitReport(q, category, message) {
+  async function submitReport(q, category, message, previous, followUp, suggestion) {
     const uid = signedIn();
     message = message.trim();
     if (!C.categories.includes(category) || !message || message.length > 4000) throw new Error('제보 종류를 선택하고 내용을 4,000자 이내로 입력해 주세요.');
@@ -72,6 +72,14 @@
     const limit = db.doc(`reportLimits/${uid}`), ref = db.doc(`reports/${uid}~${C.key(q.sid, q.no)}`);
     const profile = db.doc(`talkProfiles/${uid}`);
     await db.runTransaction(async tx => {
+      let extra={};
+      if(previous){
+        const old=await readCurrent(tx,ref,previous);
+        if(old.uid!==uid||old.approvalRequested||old.vote||!followUp?.trim()||followUp.length>4000)
+          throw Error('추가 설명을 확인하고 최신 제보를 다시 열어 주세요.');
+        extra={followUp:followUp.trim(),previousNote:old.moderatorNote||old.previousNote||''};
+        if(suggestion)extra.suggestion=C.normalize(suggestion,originals.get(C.key(q.sid,q.no)).choices.length);
+      }
       const reporterName = (await tx.get(profile)).data()?.name;
       if (!reporterName) throw new Error('제보하려면 먼저 닉네임을 설정해 주세요.');
       const last = await tx.get(limit);
@@ -81,32 +89,126 @@
       }
       if (auth.currentUser?.uid !== uid) throw new Error('로그인 계정이 변경되었습니다. 다시 제출해 주세요.');
       tx.set(limit, {lastSubmittedAt:stamp()});
-      tx.set(ref, {uid, sid:q.sid, no:String(q.no), category, message, reporterName, status:'open', moderatorNote:'',
+      tx.set(ref, {uid, sid:q.sid, no:String(q.no), category, message, reporterName, status:'open', moderatorNote:'', ...extra,
         updatedAt:stamp(), lastSubmittedAt:stamp()});
     });
   }
-  async function saveCorrection(q, draft, expectedRevision, enabled = true) {
-    const uid = signedIn(true), id = C.key(q.sid,q.no), base = originals.get(id);
-    const clean = C.normalize(draft, base.choices.length), hash = await getHash(id);
-    const ref = db.doc(`corrections/${id}`);
-    return db.runTransaction(async tx => {
-      const current = await tx.get(ref), revision = current.exists ? current.data().revision : 0;
-      if (revision !== expectedRevision) throw new Error('다른 창에서 정정 내용이 변경됐습니다. 현재 게시본을 다시 불러온 뒤 편집해 주세요.');
-      if (auth.currentUser?.uid !== uid) throw new Error('로그인 계정이 변경되었습니다.');
-      const value = {...clean, sid:q.sid, no:String(q.no), basis:hash, enabled, revision:revision+1, updatedAt:stamp()};
-      tx.set(ref,value);
-      tx.set(ref.collection('history').doc(String(value.revision)), {correction:value, editorUid:uid, updatedAt:stamp()});
-      return value.revision;
+  const followUp=(r,text,patch)=>submitReport(r,r.category,r.message,r,text,patch);
+  const reportId=r=>r.uid+'~'+C.key(r.sid,r.no);
+  function checkOwner(uid){
+    if(auth.currentUser?.uid!==uid||state.user?.uid!==uid)throw Error('로그인 계정이 변경되었습니다.');
+  }
+  async function readCurrent(tx,ref,r){
+    const old=(await tx.get(ref)).data();
+    if(!old||reportId(old)!==reportId(r)||!old.lastSubmittedAt.isEqual(r.lastSubmittedAt)||
+      !old.updatedAt.isEqual(r.updatedAt)||old.status!==r.status||old.proposal?.id!==r.proposal?.id)
+      throw Error('제보가 바뀌었어요. 최신 내용을 다시 확인해 주세요.');
+    return old;
+  }
+  async function readVersion(tx,base,revision,allowReset=false){
+    const key=C.key(base.sid,base.no),ref=db.doc('corrections/'+key);
+    const old=(await tx.get(ref)).data(),basis=await getHash(key);
+    if((old?.revision??0)!==revision)throw Error('다른 창에서 문항이 변경됐어요. 작성한 내용을 복사하고 최신 문항을 다시 열어 주세요.');
+    if(old&&!allowReset&&!C.valid(old,base,basis))throw Error('문항 원본이 바뀌었어요. 앱을 업데이트하고 다시 확인해 주세요.');
+    return {ref,basis,revision,current:{...base,...C.effective(base,old)}};
+  }
+  function writeRevision(tx,uid,base,version,patch,enabled,credit={},report){
+    checkOwner(uid);
+    const {ref,basis,revision}=version;
+    const value={...C.normalize(patch,base.choices.length),sid:base.sid,no:String(base.no),
+      basis,enabled,revision:revision+1,updatedAt:stamp(),...credit};
+    if(!C.valid(value,base,basis))throw Error('현재 문항과 맞지 않는 수정입니다. 보기와 정답을 다시 확인해 주세요.');
+    tx.set(ref,value);
+    tx.set(ref.collection('history').doc(String(value.revision)),{
+      correction:value,editorUid:uid,updatedAt:stamp(),...(report?{reportId:reportId(report)}:{})});
+    return value.revision;
+  }
+  async function saveCorrection(q,draft,revision,enabled=true){
+    const uid=signedIn(true),base=originals.get(C.key(q.sid,q.no));
+    return db.runTransaction(async tx=>writeRevision(tx,uid,base,await readVersion(tx,base,revision,true),draft,enabled));
+  }
+  async function editQuestion(q,draft,revision,owner,name){
+    const uid=signedIn(),base=originals.get(C.key(q.sid,q.no));
+    if(!base||uid!==owner||!name)throw Error('로그인 계정과 닉네임을 다시 확인해 주세요.');
+    return db.runTransaction(async tx=>{
+      const editorName=(await tx.get(db.doc('talkProfiles/'+uid))).data()?.name;
+      if(!editorName||editorName!==name)throw Error('닉네임을 다시 확인해 주세요.');
+      const version=await readVersion(tx,base,revision);
+      const comparison=C.comparePatch(base,version.current,draft);
+      return writeRevision(tx,uid,base,version,comparison.patch,true,{editorName});
+    });
+  }
+  async function requestDetails(id,r,note){
+    const uid=signedIn(true),ref=db.doc('reports/'+id);
+    await db.runTransaction(async tx=>{
+      const old=await readCurrent(tx,ref,r);
+      if(old.approvalRequested||old.automation?.phase==='approval'||!note.trim()||note.length>1000)
+        throw Error('제보 상태와 추가 질문을 확인해 주세요.');
+      checkOwner(uid);
+      tx.update(ref,{status:'reviewing',moderatorNote:note.trim(),automation:{phase:'clarify'},updatedAt:stamp()});
+    });
+  }
+  // An administrator can exchange a private proposal even when the review
+  // worker is offline. The two approval paths cannot consume each other's votes.
+  async function sendProposal(r,q,draft,revision){
+    const uid=signedIn(true),ref=db.doc('reports/'+reportId(r)),base=originals.get(C.key(r.sid,r.no));
+    if(q!==base)throw Error('제보와 문항이 일치하지 않습니다.');
+    await db.runTransaction(async tx=>{
+      const old=await readCurrent(tx,ref,r);
+      if(!['open','reviewing'].includes(old.status)||old.automation?.phase==='approval')
+        throw Error('현재 수정안을 보낼 수 없는 제보입니다.');
+      const version=await readVersion(tx,base,revision);
+      const proposal={id:crypto.randomUUID(),manual:true,basis:version.basis,revision,...C.comparePatch(base,version.current,draft,old.category)};
+      const {vote,voteId,votedAt,...rest}=old;
+      checkOwner(uid);
+      tx.set(ref,{...rest,proposal,automation:{phase:'approval'},status:'reviewing',approvalRequested:false,
+        previousNote:old.moderatorNote||old.previousNote||'',moderatorNote:'',updatedAt:stamp()});
+    });
+  }
+  async function respondToProposal(r,vote){
+    const uid=signedIn(),ref=db.doc('reports/'+reportId(r));
+    await db.runTransaction(async tx=>{
+      const old=await readCurrent(tx,ref,r),yes=vote==='O';
+      if(old.uid!==uid||old.status!=='reviewing'||old.automation?.phase!=='approval'||old.approvalRequested||
+          !old.proposal?.manual||!['O','X'].includes(vote))throw Error('수정안을 다시 확인해 주세요.');
+      checkOwner(uid);
+      tx.update(ref,{approvalRequested:yes,automation:{phase:yes?'requested':'changes'},
+        ...(yes?{suggestion:old.proposal.patch}:{}),updatedAt:stamp()});
+    });
+  }
+  async function publishReviewed(r,q,draft,revision){
+    const uid=signedIn(true),ref=db.doc('reports/'+reportId(r)),base=originals.get(C.key(r.sid,r.no));
+    return db.runTransaction(async tx=>{
+      const old=await readCurrent(tx,ref,r),p=old.proposal;
+      const version=await readVersion(tx,base,revision);
+      if(q!==base||!old.approvalRequested||old.automation?.phase!=='requested'||!p?.manual||
+        p.basis!==version.basis||p.revision!==revision||
+        JSON.stringify(C.normalize(draft,base.choices.length))!==JSON.stringify(C.normalize(p.patch,base.choices.length)))
+        throw Error('승인 이후 문항이나 수정안이 바뀌었습니다. 최신 문항에서 다시 승인을 요청하세요.');
+      const credit={};
+      if(old.reporterName){
+        const profile=(await tx.get(db.doc('talkProfiles/'+old.uid))).data();
+        if(profile?.name!==old.reporterName)throw Error('등록한 닉네임이 일치하지 않습니다.');
+        credit.reporterName=profile.name;
+      }
+      const appliedRevision=writeRevision(tx,uid,base,version,p.patch,true,credit,old);
+      const remove=firebase.firestore.FieldValue.delete();
+      tx.update(ref,{status:'resolved',automation:{phase:'applied'},appliedRevision,appliedProposal:p,proposal:remove,suggestion:remove,
+        approvalRequested:false,moderatorNote:'확인하신 수정안을 문항에 반영했습니다.',updatedAt:stamp()});
+      return appliedRevision;
     });
   }
   async function moderate(id, status, moderatorNote, previous) {
-    signedIn(true);
+    const uid=signedIn(true);
     if (!Object.hasOwn(C.statuses,status) || moderatorNote.length > 2000) throw new Error('처리 상태와 답변을 확인해 주세요.');
     const ref = db.doc(`reports/${id}`);
     await db.runTransaction(async tx => {
       const report=await tx.get(ref);
       if(!report.exists)throw new Error('제보를 찾을 수 없습니다.');
       const old=report.data(),note=moderatorNote.trim();
+      checkOwner(uid);
+      if(old.approvalRequested||old.automation?.phase==='approval'||(status==='resolved'&&old.status!=='resolved'))
+        throw Error('수정안 승인과 게시가 완료돼야 문항 반영으로 표시됩니다.');
       if(previous&&(!previous.lastSubmittedAt.isEqual(old.lastSubmittedAt)||previous.status!==old.status||previous.moderatorNote!==old.moderatorNote))
         throw new Error('제보가 변경됐습니다. 작성한 답변을 복사하고 새로 불러와 확인해 주세요.');
       if(old.status===status&&old.moderatorNote===note)return;
@@ -115,6 +217,7 @@
     });
   }
   const api = window.SCHContent = {state, questions, originals, corrections, login, errorMessage, submitReport, saveCorrection, moderate,
+    followUp,editQuestion,requestDetails,sendProposal,respondToProposal,publishReviewed,
     get db(){return db;}, get auth(){return auth;}, getHash};
   api.ready = (async () => {
     try {
@@ -134,7 +237,7 @@
         },()=>{if(run===roleSerial){state.admin=false;notify();}});
       });
       db.collection('corrections').onSnapshot({includeMetadataChanges:true}, async snapshot => {
-        if (snapshot.metadata.fromCache) return;
+        if (snapshot.metadata.fromCache||snapshot.metadata.hasPendingWrites) return;
         await apply(snapshot.docs.map(d=>d.data()), true);
         state.connected=true; state.status='정정 내용 최신'; notify();
       },()=>{state.connected=false;state.status='정정 서버 연결 대기 · 저장된 내용 사용 중';notify();});

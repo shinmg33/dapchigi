@@ -1,7 +1,7 @@
 'use strict';
 const path=require('node:path'),fs=require('node:fs');
 const {login,decideWith}=require('./codex.cjs');
-const {queue}=require('./queue.cjs');
+const {queue,fresh,beforeActivation}=require('./queue.cjs');
 const C=require('../../content-core.js');
 const root=path.resolve(__dirname,'../..');
 function load(){
@@ -54,7 +54,7 @@ function watch(db,worker,since,send,ready=()=>{}){
     },()=>{console.error('Listener stopped. Check Firestore authentication and indexes.');process.exit(2);});
     stops.push(stop);
   }
-  async function run(id){
+  async function run(id,submission){
     if(pending.has(id))return;
     pending.add(id);
     const task=serial.then(()=>worker.processReport(id,since));
@@ -63,25 +63,27 @@ function watch(db,worker,since,send,ready=()=>{}){
     try{await task;}catch{failed=true;console.warn('Review paused. Check Codex login, release, limits and network.');}
     finally{pending.delete(id);}
     const latest=await db.doc('reports/'+id).get();
-    if(latest.exists && failed && latest.data().status==='open'){
-      schedule('review:'+id,()=>run(id),60000);
+    if(latest.exists && latest.data().status==='open' && submission.isEqual(latest.data().lastSubmittedAt)){
+      if(failed)schedule('review:'+id,()=>run(id,submission),60000);
     }else if(latest.exists)report(latest);
   }
   function report(doc){
     const r=doc.data(),id=doc.id,tag='review:'+id;
     if(r.moderatorNote||!['open','reviewing'].includes(r.status)||!r.lastSubmittedAt?.toMillis||
       !C.validId(r.sid)||!C.validId(r.no)||id!==r.uid+'~'+C.key(r.sid,r.no))return;
+    if(r.approvalRequested||r.proposal?.manual)return;
     if(r.automation?.phase==='approval'){
       if(r.vote)schedule('vote:'+id,()=>worker.vote(id));
       return;
     }
-    if(r.lastSubmittedAt.toMillis()<since.toMillis())return;
-    if(r.status==='open'&&!r.automation)schedule(tag,()=>run(id),1000);
+    const backlog=beforeActivation(r,since);
+    if(backlog&&!worker.includeBacklog)return;
+    if(fresh(r))schedule(tag,()=>run(id,r.lastSubmittedAt),1000);
     else if(['retry','review','write'].includes(r.automation?.phase)){
       schedule(tag,async()=>{
         const job=(await db.doc('reviewJobs/'+id).get()).data();
-        if(!job?.submission?.isEqual(r.lastSubmittedAt)||job.phase!==r.automation.phase)return;
-        schedule(tag,()=>run(id),job.until.toMillis()-Date.now()+200);
+        if(!job?.submission?.isEqual(r.lastSubmittedAt)||job.phase!==r.automation.phase||(backlog&&!job.backlog))return;
+        schedule(tag,()=>run(id,r.lastSubmittedAt),job.until.toMillis()-Date.now()+200);
       });
     }
   }
@@ -107,13 +109,15 @@ async function start(){
     await db.terminate();
     console.log('Read-only checks passed. Use --live to activate new reports.');return;
   }
-  const worker=queue({db,questions,stamp:()=>FieldValue.serverTimestamp(),time:t=>Timestamp.fromMillis(t),
+  const includeBacklog=process.argv.includes('--include-backlog');
+  const worker=queue({db,questions,stamp:()=>FieldValue.serverTimestamp(),time:t=>Timestamp.fromMillis(t),includeBacklog,
     decide:decideWith(undefined,undefined,media),checkRelease,
     daily:limit('SCH_REVIEW_DAILY',30),perUser:limit('SCH_REVIEW_PER_USER',6)});
   const send=await require('./alerts.cjs').setup(db);
   const since=await worker.start();
   const stop=watch(db,worker,since,send,()=>
-    console.log('Listening for new SCH library reports since '+since.toDate().toISOString()));
+    console.log('Listening for new SCH library reports since '+since.toDate().toISOString()+
+      (includeBacklog?' and earlier unanswered open reports.':'.')));
   process.once('SIGINT',async()=>{stop();await db.terminate();process.exit(0);});
 }
 if(require.main===module)start().catch(e=>{

@@ -19,7 +19,7 @@ const errors=[],pages=[];let browser,env;
  }
  const editor=await account('editor'),reporter=await account('reporter');
  await env.withSecurityRulesDisabled(c=>setDoc(doc(c.firestore(),`admins/${editor.uid}`),{active:true}));
- browser=await chromium.launch({headless:true});
+ browser=await chromium.launch({channel:'chrome',headless:true});
  const config='window.DAPCHIGI_CLOUD={apiKey:"fake-api-key",projectId:"demo-dapchigi",authDomain:"localhost"};';
  const inject="auth.languageCode = 'ko'; if (!auth.emulatorConfig) { auth.useEmulator('http://127.0.0.1:9099',{disableWarnings:true}); db.useEmulator('127.0.0.1',8080); }";
  async function page(mobile=false){
@@ -87,7 +87,7 @@ const errors=[],pages=[];let browser,env;
  assert(await learner.locator('#accountDialog').evaluate(e=>e.scrollWidth<=e.clientWidth+1));
  await learner.screenshot({path:path.join(out,'account-mobile.png')});
  await admin.getByRole('button',{name:'답변 수정',exact:true}).click();
- await admin.locator('.admin-report select').selectOption('resolved');
+ await admin.locator('.admin-report select').selectOption('dismissed');
  await admin.locator('.admin-report textarea').fill('최종 답변입니다.');
  await admin.getByRole('button',{name:'답변 보내고 완료',exact:true}).click();
  await admin.waitForFunction(()=>!document.querySelector('.admin-report')&&document.querySelector('#reportsStatus').textContent.includes('답변 완료로 이동'));
