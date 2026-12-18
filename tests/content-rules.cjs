@@ -207,6 +207,93 @@ setLogLevel('silent');
  const automatic=await pending('pdf-0346');
  await env.withSecurityRulesDisabled(c=>updateDoc(doc(c.firestore(),automatic.ref),{'proposal.manual':false}));
  await assertFails(automatic.post(a));
+ // An administrator may replace a pending draft independently of the vote.
+ // Test the same three-document commit against each prior report state.
+ const reviewedText='관리자가 검수한 수정안을 문항에 반영했습니다.';
+ const finalPatch={...patch,stem:'관리자가 검수한 발문은?',answers:[1,20],
+   choices:Array.from({length:20},(_,i)=>'보기 '+(i+1)),explanation:'두 보기를 모두 인정합니다.',
+   references:Array.from({length:5},(_,i)=>'https://example.org/reference/'+i)};
+ async function adminFixture(no,prior={},revision=0) {
+   const old={...report,no,...prior},path='corrections/an~'+no;
+   if(old.uid==='legacy')delete old.reporterName;
+   const id=old.uid+'~an~'+no,ref='reports/'+id;
+   const original={...value,no,...patch,revision,editorName:'다른학생'};
+   await env.withSecurityRulesDisabled(async context=>{
+     const db=context.firestore();
+     await setDoc(doc(db,ref),old);
+     if(revision)await setDoc(doc(db,path),original);
+   });
+   const before=revision ? {before:original.explanation,beforeChoices:original.choices,beforeStem:original.stem,
+     beforeAnswers:original.answers,beforeAnswerMode:original.answerMode} : {};
+   const reviewed={...proposal,...before,...finalPatch,id:require('node:crypto').randomUUID(),revision,patch:finalPatch};
+   function commit(db=admin,{actor='editor',skip='',edit={},meta={},receipt={},preview={},draft=finalPatch}={}){
+     const p={...reviewed,...draft,patch:draft,...preview};
+     const data={...value,...draft,no,basis:p.basis,revision:revision+1,
+       ...(old.reporterName?{reporterName:old.reporterName}:{}),...edit};
+     const result={...applied,moderatorNote:reviewedText,adminReviewed:true,appliedRevision:revision+1,appliedProposal:p,
+       vote:deleteField(),voteId:deleteField(),votedAt:deleteField(),...receipt};
+     return runTransaction(db,async tx=>{
+       if(skip!=='correction')tx.set(doc(db,path),data);
+       if(skip!=='history')tx.set(doc(db,path+'/history/'+data.revision),{
+         correction:data,editorUid:actor,updatedAt:serverTimestamp(),reportId:id,...meta});
+       if(skip!=='report')tx.update(doc(db,ref),result);
+     });
+   }
+   async function verify(){
+     const r=(await getDoc(doc(aFor(old.uid),ref))).data();
+     const c=(await getDoc(doc(guest,path))).data();
+     const h=(await getDoc(doc(admin,path+'/history/'+(revision+1)))).data();
+     if(r.status!=='resolved'||!r.adminReviewed||r.appliedRevision!==revision+1||r.appliedProposal.id!==reviewed.id||
+        ['proposal','suggestion','vote','voteId','votedAt'].some(field=>field in r)||
+        c.reporterName!==old.reporterName||'editorUid' in c||'reportId' in c||c.stem!==finalPatch.stem||
+        h.editorUid!=='editor'||h.reportId!==id||h.correction.stem!==c.stem)
+       throw Error('Inconsistent report, correction and audit history after admin publication');
+   }
+   return {commit,verify};
+ }
+ const aFor=uid=>uid==='legacy'?legacy:a;
+ const openJob=await adminFixture('pdf-0330');
+ for(const [db,actor] of [[a,'reporter'],[b,'stranger'],[unverified,'unverified'],[guest,'editor']])
+   await assertFails(openJob.commit(db,{actor}));
+ for(const skip of ['history','correction','report'])await assertFails(openJob.commit(admin,{skip}));
+ for(const edit of [{reporterName:'다른학생'},{editorName:'관리자'},{enabled:false},{basis:'d'.repeat(64)},
+   {answers:[1]},{choices:['가']},{reason:'제보와 다른 사유'},{uid:'reporter'}])
+   await assertFails(openJob.commit(admin,{edit}));
+ for(const receipt of [{adminReviewed:false},{moderatorNote:'지정되지 않은 답변'},{message:'제보 변조'},
+   {approvalRequested:true},{vote:'O'},{proposal},{suggestion:patch},{appliedRevision:2}])
+   await assertFails(openJob.commit(admin,{receipt}));
+ for(const preview of [{revision:1},{manual:false},{id:'bad'},{explanation:'본문과 다른 해설'},
+   {beforeStem:finalPatch.stem,beforeChoices:finalPatch.choices,beforeAnswers:finalPatch.answers}])
+   await assertFails(openJob.commit(admin,{preview}));
+ for(const bad of [{choices:['보기']},{answers:[21]},{references:['javascript:alert(1)']},{uid:'sensitive'}])
+   await assertFails(openJob.commit(admin,{draft:{...finalPatch,...bad}}));
+ await assertFails(openJob.commit(admin,{meta:{editorUid:'reporter'}}));
+ await assertFails(openJob.commit(admin,{meta:{reportId:'reporter~an~pdf-0331'}}));
+ await assertSucceeds(openJob.commit(),'administrator resolves a new report in one commit with 20 choices and five references');
+ await openJob.verify();
+ await assertFails(openJob.commit());
+ const awaiting={status:'reviewing',proposal,approvalRequested:false,automation:{phase:'approval'}};
+ const priorAI={...awaiting,proposal:{...proposal,manual:false}};
+ for(const [no,prior] of [
+   ['pdf-0331',awaiting],['pdf-0332',{...awaiting,...accept}],['pdf-0333',priorAI],
+   ['pdf-0334',{...priorAI,vote:'X',voteId:proposal.id,votedAt:serverTimestamp()}],
+   ['pdf-0335',{...awaiting,...hold,uid:'legacy'}],
+   ['pdf-0336',{status:'reviewing',automation:{phase:'clarify'},moderatorNote:'보충 요청'}]
+ ]){
+   const task=await adminFixture(no,prior);
+   await assertSucceeds(task.commit(),'administrator supersedes '+no+' '+prior.automation.phase);
+   await task.verify();
+ }
+ const changed=await adminFixture('pdf-0337',awaiting,1);
+ await assertFails(changed.commit(admin,{preview:{basis:'c'.repeat(64)}}));
+ await assertFails(changed.commit(admin,{preview:{revision:0}}));
+ await assertSucceeds(changed.commit(),'administrator revises the current version even after an outdated proposal');
+ await changed.verify();
+ for(const [no,status] of [['pdf-0338','resolved'],['pdf-0339','dismissed']]){
+   const closed=await adminFixture(no,{status,moderatorNote:'처리 완료'});
+   await assertFails(closed.commit());
+ }
+ const revoked=await adminFixture('pdf-0347');
  await env.withSecurityRulesDisabled(async c=>{
    const db=c.firestore();
    await setDoc(doc(db,'reportLimits/reporter'),{lastSubmittedAt:Timestamp.fromMillis(0)});
@@ -217,6 +304,7 @@ setLogLevel('silent');
  await assertFails(deleteDoc(doc(admin,rp)));await assertFails(getDoc(doc(b,'reportLimits/reporter')));
  await env.withSecurityRulesDisabled(async c=>{await setDoc(doc(c.firestore(),'admins/editor'),{active:false});});
  await assertFails(publish(admin,{...value,revision:3}));
- console.log('Content rules passed: named direct edits, private follow-ups, manual approval and publication, immutable history, validation, moderation and revocation.');
+ await assertFails(revoked.commit());
+ console.log('Content rules passed: direct edits, follow-ups, reporter approvals, administrator publication, immutable history, validation and revocation.');
  }finally{await env.cleanup();}
 })().catch(e=>{console.error(e);process.exit(1);});

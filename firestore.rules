@@ -62,11 +62,13 @@ service cloud.firestore {
     function creditedReport(id,key,d) {
       let old=get(/databases/$(database)/documents/reports/$(id)).data;
       let r=getAfter(/databases/$(database)/documents/reports/$(id)).data;
-      // Only publishReviewed can transition reviewing -> resolved. It binds
-      // the entire, previously validated patch, the actor and the revision.
-      return old.status=='reviewing' && id==old.uid+'~'+key && id.matches('^[^/]+$')
+      // The reports rule binds the public content to this receipt. A fresh
+      // admin edit has not passed sendProposal, so validate its draft here
+      // to keep the expression budget of each individual write bounded.
+      return old.status in ['open','reviewing'] && id==old.uid+'~'+key && id.matches('^[^/]+$')
         && r.updatedAt==request.time && r.status=='resolved' && r.appliedRevision==d.revision
         && (resource==null || d.basis==resource.data.basis)
+        && (!r.get('adminReviewed',false) || patch(r.appliedProposal.patch))
         && ('reporterName' in old ? d.reporterName==old.reporterName && validName(d.reporterName)
              && get(profile(old.uid)).data.name==d.reporterName : !('reporterName' in d));
     }
@@ -187,7 +189,7 @@ service cloud.firestore {
         && p.explanation==p.patch.explanation && p.reason==p.patch.reason && p.references==p.patch.references
         && p.answerMode==p.patch.answerMode && (p.answerMode=='keep' || p.answers==p.patch.answers)
         && p.stem==p.patch.get('stem',p.stem) && p.choices==p.patch.get('choices',p.choices)
-        && p.stemMissing==p.patch.get('stemMissing',p.stemMissing) && comparisonChanged(p,category) && patch(p.patch);
+        && p.stemMissing==p.patch.get('stemMissing',p.stemMissing) && comparisonChanged(p,category);
     }
     function sendProposal(d,old) {
       return old.status in ['open','reviewing'] && old.get('automation',{}).get('phase','')!='approval'
@@ -197,7 +199,8 @@ service cloud.firestore {
         && d.status=='reviewing' && d.moderatorNote=='' && d.automation=={'phase':'approval'}
         && d.approvalRequested==false && d.updatedAt==request.time
         && d.previousNote==(old.moderatorNote!='' ? old.moderatorNote : old.get('previousNote',''))
-        && d.proposal.id!=old.get('proposal',{}).get('id','') && manualProposal(d.proposal,d.sid+'~'+d.no,d.category);
+        && d.proposal.id!=old.get('proposal',{}).get('id','') && manualProposal(d.proposal,d.sid+'~'+d.no,d.category)
+        && patch(d.proposal.patch);
     }
     function manualVote(d,old) {
       return member() && old.uid==me() && old.status=='reviewing' && old.moderatorNote==''
@@ -209,10 +212,8 @@ service cloud.firestore {
           : d.approvalRequested==false && d.automation=={'phase':'changes'}
             && d.diff(old).affectedKeys().hasOnly(['automation','updatedAt']));
     }
-    function publishReviewed(d,old,id) {
-      let key=old.sid+'~'+old.no;
-      let c=getAfter(/databases/$(database)/documents/corrections/$(key)).data;
-      return old.proposal.manual==true && old.moderatorNote=='' && !('vote' in old)
+    function acceptedProposal(d,old) {
+      return old.status=='reviewing' && old.proposal.manual==true && old.moderatorNote=='' && !('vote' in old)
         && (old.automation.phase=='approval'
           ? old.approvalRequested==false && talkMember() && old.uid==me()
             && d.moderatorNote=='확인하신 수정안을 문항에 반영했습니다.'
@@ -221,11 +222,27 @@ service cloud.firestore {
         && d.diff(old).affectedKeys().hasOnly(['status','moderatorNote','automation','updatedAt',
           'approvalRequested','appliedProposal','appliedRevision','proposal','suggestion'])
         && d.get('proposal',old.proposal)==old.proposal && (!('suggestion' in d) || d.suggestion==old.suggestion)
-        && d.status=='resolved' && d.automation=={'phase':'applied'} && d.updatedAt==request.time
-        && d.approvalRequested==false
-        && d.appliedProposal==old.proposal && d.appliedRevision==old.proposal.revision+1
-        && c.enabled && c.updatedAt==request.time && c.revision==d.appliedRevision && c.basis==old.proposal.basis
-        && c.diff(old.proposal.patch).affectedKeys().hasOnly(['sid','no','revision','basis','updatedAt','enabled','reporterName'])
+        && d.appliedProposal==old.proposal;
+    }
+    function adminDecision(d,old,key) {
+      return admin() && d.adminReviewed==true
+        && d.moderatorNote=='관리자가 검수한 수정안을 문항에 반영했습니다.'
+        && d.diff(old).affectedKeys().hasOnly(['status','moderatorNote','automation','updatedAt','adminReviewed',
+          'approvalRequested','appliedProposal','appliedRevision','proposal','suggestion','vote','voteId','votedAt'])
+        && !d.keys().hasAny(['proposal','suggestion','vote','voteId','votedAt'])
+        && d.appliedProposal.id!=old.get('proposal',{}).get('id','')
+        && manualProposal(d.appliedProposal,key,old.category);
+    }
+    function publishReviewed(d,old,id) {
+      let key=old.sid+'~'+old.no;
+      let p=d.appliedProposal;
+      let c=getAfter(/databases/$(database)/documents/corrections/$(key)).data;
+      return d.automation=={'phase':'applied'} && d.updatedAt==request.time && d.approvalRequested==false
+        && d.appliedRevision==p.revision+1 && c.enabled && c.updatedAt==request.time
+        && c.revision==d.appliedRevision && c.basis==p.basis
+        && c.diff(p.patch).affectedKeys().hasOnly(['sid','no','revision','basis','updatedAt','enabled','reporterName'])
+        && (d.get('adminReviewed',false)==true && d.moderatorNote=='관리자가 검수한 수정안을 문항에 반영했습니다.'
+          ? adminDecision(d,old,key) : acceptedProposal(d,old))
         && getAfter(/databases/$(database)/documents/corrections/$(key)/history/$(string(c.revision))).data.reportId==id;
     }
     function reply(d,old) {
@@ -238,7 +255,7 @@ service cloud.firestore {
             && cleanText(d.moderatorNote,1000)));
     }
     match /reports/{key} {
-      allow update: if request.resource.data.status=='resolved' && resource.data.status=='reviewing'
+      allow update: if request.resource.data.status=='resolved' && resource.data.status in ['open','reviewing']
         && publishReviewed(request.resource.data,resource.data,key);
       allow update: if reporterVote();
       allow update: if manualVote(request.resource.data,resource.data);

@@ -149,6 +149,10 @@
       tx.update(ref,{status:'reviewing',moderatorNote:note.trim(),automation:{phase:'clarify'},updatedAt:stamp()});
     });
   }
+  function manualProposal(base,version,draft,category){
+    return {id:crypto.randomUUID(),manual:true,basis:version.basis,revision:version.revision,
+      ...C.comparePatch(base,version.current,draft,category)};
+  }
   // An administrator can exchange a private proposal even when the review
   // worker is offline. The two approval paths cannot consume each other's votes.
   async function sendProposal(r,q,draft,revision){
@@ -159,7 +163,7 @@
       if(!['open','reviewing'].includes(old.status)||old.automation?.phase==='approval')
         throw Error('현재 수정안을 보낼 수 없는 제보입니다.');
       const version=await readVersion(tx,base,revision);
-      const proposal={id:crypto.randomUUID(),manual:true,basis:version.basis,revision,...C.comparePatch(base,version.current,draft,old.category)};
+      const proposal=manualProposal(base,version,draft,old.category);
       const {vote,voteId,votedAt,...rest}=old;
       checkOwner(uid);
       tx.set(ref,{...rest,proposal,automation:{phase:'approval'},status:'reviewing',approvalRequested:false,
@@ -198,19 +202,40 @@
     const keys=Object.keys(a);
     return keys.length===Object.keys(b).length&&keys.every(k=>Object.hasOwn(b,k)&&sameFields(a[k],b[k]));
   }
-  async function applyManual(tx,uid,ref,old,base,version){
-    const p=old.proposal,credit={};
+  async function applyManual(tx,uid,ref,old,base,version,adminProposal=null){
+    const p=adminProposal||old.proposal,credit={};
     // Reports predating the public credit notice remain anonymous.
     if(Object.hasOwn(old,'reporterName')){
       const profile=(await tx.get(db.doc('talkProfiles/'+old.uid))).data();
       if(!profile?.name||profile.name!==old.reporterName)throw Error('등록한 닉네임이 일치하지 않습니다.');
       credit.reporterName=profile.name;
     }
+    if(adminProposal)signedIn(true);
     const appliedRevision=writeRevision(tx,uid,base,version,p.patch,true,credit,old);
     const remove=firebase.firestore.FieldValue.delete();
     tx.update(ref,{status:'resolved',automation:{phase:'applied'},appliedRevision,appliedProposal:p,proposal:remove,suggestion:remove,
-      approvalRequested:false,moderatorNote:'확인하신 수정안을 문항에 반영했습니다.',updatedAt:stamp()});
+      approvalRequested:false,updatedAt:stamp(),
+      ...(adminProposal?{adminReviewed:true,vote:remove,voteId:remove,votedAt:remove,
+        moderatorNote:'관리자가 검수한 수정안을 문항에 반영했습니다.'}:{moderatorNote:'확인하신 수정안을 문항에 반영했습니다.'})});
     return appliedRevision;
+  }
+  // An administrator can replace a pending proposal. Its vote does not
+  // apply to the newly reviewed patch, even if both patches look alike.
+  async function publishAsAdmin(r,q,draft,revision){
+    const uid=signedIn(true),id=reportId(r),base=originals.get(C.key(r.sid,r.no));
+    if(!base||q!==base||(r.id!==undefined&&r.id!==id))throw Error('제보와 문항이 일치하지 않습니다.');
+    if(!Number.isSafeInteger(revision)||revision<0)throw Error('현재 문항의 판을 다시 확인해 주세요.');
+    const ref=db.doc('reports/'+id);
+    return db.runTransaction(async tx=>{
+      const old=await readCurrent(tx,ref,r);
+      const fields=['category','message','reporterName','moderatorNote','followUp','suggestion','automation',
+        'proposal','approvalRequested','vote','voteId','votedAt'];
+      if(!['open','reviewing'].includes(old.status)||fields.some(k=>!sameFields(old[k],r[k])))
+        throw Error('제보 상태가 바뀌었어요. 최신 내용을 다시 확인해 주세요.');
+      const version=await readVersion(tx,base,revision);
+      const proposal=manualProposal(base,version,draft,old.category);
+      return applyManual(tx,uid,ref,old,base,version,proposal);
+    });
   }
   // Older versions recorded consent separately. Let administrators finish
   // those already pending requests without requiring a second reporter vote.
@@ -236,7 +261,7 @@
       const old=report.data(),note=moderatorNote.trim();
       checkOwner(uid);
       if(old.approvalRequested||old.automation?.phase==='approval'||(status==='resolved'&&old.status!=='resolved'))
-        throw Error('수정안 승인과 게시가 완료돼야 문항 반영으로 표시됩니다.');
+        throw Error('수정안을 게시해야 문항 반영으로 표시됩니다.');
       if(previous&&(!previous.lastSubmittedAt.isEqual(old.lastSubmittedAt)||previous.status!==old.status||previous.moderatorNote!==old.moderatorNote))
         throw new Error('제보가 변경됐습니다. 작성한 답변을 복사하고 새로 불러와 확인해 주세요.');
       if(old.status===status&&old.moderatorNote===note)return;
@@ -245,7 +270,7 @@
     });
   }
   const api = window.SCHContent = {state, questions, originals, corrections, login, errorMessage, submitReport, saveCorrection, moderate,
-    followUp,editQuestion,requestDetails,sendProposal,respondToProposal,publishReviewed,
+    followUp,editQuestion,requestDetails,sendProposal,respondToProposal,publishReviewed,publishAsAdmin,
     get db(){return db;}, get auth(){return auth;}, getHash};
   api.ready = (async () => {
     try {

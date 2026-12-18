@@ -29,7 +29,7 @@
       <button type="button" id="reportMore" class="ghost" hidden aria-controls="reportDetails" aria-expanded="false">세부 설명 추가 (선택)</button>
       <label id="reportDetails" hidden><span>제보 내용</span><textarea id="reportMessage" rows="4" maxlength="4000" disabled aria-describedby="reportHelp reportStatus"></textarea></label>
       <button type="button" id="reportEdit" aria-haspopup="dialog" aria-labelledby="reportEditTitle" aria-describedby="reportEditHint"><strong id="reportEditTitle">그냥 내가 수정할게요</strong><span id="reportEditHint">지문·보기·정답·해설을 직접 고치고 닉네임으로 바로 공개해요.</span></button>
-      <p id="reportHelp">계정 식별 정보를 제외하고 AI가 제보와 문항을 검토할 수 있어요. 개인정보는 적지 마세요.</p>
+      <p id="reportHelp">계정 식별 정보를 제외하고 AI가 제보와 문항을 검토할 수 있어요. 관리자는 검수 후 직접 반영할 수 있어요. 개인정보는 적지 마세요.</p>
       <p class="report-credit-help">문항당 첫 제보에만 1크레딧이 쌓여요. 새로 제보하면 이전 제보와 답변이 대체돼요. 이어서 이야기하려면 ‘추가 설명 보내기’를 이용해 주세요.</p>
     </div>
     <div class="content-buttons"><p id="reportStatus" role="status" aria-live="polite"></p><button type="button" id="reportLogin">Google로 로그인</button><button type="button" id="reportChooseName" hidden>닉네임 만들기</button><button type="submit" id="reportSend" aria-describedby="reportIdentity">제보 보내기</button></div>
@@ -293,10 +293,12 @@
     decision:['관리자 확인 중','관리자가 확인할 차례예요','추가 판단이 필요해 관리자에게 전달했어요.','user'],
     retry:['검토 대기','잠시 검토를 기다리고 있어요','제보는 접수돼 있어요. 다시 보낼 필요가 없어요.','refresh'],
     applied:['문항 반영 완료','문항에 반영했어요','해당 문제에서 바뀐 내용을 확인할 수 있어요.','check'],
+    adminApplied:['관리자 반영 완료','관리자가 문항에 직접 반영했어요','해당 문제에서 바뀐 내용을 확인할 수 있어요.','check'],
     resolved:['답변 도착','답변이 도착했어요','내 계정의 내 제보에서도 확인할 수 있어요.','chat'],
     dismissed:['검토 완료','검토를 마쳤어요','내 계정의 내 제보에서도 확인할 수 있어요.','chat']
   };
-  window.SCHReport.label=r=>steps[step(r)][0];
+  const stepInfo=(r,stage=step(r))=>steps[stage==='applied'&&r.adminReviewed===true?'adminApplied':stage];
+  window.SCHReport.label=r=>stepInfo(r)[0];
   window.SCHReport.find=q=>uid&&uid===api.state.user?.uid&&reports?.find(r=>r.sid===q.sid&&String(r.no)===String(q.no));
   const questionText=(stem,choices,missing)=>[
     missing?'발문 미복원':stem,
@@ -408,7 +410,7 @@
         </fieldset>
         <label><span id="rfCaption"></span><textarea id="rfText" rows="4" maxlength="4000" placeholder="예) 82쪽에는 그림과 보기만 있고 질문 문장이 없습니다."></textarea></label>
         <div id="rfPreview" hidden></div>
-        <p id="rfPrivacy">개인정보는 적지 마세요. 관리자가 검토한 수정안은 제보자가 승인해야 모두에게 반영돼요.</p>
+        <p id="rfPrivacy">관리자가 검수 후 바로 반영하거나 제보자에게 수정안 확인을 요청할 수 있어요. 개인정보는 적지 마세요.</p>
       </div>
       <div class="rf-footer"><p role="status" id="rfStatus"></p><button id="rfNickname" type="button" hidden>닉네임 만들기</button><button id="rfBack" type="button" hidden>다시 편집</button><button type="submit" id="rfSubmit"></button></div>
     </form>`;
@@ -730,7 +732,7 @@
       if(waitingForVote(r))offered.add(id);
       const entry=voting.get(id);
       get('.rp-decide').hidden=!waitingForVote(r);
-      get('.rp-commit').textContent=p.manual===true?
+      get('.rp-commit').textContent=applied?'':p.manual===true?
         '‘이대로 반영하기’를 누르면 모든 사용자의 문항이 바로 바뀌어요. 수정할 부분이 남아 있으면 재검토를 요청해 주세요.':
         '승인하면 최종 검증 후 모든 사용자의 문항이 변경돼요. 추가 수정이 필요하면 검토를 요청해 주세요.';
       if(!applied)get('.rp-tools').hidden=!!entry?.locked||!waitingForVote(r);
@@ -791,7 +793,7 @@
         return;
       }
       current=r;
-      const stage=step(r), [label,title,hint,glyph]=steps[stage];
+      const stage=step(r), [label,title,hint,glyph]=stepInfo(r,stage);
       const offline=unavailable(), done=finished(r);
       const display=offline?(failed?'연결 재시도':'연결 확인 중'):label;
       const muted=offline||stage==='decision'||stage==='retry';
