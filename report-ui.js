@@ -8,6 +8,7 @@
     <div class="content-dialog-head"><h2 id="reportTitle">문제 오류 제보</h2><button type="button" id="reportClose" class="ghost" aria-label="제보 창 닫기">닫기</button></div>
     <div class="report-fields">
       <p id="reportQuestion"></p>
+      <p id="reportIdentity" role="status"></p>
       <fieldset id="reportCategory">
         <legend>어떤 문제가 있나요?</legend>
         <label><input type="radio" name="reportKind" value="copy" required aria-labelledby="reportCopyTitle" aria-describedby="reportCopyHint">
@@ -22,10 +23,10 @@
       </fieldset>
       <label id="reportDetails" hidden>제보 내용<textarea id="reportMessage" rows="4" maxlength="4000" disabled placeholder="어디가 이상했나요? 마침표(.) 하나만 보내도 문항 전체를 검토해요." aria-describedby="reportHelp reportStatus"></textarea></label>
       <p id="reportHelp">계정 식별 정보를 제외하고 AI가 제보와 문항을 검토할 수 있어요. 개인정보는 적지 마세요.</p>
-      <p class="report-credit">문항당 첫 제보에 1크레딧이 쌓여요. 다시 보내면 이전 제보와 답변이 대체돼요.</p>
+      <p class="report-credit-help">문항당 첫 제보에 1크레딧이 쌓여요. 다시 보내면 이전 제보와 답변이 대체돼요.</p>
       <p id="reportPrevious" class="report-previous" hidden></p>
     </div>
-    <div class="content-buttons"><p id="reportStatus" role="status" aria-live="polite"></p><button type="button" id="reportLogin">Google로 로그인</button><button type="submit" id="reportSend">제보 보내기</button></div>
+    <div class="content-buttons"><p id="reportStatus" role="status" aria-live="polite"></p><button type="button" id="reportLogin">Google로 로그인</button><button type="button" id="reportChooseName" hidden>닉네임 만들기</button><button type="submit" id="reportSend" aria-describedby="reportIdentity">제보 보내기</button></div>
   </form>`;
   document.body.append(dialog);
   const $=id=>dialog.querySelector('#'+id);
@@ -50,13 +51,24 @@
     for(const choice of choices)choice.checked=choice.value===kind;
   }
   let cooldown=0,countdown;
+  const profile=()=>window.SCHDiscussion?.reportProfile?.(api.state.user?.uid);
   function buttons(){
     clearTimeout(countdown);
     const remain=Math.max(0,Math.ceil((cooldown-Date.now())/1000));
     $('reportLogin').hidden=!!api.state.user;
+    const member=profile(), name=member?.name;
+    const identity=!api.state.user?'제보가 반영되면 해설 끝에 닉네임이 공개돼요.':
+      member?.failed?'닉네임을 확인하지 못했어요. 다시 로그인해 주세요.':
+      !member?.ready?'닉네임을 확인하고 있어요.':
+      name?'반영되면 해설 끝에 “'+name+'님의 제보로 수정된 페이지입니다.”라고 공개돼요.':
+      '제보하려면 먼저 닉네임을 정해 주세요. 제보가 반영되면 해설 끝에 닉네임이 공개돼요.';
+    if($('reportIdentity').textContent!==identity)$('reportIdentity').textContent=identity;
+    $('reportChooseName').hidden=!member?.ready||!!name;
+    $('reportChooseName').disabled=busy||!navigator.onLine;
+    $('reportSend').hidden=!$('reportChooseName').hidden;
     const other=choices.value==='other';
     $('reportDetails').hidden=!other;input.disabled=!other;input.required=other;
-    $('reportSend').disabled=busy||!!remain||!api.state.user||!navigator.onLine||!choices.value||(other&&!input.value.trim());
+    $('reportSend').disabled=busy||!!remain||!name||!api.state.user||!navigator.onLine||!choices.value||(other&&!input.value.trim());
     $('reportSend').textContent=busy?'처리 중…':remain?remain+'초 후 전송':'제보 보내기';
     $('reportLogin').disabled=busy;$('reportMessage').readOnly=busy;$('reportCategory').disabled=busy;
     if(remain&&dialog.open)countdown=setTimeout(buttons,300);
@@ -86,6 +98,8 @@
     $('reportPrevious').textContent=`이전 제보 · ${window.SCHReport.label(report)}${report.moderatorNote ? '\n답변 · '+report.moderatorNote : ''}`;
   }
   window.addEventListener('sch:report-inbox',previous);
+  window.addEventListener('sch:report-profile',buttons);
+  $('reportChooseName').onclick=()=>{saveDraft();window.SCHDiscussion?.askName();};
   window.SCHReport={open(q,trigger){
     ++session;current=q;opener=trigger;busy=false;
     $('reportQuestion').textContent=`${window.SCHSubjects.number(q)}번 · ${q.source}`;
@@ -104,7 +118,7 @@
   });
   $('reportLogin').onclick=async()=>{busy=true;buttons();try{await api.login();saveDraft();$('reportStatus').textContent='로그인됐습니다. 내용을 확인하고 제보 보내기를 눌러 주세요.';}catch(e){$('reportStatus').textContent=api.errorMessage(e);}finally{busy=false;buttons();}};
   $('reportForm').onsubmit=async event=>{
-    event.preventDefault();if($('reportSend').disabled)return;
+    event.preventDefault();if($('reportSend').disabled||!profile()?.name)return;
     const kind=kinds[choices.value], text=input.value;
     busy=true;buttons();saveDraft();$('reportStatus').textContent='서버에 제출 중…';const sentSession=session,sentKey=draftKey();
     let sentDraft;
@@ -279,6 +293,7 @@
           <section class="rp-why"><h3>수정 근거</h3><p></p><ul></ul></section>
           <div class="rp-decide">
             <p>등록을 선택하면 최종 검증 후 모든 사용자의 문항에 반영돼요. 관리자 검토를 요청하면 반영을 보류해요.</p>
+            <p class="rp-credit" hidden></p>
             <div class="rp-votes">
               <button type="button" data-vote="O">잘 수정되었습니다. 이대로 등록합니다</button>
               <button type="button" data-vote="X">관리자의 검토가 필요합니다</button>
@@ -317,7 +332,7 @@
       popup.hidden=!p;
       if(!p){
         displayed='';
-        for(const field of popup.querySelectorAll('section p,h3 span,ul,.rp-vote-status'))field.replaceChildren();
+        for(const field of popup.querySelectorAll('section p,h3 span,ul,.rp-vote-status,.rp-credit'))field.replaceChildren();
         return;
       }
       if(displayed!==id){
@@ -338,6 +353,9 @@
       if(waitingForVote(r))offered.add(id);
       const entry=voting.get(id);
       get('.rp-decide').hidden=!waitingForVote(r);
+      const credit=get('.rp-credit');
+      credit.hidden=!r.reporterName;
+      credit.textContent=r.reporterName?'등록하면 해설 끝에 “'+r.reporterName+'님의 제보로 수정된 페이지입니다.”라고 공개돼요.':'';
       get('.rp-vote-status').textContent=entry?.message||'';
       for(const button of get('.rp-votes').children)button.disabled=unavailable()||!!entry?.locked||!waitingForVote(r);
     }

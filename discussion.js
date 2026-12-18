@@ -110,7 +110,7 @@
   ].join(''));
   const create=modal('chooseTitle','choose-name',[
     '<header><h2 id="chooseTitle">커뮤니티 아이디 만들기</h2><button id="cancelName">취소</button></header>',
-    '<form id="handleForm"><p>글과 댓글에 표시할 아이디를 한 번만 정할 수 있습니다. 익명으로 작성할 때도 먼저 만들어 주세요.</p>',
+    '<form id="handleForm"><p>커뮤니티 아이디가 제보 닉네임으로도 쓰여요. 제보가 반영되면 해설 끝에 닉네임이 공개돼요. 개인정보는 넣지 마세요.</p>',
     '<label>아이디<input id="handle" type="text" maxlength="64" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="handleStatus" required placeholder="한글·영문·숫자·밑줄 2~16자"></label>',
     '<p role="status" id="handleStatus"></p>',
     '<label class="confirm-handle"><input id="handleCheck" type="checkbox" required> 등록 후 변경할 수 없음을 확인했습니다.</label>',
@@ -272,7 +272,9 @@
   }).observe(cards,{childList:true});
   document.addEventListener('visibilitychange',scheduleCounts);
   window.addEventListener('online',scheduleCounts);
+  let profileFailed=false;
   function profile(){
+    window.dispatchEvent(new Event('sch:report-profile'));
     const box=$('communityProfile');
     box.replaceChildren();
     if(!uid)return;
@@ -306,6 +308,9 @@
   }
   function askName(){
     if(!logged()||!ready||handle||create.open)return;
+    const reporting=$('reportDialog')?.open;
+    $('chooseTitle').textContent=reporting?'제보 닉네임 만들기':'커뮤니티 아이디 만들기';
+    $('registerHandle').textContent=reporting?'이 닉네임으로 등록':'이 아이디로 등록';
     if(!registering)$('handleForm').reset();
     validateName();create.showModal();handleInput.focus();
   }
@@ -353,7 +358,7 @@
     for(const b of cards.querySelectorAll('.comment-jump:not([hidden])'))showCount(b.closest('.card'),0);
     scheduleCounts();
     unwatch?.();unwatch=null;creditKeys=null;commentCredits=null;inventory=null;buying=false;if(shop.open)shop.close();
-    stopProfile?.();stopProfile=null;uid=next;handle='';ready=false;busy=false;registering=false;
+    stopProfile?.();stopProfile=null;uid=next;handle='';ready=false;profileFailed=false;busy=false;registering=false;
     $('memeGrid').replaceChildren();$('shopStatus').textContent='';$('talkName').textContent='아이디 만들기';$('stickers').replaceChildren();
     if(create.open)create.close();
     $('handleForm').reset();$('handleStatus').textContent='';
@@ -370,7 +375,10 @@
         handle=s.exists?s.data().name:'';ready=true;profile();
         if(handle&&create.open)create.close();
         if(talk.open&&question&&document.activeElement===area&&!handle)askName();
-      },()=>{if(generation===session){notice('Google 계정 로그인을 확인해 주세요.');$('communityProfile').textContent='아이디를 확인하지 못했습니다.';}});
+      },()=>{if(generation===session){
+        ready=false;handle='';profileFailed=true;profile();
+        notice('Google 계정 로그인을 확인해 주세요.');$('communityProfile').textContent='아이디를 확인하지 못했습니다.';
+      }});
     }
     if(talk.open)load();
   }
@@ -819,7 +827,10 @@
       if(session===gen)notice(ex.code==='permission-denied'?'연속 등록은 3초 후에 가능합니다. 답글을 달 원문이 남아 있는지도 확인해 주세요.':err(ex));
     }finally{if(session===gen){busy=false;$('composer').inert=false;profile();}}
   };
-  window.SCHDiscussion={open,messageText,when,
+  window.SCHDiscussion={open,messageText,when,askName,
+    reportProfile(user){
+      return user===uid&&logged()?{ready,name:ready?handle:'',failed:profileFailed}:null;
+    },
     credits(user,keys){if(uid===user){creditKeys=keys;wallet();}},
     commentCredits(user,keys){if(uid===user){commentCredits=keys;wallet();}}
   };

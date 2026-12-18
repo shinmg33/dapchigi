@@ -1185,6 +1185,12 @@
       if (sourceSection !== expWrap) expWrap.append(sourceSection);
       const fullSource = renderFullSource(item);
       if (fullSource) expWrap.append(fullSource);
+      const reporterName = item.adminCorrection?.reporterName;
+      if (typeof reporterName === 'string' && /^[가-힣a-zA-Z0-9_]{2,16}$/.test(reporterName)) {
+        expWrap.append(el('small', {class:'report-credit'}, [
+          el('bdi', {}, reporterName), '님의 제보로 수정된 페이지입니다.',
+        ]));
+      }
       const savedAi = getAiNote(item.no,item.sid);
       if (savedAi || openAiEdits.has(itemKey(item))) {
         const isEditing = openAiEdits.has(itemKey(item));

@@ -116,11 +116,17 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, 
       const key=C.key(r.sid,r.no), q=questions.get(key);
       const current=await read(tx,'corrections',key);
       const allowed=j.actor==='sch-codex'||(await read(tx,'admins',j.actor))?.active===true;
-      const stale=!allowed||!q||await C.basis(q)!==j.basis||(current?.revision||0)!==j.revision;
+      // Do not backfill identities on reports sent before public credit was introduced.
+      const named=Object.hasOwn(r,'reporterName');
+      const validCredit=!named||r.vote==='X'||(typeof r.reporterName==='string'&&
+        /^[가-힣a-zA-Z0-9_]{2,16}$/.test(r.reporterName)&&
+        (await read(tx,'talkProfiles',r.uid))?.name===r.reporterName&&
+        (r.reporterName!=='관리자'||(await read(tx,'admins',r.uid))?.active===true));
+      const stale=!validCredit||!allowed||!q||await C.basis(q)!==j.basis||(current?.revision||0)!==j.revision;
       const {proposal,vote,voteId,votedAt,...rest}=r;
       if(r.vote==='X'||stale){
         tx.set(ref('reportReviews',id),{state:'pending',sid:r.sid,no:r.no,
-          reason:r.vote==='X'?'제보자가 관리자 검토를 요청했습니다.':'검토 중 문항, 정정본 또는 관리자 권한이 달라졌습니다.',
+          reason:r.vote==='X'?'제보자가 관리자 검토를 요청했습니다.':!validCredit?'제보자의 등록 닉네임을 확인할 수 없습니다.':'검토 중 문항, 정정본 또는 관리자 권한이 달라졌습니다.',
           proposal:proposal.explanation,question:'수정 방향을 지정하거나 그대로 안내할까요?',
           lastSubmittedAt:r.lastSubmittedAt,updatedAt:stamp(),notify:'pending'});
         tx.set(ref('reports',id),{...rest,automation:{...r.automation,phase:'decision'},updatedAt:stamp()});
@@ -129,6 +135,7 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, 
       }
       const revision=j.revision+1;
       const value={...C.normalize(j.patch,q.choices.length),sid:r.sid,no:r.no,revision,
+        ...(named?{reporterName:r.reporterName}:{}),
         basis:j.basis,enabled:true,updatedAt:stamp()};
       if(!C.valid(value,q,j.basis))throw Error('invalid correction');
       tx.set(ref('corrections',key),value);

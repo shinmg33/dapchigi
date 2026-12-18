@@ -2,7 +2,13 @@
 
 [GitHub 기준 브랜치](https://github.com/shinmg33/dapchigi/tree/main) · [사용 중인 앱](https://shinmg33.github.io/dapchigi/) · [설치용 배포본](https://github.com/shinmg33/dapchigi/releases/latest) · [배포 내역](https://github.com/shinmg33/dapchigi/actions)
 
-**현재 코드 기준은 v2.1.3입니다.** [기존 데이터](https://github.com/shinmg33/dapchigi/commit/5383ffc05d2f1d8aff44a868515f4ec3212f96a6) 기준 고유 문항 9,497개, 원본 과목 ID 23개, 화면상 19과목, 학습용 이미지 12,651개, 국시 이론 20과목 711단원입니다. 최신 코드를 볼 때는 현재 브랜치의 `package.json`, `version.json`, Git 이력을 우선합니다.
+**현재 코드 기준은 v2.1.4입니다.** [기존 데이터](https://github.com/shinmg33/dapchigi/commit/5383ffc05d2f1d8aff44a868515f4ec3212f96a6) 기준 고유 문항 9,497개, 원본 과목 ID 23개, 화면상 19과목, 학습용 이미지 12,651개, 국시 이론 20과목 711단원입니다. 최신 코드를 볼 때는 현재 브랜치의 `package.json`, `version.json`, Git 이력을 우선합니다.
+
+## 제보 닉네임 · v2.1.4
+
+기준 커밋은 `7480343`입니다. 신규 제보와 재제보는 기존 커뮤니티 아이디를 닉네임으로 사용합니다. 등록 화면에서 반영 시 공개됨을 안내합니다. 제보 문서의 reporterName을 서버 규칙에서 talkProfiles와 대조하고, 작업자가 승인 처리 직전 다시 확인합니다. 공개 정정에는 닉네임만 함께 기록합니다. 공개 안내 이전 제보에 프로필을 소급 연결하지 않습니다. 별도의 관리자 직접 정정으로 교체하면 이전 제보자 이름을 이월하지 않습니다.
+
+앱과 운영 규칙을 함께 업데이트하세요. 이전 앱은 닉네임을 전송하지 못하므로 최신판을 열어야 제보할 수 있습니다. Node 63개, Firestore 에뮬레이터 122개, Python 68개 통과 및 1개 생략입니다. Chrome에서 최초 등록 뒤 작성 내용 유지, 기존 프로필 재사용, 재제보, 승인 후 이름 표시, 이름 없는 정정의 숨김을 확인했습니다. 별도의 Firebase Auth 에뮬레이터 의존 테스트는 관련 구간만 확인했습니다. 미니PC는 이 버전 이상으로 설치합니다.
 
 ## 제보 접수와 승인 · v2.1.3
 

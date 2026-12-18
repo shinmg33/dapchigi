@@ -33,32 +33,51 @@ async function verifyRules({host,port,project}){
   const timestamp=timestampValue=>({timestampValue});
   async function seed(name,fields){
     const url=location.origin+'/v1/projects/'+project+'/databases/(default)/documents/'+name;
-    const response=await fetch(url,{method:'PATCH',redirect:'error',headers:{Authorization:'Bearer owner','Content-Type':'application/json'},
-      body:JSON.stringify({fields})});
+    const response=await fetch(url,{method:fields===null?'DELETE':'PATCH',redirect:'error',headers:{Authorization:'Bearer owner','Content-Type':'application/json'},
+      body:fields===null?undefined:JSON.stringify({fields})});
     if(!response.ok)throw Error('Emulator setup failed: '+await response.text());
   }
-  function db(id,verified=true){
-    const app=firebase.initializeApp({projectId:project},id||'guest');
+  function db(id,verified=true,provider='google.com',name=id||'guest'){
+    const app=firebase.initializeApp({projectId:project},name);
     const store=app.firestore();
-    store.useEmulator(host,port,id?{mockUserToken:{sub:id,email_verified:verified}}:{});
+    store.useEmulator(host,port,id?{mockUserToken:{sub:id,email_verified:verified,firebase:{sign_in_provider:provider}}}:{});
     return store;
   }
   firebase.firestore.setLogLevel('silent');
   const editor=db('editor'),other=db('other'),student=db('student'),stranger=db('stranger'),guest=db(''),unverified=db('unverified',false);
   for(const id of ['editor','other','unverified'])await seed('admins/'+id,{active:{booleanValue:true}});
   const key='student~ob~115',report='reports/'+key,review='reportReviews/'+key;
-  const submit=(extras={})=>{
-    const b=student.batch();
-    b.set(student.doc(report),{uid:'student',sid:'ob',no:'115',status:'open',category:'해설',
-      moderatorNote:'',message:'.',lastSubmittedAt:stamp(),updatedAt:stamp(),...extras});
-    b.set(student.doc('reportLimits/student'),{lastSubmittedAt:stamp()});
+  const profile='talkProfiles/student',nickname='테스트학생';
+  const password=db('student',true,'password','password'),unchecked=db('student',false,'google.com','unchecked');
+  const submit=(extras={},client=student)=>{
+    const b=client.batch();
+    const payload={uid:'student',sid:'ob',no:'115',status:'open',category:'해설',reporterName:nickname,
+      moderatorNote:'',message:'.',lastSubmittedAt:stamp(),updatedAt:stamp(),...extras};
+    if(payload.reporterName===undefined)delete payload.reporterName;
+    b.set(client.doc(report),payload);
+    b.set(client.doc('reportLimits/student'),{lastSubmittedAt:stamp()});
     return b.commit();
   };
   const action=(overrides={})=>({state:'requested',actor:'editor',action:'retry',
     instruction:'원문과 비교해 주세요.',updatedAt:stamp(),...overrides});
+  async function checkIdentity(stage){
+    await deny(submit(),stage+' without a profile');
+    await seed(profile,{name:text('익명')});
+    await deny(submit({reporterName:'익명'}),stage+' with an invalid matching profile name');
+    await seed(profile,{name:text(nickname)});
+    await deny(submit({reporterName:undefined}),stage+' missing the profile name');
+    await deny(submit({reporterName:'다른학생'}),stage+' with a mismatched profile name');
+    for(const user of [password,unchecked]){
+      await user.enableNetwork();
+      await deny(submit({},user),stage+' via '+user.app.name+' account');
+      await user.disableNetwork();
+    }
+  }
+  await checkIdentity('creation');
   await deny(submit({automation:{phase:'applied'}}),'reporter spoofed automation on create');
   await submit();
-  ok((await student.doc(report).get(server)).data().message==='.', 'one-character report accepted');
+  const initial=(await student.doc(report).get(server)).data();
+  ok(initial.message==='.'&&initial.reporterName===nickname,'one-character report with verified nickname accepted');
   await deny(submit(),'rapid repeated report');
   await deny(stranger.doc(report).get(server),'another account reading report');
   await deny(guest.doc(report).get(server),'anonymous reading report');
@@ -66,6 +85,7 @@ async function verifyRules({host,port,project}){
   await Promise.all([stranger.disableNetwork(),guest.disableNetwork()]);
   await deny(student.doc(report).update({automation:{phase:'decision'}}),'reporter spoofed a decision');
   await deny(editor.doc(report).update({automation:{phase:'decision'},updatedAt:stamp()}),'client admin spoofed phase');
+  await deny(editor.doc(report).update({reporterName:'다른학생',updatedAt:stamp()}),'client admin changed reporter name');
   await deny(editor.doc(review).set(action()),'client created a new decision');
   const t='2026-01-01T00:00:00.123456Z',previous='2025-12-31T23:59:59.123456Z';
   const task={sid:text('ob'),no:text('115'),state:text('pending'),lastSubmittedAt:timestamp(t),
@@ -117,9 +137,12 @@ async function verifyRules({host,port,project}){
   ok((await editor.doc(review).get(server)).data().action==='dismiss','dismiss accepted');
   await seed(review,task);
   await seed('reportLimits/student',{lastSubmittedAt:timestamp(previous)});
+  await seed(profile,null);
+  await checkIdentity('resubmission');
   await deny(submit({automation:{phase:'applied'}}),'reporter spoofed automation on resubmission');
   await submit({message:'다시 확인해 주세요.'});
   const next=(await student.doc(report).get(server)).data();
+  ok(next.reporterName===nickname,'resubmission stored the verified nickname');
   ok(next.status==='open'&&!Object.hasOwn(next,'automation'),'resubmission removed all prior automation');
   await deny(editor.doc(review).update(action()),'prior instruction after resubmission');
 
@@ -169,6 +192,8 @@ async function verifyRules({host,port,project}){
   await deny(mine.update(vote()),'vote after manual response');
   await setReport('approval','reviewing',t,{proposal});
   const ready=(await mine.get(server)).data();
+  ok(!Object.hasOwn(ready,'reporterName'),'legacy proposal has no nickname');
+  await seed(profile,null);
   await deny(ref.set(request({lastSubmittedAt:ready.lastSubmittedAt})),'draft replacing a pending approval');
   await deny(editor.doc(report).update(vote()),'admin cannot vote instead of reporter');
   await deny(editor.doc(report).update({proposal:{id:proposalId},updatedAt:stamp()}),'admin cannot inject a proposal');
@@ -188,10 +213,11 @@ async function verifyRules({host,port,project}){
     const row=(await tx.get(mine)).data();
     tx.update(mine,vote({voteId:row.proposal.id}));
   });
-  ok((await mine.get(server)).data().vote==='O','one affirmative vote allowed');
+  ok((await mine.get(server)).data().vote==='O','legacy proposal accepted without a profile');
   await deny(mine.update(vote({vote:'X'})),'cannot reverse a recorded vote');
   await deny(mine.update(vote()),'cannot vote twice');
-  await setReport('approval','reviewing',t,{proposal});
+  await seed(profile,{name:text(nickname)});
+  await setReport('approval','reviewing',t,{proposal,reporterName:text(nickname)});
   await mine.update(vote({vote:'X'}));
   ok((await mine.get(server)).data().vote==='X','one review request allowed');
   await deny(mine.update(vote()),'cannot approve after requesting review');

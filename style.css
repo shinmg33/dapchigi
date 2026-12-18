@@ -920,6 +920,19 @@ body:not(.single) #list > .card { content-visibility: auto; contain-intrinsic-si
 .source-pages summary, .full-source summary, .study-explanation summary, .previous-explanation summary, .previous-question > summary { min-height: 44px; font-size: .8125rem; padding: 11px 0; color: var(--muted); }
 .explain { margin-top: 24px; padding-top: 24px; border-top-style: solid; font-size: 1rem; line-height: 1.8; }
 .explain p { margin-block: 10px; }
+.explain .report-credit {
+  display: block;
+  margin: 14px 0 4px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 400;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.report-credit bdi { font-weight: 600; }
 .source-label { font-size: .8125rem; line-height: 1.6; }
 .answer-resolution { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .kmle-reference { border: 0; border-radius: 0; border-top: 1px solid var(--line); padding: 20px 0 0; }

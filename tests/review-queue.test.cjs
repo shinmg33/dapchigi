@@ -134,6 +134,38 @@ test('a single dot is reviewed once under competing listeners and committed with
   assert.equal(f.get(review),undefined);
 });
 
+test('approved report credits only the verified nickname, with no private identity in the model or correction',async()=>{
+  const f=setup({decide:async(input,writing)=>{
+    assert.ok(!('reporterName' in input||'uid' in input));
+    return approve(input,writing);
+  }});
+  const since=await f.worker.start();
+  f.change('talkProfiles/reader',{name:'가나다'});
+  await f.worker.processReport(f.submit('reader',{reporterName:'가나다'}),since);
+  assert.equal(f.get(correction),undefined);
+  await respond(f);
+  assert.equal(f.get(correction).reporterName,'가나다');
+  assert.equal(f.get(history+'1').correction.reporterName,'가나다');
+  assert.ok(!('uid' in f.get(correction)||'message' in f.get(correction)));
+});
+
+test('a mismatch, absent profile or request for review never gives public credit',async()=>{
+  for(const [registered,vote] of [['다른닉네임','O'],[null,'O'],['가나다','X']]){
+    const f=setup(),since=await f.worker.start();
+    if(registered)f.change('talkProfiles/reader',{name:registered});
+    await f.worker.processReport(f.submit('reader',{reporterName:'가나다'}),since);
+    await respond(f,vote);
+    assert.equal(f.get(correction),undefined);assert.equal(f.get(review).state,'pending');
+  }
+});
+
+test('legacy reports never infer consent to credit an existing or later profile',async()=>{
+  const f=setup(),since=await f.worker.start();
+  await f.worker.processReport(f.submit(),since);
+  f.change('talkProfiles/reader',{name:'기존사용자'});
+  await respond(f);assert.ok(!('reporterName' in f.get(correction)));
+});
+
 test('already published duplicate privately resolves without publishing another revision',async()=>{
   const f=setup(),since=await f.worker.start();
   await f.worker.processReport(f.submit(),since);

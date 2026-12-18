@@ -28,7 +28,7 @@
   }
   // A timestamp, a new revision number or an inactive draft doesn't change what the student reads.
   const visibleCorrection = d => d?.enabled
-    ? JSON.stringify([d.explanation, d.reason, d.references, d.answerMode, d.answers]) : null;
+    ? JSON.stringify([d.explanation, d.reason, d.references, d.answerMode, d.answers, d.reporterName]) : null;
   async function apply(rows, persist = false) {
     const run = ++serial, next = new Map();
     await Promise.all(rows.map(async d => {
@@ -70,7 +70,10 @@
     if (!C.categories.includes(category) || !message || message.length > 4000) throw new Error('제보 종류를 선택하고 내용을 4,000자 이내로 입력해 주세요.');
     if (!questions.has(C.key(q.sid, q.no))) throw new Error('문항을 찾을 수 없습니다.');
     const limit = db.doc(`reportLimits/${uid}`), ref = db.doc(`reports/${uid}~${C.key(q.sid, q.no)}`);
+    const profile = db.doc(`talkProfiles/${uid}`);
     await db.runTransaction(async tx => {
+      const reporterName = (await tx.get(profile)).data()?.name;
+      if (!reporterName) throw new Error('제보하려면 먼저 닉네임을 설정해 주세요.');
       const last = await tx.get(limit);
       if(last.exists){
         const wait=last.data().lastSubmittedAt.toMillis()+10000-Date.now();
@@ -78,7 +81,7 @@
       }
       if (auth.currentUser?.uid !== uid) throw new Error('로그인 계정이 변경되었습니다. 다시 제출해 주세요.');
       tx.set(limit, {lastSubmittedAt:stamp()});
-      tx.set(ref, {uid, sid:q.sid, no:String(q.no), category, message, status:'open', moderatorNote:'',
+      tx.set(ref, {uid, sid:q.sid, no:String(q.no), category, message, reporterName, status:'open', moderatorNote:'',
         updatedAt:stamp(), lastSubmittedAt:stamp()});
     });
   }

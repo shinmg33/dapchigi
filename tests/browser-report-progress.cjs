@@ -38,11 +38,15 @@ function stubInbox(){
   const stamp=t=>({toMillis:()=>start+t,toDate:()=>new Date(start+t),isEqual:other=>start+t===other?.toMillis()});
   window.feed={
     original,feeds,sent,votes,store,
-    login(uid){state.user=uid?{uid}:null;window.dispatchEvent(new Event('sch:content-state'));},
+    login(uid,name='공부중'){
+      state.user=uid?{uid}:null;
+      window.SCHDiscussion.reportProfile=id=>id&&id===uid?{ready:true,name}:null;
+      window.dispatchEvent(new Event('sch:content-state'));
+    },
     emit(rows,metadata={},index=feeds.length-1){
       const docs=rows.map(({sid='ob',no='115',phase,status='reviewing',at=3000,submitted=0,
-        note='',message='.',uid=feeds[index].uid,id,proposal,vote,voteId,category='해설'})=>{
-        const data={sid,no,uid,status,category,message,moderatorNote:note,
+        note='',message='.',uid=feeds[index].uid,id,proposal,vote,voteId,category='해설',reporterName='공부중'})=>{
+        const data={sid,no,uid,status,category,message,reporterName,moderatorNote:note,
           updatedAt:stamp(at),lastSubmittedAt:stamp(submitted)};
         if(phase){
           data.automation={phase,reviewAt:stamp(submitted+1000)};
@@ -219,6 +223,7 @@ async function test(browser,url){
   assert.match(await detail.locator('.rp-after h3').innerText(),/정답 1, 3번/);
   assert.equal(await detail.locator('.rp-why a').getAttribute('href'),proposal.references[0]);
   assert.match(await detail.locator('.rp-decide').innerText(),/모든 사용자/);
+  assert.match(await detail.locator('.rp-credit').innerText(),/공부중님의 제보로 수정된 페이지입니다/);
   await check([320,390,820,1280,390]);
   await later.click();
   await page.locator('#reportProgress[aria-expanded=false]').waitFor();
@@ -277,7 +282,7 @@ async function test(browser,url){
   await rejected(hold);
   await page.evaluate(()=>window.feed.login('different'));
   await stage(null);await detail.waitFor({state:'hidden'});
-  assert.doesNotMatch(await detail.textContent(),/기존 해설|수정 해설|원문과 대조/);
+  assert.doesNotMatch(await detail.textContent(),/기존 해설|수정 해설|원문과 대조|공부중/);
   assert.equal(await detail.locator('.rp-why a').count(),0);
   // A guest may start a draft before signing in. Both the choice and the
   // private text are restored only for the account that owns the draft.
@@ -291,10 +296,16 @@ async function test(browser,url){
   await page.locator('.report-question').first().click();
   await custom.check();await field.fill('저장할 제보');
   assert.ok(await submit.isDisabled());
-  await login('first');
+  await page.evaluate(()=>window.feed.login('first',''));
+  assert.ok(await page.locator('#reportChooseName').isVisible()&&await submit.isDisabled());
+  await page.evaluate(()=>document.querySelector('#reportForm').requestSubmit());
+  assert.equal(await page.evaluate(()=>window.feed.sent.length),1);
+  await page.evaluate(()=>window.feed.login('first','내별명'));
   assert.ok(await custom.isChecked()&&await submit.isEnabled());
+  assert.match(await page.locator('#reportIdentity').textContent(),/내별명님의 제보/);
   assert.equal(await field.inputValue(),'저장할 제보');
   await login('second');
+  assert.doesNotMatch(await page.locator('#reportIdentity').textContent(),/내별명/);
   assert.ok(await field.isHidden()&&await submit.isDisabled());
   assert.equal(await field.inputValue(),'');
   await copy.check();

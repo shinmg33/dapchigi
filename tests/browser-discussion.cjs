@@ -68,6 +68,8 @@ let browser,a,b,env;
  await register(a,'친구');
  await a.locator('#talkClose').click();
  await a.locator('.report-question').click();
+ assert.equal(await a.locator('#reportChooseName').isVisible(),false);
+ assert.ok((await a.locator('#reportIdentity').innerText()).includes('친구'+run+'님의 제보로 수정된 페이지입니다.'));
  await a.getByRole('radio',{name:'기타',exact:true}).check();
  await a.locator('#reportMessage').fill('테스트 제보');await a.locator('#reportSend').click();
  await a.waitForFunction(()=>document.querySelector('#accountCredit').textContent==='1');

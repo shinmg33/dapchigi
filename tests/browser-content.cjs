@@ -55,7 +55,16 @@ const errors=[],pages=[];let browser,env;
  await learner.getByRole('radio',{name:'기타',exact:true}).check();
  await learner.locator('#reportMessage').fill('원문과 답이 달라요. <img src=x onerror=alert(1)>');
  assert(await learner.locator('#reportSend').isDisabled());await learner.locator('#reportClose').click();await learner.locator('.report-question').click();assert.match(await learner.locator('#reportMessage').inputValue(),/원문/);
- await login(learner,reporter);await learner.locator('#reportSend').click();await learner.waitForFunction(()=>document.querySelector('#reportStatus').textContent.includes('접수했습니다'));
+ await login(learner,reporter);
+ await learner.locator('#reportChooseName').waitFor();
+ assert(await learner.locator('#reportSend').isDisabled());
+ await learner.locator('#reportChooseName').click();
+ await learner.locator('#handle').fill('문항검토자');await learner.locator('#handleCheck').check();
+ await learner.locator('#registerHandle').click();await learner.locator('#handle').waitFor({state:'hidden'});
+ assert.match(await learner.locator('#reportIdentity').innerText(),/문항검토자님의 제보로 수정된 페이지입니다/);
+ assert.match(await learner.locator('#reportMessage').inputValue(),/원문/);
+ await learner.locator('#reportSend').click();await learner.waitForFunction(()=>document.querySelector('#reportStatus').textContent.includes('접수했습니다'));
+ assert.equal(await learner.evaluate(async()=> (await SCHContent.db.doc('reports/'+SCHContent.state.user.uid+'~an~pdf-0340').get({source:'server'})).data().reporterName),'문항검토자');
  await learner.screenshot({path:path.join(out,'report-mobile.png'),fullPage:false});await learner.locator('#reportClose').click();
  // Non-admin remains locked out, including direct navigation.
  const memberAdmin=await learner.context().newPage();pages.push(memberAdmin);await memberAdmin.goto(base+'admin.html');await memberAdmin.waitForFunction(()=>window.SCHContent.state.user);assert(await memberAdmin.locator('#adminWorkspace').isHidden());await memberAdmin.close();
@@ -101,6 +110,11 @@ const errors=[],pages=[];let browser,env;
  await learner.getByRole('button',{name:'해설 보기',exact:true}).click();await learner.locator('.admin-correction').waitFor();assert.equal(await learner.evaluate(()=>window.injected),undefined);
  await open(guest);await guest.waitForFunction(()=>window.SCHContent.questions.get('an~pdf-0340').answer[0]===2);await guest.getByRole('button',{name:'해설 보기',exact:true}).click();await guest.locator('.admin-correction').waitFor();
  assert.equal(await guest.locator('.admin-correction script').count(),0);assert(await guest.locator('.related-source-explanation').first().isVisible());
+ assert.equal(await guest.locator('.report-credit').count(),0);
+ // Simulate a server-approved contribution. Only the nickname is public.
+ await env.withSecurityRulesDisabled(c=>setDoc(doc(c.firestore(),'corrections/an~pdf-0340'),{reporterName:'문항검토자'},{merge:true}));
+ await guest.locator('.report-credit').waitFor();
+ assert.equal(await guest.locator('.report-credit').textContent(),'문항검토자님의 제보로 수정된 페이지입니다.');
  // Public correction cache works offline without depending on a login.
  await guest.context().setOffline(true);assert.equal(await guest.evaluate(()=>JSON.parse(localStorage.getItem('sch.content.corrections.v1.demo-dapchigi'))[0].answers[0]),2);
  await guest.locator('.report-question').click();assert(await guest.locator('#reportSend').isDisabled());await guest.locator('#reportClose').click();await guest.context().setOffline(false);
@@ -135,6 +149,7 @@ const errors=[],pages=[];let browser,env;
  await learner.evaluate(()=>firebase.auth().signOut());
  await learner.waitForFunction(()=>document.querySelector('#accountUid').textContent==='');
  assert.equal(await learner.locator('#accountCredit').textContent(),'—');
+ assert.doesNotMatch(await learner.locator('#reportIdentity').textContent(),/문항검토자/);
  assert.equal(await learner.locator('.inbox-item').count(),0);
  await login(learner,editor);
  await learner.waitForFunction(()=>document.querySelector('#accountCredit').textContent==='0');

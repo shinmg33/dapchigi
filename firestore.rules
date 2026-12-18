@@ -67,8 +67,10 @@ service cloud.firestore {
         key.matches('^path_cheonan2~photo-0(0[1-9]|1[0-7])$') ||
         key.matches('^neuro~([12]([0-9])?|3(0)?|[4-9])$'); }
     function report(d,key) {
-      return d.keys().hasAll(['uid','sid','no','category','message','status','moderatorNote','updatedAt','lastSubmittedAt'])
-        && d.keys().hasOnly(['uid','sid','no','category','message','status','moderatorNote','updatedAt','lastSubmittedAt'])
+      return d.keys().hasAll(['uid','sid','no','category','message','reporterName','status','moderatorNote','updatedAt','lastSubmittedAt'])
+        && d.keys().hasOnly(['uid','sid','no','category','message','reporterName','status','moderatorNote','updatedAt','lastSubmittedAt'])
+        && talkMember() && d.uid==me() && validName(d.reporterName)
+        && get(profile(me())).data.name==d.reporterName
         && ids(d) && d.uid==request.auth.uid && key==d.uid+'~'+d.sid+'~'+d.no && realQuestion(d.sid+'~'+d.no)
         && d.category in ['정답','해설','문제·선지','그림·표','기타']
         && d.message is string && d.message.size()>0 && d.message.size()<=4000

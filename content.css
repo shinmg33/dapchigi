@@ -21,17 +21,18 @@
 #reportForm #reportDetails{margin:14px 0;font-weight:600}
 #reportForm #reportMessage{font-size:1rem;font-weight:400;height:clamp(84px,calc(var(--available-h,100dvh) * .29),136px);min-height:60px}
 #reportQuestion{font-size:.875rem;color:var(--accent);font-weight:620;margin:18px 0 7px}
-#reportHelp,#reportForm .report-credit{font-size:.815rem;line-height:1.55;color:var(--muted);margin:14px 0 6px;word-break:keep-all;overflow-wrap:anywhere}
-#reportForm .report-credit{margin:0 0 16px}
-#reportForm :is(#reportLogin,#reportSend){border-radius:12px;font-weight:650;padding-inline:18px}
-#reportForm #reportSend{background:var(--accent-fill);color:white;border:0}
+#reportHelp,#reportForm .report-credit-help{font-size:.815rem;line-height:1.55;color:var(--muted);margin:14px 0 6px;word-break:keep-all;overflow-wrap:anywhere}
+#reportForm .report-credit-help{margin:0 0 16px}
+#reportIdentity,#reportProgressDetail .rp-decide .rp-credit{margin:10px 0 16px;padding:10px 12px;background:var(--accent-soft);color:var(--accent);border-radius:11px;font-size:.85rem;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+#reportForm :is(#reportLogin,#reportChooseName,#reportSend){border-radius:12px;font-weight:650;padding-inline:18px}
+#reportForm :is(#reportChooseName,#reportSend){background:var(--accent-fill);color:white;border:0}
 #reportForm #reportSend:disabled{opacity:.65}
 @media(max-width:430px){
   #reportCategory label{gap:9px;padding:12px}
   #reportCategory strong{font-size:.96rem}
   #reportCategory small{font-size:.82rem}
   #reportStatus:empty{display:none}
-  #reportStatus:empty+#reportLogin[hidden]+#reportSend{flex:1}
+  #reportStatus:empty~:is(#reportChooseName,#reportSend){flex:1}
 }
 @media(max-width:490px){#reportForm .content-buttons:has(#reportLogin:not([hidden])) #reportSend{display:none}}
 body:has(#reportDialog[open]){overflow:hidden}
