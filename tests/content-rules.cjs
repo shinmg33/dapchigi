@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path');
 const {initializeTestEnvironment,assertSucceeds,assertFails}=require('@firebase/rules-unit-testing');
-const {doc,setDoc,getDoc,getDocs,collection,query,where,deleteDoc,writeBatch,serverTimestamp,Timestamp,setLogLevel}=require('firebase/firestore');
+const {doc,setDoc,updateDoc,getDoc,getDocs,collection,query,where,deleteDoc,deleteField,writeBatch,serverTimestamp,Timestamp,setLogLevel}=require('firebase/firestore');
 setLogLevel('silent');
 (async()=>{
  const env=await initializeTestEnvironment({projectId:'demo-dapchigi',firestore:{host:'127.0.0.1',port:8080,rules:fs.readFileSync(path.join(__dirname,'../firestore.rules'),'utf8')}});
@@ -11,7 +11,12 @@ setLogLevel('silent');
  await env.withSecurityRulesDisabled(async c=>{await setDoc(doc(c.firestore(),'admins/editor'),{active:true});});
  const key='an~test-review',p=`corrections/${key}`;
  const value={sid:'an',no:'test-review',basis:'a'.repeat(64),explanation:'Reviewed source',reason:'Source contradiction',references:['https://example.com/evidence'],answerMode:'replace',answers:[2],enabled:true,revision:1,updatedAt:serverTimestamp()};
- function publish(db,data=value,actor='editor',history=true){const batch=writeBatch(db);batch.set(doc(db,p),data);if(history)batch.set(doc(db,`${p}/history/${data.revision}`),{correction:data,editorUid:actor,updatedAt:serverTimestamp()});return batch.commit();}
+ function publish(db,data=value,actor='editor',history=true,path=p){
+   const batch=writeBatch(db);
+   batch.set(doc(db,path),data);
+   if(history)batch.set(doc(db,`${path}/history/${data.revision}`),{correction:data,editorUid:actor,updatedAt:serverTimestamp()});
+   return batch.commit();
+ }
  await assertFails(setDoc(doc(a,'admins/reporter'),{active:true}));await assertFails(setDoc(doc(admin,'admins/reporter'),{active:true}));
  await assertFails(getDoc(doc(a,'admins/editor')));await assertSucceeds(getDoc(doc(a,'admins/reporter')));
  await assertFails(publish(a,value,'reporter'));await assertFails(publish(guest));await assertFails(publish(admin,value,'editor',false));
@@ -22,7 +27,7 @@ setLogLevel('silent');
  await assertFails(publish(admin,{...value,revision:3}));await assertFails(publish(admin,{...value,revision:2},'editor',false));
  await assertSucceeds(publish(admin,{...value,enabled:false,revision:2}));
  await assertFails(setDoc(doc(admin,`${p}/history/1`),{editorUid:'editor'}));await assertFails(deleteDoc(doc(admin,p)));await assertFails(deleteDoc(doc(admin,`${p}/history/1`)));
- const report={uid:'reporter',reporterName:'테스트학생',sid:'an',no:'pdf-0340',category:'해설',message:'Please review the source.',status:'open',moderatorNote:'',lastSubmittedAt:serverTimestamp(),updatedAt:serverTimestamp()},rp='reports/reporter~an~pdf-0340';
+ const report={uid:'reporter',reporterName:'테스트학생',sid:'an',no:'pdf-0340',category:'문제·선지',message:'Please review the source.',status:'open',moderatorNote:'',lastSubmittedAt:serverTimestamp(),updatedAt:serverTimestamp()},rp='reports/reporter~an~pdf-0340';
  function submit(db,data=report,limit=true,rpath=rp){const batch=writeBatch(db);batch.set(doc(db,rpath),data);if(limit)batch.set(doc(db,`reportLimits/${data.uid}`),{lastSubmittedAt:serverTimestamp()});return batch.commit();}
  async function checkIdentity(){
    const {reporterName,...missing}=report;
@@ -34,13 +39,109 @@ setLogLevel('silent');
  }
  await checkIdentity();
  await env.withSecurityRulesDisabled(async c=>{await setDoc(doc(c.firestore(),'talkProfiles/unverified'),{name:report.reporterName});});
+ const patch={stem:'바르게 복원된 발문은?',choices:['수정한 첫 보기','두 번째 보기','복구한 보기'],answers:[3],
+   answerMode:'replace',reason:'선지 누락',explanation:'세 번째 보기를 복원했습니다.',references:[]};
+ const community={...value,...patch,no:'pdf-0341',editorName:report.reporterName};
+ const publicPath='corrections/an~pdf-0341';
+ const direct=(db,fields={},actor='reporter',history=true)=>publish(db,{...community,...fields},actor,history,publicPath);
+ await assertFails(direct(guest));
+ await assertFails(direct(unverified,{},'unverified'));
+ await assertFails(direct(nonGoogle));
+ await assertFails(direct(b,{},'stranger'));
+ await assertFails(direct(a,{},'another'));
+ await assertFails(direct(a,{},'reporter',false));
+ await assertFails(publish(a,{...value,editorName:report.reporterName,revision:3},'reporter'));
+ for(const fields of [
+   {editorName:'다른학생'},{editorName:'관리자'},{reporterName:report.reporterName},{editorUid:'reporter'},
+   {enabled:false},{basis:'nonsense'},{revision:2},{no:'pdf-0342'},{stem:' '},{stem:'1'.repeat(8001)},
+   {choices:['가','나']},{choices:['가','','다']},{choices:['가','나',1]},
+   {choices:['가','나','다'.repeat(2001)]},{choices:Array(21).fill('가')},
+   {answers:[1,1]},{answers:[3,1]},{answers:[0]},{answers:[4]},{answers:[]},
+   {answerMode:'keep',answers:[]},{answerMode:'ungraded'},{stemMissing:true},
+   {stem:'원문에 발문이 복원되지 않았습니다.'},{references:['javascript:alert(1)']},{references:['https://name@example.com']},
+   {explanation:' '},{reason:' '},{updatedAt:Timestamp.fromMillis(0)}
+ ])await assertFails(direct(a,fields));
+ await assertSucceeds(direct(a));
+ await assertSucceeds(getDoc(doc(guest,publicPath)));
+ await assertFails(getDoc(doc(a,publicPath+'/history/1')));
+ await assertFails(getDoc(doc(b,publicPath+'/history/1')));
+ await assertFails(deleteDoc(doc(a,publicPath)));
+ await assertFails(deleteDoc(doc(a,publicPath+'/history/1')));
+ await assertFails(setDoc(doc(a,publicPath+'/history/2'),{editorUid:'reporter',updatedAt:serverTimestamp(),correction:{...community,revision:2}}));
+ await assertFails(direct(a,{revision:2,reason:'기여자만 변경'}));
+ await assertFails(direct(a,{revision:2,stem:'새 발문?',basis:'c'.repeat(64)}));
+ await assertFails(direct(a,{revision:2,stem:'새 발문?',enabled:false}));
+ await assertFails(direct(a,{revision:3,stem:'새 발문?'}));
+ await env.withSecurityRulesDisabled(c=>setDoc(doc(c.firestore(),'talkProfiles/stranger'),{name:'다른학생'}));
+ await assertSucceeds(direct(b,{revision:2,editorName:'다른학생',stem:'원문에 발문이 복원되지 않았습니다.',
+   stemMissing:true,answerMode:'ungraded',answers:[]},'stranger'));
+ await assertFails(direct(a,{revision:2,stem:'덮어쓰기?'}));
+ await assertSucceeds(direct(a,{revision:3,choices:Array.from({length:20},(_,i)=>String(i+1)),answers:[1,10,20]}));
+ await assertSucceeds(getDoc(doc(admin,publicPath+'/history/2')));
  await assertFails(submit(a,{...report,no:'test-review'},true,'reports/reporter~an~test-review'));
  await assertFails(submit(guest));await assertFails(submit(b));await assertFails(submit(a,report,false));await assertFails(submit(unverified,{...report,uid:'unverified'},true,'reports/unverified~an~pdf-0340'));
  await assertFails(submit(a,{...report,status:'resolved'}));await assertFails(submit(a,{...report,message:'x'.repeat(4001)}));await assertFails(submit(a,{...report,category:'forged'}));
  await assertSucceeds(submit(a));await assertFails(submit(a,{...report,message:'Immediate repeated submission'}));
  await assertSucceeds(getDoc(doc(a,rp)));await assertSucceeds(getDoc(doc(admin,rp)));await assertFails(getDoc(doc(b,rp)));await assertFails(getDoc(doc(guest,rp)));
  await assertSucceeds(getDocs(query(collection(a,'reports'),where('uid','==','reporter'))));await assertFails(getDocs(collection(a,'reports')));await assertSucceeds(getDocs(collection(admin,'reports')));
- const batch=writeBatch(admin);batch.update(doc(admin,rp),{status:'resolved',moderatorNote:'Corrected.',updatedAt:serverTimestamp()});await assertSucceeds(batch.commit());
+ await assertFails(updateDoc(doc(admin,rp),{status:'resolved',moderatorNote:'Corrected.',updatedAt:serverTimestamp()}));
+ await assertSucceeds(updateDoc(doc(admin,rp),{status:'reviewing',moderatorNote:'Please clarify.',automation:{phase:'clarify'},updatedAt:serverTimestamp()}));
+ await env.withSecurityRulesDisabled(c=>setDoc(doc(c.firestore(),'reportLimits/reporter'),{lastSubmittedAt:Timestamp.fromMillis(0)}));
+ const followUp={...report,previousNote:'Please clarify.',followUp:'세 번째 보기가 빠졌습니다.',suggestion:patch};
+ await assertFails(submit(a,{...followUp,previousNote:'바꾼 답변'}));
+ await assertFails(submit(a,{...followUp,message:'바꾼 원제보'}));
+ await assertFails(submit(a,{...followUp,suggestion:{...patch,answers:[4]}}));
+ await assertFails(submit(a,{...followUp,automation:{phase:'applied'}}));
+ await assertSucceeds(submit(a,followUp));
+ const id=rp.slice('reports/'.length),pub='corrections/an~pdf-0340';
+ const draftRef=doc(admin,'reportDrafts/'+id);
+ const draft={state:'requested',sid:report.sid,no:report.no,actor:'editor',updatedAt:serverTimestamp(),
+   lastSubmittedAt:(await getDoc(doc(admin,rp))).data().lastSubmittedAt,expectedRevision:0,
+   draft:{...patch,stem:'원문에 발문이 복원되지 않았습니다.',stemMissing:true,answerMode:'ungraded',answers:[]}};
+ await assertFails(setDoc(draftRef,{...draft,draft:{...draft.draft,answerMode:'replace',answers:[2]}}));
+ await assertSucceeds(setDoc(draftRef,draft));
+ await env.withSecurityRulesDisabled(c=>deleteDoc(doc(c.firestore(),'reportDrafts/'+id)));
+ const proposal={id:'e9985d25-c44b-49ae-94d1-f42278eb83a9',basis:value.basis,revision:0,manual:true,patch,
+   beforeStem:'기존 발문?',beforeChoices:['가','나'],beforeStemMissing:false,beforeAnswers:[1],
+   beforeAnswerMode:'keep',before:'해설',stemMissing:false,...patch};
+ const offer=(fields={})=>({status:'reviewing',moderatorNote:'',proposal,automation:{phase:'approval'},
+   updatedAt:serverTimestamp(),approvalRequested:false,previousNote:'Please clarify.',...fields});
+ const accept={automation:{phase:'requested'},approvalRequested:true,suggestion:patch,updatedAt:serverTimestamp()};
+ const hold={automation:{phase:'changes'},approvalRequested:false,updatedAt:serverTimestamp()};
+ await assertFails(updateDoc(doc(a,rp),offer()));
+ await assertFails(updateDoc(doc(admin,rp),offer({proposal:{...proposal,revision:1}})));
+ await assertFails(updateDoc(doc(admin,rp),offer({proposal:{...proposal,choices:['다른 보기']}})));
+ await assertFails(updateDoc(doc(admin,rp),offer({proposal:{...proposal,beforeStem:proposal.stem,
+   beforeChoices:proposal.choices,beforeAnswers:proposal.answers,beforeAnswerMode:proposal.answerMode}})));
+ await assertSucceeds(updateDoc(doc(admin,rp),offer()));
+ await assertFails(updateDoc(doc(admin,rp),accept));
+ await assertFails(updateDoc(doc(b,rp),accept));
+ await assertFails(updateDoc(doc(a,rp),{...accept,suggestion:{...patch,stem:'다른 발문?'}}));
+ await assertFails(updateDoc(doc(a,rp),{vote:'O',voteId:proposal.id,votedAt:serverTimestamp(),updatedAt:serverTimestamp()}));
+ await assertSucceeds(updateDoc(doc(a,rp),hold));
+ await assertFails(updateDoc(doc(a,rp),accept));
+ proposal.id='2e98b37e-1891-41a0-9212-197987667529';
+ await assertSucceeds(updateDoc(doc(admin,rp),offer()));
+ await assertSucceeds(updateDoc(doc(a,rp),accept));
+ await assertFails(updateDoc(doc(a,rp),hold));
+ await assertFails(setDoc(draftRef,draft));
+ const applied={status:'resolved',automation:{phase:'applied'},moderatorNote:'수정 완료',updatedAt:serverTimestamp(),
+   approvalRequested:false,appliedProposal:proposal,appliedRevision:1,proposal:deleteField(),suggestion:deleteField()};
+ const publishApproved=(fields={},meta={reportId:id})=>{
+   const data={...value,...patch,no:report.no,reporterName:report.reporterName,...fields};
+   const batch=writeBatch(admin);
+   batch.set(doc(admin,pub),data);
+   batch.set(doc(admin,pub+'/history/1'),{editorUid:'editor',updatedAt:serverTimestamp(),correction:data,...meta});
+   batch.update(doc(admin,rp),applied);
+   return batch.commit();
+ };
+ await assertFails(updateDoc(doc(admin,rp),applied));
+ await assertFails(publishApproved({stem:'승인한 발문과 다름'}));
+ await assertFails(publishApproved({reporterName:'다른학생'}));
+ await assertFails(publishApproved({},{reportId:'stranger~an~pdf-0340'}));
+ await assertFails(publishApproved({},{}));
+ await assertSucceeds(publishApproved());
+ await assertSucceeds(updateDoc(doc(admin,rp),{moderatorNote:'추가 안내',updatedAt:serverTimestamp()}));
  const forged=writeBatch(admin);forged.update(doc(admin,rp),{message:'Change the reporter words',updatedAt:serverTimestamp()});await assertFails(forged.commit());
  await env.withSecurityRulesDisabled(async c=>{
    const db=c.firestore();
@@ -52,6 +153,6 @@ setLogLevel('silent');
  await assertFails(deleteDoc(doc(admin,rp)));await assertFails(getDoc(doc(b,'reportLimits/reporter')));
  await env.withSecurityRulesDisabled(async c=>{await setDoc(doc(c.firestore(),'admins/editor'),{active:false});});
  await assertFails(publish(admin,{...value,revision:3}));
- console.log('Content rules passed: public corrections, private reports, verified nicknames, admin roles, atomic immutable history, rate limit, validation, moderation and revocation.');
+ console.log('Content rules passed: named direct edits, private follow-ups, manual approval and publication, immutable history, validation, moderation and revocation.');
  }finally{await env.cleanup();}
 })().catch(e=>{console.error(e);process.exit(1);});

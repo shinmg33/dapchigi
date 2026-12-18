@@ -5,24 +5,73 @@ service cloud.firestore {
     function admin() { return member() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)) && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true; }
     function ids(d) { return d.sid is string && d.sid.matches('^[a-z0-9_]{1,60}$') && d.no is string && d.no.matches('^[a-zA-Z0-9_-]{1,60}$'); }
     function url(u) { return u is string && u.size() <= 2000 && u.matches('^https://[^ /]+/?.*'); }
-    function references(r) {
-      return r is list && r.size() <= 5 && (r.size()<1 || url(r[0])) && (r.size()<2 || url(r[1]))
-        && (r.size()<3 || url(r[2])) && (r.size()<4 || url(r[3])) && (r.size()<5 || url(r[4]));
+    function reference(u) {
+      return u is string && u.size()<=2000 && u.matches('^https://[^/@\\s?#]+([/?#]\\S*)?$');
     }
-    function correction(d, key) {
-      return d.keys().hasAll(['sid','no','basis','explanation','reason','references','answerMode','answers','enabled','revision','updatedAt'])
-        && d.keys().hasOnly(['sid','no','basis','explanation','reason','references','answerMode','answers','enabled','revision','updatedAt'])
-        && ids(d) && key == d.sid+'~'+d.no && d.basis is string && d.basis.matches('^[a-f0-9]{64}$')
-        && d.explanation is string && d.explanation.size()>0 && d.explanation.size()<=40000
-        && d.reason is string && d.reason.size()>0 && d.reason.size()<=1000 && references(d.references)
-        && d.answers is list && d.answers.size()==d.answers.toSet().size()
-        && d.answers.hasOnly([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20])
-        && ((d.answerMode=='keep' && d.answers.size()==0) || (d.answerMode=='replace' && d.answers.size()>0))
-        && d.enabled is bool && d.revision is int && d.revision>0 && d.updatedAt==request.time;
+    function references(r) {
+      return r is list && r.size() <= 5 && (r.size()<1 || reference(r[0])) && (r.size()<2 || reference(r[1]))
+        && (r.size()<3 || reference(r[2])) && (r.size()<4 || reference(r[3])) && (r.size()<5 || reference(r[4]));
+    }
+    function cleanText(s,limit) {
+      return s is string && s.size()>0 && s.size()<=limit && s==s.trim();
+    }
+    function choice(c,i) { return c.size()<=i || cleanText(c[i],2000); }
+    function choices(c) {
+      return c is list && c.size()<=20
+        && choice(c,0) && choice(c,1) && choice(c,2) && choice(c,3) && choice(c,4)
+        && choice(c,5) && choice(c,6) && choice(c,7) && choice(c,8) && choice(c,9)
+        && choice(c,10) && choice(c,11) && choice(c,12) && choice(c,13) && choice(c,14)
+        && choice(c,15) && choice(c,16) && choice(c,17) && choice(c,18) && choice(c,19);
+    }
+    function answerSet(a,count) {
+      // Retain only selected numbers in canonical order, without duplicates.
+      let numbers=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
+      let allowed=numbers[0:count];
+      return a.size()>0 && a.size()<=count && a==allowed.removeAll(allowed.removeAll(a));
+    }
+    function patchFields(d) {
+      let missing=d.get('stemMissing',false);
+      return cleanText(d.explanation,40000) && cleanText(d.reason,1000)
+        && references(d.references) && d.references.size()==d.references.toSet().size()
+        && (!('stem' in d) || cleanText(d.stem,8000))
+        && missing is bool && missing==(d.get('stem','')=='원문에 발문이 복원되지 않았습니다.')
+        && (!missing || d.answerMode=='ungraded')
+        && (!('choices' in d) || (d.answerMode!='keep' && choices(d.choices)))
+        && d.answers is list && ((d.answerMode in ['keep','ungraded'] && d.answers.size()==0)
+          || (d.answerMode=='replace' && answerSet(d.answers,'choices' in d ? d.choices.size() : 20)));
+    }
+    function patch(d) {
+      return d is map && d.keys().hasOnly(['explanation','reason','references','answerMode','answers','stem','choices','stemMissing'])
+        && patchFields(d);
+    }
+    function namedMember(name) {
+      return talkMember() && validName(name) && get(profile(me())).data.name==name;
+    }
+    function communityEdit(d,key) {
+      return namedMember(d.editorName) && !('reporterName' in d) && d.enabled && realQuestion(key)
+        && (resource==null || (d.basis==resource.data.basis
+          && d.diff(resource.data).affectedKeys().hasAny(['stem','choices','stemMissing','answerMode','answers','explanation','enabled'])));
+    }
+    function correction(d,key) {
+      return d.keys().hasOnly(['sid','no','basis','explanation','reason','references','answerMode','answers',
+          'stem','choices','stemMissing','editorName','reporterName','enabled','revision','updatedAt'])
+        && ids(d) && key==d.sid+'~'+d.no && d.basis is string && d.basis.matches('^[a-f0-9]{64}$')
+        && d.enabled is bool && d.revision is int && d.revision>0 && d.updatedAt==request.time
+        && ('editorName' in d ? communityEdit(d,key) : admin() && (!('reporterName' in d) || validName(d.reporterName)))
+        && patchFields(d);
+    }
+    function creditedReport(id,key,d) {
+      let r=getAfter(/databases/$(database)/documents/reports/$(id)).data;
+      return id==r.uid+'~'+key && r.updatedAt==request.time && r.status=='resolved' && r.automation.phase=='applied'
+        && get(/databases/$(database)/documents/reports/$(id)).data.get('approvalRequested',false)
+        && r.appliedRevision==d.revision && r.get('reporterName','')==d.get('reporterName','')
+        && (!('reporterName' in d) || get(profile(r.uid)).data.name==d.reporterName);
     }
     function auditMatches(key,d) {
       let h=getAfter(/databases/$(database)/documents/corrections/$(key)/history/$(string(d.revision))).data;
-      return h.correction==d && h.editorUid==request.auth.uid && h.updatedAt==request.time;
+      return h.correction==d && h.editorUid==request.auth.uid && h.updatedAt==request.time
+        && ('reportId' in h ? admin() && !('editorName' in d) && creditedReport(h.reportId,key,d)
+                            : !('reporterName' in d));
     }
     match /admins/{uid} {
       allow get: if request.auth != null && request.auth.uid==uid;
@@ -30,13 +79,14 @@ service cloud.firestore {
     }
     match /corrections/{key} {
       allow read: if true;
-      allow create: if admin() && correction(request.resource.data,key) && request.resource.data.revision==1 && auditMatches(key,request.resource.data);
-      allow update: if admin() && correction(request.resource.data,key) && request.resource.data.revision==resource.data.revision+1 && auditMatches(key,request.resource.data);
+      allow create: if request.resource.data.revision==1 && correction(request.resource.data,key) && auditMatches(key,request.resource.data);
+      allow update: if request.resource.data.revision==resource.data.revision+1 && correction(request.resource.data,key) && auditMatches(key,request.resource.data);
       allow delete: if false;
       match /history/{revision} {
         allow read: if admin();
-        allow create: if admin() && request.resource.data.keys().hasOnly(['correction','editorUid','updatedAt'])
+        allow create: if member() && request.resource.data.keys().hasOnly(['correction','editorUid','updatedAt','reportId'])
           && request.resource.data.editorUid==request.auth.uid && request.resource.data.updatedAt==request.time
+          && request.resource.data.correction.updatedAt==request.time
           && revision==string(request.resource.data.correction.revision)
           && getAfter(/databases/$(database)/documents/corrections/$(key)).data==request.resource.data.correction;
         allow update, delete: if false;
@@ -66,15 +116,22 @@ service cloud.firestore {
         key.matches('^path_cheonan1~pdf-00(0[1-9]|1[0-9]|2[0-6])$') ||
         key.matches('^path_cheonan2~photo-0(0[1-9]|1[0-7])$') ||
         key.matches('^neuro~([12]([0-9])?|3(0)?|[4-9])$'); }
+    function followUp(d,old) {
+      return !('vote' in old) && !old.get('approvalRequested',false)
+        && d.message==old.message && d.category==old.category
+        && cleanText(d.followUp,4000) && d.previousNote==(old.moderatorNote!='' ? old.moderatorNote : old.get('previousNote',''))
+        && (!('suggestion' in d) || patch(d.suggestion));
+    }
     function report(d,key) {
       return d.keys().hasAll(['uid','sid','no','category','message','reporterName','status','moderatorNote','updatedAt','lastSubmittedAt'])
-        && d.keys().hasOnly(['uid','sid','no','category','message','reporterName','status','moderatorNote','updatedAt','lastSubmittedAt'])
-        && talkMember() && d.uid==me() && validName(d.reporterName)
-        && get(profile(me())).data.name==d.reporterName
+        && d.keys().hasOnly(['uid','sid','no','category','message','reporterName','status','moderatorNote','updatedAt','lastSubmittedAt',
+             'followUp','previousNote','suggestion'])
+        && namedMember(d.reporterName)
         && ids(d) && d.uid==request.auth.uid && key==d.uid+'~'+d.sid+'~'+d.no && realQuestion(d.sid+'~'+d.no)
         && d.category in ['정답','해설','문제·선지','그림·표','기타']
         && d.message is string && d.message.size()>0 && d.message.size()<=4000
-        && d.status=='open' && d.moderatorNote=='' && d.updatedAt==request.time && d.lastSubmittedAt==request.time;
+        && d.status=='open' && d.moderatorNote=='' && d.updatedAt==request.time && d.lastSubmittedAt==request.time
+        && (!d.keys().hasAny(['followUp','previousNote','suggestion']) || (resource!=null && followUp(d,resource.data)));
     }
     function rate() {
       let p=/databases/$(database)/documents/reportLimits/$(request.auth.uid);
@@ -84,7 +141,7 @@ service cloud.firestore {
     function reporterVote() {
       let d = request.resource.data;
       let old = resource.data;
-      return member() && old.uid == request.auth.uid && old.status == 'reviewing'
+      return member() && old.uid == request.auth.uid && old.status == 'reviewing' && !old.get('proposal',{}).get('manual',false)
         && old.automation.phase == 'approval' && old.moderatorNote == '' && !('vote' in old)
         && d.diff(old).affectedKeys().hasOnly(['vote','voteId','votedAt','updatedAt'])
         && d.vote in ['O','X'] && d.voteId == old.proposal.id && d.voteId is string
@@ -94,30 +151,93 @@ service cloud.firestore {
       function current(d) {
         let r=get(/databases/$(database)/documents/reports/$(id)).data;
         return d.sid==r.sid && d.no==r.no && d.lastSubmittedAt==r.lastSubmittedAt
-          && r.status in ['open','reviewing'] && r.get('automation',{}).get('phase','')!='approval';
+          && r.status in ['open','reviewing'] && !r.get('approvalRequested',false)
+          && !(r.get('automation',{}).get('phase','') in ['approval','requested']);
       }
       function validDraft(d) {
         return d.keys().hasOnly(['sid','no','actor','lastSubmittedAt','expectedRevision','draft','updatedAt','state'])
           && d.actor==request.auth.uid && d.updatedAt==request.time && d.state=='requested'
-          && d.expectedRevision is int && d.expectedRevision>=0 && d.draft is map
-          && d.draft.keys().hasOnly(['explanation','reason','references','answerMode','answers'])
-          && d.draft.explanation is string && d.draft.explanation.size()>0 && d.draft.explanation.size()<=40000
-          && d.draft.reason is string && d.draft.reason.size()>0 && d.draft.reason.size()<=1000
-          && references(d.draft.references) && d.draft.answers is list
-          && d.draft.answerMode in ['keep','replace'] && current(d);
+          && d.expectedRevision is int && d.expectedRevision>=0 && current(d) && patch(d.draft);
       }
       allow get: if admin();
       allow create: if admin() && validDraft(request.resource.data);
       allow update: if admin() && resource.data.state!='requested' && validDraft(request.resource.data);
     }
+    // A manual proposal is private. A reporter can accept exactly that patch
+    // or return it. A reply alone cannot change a report to "applied".
+    function comparisonChanged(p,category) {
+      return p.stem!=p.beforeStem || p.stemMissing!=p.beforeStemMissing || p.choices!=p.beforeChoices
+        || p.answers!=p.beforeAnswers || (p.answerMode=='ungraded')!=(p.beforeAnswerMode=='ungraded')
+        || (!(category in ['문제·선지','그림·표','정답']) && p.explanation!=p.before);
+    }
+    function manualProposal(p,key,category) {
+      let path=/databases/$(database)/documents/corrections/$(key);
+      return p is map && p.keys().hasOnly(['id','manual','patch','basis','revision','beforeStem','beforeChoices',
+          'beforeStemMissing','beforeAnswers','beforeAnswerMode','before','stem','choices','stemMissing','answers',
+          'answerMode','explanation','references','reason'])
+        && p.manual==true && p.id is string && p.id.matches('^[a-fA-F0-9]{8}(-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}$')
+        && p.basis is string && p.basis.matches('^[a-f0-9]{64}$')
+        && p.revision is int && p.revision==(exists(path) ? get(path).data.revision : 0)
+        && p.before is string && p.beforeAnswers is list && p.beforeStem is string && p.beforeChoices is list
+        && p.stem is string && p.choices is list && p.answers is list
+        && p.explanation==p.patch.explanation && p.reason==p.patch.reason && p.references==p.patch.references
+        && p.answerMode==p.patch.answerMode && (p.answerMode=='keep' || p.answers==p.patch.answers)
+        && p.stem==p.patch.get('stem',p.stem) && p.choices==p.patch.get('choices',p.choices)
+        && p.stemMissing==p.patch.get('stemMissing',p.stemMissing) && comparisonChanged(p,category) && patch(p.patch);
+    }
+    function sendProposal(d,old) {
+      return old.status in ['open','reviewing'] && old.get('automation',{}).get('phase','')!='approval'
+        && d.diff(old).affectedKeys().hasOnly(['status','moderatorNote','proposal','automation','updatedAt',
+          'approvalRequested','previousNote','vote','voteId','votedAt'])
+        && !d.keys().hasAny(['vote','voteId','votedAt'])
+        && d.status=='reviewing' && d.moderatorNote=='' && d.automation=={'phase':'approval'}
+        && d.approvalRequested==false && d.updatedAt==request.time
+        && d.previousNote==(old.moderatorNote!='' ? old.moderatorNote : old.get('previousNote',''))
+        && d.proposal.id!=old.get('proposal',{}).get('id','') && manualProposal(d.proposal,d.sid+'~'+d.no,d.category);
+    }
+    function manualVote(d,old) {
+      return member() && old.uid==me() && old.status=='reviewing' && old.moderatorNote==''
+        && old.get('automation',{}).get('phase','')=='approval' && old.proposal.manual==true
+        && old.approvalRequested==false && !('vote' in old) && d.updatedAt==request.time
+        && (d.approvalRequested==true
+          ? d.automation=={'phase':'requested'} && d.suggestion==old.proposal.patch
+            && d.diff(old).affectedKeys().hasOnly(['automation','approvalRequested','suggestion','updatedAt'])
+          : d.approvalRequested==false && d.automation=={'phase':'changes'}
+            && d.diff(old).affectedKeys().hasOnly(['automation','updatedAt']));
+    }
+    function publishReviewed(d,old,id) {
+      let key=old.sid+'~'+old.no;
+      let c=getAfter(/databases/$(database)/documents/corrections/$(key)).data;
+      return old.status=='reviewing' && old.automation.phase=='requested' && old.approvalRequested==true
+        && old.proposal.manual==true && old.suggestion==old.proposal.patch
+        && d.diff(old).affectedKeys().hasOnly(['status','moderatorNote','automation','updatedAt',
+          'approvalRequested','appliedProposal','appliedRevision','proposal','suggestion'])
+        && d.get('proposal',old.proposal)==old.proposal && d.get('suggestion',old.suggestion)==old.suggestion
+        && d.status=='resolved' && d.automation=={'phase':'applied'} && d.updatedAt==request.time
+        && cleanText(d.moderatorNote,2000) && d.approvalRequested==false
+        && d.appliedProposal==old.proposal && d.appliedRevision==old.proposal.revision+1
+        && c.enabled && c.updatedAt==request.time && c.revision==d.appliedRevision && c.basis==old.proposal.basis
+        && c.diff(old.suggestion).affectedKeys().hasOnly(['sid','no','revision','basis','updatedAt','enabled','reporterName'])
+        && getAfter(/databases/$(database)/documents/corrections/$(key)/history/$(string(c.revision))).data.reportId==id;
+    }
+    function reply(d,old) {
+      return old.get('automation',{}).get('phase','')!='approval' && !old.get('approvalRequested',false)
+        && d.moderatorNote is string && d.moderatorNote.size()<=2000 && d.updatedAt==request.time
+        && ((d.diff(old).affectedKeys().hasOnly(['status','moderatorNote','updatedAt'])
+            && (d.status in ['open','reviewing','dismissed'] || (old.status=='resolved' && d.status=='resolved')))
+          || (d.diff(old).affectedKeys().hasOnly(['status','moderatorNote','updatedAt','automation'])
+            && old.status in ['open','reviewing'] && d.status=='reviewing' && d.automation=={'phase':'clarify'}
+            && cleanText(d.moderatorNote,1000)));
+    }
     match /reports/{key} {
       allow update: if reporterVote();
+      allow update: if manualVote(request.resource.data,resource.data);
       allow read: if request.auth != null && (resource.data.uid==request.auth.uid || admin());
       allow create: if member() && report(request.resource.data,key) && rate();
-      allow update: if (member() && resource.data.uid==request.auth.uid && report(request.resource.data,key) && rate())
-        || (admin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','moderatorNote','updatedAt'])
-          && request.resource.data.status in ['open','reviewing','resolved','dismissed']
-          && request.resource.data.moderatorNote is string && request.resource.data.moderatorNote.size()<=2000 && request.resource.data.updatedAt==request.time);
+      allow update: if member() && resource.data.uid==request.auth.uid && report(request.resource.data,key) && rate();
+      allow update: if admin() && (reply(request.resource.data,resource.data)
+        || sendProposal(request.resource.data,resource.data)
+        || (resource.data.get('approvalRequested',false) && publishReviewed(request.resource.data,resource.data,key)));
       allow delete: if false;
     }
     match /reportReviews/{id} {
