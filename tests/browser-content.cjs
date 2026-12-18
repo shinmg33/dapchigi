@@ -277,6 +277,57 @@ const errors=[],pages=[];let browser,env;
    return SCHContent.publishReviewed(r,SCHContent.originals.get('an~pdf-0342'),r.suggestion,0);
  },pendingKey),1);
  console.log('Verified anonymous approval, rejection and legacy pending requests.');
+ // A waiting proposal is editable. Only an explicit administrator action can
+ // turn the new draft into a public revision with a matching private receipt.
+ const unsolved=await admin.evaluate(()=>[...SCHContent.originals.values()].find(q=>q.sid==='an'&&
+   q.no.startsWith('pdf-')&&!['pdf-0333','pdf-0340','pdf-0342'].includes(q.no)&&
+   !q.stemMissing&&q.stem&&q.choices.length===5&&!SCHContentCore.fixedChoices(q)).no);
+ const reviewKey=await offerLegacy(unsolved);
+ await proposeLegacy(reviewKey);
+ await admin.locator('#refreshReports').click();
+ await admin.locator('.admin-report').filter({hasText:'제보자 승인 대기'}).filter({hasText:legacy.uid}).locator('.edit-report').click();
+ await admin.waitForFunction(()=>document.querySelector('#editStem').value==='복원한 질문?');
+ assert(await admin.locator('#publishCorrection').isHidden());
+ assert(await admin.locator('#publishAsAdmin').isEnabled());
+ assert(await admin.locator('#beforeQuestion').evaluate(el=>el.getBoundingClientRect().right<document.querySelector('#editStem').getBoundingClientRect().left));
+ const beforeEdit=await admin.locator('#beforeQuestion').innerText();
+ await admin.locator('#switchEditor').click();
+ const whole=admin.locator('#editAll');
+ await whole.fill('[지문]\n잘못된 입력');
+ await admin.locator('#publishAsAdmin').click();
+ assert.match(await admin.locator('#combinedError').textContent(),/보기/);
+ await whole.fill('[지문]\n관리자가 고친 질문?\n[보기]\n첫 보기\n둘째 보기\n[해설]\n관리자 해설 <b>그대로</b>');
+ await admin.locator('[name=answerMode][value=replace]').check();
+ await admin.locator('#editAnswers input[value="1"]').check();
+ await admin.locator('#switchEditor').click();
+ assert.equal(await admin.locator('#editStem').inputValue(),'관리자가 고친 질문?');
+ assert.equal(await admin.locator('#beforeQuestion').innerText(),beforeEdit);
+ await admin.locator('#previewCorrection').click();
+ assert.equal(await admin.locator('#correctionPreview b').count(),0);
+ assert.equal(await anon.evaluate(async no=>(await SCHContent.db.doc('corrections/an~'+no).get({source:'server'})).exists,unsolved),false);
+ await admin.locator('#publishAsAdmin').click();
+ await admin.waitForFunction(()=>document.querySelector('#editorStatus').textContent.includes('관리자 검수로 게시했습니다'));
+ assert(await anon.evaluate(async key=>{
+   const r=(await SCHContent.db.doc('reports/'+key).get({source:'server'})).data();
+   const d=(await SCHContent.db.doc('corrections/an~'+r.no).get({source:'server'})).data();
+   return r.adminReviewed&&r.status==='resolved'&&r.automation.phase==='applied'&&!r.proposal&&!r.vote&&
+     r.appliedProposal.stem===d.stem&&d.stem==='관리자가 고친 질문?'&&d.choices.length===2&&
+     d.answers[0]===1&&r.appliedRevision===d.revision&&d.revision===1;
+ },reviewKey));
+ const [studyTab]=await Promise.all([admin.context().waitForEvent('page'),admin.locator('#questionLink').click()]);
+ await studyTab.waitForURL('**/*question='+unsolved);
+ await admin.locator('#adminSubject').selectOption('an');
+ await admin.locator('#adminSearch').fill('340');
+ await admin.locator('#adminResults button[data-question="pdf-0340"]').click();
+ await admin.waitForFunction(()=>!document.querySelector('#editStem').disabled);
+ assert.equal(await admin.locator('#editStem').inputValue(),'제보로 다시 수정한 질문?');
+ await admin.locator('#questionLink').click();
+ await studyTab.waitForURL('**/*question=pdf-0340',{timeout:8000});
+ assert.equal(admin.context().pages().length,2);
+ await studyTab.close();
+ await admin.setViewportSize({width:390,height:844});
+ assert(await admin.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'editor fits mobile');
+ console.log('Verified pending administrator publication, combined editor, side-by-side comparison and tab reuse.');
  // Administrator sign-out removes private report content and editor drafts from DOM.
  await learner.evaluate(()=>firebase.auth().signOut());
  await learner.waitForFunction(()=>document.querySelector('#accountUid').textContent==='');

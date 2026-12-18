@@ -6,13 +6,15 @@
   const date=value=>value?.toDate ? value.toDate().toLocaleString('ko-KR') : '';
   const questionLabel=q=>`${window.SCHSubjects.number(q)}번 · ${q.source}`;
   const sourceText=C.explanationOf;
-  // A report-bound edit must remain a proposal, including after a refresh or history restore.
+  // Keep report identity across drafts, history restores and reloads. Only the
+  // explicit review action may publish a pending report without a reporter vote.
   let editReport=null, active=null, originalHash='', lastStem='', editorChoices=[], previewed=null;
   const publishHelp=$('correctionHelp').textContent;
   const mode=value=>document.querySelector('[name=answerMode][value='+value+']');
   const selectedMode=()=>document.querySelector('[name=answerMode]:checked').value;
   const pendingVote=r=>r?.status==='reviewing'&&!r.approvalRequested&&r.automation?.phase==='approval';
-  const canPropose=r=>r && ['open','reviewing'].includes(r.status) && !pendingVote(r);
+  const unresolved=r=>!!r&&['open','reviewing'].includes(r.status);
+  const canPropose=r=>unresolved(r)&&!pendingVote(r);
   const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   const lockedMedia=()=>!!(Object.keys(q?.choiceMedia||{}).length||q?.choiceMediaMissing?.length);
   function contextText(r){
@@ -23,16 +25,16 @@
   function editMode(context){
     editReport=context;
     $('reportEditContext').hidden=!context;
+    $('reportEditLabel').textContent=pendingVote(context)?'제보자 확인 대기 · 관리자 검수 가능':'제보 검수';
     $('reportEditMessage').textContent=context?contextText(context):'';
     $('loadSuggestion').hidden=!context?.suggestion;
     $('loadSuggestion').textContent=context?.approvalRequested?'반영 요청 확인':'제보자 수정안 불러오기';
     $('loadProposal').hidden=!context?.proposal;
     $('publishCorrection').textContent=context?'제보자에게 수정안 보내기':'정정 내용 게시';
-    $('correctionHelp').textContent=!context?publishHelp:context.approvalRequested?
-      '제보자가 반영을 요청했습니다. 출처와 수정 전후를 확인하고, 그대로 게시하거나 변경한 내용을 제보자에게 다시 보내세요.':
-      canPropose(context)?
-      '지문, 보기, 정답, 해설을 제보자가 먼저 확인합니다. 제보자가 승인할 때까지 공개 문항은 바뀌지 않습니다.':
-      pendingVote(context)?'제보자가 수정안을 확인하고 있습니다.':'처리가 끝난 제보입니다.';
+    $('publishCorrection').classList.toggle('private-proposal',!!context);
+    $('correctionHelp').textContent=!context?publishHelp:!unresolved(context)?'처리가 끝난 제보입니다. 문항 찾기에서 추가로 편집할 수 있습니다.':
+      pendingVote(context)?'제보자가 확인 중입니다. 관리자가 검수 후 게시하면 대기 중인 요청이 종료되고 모두에게 반영됩니다.':
+      '관리자 검수 후 게시하면 바로 공개됩니다. 제보자에게 먼저 확인받으려면 미리보기 후 수정안을 보내세요.';
   }
   function controls(){
     const blocked=busy||!loaded||!api.state.admin;
@@ -41,7 +43,10 @@
     const agreed=canPropose(editReport)&&editReport.approvalRequested&&previewed&&matchesSuggestion(previewed);
     $('publishReviewed').hidden=!agreed;
     $('publishReviewed').disabled=!agreed||blocked||!navigator.onLine;
-    $('publishCorrection').hidden=!!agreed;
+    $('publishCorrection').hidden=!!agreed||!!editReport&&!canPropose(editReport);
+    $('publishAsAdmin').hidden=!unresolved(editReport)||!!agreed;
+    $('publishAsAdmin').disabled=blocked||!navigator.onLine;
+    $('switchEditor').disabled=blocked;
     $('publishCorrection').disabled=blocked||!navigator.onLine||!!(editReport&&(!canPropose(editReport)||!previewed));
     $('previewCorrection').disabled=blocked;
     $('withdrawCorrection').disabled=blocked||!navigator.onLine;
@@ -69,6 +74,7 @@
     if(identity!==next){
       identity=next;++editorRun;++reportsRun;loaded=false;dirty=false;q=null;published=null;previewed=active=null;editMode(null);
       editorChoices=[];lastStem=originalHash='';$('editAnswers').replaceChildren();$('editorStatus').textContent='';
+      baseline=[];$('beforeQuestion').replaceChildren();$('editChanges').textContent='';$('combinedError').textContent='';
       completed=false;reportCursor=null;$('reportsStatus').textContent='';$('moreReports').hidden=true;
       $('reportsList').replaceChildren();$('correctionHistory').replaceChildren();$('correctionForm').reset();$('correctionPreview').replaceChildren();$('editor').hidden=true;
       watchReviews();
@@ -83,7 +89,11 @@
     const sid=$('adminSubject').value, text=$('adminSearch').value.trim().toLowerCase();
     const all=window.SCHSubjects.subjects.find(s=>s.id===sid)?.items||[];
     const rows=all.filter(item=>!text||(/^\d+$/.test(text)?window.SCHSubjects.number(item)===text:`${item.no} ${item.source} ${item.stem}`.toLowerCase().includes(text)));
-    $('adminResults').replaceChildren(...rows.slice(0,30).map(item=>{const b=node('button',questionLabel(item));b.type='button';b.onclick=()=>selectQuestion(item);return b;}));
+    $('adminResults').replaceChildren(...rows.slice(0,30).map(item=>{
+      const b=node('button');b.type='button';b.dataset.question=item.no;
+      b.append(node('span',questionLabel(item)),node('span','직접 편집'));
+      b.onclick=()=>openEditor(item);return b;
+    }));
     $('searchStatus').textContent=`${rows.length}개 문항${rows.length>30?' · 상위 30개 표시, 검색어를 더 입력하세요.':''}`;
   }
   $('adminSubject').onchange=search;$('adminSearch').oninput=search;
@@ -105,6 +115,72 @@
     $('editChoiceHelp').textContent=lockedMedia()?'그림과 보기 번호가 연결된 문항입니다. 보기 순서와 내용은 원문에서만 바꿀 수 있습니다.':
       '보기를 번호 없이 한 줄에 하나씩 입력하세요. 빈 줄은 제외합니다. 현재 '+choices.length+'개 / 최대 20개';
   }
+  function selection(){
+    return [...$('editAnswers').querySelectorAll('input:checked')].map(i=>Number(i.value));
+  }
+  function currentFields(){
+    const current=C.effective(q,active);
+    return [current.stem,current.choices,current.stemMissing||active?.answerMode==='ungraded'?null:current.answer,
+      active?.explanation||sourceText(q)];
+  }
+  const headings=['지문·발문','보기','정답','해설'];
+  let baseline=[];
+  function showBaseline(){
+    baseline=currentFields();
+    const [stem,choices,answer,explanation]=baseline;
+    $('beforeQuestion').replaceChildren(...[stem||'발문 없음',choices.map((s,i)=>(i+1)+'. '+s).join('\n')||'보기 없음',
+      answer===null?'채점 보류':answer.join(', ')||'미지정',explanation||'해설 없음'].map((value,i)=>{
+      const block=node('div');block.append(node('h4',headings[i]),node('p',value));return block;
+    }));
+    $('beforeQuestion').parentElement.scrollTop=0;
+  }
+  function showChanges(){
+    const answers=selectedMode()==='ungraded'?null:selectedMode()==='replace'?selection():q.answer;
+    const values=[$('editStem').value,editorChoices,answers,$('editExplanation').value];
+    const changed=headings.filter((_,i)=>{
+      const different=!same(values[i],baseline[i]);
+      $('beforeQuestion').children[i].classList.toggle('changed',different);
+      return different;
+    });
+    $('editChanges').textContent=changed.length?'변경한 항목 · '+changed.join(', '):'현재 문항과 같습니다.';
+  }
+  function combined(enabled){
+    $('combinedEditor').hidden=!enabled;
+    $('fieldEditor').hidden=$('explanationField').hidden=enabled;
+    $('editExplanation').required=!enabled;
+    $('switchEditor').textContent=enabled?'항목별로 편집':'한 칸에서 편집';
+    $('combinedError').textContent='';
+    $('editAll').setCustomValidity('');
+    $('editAll').value=enabled?['[지문]',$('editStem').value,'[보기]',$('editChoices').value,'[해설]',$('editExplanation').value].join('\n'):'';
+  }
+  function syncCombined(){
+    const text=$('editAll').value;
+    const markers=[...text.matchAll(/^\[(지문|보기|해설)\][ \t]*$/gm)];
+    let error='';
+    if(markers.map(m=>m[1]).join()!=='지문,보기,해설'||text.slice(0,markers[0].index).trim()){
+      error='[지문], [보기], [해설]을 이 순서로 한 줄씩 남겨 주세요.';
+    }else{
+      const [stem,choices,explanation]=markers.map((m,i)=>text.slice(m.index+m[0].length,markers[i+1]?.index).trim());
+      if(lockedMedia()&&choices!==choiceLines(q.choices).trim())error='그림이 연결된 보기는 원래대로 유지해 주세요.';
+      else{
+        $('editStem').value=stem;
+        $('editStemMissing').checked=stem===C.MISSING_STEM;
+        $('editChoices').value=lockedMedia()?choiceLines(q.choices):choices;
+        $('editExplanation').value=explanation;
+        if($('editStemMissing').checked)mode('ungraded').checked=true;
+      }
+    }
+    $('combinedError').textContent=error;
+    $('editAll').setCustomValidity(error);
+    return !error;
+  }
+  $('switchEditor').onclick=()=>{
+    if(!loaded||busy)return;
+    if(!$('combinedEditor').hidden&&!syncCombined())return $('editAll').reportValidity();
+    const enable=$('combinedEditor').hidden;
+    combined(enable);
+    if(enable)$('editAll').focus();
+  };
   function fill(d){
     const missing=d?.stemMissing??!!q.stemMissing;
     lastStem=missing?q.stem:(d?.stem??q.stem);
@@ -123,24 +199,39 @@
     $('missingPromptDetail').textContent=$('splitMissingPrompt').hidden?
       '원문의 발문과 보기를 대조하세요. 질문이 복원되지 않았다면 아래에서 채점을 보류할 수 있습니다.':
       '지문에 보기로 추정되는 문장 '+candidates.length+'개가 붙어 있습니다. 원문에 발문이 없는지 확인하고, 맞다면 아래 버튼으로 초안을 만드세요.';
+    combined(false);showBaseline();showChanges();
     previewed=null;$('correctionPreview').hidden=true;controls();
   }
-  function restoreDraft(data,label){
+  function restoreDraft(data,label,automatic=false){
     if(!q||busy||!loaded||!api.state.admin||!data)return;
     try{
       const clean=C.normalize(data,q.choices.length);
       if(lockedMedia()&&clean.choices&&!same(clean.choices,q.choices))throw Error('그림이 연결된 보기는 임의로 변경할 수 없습니다.');
       if(dirty&&!confirm('편집 중인 내용을 '+label+'으로 바꿀까요?'))return;
-      fill(clean);dirty=true;
-      $('editorStatus').textContent=label+' 불러오기 완료. 미리보기에서 내용을 확인하세요.';
+      fill(clean);dirty=!automatic;
+      $('editorStatus').textContent=label+'을 불러왔습니다. 아직 게시되지 않았습니다.';
       preview();
-      $('correctionPreview').scrollIntoView({block:'nearest'});
+      if(!automatic)$('afterTitle').scrollIntoView({block:'nearest'});
     }catch(e){$('editorStatus').textContent=e.message;}
   }
   $('loadSuggestion').onclick=()=>restoreDraft(editReport?.suggestion,'제보자 수정안');
+  function proposalCurrent(p){
+    if(p.manual||p.basis!=null||p.revision!=null)return p.basis===originalHash&&p.revision===revision;
+    const [stem,choices,answer,explanation]=currentFields();
+    return p.before===explanation&&same(p.beforeAnswers,(answer||[]).slice().sort((a,b)=>a-b))&&
+      (p.beforeStem===undefined||p.beforeStem===stem)&&(!p.beforeChoices||same(p.beforeChoices,choices))&&
+      (p.beforeAnswerMode===undefined||((p.beforeAnswerMode==='ungraded')===(answer===null)));
+  }
+  function proposalDraft(p){
+    if(p.patch)return p.patch;
+    const d={...active,...p,answerMode:p.answerMode||(p.answers?.length?'replace':'ungraded')};
+    if(same(d.choices,q.choices))delete d.choices;
+    return d;
+  }
   $('loadProposal').onclick=()=>{
     const p=editReport?.proposal;if(!p)return;
-    restoreDraft(p.patch||{...p,answerMode:p.answerMode||(p.answers?.length?'replace':'ungraded')},'이전 수정안');
+    if(!proposalCurrent(p)&&!confirm('이전 판의 수정안입니다. 최신 변경이 사라지지 않도록 비교하며 편집할까요?'))return;
+    restoreDraft(proposalDraft(p),'이전 수정안');
   };
   $('splitMissingPrompt').onclick=()=>{
     if(!q||busy||!loaded||!api.state.admin)return;
@@ -169,15 +260,16 @@
       fig.append(link,node('figcaption',label+' · 눌러서 원본 크기로 보기'));return fig;
     }));
   }
-  function openReport(item,id,report){
+  function openEditor(item,context=null){
     const previous=editorRun;
-    selectQuestion(item,false,{...report,id});
+    selectQuestion(item,false,context);
     if(previous!==editorRun){
       $('editorTitle').tabIndex=-1;
       $('editorTitle').focus({preventScroll:true});
       $('editor').scrollIntoView({block:'start'});
     }
   }
+  const openReport=(item,id,report)=>openEditor(item,{...report,id});
   async function selectQuestion(item, force=false, context=null){
     if(busy)return;
     if(dirty&&!force&&!confirm('저장하지 않은 편집 내용을 닫고 문항을 바꿀까요?'))return;
@@ -185,6 +277,7 @@
     const run=++editorRun;q=api.originals.get(C.key(item.sid,item.no));loaded=false;dirty=false;published=null;revision=0;
     $('editor').hidden=false;$('editorTitle').textContent=questionLabel(q);$('editorStatus').textContent='현재 게시본 확인 중…';$('correctionHistory').replaceChildren();$('withdrawCorrection').hidden=true;
     $('questionLink').href='index.html?'+new URLSearchParams({subject:q.sid,question:q.no});
+    for(const b of $('adminResults').children)b.setAttribute('aria-current',String($('adminSubject').value===q.sid&&b.dataset.question===String(q.no)));
     $('adminOriginal').textContent=`${q.sharedCase?.text ? q.sharedCase.text+'\n\n' : ''}${q.stem}\n\n${q.choices.map((c,i)=>`${i+1}. ${c}`).join('\n')}\n\n앱 기본 정답: ${q.answer.join(', ')||'미지정'}\n\n원문 해설\n${sourceText(q)}`;
     sourceImages(q);
     active=null;originalHash='';
@@ -211,13 +304,21 @@
       $('editorVersion').textContent=published?'정정 '+revision+'판 · '+(published.enabled?'게시 중':'게시 중단')+' · '+date(published.updatedAt)+
         (mismatch?' · 원문과 달라 기존 정정이 적용되지 않습니다. 현재 기본 문항을 확인해 주세요.':''):'아직 정정된 내용이 없습니다.';
       $('editorStatus').textContent='';controls();
-      if(editReport?.approvalRequested&&editReport.suggestion)restoreDraft(editReport.suggestion,'반영 요청안');
+      if((pendingVote(editReport)||editReport?.approvalRequested)&&editReport.proposal){
+        if(proposalCurrent(editReport.proposal)){
+          restoreDraft(editReport.approvalRequested?editReport.suggestion:proposalDraft(editReport.proposal),
+            editReport.approvalRequested?'반영 요청안':'대기 중인 수정안',true);
+        }else{
+          $('reportEditLabel').textContent='수정안 작성 후 문항이 바뀌었습니다. 최신 게시본을 기준으로 검수하세요.';
+        }
+      }
     }catch(e){if(run===editorRun){loaded=false;$('editorStatus').textContent=api.errorMessage(e);controls();}}
   }
   function draft(){
+    if(!$('combinedEditor').hidden&&!syncCombined())throw Error($('combinedError').textContent);
     const proposed={explanation:$('editExplanation').value,reason:$('editReason').value,
       references:$('editReferences').value.split('\n'),answerMode:selectedMode(),
-      answers:[...$('editAnswers').querySelectorAll('input:checked')].map(i=>Number(i.value))};
+      answers:selection()};
     const stem=$('editStem').value.trim(),missing=$('editStemMissing').checked,choices=readChoices();
     if(missing||stem!==(q.stem||'').trim())proposed.stem=stem;
     if(missing!==!!q.stemMissing)proposed.stemMissing=missing;
@@ -241,8 +342,9 @@
         node('p',patch?.explanation||sourceText(q)||'해설 없음','compare-explanation'));
       return section;
     }
-    box.replaceChildren(node('strong',editReport?'제보자 검토용 수정안':'관리자 정정 미리보기'),
-      view('현재 문항',active),view('수정 후',d),node('strong','정정 이유'),node('p',d.reason));
+    const panes=node('div',null,'preview-panes');
+    panes.append(view('편집 전',active),view('편집 후',d));
+    box.replaceChildren(node('strong','게시 전 확인'),panes,node('strong','정정 이유'),node('p',d.reason));
     for(const url of d.references){
       const p=node('p'),a=node('a',url);
       a.href=url;a.target='_blank';a.rel='noopener noreferrer';p.append(a);box.append(p);
@@ -255,18 +357,21 @@
     catch{return false;}
   }
   $('previewCorrection').onclick=()=>{
-    try{preview();$('editorStatus').textContent='미리보기입니다. 아직 전송하거나 게시하지 않았습니다.';}
+    try{preview();$('editorStatus').textContent='미리보기입니다. 아직 전송하거나 게시하지 않았습니다.';$('correctionPreview').scrollIntoView({block:'nearest'});}
     catch(e){$('editorStatus').textContent=e.message;}
   };
   $('correctionForm').oninput=e=>{
     if(!q||!loaded||busy)return;
     dirty=true;previewed=null;$('correctionPreview').hidden=true;$('editorStatus').textContent='';
+    if(e.target===$('editAll')&&!syncCombined()){
+      $('editChanges').textContent='구분 줄과 보기 내용을 확인하세요.';controls();return;
+    }
     const missing=$('editStemMissing').checked;
     if(e.target===$('editStemMissing')){
       if(missing){lastStem=$('editStem').value;$('editStem').value=C.MISSING_STEM;mode('ungraded').checked=true;}
       else $('editStem').value=lastStem===C.MISSING_STEM?'':lastStem;
     }
-    if(e.target===$('editChoices')){
+    if(e.target===$('editChoices')||e.target===$('editAll')){
       const choices=readChoices();
       if(!same(choices,editorChoices)){
         rebuildAnswers(choices);
@@ -274,7 +379,7 @@
         else if(selectedMode()==='keep'&&!same(choices,q.choices))mode('replace').checked=true;
       }
     }
-    controls();
+    showChanges();controls();
   };
   async function propose(report,item,d,expectedRevision,run){
     if(run!==editorRun||!api.state.admin||api.auth.currentUser?.uid!==identity)
@@ -302,12 +407,14 @@
       }
       const d=preview();
       if(context&&!confirm(questionLabel(item)+' 수정안을 제보자에게 보낼까요? 제보자가 확인하기 전에는 공개되지 않습니다.'))return;
+      if(!context&&!confirm(questionLabel(item)+'의 편집 내용을 모든 사용자에게 게시할까요?'))return;
       busy=true;controls();
       if(context){
         $('editorStatus').textContent='수정안을 저장하고 있습니다.';
         await propose(context,item,d,revision,run);
         if(run!==editorRun||!api.state.admin)return;
-        dirty=false;loaded=false;
+        dirty=false;busy=false;await selectQuestion(item,true,context);
+        if(editorRun!==run+1||!loaded)return;
         $('editorStatus').textContent='제보자에게 수정안을 보냈습니다. 아직 공개되지 않았습니다.';
         refreshListIfIdle();
       }else{
@@ -318,6 +425,26 @@
         if(q===item&&!editReport)$('editorStatus').textContent='정정 내용을 게시했습니다. 연결된 기기에 자동으로 반영됩니다.';
       }
     }catch(error){if(run===editorRun)$('editorStatus').textContent=api.errorMessage(error);}
+    finally{busy=false;controls();}
+  };
+  $('publishAsAdmin').onclick=async()=>{
+    if(busy||!loaded||!api.state.admin||!navigator.onLine||!unresolved(editReport))return;
+    const run=editorRun,item=q,context=editReport;
+    try{
+      const d=preview();
+      C.comparePatch(item,{...item,...C.effective(item,active)},d,context.category);
+      if(!confirm(questionLabel(item)+'을 검수하셨나요?\n제보자 확인 없이 모든 사용자에게 게시하고 이 제보를 완료합니다.'))return;
+      busy=true;controls();$('editorStatus').textContent='문항과 제보 상태를 확인하고 있습니다.';
+      const applied=await api.publishAsAdmin(context,item,d,revision);
+      if(run!==editorRun||!api.state.admin)return;
+      dirty=false;loaded=false;previewed=null;
+      $('editorVersion').textContent='정정 '+applied+'판 · 게시 중';
+      $('editorStatus').textContent='관리자 검수로 게시했습니다. 아래에서 실제 반영된 내용을 확인하세요.';
+      $('reportEditLabel').textContent='관리자 검수 완료';
+      $('correctionPreview').querySelector('strong').textContent='게시 완료 · 정정 '+applied+'판';
+      $('correctionPreview').scrollIntoView({block:'nearest'});
+      refreshListIfIdle();
+    }catch(e){if(run===editorRun)$('editorStatus').textContent=api.errorMessage(e);}
     finally{busy=false;controls();}
   };
   $('publishReviewed').onclick=async()=>{
@@ -536,8 +663,8 @@
       if(box.isConnected&&api.state.admin&&profile.exists)reporter.prepend(node('strong',profile.data().name+' · '));
     }).catch(()=>{});
     const heading=node('p'),summary=node('div',null,'reply-summary');
-    const compose=node('button',r.approvalRequested?'반영 요청 확인':r.suggestion?'제보자 수정안 검토':'수정안 작성','edit-report');
-    compose.type='button';compose.hidden=!item||!canPropose(r);compose.onclick=b.onclick;
+    const compose=node('button',pendingVote(r)?'대기 중인 수정안 검수':r.approvalRequested?'반영 요청 확인':r.suggestion?'제보자 수정안 검토':'문항 직접 편집','edit-report');
+    compose.type='button';compose.hidden=!item||!unresolved(r);compose.onclick=b.onclick;
     const locked=pendingVote(r)||r.approvalRequested;
     const edit=node('button','답변 수정'),form=node('div',null,'reply-form'),status=node('select');
     edit.type='button';status.setAttribute('aria-label','제보 처리 상태');

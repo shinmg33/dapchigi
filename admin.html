@@ -22,8 +22,32 @@
   #adminSourceImages img {display:block;max-height:34rem;object-fit:contain}
   #adminSourceImages figcaption {font-size:.9rem;color:var(--muted)}
   .admin-page button {white-space:normal;height:auto;overflow-wrap:anywhere}
+  .admin-page {max-width:1540px}
+  .admin-results {max-height:14rem}
+  .admin-results button {display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .admin-results button span:last-child {flex:none;color:var(--accent)}
+  .admin-results [aria-current=true] {border-color:var(--accent)}
+  .edit-panes,.preview-panes {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1rem;align-items:start}
+  .edit-panes > section {min-width:0}
+  .edit-panes h3 {margin:0;font-size:1rem}
+  .edit-panes .before {position:sticky;top:.8rem;max-height:calc(100dvh - 2rem);overflow:auto;padding:1rem;border:1px solid var(--line);border-radius:.7rem;background:var(--bg)}
+  #beforeQuestion {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+  #beforeQuestion h4 {margin:1rem 0 .25rem;color:var(--muted);font-size:.9rem}
+  #beforeQuestion p {margin:0}
+  #beforeQuestion .changed h4,#editChanges,.edit-panes .after h3 {color:var(--accent)}
+  #beforeQuestion .changed h4::after {content:" · 변경"}
+  #editChanges {font-size:.88rem}
+  .edit-panes .after {padding:.85rem;border-radius:.7rem;background:var(--accent-soft)}
+  #editAll {min-height:45vh}
+  .edit-panes .section-help {margin:.4rem 0}
+  #publishAsAdmin,#publishCorrection[type=submit]:not(.private-proposal) {background:var(--accent);color:var(--bg);font-weight:700}
+  #editor .content-buttons {justify-content:flex-start}
+  @media(max-width:1060px) and (min-width:801px),(max-width:650px) {
+    .edit-panes,.preview-panes {grid-template-columns:minmax(0,1fr)}
+    .edit-panes .before {position:static;max-height:36vh}
+  }
 </style></head>
-<body><main class="admin-page"><header class="admin-top"><h1>SCH library · 문항 관리</h1><a href="index.html">문제풀이로 돌아가기</a></header>
+<body><main class="admin-page"><header class="admin-top"><h1>SCH library · 문항 관리</h1><a href="index.html" target="schLibraryQuestion">문제풀이 열기 ↗</a></header>
 <section class="admin-auth" aria-label="관리자 계정"><p id="adminAccount" role="status">계정 확인 중…</p><div class="content-buttons"><button id="adminLogin" type="button">Google로 로그인</button><button id="adminLogout" type="button" hidden>로그아웃</button></div><p id="adminAccess" class="section-help">등록된 관리자만 제보와 수정 이력을 검토할 수 있습니다.</p><p id="adminNetwork" class="content-status" role="status"></p></section>
 <section id="adminUsage" class="admin-box" hidden aria-labelledby="usageTitle">
 <div class="usage-head"><h2 id="usageTitle">서비스 이용 현황</h2><button id="usageRefresh" type="button">사용량 새로고침</button></div>
@@ -51,26 +75,41 @@
   <button type="button" id="pendingReports" aria-controls="reportsList" aria-pressed="true">처리할 제보</button>
   <button type="button" id="doneReports" aria-controls="reportsList" aria-pressed="false">답변 완료</button>
 </div>
-<p class="section-help">문항을 고칠 때는 ‘수정안 작성’을 선택하세요. 일반 답변은 제보자에게만 보이며 문항과 채점은 그대로 유지됩니다.</p>
+<p class="section-help">제보를 열어 직접 수정하고 게시할 수 있습니다. 일반 답변은 제보자에게만 보이며 문항과 채점은 그대로 유지됩니다.</p>
 <p id="reportsStatus" role="status"></p><div id="reportsList"></div><button type="button" id="moreReports" hidden>이전 제보 더 보기</button></section>
 <section class="admin-box admin-editor"><h2>문항 찾기</h2><label>과목<select id="adminSubject"></select></label><label>번호·출처·문제 내용<input id="adminSearch" type="search" placeholder="예: 342 또는 22-8" autocomplete="off"></label><div id="adminResults" class="admin-results"></div><p id="searchStatus" class="section-help"></p>
-<div id="editor" hidden><h2 id="editorTitle"></h2><a id="questionLink" target="_blank" rel="noopener">문제풀이 화면에서 확인 ↗</a><p id="editorVersion" class="section-help"></p><details class="admin-source"><summary>문제·보기와 원문 해설 확인</summary><div id="adminOriginal" class="admin-original-text"></div><div id="adminSourceImages"></div></details>
+<div id="editor" hidden><h2 id="editorTitle"></h2><a id="questionLink" target="schLibraryQuestion">문제풀이 화면에서 확인 ↗</a><p id="editorVersion" class="section-help"></p><details class="admin-source"><summary>문제·보기와 원문 해설 확인</summary><div id="adminOriginal" class="admin-original-text"></div><div id="adminSourceImages"></div></details>
 <section id="reportEditContext" class="admin-preview" hidden>
-  <strong>제보자 확인이 필요한 수정안</strong><p id="reportEditMessage"></p>
+  <strong id="reportEditLabel">제보 검수</strong><p id="reportEditMessage"></p>
   <button type="button" id="loadSuggestion" hidden>제보자 수정안 불러오기</button>
   <button type="button" id="loadProposal" hidden>이전 수정안 불러오기</button>
 </section>
 <form id="correctionForm">
+  <div class="edit-panes">
+  <section class="before" aria-labelledby="beforeTitle" tabindex="0">
+    <h3 id="beforeTitle">편집 전 · 현재 문항</h3>
+    <div id="beforeQuestion"></div>
+  </section>
+  <section class="after" aria-labelledby="afterTitle">
+  <div class="usage-head"><h3 id="afterTitle">편집 후 · 직접 편집</h3><button id="switchEditor" type="button">한 칸에서 편집</button></div>
+  <p id="editChanges"></p>
   <section id="missingPromptNotice" hidden>
     <strong>원문에 질문이 빠졌을 수 있습니다</strong>
     <p id="missingPromptDetail"></p>
     <button id="splitMissingPrompt" type="button">보기 분리하고 채점 보류하기</button>
   </section>
-  <label>문제 지문·발문<textarea id="editStem" rows="4" maxlength="8000" placeholder="문제 설명과 질문을 입력하세요."></textarea></label>
+  <div id="combinedEditor" hidden>
+    <label>문항 전체 편집<textarea id="editAll" rows="16" aria-describedby="combinedHint combinedError"></textarea></label>
+    <p class="section-help" id="combinedHint">[지문], [보기], [해설] 줄을 유지하고 자유롭게 수정하세요. 보기는 번호 없이 한 줄에 하나씩 입력하고 아래에서 정답을 선택하세요.</p>
+    <p id="combinedError" role="status"></p>
+  </div>
+  <div id="fieldEditor">
+  <label>문제 지문·발문<textarea id="editStem" rows="5" maxlength="8000" placeholder="문제 설명과 질문을 입력하세요."></textarea></label>
   <label class="inline-label"><input id="editStemMissing" type="checkbox" aria-describedby="editMissingHelp">원문 발문 미복원</label>
   <p id="editMissingHelp" class="section-help">질문을 확인할 수 없을 때 선택하세요. 발문 대신 미복원 안내를 표시하고 자동 채점을 보류합니다. 남아 있는 선택지는 보기 칸에서 정리하세요.</p>
   <label>보기 <textarea id="editChoices" rows="6" aria-describedby="editChoiceHelp" placeholder="번호 없이 한 줄에 보기 하나씩 입력하세요."></textarea></label>
   <p id="editChoiceHelp" class="section-help"></p>
+  </div>
   <fieldset>
     <legend>채점 정답</legend>
     <label class="inline-label"><input type="radio" name="answerMode" value="keep" checked> 앱 기본 정답 유지</label>
@@ -79,12 +118,15 @@
     <label class="inline-label"><input type="radio" name="answerMode" value="ungraded"> 채점 보류</label>
     <p id="editGradingHelp" class="section-help" role="status"></p>
   </fieldset>
-  <label>정정 해설<textarea id="editExplanation" rows="7" maxlength="40000" required placeholder="학습자에게 표시할 해설을 입력하세요. HTML 없이 일반 텍스트로 저장됩니다."></textarea></label>
+  <label id="explanationField">정정 해설<textarea id="editExplanation" rows="9" maxlength="40000" required placeholder="학습자에게 표시할 해설을 입력하세요. HTML 없이 일반 텍스트로 저장됩니다."></textarea></label>
+  </section>
+  </div>
   <label>정정 이유<textarea id="editReason" rows="3" maxlength="1000" required placeholder="무엇을 왜 바꾸는지 적어 주세요. 이 내용도 공개됩니다."></textarea></label>
   <label>참고 링크 (https, 한 줄에 하나, 최대 5개)<textarea id="editReferences" rows="2"></textarea></label>
   <div class="content-buttons">
     <button type="button" id="previewCorrection">미리보기</button>
     <button type="submit" id="publishCorrection">정정 내용 게시</button>
+    <button type="button" id="publishAsAdmin" hidden>관리자 검수 후 바로 게시</button>
     <button type="button" id="publishReviewed" hidden>승인된 내용 게시</button>
     <button type="button" id="withdrawCorrection" class="ghost admin-danger" hidden>게시 중단</button>
   </div>
