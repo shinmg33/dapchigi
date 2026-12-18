@@ -168,15 +168,52 @@
   }
   async function respondToProposal(r,vote){
     const uid=signedIn(),ref=db.doc('reports/'+reportId(r));
-    await db.runTransaction(async tx=>{
-      const old=await readCurrent(tx,ref,r),yes=vote==='O';
-      if(old.uid!==uid||old.status!=='reviewing'||old.automation?.phase!=='approval'||old.approvalRequested||
-          !old.proposal?.manual||!['O','X'].includes(vote))throw Error('수정안을 다시 확인해 주세요.');
+    if(r.uid!==uid||!['O','X'].includes(vote))throw Error('제보자 계정과 수정안을 다시 확인해 주세요.');
+    return db.runTransaction(async tx=>{
+      const old=await readCurrent(tx,ref,r),p=old.proposal;
+      if(old.uid!==uid||old.status!=='reviewing'||old.automation?.phase!=='approval'||old.approvalRequested!==false||
+          old.moderatorNote!==''||'vote' in old||p?.manual!==true||!sameFields(p,r.proposal)||
+          old.reporterName!==r.reporterName)throw Error('수정안을 다시 확인해 주세요.');
       checkOwner(uid);
-      tx.update(ref,{approvalRequested:yes,automation:{phase:yes?'requested':'changes'},
-        ...(yes?{suggestion:old.proposal.patch}:{}),updatedAt:stamp()});
+      if(vote==='X'){
+        tx.update(ref,{automation:{phase:'changes'},updatedAt:stamp()});
+        return;
+      }
+      const base=originals.get(C.key(old.sid,old.no));
+      if(!base||!Number.isSafeInteger(p.revision)||p.revision<0||!p.patch)
+        throw Error('수정안을 다시 확인해 주세요.');
+      const version=await readVersion(tx,base,p.revision);
+      // The reporter approves what was shown, including the before/after text.
+      // Reconstruct it against this transaction's exact version before writing.
+      const preview=C.comparePatch(base,version.current,p.patch,old.category);
+      if(!sameFields(p,{id:p.id,manual:true,basis:version.basis,revision:version.revision,...preview}))
+        throw Error('문항이 수정안과 일치하지 않아요. 관리자에게 재검토를 요청해 주세요.');
+      return applyManual(tx,uid,ref,old,base,version);
     });
   }
+  // Firestore does not preserve the insertion order of map keys.
+  function sameFields(a,b){
+    if(a===b)return true;
+    if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false;
+    const keys=Object.keys(a);
+    return keys.length===Object.keys(b).length&&keys.every(k=>Object.hasOwn(b,k)&&sameFields(a[k],b[k]));
+  }
+  async function applyManual(tx,uid,ref,old,base,version){
+    const p=old.proposal,credit={};
+    // Reports predating the public credit notice remain anonymous.
+    if(Object.hasOwn(old,'reporterName')){
+      const profile=(await tx.get(db.doc('talkProfiles/'+old.uid))).data();
+      if(!profile?.name||profile.name!==old.reporterName)throw Error('등록한 닉네임이 일치하지 않습니다.');
+      credit.reporterName=profile.name;
+    }
+    const appliedRevision=writeRevision(tx,uid,base,version,p.patch,true,credit,old);
+    const remove=firebase.firestore.FieldValue.delete();
+    tx.update(ref,{status:'resolved',automation:{phase:'applied'},appliedRevision,appliedProposal:p,proposal:remove,suggestion:remove,
+      approvalRequested:false,moderatorNote:'확인하신 수정안을 문항에 반영했습니다.',updatedAt:stamp()});
+    return appliedRevision;
+  }
+  // Older versions recorded consent separately. Let administrators finish
+  // those already pending requests without requiring a second reporter vote.
   async function publishReviewed(r,q,draft,revision){
     const uid=signedIn(true),ref=db.doc('reports/'+reportId(r)),base=originals.get(C.key(r.sid,r.no));
     return db.runTransaction(async tx=>{
@@ -186,17 +223,7 @@
         p.basis!==version.basis||p.revision!==revision||
         JSON.stringify(C.normalize(draft,base.choices.length))!==JSON.stringify(C.normalize(p.patch,base.choices.length)))
         throw Error('승인 이후 문항이나 수정안이 바뀌었습니다. 최신 문항에서 다시 승인을 요청하세요.');
-      const credit={};
-      if(old.reporterName){
-        const profile=(await tx.get(db.doc('talkProfiles/'+old.uid))).data();
-        if(profile?.name!==old.reporterName)throw Error('등록한 닉네임이 일치하지 않습니다.');
-        credit.reporterName=profile.name;
-      }
-      const appliedRevision=writeRevision(tx,uid,base,version,p.patch,true,credit,old);
-      const remove=firebase.firestore.FieldValue.delete();
-      tx.update(ref,{status:'resolved',automation:{phase:'applied'},appliedRevision,appliedProposal:p,proposal:remove,suggestion:remove,
-        approvalRequested:false,moderatorNote:'확인하신 수정안을 문항에 반영했습니다.',updatedAt:stamp()});
-      return appliedRevision;
+      return applyManual(tx,uid,ref,old,base,version);
     });
   }
   async function moderate(id, status, moderatorNote, previous) {

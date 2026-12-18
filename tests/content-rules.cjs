@@ -6,7 +6,7 @@ async function assertSucceeds(operation,scenario='a permitted Firestore operatio
   try {return await rulesSucceeds(operation);}
   catch (cause) {failure.cause=cause;throw failure;}
 }
-const {doc,setDoc,updateDoc,getDoc,getDocs,collection,query,where,deleteDoc,deleteField,writeBatch,serverTimestamp,Timestamp,setLogLevel}=require('firebase/firestore');
+const {doc,setDoc,updateDoc,getDoc,getDocs,collection,query,where,deleteDoc,deleteField,writeBatch,runTransaction,serverTimestamp,Timestamp,setLogLevel}=require('firebase/firestore');
 setLogLevel('silent');
 (async()=>{
  const env=await initializeTestEnvironment({projectId:'demo-dapchigi',firestore:{host:'127.0.0.1',port:8080,rules:fs.readFileSync(path.join(__dirname,'../firestore.rules'),'utf8')}});
@@ -150,6 +150,63 @@ setLogLevel('silent');
  await assertSucceeds(publishApproved(),'publishing the approved patch, attribution and report in one batch');
  await assertSucceeds(updateDoc(doc(admin,rp),{moderatorNote:'추가 안내',updatedAt:serverTimestamp()}));
  const forged=writeBatch(admin);forged.update(doc(admin,rp),{message:'Change the reporter words',updatedAt:serverTimestamp()});await assertFails(forged.commit());
+ // A reporter can accept a manual proposal in one write without ever receiving
+ // administrator privileges or publishing a private account identifier.
+ const note='확인하신 수정안을 문항에 반영했습니다.';
+ async function pending(no,uid='reporter',draft=patch){
+   const id=uid+'~an~'+no,ref='reports/'+id,path='corrections/an~'+no;
+   const initial={...report,no,uid};
+   if(uid==='legacy')delete initial.reporterName;
+   await env.withSecurityRulesDisabled(c=>setDoc(doc(c.firestore(),ref),initial));
+   const p={...proposal,...draft,patch:draft};
+   await assertSucceeds(updateDoc(doc(admin,ref),offer({proposal:p,previousNote:''})),'admin proposing an immediate correction');
+   const final={...applied,appliedProposal:p,moderatorNote:note};
+   const correction={...value,...draft,no};
+   if(initial.reporterName)correction.reporterName=initial.reporterName;
+   function post(db,{change={},receipt={},meta={},skip='',actor=uid}={}){
+     const data={...correction,...change};
+     return runTransaction(db,async tx=>{
+       if(skip!=='correction')tx.set(doc(db,path),data);
+       if(skip!=='history')tx.set(doc(db,path+'/history/'+data.revision),{
+         editorUid:actor,updatedAt:serverTimestamp(),correction:data,reportId:id,...meta});
+       if(skip!=='report')tx.update(doc(db,ref),{...final,...receipt});
+     });
+   }
+   return {ref,path,post,p};
+ }
+ const ready=await pending('pdf-0342');
+ await assertFails(ready.post(b,{actor:'stranger'}));
+ await assertFails(ready.post(admin,{actor:'editor'}));
+ await assertFails(ready.post(nonGoogle));
+ for(const skip of ['correction','history','report'])await assertFails(ready.post(a,{skip}));
+ for(const change of [{stem:'다른 발문?'},{answers:[2]},{basis:'b'.repeat(64)},{enabled:false},
+   {editorName:report.reporterName},{reporterName:'다른학생'},{uid:report.uid},{revision:2}])
+   await assertFails(ready.post(a,{change}));
+ await assertFails(ready.post(a,{meta:{reportId:id}}));
+ await assertFails(ready.post(a,{actor:'editor'}));
+ for(const receipt of [{moderatorNote:'임의 답변'},{message:'변조'},{appliedRevision:2},
+   {appliedProposal:{...ready.p,id:'stale'}},{automation:{phase:'requested'}}])
+   await assertFails(ready.post(a,{receipt}));
+ await assertSucceeds(ready.post(a),'reporter accepts an exact proposal without a prior suggestion');
+ await assertFails(ready.post(a));
+ await assertFails(getDoc(doc(a,ready.path+'/history/1')));
+ const audit=(await getDoc(doc(admin,ready.path+'/history/1'))).data();
+ if(audit.editorUid!=='reporter'||audit.reportId!==ready.ref.slice('reports/'.length))throw Error('wrong reporter audit');
+ const legacy=env.authenticatedContext('legacy',google).firestore();
+ const historical=await pending('pdf-0343','legacy');
+ await assertFails(historical.post(legacy,{change:{reporterName:report.reporterName}}));
+ await assertSucceeds(historical.post(legacy),'a legacy reporter approves without attributing a new nickname');
+ const anon=(await getDoc(doc(guest,historical.path))).data();
+ if('editorName' in anon||'reporterName' in anon||'uid' in anon)throw Error('legacy identity disclosed');
+ const stale=await pending('pdf-0344');
+ await assertSucceeds(publish(a,{...community,no:'pdf-0344',stem:'다른 변경?'},'reporter',true,stale.path));
+ await assertFails(stale.post(a,{change:{revision:2},receipt:{appliedRevision:2}}));
+ const refused=await pending('pdf-0345');
+ await assertSucceeds(updateDoc(doc(a,refused.ref),hold));
+ await assertFails(refused.post(a));
+ const automatic=await pending('pdf-0346');
+ await env.withSecurityRulesDisabled(c=>updateDoc(doc(c.firestore(),automatic.ref),{'proposal.manual':false}));
+ await assertFails(automatic.post(a));
  await env.withSecurityRulesDisabled(async c=>{
    const db=c.firestore();
    await setDoc(doc(db,'reportLimits/reporter'),{lastSubmittedAt:Timestamp.fromMillis(0)});

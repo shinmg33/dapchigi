@@ -188,7 +188,7 @@ const errors=[],pages=[];let browser,env;
  assert.equal(await reader.evaluate(()=>SCHContent.corrections.get('an~pdf-0340').editorUid),undefined);
  assert.equal(await learner.evaluate(()=>document.querySelectorAll('.inbox-item').length),1);
  console.log('Verified direct edit, preview, credit, new grading and second device.');
- // The private manual proposal stays private until both sides confirm.
+ // The administrator's proposal stays private until the reporter accepts it.
  await admin.locator('#refreshReports').click();
  await admin.locator('.admin-report').filter({hasText:'같은 문항 추가 제보'}).locator('.edit-report').click();
  await admin.waitForFunction(()=>document.querySelector('#editorVersion').textContent.includes('4판'));
@@ -199,16 +199,32 @@ const errors=[],pages=[];let browser,env;
  await receipt.locator('.rp-votes [data-vote="O"]').waitFor();
  assert.match(await receipt.locator('.rp-before').innerText(),/가상 검증용/);
  assert.match(await receipt.locator('.rp-after').innerText(),/제보로 다시 수정한 질문/);
- await receipt.locator('[data-vote="O"]').click();
- await receipt.locator('h2').filter({hasText:'관리자 확인 대기'}).waitFor();
+ assert.match(await receipt.locator('.rp-commit').innerText(),/바로 바뀌어요/);
  assert.match(await reader.locator('.stem-zone').innerText(),/가상 검증용/);
- await admin.locator('#refreshReports').click();
- await admin.locator('.admin-report .edit-report').filter({hasText:'반영 요청 확인'}).click();
- await admin.locator('#publishReviewed').click();
+ const reportKey=reporter.uid+'~an~pdf-0340';
+ const proposed=await learner.evaluate(async key=>{
+   const r=(await SCHContent.db.doc('reports/'+key).get({source:'server'})).data();
+   if('suggestion' in r||r.approvalRequested!==false)throw Error('Unexpected previous approval');
+   try{
+     await SCHContent.respondToProposal({...r,proposal:{...r.proposal,stem:'다른 내용'}},'O');
+     throw Error('Accepted a different preview');
+   }catch(error){if(!error.message.includes('수정안을 다시 확인'))throw error;}
+   return r.proposal;
+ },reportKey);
+ await receipt.locator('[data-vote="O"]').click();
  await receipt.getByText('문항에 반영했어요',{exact:true}).waitFor();
  assert.match(await receipt.locator('.rp-after').innerText(),/제보로 다시 수정한 질문/);
  assert.ok(await receipt.locator('.rp-decide').isHidden());
  await reader.waitForFunction(()=>document.querySelector('.stem-zone')?.textContent.includes('제보로 다시 수정한 질문'));
+ const result=await admin.evaluate(async key=>{
+   const read=async path=>(await SCHContent.db.doc(path).get({source:'server'})).data();
+   const r=await read('reports/'+key),h=await read('corrections/an~pdf-0340/history/5');
+   return {status:r.status,phase:r.automation.phase,pending:r.approvalRequested,revision:r.appliedRevision,
+     proposal:r.appliedProposal,live:'proposal' in r||'suggestion' in r,uid:h.editorUid,reportId:h.reportId,
+     name:h.correction.reporterName,editor:'editorName' in h.correction,stem:h.correction.stem};
+ },reportKey);
+ assert.deepEqual(result,{status:'resolved',phase:'applied',pending:false,revision:5,proposal:proposed,
+   live:false,uid:reporter.uid,reportId:reportKey,name:'문항검토자',editor:false,stem:proposed.stem});
  await receipt.locator('footer button').click();
  await learner.locator('#toggleSettings').click();await learner.locator('#openAccount').click();
  await learner.locator('[aria-controls="reportInbox"]').click();await learner.locator('.inbox-item summary').click();
@@ -216,7 +232,51 @@ const errors=[],pages=[];let browser,env;
  await receipt.locator('.rp-after').waitFor();
  assert.match(await receipt.locator('.rp-before').innerText(),/가상 검증용/);
  await receipt.locator('footer button').click();
- console.log('Verified private report proposal, approval and persistent comparison.');
+ console.log('Verified immediate reporter publication, private audit and persistent comparison.');
+ // Pre-credit reports need no nickname. Returning a proposal leaves content intact.
+ const legacy=await account('legacy'),anon=await page(true);
+ await open(anon,'pdf-0333');await login(anon,legacy);
+ const offerLegacy=async no=>{
+   const key=legacy.uid+'~an~'+no;
+   await env.withSecurityRulesDisabled(c=>setDoc(doc(c.firestore(),'reports/'+key),{
+     uid:legacy.uid,sid:'an',no,category:'문제·선지',message:'누락된 발문',status:'open',
+     moderatorNote:'',updatedAt:new Date(),lastSubmittedAt:new Date()}));
+   return key;
+ };
+ const proposeLegacy=key=>admin.evaluate(async key=>{
+   const r=(await SCHContent.db.doc('reports/'+key).get({source:'server'})).data();
+   const q=SCHContent.originals.get('an~'+r.no);
+   await SCHContent.sendProposal(r,q,{stem:'복원한 질문?',answerMode:'keep',answers:[],
+     explanation:'기존 제보 확인',reason:'발문 복원',references:[]},0);
+ },key);
+ const answerLegacy=(key,vote)=>anon.evaluate(async({key,vote})=>{
+   const ref=SCHContent.db.doc('reports/'+key);
+   const r=(await ref.get({source:'server'})).data();
+   await SCHContent.respondToProposal(r,vote);
+   return (await ref.get({source:'server'})).data().automation.phase;
+ },{key,vote});
+ const anonymousKey=await offerLegacy('pdf-0333');
+ await proposeLegacy(anonymousKey);
+ assert.equal(await answerLegacy(anonymousKey,'X'),'changes');
+ assert.equal(await anon.evaluate(async()=> (await SCHContent.db.doc('corrections/an~pdf-0333').get({source:'server'})).exists),false);
+ await proposeLegacy(anonymousKey);
+ assert.equal(await answerLegacy(anonymousKey,'O'),'applied');
+ assert.equal(await anon.evaluate(async()=>{
+   const d=(await SCHContent.db.doc('corrections/an~pdf-0333').get({source:'server'})).data();
+   return d.stem==='복원한 질문?'&&!('editorName' in d||'reporterName' in d);
+ }),true);
+ // The administrator can still finish a request made in an older app.
+ const pendingKey=await offerLegacy('pdf-0342');
+ await proposeLegacy(pendingKey);
+ const acceptedPatch=await anon.evaluate(async key=>
+   (await SCHContent.db.doc('reports/'+key).get({source:'server'})).data().proposal.patch,pendingKey);
+ await env.withSecurityRulesDisabled(c=>setDoc(doc(c.firestore(),'reports/'+pendingKey),
+   {approvalRequested:true,automation:{phase:'requested'},suggestion:acceptedPatch,updatedAt:new Date()},{merge:true}));
+ assert.equal(await admin.evaluate(async key=>{
+   const r=(await SCHContent.db.doc('reports/'+key).get({source:'server'})).data();
+   return SCHContent.publishReviewed(r,SCHContent.originals.get('an~pdf-0342'),r.suggestion,0);
+ },pendingKey),1);
+ console.log('Verified anonymous approval, rejection and legacy pending requests.');
  // Administrator sign-out removes private report content and editor drafts from DOM.
  await learner.evaluate(()=>firebase.auth().signOut());
  await learner.waitForFunction(()=>document.querySelector('#accountUid').textContent==='');

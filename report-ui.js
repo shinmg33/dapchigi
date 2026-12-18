@@ -239,7 +239,8 @@
   const appliedFor=r=>r?.status==='resolved'&&r.automation?.phase==='applied'&&Number.isSafeInteger(r.appliedRevision)
     ?checkedProposal(r.appliedProposal):null;
   const waitingForVote=r=>proposalFor(r)&&!('vote' in r);
-  // A result is never inferred from a local vote. Only the worker can publish it.
+  // Worker proposals use a separate vote. A manual proposal is committed
+  // directly by its reporter, and only a confirmed snapshot shows a receipt.
   async function submitVote(r,vote){
     const owner=uid, run=generation, proposal=proposalFor(r);
     const signedIn=()=>owner&&owner===uid&&run===generation&&api.auth?.currentUser?.uid===owner&&api.state.user?.uid===owner;
@@ -286,7 +287,7 @@
     write:['수정안 작성 중','AI가 수정안을 작성하고 있어요','변경할 내용과 답변을 정리하고 있어요.','pen'],
     approval:['수정안 도착','수정안을 확인해 주세요','아래 내용을 비교한 뒤 반영하거나 변경을 요청해 주세요.','review'],
     agreed:['반영 대기','반영 동의를 받았어요','검증을 거쳐 실제로 반영되면 알려드릴게요.','refresh'],
-    requested:['반영 요청 완료','반영 요청 완료 · 관리자 확인 대기','승인한 수정안을 관리자에게 전달했어요. 관리자가 내용을 확인한 뒤 게시하면 문항이 바뀌어요.','user'],
+    requested:['관리자 확인 대기','이전에 승인한 수정안이에요','이미 전달한 수정안은 관리자가 게시하면 이곳에서 확인할 수 있어요.','user'],
     held:['보류 전달 중','보류 요청을 받았어요','문항을 바꾸지 않고 관리자 확인을 기다려요.','user'],
     reviewing:['검토 중','제보를 검토하고 있어요','검토가 끝나면 답변을 알려드릴게요.','search'],
     decision:['관리자 확인 중','관리자가 확인할 차례예요','추가 판단이 필요해 관리자에게 전달했어요.','user'],
@@ -730,7 +731,7 @@
       const entry=voting.get(id);
       get('.rp-decide').hidden=!waitingForVote(r);
       get('.rp-commit').textContent=p.manual===true?
-        '이대로 반영하기를 누르면 관리자에게 승인 요청이 전달돼요. 관리자가 확인하고 게시한 뒤 모든 사용자의 문항이 바뀌어요.':
+        '‘이대로 반영하기’를 누르면 모든 사용자의 문항이 바로 바뀌어요. 수정할 부분이 남아 있으면 재검토를 요청해 주세요.':
         '승인하면 최종 검증 후 모든 사용자의 문항이 변경돼요. 추가 수정이 필요하면 검토를 요청해 주세요.';
       if(!applied)get('.rp-tools').hidden=!!entry?.locked||!waitingForVote(r);
       const credit=get('.rp-credit');
@@ -742,13 +743,14 @@
     for(const button of get('.rp-votes').children)button.onclick=async()=>{
       const r=current,vote=button.dataset.vote;
       if(!panel.open||!waitingForVote(r)||displayed!==proposalKey(r)||unavailable()||voting.get(displayed)?.locked)return;
-      const id=displayed, attempt={locked:true,message:vote==='O'?'동의 전달 중…':'보류 전달 중…'};
+      const id=displayed, manual=r.proposal.manual===true;
+      const attempt={locked:true,message:vote==='O'?(manual?'문항에 반영 중…':'동의 전달 중…'):'보류 전달 중…'};
       voting.set(id,attempt);
       showComparison(r);
       try{
-        if(r.proposal.manual===true)await api.respondToProposal(r,vote);
+        if(manual)await api.respondToProposal(r,vote);
         else await submitVote(r,vote);
-        attempt.message='의견을 보냈어요. 서버 확인을 기다리고 있어요.';
+        attempt.message=manual?(vote==='O'?'반영된 문항을 불러오고 있어요.':'재검토를 요청했어요.'):'의견을 보냈어요. 서버 확인을 기다리고 있어요.';
       }catch(error){
         attempt.locked=false;attempt.message=api.errorMessage(error);
       }

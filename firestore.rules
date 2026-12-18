@@ -53,26 +53,29 @@ service cloud.firestore {
         && (resource==null || (d.basis==resource.data.basis
           && d.diff(resource.data).affectedKeys().hasAny(['stem','choices','stemMissing','answerMode','answers','explanation','enabled'])));
     }
-    function correction(d,key) {
+    function independentEdit(d,key) {
       return d.keys().hasOnly(['sid','no','basis','explanation','reason','references','answerMode','answers',
-          'stem','choices','stemMissing','editorName','reporterName','enabled','revision','updatedAt'])
-        && ids(d) && key==d.sid+'~'+d.no && d.basis is string && d.basis.matches('^[a-f0-9]{64}$')
-        && d.enabled is bool && d.revision is int && d.revision>0 && d.updatedAt==request.time
-        && ('editorName' in d ? communityEdit(d,key) : admin() && (!('reporterName' in d) || validName(d.reporterName)))
-        && patchFields(d);
+          'stem','choices','stemMissing','editorName','enabled','revision','updatedAt'])
+        && d.basis is string && d.basis.matches('^[a-f0-9]{64}$')
+        && ('editorName' in d ? communityEdit(d,key) : admin()) && patchFields(d);
     }
     function creditedReport(id,key,d) {
+      let old=get(/databases/$(database)/documents/reports/$(id)).data;
       let r=getAfter(/databases/$(database)/documents/reports/$(id)).data;
-      return id==r.uid+'~'+key && r.updatedAt==request.time && r.status=='resolved' && r.automation.phase=='applied'
-        && get(/databases/$(database)/documents/reports/$(id)).data.get('approvalRequested',false)
-        && r.appliedRevision==d.revision && r.get('reporterName','')==d.get('reporterName','')
-        && (!('reporterName' in d) || get(profile(r.uid)).data.name==d.reporterName);
+      // Only publishReviewed can transition reviewing -> resolved. It binds
+      // the entire, previously validated patch, the actor and the revision.
+      return old.status=='reviewing' && id==old.uid+'~'+key && id.matches('^[^/]+$')
+        && r.updatedAt==request.time && r.status=='resolved' && r.appliedRevision==d.revision
+        && (resource==null || d.basis==resource.data.basis)
+        && ('reporterName' in old ? d.reporterName==old.reporterName && validName(d.reporterName)
+             && get(profile(old.uid)).data.name==d.reporterName : !('reporterName' in d));
     }
-    function auditMatches(key,d) {
+    function correction(d,key) {
       let h=getAfter(/databases/$(database)/documents/corrections/$(key)/history/$(string(d.revision))).data;
-      return h.correction==d && h.editorUid==request.auth.uid && h.updatedAt==request.time
-        && ('reportId' in h ? admin() && !('editorName' in d) && creditedReport(h.reportId,key,d)
-                            : !('reporterName' in d));
+      return member() && ids(d) && key==d.sid+'~'+d.no && d.enabled is bool
+        && d.revision is int && d.revision>0 && d.updatedAt==request.time
+        && h.correction==d && h.editorUid==request.auth.uid && h.updatedAt==request.time
+        && ('reportId' in h ? creditedReport(h.reportId,key,d) : independentEdit(d,key));
     }
     match /admins/{uid} {
       allow get: if request.auth != null && request.auth.uid==uid;
@@ -80,8 +83,8 @@ service cloud.firestore {
     }
     match /corrections/{key} {
       allow read: if true;
-      allow create: if request.resource.data.revision==1 && correction(request.resource.data,key) && auditMatches(key,request.resource.data);
-      allow update: if request.resource.data.revision==resource.data.revision+1 && correction(request.resource.data,key) && auditMatches(key,request.resource.data);
+      allow create: if request.resource.data.revision==1 && correction(request.resource.data,key);
+      allow update: if request.resource.data.revision==resource.data.revision+1 && correction(request.resource.data,key);
       allow delete: if false;
       match /history/{revision} {
         allow read: if admin();
@@ -209,16 +212,20 @@ service cloud.firestore {
     function publishReviewed(d,old,id) {
       let key=old.sid+'~'+old.no;
       let c=getAfter(/databases/$(database)/documents/corrections/$(key)).data;
-      return old.status=='reviewing' && old.automation.phase=='requested' && old.approvalRequested==true
-        && old.proposal.manual==true && old.suggestion==old.proposal.patch
+      return old.proposal.manual==true && old.moderatorNote=='' && !('vote' in old)
+        && (old.automation.phase=='approval'
+          ? old.approvalRequested==false && talkMember() && old.uid==me()
+            && d.moderatorNote=='확인하신 수정안을 문항에 반영했습니다.'
+          : old.automation.phase=='requested' && old.approvalRequested==true && admin()
+            && old.suggestion==old.proposal.patch && cleanText(d.moderatorNote,2000))
         && d.diff(old).affectedKeys().hasOnly(['status','moderatorNote','automation','updatedAt',
           'approvalRequested','appliedProposal','appliedRevision','proposal','suggestion'])
-        && d.get('proposal',old.proposal)==old.proposal && d.get('suggestion',old.suggestion)==old.suggestion
+        && d.get('proposal',old.proposal)==old.proposal && (!('suggestion' in d) || d.suggestion==old.suggestion)
         && d.status=='resolved' && d.automation=={'phase':'applied'} && d.updatedAt==request.time
-        && cleanText(d.moderatorNote,2000) && d.approvalRequested==false
+        && d.approvalRequested==false
         && d.appliedProposal==old.proposal && d.appliedRevision==old.proposal.revision+1
         && c.enabled && c.updatedAt==request.time && c.revision==d.appliedRevision && c.basis==old.proposal.basis
-        && c.diff(old.suggestion).affectedKeys().hasOnly(['sid','no','revision','basis','updatedAt','enabled','reporterName'])
+        && c.diff(old.proposal.patch).affectedKeys().hasOnly(['sid','no','revision','basis','updatedAt','enabled','reporterName'])
         && getAfter(/databases/$(database)/documents/corrections/$(key)/history/$(string(c.revision))).data.reportId==id;
     }
     function reply(d,old) {
@@ -231,14 +238,15 @@ service cloud.firestore {
             && cleanText(d.moderatorNote,1000)));
     }
     match /reports/{key} {
+      allow update: if request.resource.data.status=='resolved' && resource.data.status=='reviewing'
+        && publishReviewed(request.resource.data,resource.data,key);
       allow update: if reporterVote();
       allow update: if manualVote(request.resource.data,resource.data);
       allow read: if request.auth != null && (resource.data.uid==request.auth.uid || admin());
       allow create: if member() && report(request.resource.data,key) && rate();
       allow update: if member() && resource.data.uid==request.auth.uid && report(request.resource.data,key) && rate();
       allow update: if admin() && (reply(request.resource.data,resource.data)
-        || sendProposal(request.resource.data,resource.data)
-        || (resource.data.get('approvalRequested',false) && publishReviewed(request.resource.data,resource.data,key)));
+        || sendProposal(request.resource.data,resource.data));
       allow delete: if false;
     }
     match /reportReviews/{id} {

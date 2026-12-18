@@ -16,7 +16,16 @@
   const unique=subjects=>[...new Set(subjects.flatMap(s=>s.items))];
   const number=q=>q.displayNo || String(q.no).replace(/^pdf-0*/,'');
   function group(source){
-    for(const s of source)for(const q of s.items)q.sid=s.id;
+    // The original combined preventive-medicine export lost its final five
+    // headings. Restore only those mislabeled rows, preserving source IDs.
+    const sections=[[505,'의료이용'],[527,'지역사회보건'],[543,'건강증진과 보건교육'],
+      [554,'임상예방의학과 건강진단'],[558,'국제보건']];
+    for(const s of source)for(const q of s.items){
+      q.sid=s.id;
+      if(s.id==='pm' && q.section==='치료순응도' && q.no>=498 && q.no<=558){
+        q.section=sections.find(([end])=>q.no<=end)[1];
+      }
+    }
     const result=[];
     for(const s of source){
       const group=sets.find(g=>g.parts.includes(s.id));
