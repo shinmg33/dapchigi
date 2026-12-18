@@ -47,3 +47,10 @@ jobs:
         run: |
           export FIRESTORE_EMULATOR_JAR=$(find ~/.cache/firebase/emulators -name 'cloud-firestore-emulator-*.jar' -print -quit)
           node tests/browser-review-rules.cjs
+      - name: Check manual study completion in mobile Chrome
+        if: always()
+        run: |
+          python3 -u tools/dev.py --port 8783 &
+          export DAPCHIGI_BASE_URL=http://127.0.0.1:8783/dapchigi/
+          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 "$DAPCHIGI_BASE_URL" -o /dev/null
+          node tests/browser-self-review.cjs

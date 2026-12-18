@@ -99,6 +99,12 @@
   const blindReview = () => filter === 'wrong' || filter === 'twice';
   const staleGrading = item => Boolean(record(item.no,item.sid) && (record(item.no,item.sid).gradingVersion || '') !== (item.gradingVersion || ''));
   const visibleRecord = item => staleGrading(item) || retrying.has(itemKey(item)) || (blindReview() && !attemptedHere.has(itemKey(item))) ? null : record(item.no, item.sid);
+  const selfReview = item => !item.answer.length || !item.choices.length || item.stemMissing || item.adminCorrection?.answerMode === 'ungraded';
+  function finishedReview(item) {
+    const rec = item && record(item.no,item.sid);
+    return rec?.self && !staleGrading(item) &&
+      (filter === 'unsolved' || (blindReview() && !Study.inWrongReview(rec,filter === 'twice')));
+  }
   const getNote = (no, sid = subject().id) => notes[sid]?.[no] ?? "";
   const setNote = (no, val, sid = subject().id) => {
     notes[sid] ??= {};
@@ -307,20 +313,34 @@
     paintElimination(row,item,n);
   }
 
-  function grade(item, picked) {
-    if (!item.answer.length || contentUpdates.has(window.SCHContentCore.key(item.sid,item.no))) return;
-    const ans = [...item.answer].sort().join(",");
-    const ok = [...picked].sort().join(",") === ans;
-    setRecord(item.no, {...Study.afterAttempt(record(item.no,item.sid), picked, ok), gradingVersion:item.gradingVersion || ''}, item.sid);
+  function finishAttempt(item, result) {
+    setRecord(item.no, {...result, gradingVersion:item.gradingVersion || ''}, item.sid);
     attemptedHere.add(itemKey(item)); retrying.delete(itemKey(item));
+    if (linkedQuestion === item && finishedReview(item)) linkedQuestion = null;
     clearDraft(item);
     rerenderCard(item);
     renderStats();
   }
 
+  function grade(item, picked) {
+    if (selfReview(item) || contentUpdates.has(window.SCHContentCore.key(item.sid,item.no))) return;
+    const ans = [...item.answer].sort().join(",");
+    const ok = [...picked].sort().join(",") === ans;
+    finishAttempt(item, Study.afterAttempt(record(item.no,item.sid), picked, ok));
+  }
+
+  function chooseNotebook(item, include) {
+    if (!selfReview(item) || contentUpdates.has(window.SCHContentCore.key(item.sid,item.no))) return;
+    const current = visibleRecord(item);
+    if (current && include === (Study.inWrongReview(current) || Study.inWrongReview(current,true))) return;
+    const result = Study.afterSelfReview(record(item.no,item.sid), pending[itemKey(item)] ?? [], include, !!current?.self);
+    finishAttempt(item, result);
+    document.getElementById(cardId(item))?.querySelector('[data-notebook][aria-pressed="true"]')?.focus({preventScroll:true});
+  }
+
   function pick(item, n) {
     if (visibleRecord(item) || n < 1 || n > item.choices.length || crossedOut(item,n)) return;
-    if (item.answer.length === 1) return grade(item, [n]);
+    if (!selfReview(item) && item.answer.length === 1) return grade(item, [n]);
     const cur = new Set(pending[itemKey(item)] ?? []);
     cur.has(n) ? cur.delete(n) : cur.add(n);
     pending[itemKey(item)] = [...cur];
@@ -853,8 +873,9 @@
     const editedStem = original && original.stem !== item.stem;
     const editedChoices = original && JSON.stringify(original.choices) !== JSON.stringify(item.choices);
     const ungraded = item.stemMissing || item.adminCorrection?.answerMode === 'ungraded';
+    const manual = selfReview(item);
     const rec = visibleRecord(item);
-    const multi = item.answer.length > 1;
+    const multi = !manual && item.answer.length > 1;
     const graded = Boolean(rec);
     const showAnswer = graded || solutionVisible(item);
     const selection = pending[itemKey(item)] ?? [];
@@ -907,8 +928,8 @@
       }}, '학습 목록으로 돌아가기'),
     ]));
     if (ungraded) card.append(el('p',{class:'source-label question-notice'},item.stemMissing
-      ? '어떤 내용을 묻는지 확인할 수 없어 채점하지 않습니다. 복원된 자료는 참고용입니다.'
-      : '정답이 확정되지 않아 채점하지 않습니다. 해설을 확인해 주세요.'));
+      ? '발문이 없어 자동 채점하지 않습니다. 복원된 자료는 참고용입니다.'
+      : '정답이 확정되지 않아 자동 채점하지 않습니다. 해설을 확인해 주세요.'));
     else if (item.questionNotice && !editedStem && !editedChoices) card.append(el('p', {class:'source-label question-notice'}, item.questionNotice));
     if (staleGrading(item)) card.append(el('p', {class:'source-label grading-revised'}, '지문, 보기 또는 채점 기준이 바뀐 문항입니다. 이전 학습 기록은 보관되어 있으며, 현재 기준으로 다시 풀 수 있습니다.'));
     if (item.questionFigureRegions?.length) {
@@ -962,6 +983,18 @@
     }
 
     const actions = el("div", { class: "actions" });
+    if (manual) {
+      const inNotebook = Study.inWrongReview(rec) || Study.inWrongReview(rec,true);
+      const group = el('div',{class:'notebook-choice',role:'group','aria-label':'풀이 완료 및 오답노트 선택'});
+      for (const [include,label] of [[false,'오답노트에서 제외'],[true,'오답노트에 포함']]) {
+        group.append(el('button',{type:'button','data-notebook':include?'include':'exclude',
+          'aria-pressed':String(graded && include===inNotebook),onclick:()=>chooseNotebook(item,include)},label));
+      }
+      group.append(graded
+        ? el('span',{class:'result',role:'status'},inNotebook?'풀이 완료 · 오답노트에 포함':'풀이 완료 · 오답노트에서 제외')
+        : el('span',{class:'saved-reason'},'어느 쪽을 선택해도 푼 문제로 기록돼요.'));
+      actions.append(group);
+    }
     if (!graded && multi) {
       actions.append(el("button", { type: "button", onclick: () => submitMulti(item) },
         `채점 (${item.answer.length}개 고르기)`));
@@ -974,24 +1007,13 @@
       actions.append(el("button", { type: "button", class: "ghost", onclick: () => retry(item) }, "다시 풀기"));
     }
     const historyRecord = record(item.no,item.sid);
-    if (Study.wrongCount(historyRecord)) {
+    if (!manual && Study.wrongCount(historyRecord)) {
       actions.append(el('button', {type:'button',class:'ghost dismiss-wrong-btn',onclick:()=>{
         const latest = record(item.no,item.sid);
         setRecord(item.no,{...latest,excludeWrong:!latest.excludeWrong},item.sid);
         rerenderCard(item); renderStats();
       }},historyRecord.excludeWrong ? '오답노트에 다시 포함' : '오답노트에서 제외'));
       if (historyRecord.excludeWrong) actions.append(el('span',{class:'saved-reason'},'오답노트에서 제외됨'));
-    }
-    if (!ungraded && (item.imported || item.legacySource) && !item.answer.length && showAnswer && !graded) {
-      for (const [ok, label] of [[true, "맞혔어요"], [false, "복습할게요"]]) {
-        actions.append(el("button", { type: "button", class: "ghost", onclick: () => {
-          setRecord(item.no, {...Study.afterAttempt(record(item.no,item.sid), pending[itemKey(item)] ?? [], ok, true), gradingVersion:item.gradingVersion || ''}, item.sid);
-          attemptedHere.add(itemKey(item)); retrying.delete(itemKey(item));
-          clearDraft(item);
-          rerenderCard(item);
-          renderStats();
-        } }, label));
-      }
     }
     const hasNote = Boolean(getNote(item.no,item.sid).trim());
     const memoBtn = el("button", {
@@ -1026,9 +1048,8 @@
       title: "이 문제에 대해 AI 튜터에게 질문",
       onclick: () => openChatForItem?.(item.no,item.sid),
     }, "AI 튜터"));
-    if (graded) {
-      actions.append(el("span", { class: "result " + (rec.ok ? "ok" : "bad"), role: "status" }, rec.self
-        ? (rec.ok ? "자가 확인: 완료" : "자가 확인: 복습 필요") : (rec.ok ? "정답" : "오답")));
+    if (graded && !manual) {
+      actions.append(el("span", { class: "result " + (rec.ok ? "ok" : "bad"), role: "status" }, rec.ok ? "정답" : "오답"));
     }
     card.append(actions);
 
@@ -1398,12 +1419,19 @@
     savePrefs(); syncStudyURL();
   }
 
+  function showPosition(next) {
+    // Leave the explanation and the editable choice on screen until the
+    // learner moves on. Then drop finished items from the filtered queue.
+    const rebuild = next !== pos && (linkedQuestion || finishedReview(queue[pos]));
+    pos = next;
+    if (rebuild) { linkedQuestion=null; render(); }
+    else { renderSingle(); renderStats(); }
+  }
+
   function go(delta) {
     const next = Math.min(Math.max(pos + delta, 0), queue.length - 1);
     if (next === pos || next < 0) return;
-    pos = next;
-    if(linkedQuestion){linkedQuestion=null;render();}else renderSingle();
-    renderStats();
+    showPosition(next);
     commitPreferences([]); syncStudyURL();
     window.scrollTo({ top: 0 });
   }
@@ -1922,7 +1950,9 @@
     const explicitQuestionLink=Boolean(targetQuestion && !urlParams.has('view'));
     if(targetQuestion){
       prefs.view='single';prefs.pos[prefs.subject]=Groups.cursor(targetQuestion,prefs.subject);
-      if(explicitQuestionLink || !matches(targetQuestion))linkedQuestion=targetQuestion;
+      // A shared question link may override filters. A saved app cursor
+      // should not reinsert a just-finished item on refresh.
+      if(explicitQuestionLink || (!matches(targetQuestion) && !finishedReview(targetQuestion)))linkedQuestion=targetQuestion;
     }
     $('#search').value=query;
     const sel = $("#subject");
@@ -2058,7 +2088,7 @@
     $("#next").addEventListener("click", () => go(1));
     $("#jump").addEventListener("change", (e) => {
       const n = Number(e.target.value);
-      if (n >= 1 && n <= queue.length) { pos = n - 1; if(linkedQuestion && queue[pos]!==linkedQuestion){linkedQuestion=null;render();}else renderSingle(); renderStats(); }
+      if (n >= 1 && n <= queue.length) showPosition(n - 1);
       else e.target.value = pos + 1;
     });
 

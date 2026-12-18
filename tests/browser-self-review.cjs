@@ -1,0 +1,120 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8770/dapchigi/';
+
+// Keep the queue deterministic even if a source answer is corrected later.
+const choices=['가','나','다'];
+const items=[
+  {stem:'단답형',legacySource:true,choices:[]},
+  {stem:'정답 미확정',imported:true,gradingVersion:'review-v2'},
+  {stem:'발문 미복원',stemMissing:true},
+  {stem:'채점 보류',adminCorrection:{answerMode:'ungraded',revision:2,reason:'확인 중',explanation:'해설',references:[]}},
+  {stem:'자동 채점',answer:[2]},
+].map((item,i)=>({no:i+1,section:'연습',source:'2025년 / '+(i+1)+'번',year:2025,
+  choices,answer:[],learnerExplanation:'원문 해설',...item}));
+const bank={subjects:[{id:'ob',title:'산과학',items}]};
+const labels={exclude:'오답노트에서 제외',include:'오답노트에 포함'};
+const control=(card,action)=>card.locator('.actions [data-notebook="'+action+'"]');
+
+async function checkControls(card,selected){
+  await card.waitFor();
+  const buttons=card.getByRole('button',{name:/오답노트|맞혔어요|틀렸어요|복습할게요/});
+  assert.equal(await buttons.count(),2,'only one pair of manual review buttons');
+  for(const [action,label] of Object.entries(labels)){
+    const button=control(card,action);
+    assert.equal(await button.innerText(),label);
+    assert.equal(await button.getAttribute('aria-pressed'),String(action===selected));
+  }
+  if(selected){
+    assert.match(await card.locator('.result').innerText(),/풀이 완료/);
+    assert.equal(await card.locator('.explain').isVisible(),true);
+  }
+}
+
+(async()=>{
+  const browser=await chromium.launch({channel:'chrome',headless:true});
+  try{
+    const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,
+      serviceWorkers:'block',reducedMotion:'reduce'});
+    page.setDefaultTimeout(7000);
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    await page.route('**/cloud-config.js*',r=>r.fulfill({contentType:'application/javascript',body:'window.DAPCHIGI_CLOUD=null;'}));
+    await page.route('**/data.js*',r=>r.fulfill({contentType:'application/javascript',body:'window.DAPCHIGI='+JSON.stringify(bank)+';'}));
+    await page.addInitScript(()=>{
+      if(!localStorage.getItem('dapchigi.prefs.v1'))localStorage.setItem('dapchigi.prefs.v1',JSON.stringify({floatingAnswers:false}));
+    });
+    const card=no=>page.locator('#list .card[data-sid="ob"][data-no="'+no+'"]');
+    const record=no=>page.evaluate(n=>JSON.parse(localStorage.getItem('dapchigi.progress.v1'))?.ob?.[n],no);
+    async function list(filter,expected){
+      await page.goto(base+'?subject=ob&view=list&filter='+filter);
+      await card(expected[0]).waitFor();
+      assert.deepEqual(await page.locator('#list .card').evaluateAll(cards=>cards.map(c=>Number(c.dataset.no))),expected,filter);
+    }
+
+    await page.goto(base+'?subject=ob&view=single&filter=unsolved');
+    await checkControls(card(1));
+    await control(card(1),'exclude').tap();
+    await checkControls(card(1),'exclude');
+    const excluded=await record(1);
+    assert.equal(excluded.self,true);
+    assert.equal(excluded.ok,true);
+    assert.equal(excluded.excludeWrong,true);
+    assert.equal(excluded.attempts,1);
+    assert.equal(excluded.wrongCount,0);
+    await page.reload();
+    await checkControls(card(2));
+    assert.equal(await page.locator('#total').innerText(),'4');
+    await card(2).locator('.choice').nth(1).tap();
+    await card(2).getByRole('button',{name:'해설 보기',exact:true}).tap();
+    await checkControls(card(2));
+    assert.equal(await record(2),undefined,'peeking alone does not finish the question');
+    await control(card(2),'include').tap();
+    await checkControls(card(2),'include');
+    const included=await record(2);
+    assert.deepEqual(included.picked,[2]);
+    assert.equal(included.gradingVersion,'review-v2');
+    assert.equal(included.attempts,1);
+    assert.equal(included.wrongCount,1);
+    assert.equal(included.ok,false);
+    assert.equal(included.self,true);
+    await control(card(2),'include').tap();
+    assert.deepEqual(await record(2),included,'repeated tap must not change the attempt');
+    await control(card(2),'exclude').tap();
+    await checkControls(card(2),'exclude');
+    assert.deepEqual(await record(2),{...included,ok:true,wrongCount:0,excludeWrong:true});
+    await control(card(2),'include').tap();
+    assert.deepEqual(await record(2),included,'changing back restores the original decision');
+    await page.reload();
+    await checkControls(card(3));
+    assert.equal(await page.locator('#total').innerText(),'3');
+    await control(card(3),'exclude').tap();
+    await page.locator('#next').tap();
+    await checkControls(card(4));
+    assert.equal(await page.locator('#total').innerText(),'2');
+    assert.equal(await page.locator('#prev').isDisabled(),true,'navigation drops completed manual questions');
+    await control(card(4),'exclude').tap();
+    await checkControls(card(4),'exclude');
+
+    await list('all',[1,2,3,4,5]);
+    await checkControls(card(1),'exclude');
+    await checkControls(card(2),'include');
+    await card(2).getByRole('button',{name:'다시 풀기',exact:true}).tap();
+    await checkControls(card(2));
+    await control(card(2),'include').tap();
+    assert.equal((await record(2)).attempts,2);
+    assert.equal((await record(2)).wrongCount,2);
+    await list('wrong',[2]);
+    await list('twice',[2]);
+    await list('unsolved',[5]);
+    assert.equal(await card(5).locator('[data-notebook]').count(),0);
+    await card(5).locator('.choice').nth(1).tap();
+    assert.equal(await card(5).locator('.result').innerText(),'정답');
+    assert.equal(await card(5).locator('[data-notebook]').count(),0);
+    await page.reload();
+    await page.locator('#empty').waitFor();
+    assert.equal(await page.locator('#list .card').count(),0);
+    assert.deepEqual(errors,[]);
+    console.log('Manual notebook decisions, retries, unsolved queue, reload and automatic grading passed.');
+  }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

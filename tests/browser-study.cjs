@@ -105,7 +105,7 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8768/';
  await p.locator('#jump').fill('15'); await p.locator('#jump').press('Tab');
  for(let i=0;i<2;i++){
    await p.getByRole('button',{name:'해설 보기',exact:true}).click();
-   await p.getByRole('button',{name:'복습할게요',exact:true}).click();
+   await p.getByRole('button',{name:'오답노트에 포함',exact:true}).click();
    await p.getByRole('button',{name:'다시 풀기',exact:true}).click();
  }
  assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('dapchigi.progress.v1')).path['15'].wrongCount),2,'self-graded attempts accumulate too');

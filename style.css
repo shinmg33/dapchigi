@@ -913,6 +913,9 @@ body:not(.single) #list > .card { content-visibility: auto; contain-intrinsic-si
 .choice:disabled { opacity: 1; }
 .actions { align-items: center; gap: 8px; margin-top: 20px; }
 .actions button { font-size: .8125rem; border-color: var(--line); }
+.notebook-choice { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; flex-basis: 100%; }
+.notebook-choice button { white-space: normal; border-color: var(--control-line); }
+.notebook-choice button[aria-pressed="true"] { background: var(--accent-fill); border-color: var(--accent-fill); color: #fff; font-weight: 650; }
 .actions .result { display: inline-block; margin-left: auto; padding: 7px 10px; border-radius: 6px; font-size: .875rem; }
 .result.ok { background: var(--ok-bg); }.result.bad { background: var(--bad-bg); }
 .saved-reason:empty { display: none; }

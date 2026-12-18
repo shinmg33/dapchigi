@@ -41,7 +41,7 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8768/';
  await page.locator('#jump').fill('15');await page.locator('#jump').press('Tab');
  assert.equal(await page.locator('.choice').count(),0);
  await page.getByRole('button',{name:'해설 보기',exact:true}).click();
- await page.getByRole('button',{name:'복습할게요',exact:true}).click();assert.match(await page.locator('.result').innerText(),/복습 필요/);
+ await page.getByRole('button',{name:'오답노트에 포함',exact:true}).click();assert.match(await page.locator('.result').innerText(),/풀이 완료.*오답노트에 포함/);
  const ids=['pedi','em','og','ob','su','ps','pm','pathology','ent','derm','uro','ns','rm','cs'];
  for(const sid of ids){
    await page.selectOption('#subject',sid);await page.locator('#jump').fill('1');await page.locator('#jump').press('Tab');
