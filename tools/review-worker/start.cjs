@@ -1,7 +1,7 @@
 'use strict';
 const path=require('node:path'),fs=require('node:fs');
 const {login,decideWith}=require('./codex.cjs');
-const {queue,fresh,beforeActivation}=require('./queue.cjs');
+const {queue,fresh,beforeActivation,legacyReply}=require('./queue.cjs');
 const C=require('../../content-core.js');
 const root=path.resolve(__dirname,'../..');
 function load(){
@@ -63,14 +63,17 @@ function watch(db,worker,since,send,ready=()=>{}){
     try{await task;}catch{failed=true;console.warn('Review paused. Check Codex login, release, limits and network.');}
     finally{pending.delete(id);}
     const latest=await db.doc('reports/'+id).get();
-    if(latest.exists && latest.data().status==='open' && submission.isEqual(latest.data().lastSubmittedAt)){
+    if(latest.exists && (latest.data().status==='open'||legacyReply(latest.data(),since)) &&
+       submission.isEqual(latest.data().lastSubmittedAt)){
       if(failed)schedule('review:'+id,()=>run(id,submission),60000);
     }else if(latest.exists)report(latest);
   }
   function report(doc){
     const r=doc.data(),id=doc.id,tag='review:'+id;
-    if(r.moderatorNote||!['open','reviewing'].includes(r.status)||!r.lastSubmittedAt?.toMillis||
+    if(!['open','reviewing'].includes(r.status)||!r.lastSubmittedAt?.toMillis||
       !C.validId(r.sid)||!C.validId(r.no)||id!==r.uid+'~'+C.key(r.sid,r.no))return;
+    const replyOnly=worker.includeBacklog&&legacyReply(r,since);
+    if(r.moderatorNote&&!replyOnly)return;
     if(r.approvalRequested||r.proposal?.manual)return;
     if(r.automation?.phase==='approval'){
       if(r.vote)schedule('vote:'+id,()=>worker.vote(id));
@@ -78,7 +81,7 @@ function watch(db,worker,since,send,ready=()=>{}){
     }
     const backlog=beforeActivation(r,since);
     if(backlog&&!worker.includeBacklog)return;
-    if(fresh(r))schedule(tag,()=>run(id,r.lastSubmittedAt),1000);
+    if(fresh(r)||replyOnly)schedule(tag,()=>run(id,r.lastSubmittedAt),1000);
     else if(['retry','review','write'].includes(r.automation?.phase)){
       schedule(tag,async()=>{
         const job=(await db.doc('reviewJobs/'+id).get()).data();
@@ -117,7 +120,7 @@ async function start(){
   const since=await worker.start();
   const stop=watch(db,worker,since,send,()=>
     console.log('Listening for new SCH library reports since '+since.toDate().toISOString()+
-      (includeBacklog?' and earlier unanswered open reports.':'.')));
+      (includeBacklog?' and earlier open or reply-only reports.':'.')));
   process.once('SIGINT',async()=>{stop();await db.terminate();process.exit(0);});
 }
 if(require.main===module)start().catch(e=>{

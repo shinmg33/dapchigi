@@ -11,11 +11,20 @@ const live=(r,j)=>r && j && same(j.submission,r.lastSubmittedAt) && r.status==='
 const duration=12*60_000;
 const automated=['review','write','retry'];
 const fresh=r=>r.status==='open'&&!r.automation&&!r.proposal&&!r.vote;
-function beforeActivation(r,since){
-  const submitted=r.lastSubmittedAt;
+function earlier(submitted,since){
   if(Number.isInteger(submitted.seconds)&&Number.isInteger(since.seconds))
     return submitted.seconds===since.seconds?submitted.nanoseconds<since.nanoseconds:submitted.seconds<since.seconds;
   return ms(submitted)<ms(since);
+}
+const beforeActivation=(r,since)=>earlier(r.lastSubmittedAt,since);
+const legacyFields=new Set(['uid','sid','no','category','message','reporterName','status',
+  'moderatorNote','createdAt','updatedAt','lastSubmittedAt']);
+// Only the original reply-only document shape is eligible. A clarification,
+// follow-up, proposal, approval or any new workflow field must not be taken over.
+function legacyReply(r,since){
+  return r.status==='reviewing'&&typeof r.moderatorNote==='string'&&!!r.moderatorNote.trim()&&
+    r.lastSubmittedAt?.toMillis&&beforeActivation(r,since)&&r.updatedAt?.toMillis&&earlier(r.updatedAt,since)&&
+    Object.keys(r).every(key=>legacyFields.has(key));
 }
 function compare(q,old,draft,report){
   return C.comparePatch(q,{...q,...C.effective(q,old)},draft,report.category);
@@ -47,16 +56,20 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, 
     const lease=randomUUID();
     return db.runTransaction(async tx=>{
       const r=await read(tx,'reports',id);
-      if(!r?.lastSubmittedAt?.toMillis||r.moderatorNote||r.approvalRequested||r.proposal?.manual||
+      if(!r?.lastSubmittedAt?.toMillis||r.approvalRequested||r.proposal?.manual||
          id!==r.uid+'~'+C.key(r.sid,r.no) || !C.validId(r.sid)||!C.validId(r.no))return;
-      const backlog=beforeActivation(r,since), isNew=fresh(r);
+      const backlog=beforeActivation(r,since);
       if(backlog&&!includeBacklog)return;
+      const replyOnly=backlog&&legacyReply(r,since);
+      if(r.moderatorNote&&!replyOnly)return;
+      const isNew=fresh(r)||replyOnly;
       if(!isNew && (r.status!=='reviewing'||!automated.includes(r.automation?.phase)))return;
       const j=await read(tx,'reviewJobs',id);
+      if(replyOnly&&(j||await read(tx,'reportReviews',id)||await read(tx,'reportDrafts',id)))return;
       const current=same(j?.submission,r.lastSubmittedAt);
       const t=now();
-      // Opt-in only admits old unanswered open submissions. A pre-existing
-      // reviewing job belongs to another flow, even if its lease expired.
+      // A pre-existing reviewing job belongs to another flow, even if its
+      // lease expired. Only our own opt-in claims can resume old submissions.
       if(!isNew && (!live(r,j)||ms(j.until)>t||(backlog&&!j.backlog)))return;
       if(isNew && current)return;
       const key=C.key(r.sid,r.no);
@@ -69,9 +82,10 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, 
       const expiry=blocked?Date.parse(day(t)+'T00:00:00+09:00')+86400000+10_000:t+duration;
       const job={submission:r.lastSubmittedAt,phase,until:time(expiry),lease,...(backlog?{backlog:true}:{}),
         instruction:current?j.instruction||'':'',attempts:current?j.attempts||0:0,revision:old?.revision||0};
-      if(isNew)tx.delete(ref('reportReviews',id));
+      if(isNew&&!replyOnly)tx.delete(ref('reportReviews',id));
       tx.set(ref('reviewJobs',id),job);
       tx.update(ref('reports',id),{status:'reviewing',updatedAt:stamp(),
+        ...(replyOnly?{previousNote:r.moderatorNote,moderatorNote:''}:{}),
         automation:blocked?{phase}:{phase,reviewAt:stamp()}});
       if(blocked)return;
       tx.set(ref('reviewUsage',counter),{count:used+1});
@@ -256,4 +270,4 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, 
   }
   return {start,processReport,action,notify,manual,vote,includeBacklog};
 }
-module.exports={queue,fresh,beforeActivation};
+module.exports={queue,fresh,beforeActivation,legacyReply};

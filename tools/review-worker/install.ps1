@@ -2,6 +2,7 @@
 [CmdletBinding()]
 param(
     [switch]$Activate,
+    [switch]$IncludeBacklog,
     [switch]$ScheduledRun,
     [string]$NodePath,
     [string]$CodexPath,
@@ -63,7 +64,9 @@ if ($ScheduledRun) {
     Test-SchDotSettings
     [void][System.IO.Directory]::CreateDirectory($local)
     # Only a readiness nonce is saved. No report text, child logs or credentials.
-    & $NodePath $worker --live | ForEach-Object {
+    $workerArgs = @('--live')
+    if ($IncludeBacklog) { $workerArgs += '--include-backlog' }
+    & $NodePath $worker @workerArgs | ForEach-Object {
         if ($_ -like 'Listening for new SCH library reports since *') {
             [System.IO.File]::WriteAllText($readyFile, $RunId.ToString())
         }
@@ -106,6 +109,7 @@ if ($existing) {
 $RunId = [guid]::NewGuid()
 $shell = if ($PSVersionTable.PSEdition -eq 'Core') { Join-Path $PSHOME 'pwsh.exe' } else { Join-Path $PSHOME 'powershell.exe' }
 $arguments = '-NoProfile -NonInteractive -WindowStyle Hidden -File "{0}" -Activate -ScheduledRun -NodePath "{1}" -CodexPath "{2}" -RunId "{3}"' -f $PSCommandPath,$NodePath,$resolvedCodex,$RunId
+if ($IncludeBacklog) { $arguments += ' -IncludeBacklog' }
 $action = New-ScheduledTaskAction -Execute $shell -Argument $arguments -WorkingDirectory $PSScriptRoot
 $trigger = New-ScheduledTaskTrigger -AtLogOn -User $account
 $principal = New-ScheduledTaskPrincipal -UserId $account -LogonType Interactive -RunLevel Limited

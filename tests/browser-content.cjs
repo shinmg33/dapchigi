@@ -27,6 +27,7 @@ const errors=[],pages=[];let browser,env;
   await context.route('**/cloud-config.js',r=>r.fulfill({contentType:'application/javascript',body:config}));
   for(const file of ['cloud-sync.js','content-client.js'])await context.route(`**/${file}`,r=>r.fulfill({contentType:'application/javascript',body:fs.readFileSync(path.join(root,file),'utf8').replace("auth.languageCode = 'ko';",inject)}));
   const p=await context.newPage();pages.push(p);p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());
+  p.setDefaultTimeout(12000);
   await p.addInitScript(()=>localStorage.setItem('dapchigi.prefs.v1',JSON.stringify({subject:'an',view:'single',filter:'all',year:'',grade:'',collapsed:true})));
   return p;
  }
@@ -145,6 +146,77 @@ const errors=[],pages=[];let browser,env;
  assert.equal(await learner.evaluate(()=>JSON.parse(localStorage.getItem('dapchigi.progress.v1')).an['pdf-0340'].attempts),3);
  // Restore from history becomes a new audited revision, never overwrites history.
  await admin.locator('#loadHistory').click();await admin.getByRole('button',{name:/1판 .*편집기에 불러오기/}).click();await admin.locator('#publishCorrection').click();await admin.waitForFunction(()=>document.querySelector('#editorVersion').textContent.includes('3판'));
+ // A nickname holder can fix the actual question without filing another report.
+ await learner.waitForFunction(()=>SCHContent.corrections.get('an~pdf-0340')?.revision===3);
+ await learner.locator('.report-question').click();
+ await learner.getByRole('button',{name:'그냥 내가 수정할게요',exact:true}).click();
+ const panel=learner.locator('#reportFeedback'),submit=panel.locator('#rfSubmit');
+ await submit.click();
+ assert.match(await panel.locator('#rfStatus').innerText(),/바꿀 내용/);
+ const newStem='가상 검증용 질문 <img src=x>에 맞는 보기는?';
+ await panel.locator('#rfStem').fill(newStem);
+ await panel.getByLabel('3번 보기',{exact:true}).fill('교체한 세 번째 보기');
+ assert.equal(await panel.locator('#rfChoices input:checked').count(),0);
+ await panel.getByLabel('3번 정답',{exact:true}).check();
+ await panel.locator('#rfExplanation').fill('새 해설');
+ await panel.locator('#rfReason').fill('누락된 지문과 선택지 정정');
+ await submit.click();
+ await panel.locator('.rf-after').waitFor();
+ assert.match(await panel.locator('.rf-after').innerText(),/교체한 세 번째 보기/);
+ assert.doesNotMatch(await panel.locator('.rf-before').innerText(),/교체한 세 번째 보기/);
+ assert.equal(await panel.locator('.rf-after img').count(),0);
+ assert.equal(await learner.evaluate(()=>SCHContent.corrections.get('an~pdf-0340').revision),3);
+ await panel.locator('#rfBack').click();
+ assert.equal(await panel.locator('#rfStem').inputValue(),newStem);
+ for(const [width,height] of [[320,568],[1280,340],[390,844]]){
+   await learner.setViewportSize({width,height});
+   await learner.waitForFunction(()=>document.querySelector('#rfSubmit').getBoundingClientRect().bottom<=innerHeight+1);
+   assert.ok(await panel.evaluate(d=>[d,d.querySelector('.rf-fields')].every(x=>x.scrollWidth<=x.clientWidth+1)));
+ }
+ await submit.click();await submit.click();
+ await panel.getByText('문항에 반영했어요',{exact:true}).waitFor();
+ await panel.locator('#rfClose').click();
+ await learner.waitForFunction(()=>document.querySelector('.stem-zone')?.textContent.includes('가상 검증용'));
+ assert.equal(await learner.locator('.stem-zone img').count(),0);
+ await learner.locator('.choice').nth(2).click();
+ await learner.locator('.result.ok').waitFor();
+ assert.equal(await learner.locator('.report-credit').textContent(),'문항검토자님이 직접 수정한 페이지입니다.');
+ const reader=await page(true);await open(reader);
+ await reader.waitForFunction(()=>document.querySelectorAll('.choice')[2]?.textContent.includes('교체한 세 번째 보기'));
+ await reader.locator('.choice').nth(2).click();await reader.locator('.result.ok').waitFor();
+ assert.match(await reader.locator('.admin-correction').innerText(),/새 해설/);
+ assert.equal(await reader.evaluate(()=>SCHContent.corrections.get('an~pdf-0340').editorUid),undefined);
+ assert.equal(await learner.evaluate(()=>document.querySelectorAll('.inbox-item').length),1);
+ console.log('Verified direct edit, preview, credit, new grading and second device.');
+ // The private manual proposal stays private until both sides confirm.
+ await admin.locator('#refreshReports').click();
+ await admin.locator('.admin-report').filter({hasText:'같은 문항 추가 제보'}).locator('.edit-report').click();
+ await admin.waitForFunction(()=>document.querySelector('#editorVersion').textContent.includes('4판'));
+ await admin.locator('#editStem').fill('제보로 다시 수정한 질문?');
+ await admin.locator('#editReason').fill('원문과 다시 대조');
+ await admin.locator('#previewCorrection').click();await admin.locator('#publishCorrection').click();
+ const receipt=learner.locator('#reportProgressDetail');
+ await receipt.locator('.rp-votes [data-vote="O"]').waitFor();
+ assert.match(await receipt.locator('.rp-before').innerText(),/가상 검증용/);
+ assert.match(await receipt.locator('.rp-after').innerText(),/제보로 다시 수정한 질문/);
+ await receipt.locator('[data-vote="O"]').click();
+ await receipt.locator('h2').filter({hasText:'관리자 확인 대기'}).waitFor();
+ assert.match(await reader.locator('.stem-zone').innerText(),/가상 검증용/);
+ await admin.locator('#refreshReports').click();
+ await admin.locator('.admin-report .edit-report').filter({hasText:'반영 요청 확인'}).click();
+ await admin.locator('#publishReviewed').click();
+ await receipt.getByText('문항에 반영했어요',{exact:true}).waitFor();
+ assert.match(await receipt.locator('.rp-after').innerText(),/제보로 다시 수정한 질문/);
+ assert.ok(await receipt.locator('.rp-decide').isHidden());
+ await reader.waitForFunction(()=>document.querySelector('.stem-zone')?.textContent.includes('제보로 다시 수정한 질문'));
+ await receipt.locator('footer button').click();
+ await learner.locator('#toggleSettings').click();await learner.locator('#openAccount').click();
+ await learner.locator('[aria-controls="reportInbox"]').click();await learner.locator('.inbox-item summary').click();
+ await learner.getByRole('button',{name:'반영된 수정 전후 보기'}).click();
+ await receipt.locator('.rp-after').waitFor();
+ assert.match(await receipt.locator('.rp-before').innerText(),/가상 검증용/);
+ await receipt.locator('footer button').click();
+ console.log('Verified private report proposal, approval and persistent comparison.');
  // Administrator sign-out removes private report content and editor drafts from DOM.
  await learner.evaluate(()=>firebase.auth().signOut());
  await learner.waitForFunction(()=>document.querySelector('#accountUid').textContent==='');
@@ -157,4 +229,11 @@ const errors=[],pages=[];let browser,env;
  await admin.locator('#adminLogout').click();await admin.waitForFunction(()=>document.querySelector('#adminWorkspace').hidden);assert.equal(await admin.locator('#reportsList').textContent(),'');assert.equal(await admin.locator('#editExplanation').inputValue(),'');
  assert.deepEqual(errors,[]);for(const p of [learner,guest])assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'mobile overflow');
  console.log(JSON.stringify({status:'passed',checks:['3 corrected source questions','guest draft and verified report','admin access isolation','private reply','publish to two devices including guest','XSS-safe text','memo and attempt preservation','offline cache','revision conflict','immutable history restore','withdrawal regrading','logout privacy','mobile layout']}));
-})().catch(async e=>{console.error(e);for(const p of pages)if(!p.isClosed())await p.screenshot({path:path.join(out,`failure-${pages.indexOf(p)}.png`),fullPage:false}).catch(()=>{});process.exitCode=1;}).finally(async()=>{await browser?.close();await env?.cleanup();});
+})().catch(async e=>{
+ console.error(e,errors);
+ for(const p of pages)if(!p.isClosed()){
+   console.error(await p.locator('#rfStatus,#editorStatus,#reportsStatus,#reportStatus,.rp-vote-status').allTextContents().catch(()=>[]));
+   await p.screenshot({path:path.join(out,`failure-${pages.indexOf(p)}.png`),fullPage:false}).catch(()=>{});
+ }
+ process.exitCode=1;
+}).finally(async()=>{await browser?.close();await env?.cleanup();});

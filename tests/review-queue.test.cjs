@@ -102,7 +102,7 @@ test('first activation excludes existing reports and stays stable across restart
   assert.equal(f.get(job),undefined);
 });
 
-test('opt-in backlog admits only previously unanswered open reports and leaves the activation date intact',async()=>{
+test('opt-in backlog admits unanswered open reports and leaves the activation date intact',async()=>{
   const f=setup({includeBacklog:true});
   const excluded=[
     {status:'dismissed'}, {status:'resolved'}, {moderatorNote:'이미 답변함'},
@@ -130,6 +130,87 @@ test('opt-in backlog admits only previously unanswered open reports and leaves t
   assert.ok(!('reporterName' in f.get(correction)));
 });
 
+test('opt-in rechecks legacy replies using only the original report and preserves attribution through retry and approval',async()=>{
+  const note='이전 일반 답변입니다.\n원문 대조 없이 안내했습니다.';
+  const message='세 번째 보기를 복원해 주세요.';
+  let calls=0;
+  const f=setup({includeBacklog:true,decide:async(input,writing)=>{
+    assert.equal(input.message,message);assert.equal(input.category,'문제·선지');
+    assert.ok(!JSON.stringify(input).includes(note.split('\n')[0]));
+    assert.ok(!('previousNote' in input||'moderatorNote' in input||'reporterName' in input));
+    assert.equal(f.get(report).previousNote,note);
+    assert.equal(f.get(report).moderatorNote,'');
+    if(!calls++)throw Error('offline');
+    await writing();
+    return {...fixed,patch:{...patch,choices:['A','B','C'],answerMode:'replace',answers:[3]}};
+  }});
+  f.change('talkProfiles/reader',{name:'가나다'});
+  f.submit('reader',{message,category:'문제·선지',status:'reviewing',moderatorNote:note,reporterName:'가나다'});
+  const original=f.get(report);
+  f.advance(100);
+  const since=await f.worker.start();
+  await f.restart({includeBacklog:false}).processReport(id,since);
+  assert.equal(f.get(report),original);
+  await assert.rejects(f.worker.processReport(id,since),/offline/);
+  const claimed=f.db.commits.find(paths=>paths.includes(job));
+  assert.ok(claimed.includes(report));
+  assert.equal(f.get(report).automation.phase,'retry');
+  assert.equal(f.get(report).previousNote,note);
+  f.advance(60001);
+  await Promise.all([f.restart().processReport(id,since),f.restart().processReport(id,since)]);
+  assert.equal(calls,2);
+  assert.equal(f.get(report).automation.phase,'approval');
+  assert.equal(f.get(correction),undefined);
+  await respond(f);assert.equal(f.get(report).previousNote,note);
+  assert.equal(f.get(report).appliedRevision,1);
+  for(const field of ['uid','sid','no','message','category','reporterName','lastSubmittedAt'])
+    assert.equal(f.get(report)[field],original[field]);
+  assert.equal(f.get(correction).reporterName,'가나다');
+  assert.ok(!JSON.stringify(f.get(correction)).includes(note.split('\n')[0]));
+  await f.restart().processReport(id,since);assert.equal(calls,2);
+});
+
+test('legacy replay excludes follow-ups, decisions, existing jobs, new replies and pending drafts',async()=>{
+  const f=setup({includeBacklog:true,decide:async()=>assert.fail('must not take over another review')});
+  const legacy={status:'reviewing',moderatorNote:'이전 회신'};
+  const excluded=[
+    {status:'dismissed'},{status:'resolved'},{status:'open'},{moderatorNote:'  '},{approvalRequested:false},
+    {automation:{phase:'clarify'}},{automation:{phase:'retry'}},{proposal:{id:'old'}},{followUp:'추가 설명'},
+    {suggestion:patch},{vote:'X'},{previousNote:'먼저 보낸 답변'},{appliedRevision:1}
+  ].map((fields,i)=>f.submit('other'+i,{...legacy,...fields}));
+  for(const collection of ['reviewJobs','reportReviews','reportDrafts']){
+    const key=f.submit(collection,legacy);
+    f.db.data.set(collection+'/'+key,{submission:time(0),state:'requested'});
+    excluded.push(key);
+  }
+  const laterReply=f.submit('later',legacy);
+  f.advance(100);const since=await f.worker.start();
+  f.change('reports/'+laterReply,{updatedAt:f.stamp()});
+  excluded.push(laterReply,f.submit('new',legacy));
+  for(const target of excluded){
+    const original=f.get('reports/'+target);
+    await f.worker.processReport(target,since);
+    assert.equal(f.get('reports/'+target),original);
+  }
+  assert.equal(f.db.commits.length,1);
+});
+
+test('quota deferral keeps the old note available and does not backfill a nickname',async()=>{
+  const f=setup({includeBacklog:true,perUser:1});
+  f.submit('reader',{status:'reviewing',moderatorNote:'보존할 이전 안내'});
+  f.change('reviewUsage/all-2026-12-18-reader',{count:1});
+  f.advance(100);const since=await f.worker.start();
+  await f.worker.processReport(id,since);
+  assert.equal(f.get(report).automation.phase,'retry');
+  assert.equal(f.get(report).previousNote,'보존할 이전 안내');
+  f.advance(30*60_000+11_000);
+  await f.restart().processReport(id,since);
+  f.change('talkProfiles/reader',{name:'기존사용자'});
+  await respond(f);
+  assert.equal(f.get(report).previousNote,'보존할 이전 안내');
+  assert.ok(!('reporterName' in f.get(report)||'reporterName' in f.get(correction)));
+});
+
 test('an opt-in backlog retry survives restart without letting a default worker acquire the old submission',async()=>{
   const f=setup({includeBacklog:true,decide:async()=>{throw Error('offline');}});
   f.submit();f.advance(100);
@@ -143,15 +224,18 @@ test('an opt-in backlog retry survives restart without letting a default worker 
   assert.equal(f.get(correction),undefined);
 });
 
-test('the live listener schedules old unanswered submissions only in opt-in mode',async()=>{
+test('the live listener schedules old open and reply-only reports only in opt-in mode',async()=>{
   const {watch}=require('../tools/review-worker/start.cjs');
   for(const includeBacklog of [false,true]){
     const f=setup(),calls=[];
-    f.submit();f.advance(100);const since=await f.worker.start();
+    f.submit();
+    const legacy=f.submit('legacy',{status:'reviewing',moderatorNote:'일반 회신'});
+    const clarify=f.submit('clarify',{status:'reviewing',moderatorNote:'추가 설명',automation:{phase:'clarify'}});
+    f.advance(100);const since=await f.worker.start();
     const answered=f.submit('answered',{lastSubmittedAt:time(0),moderatorNote:'이전 답변'});
     const incoming=f.submit('fresh');
     f.db.collection=name=>({where:()=>({onSnapshot:callback=>{
-      const keys=name==='reports'?[answered,id,incoming]:[];
+      const keys=name==='reports'?[answered,id,legacy,clarify,incoming]:[];
       callback({docChanges:()=>keys.map(key=>({type:'added',doc:{id:key,data:()=>f.get('reports/'+key)}}))});
       return ()=>{};
     }})});
@@ -164,7 +248,7 @@ test('the live listener schedules old unanswered submissions only in opt-in mode
     let timer;
     try{
       await Promise.race([seen,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('listener timeout')),4000);})]);
-      assert.deepEqual(calls,includeBacklog?[id,incoming]:[incoming]);
+      assert.deepEqual(calls,includeBacklog?[id,legacy,incoming]:[incoming]);
     }finally{clearTimeout(timer);stop();}
   }
 });
