@@ -2776,14 +2776,19 @@
     for (const key of contentUpdates) {
       const item = window.SCHContent?.questions.get(key);
       if (!item) continue;
-      clearDraft(item);
-      if (staleGrading(item)) {peeked.delete(itemKey(item));attemptedHere.delete(itemKey(item));}
       rerenderCard(item);
     }
     contentUpdates.clear(); renderStats(); floatingAnswers?.refresh?.();
   }
   window.addEventListener('sch:content-changed',event=>{
-    for (const item of event.detail) contentUpdates.add(window.SCHContentCore.key(item.sid,item.no));
+    for (const item of event.detail) {
+      contentUpdates.add(window.SCHContentCore.key(item.sid,item.no));
+      if(item.gradingChanged){
+        clearDraft(item);
+        peeked.delete(itemKey(item));
+        attemptedHere.delete(itemKey(item));
+      }
+    }
     refreshCorrectedCards();
   });
   document.addEventListener('focusout',()=>setTimeout(()=>{if(contentUpdates.size)refreshCorrectedCards();},0));

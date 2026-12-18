@@ -36,7 +36,7 @@ jobs:
         if: always()
       - name: Check publication rules
         if: always()
-        run: npx firebase emulators:exec --only firestore --project demo-dapchigi 'npm run test:rules && node tests/content-rules.cjs'
+        run: npx firebase emulators:exec --only firestore --project demo-dapchigi 'node tests/content-rules.cjs && npm run test:rules'
       - name: Test question editing in Chrome
         if: always()
         run: |

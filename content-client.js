@@ -43,8 +43,9 @@
       if (JSON.stringify(old) === JSON.stringify(d)) continue;
       if (visibleCorrection(old) !== visibleCorrection(d)) visibleChange = true;
       const q = questions.get(id);
+      const previousGrading=q.gradingVersion;
       Object.assign(q, C.effective(originals.get(id), d));
-      changed.push({sid:q.sid, no:q.no});
+      changed.push({sid:q.sid,no:q.no,gradingChanged:previousGrading!==q.gradingVersion});
     }
     corrections.clear(); for (const [id,d] of next) corrections.set(id,d);
     if (persist) { try { localStorage.setItem(cacheKey, JSON.stringify(rows)); } catch {} }
