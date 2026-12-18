@@ -259,7 +259,7 @@ def main() -> None:
     apply_exam_tags(subjects)
     apply_exam_variants(subjects, catalog)
     js = "window.DAPCHIGI = " + json.dumps({"subjects": subjects, 'sourceDocuments': catalog}, ensure_ascii=False) + ";\n"
-    (ROOT / "data.js").write_text(js, encoding="utf-8")
+    (ROOT / "data.js").write_text(js, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

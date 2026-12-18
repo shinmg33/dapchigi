@@ -1,5 +1,28 @@
 # SCH library
 
+순천향 의학 기출문제와 국시 이론을 함께 공부하는 웹앱입니다.
+
+[학습 시작](https://shinmg33.github.io/dapchigi/) · [설치용 ZIP](https://github.com/shinmg33/dapchigi/releases/latest) · **[개발 인수인계](docs/HANDOFF.md)** · [브라우저에서 개발](https://codespaces.new/shinmg33/dapchigi)
+
+## 다른 컴퓨터에서 개발 이어가기
+
+Git과 Python 3.10 이상이 있으면 다음 세 줄로 미리보기를 시작할 수 있습니다. macOS와 Linux에서는 환경에 따라 `python3`를 사용하세요.
+
+```sh
+git clone https://github.com/shinmg33/dapchigi.git SCH-library
+cd SCH-library
+python tools/dev.py
+```
+
+[개발 화면](http://127.0.0.1:8783/dapchigi/)을 열고 수정 후 새로고침하세요. 실제 계정 연결과 앱 캐시는 기본적으로 꺼집니다. 원본 PDF, 비공개 저장소, 별도 로그인 없이 기출문제와 그림을 볼 수 있습니다. 이론 본문은 인터넷으로 불러오며 [로컬 사본](docs/HANDOFF.md#자료와-저장소)을 둘 수도 있습니다.
+
+다른 컴퓨터로 옮기기 전에는 작업 브랜치를 GitHub에 푸시하세요. 설치용 ZIP에는 개발 이력이 없습니다. 개발 도구나 AI에게는 [AGENTS.md](AGENTS.md)와 [인수인계 문서](docs/HANDOFF.md)를 먼저 읽게 하세요.
+
+## 2.1.2와 2.1.1에서 달라진 점
+
+- ①~⑤ 등 실제 답안의 ⊖를 누르면 선지를 소거하고 다시 누르면 복원합니다. 소거는 채점이나 오답 기록에 반영되지 않습니다. ㄱ·ㄴ·ㄷ 등 보기 묶음 182문항은 별도 상자에 표시합니다.
+- 같은 지문을 쓰면서 선택지가 다른 시험 문항을 분리했습니다. 각 문항의 출제 정보, 정답, 해설과 원문 범위를 구분합니다.
+
 ## 2.1.0에서 달라진 점
 
 - 관리 페이지는 처리할 제보부터 보여 줍니다. 답변 보내고 완료를 누르면 제보자의 내 제보에 표시되고 답변 완료 목록으로 이동합니다. 검토 중에는 중간 답변을 보낼 수 있습니다.
@@ -7,8 +30,6 @@
 - 기존 설치와 로그인은 그대로 쓸 수 있습니다. 진도와 메모는 새 기기에서 처음 불러올 때 검증된 묶음을 먼저 받고 이후 변경분을 반영합니다. 묶음이 없거나 손상되면 문항별 기록을 읽습니다. 손필기는 기존 기기 저장소와 계정별 동기화를 유지합니다.
 - 관리 페이지의 서비스 이용 현황에서 오늘 로그인한 계정 수와 최근 조회한 Firestore 사용량을 확인합니다. 새로고침하려면 모니터링 조회 권한이 있는 Google 계정을 사용하세요. 방문 집계에는 계정별 마지막 방문 시각만 저장합니다. 기기마다 하루 한 번 갱신하며, 오프라인이나 이전 버전 사용은 집계에서 빠질 수 있습니다.
 - 웹 버전의 학습 이미지는 [별도 저장소](https://github.com/shinmg33/dapchigi-media)에서도 제공합니다. 새 이미지는 앱 배포 전에 `tools/package_media.py`로 검증해 먼저 게시하세요. 다운로드용 ZIP에는 이미지를 포함합니다.
-
-의학 기출문제 학습 앱입니다. [바로 실행](https://shinmg33.github.io/dapchigi/) · [전체 다운로드](https://github.com/shinmg33/dapchigi/releases/latest)
 
 **2.0.7**에서 [신경과](https://shinmg33.github.io/dapchigi/?subject=neuro)와 [신경외과](https://shinmg33.github.io/dapchigi/?subject=ns)에 기출을 추가했습니다. 3학년 1학기와 2학기 대비 과목을 나누고 출제 학년은 별도로 표시합니다. 번호를 알 수 없는 문제는 해당 연도 끝에 모았습니다.
 
@@ -138,7 +159,7 @@ PC에서 파일로 실행하려면 Release의 ZIP을 모두 풀고 `index.html`�
 
 ## 개발
 
-일반 사용에는 빌드가 필요하지 않습니다. Python 3.10 이상, Node.js를 사용합니다.
+처음에는 위의 미리보기만 실행하면 됩니다. 문항 데이터 재생성, 테스트 환경, GitHub 배포 절차는 [개발 인수인계](docs/HANDOFF.md)를 따르세요.
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -157,7 +178,7 @@ python build.py --source-images
 python tools/prepare_images.py
 python build.py
 python tools/build_offline.py
-python tools/package_app.py --zip ../dapchigi-v1.5.0.zip --dist _site
+python tools/package_app.py --dist _site
 ```
 
 기존 14개 과목의 원문 연결을 다시 만들 때에는 `python tools/prepare_legacy_sources.py`, `python tools/prepare_legacy_sources.py --render-existing`를 실행한 뒤 일반 빌드와 오프라인 매니페스트를 갱신합니다. PDF 해시가 바뀌면 연결 검토가 필요합니다. 기존 이미지를 준비한 경우 `python tools/dedupe_images.py`로 동일 이미지 재사용 정보를 갱신할 수 있습니다.
@@ -166,6 +187,6 @@ GitHub Pages는 `.github/workflows/pages.yml`에서 실행에 필요한 파일�
 
 이미지를 다시 준비하는 단계에는 기존 `img/` 원본도 필요합니다. 공개 런타임 이미지는 `assets/img/`에 있습니다. PNG를 무손실 WebP로 바꿀 때 디코딩 픽셀이 같은지 검사하고, `image-map.json`이 원본과 공개 경로를 연결합니다. 텍스트나 앱만 수정한다면 일반 빌드 명령으로 충분합니다.
 
-개발 서버: `python -m http.server 8000 --bind 127.0.0.1`. 앱 변경 후 오프라인 매니페스트도 다시 생성하세요. 개인용 원본 PDF 링크는 `python build.py --include-pdf-links`로 활성화할 수 있으며 공개 배포에는 사용하지 않습니다.
+개발 서버는 `python tools/dev.py`로 시작하세요. 앱 변경 후 오프라인 매니페스트도 다시 생성하세요. 개인용 원본 PDF 링크는 `python build.py --include-pdf-links`로 활성화할 수 있으며 공개 배포에는 사용하지 않습니다.
 
 Firebase 구성과 검증 범위는 `docs/cloud-sync.md`, `docs/validation.md`를 참조하세요.

@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "test": "node --test tests/*.test.cjs",
+    "test:preview": "node tests/browser-variants.cjs && node tests/browser-statements.cjs && node tests/browser-elimination.cjs",
     "build:sdk": "esbuild tools/firebase-entry.js --bundle --minify --platform=browser --outfile=vendor/firebase.js",
     "test:rules": "node tests/firestore-rules.cjs",
     "test:sync": "node tests/browser-sync.cjs"
