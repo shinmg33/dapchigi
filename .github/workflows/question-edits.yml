@@ -1,0 +1,35 @@
+name: Check question edits
+on:
+  push:
+    branches: [feature/community-question-edits]
+  pull_request:
+    paths: [content-core.js, content-client.js, report-ui.js, firestore.rules, 'tools/review-worker/**']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Calculate release hashes using the unchanged media inventory
+        run: |
+          python3 - <<'PY'
+          from tools.build_offline import ROOT, FILES, fingerprints
+          import json
+          manifest = json.loads((ROOT/'offline-data.js').read_text().split(' = ',1)[1].rstrip(';\n'))
+          print(fingerprints(ROOT, FILES, manifest['assets'], json.loads((ROOT/'package.json').read_text())['version']))
+          PY
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: node tests/browser-report-progress.cjs
+      - run: npx firebase emulators:exec --only firestore --project demo-dapchigi 'npm run test:rules && node tests/content-rules.cjs'
