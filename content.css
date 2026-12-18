@@ -1,5 +1,6 @@
 .admin-page [hidden],.content-dialog [hidden],a[href="admin.html"][hidden]{display:none!important}
 #reportDialog[open]{position:fixed;inset:auto;top:calc(var(--available-top,0px) + var(--available-h,100dvh) / 2);left:50%;transform:translate(-50%,-50%);margin:0;padding:0;overflow:hidden;max-height:none;width:min(40rem,calc(100% - 18px))}
+#reportDialog::backdrop{background:#0c172857;backdrop-filter:blur(2px)}
 #reportForm{display:flex;flex-direction:column;max-height:calc(var(--available-h,100dvh) - 24px - env(safe-area-inset-bottom));--pad:clamp(12px,3vw,22px)}
 #reportForm :is(.content-dialog-head,.content-buttons){padding:8px var(--pad);flex:none;gap:8px;flex-wrap:nowrap}
 #reportForm .content-dialog-head{border-bottom:1px solid var(--line)}
@@ -7,12 +8,31 @@
 #reportForm button{white-space:nowrap;min-height:44px}
 #reportStatus{flex:1;margin:0;font-size:.84rem;line-height:1.45;max-height:70px;overflow:auto;overflow-wrap:anywhere}
 #reportForm .report-fields{overflow:auto;overscroll-behavior:contain;min-height:0;padding:0 var(--pad)}
-#reportForm label{margin:12px 0;font-weight:600}
-#reportForm :is(textarea,select){font-size:1rem;font-weight:400}
-#reportMessage{height:clamp(84px,calc(var(--available-h,100dvh) * .32),185px);min-height:60px}
-#reportQuestion{font-size:.9rem;color:var(--muted)}
+#reportCategory{margin:0;padding:0;border:0;min-width:0}
+#reportCategory legend{font-size:1.15rem;font-weight:720;letter-spacing:-.03em;margin:0 0 12px;padding:0}
+#reportCategory label{display:flex;gap:11px;align-items:flex-start;margin:0;padding:14px;border:1px solid var(--line);border-radius:14px;cursor:pointer;line-height:1.45;word-break:keep-all}
+#reportCategory label+label{margin-top:9px}
+#reportCategory label:hover{border-color:var(--control-line)}
+#reportCategory label:has(:checked){background:var(--accent-soft);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+#reportCategory label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+#reportCategory input{width:19px;height:19px;flex:none;margin:2px 0 0;accent-color:var(--accent-fill);cursor:inherit}
+#reportCategory strong{display:block;font-size:1rem;font-weight:680;letter-spacing:-.025em}
+#reportCategory small{display:block;font-size:.855rem;font-weight:440;color:var(--muted);margin-top:4px;letter-spacing:-.01em}
+#reportForm #reportDetails{margin:14px 0;font-weight:600}
+#reportForm #reportMessage{font-size:1rem;font-weight:400;height:clamp(84px,calc(var(--available-h,100dvh) * .29),136px);min-height:60px}
+#reportQuestion{font-size:.875rem;color:var(--accent);font-weight:620;margin:18px 0 7px}
+#reportHelp,#reportForm .report-credit{font-size:.815rem;line-height:1.55;color:var(--muted);margin:14px 0 6px;word-break:keep-all;overflow-wrap:anywhere}
+#reportForm .report-credit{margin:0 0 16px}
+#reportForm :is(#reportLogin,#reportSend){border-radius:12px;font-weight:650;padding-inline:18px}
 #reportForm #reportSend{background:var(--accent-fill);color:white;border:0}
 #reportForm #reportSend:disabled{opacity:.65}
+@media(max-width:430px){
+  #reportCategory label{gap:9px;padding:12px}
+  #reportCategory strong{font-size:.96rem}
+  #reportCategory small{font-size:.82rem}
+  #reportStatus:empty{display:none}
+  #reportStatus:empty+#reportLogin[hidden]+#reportSend{flex:1}
+}
 @media(max-width:490px){#reportForm .content-buttons:has(#reportLogin:not([hidden])) #reportSend{display:none}}
 body:has(#reportDialog[open]){overflow:hidden}
 .content-dialog{width:min(40rem,calc(100% - 2rem));max-height:85dvh;box-sizing:border-box;overflow:auto;border:1px solid var(--line,#46505c);border-radius:16px;padding:1.4rem;background:var(--card,#19232f);color:var(--text,#edf2f7)}
@@ -179,3 +199,157 @@ body:has(#notebook[open]) {overflow:hidden}
 .admin-report .reply-form textarea {min-height:120px;resize:vertical}
 .admin-report .reply-summary[hidden] {display:none}
 @media(max-width:540px){#usageMeters{grid-template-columns:repeat(2,minmax(0,1fr))}#usageMeters > div{padding:10px}#usageMeters strong{font-size:1.1rem}}
+
+/* Live report status follows the private account inbox. */
+#reportProgress,#reportProgressDetail {
+  --mint:#6decc1; --sea:#077054; --wash:#e8f8f1; --ink:#122337;
+  font-family:var(--font);letter-spacing:-.018em;text-align:left
+}
+#reportProgress[hidden],#reportProgress [hidden],#reportProgressDetail [hidden] {display:none}
+#reportProgress .ui-icon,#reportProgressDetail .ui-icon {margin:0;width:18px;height:18px}
+#reportProgress {
+  display:flex;align-items:center;gap:8px;min-height:44px;max-width:310px;min-width:0;
+  padding:0 13px;border:none;border-radius:24px;color:white;background:var(--ink);
+  white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums
+}
+#reportProgress:hover {background:#203a54}
+#reportProgress .rp-question {min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:12px;color:#d1dcec}
+#reportProgress .rp-symbol {display:grid;place-items:center;color:var(--mint)}
+#reportProgress strong {color:var(--mint);font-weight:690}
+#reportProgress .rp-count {font-size:11px;background:#304762;padding:2px 6px;border-radius:8px}
+#reportProgress.is-paused {--mint:#ffcf79}
+#reportProgress>.ui-icon {width:14px;color:#bccfe4}
+.rp-bars {display:flex;flex:1;min-width:38px;max-width:78px;gap:3px}
+.rp-bars i {height:4px;flex:1;border-radius:4px;background:#4b5d70}
+.rp-bars i:is(.passed,.current,.paused) {background:var(--mint)}
+.report-announcement {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+#reportProgressDetail {
+  margin:max(12px,env(safe-area-inset-top)) auto auto;top:clamp(0px,6vh,55px);
+  width:min(428px,calc(100vw - 24px));max-width:100%;padding:0;
+  max-height:calc(92dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:24px;
+  font-size:14px;line-height:1.55;box-shadow:0 18px 65px #081a3630;overflow:auto;overscroll-behavior:contain
+}
+#reportProgressDetail::backdrop {background:#0c172857;backdrop-filter:blur(2px)}
+body:has(#reportProgressDetail[open]) {overflow:hidden}
+#reportProgressDetail .rp-container {padding:13px clamp(15px,5vw,22px) 21px}
+#reportProgressDetail header {display:flex;align-items:center;gap:6px;margin-right:-9px}
+#reportProgressDetail .rp-context {font-size:13px;font-weight:650;color:var(--accent);overflow-wrap:anywhere}
+#reportProgressDetail header button {
+  display:grid;place-items:center;margin-left:auto;flex:none;width:44px;height:44px;
+  background:none;border:0;color:var(--muted);padding:0;border-radius:50%
+}
+#reportProgressDetail header button:hover {background:var(--surface)}
+#reportProgressDetail select {display:block;max-width:100%;width:100%;min-height:44px;margin:5px 0 16px;font-size:16px}
+#reportProgressDetail :is(h2,h3,p) {margin:0;word-break:keep-all;overflow-wrap:anywhere}
+#reportProgressDetail h2 {font-size:clamp(20px,5.7vw,23px);font-weight:760;letter-spacing:-.04em;line-height:1.3;margin-top:6px}
+#reportProgressDetail .rp-description {margin-top:6px;color:var(--muted)}
+#reportProgressDetail ol {display:flex;list-style:none;margin:22px -8px 19px;padding:0}
+#reportProgressDetail ol li {display:grid;justify-items:center;width:25%;position:relative;gap:2px;color:var(--muted)}
+#reportProgressDetail ol li+li::before {
+  content:"";position:absolute;left:calc(-50% + 25px);right:calc(50% + 25px);top:19px;
+  border-radius:4px;height:3px;background:var(--line)
+}
+#reportProgressDetail ol li.passed+li:not(.later)::before {background:var(--sea)}
+#reportProgressDetail ol li span {display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--surface);margin-bottom:6px}
+#reportProgressDetail ol li.passed {color:var(--sea)}
+#reportProgressDetail ol li.passed span {background:var(--wash)}
+#reportProgressDetail ol li.current span,#reportProgressDetail ol li.passed:last-child span {color:var(--mint);background:var(--ink)}
+#reportProgressDetail ol li.paused span {background:var(--warn-bg);color:var(--warn)}
+#reportProgressDetail ol li b {font-weight:650;font-size:13px}
+#reportProgressDetail ol li.current b {color:var(--text)}
+#reportProgressDetail time {min-height:16px;font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted)}
+#reportProgressDetail section {border-top:1px solid var(--line);padding-top:15px}
+#reportProgressDetail section p {white-space:pre-wrap;line-height:1.7}
+#reportProgressDetail h3 {font-weight:650;font-size:13px;color:var(--muted);margin-bottom:5px}
+#reportProgressDetail .rp-answer {background:var(--wash);border:none;border-radius:16px;padding:16px;margin-top:16px}
+#reportProgressDetail .rp-answer h3 {color:var(--sea)}
+#reportProgressDetail footer {display:flex;gap:10px;margin-top:21px}
+#reportProgressDetail footer :is(a,button) {
+  display:flex;justify-content:center;align-items:center;min-height:47px;
+  font-size:15px;font-weight:650;border-radius:13px
+}
+#reportProgressDetail footer button {flex:1;color:white;background:var(--ink);border:none}
+#reportProgressDetail footer a {color:var(--text);padding-inline:16px;border:1px solid var(--line);text-decoration:none}
+#reportProgressDetail footer button:hover {background:#233d59}
+#reportProgressDetail footer a:hover {background:var(--surface)}
+#reportProgressDetail .rp-proposal {margin-bottom:20px}
+#reportProgressDetail .rp-proposal section {
+  border:0;border-radius:15px;padding:14px 15px;margin-bottom:10px
+}
+#reportProgressDetail .rp-proposal h3 {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+#reportProgressDetail .rp-proposal h3 span {font-variant-numeric:tabular-nums;font-size:13px}
+#reportProgressDetail .rp-before {background:var(--surface)}
+#reportProgressDetail .rp-after {background:var(--wash)}
+#reportProgressDetail .rp-after h3 {color:var(--sea)}
+#reportProgressDetail .rp-proposal .rp-why {padding:5px 0 8px}
+#reportProgressDetail .rp-why ul {list-style:none;padding:0;margin:0}
+#reportProgressDetail .rp-why a {
+  display:flex;align-items:center;min-height:44px;color:var(--accent);overflow-wrap:anywhere;font-weight:600
+}
+#reportProgressDetail .rp-votes {display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}
+#reportProgressDetail .rp-votes button {
+  border-radius:13px;padding:12px 8px;min-height:49px;font-size:clamp(14px,3.8vw,15px);
+  line-height:1.45;font-weight:680;word-break:keep-all;text-wrap:balance
+}
+#reportProgressDetail .rp-votes button[data-vote="O"] {background:var(--accent-fill);color:#fff;border:1px solid transparent}
+#reportProgressDetail .rp-votes button[data-vote="X"] {background:var(--card);color:var(--text);border:1px solid var(--control-line)}
+#reportProgressDetail .rp-votes button:not(:disabled):hover {filter:brightness(.92)}
+#reportProgressDetail .rp-decide p {color:var(--muted);font-size:13px;line-height:1.6}
+#reportProgressDetail .rp-decide .rp-vote-status:not(:empty) {margin-top:12px;color:var(--warn)}
+@keyframes reportPulse {0%,100% {opacity:1} 50% {opacity:.34}}
+@keyframes reportRise {from {opacity:0;transform:translateY(-8px)}}
+@media(prefers-reduced-motion:no-preference) {
+  #reportProgress:not([hidden]),#reportProgressDetail[open],#reportProgressDetail .rp-answer:not([hidden]) {animation:reportRise .24s ease-out}
+  .rp-bars .current {animation:reportPulse 1.4s ease-in-out infinite}
+}
+@media(prefers-color-scheme:dark) {
+  #reportProgress,#reportProgressDetail {--ink:#07131f;--sea:#70e1b7;--wash:#143930}
+  #reportProgress {box-shadow:inset 0 0 0 1px #315168}
+  #reportProgressDetail footer button {background:#b1ceff;color:#132947}
+  #reportProgressDetail footer button:hover {background:#96bfff}
+}
+#topbar .compact-row:has(#reportProgress:not([hidden])) {flex-wrap:wrap;row-gap:4px}
+@media(min-width:1111px) {
+  #topbar .compact-row:has(#reportProgress:not([hidden])) {gap:10px}
+}
+@media(max-width:1110px) {
+  #reportProgress {order:10;flex:1 0 100%;max-width:100%;border-radius:15px}
+  #reportProgress .rp-bars {margin-left:auto}
+  html:has(#reportProgress:not([hidden])) {scroll-padding-top:120px}
+}
+@media(max-width:600px) {
+  #reportProgress {gap:6px;padding-inline:11px}
+  #reportProgress .rp-bars {min-width:28px}
+  #reportProgressDetail {
+    top:0;margin-top:max(10px,env(safe-area-inset-top));
+    max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))
+  }
+  #reportProgressDetail .rp-container {padding-block:9px 17px}
+}
+
+/* Administrator-only report decisions */
+#reviewQueue {grid-column:1/-1;scroll-margin-top:12px;word-break:keep-all;overflow-wrap:anywhere}
+.review-heading {display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+#reviewQueue :is(h2,h3,p) {margin:0}
+#reviewCount {margin-left:4px;padding:4px 9px;border-radius:20px;background:var(--warn-bg);color:var(--warn);font-size:.84rem}
+#reviewQueue :is(small,[role=status]) {color:var(--muted);font-size:.85rem}
+#reviewQueue p[role=status]:not(:empty):not(#reviewStatus) {margin-top:10px}
+.review-card {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.review-context h3 {font-size:1.03rem}
+.review-context button {margin:4px 0 0 12px;color:var(--accent)}
+.review-context strong {display:block;color:var(--muted);font-size:.85rem;margin-top:10px}
+.review-context p {white-space:pre-wrap;max-height:12rem;overflow:auto}
+.review-actions {align-self:start;min-width:0;padding:16px;border-radius:12px;background:var(--bg)}
+.review-options {display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.review-options button {flex:1 0 auto}
+#reviewQueue .review-options [aria-pressed=true] {background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.review-actions label {display:grid;gap:6px;margin:14px 0 9px;font-size:.9rem}
+.review-actions textarea {width:100%;min-width:0;resize:vertical;font-size:1rem;line-height:1.55}
+#reviewQueue form button {width:100%;border-color:transparent;background:var(--accent-fill);color:white}
+#reviewQueue form button:not(:disabled):hover {filter:brightness(1.12)}
+@media(max-width:800px) {
+  .review-card {grid-template-columns:minmax(0,1fr);gap:14px}
+  .review-actions {padding:12px}
+  .review-options button {padding-inline:7px}
+}

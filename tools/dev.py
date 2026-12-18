@@ -20,8 +20,8 @@ DEV_WORKER = b"""importScripts('./offline-data.js');
 self.addEventListener('install', e => e.waitUntil(self.skipWaiting()));
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('message', e => {
-  const {version, appVersion} = self.DAPCHIGI_OFFLINE;
-  if (e.data?.type === 'GET_RELEASE') e.ports[0]?.postMessage({version, appVersion});
+  const {version, appVersion, appHash, questionHash} = self.DAPCHIGI_OFFLINE;
+  if (e.data?.type === 'GET_RELEASE') e.ports[0]?.postMessage({version, appVersion, appHash, questionHash});
 });"""
 
 
@@ -89,10 +89,10 @@ class Preview(BaseHTTPRequestHandler):
             pass  # Browser navigated away.
 
 
-def preview(port=8783, pwa=False):
+def preview(port=8783, pwa=False, *, handler=Preview):
     app_files = set(FILES) | assets('offline-data.js')
     theory_files = assets('theory-index.js')
-    server = ThreadingHTTPServer(('127.0.0.1', port), Preview)
+    server = ThreadingHTTPServer(('127.0.0.1', port), handler)
     server.app_files, server.theory_files, server.pwa = app_files, theory_files, pwa
     return server
 

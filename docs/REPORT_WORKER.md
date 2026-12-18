@@ -1,0 +1,87 @@
+# 미니PC에서 SCH library 제보 처리하기
+
+메인 PC가 꺼져 있어도 Windows 미니PC가 제보를 수신합니다. 미니PC는 인터넷에 연결하고 설치한 Windows 계정으로 로그인해 두세요. 화면을 잠가도 작동합니다. 절전·로그아웃·종료 중에는 처리가 멈춥니다. 재부팅 후 해당 계정으로 로그인하면 다시 시작합니다. 같은 프로젝트에서 작업자는 한 대만 유지하세요.
+
+## 1. 미니PC에서 최초 로그인
+
+기존 문항과 같은 버전의 저장소 전체를 미니PC의 개인 폴더에 둡니다. 앱 배포와 Firestore 권한 규칙 적용을 먼저 확인하세요. 프로젝트 루트에서 PowerShell을 열고 Node.js 22 이상, npm, Codex CLI, Google Cloud CLI가 설치되어 있는지 확인합니다.
+
+```powershell
+node.exe --version
+npm.cmd --version
+codex login
+codex login status
+gcloud auth application-default login
+```
+
+- Codex 로그인에서 **ChatGPT로 로그인**을 선택합니다. PowerShell에서 npm 실행 파일 선택에 문제가 있으면 같은 명령에 codex.cmd를 사용하세요. 로그인 상태가 **Logged in using ChatGPT**여야 합니다. 유료 모델 API 키는 사용하지 않습니다. 구독 한도와 크레딧은 ChatGPT 계정의 사용량 화면에서 확인하세요.
+- Google 로그인에는 dapchigi-shinmg33 프로젝트의 Firestore 문서 읽기·쓰기 권한이 있는 운영 계정이 필요합니다. 앱 내부 관리자 지정과 Google Cloud 권한은 별개입니다. 서버 클라이언트는 프로젝트 IAM 권한으로 동작하므로 신뢰하는 계정과 저장소만 사용하세요. 별도 계정 키 파일을 프로젝트에 넣지 마세요.
+- 위 두 인증은 미니PC에서 직접 진행합니다. 인증 코드와 계정 파일, 앱 비밀번호, 알림 비밀키를 채팅이나 Git에 올리지 마세요. 기본 Google 인증을 쓰는 동안 다른 자격 증명이나 에뮬레이터를 지정한 환경변수가 없는지 확인하세요.
+
+## 2. 확인 후 가동
+
+```powershell
+.\tools\review-worker\install.ps1
+```
+
+처음에는 빠진 npm 의존성을 작업자 폴더 안에 설치합니다. 기본 검사는 Codex 로그인, 운영 문항 해시, Firestore 읽기 권한을 확인합니다. 이 단계는 서버에 쓰지 않고, 제보를 처리하거나 예약 작업을 등록하지 않습니다. 실제 모델 실행, DB 쓰기와 알림 전달은 아직 검증되지 않습니다.
+
+기본 검사가 통과하면 가상 문항의 영문 철자 오류를 이용해 수정안 작성과 독립 검증을 시험합니다. 이 단계는 ChatGPT 구독으로 Codex를 두 번 호출합니다. Firestore에 접근하지 않고 실제 제보나 앱 문항도 변경하지 않습니다.
+
+```powershell
+if (-not (Get-Command -Name codex.exe -ErrorAction SilentlyContinue)) {
+    $npmBin = Split-Path -Parent (Get-Command -Name codex.cmd).Source
+    $env:SCH_CODEX_BIN = Join-Path $npmBin 'node_modules\@openai\codex\bin\codex.js'
+}
+node tools/review-worker/smoke.cjs
+```
+
+검증 성공 문구를 확인한 뒤 다음 명령으로 활성화합니다.
+
+```powershell
+.\tools\review-worker\install.ps1 -Activate
+Get-ScheduledTask -TaskName 'SCH library - report review' | Select-Object TaskName, State
+```
+
+같은 사용자 권한으로 로그인 시 자동 시작할 작업을 등록하고 즉시 실행합니다. 최초 활성화 시각과 알림 공개키를 Firestore에 기록합니다. 설치 도구는 최대 90초 동안 실행 상태와 작업자의 수신 시작 신호를 확인합니다. 최초 활성화 이전의 일반 제보는 자동 처리하지 않습니다. 일시 중단 중 접수된 새 제보는 재시작 때 다시 확인합니다.
+
+- Codex는 마침표 하나만 받아도 문항과 해설을 검토합니다. 수정안은 제보자가 승인해야 반영됩니다. 관리자도 제보 카드에서 연 문항은 수정안으로 보냅니다. 독립적인 문항 검색에서는 기존 직접 게시 기능이 유지됩니다.
+- 근거가 부족하거나 제보자가 관리자 검토를 요청하면 [판단 필요](https://shinmg33.github.io/dapchigi/admin.html#reviewQueue)에서 처리하세요. **수정 없이 안내**는 제보자에게 보낼 답변입니다. **지시 후 재검토**는 관리자용 비공개 지시입니다.
+- 기본 일일 처리 한도는 한국 시간 기준 전체 30회, 계정당 6회입니다. 재시도가 포함되고 한 번의 처리에 여러 번의 모델 호출이 발생할 수 있습니다. 변경하려면 Windows 사용자 환경변수 SCH_REVIEW_DAILY, SCH_REVIEW_PER_USER를 설정하고 다시 로그인합니다.
+
+## 3. 판단이 필요할 때만 알림 받기
+
+**브라우저 알림**을 쓰려면 작업자를 시작한 뒤 알림을 받을 기기에서 [문항 관리](https://shinmg33.github.io/dapchigi/admin.html#reviewQueue)에 관리자 계정으로 로그인합니다. **판단이 필요할 때만 알림 받기**를 누르고 사이트 알림 권한을 허용합니다. 잠금 화면에는 문항이나 제보자 정보를 표시하지 않습니다. 브라우저 사이트 설정에서 알림을 해제할 수 있습니다.
+
+**선택 사항인 닷츠 알림**은 개인 닷의 수신 메일 주소를 사용할 수 있을 때만 설정합니다. 본인 닷에 표시된 dotmail.com 주소와 그 닷이 인식할 수 있는 Gmail 발신 계정이 필요합니다. Gmail에서 별도 앱 비밀번호를 발급할 수 없으면 브라우저 알림을 사용하세요. 일반 Google 계정 비밀번호를 입력하지 마세요.
+
+다음 명령은 활성화 전이나 작업자를 멈춘 상태에서 같은 Windows 계정으로 실행합니다. Gmail 앱 비밀번호는 공백을 제거하여 보안 입력란에 넣습니다.
+
+```powershell
+$folder = Join-Path $env:LOCALAPPDATA 'SCH-review'
+[void][System.IO.Directory]::CreateDirectory($folder)
+$recipient = Read-Host '본인 닷의 dotmail.com 주소'
+$sender = Read-Host '본인 Gmail 주소'
+$password = Read-Host 'Gmail 앱 비밀번호' -AsSecureString
+@{
+    recipient = $recipient.Trim()
+    sender = $sender.Trim()
+    protectedPassword = ConvertFrom-SecureString -SecureString $password
+} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $folder 'dot.json') -Encoding UTF8
+$password.Dispose()
+.\tools\review-worker\install.ps1 -Activate
+```
+
+발신·수신 주소와 Windows 계정으로 암호화한 앱 비밀번호는 개인 폴더에만 저장됩니다. 알림용 메일에는 관리자 확인이 필요하다는 안내와 관리 화면 링크만 담습니다. 메일 전송에 실패하면 브라우저 알림을 시도합니다. 메일 발송 성공은 닷의 수신이나 휴대폰 알림 도착을 보장하지 않습니다. 닷에서 알림 권한과 메시지 수신 가능 여부를 확인하세요. 해제하려면 작업자를 멈추고 개인 폴더의 dot.json을 제거하고 Gmail에서 앱 비밀번호를 폐기한 뒤 다시 시작합니다.
+
+## 4. 상태 확인과 복구
+
+```powershell
+Get-ScheduledTaskInfo -TaskName 'SCH library - report review'
+Stop-ScheduledTask -TaskName 'SCH library - report review'
+```
+
+- 작업이 비정상 종료되면 예약 작업이 5분 간격으로 최대 24회 재시도합니다. 인증이 만료됐으면 해당 로그인을 갱신하고 기본 검사를 다시 한 뒤 -Activate로 실행하세요. 사용자 환경이나 실행 파일 경로 변경 때도 중지 후 같은 절차를 따릅니다.
+- question-release 오류가 나면 운영 사이트와 문항 버전이 서로 다른 상태입니다. 작업자를 중지하고 해당 배포본과 같은 저장소 파일로 맞춘 뒤 재검사하세요. 설치 파일은 문항 데이터를 임의로 갱신하지 않습니다.
+- %LOCALAPPDATA%\SCH-review의 push.json은 발송 비밀키입니다. 지우거나 다른 PC에서 키를 새로 만들면 기기 알림을 다시 등록해야 할 수 있습니다. worker.ready는 시작 확인용 값이며 제보 본문과 실행 로그는 이 폴더에 저장하지 않습니다.
+- 자동 시작까지 해제하려면 작업을 중지한 다음 작업 스케줄러에서 SCH library - report review만 비활성화합니다. 운영 데이터와 개인 인증 파일은 그대로 둡니다.

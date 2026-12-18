@@ -51,7 +51,9 @@ const errors=[],pages=[];let browser,env;
  }
  await guest.screenshot({path:path.join(out,'corrected-mobile.png'),fullPage:false});
  // Guest can start drafting; sign-in is required to submit.
- await open(learner);await learner.locator('.report-question').click();await learner.locator('#reportMessage').fill('원문과 답이 달라요. <img src=x onerror=alert(1)>');
+ await open(learner);await learner.locator('.report-question').click();
+ await learner.getByRole('radio',{name:'기타',exact:true}).check();
+ await learner.locator('#reportMessage').fill('원문과 답이 달라요. <img src=x onerror=alert(1)>');
  assert(await learner.locator('#reportSend').isDisabled());await learner.locator('#reportClose').click();await learner.locator('.report-question').click();assert.match(await learner.locator('#reportMessage').inputValue(),/원문/);
  await login(learner,reporter);await learner.locator('#reportSend').click();await learner.waitForFunction(()=>document.querySelector('#reportStatus').textContent.includes('접수했습니다'));
  await learner.screenshot({path:path.join(out,'report-mobile.png'),fullPage:false});await learner.locator('#reportClose').click();

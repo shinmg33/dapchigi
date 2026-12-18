@@ -38,7 +38,33 @@
   }
   // A waiting worker can be a reinstallation of this release or an older CDN copy.
   // Same-version content updates need agreement between the server and the worker.
-  const isOutdated = () => Boolean(compareRelease(latestVersion) > 0 || newer(waitingRelease?.release) || newer(activeRelease?.release));
+  const updates = () => [latestVersion, waitingRelease?.release, activeRelease?.release]
+    .filter((v,i) => i === 0 ? compareRelease(v) > 0 : newer(v));
+  const isOutdated = () => updates().length > 0;
+  const fingerprint = value => /^[a-f0-9]{16}$/.test(value);
+  const questionsOnly = v => fingerprint(v?.appHash) && v.appHash === manifest.appHash
+    && fingerprint(v.questionHash) && fingerprint(manifest.questionHash) && v.questionHash !== manifest.questionHash;
+  const appliedKey = 'sch.pendingQuestionRelease';
+  let noticeTimer;
+  function showQuestionNotice() {
+    const notice = $('questionNotice');
+    if (isOutdated()) return;
+    notice.hidden = false;
+    notice.textContent = '일부 문항 업데이트됨';
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => { notice.hidden = true; }, 5500);
+  }
+  window.addEventListener('sch:corrections-applied', showQuestionNotice);
+  try {
+    if (sessionStorage.getItem(appliedKey) === manifest.version) showQuestionNotice();
+    sessionStorage.removeItem(appliedKey);
+  } catch {}
+  function rememberApplied(value) {
+    try {
+      if (questionsOnly(value)) sessionStorage.setItem(appliedKey, value.version);
+      else sessionStorage.removeItem(appliedKey);
+    } catch {}
+  }
   function workerRelease(worker) {
     if (!worker) return Promise.resolve(null);
     return new Promise(resolve => {
@@ -58,16 +84,23 @@
     updateControls();
   }
   function updateControls() {
-    const outdated = isOutdated();
+    const candidates = updates();
+    const outdated = candidates.length > 0;
+    const content = outdated && candidates.every(questionsOnly);
+    const available = candidates.find(v => !questionsOnly(v)) || candidates[0];
+    if (outdated) $('questionNotice').hidden = true;
     $('updateBadge').hidden = !outdated;
+    $('updateBadge').dataset.kind = $('updateStatus').dataset.kind = content ? 'questions' : 'app';
+    $('updateBadge').textContent = content ? '문항 업데이트 있음' : '새 버전 있음';
+    $('updateBadge').title = content ? '일부 문항이 변경됐습니다. 눌러서 문항 업데이트를 적용하세요.' : '최신 버전이 아닙니다. 눌러서 업데이트하세요.';
     $('topbar').classList.toggle('has-update', outdated);
     $('updateStatus').classList.toggle('outdated', outdated);
     $('applyUpdate').disabled = checkingUpdate || applyingUpdate;
     $('updateBadge').disabled = checkingUpdate || applyingUpdate;
-    $('applyUpdate').textContent = applyingUpdate ? '업데이트 적용 중…' : checkingUpdate ? '업데이트 확인 중…' : outdated ? '업데이트 적용' : '업데이트 확인';
-    const available = [latestVersion, waitingRelease?.release, activeRelease?.release].find(value => newer(value));
-    const versionLabel = available ? ` · v${available.appVersion} 사용 가능` : '';
-    $('updateStatus').textContent = `${currentVersion} · ${outdated ? '최신 버전이 아닙니다' + versionLabel : updateMessage || '업데이트를 확인할 수 있습니다.'}` + (outdated && updateMessage ? ` · ${updateMessage}` : '');
+    $('applyUpdate').textContent = applyingUpdate ? '업데이트 적용 중…' : checkingUpdate ? '업데이트 확인 중…' : content ? '문항 업데이트 적용' : outdated ? '업데이트 적용' : '업데이트 확인';
+    const versionLabel = available && available.appVersion !== manifest.appVersion ? ` · v${available.appVersion} 사용 가능` : '';
+    const pending = content ? '일부 문항이 변경됐습니다. 적용하면 풀이 기록을 유지하고 새로고침합니다.' : '최신 버전이 아닙니다' + versionLabel;
+    $('updateStatus').textContent = [currentVersion, outdated ? pending : '', updateMessage || (!outdated ? '업데이트를 확인할 수 있습니다.' : '')].filter(Boolean).join(' · ');
   }
   function watchInstalling(reg) {
     const worker = reg.installing;
@@ -83,9 +116,9 @@
       const finish = error => { clearTimeout(timer); worker.removeEventListener('statechange', changed); error ? reject(error) : resolve(); };
       const changed = () => {
         if (worker.state === 'installed' || worker.state === 'activated') finish();
-        else if (worker.state === 'redundant') finish(new Error('새 버전 준비에 실패했습니다. 다시 시도해 주세요.'));
+        else if (worker.state === 'redundant') finish(new Error('업데이트 준비에 실패했습니다. 다시 시도해 주세요.'));
       };
-      const timer = setTimeout(() => finish(new Error('새 버전을 준비하는 중입니다. 잠시 후 다시 눌러주세요.')), 45000);
+      const timer = setTimeout(() => finish(new Error('업데이트를 준비하는 중입니다. 잠시 후 다시 눌러주세요.')), 45000);
       worker.addEventListener('statechange', changed);
       changed();
     });
@@ -101,12 +134,14 @@
   function applyWaitingUpdate() {
     if (activeRelease?.worker === registration?.active && newer(activeRelease?.release)) {
       applyingUpdate = true;
+      rememberApplied(activeRelease.release);
       location.reload();
       return true;
     }
     if (!registration?.waiting || waitingRelease?.worker !== registration.waiting || !newer(waitingRelease.release)) return false;
     applyingUpdate = true;
-    updateMessage = '풀이 기록을 유지하며 새 버전으로 전환합니다.';
+    rememberApplied(waitingRelease.release);
+    updateMessage = questionsOnly(waitingRelease.release) ? '변경된 문항을 적용하고 있습니다.' : '풀이 기록을 유지하며 새 버전으로 전환합니다.';
     updateControls();
     registration.waiting.postMessage({type: 'SKIP_WAITING'});
     setTimeout(() => {
@@ -152,7 +187,7 @@
       if (apply) {
         if (applyWaitingUpdate()) return;
       }
-      updateMessage = isOutdated() ? '새 버전을 준비 중입니다. 업데이트 적용을 눌러주세요.'
+      updateMessage = isOutdated() ? ''
         : compareRelease(latestVersion) < 0 ? '서버의 버전 정보를 다시 확인해 주세요. 현재 앱을 계속 사용할 수 있습니다.'
         : latestVersion.version !== manifest.version ? '배포 상태를 확인 중입니다. 잠시 후 다시 확인해 주세요.' : '최신 버전입니다.';
     } catch (error) {
@@ -280,7 +315,7 @@
       const reg = await Promise.race([ready, new Promise((_, reject) => { timeout = setTimeout(() => reject(new Error('앱 준비에 시간이 걸립니다. 인터넷 연결을 확인한 뒤 다시 저장해 주세요.')), 30000); })]);
       clearTimeout(timeout);
       if (!reg) throw new Error('오프라인 준비에 실패했습니다. 새로고침한 뒤 다시 저장해 주세요.');
-      if (isOutdated()) throw new Error('새 버전이 준비됐습니다. 업데이트 적용 후 다시 저장해 주세요.');
+      if (isOutdated()) throw new Error('업데이트를 적용한 뒤 다시 저장해 주세요.');
       const shell = await caches.open(`dapchigi-shell-${manifest.version}`);
       if (!await shell.match(new URL('index.html', base))) throw new Error('앱 버전을 새로고침한 뒤 다시 저장해 주세요.');
       await navigator.storage?.persist?.().catch(() => false);

@@ -24,6 +24,7 @@ let env,browser,page;
   await p.waitForFunction(a=>!!window.SCHContent.state.user&&window.SCHContent.state.admin===a,admin);
   const trigger=p.locator('#qpdf-0340 .report-question');
   await trigger.tap();const input=p.locator('#reportMessage'),send=p.locator('#reportSend');
+  await p.getByRole('radio',{name:'기타',exact:true}).tap();
   await input.tap();await p.setViewportSize({width:1280,height:340});
   const body='태블릿에서 전송 확인';await input.fill(body);
   await p.waitForTimeout(160);

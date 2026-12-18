@@ -6,6 +6,16 @@ const RELEASE = self.DAPCHIGI_OFFLINE.version;
 const SHELL = `dapchigi-shell-${RELEASE}`;
 const ASSETS = 'dapchigi-assets-v1';
 const base = new URL('./', self.location.href);
+self.addEventListener('push', event => {
+  event.waitUntil(self.registration.showNotification('SCH library · 판단 필요', {
+    body:'자동으로 정정하기 어려운 제보가 있어요. 안내 후 종료하거나 검토 방향을 지정해 주세요.',
+    tag:'sch-review',icon:new URL('icons/icon-192.png',base).href
+  }));
+});
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  event.waitUntil(self.clients.openWindow(new URL('admin.html#reviewQueue',base).href));
+});
 const files = ['index.html', 'style.css', 'data.js', 'filters.js', 'study-core.js', 'app.js', 'pwa.js',
   'offline-data.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
   'vendor/firebase.js', 'cloud-config.js', 'sync-core.js', 'cloud-sync.js', 'floating-answers.js',
@@ -42,7 +52,10 @@ self.addEventListener('activate', event => {
   })());
 });
 self.addEventListener('message', event => {
-  if (event.data?.type === 'GET_RELEASE') event.ports[0]?.postMessage({version: RELEASE, appVersion: self.DAPCHIGI_OFFLINE.appVersion});
+  if (event.data?.type === 'GET_RELEASE') {
+    const {version, appVersion, appHash, questionHash} = self.DAPCHIGI_OFFLINE;
+    event.ports[0]?.postMessage({version, appVersion, appHash, questionHash});
+  }
   if (event.data?.type === 'SKIP_WAITING') self.skipWaiting();
 });
 self.addEventListener('fetch', event => {

@@ -1,0 +1,128 @@
+/* Isolated feedback experiment. The app supplies the reading palette and font. */
+#pilotChip, #pilotDetail {
+  --rp-ink: #122337;
+  --rp-sea: #66edc1;
+  --rp-good: #087355;
+  --rp-wash: #e8f8f1;
+  font-family: var(--font);
+  text-align: left;
+  letter-spacing: -.018em;
+}
+#pilotChip[hidden],#pilotDetail [hidden],#pilotDetail .rp-track[hidden] {display:none}
+#pilotChip svg,#pilotDetail svg {
+  flex-shrink:0; width:19px; height:19px; stroke:currentColor; fill:none;
+  stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; vertical-align:middle;
+}
+#pilotChip {
+  display:flex; align-items:center; gap:9px; padding:0 13px;
+  border:none; border-radius:24px; color:white; background:var(--rp-ink);
+  min-height:44px; font-size:13px; white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+#pilotChip:hover {background:#203a54}
+#pilotChip>svg {width:14px;color:#b9c9de}
+#pilotChip .rp-subject {font-weight:530; color:#cedbeb; font-size:12px}
+#pilotChip strong {font-weight:690; color:var(--rp-sea); min-width:0}
+.rp-glyph {display:grid;place-items:center;position:relative;color:var(--rp-sea)}
+#pilotChip[data-stage="draft"] .rp-glyph {width:24px;height:24px;background:var(--rp-sea);border-radius:50%;color:var(--rp-ink)}
+#pilotChip[data-stage="draft"] .rp-glyph svg {width:15px}
+#pilotChip:is([data-stage="waiting"],[data-stage="error"]) {--rp-sea:#ffcf79}
+.rp-meter {display:flex;gap:3px;min-width:49px;max-width:82px;flex:1}
+.rp-meter i {height:4px;flex:1;border-radius:6px;background:#4b5d70}
+.rp-meter i:is(.passed,.active) {background:var(--rp-sea)}
+#pilotChip[data-stage="ready"] .rp-meter {display:none}
+#pilotDetail {
+  margin:max(14px,env(safe-area-inset-top)) auto auto; padding:0;
+  top:clamp(0px,6vh,55px); color:var(--text); background:var(--card);
+  width:min(428px,calc(100vw - 24px)); max-width:100%; border:1px solid var(--line);
+  max-height:calc(92dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  border-radius:24px; box-shadow:0 18px 65px #081a3630; overscroll-behavior:contain;
+  font-size:14px; line-height:1.5; overflow:auto;
+}
+#pilotDetail::backdrop {background:rgba(12,23,40,.34);backdrop-filter:blur(2px)}
+.rp-wrap {padding:16px 23px 22px}
+#pilotDetail header {display:flex;align-items:center;gap:9px;margin-right:-10px}
+.rp-type {font-weight:660;font-size:13px;color:var(--accent)}
+.rp-mode {font-weight:500;font-size:11.5px;color:var(--muted)}
+#pilotDetail #rpClose {
+  display:grid;place-items:center;margin-left:auto;flex:none;width:44px;height:44px;
+  background:none;border:0;color:var(--muted);padding:0;border-radius:50%;
+}
+#pilotDetail #rpClose:hover {background:var(--surface)}
+#pilotDetail h2,#pilotDetail h3,#pilotDetail p {margin:0;word-break:keep-all;overflow-wrap:anywhere}
+#pilotDetail h2 {font-size:23px;line-height:1.32;font-weight:760;letter-spacing:-.04em}
+#pilotDetail #rpHint {margin-top:6px;font-size:14px;color:var(--muted);line-height:1.6}
+#pilotDetail .rp-intro {padding:6px 0 19px}
+#pilotDetail .rp-track {display:flex;list-style:none;margin:2px -9px 21px;padding:0}
+.rp-track li {width:25%;display:grid;justify-items:center;position:relative;gap:2px;color:var(--muted)}
+.rp-track li+li:before {
+  content:""; position:absolute;left:calc(-50% + 25px);right:calc(50% + 25px);top:19px;height:3px;
+  border-radius:4px;background:var(--line);
+}
+.rp-track li.passed:before,.rp-track li.active:before {background:var(--rp-good)}
+.rp-track span {display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--surface);margin-bottom:5px}
+.rp-track li.passed span {color:var(--rp-good);background:var(--rp-wash)}
+.rp-track li.passed b {color:var(--rp-good)}
+.rp-track li.active span, .rp-track li.passed:last-child span {color:var(--rp-sea);background:var(--rp-ink)}
+.rp-track b {font-weight:620;font-size:13px}
+.rp-track .active b {color:var(--text);font-weight:760}
+.rp-track time {min-height:16px;font-variant-numeric:tabular-nums;font-size:11px}
+#pilotDetail h3 {font-size:13px;font-weight:690;color:var(--muted);margin:0 0 5px}
+#pilotDetail .rp-note {border-top:1px solid var(--line);padding:16px 0 0}
+#pilotDetail .rp-note p,#pilotDetail .rp-reply p {line-height:1.65;font-size:14px}
+#pilotDetail .rp-reply {background:var(--rp-wash);padding:16px;border-radius:16px;margin-top:16px}
+#pilotDetail .rp-reply h3 {display:flex;align-items:center;gap:7px;color:var(--rp-good)}
+.rp-change {display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:13px 0 9px;font-size:15px}
+.rp-change del {color:var(--muted);text-decoration-color:var(--bad)}
+.rp-change ins {color:var(--rp-good);font-weight:740;text-decoration:none}
+.rp-change svg {color:var(--rp-good)}
+#pilotDetail #rpSync {color:var(--warn);margin-top:12px}
+#pilotDetail footer {display:flex;gap:10px;margin-top:22px}
+#pilotDetail footer button {min-height:47px;border-radius:13px;font-size:15px;font-weight:660}
+#pilotDetail #rpAction {flex:1;color:white;background:var(--rp-ink);border:0}
+#pilotDetail #rpAction:hover {background:#233d59}
+#pilotDetail #rpAgain {border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:6px;padding-inline:17px}
+#pilotDetail #rpAgain[hidden] {display:none}
+.rp-announcement {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+@keyframes rp-arrive {from {opacity:0;transform:translateY(-9px)} to {opacity:1;transform:none}}
+@keyframes rp-wave {0%,100% {opacity:1} 50% {opacity:.36}}
+@keyframes rp-halo {0% {box-shadow:0 0 0 0 #1cb79666} 90%,100% {box-shadow:0 0 0 8px #1cb79600}}
+@media(prefers-reduced-motion:no-preference) {
+  #pilotDetail[open], #pilotChip:not([hidden]), .rp-reply:not([hidden]) {animation:rp-arrive .24s ease-out}
+  .rp-meter .active {animation:rp-wave 1.45s ease-in-out infinite}
+  .rp-track .active span {animation:rp-halo 1.8s infinite}
+}
+@media(prefers-color-scheme:dark) {
+  #pilotChip, #pilotDetail {--rp-good:#71e3ba;--rp-wash:#143930;--rp-ink:#07131f}
+  #pilotChip {box-shadow:inset 0 0 0 1px #315168}
+  #pilotDetail #rpAction {background:#b1ceff;color:#132947}
+  #pilotDetail #rpAction:hover {background:#96bfff}
+  .rp-track li.active span,.rp-track li.passed:last-child span {background:#66edc1;color:#082e28}
+}
+@media(min-width:1111px) {
+  #topbar.has-update .compact-row:has(#pilotChip:not([hidden])) {gap:8px;flex-wrap:wrap}
+}
+@media(max-width:1110px) {
+  #topbar .compact-row:has(#pilotChip:not([hidden])) {flex-wrap:wrap;row-gap:4px}
+  #pilotChip {order:10;flex:1 0 100%;border-radius:15px}
+  #pilotChip .rp-meter {margin-left:auto}
+  #pilotChip[data-stage="ready"] strong {margin-left:auto}
+  html:has(#pilotChip:not([hidden])) {scroll-padding-top:120px}
+}
+@media(max-width:600px) {
+  #pilotChip {gap:7px;font-size:13px;padding-inline:12px}
+  #pilotDetail {top:0;margin-top:max(10px,env(safe-area-inset-top));max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+  .rp-wrap {padding:9px 18px 18px}
+  #pilotDetail h2 {font-size:21px}
+  #pilotDetail header {gap:7px}
+}
+@media(max-width:375px) {
+  #pilotChip .rp-meter {min-width:28px}
+  #pilotChip .rp-subject {font-size:11px}
+  #pilotDetail header {flex-wrap:wrap;gap:0 5px}
+  .rp-type {font-size:12px}
+  .rp-mode {font-size:10px}
+  #pilotDetail .rp-wrap {padding-inline:14px}
+  .rp-change {font-size:13px;gap:4px}
+  #pilotDetail #rpAgain {padding-inline:10px}
+}

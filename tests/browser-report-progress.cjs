@@ -1,0 +1,350 @@
+// Exercise the shipping inbox and UI, with synthetic snapshots and no external connections.
+const assert=require('node:assert/strict');
+const {spawn}=require('node:child_process');
+const {once}=require('node:events');
+const {createInterface}=require('node:readline');
+const path=require('node:path');
+const {chromium}=require('playwright');
+
+function stubInbox(){
+  const original=window.SCHContent;
+  const state={user:null}, feeds=[], sent=[], votes=[],store=new Map();
+  const db={collection(name){
+    if(name!=='reports')throw Error('unexpected collection');
+    return {where(field,op,uid){
+      if(field!=='uid'||op!=='=='||uid!==state.user.uid)throw Error('unscoped read');
+      return {onSnapshot(options,send,fail){
+        const listener={uid,send,fail};
+        feeds.push(listener);
+        return ()=>listener.closed=true;
+      }};
+    }};
+  }};
+  db.doc=path=>({path});
+  db.runTransaction=async work=>work({
+    get:async ref=>({exists:store.has(ref.path),data:()=>store.get(ref.path)}),
+    update(ref,value){
+      if(!value.updatedAt||!value.votedAt||Object.keys(value).sort().join()!=='updatedAt,vote,voteId,votedAt')
+        throw Error('unexpected fields');
+      const row=store.get(ref.path);
+      if(value.voteId!==row.proposal.id || row.vote!=null)throw Error('stale attempt');
+      votes.push([ref.path,value.vote,value.voteId]);
+      store.set(ref.path,{...row,...value});
+    }
+  });
+  const auth={get currentUser(){return state.user;}};
+  window.SCHContent={...original,state,auth,db,submitReport:async(q,category,message)=>sent.push([q.sid,q.no,category,message])};
+  const start=Date.now()-60000;
+  const stamp=t=>({toMillis:()=>start+t,toDate:()=>new Date(start+t),isEqual:other=>start+t===other?.toMillis()});
+  window.feed={
+    original,feeds,sent,votes,store,
+    login(uid){state.user=uid?{uid}:null;window.dispatchEvent(new Event('sch:content-state'));},
+    emit(rows,metadata={},index=feeds.length-1){
+      const docs=rows.map(({sid='ob',no='115',phase,status='reviewing',at=3000,submitted=0,
+        note='',message='.',uid=feeds[index].uid,id,proposal,vote,voteId,category='해설'})=>{
+        const data={sid,no,uid,status,category,message,moderatorNote:note,
+          updatedAt:stamp(at),lastSubmittedAt:stamp(submitted)};
+        if(phase){
+          data.automation={phase,reviewAt:stamp(submitted+1000)};
+          if(['write','applied','approval'].includes(phase))data.automation.writeAt=stamp(submitted+2000);
+        }
+        if(proposal)data.proposal=proposal;
+        if(vote)Object.assign(data,{vote,voteId});
+        const docId=id||uid+'~'+sid+'~'+no;
+        if(!metadata.fromCache&&!metadata.hasPendingWrites)store.set('reports/'+docId,data);
+        return {id:docId,data:()=>data};
+      });
+      feeds[index].send({docs,metadata});
+    }
+  };
+}
+
+async function test(browser,url){
+  const page=await browser.newPage({viewport:{width:390,height:844},serviceWorkers:'block',reducedMotion:'reduce'});
+  page.setDefaultTimeout(7000);
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.route('**/*',async route=>{
+    const u=new URL(route.request().url());
+    if(u.origin!==url.origin||route.request().method()!=='GET'){
+      errors.push('unexpected request '+u.origin);return route.abort();
+    }
+    if(u.pathname==='/dapchigi/report-ui.js'){
+      const source=await (await route.fetch()).text();
+      return route.fulfill({contentType:'application/javascript',
+        body:'('+stubInbox.toString()+')();\n'+source+'\nwindow.SCHContent=window.feed.original;'});
+    }
+    return route.continue();
+  });
+  await page.goto(url.href+'?subject=ob&question=115');
+  assert.ok(!await page.evaluate(()=>window.DAPCHIGI_CLOUD));
+  await page.evaluate(()=>{window.feed.login('learner');return document.fonts.ready;});
+  const chip=page.locator('#reportProgress'), detail=page.locator('#reportProgressDetail');
+  const emit=(rows,metadata)=>page.evaluate(([r,m])=>window.feed.emit(r,m),[rows,metadata]);
+  const stage=async label=>{
+    await chip.waitFor({state:label?'visible':'hidden'});
+    if(label)assert.equal(await chip.locator('strong').textContent(),label);
+  };
+  const check=async widths=>{
+    for(const width of widths){
+      await page.setViewportSize({width,height:width===320?568:844});
+      const overflow=await page.evaluate(()=>[...document.querySelectorAll(
+        '#topbar,#topbar .compact-row,#reportProgress,#reportProgress strong,#reportProgressDetail[open],#reportDialog[open],#reportForm,.report-fields,#reportCategory'
+      )].filter(e=>e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().right>innerWidth+1).map(e=>e.id||e.className||e.tagName));
+      assert.deepEqual(overflow,[],'overflow at '+width+': '+overflow.join(', '));
+    }
+  };
+  const active={phase:'review'};
+  const writing={phase:'write',at:4000};
+  const other={no:'114',status:'open',at:5000,submitted:5000};
+  const applied={phase:'applied',status:'resolved',at:8000,note:'영문 철자를 정정했어요. <img src=x>'};
+  await emit([{status:'resolved',at:-100000000,submitted:-100000000,note:'old'},
+    {...active,uid:'someone'},{...other,id:'fake'}]);
+  await stage(null);
+  assert.equal(await page.locator('.inbox-item').count(),1);
+  await page.locator('.report-question').first().click();
+  const field=page.locator('#reportMessage'),submit=page.locator('#reportSend');
+  const kind=name=>page.getByRole('radio',{name,exact:true});
+  const copy=kind('원문을 옮기는 과정에서 오류가 생겼어요'),source=kind('원문 자체에 문제가 있어요'),custom=kind('기타');
+  assert.equal(await page.getByRole('radio').count(),3);
+  assert.ok(await field.isHidden()&&await submit.isDisabled());
+  assert.match(await page.locator('#reportPrevious').innerText(),/답변 · old/);
+  await copy.check();
+  assert.ok(await field.isHidden()&&await submit.isEnabled());
+  await check([320,390,820,1280,390]);
+  await copy.press('ArrowDown');
+  assert.ok(await source.isChecked()&&await field.isHidden()&&await submit.isEnabled());
+  await custom.check();
+  assert.ok(await field.isVisible()&&await submit.isDisabled());
+  assert.match(await field.getAttribute('placeholder'),/마침표/);
+  await field.fill('   ');
+  assert.ok(await submit.isDisabled());
+  await field.fill('.');
+  await page.locator('#reportClose').click();await page.locator('.report-question').first().click();
+  assert.ok(await custom.isChecked());
+  assert.equal(await field.inputValue(),'.');
+  await page.locator('#reportSend').click();
+  await page.waitForFunction(()=>document.querySelector('#reportStatus').textContent.includes('접수했습니다'));
+  await page.locator('#reportClose').click();
+  assert.deepEqual(await page.evaluate(()=>window.feed.sent[0].slice(2)),['기타','.']);
+  await emit([active],{hasPendingWrites:true});await stage(null);
+  await emit([active],{fromCache:true});await stage(null);
+  await emit([{status:'open',phase:'applied'}]);await stage('접수 완료');
+  await emit([active]);await stage('AI 검토 중');
+  await chip.press('Enter');await detail.waitFor();
+  assert.match(await detail.locator('.rp-context').textContent(),/^산과 115번/);
+  assert.match(await detail.locator('.rp-request p').textContent(),/문항 전체 검토 요청/);
+  await emit([writing]);await stage('수정안 작성 중');
+  assert.equal(await detail.locator('li[aria-current=step] b').innerText(),'작성');
+  assert.equal(await detail.locator('time[datetime]').count(),3);
+  assert.equal(await detail.locator('.rp-answer').isVisible(),false);
+  assert.equal(await chip.locator('.current').evaluate(e=>getComputedStyle(e).animationName),'none');
+  await check([320,390,720,830,961,1110,1111,1168,1280,1500,390]);
+  await page.keyboard.press('Escape');
+  await page.locator('#reportProgress[aria-expanded="false"]:focus').waitFor();
+  await emit([writing,other]);await stage('접수 완료');
+  assert.equal(await chip.locator('.rp-count').textContent(),'+1');
+  await chip.click();
+  await detail.locator('select').selectOption('ob~115');
+  await stage('수정안 작성 중');
+  await page.evaluate(()=>{
+    document.getElementById('topbar').classList.add('has-update');
+    const update=document.getElementById('updateBadge');
+    update.hidden=false;update.dataset.kind='questions';update.textContent='문항 업데이트 있음';
+  });
+  await check([320,390,720,830,961,1110,1111,1168,1280,1500,390]);
+  await page.emulateMedia({colorScheme:'dark'});
+  await emit([{phase:'decision',at:5500},other]);await stage('관리자 확인 중');
+  await emit([{phase:'retry',at:6000},other]);await stage('검토 대기');
+  await emit([applied,other],{fromCache:true});await stage('연결 확인 중');
+  assert.equal(await detail.locator('.rp-answer').isVisible(),false);
+  await emit([applied,other]);await stage('문항 반영 완료');
+  assert.equal(await detail.locator('.rp-answer p').innerText(),applied.note);
+  assert.equal(await detail.locator('.rp-answer img').count(),0);
+  assert.equal(await page.locator('#reportUnread').textContent(),'1');
+  await detail.locator('footer button').click();
+  await page.locator('#reportUnread[hidden]').waitFor({state:'attached'});
+  await stage('접수 완료');
+  await emit([{status:'open',at:9000,submitted:9000,message:'재제보'}]);
+  await chip.click();await stage('접수 완료');
+  assert.equal(await detail.locator('time[datetime]').count(),1);
+  assert.equal(await detail.locator('.rp-answer p').textContent(),'');
+  assert.equal(await page.evaluate(()=>window.feed.feeds.length),1);
+  await page.evaluate(()=>window.feed.feeds[0].fail({code:'unavailable'}));
+  await stage('연결 재시도');
+  await detail.locator('footer button').click();
+  assert.equal(await page.evaluate(()=>window.feed.feeds[0].closed),true);
+  await emit([active]);await stage('AI 검토 중');
+  await page.evaluate(()=>{window.feed.login('next');window.feed.emit([{message:'private'}],{},1);});
+  await stage(null);
+  await detail.waitFor({state:'hidden'});
+  assert.doesNotMatch(await detail.textContent(),/private|재제보/);
+  assert.equal(await page.locator('.inbox-item').count(),0);
+  await emit([{status:'dismissed',phase:'dismissed',note:'내용을 확인했습니다.'}]);
+  await stage('검토 완료');
+  await page.evaluate(()=>window.feed.feeds.at(-1).fail({code:'permission-denied'}));
+  await stage(null);
+  assert.equal(await page.locator('.inbox-item').count(),0);
+  await page.evaluate(()=>document.getElementById('accountRetry').click());
+  await emit([{status:'resolved',phase:'review',note:'관리자 답변'}]);
+  await stage('답변 도착');
+  await chip.click();
+  await page.evaluate(()=>window.feed.login(null));
+  await stage(null);
+  assert.doesNotMatch(await detail.textContent(),/관리자 답변/);
+  // Approval proposals arrive ONLY through a verified server snapshot. A
+  // visible editor or another modal must retain control until it closes.
+  await page.evaluate(()=>window.feed.login('owner'));
+  const proposal={id:'f3976a12-04a4-4815-a27b-a444fed4c611',before:'기존 해설',explanation:'수정 해설 <img src=x>',
+    beforeAnswers:[2],answers:[1,3],reason:'원문과 대조했어요.',references:['https://example.org/one']};
+  const request={phase:'approval',proposal,submitted:-180000000,at:-179997000};
+  const otherRequest={...request,no:'114',proposal:{...proposal,id:'2f5b3e2a-5392-4814-9e96-10314529aa38'}};
+  const agree=detail.getByRole('button',{name:'잘 수정되었습니다. 이대로 등록합니다',exact:true});
+  const hold=detail.getByRole('button',{name:'관리자의 검토가 필요합니다',exact:true});
+  const later=detail.getByRole('button',{name:'나중에',exact:true});
+  const votes=()=>page.evaluate(()=>window.feed.votes);
+  await emit([request],{fromCache:true});
+  await emit([request],{hasPendingWrites:true});
+  await emit([{...request,uid:'other'}]);
+  await stage(null);
+  await page.locator('.report-question').first().click();
+  await emit([request,otherRequest]);await stage('수정안 도착');
+  assert.ok(!await detail.isVisible());
+  await page.locator('#reportClose').click();
+  await detail.waitFor();
+  assert.equal(await detail.locator('.rp-before p').textContent(),proposal.before);
+  assert.equal(await detail.locator('.rp-after p').textContent(),proposal.explanation);
+  assert.equal(await detail.locator('.rp-after img').count(),0);
+  assert.match(await detail.locator('.rp-before h3').innerText(),/정답 2번/);
+  assert.match(await detail.locator('.rp-after h3').innerText(),/정답 1, 3번/);
+  assert.equal(await detail.locator('.rp-why a').getAttribute('href'),proposal.references[0]);
+  assert.match(await detail.locator('.rp-decide').innerText(),/모든 사용자/);
+  await check([320,390,820,1280,390]);
+  await later.click();
+  await page.locator('#reportProgress[aria-expanded=false]').waitFor();
+  await emit([request,otherRequest]);
+  assert.ok(!await detail.isVisible());
+  assert.deepEqual(await votes(),[]);
+  await chip.click();
+  await emit([request,otherRequest],{fromCache:true});
+  assert.ok(await agree.isDisabled() && await hold.isDisabled());
+  await emit([request,otherRequest]);
+  await agree.evaluate(button=>{button.click();button.click();});
+  assert.deepEqual(await votes(),[['reports/owner~ob~115','O',proposal.id]]);
+  assert.ok(await agree.isDisabled()&&await hold.isDisabled());
+  assert.doesNotMatch(await detail.locator('h2').innerText(),/반영했어요/);
+  await emit([{...request,vote:'O',voteId:proposal.id,at:3000},otherRequest]);await stage('반영 대기');
+  assert.ok(!await agree.isVisible());
+  await emit([applied,otherRequest]);await stage('문항 반영 완료');
+  await detail.locator('select').selectOption('ob~114');
+  await hold.click();
+  await emit([{...otherRequest,vote:'X',voteId:otherRequest.proposal.id,at:9000}]);
+  await stage('보류 전달 중');
+  assert.ok(!await hold.isVisible());
+  assert.deepEqual((await votes()).at(-1),['reports/owner~ob~114','X',otherRequest.proposal.id]);
+  await page.keyboard.press('Escape');
+  await page.locator('#reportProgress[aria-expanded=false]').waitFor();
+  // A new proposal for the same question is a fresh popup. A stale screen
+  // cannot approve it after a competing account action or resubmission.
+  const newer={...request,at:10000,proposal:{...proposal,id:'6b25e341-65d5-4494-8811-488d88001387'}};
+  await emit([newer]);
+  await detail.waitFor();
+  await agree.focus();
+  const latest={...newer,at:11000,proposal:{...proposal,id:'97749fa3-e284-450b-b38c-570ce3b82065'}};
+  await emit([latest]);
+  assert.ok(!await agree.evaluate(button=>button.matches(':focus')));
+  const rejected=async button=>{
+    await button.click();
+    await detail.getByText(/이미 응답했거나/).waitFor();
+    assert.equal((await votes()).length,2);
+  };
+  await page.evaluate(()=>{
+    const path='reports/owner~ob~115',row=window.feed.store.get(path);
+    window.feed.store.set(path,{...row,proposal:{...row.proposal,id:'69c09084-1baa-4715-8e88-948a5fa13311'}});
+  });
+  await rejected(agree);
+  await emit([latest]);
+  await page.evaluate(()=>{
+    const path='reports/owner~ob~115',row=window.feed.store.get(path);
+    window.feed.store.set(path,{...row,vote:'X',voteId:row.proposal.id});
+  });
+  await rejected(agree);
+  await emit([latest]);
+  await page.evaluate(()=>{
+    const path='reports/owner~ob~115',row=window.feed.store.get(path);
+    window.feed.store.set(path,{...row,lastSubmittedAt:row.updatedAt});
+  });
+  await rejected(hold);
+  await page.evaluate(()=>window.feed.login('different'));
+  await stage(null);await detail.waitFor({state:'hidden'});
+  assert.doesNotMatch(await detail.textContent(),/기존 해설|수정 해설|원문과 대조/);
+  assert.equal(await detail.locator('.rp-why a').count(),0);
+  // A guest may start a draft before signing in. Both the choice and the
+  // private text are restored only for the account that owns the draft.
+  const login=uid=>page.evaluate(id=>window.feed.login(id),uid);
+  const capture=async name=>{
+    if(process.env.SCH_CAPTURE)await page.screenshot({path:path.resolve(process.env.SCH_CAPTURE,name+'.png')});
+  };
+  await page.emulateMedia({colorScheme:'light'});
+  await page.setViewportSize({width:390,height:844});
+  await login(null);
+  await page.locator('.report-question').first().click();
+  await custom.check();await field.fill('저장할 제보');
+  assert.ok(await submit.isDisabled());
+  await login('first');
+  assert.ok(await custom.isChecked()&&await submit.isEnabled());
+  assert.equal(await field.inputValue(),'저장할 제보');
+  await login('second');
+  assert.ok(await field.isHidden()&&await submit.isDisabled());
+  assert.equal(await field.inputValue(),'');
+  await copy.check();
+  await page.locator('#reportClose').click();await page.locator('.report-question').first().click();
+  assert.ok(await copy.isChecked()&&await field.isHidden()&&await submit.isEnabled());
+  await page.mouse.move(1,1);
+  await capture('feedback-form');
+  await submit.click();
+  assert.deepEqual(await page.evaluate(()=>window.feed.sent.at(-1).slice(2)),['문제·선지','[원문 대조] 앱에 옮긴 내용이 원문과 달라요.']);
+  await login('first');
+  assert.ok(await custom.isChecked());
+  assert.equal(await field.inputValue(),'저장할 제보');
+  await source.check();
+  assert.ok(await field.isHidden());
+  await submit.click();
+  assert.deepEqual(await page.evaluate(()=>window.feed.sent.at(-1).slice(2)),['해설','[원문 검토] 원문 자체의 정답이나 해설을 검토해 주세요.']);
+  await page.locator('#reportClose').click();await page.locator('.report-question').first().click();
+  assert.ok(await custom.isChecked());
+  assert.equal(await field.inputValue(),'저장할 제보');
+  await page.evaluate(()=>{
+    localStorage.setItem('sch.report.draft.legacy.ob~115',JSON.stringify({category:'해설',message:'이전 버전 제보'}));
+    window.feed.login('legacy');
+  });
+  assert.ok(await custom.isChecked());
+  assert.equal(await field.inputValue(),'이전 버전 제보');
+  await field.focus();
+  await page.setViewportSize({width:1280,height:340});
+  await page.waitForFunction(()=>document.querySelector('#reportSend').getBoundingClientRect().bottom<=visualViewport.height);
+  await page.locator('#reportClose').click();
+  await page.setViewportSize({width:390,height:844});
+  await login('demo');
+  await emit([{...request,category:'문제·선지',message:'[원문 대조] 앱에 옮긴 내용이 원문과 달라요.',proposal:{...proposal,
+    before:'정답은 2번입니다.',explanation:'복수 정답 문항입니다. 1번과 3번이 정답입니다.',
+    reason:'원문 정답표와 대조한 가상 예시입니다.',references:[]}}]);
+  await detail.waitFor();
+  await capture('feedback-approval');
+  assert.deepEqual(errors,[]);
+}
+
+(async()=>{
+  const server=spawn(process.env.PYTHON||(process.platform==='win32'?'python':'python3'),
+    ['-X','utf8','-u','tools/dev.py','--port','0'],{cwd:path.resolve(__dirname,'..'),stdio:['ignore','pipe','inherit']});
+  let browser;
+  try{
+    const lines=createInterface({input:server.stdout});
+    const [address]=await Promise.race([once(lines,'line',{signal:AbortSignal.timeout(15000)}),once(server,'exit')]);
+    lines.close();
+    const url=new URL(address.match(/http:\/\/127\.0\.0\.1:\d+\/dapchigi\//)[0]);
+    browser=await chromium.launch({channel:'chrome'});
+    await test(browser,url);
+    console.log('Report status passed: live inbox, private replies, reconnection, mobile and desktop.');
+  }finally{server.kill();await browser?.close();}
+})().catch(err=>{console.error(err);process.exitCode=1;});

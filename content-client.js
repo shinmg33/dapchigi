@@ -10,6 +10,7 @@
   }
   const config = window.DAPCHIGI_CLOUD;
   const cacheKey = `sch.content.corrections.v1.${config?.projectId || 'local'}`;
+  let hasBaseline = false;
   let db, auth, roleStop, serial = 0, roleSerial = 0;
   const state = {user:null, admin:false, connected:false, status:'정정 내용 확인 중'};
   const notify = () => window.dispatchEvent(new CustomEvent('sch:content-state', {detail:{...state}}));
@@ -25,6 +26,9 @@
     if (!hashes.has(id)) hashes.set(id, C.basis(originals.get(id)));
     return hashes.get(id);
   }
+  // A timestamp, a new revision number or an inactive draft doesn't change what the student reads.
+  const visibleCorrection = d => d?.enabled
+    ? JSON.stringify([d.explanation, d.reason, d.references, d.answerMode, d.answers]) : null;
   async function apply(rows, persist = false) {
     const run = ++serial, next = new Map();
     await Promise.all(rows.map(async d => {
@@ -33,9 +37,11 @@
     }));
     if (run !== serial) return;
     const changed = [];
+    let visibleChange = false;
     for (const id of new Set([...corrections.keys(), ...next.keys()])) {
       const old = corrections.get(id), d = next.get(id);
       if (JSON.stringify(old) === JSON.stringify(d)) continue;
+      if (visibleCorrection(old) !== visibleCorrection(d)) visibleChange = true;
       const q = questions.get(id);
       Object.assign(q, C.effective(originals.get(id), d));
       changed.push({sid:q.sid, no:q.no});
@@ -43,6 +49,9 @@
     corrections.clear(); for (const [id,d] of next) corrections.set(id,d);
     if (persist) { try { localStorage.setItem(cacheKey, JSON.stringify(rows)); } catch {} }
     if (changed.length) window.dispatchEvent(new CustomEvent('sch:content-changed', {detail:changed}));
+    // Restoring the local cache or first-ever sync is not a new correction.
+    if (persist && hasBaseline && visibleChange) window.dispatchEvent(new Event('sch:corrections-applied'));
+    if (persist) hasBaseline = true;
   }
   function signedIn(admin = false) {
     if (!db || !auth?.currentUser) throw new Error('Google 계정으로 로그인해 주세요.');
@@ -105,7 +114,10 @@
   const api = window.SCHContent = {state, questions, originals, corrections, login, errorMessage, submitReport, saveCorrection, moderate,
     get db(){return db;}, get auth(){return auth;}, getHash};
   api.ready = (async () => {
-    try { const cached = JSON.parse(localStorage.getItem(cacheKey) || '[]'); if (Array.isArray(cached)) await apply(cached); } catch {}
+    try {
+      const cached = JSON.parse(localStorage.getItem(cacheKey));
+      if (Array.isArray(cached)) { await apply(cached); hasBaseline = true; }
+    } catch {}
     if (!window.firebase || !config?.projectId) {state.status='저장된 정정 내용 사용 중'; notify(); return;}
     try {
       const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(config);

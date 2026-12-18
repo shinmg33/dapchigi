@@ -3,6 +3,11 @@ import hashlib
 import json
 from pathlib import Path
 
+if __package__:
+    from .package_app import FILES
+else:
+    from package_app import FILES
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -22,20 +27,22 @@ def release_id(digest):
     return fingerprint[:16]
 
 
+def fingerprints(root, files, assets, app_version):
+    """Keep the cache key sensitive to both parts, regardless of version numbering."""
+    app, questions = hashlib.sha256(), hashlib.sha256()
+    for name in sorted(set(files) - {'offline-data.js', 'version.json', '.nojekyll'}):
+        target = questions if name in {'data.js', 'image-sizes.js', 'kmle-links.js'} else app
+        target.update(name.encode() + b'\0' + hashlib.sha256(release_bytes(root / name)).digest())
+    questions.update(json.dumps(assets, sort_keys=True).encode())
+    digest = hashlib.sha256(app_version.encode() + app.digest() + questions.digest())
+    return dict(version=release_id(digest), appVersion=app_version,
+                appHash=app.hexdigest()[:16], questionHash=questions.hexdigest()[:16])
+
+
 def main():
     data = json.loads((ROOT / 'data.js').read_text(encoding='utf-8').removeprefix('window.DAPCHIGI = ').rstrip(';\n'))
     assets, subjects = {}, {}
-    digest = hashlib.sha256()
     app_version = json.loads((ROOT / 'package.json').read_text(encoding='utf-8'))['version']
-    digest.update(app_version.encode())
-    digest.update(release_bytes(ROOT / 'floating-answers.js'))
-    digest.update(release_bytes(ROOT / 'subject-groups.js'))
-    for name in ['study-assets.js','sync-pages.js','usage.js']:
-        digest.update(release_bytes(ROOT / name))
-    for name in ['discussion.js', 'activity.js', 'discussion.css', 'talk-media.js', 'ink-store.js', 'handwriting.js', 'handwriting.css', 'study-tools.js', 'vendor/katex.min.js', 'vendor/mhchem.min.js', 'vendor/katex.min.css', 'vendor/katex-LICENSE.txt', 'content-core.js', 'content-client.js', 'report-ui.js', 'content.css', 'admin.html', 'admin.js']:
-        digest.update(release_bytes(ROOT / name))
-    for name in ['index.html', 'style.css', 'data.js', 'filters.js', 'study-core.js', 'app.js', 'pwa.js', 'sw.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'vendor/firebase.js', 'cloud-config.js', 'sync-core.js', 'cloud-sync.js', 'theory.html', 'theory.css', 'theory.js', 'theory-index.js', 'kmle-links.js', 'ui.js', 'preferences.js', 'image-sizes.js', 'assets/fonts/PretendardVariable.woff2', 'assets/fonts/OFL.txt', 'icons/library.svg']:
-        digest.update(release_bytes(ROOT / name))
     for subject in data['subjects']:
         # A shared question keeps its original cloud key in either course.
         shared = [q for s in data['subjects'] for q in s['items'] if q.get('alsoIn') == subject['id']]
@@ -63,10 +70,10 @@ def main():
             files = sorted({path for s in members for path in s['files']})
             subjects[group] = {'title':title, 'count':sum(s['count'] for s in members), 'bytes':sum((ROOT/path).stat().st_size for path in files), 'files':files}
             for part in members: part['group'] = group
-    digest.update(json.dumps(assets, sort_keys=True).encode())
-    manifest = {'version': release_id(digest), 'appVersion': app_version, 'subjects': subjects, 'assets': assets}
+    release = fingerprints(ROOT, FILES, assets, app_version)
+    manifest = {**release, 'subjects': subjects, 'assets': assets}
     (ROOT / 'offline-data.js').write_text('globalThis.DAPCHIGI_OFFLINE = ' + json.dumps(manifest, ensure_ascii=False) + ';\n', encoding='utf-8', newline='\n')
-    (ROOT / 'version.json').write_text(json.dumps({'version': manifest['version'], 'appVersion': app_version}) + '\n', encoding='utf-8', newline='\n')
+    (ROOT / 'version.json').write_text(json.dumps(release) + '\n', encoding='utf-8', newline='\n')
     print(f"Offline manifest: {sum(not s.get('group') for s in subjects.values())} subjects, {len(assets)} images, version {manifest['version']}")
 
 

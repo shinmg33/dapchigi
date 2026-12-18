@@ -14,19 +14,24 @@ const currentVersion=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'
 const futureVersion=currentVersion.split('.').map((n,i)=>i===2?Number(n)+1:n).join('.');
 const nextHash=offline.version==='aaaaaaaaaaaaaaaa'?'bbbbbbbbbbbbbbbb':'aaaaaaaaaaaaaaaa';
 let phase='old',bad=false;
+const changed={version:'ee00ee00ee00ee00',appVersion:currentVersion,appHash:offline.appHash,questionHash:'aaaabbbbccccdddd'};
 const types={'.js':'application/javascript','.json':'application/json','.html':'text/html','.css':'text/css','.webp':'image/webp','.png':'image/png','.webmanifest':'application/manifest+json'};
 const server=http.createServer((req,res)=>{
  const name=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\//,'')||'index.html';
  if(name.includes('..')){res.writeHead(400);res.end();return;}
  if(bad&&name==='version.json'){res.writeHead(503);res.end();return;}
  let body;
- if(phase==='same'&&name==='sw.js')body=Buffer.concat([fs.readFileSync(path.join(root,name)),Buffer.from('\n// Reinstalled worker, identical application release.\n')]);
+ if(name==='cloud-config.js')body=Buffer.from('window.DAPCHIGI_CLOUD=null;');
+ else if(phase==='questions'&&name==='offline-data.js')body=Buffer.from('globalThis.DAPCHIGI_OFFLINE = '+JSON.stringify({...offline,...changed})+';\n');
+ else if(phase==='questions'&&name==='version.json')body=Buffer.from(JSON.stringify(changed));
+ else if(phase==='questions'&&name==='data.js')body=Buffer.concat([fs.readFileSync(path.join(root,name)),Buffer.from('\n// Simulated question update.\n')]);
+ else if(phase==='same'&&name==='sw.js')body=Buffer.concat([fs.readFileSync(path.join(root,name)),Buffer.from('\n// Reinstalled worker, identical application release.\n')]);
  else if(phase==='stale'&&name==='sw.js')body=Buffer.concat([fs.readFileSync(path.join(root,name)),Buffer.from('\n// CDN returned an older application release.\n')]);
  else if(phase==='stale'&&name==='offline-data.js')body=Buffer.from('globalThis.DAPCHIGI_OFFLINE = '+JSON.stringify({...offline,version:'cccccccccccccccc',appVersion:'0.9.0'})+';\n');
  else if(phase==='stale'&&name==='version.json')body=Buffer.from(JSON.stringify({version:'cccccccccccccccc',appVersion:'0.9.0'}));
  else if(phase==='old'&&old[name])body=old[name];
- else if(phase==='future'&&name==='offline-data.js')body=Buffer.from('globalThis.DAPCHIGI_OFFLINE = '+JSON.stringify({...offline,version:nextHash,appVersion:futureVersion})+';\n');
- else if(phase==='future'&&name==='version.json')body=Buffer.from(JSON.stringify({version:nextHash,appVersion:futureVersion}));
+ else if(phase==='future'&&name==='offline-data.js')body=Buffer.from('globalThis.DAPCHIGI_OFFLINE = '+JSON.stringify({...offline,version:nextHash,appVersion:futureVersion,appHash:'f1f1f1f1f1f1f1f1'})+';\n');
+ else if(phase==='future'&&name==='version.json')body=Buffer.from(JSON.stringify({version:nextHash,appVersion:futureVersion,appHash:'f1f1f1f1f1f1f1f1',questionHash:offline.questionHash}));
  else {
   const file=path.join(root,name);
   if(!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);res.end();return;}
@@ -77,8 +82,29 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('#updateBadge').isVisible(),false,'older server/worker cannot become an update or downgrade');
   assert.equal(await page.evaluate(()=>DAPCHIGI_OFFLINE.appVersion),currentVersion);
   await menu(false);
+  phase='questions';await page.evaluate(()=>window.dispatchEvent(new Event('online')));
+  await page.locator('#updateBadge').waitFor({state:'visible'});
+  assert.equal(await page.locator('#updateBadge').innerText(),'문항 업데이트 있음');
+  assert.doesNotMatch(await page.locator('#updateStatus').textContent(),/새 버전|최신 버전이 아닙니다/);
+  for(const width of [320,390,620,820,960,1024,1365]){
+   await page.setViewportSize({width,height:844});
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`no question badge overflow at ${width}`);
+   assert.ok((await page.locator('#topbar').boundingBox()).height<70);
+  }
+  await page.setViewportSize({width:390,height:844});
+  await page.screenshot({path:path.join(root,'work/questions-mobile.png')});
+  await Promise.all([page.waitForEvent('load'),page.locator('#updateBadge').click()]);
+  await page.waitForFunction(hash=>DAPCHIGI_OFFLINE.version===hash,changed.version);
+  await page.locator('#questionNotice').waitFor({state:'visible'});
+  assert.equal(await page.locator('#questionNotice').innerText(),'일부 문항 업데이트됨');
+  await page.screenshot({path:path.join(root,'work/questions-applied.png')});
+  await page.waitForFunction(()=>document.getElementById('updateStatus').textContent.includes('최신 버전입니다'));
+  assert.equal(await page.locator('#updateBadge').isVisible(),false);
+  for(const [k,v]of Object.entries(saved))assert.equal(await page.evaluate(k=>localStorage.getItem(k),k),v);
   phase='future';await page.evaluate(()=>window.dispatchEvent(new Event('online')));
   await page.locator('#updateBadge').waitFor({state:'visible'});
+  assert.equal(await page.locator('#updateBadge').innerText(),'새 버전 있음');
+  assert.equal(await page.locator('#questionNotice').isVisible(),false);
   assert.match(await page.locator('#updateStatus').textContent(),/최신 버전이 아닙니다/);
   for(const width of [320,390,820,1365]){
    await page.setViewportSize({width,height:844});

@@ -79,7 +79,37 @@ service cloud.firestore {
       return (!exists(p) || request.time >= get(p).data.lastSubmittedAt+duration.value(10,'s'))
         && getAfter(p).data.lastSubmittedAt==request.time;
     }
+    function reporterVote() {
+      let d = request.resource.data;
+      let old = resource.data;
+      return member() && old.uid == request.auth.uid && old.status == 'reviewing'
+        && old.automation.phase == 'approval' && old.moderatorNote == '' && !('vote' in old)
+        && d.diff(old).affectedKeys().hasOnly(['vote','voteId','votedAt','updatedAt'])
+        && d.vote in ['O','X'] && d.voteId == old.proposal.id && d.voteId is string
+        && d.votedAt == request.time && d.updatedAt == request.time;
+    }
+    match /reportDrafts/{id} {
+      function current(d) {
+        let r=get(/databases/$(database)/documents/reports/$(id)).data;
+        return d.sid==r.sid && d.no==r.no && d.lastSubmittedAt==r.lastSubmittedAt
+          && r.status in ['open','reviewing'] && r.get('automation',{}).get('phase','')!='approval';
+      }
+      function validDraft(d) {
+        return d.keys().hasOnly(['sid','no','actor','lastSubmittedAt','expectedRevision','draft','updatedAt','state'])
+          && d.actor==request.auth.uid && d.updatedAt==request.time && d.state=='requested'
+          && d.expectedRevision is int && d.expectedRevision>=0 && d.draft is map
+          && d.draft.keys().hasOnly(['explanation','reason','references','answerMode','answers'])
+          && d.draft.explanation is string && d.draft.explanation.size()>0 && d.draft.explanation.size()<=40000
+          && d.draft.reason is string && d.draft.reason.size()>0 && d.draft.reason.size()<=1000
+          && references(d.draft.references) && d.draft.answers is list
+          && d.draft.answerMode in ['keep','replace'] && current(d);
+      }
+      allow get: if admin();
+      allow create: if admin() && validDraft(request.resource.data);
+      allow update: if admin() && resource.data.state!='requested' && validDraft(request.resource.data);
+    }
     match /reports/{key} {
+      allow update: if reporterVote();
       allow read: if request.auth != null && (resource.data.uid==request.auth.uid || admin());
       allow create: if member() && report(request.resource.data,key) && rate();
       allow update: if (member() && resource.data.uid==request.auth.uid && report(request.resource.data,key) && rate())
@@ -87,6 +117,30 @@ service cloud.firestore {
           && request.resource.data.status in ['open','reviewing','resolved','dismissed']
           && request.resource.data.moderatorNote is string && request.resource.data.moderatorNote.size()<=2000 && request.resource.data.updatedAt==request.time);
       allow delete: if false;
+    }
+    match /reportReviews/{id} {
+      allow read: if admin();
+      allow update: if admin() && resource.data.state == 'pending'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state','action','instruction','actor','updatedAt'])
+        && request.resource.data.state == 'requested' && request.resource.data.actor == request.auth.uid
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.action in ['retry','dismiss']
+        && request.resource.data.instruction is string && request.resource.data.instruction.size() > 0
+        && request.resource.data.instruction.size() <= 1000
+        && get(/databases/$(database)/documents/reports/$(id)).data.status == 'reviewing'
+        && get(/databases/$(database)/documents/reports/$(id)).data.moderatorNote == ''
+        && get(/databases/$(database)/documents/reports/$(id)).data.automation.phase == 'decision'
+        && get(/databases/$(database)/documents/reports/$(id)).data.lastSubmittedAt == resource.data.lastSubmittedAt;
+    }
+    match /reviewControl/public {
+      allow get: if admin();
+    }
+    match /reviewDevices/{id} {
+      allow get, delete: if admin() && resource.data.uid == request.auth.uid;
+      allow create, update: if admin() && (resource == null || resource.data.uid == request.auth.uid)
+        && request.resource.data.keys().hasOnly(['uid','endpoint','updatedAt'])
+        && request.resource.data.uid == request.auth.uid && request.resource.data.updatedAt == request.time
+        && id.matches('^[a-f0-9]{64}$') && url(request.resource.data.endpoint);
     }
     match /reportLimits/{uid} {
       allow get: if request.auth != null && request.auth.uid==uid;

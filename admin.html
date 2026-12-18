@@ -12,6 +12,16 @@
 <a href="https://console.firebase.google.com/project/dapchigi-shinmg33/firestore/usage" rel="noopener noreferrer" target="_blank">Firebase 사용량 열기 ↗</a></details>
 </section>
 <div id="adminWorkspace" class="admin-columns" hidden>
+<section id="reviewQueue" class="admin-box" aria-labelledby="reviewTitle">
+  <div class="review-heading">
+    <h2 id="reviewTitle">판단 필요 <span id="reviewCount" hidden></span></h2>
+    <p id="reviewStatus" role="status"></p>
+    <button id="reviewReconnect" type="button" hidden>다시 연결</button>
+  </div>
+  <div id="reviewList"></div>
+  <p id="reviewResult" role="status"></p>
+  <div class="content-buttons"><button type="button" id="reviewAlerts">판단이 필요할 때만 알림 받기</button><span id="reviewAlertStatus" role="status" class="section-help"></span></div>
+</section>
 <section class="admin-box admin-reports">
 <div class="usage-head"><h2>문제 오류 제보</h2><button type="button" id="refreshReports">새로 불러오기</button></div>
 <div class="report-filter" role="group" aria-label="제보 목록">
@@ -22,7 +32,8 @@
 <p id="reportsStatus" role="status"></p><div id="reportsList"></div><button type="button" id="moreReports" hidden>이전 제보 더 보기</button></section>
 <section class="admin-box admin-editor"><h2>문항 찾기</h2><label>과목<select id="adminSubject"></select></label><label>번호·출처·문제 내용<input id="adminSearch" type="search" placeholder="예: 342 또는 22-8" autocomplete="off"></label><div id="adminResults" class="admin-results"></div><p id="searchStatus" class="section-help"></p>
 <div id="editor" hidden><h2 id="editorTitle"></h2><a id="questionLink" target="_blank" rel="noopener">문제풀이 화면에서 확인 ↗</a><p id="editorVersion" class="section-help"></p><details class="admin-source"><summary>문제·보기와 원문 해설 확인</summary><div id="adminOriginal" class="admin-original-text"></div><div id="adminSourceImages"></div></details>
+<section id="reportEditContext" class="admin-preview" hidden><strong>제보자 확인이 필요한 수정안</strong><p id="reportEditMessage"></p></section>
 <form id="correctionForm"><label>정정 해설<textarea id="editExplanation" rows="10" maxlength="40000" required placeholder="학습자에게 표시할 해설을 입력하세요. HTML 없이 일반 텍스트로 저장됩니다."></textarea></label><label>정정 이유<textarea id="editReason" rows="3" maxlength="1000" required placeholder="원문 오류나 변경 근거를 적어 주세요."></textarea></label><label>참고 링크 (https, 한 줄에 하나, 최대 5개)<textarea id="editReferences" rows="3"></textarea></label><fieldset><legend>채점 정답</legend><label class="inline-label"><input type="radio" name="answerMode" value="keep" checked> 앱 기본 정답 유지</label><label class="inline-label"><input type="radio" name="answerMode" value="replace"> 정답 변경</label><div id="editAnswers" class="admin-answer-options"></div></fieldset>
-<div class="content-buttons"><button type="button" id="previewCorrection">미리보기</button><button type="submit" id="publishCorrection">정정 내용 게시</button><button type="button" id="withdrawCorrection" class="ghost admin-danger" hidden>게시 중단</button></div><p class="section-help">게시하면 모든 사용자의 해설에 반영됩니다. 정답 변경 시 이전 풀이 기록은 보관하고 다시 풀도록 안내합니다.</p><p id="editorStatus" class="admin-status" role="status" aria-live="polite"></p><div id="correctionPreview" class="admin-preview" hidden></div></form>
+<div class="content-buttons"><button type="button" id="previewCorrection">미리보기</button><button type="submit" id="publishCorrection">정정 내용 게시</button><button type="button" id="withdrawCorrection" class="ghost admin-danger" hidden>게시 중단</button></div><p class="section-help" id="correctionHelp">게시하면 모든 사용자의 해설에 반영됩니다. 정답 변경 시 이전 풀이 기록은 보관하고 다시 풀도록 안내합니다.</p><p id="editorStatus" class="admin-status" role="status" aria-live="polite"></p><div id="correctionPreview" class="admin-preview" hidden></div></form>
 <div class="content-buttons"><button type="button" id="reloadCorrection" class="ghost">현재 게시본 다시 불러오기</button><button type="button" id="loadHistory" class="ghost">정정 이력 보기</button></div><div id="correctionHistory" class="admin-history"></div></div></section></div>
 </main><script src="study-assets.js"></script><script src="data.js"></script><script src="subject-groups.js"></script><script src="vendor/firebase.js"></script><script src="cloud-config.js"></script><script src="content-core.js"></script><script src="content-client.js"></script><script src="usage.js"></script><script src="admin.js"></script></body></html>

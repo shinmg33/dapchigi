@@ -66,7 +66,7 @@ class Explanations(unittest.TestCase):
     def test_network_version_matches_offline_release(self):
         version=json.loads((ROOT/'version.json').read_text())
         offline=json.loads((ROOT/'offline-data.js').read_text(encoding='utf-8').removeprefix('globalThis.DAPCHIGI_OFFLINE = ').rstrip(';\n'))
-        self.assertEqual(version,{k:offline[k] for k in ['version','appVersion']})
+        self.assertEqual(version,{k:offline[k] for k in ['version','appVersion','appHash','questionHash']})
         self.assertEqual(version['appVersion'],json.loads((ROOT/'package.json').read_text())['version'])
 
 
