@@ -2801,8 +2801,17 @@
   let deferredPreferences=null, deferredRemote=false;
   const editing=()=>document.activeElement?.matches('textarea,[contenteditable="true"],[contenteditable="plaintext-only"],#search');
   const contentUpdates = new Set();
+  let reviewFilterChanged = false;
   function refreshCorrectedCards() {
     if (editing()) return;
+    // Cached corrections can arrive after the first queue was built. Match
+    // saved self-reviews against the restored grading version as well.
+    if (reviewFilterChanged) {
+      reviewFilterChanged = false;
+      contentUpdates.clear();
+      render();
+      return;
+    }
     for (const key of contentUpdates) {
       const item = window.SCHContent?.questions.get(key);
       if (!item) continue;
@@ -2814,6 +2823,7 @@
     for (const item of event.detail) {
       contentUpdates.add(window.SCHContentCore.key(item.sid,item.no));
       if(item.gradingChanged){
+        if (filter === 'unsolved' && record(item.no,item.sid)?.self) reviewFilterChanged = true;
         clearDraft(item);
         peeked.delete(itemKey(item));
         attemptedHere.delete(itemKey(item));

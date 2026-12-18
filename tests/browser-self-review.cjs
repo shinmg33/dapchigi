@@ -109,7 +109,10 @@ async function checkControls(card,selected){
     await list('unsolved',[5]);
     assert.equal(await card(5).locator('[data-notebook]').count(),0);
     await card(5).locator('.choice').nth(1).tap();
-    assert.equal(await card(5).locator('.result').innerText(),'정답');
+    await card(5).locator('.result.ok').waitFor();
+    assert.equal(await card(5).locator('.result').textContent(),'정답');
+    assert.equal((await record(5)).ok,true);
+    assert.equal((await record(5)).attempts,1);
     assert.equal(await card(5).locator('[data-notebook]').count(),0);
     await page.reload();
     await page.locator('#empty').waitFor();
