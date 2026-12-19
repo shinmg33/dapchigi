@@ -44,6 +44,8 @@
   const highlights = load(HL_KEY, {});
   const bookmarks = load(BOOKMARK_KEY, {});
   const prefs = { subject: subjects[0]?.id, reveal: false, view: window.matchMedia("(max-width: 640px)").matches ? "single" : "list", sort: "default", collapsed: true, hlColor: "yellow", pos: {}, ...load(PREF_KEY, {}) };
+  prefs.pos=Groups.positions(subjects,prefs.pos||{});
+  if(prefs.subject==='pathology')prefs.subject=Groups.viewId('pathology',prefs.pos.pathology,prefs.section);
   prefs.floatingAnswers = prefs.floatingAnswers !== false;
   const shortcuts=window.SCHStudyTools;
   if(!shortcuts.valid(prefs.shortcuts))prefs.shortcuts=shortcuts.defaults;
@@ -99,7 +101,11 @@
   const scopeItems = () => scopeAll ? allItems : subject().items;
   const record = (no, sid = subject().id) => progress[sid]?.[no];
   const blindReview = () => filter === 'wrong' || filter === 'twice';
-  const staleGrading = item => Boolean(record(item.no,item.sid) && (record(item.no,item.sid).gradingVersion || '') !== (item.gradingVersion || ''));
+  const staleGrading = item => {
+    const last=record(item.no,item.sid);
+    return Boolean(last && (last.gradingVersion||'')!==(item.gradingVersion||'') &&
+      !(item.equivalentGradingVersion && last.gradingVersion===item.equivalentGradingVersion));
+  };
   const visibleRecord = item => staleGrading(item) || retrying.has(itemKey(item)) || (blindReview() && !attemptedHere.has(itemKey(item))) ? null : record(item.no, item.sid);
   const selfReview = item => !item.answer.length || !item.choices.length || item.stemMissing || item.adminCorrection?.answerMode === 'ungraded';
   function finishedReview(item) {
@@ -163,13 +169,14 @@
       section='';year='';yearMode='since';gradeFilter='';query='';filter='all';scopeAll=false;
     }
     const before=JSON.stringify([studySettings(),prefs.pos]);
-    if(values.subject&&subjectById.has(Groups.viewId(values.subject)))prefs.subject=Groups.viewId(values.subject);
+    const remoteView=Groups.viewId(values.subject,clean.position[values.subject],values.section);
+    if(values.subject&&subjectById.has(remoteView))prefs.subject=remoteView;
     for(const name of ['sort','view','reveal','hlColor','floatingAnswers','shortcuts'])if(name in values)prefs[name]=values[name];
     if('section'in values)section=values.section;if('year'in values)year=values.year;
     if('yearMode'in values)yearMode=values.yearMode;if('grade'in values)gradeFilter=values.grade;
     if('query'in values)query=values.query;if('filter'in values)filter=values.filter;
     if('scopeAll'in values)scopeAll=values.scopeAll;
-    for(const [sid,no]of Object.entries(clean.position))if(Groups.find(subjects,sid,no))prefs.pos[sid]=no;
+    for(const [sid,no]of Object.entries(Groups.positions(subjects,clean.position)))if(Groups.find(subjects,sid,no))prefs.pos[sid]=no;
     const group=Groups.viewId(values.subject);
     if(Groups.members.includes(values.subject)&&!clean.position[group]){const q=Groups.find(subjects,values.subject,prefs.pos[values.subject]);if(q)prefs.pos[group]=Groups.cursor(q);}
     if(pinnedReading){
@@ -890,12 +897,43 @@
     ]);
   }
 
+  function renderOx(item,rec,showAnswer) {
+    const [prompt,...lines]=item.stem.split(' / ');
+    const block=el('div',{class:'ox-question'},el('div',{class:'stem','data-hl-zone':'ox-prompt'},prompt));
+    const key=itemKey(item);
+    // Keep one pick per statement in the existing self-review record.
+    lines.forEach((line,i)=>{
+      const group=el('div',{class:'ox-buttons',role:'group','aria-label':(i+1)+'번 OX 선택'});
+      const row=el('div',{class:'ox-row'},[el('span',{'data-hl-zone':'ox-'+i},line),group]);
+      const first=2*i+1;
+      for(const [j,symbol] of ['O','X'].entries()){
+        const n=first+j;
+        const button=el('button',{type:'button',class:'ghost','aria-label':(i+1)+'번 '+symbol,
+          'aria-pressed':String((rec?.picked||pending[key]||[]).includes(n)),onclick:()=>{
+            if(tool||visibleRecord(item))return;
+            const picks=pending[key]||[];
+            const next=picks.filter(p=>p!==first&&p!==first+1);
+            if(!picks.includes(n))next.push(n);
+            pending[key]=next;
+            for(const b of group.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button&&next.includes(n)));
+          }},symbol);
+        button.disabled=!!rec;
+        group.append(button);
+      }
+      if(showAnswer)group.append(el('strong',{class:'ox-key'},'정답 '+item.oxAnswers[i]));
+      block.append(row);
+    });
+    return block;
+  }
+
   function renderCard(item) {
     const original = item.adminCorrection && window.SCHContent.originals.get(window.SCHContentCore.key(item.sid,item.no));
     const editedStem = original && original.stem !== item.stem;
     const editedChoices = original && JSON.stringify(original.choices) !== JSON.stringify(item.choices);
     const displayStem = !editedStem && isSingle() && reading ? reading.trim(item,'stem') : item.stem;
     const stemTables = visibleTables(item.sourceTables?.question,displayStem,item.stem);
+    const ox=item.oxAnswers && !editedStem && !item.choices.length && !item.stemMissing &&
+      (!item.adminCorrection || item.adminCorrection.explanation===item.learnerExplanation);
     const written = item.shortAnswer && !item.choices.length && !item.stemMissing;
     const ungraded = item.stemMissing || (!written && item.adminCorrection?.answerMode === 'ungraded');
     const manual = selfReview(item);
@@ -917,7 +955,7 @@
         el('button',{type:'button',class:'comment-jump','data-icon':'chat',hidden:'',
           'aria-haspopup':'dialog',onclick:openComments},el('span',{class:'comment-tally'})),
         el("span", {}, item.source),
-        written ? el("span", {class:'badge'}, '주관식') : null,
+        written ? el("span", {class:'badge'}, ox?'O/X':'주관식') : null,
         examHistory(item),
         ...(item.otherPapers || []).filter(p=>p.source!==item.source).map(p=>el('span',{class:'source-label'},'· '+p.source)),
         isSingle() ? el("span", {}, `· ${scopeAll ? shortTitle(subjectById.get(Groups.viewId(item.sid)).title) : item.section}`) : null,
@@ -943,7 +981,7 @@
       ]),
       renderSharedCase(item.sharedCase),
       // Table offsets and statement locations refer to the original text only.
-      el("div", { class: editedStem ? "stem-zone structured-stem" : "stem-zone", "data-hl-zone": editedStem ? 'admin-stem-'+window.SCHContentCore.readingId(item.stem) : stemZone(item) },
+      ox ? renderOx(item,rec,showAnswer) : el("div", { class: editedStem ? "stem-zone structured-stem" : "stem-zone", "data-hl-zone": editedStem ? 'admin-stem-'+window.SCHContentCore.readingId(item.stem) : stemZone(item) },
         editedStem ? renderStem(item.stem) : renderStem(displayStem, stemTables, itemKey(item))),
     );
 
@@ -975,7 +1013,8 @@
     }
 
     const list = el("ol", { class: "choices" });
-    if (!item.choices.length && !ungraded) {
+    if (ox) card.append(el('p',{class:'no-choices'},'각 문장의 O 또는 X를 선택하고 해설에서 답을 확인하세요.'));
+    else if (!item.choices.length && !ungraded) {
       card.append(el("p", { class: "no-choices" }, item.legacySource
         ? "보기를 선택하지 않는 문항입니다. 해설 확인 후 학습 결과를 기록하세요."
         : item.imported
@@ -2131,7 +2170,8 @@
       return;
     }
     const urlParams=new URLSearchParams(location.search);
-    const urlSubj=urlParams.get('subject');
+    const rawSubj=urlParams.get('subject');
+    const urlSubj=rawSubj==='pathology'?Groups.viewId(rawSubj,urlParams.get('question'),urlParams.get('section')):rawSubj;
     if(Groups.members.includes(prefs.subject)){const old=prefs.subject;prefs.subject=Groups.viewId(old);if(!prefs.pos[prefs.subject]){const saved=Groups.find(subjects,old,prefs.pos[old]);if(saved)prefs.pos[prefs.subject]=Groups.cursor(saved);}}
     if(urlSubj&&subjectById.has(Groups.viewId(urlSubj))&&Groups.viewId(urlSubj)!==prefs.subject){prefs.subject=Groups.viewId(urlSubj);section='';year='';gradeFilter='';scopeAll=false;filter='all';}
     for(const name of ['section','year','yearMode','grade','filter','scopeAll','query','sort','view']){
@@ -2148,7 +2188,7 @@
       if(!urlParams.has('view'))pinnedReading=requested;
     }
     const urlQuestion=requested?null:urlParams.get('question');
-    const targetQuestion=Groups.find(subjects,urlSubj || prefs.subject,urlQuestion);
+    const targetQuestion=Groups.find(subjects,rawSubj || prefs.subject,urlQuestion);
     const explicitQuestionLink=Boolean(targetQuestion && !urlParams.has('view'));
     if(targetQuestion){
       prefs.view='single';prefs.pos[prefs.subject]=Groups.cursor(targetQuestion,prefs.subject);
@@ -2387,6 +2427,11 @@
         if (res) return res;
       }
       try { const stored=JSON.parse(localStorage.getItem(FB_KEY) || "{}")[sid];if(stored)return stored; } catch {}
+      if(sid==='path_cheonan'||sid==='path_bucheon'){
+        // Keep the old combined notebook intact. Each campus starts from its own copy.
+        const previous=await loadCanvas('pathology');
+        if(hasContent(previous))return {sid,html:'<h3>기존 통합 병리학 노트</h3>'+migrateLegacy(previous)};
+      }
       if(subjectById.get(sid)?.members){
         const old=await Promise.all(subjectById.get(sid).members.map(loadCanvas));
         const heading=id=>sid==='lm'?'진단검사의학 '+id.slice(-1)+'학년':({path:'부천 병리학',path_cheonan1:'천안 병리학',path_cheonan2:'천안 병리학 사진'})[id];

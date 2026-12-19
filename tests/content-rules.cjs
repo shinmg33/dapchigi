@@ -44,6 +44,13 @@ setLogLevel('silent');
    await assertFails(submit(nonGoogle));
  }
  await checkIdentity();
+ const splitReporter=env.authenticatedContext('splitreporter',google).firestore();
+ await env.withSecurityRulesDisabled(async c=>{await setDoc(doc(c.firestore(),'talkProfiles/splitreporter'),{name:'문항체크'});});
+ const reportSplit=no=>submit(splitReporter,{...report,uid:'splitreporter',reporterName:'문항체크',sid:'pm',no},
+   true,'reports/splitreporter~pm~'+no);
+ await assertFails(reportSplit('424-2'));
+ await assertFails(reportSplit('993'));
+ await assertSucceeds(reportSplit('424-1'),'registered PM OX only');
  await env.withSecurityRulesDisabled(async c=>{await setDoc(doc(c.firestore(),'talkProfiles/unverified'),{name:report.reporterName});});
  const patch={stem:'바르게 복원된 발문은?',choices:['수정한 첫 보기','두 번째 보기','복구한 보기'],answers:[3],
    answerMode:'replace',reason:'선지 누락',explanation:'세 번째 보기를 복원했습니다.',references:[]};

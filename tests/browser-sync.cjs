@@ -48,14 +48,14 @@ let debugPages=[];
  await a.selectOption('#subject','lm');
  await a.waitForFunction(()=>document.querySelector('.result'));
  await a.waitForFunction(()=>document.querySelector('#syncStatus').textContent.includes('모든 변경')); await b.waitForFunction(()=>document.querySelector('#syncStatus').textContent.includes('모든 변경')); await contexts[0].setOffline(true);
- await a.selectOption('#subject','pathology');
+ await a.selectOption('#subject','path_cheonan');
  const number=no=>a.evaluate(id=>SCHSubjects.find(SCHSubjects.subjects,'path_cheonan1',id).displayNo,no);
  const target=await number('pdf-0004');
  await a.locator('#jump').fill(target); await a.locator('#jump').press('Tab');
  await a.locator('.choice').first().click();
  await a.waitForFunction(()=>JSON.parse(localStorage.getItem('dapchigi.progress.v1')).path_cheonan1?.['pdf-0004']);
  await contexts[0].setOffline(false);
- await b.selectOption('#subject','pathology');
+ await b.selectOption('#subject','path_cheonan');
  await b.locator('#jump').fill(target); await b.locator('#jump').press('Tab');
  await b.waitForFunction(()=>document.querySelector('.result'),null,{timeout:45000});
  // Deleted study progress propagates and is not restored by another device.

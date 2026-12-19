@@ -474,3 +474,10 @@ body:has(#reportProgressDetail[open]) {overflow:hidden}
 .rp-spaces b {color:var(--accent)}
 
 #reportProgressDetail .rp-summary {grid-column:1/-1;min-width:0}
+
+.ox-row {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line);line-height:1.7}
+.ox-buttons {display:flex;align-items:center;justify-content:flex-end;gap:7px}
+.ox-buttons button {min-width:46px;min-height:44px;font-size:1.05rem;font-weight:700}
+.ox-buttons button[aria-pressed=true] {background:var(--accent);color:var(--bg);opacity:1}
+.ox-key {white-space:nowrap;color:var(--accent);font-size:.93rem}
+@media(max-width:600px){.ox-row{grid-template-columns:minmax(0,1fr);gap:8px}.ox-key{order:-1;margin-right:auto}}

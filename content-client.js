@@ -2,6 +2,7 @@
   'use strict';
   const C = window.SCHContentCore;
   const questions = new Map(), originals = new Map(), hashes = new Map(), corrections = new Map();
+  C.restoreExams(window.DAPCHIGI.subjects);
   for (const subject of window.DAPCHIGI.subjects) for (const q of subject.items) {
     q.sid = subject.id;
     const source=C.sourceQuestion(q);

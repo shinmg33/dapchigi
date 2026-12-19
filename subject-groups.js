@@ -3,14 +3,36 @@
   'use strict';
   const sets=[
     {id:'lm',title:'진단검사의학',parts:['lm2','lm3','lm4']},
-    {id:'pathology',title:'병리학',parts:['path','path_cheonan1','path_cheonan2']}
+    {id:'path_bucheon',title:'부천 병리학',parts:['path']},
+    {id:'path_cheonan',title:'천안 병리학',parts:['path_cheonan1','path_cheonan2']}
   ];
   const members=sets.flatMap(g=>g.parts);
-  const viewId=sid=>sets.find(g=>g.parts.includes(sid))?.id||sid;
+  const viewId=(sid,position,section)=>{
+    if(sid==='pathology'){
+      if(/^path_cheonan[12]-|^(?:pdf|photo)-/.test(position))return 'path_cheonan';
+      if(/^path-/.test(position))return 'path_bucheon';
+      return /^천안 병리학/.test(section)?'path_cheonan':'path_bucheon';
+    }
+    return sets.find(g=>g.parts.includes(sid))?.id||sid;
+  };
+  // Existing comments are indexed under the old combined board.
+  const boardId=sid=>['path_bucheon','path_cheonan'].includes(viewId(sid))?'pathology':viewId(sid);
+  function positions(subjects,source){
+    const result={...source};
+    for(const id of ['path','path_cheonan1','path_cheonan2','pathology']){
+      const value=source[id];
+      if(!value)continue;
+      const q=find(subjects,id,value);
+      if(!q)continue;
+      const view=viewId(q.sid);
+      if(!source[view])result[view]=cursor(q,view);
+    }
+    return result;
+  }
   const cursor=(q,view)=>members.includes(q.sid)||(q.alsoIn && q.alsoIn===view)?`${q.sid}-${q.no}`:String(q.no);
   // Course terms are independent of the year and grade printed on an exam.
   const terms=[
-    {label:'3학년 2학기',ids:['pedi','em','og','ob','su','ps','pm','pathology','ent','derm','uro','ns','rm','cs','an','eye','lm','os']},
+    {label:'3학년 2학기',ids:['pedi','em','og','ob','su','ps','pm','path_bucheon','path_cheonan','ent','derm','uro','ns','rm','cs','an','eye','lm','os']},
     {label:'3학년 1학기',ids:['neuro']}
   ];
   const unique=subjects=>[...new Set(subjects.flatMap(s=>s.items))];
@@ -39,7 +61,9 @@
         if(!part || part.index===1) serial++;
         q.displayNo=part ? `${serial}-${part.index}` : String(serial);
       }
-      result.push(merged);
+      const bucheon=result.findIndex(s=>s.id==='path_bucheon');
+      if(group.id==='path_cheonan'&&bucheon>=0)result.splice(bucheon+1,0,merged);
+      else result.push(merged);
     }
     for (const s of result) {
       s.term=terms.find(t=>t.ids.includes(s.id))?.label || '기타';
@@ -53,14 +77,14 @@
     return result;
   }
   function find(subjects,sid,position){
-    const subject=subjects.find(s=>s.id===viewId(sid));
-    return subject?.items.find(q=>cursor(q,subject.id)===position || (q.sid===sid && String(q.no)===String(position)));
+    const subject=subjects.find(s=>s.id===viewId(sid,position));
+    return subject?.items.find(q=>cursor(q,subject.id)===position || ((q.sid===sid || sid==='pathology') && String(q.no)===String(position)));
   }
   function completion(subject,progress){
     const total=subject.items.length,solved=subject.items.filter(q=>Boolean(progress[q.sid]?.[q.no])).length;
     return {total,solved,percent:total?solved/total*100:0};
   }
-  const api={members,viewId,cursor,number,group,find,completion,unique};
+  const api={members,viewId,boardId,positions,cursor,number,group,find,completion,unique};
   if(typeof module==='object'&&module.exports)module.exports=api;
   root.SCHSubjects=api;
   if(root.DAPCHIGI)api.subjects=group(root.DAPCHIGI.subjects);

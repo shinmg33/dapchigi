@@ -42,7 +42,7 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8768/';
  assert.equal(await page.locator('.choice').count(),0);
  await page.getByRole('button',{name:'해설 보기',exact:true}).click();
  await page.getByRole('button',{name:'오답노트에 포함',exact:true}).click();assert.match(await page.locator('.result').innerText(),/풀이 완료.*오답노트에 포함/);
- const ids=['pedi','em','og','ob','su','ps','pm','pathology','ent','derm','uro','ns','rm','cs'];
+ const ids=['pedi','em','og','ob','su','ps','pm','path_bucheon','path_cheonan','ent','derm','uro','ns','rm','cs'];
  for(const sid of ids){
    await page.selectOption('#subject',sid);await page.locator('#jump').fill('1');await page.locator('#jump').press('Tab');
    assert.equal(await page.locator('[data-source-kind="question"]').count(),1,sid);
@@ -58,6 +58,6 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8768/';
  await p.locator('[data-source-kind="question"] summary').click();await p.locator('[data-source-kind="question"] img').evaluate(img=>img.decode());
  await p.getByRole('button',{name:'해설 보기',exact:true}).click();await p.locator('[data-source-kind="answer"] summary').click();
  await p.locator('[data-source-kind="answer"] img').evaluate(img=>img.decode());
- console.log('Passed: 14 legacy subjects, deferred source images, separate question/answer crops, cropped zoom, preserved open state, restored choices, manual review, original explanations, offline source viewing.');
+ console.log('Passed: 15 legacy subjects, deferred source images, separate question/answer crops, cropped zoom, preserved open state, restored choices, manual review, original explanations, offline source viewing.');
  await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});

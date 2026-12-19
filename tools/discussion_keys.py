@@ -31,7 +31,12 @@ def pattern():
         assert len(part)<=4096 and part.count('(')<100
         groups.append(part)
     assert all(any(re.fullmatch(p,k) for p in groups) for k in keys)
-    return ' ||\n        '.join("key.matches('"+p+"')" for p in groups)
+    clauses=["key.matches('"+p+"')" for p in groups]
+    # The published import is immutable. restoreExams adds this one split record.
+    if 'pm~424' in keys and 'pm~424-1' not in keys:
+        i=next(i for i,g in enumerate(groups) if g.startswith('^pm~'))
+        clauses[i]="key=='pm~424-1' || "+clauses[i]
+    return ' ||\n        '.join(clauses)
 
 if __name__=='__main__':
     path=root/'firestore.rules'

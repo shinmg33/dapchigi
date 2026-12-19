@@ -105,6 +105,39 @@
     if (!['keep','replace','ungraded'].includes(answerMode) || (answerMode === 'replace' && (!answers.length || answers.some(n=>!Number.isInteger(n) || n<1 || n>choiceCount || n>20)))) throw new Error('현재 보기에 해당하는 정답을 선택해 주세요.');
     return {explanation, reason, references, answerMode, answers, ...edits};
   }
+  // pm.pdf p.185 contains two independent exams in one imported record.
+  // Retain the original ID/hash so published corrections still apply to the MCQ.
+  function restoreExams(subjects){
+    const items=subjects.find(s=>s.id==='pm')?.items;
+    const index=items?.findIndex(q=>String(q.no)==='424');
+    if(index==null||index<0||items.some(q=>q.no==='424-1'))return;
+    const q=items[index],page=q.sourcePages?.[0],next=q.sourceAnswerPages?.[1];
+    const lines=q.originalQuestionText?.split('\n')||[];
+    if(q.sourceDocument!=='pm.pdf'||q.pdfPage!==185||page?.page!==185||next?.page!==186||
+       q.year!==2013||lines[7]!=='O, O, X, O, X'||lines[10]!=='1학년 예방의학 기말 14-27'||
+       !lines[11]?.startsWith('각 병원에서 경쟁적으로')||!q.stem.endsWith(lines[11])||
+       q.choices?.length!==5||q.choices[3]!=='효율성'||String(q.answer)!=='4')return;
+    const crop=(p,top,bottom)=>({...p,rect:[0,top,p.size[0],bottom]});
+    const exam=(year,number)=>({year,source:year+' 1학년 예방의학 기말 / '+number+'번',
+      examTags:[{year,grade:'1',number}]});
+    const statements=lines.slice(1,6).map((s,i)=>(i+1)+') '+s.replace(/\s*\( \)$/,''));
+    const prompt=lines[0].replace('X 로','X로');
+    const key=lines[7].split(', ');
+    const solution='정답  '+key.map((v,i)=>(i+1)+') '+v).join('    ')+'\n\n2013년 합본 해설\n'+lines.slice(8,10).join('\n');
+    const ox={sid:'pm',no:'424-1',section:q.section,mode:q.mode,flag:false,...exam(2013,'26'),
+      header:'2013 1학년 예방의학 기말 / 26번',headerHtml:'',bodyHtml:'',
+      stem:[prompt,...statements].join(' / '),oxAnswers:key,choices:[],answer:[],
+      originalQuestionText:lines.slice(0,6).join('\n'),originalAnswerText:lines.slice(7,10).join('\n'),
+      learnerExplanation:solution,structured:true,shortAnswer:true,manualReview:true,legacySource:true,
+      sourceDocument:q.sourceDocument,pdfPage:185,sourceAnswerStartPage:185,sourceMatch:'tag',
+      explanationPolicy:q.explanationPolicy,sourcePages:[crop(page,455.7,565)],sourceAnswerPages:[crop(page,565,638)]};
+    Object.assign(q,{...exam(2014,'27'),header:'2014 1학년 예방의학 기말 / 27번',
+      importBasis:[q.stem,q.choices,q.answer],questionRevision:'pm-424-mcq',
+      stem:lines[11],originalQuestionText:lines.slice(11).join('\n'),
+      sourcePages:[crop(page,638,777)],sourceAnswerPages:[crop(page,777,page.size[1]),crop(next,0,122)]});
+    items.splice(index+1,0,ox);
+  }
+
   // The 2015 short answer on pm.pdf p.42 was imported as five options:
   // three table rows followed by two lines from the answer box. Match the
   // verified import only. Later exports and other years remain untouched.
@@ -238,10 +271,13 @@
     // A cached correction to the bad multiple-choice import must not turn the
     // numerical result back into an option number or reintroduce the answer.
     const obsolete=base.shortAnswer&&correction&&(correction.choices?.length||
-      correction.answerMode==='replace'||correction.stem===base.importBasis?.[0]||
+      correction.answerMode==='replace'||base.importBasis && correction.stem===base.importBasis[0]||
       /RR\s*=\s*30\s*\/\s*1,?500/i.test(correction.stem||''));
     const active = correction?.enabled&&!obsolete ? correction : null;
-    const stem = active?.stem ?? base.stem;
+    // The first published repair included the exam label inside the question.
+    const labelOnly = base.questionRevision==='pm-424-mcq' &&
+      active?.stem==='[2014년 1학년 예방의학 기말 27번] '+base.stem;
+    const stem = labelOnly ? base.stem : active?.stem ?? base.stem;
     const choices = (active?.choices ?? base.choices).slice();
     const stemMissing = active?.stemMissing ?? (active?.stem ? false : !!base.stemMissing);
     const ungraded = active?.answerMode === 'ungraded' || stemMissing;
@@ -253,10 +289,12 @@
     const suffix = edited ? '-q'+readingId(JSON.stringify([stem,choices])) : '';
     const gradingVersion = active && (edited || changed || ungraded)
       ? `admin-${active.basis}-${ungraded ? 'ungraded' : answer.join('-')}${suffix}` : base.gradingVersion;
-    return {stem, choices, stemMissing, answer, gradingVersion,
+    const equivalentGradingVersion = labelOnly && !changed && !edited && !ungraded
+      ? 'admin-'+active.basis+'-4-q'+readingId(JSON.stringify([active.stem,choices])) : undefined;
+    return {stem, choices, stemMissing, answer, gradingVersion, equivalentGradingVersion,
       manualReview:ungraded ? true : replace ? false : base.manualReview,
       flag:ungraded ? true : replace ? false : base.flag, adminCorrection:active};
   }
   return {key, validId, reference, normalize, basis, valid, effective, categories, statuses,validFigure,hiddenFigure,figurePage,sourceQuestion,
-    MISSING_STEM, missingPrompt, splitStatements, readingId, fixedChoices, explanationOf, comparePatch, detachedChoice, spacingDraft};
+    restoreExams, MISSING_STEM, missingPrompt, splitStatements, readingId, fixedChoices, explanationOf, comparePatch, detachedChoice, spacingDraft};
 });

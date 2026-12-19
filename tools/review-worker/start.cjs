@@ -8,6 +8,7 @@ function load(){
   const raw=fs.readFileSync(path.join(root,'data.js'),'utf8');
   const data=JSON.parse(raw.replace(/^window\.DAPCHIGI = /,'').replace(/;\s*$/,''));
   globalThis.DAPCHIGI={sourceDocuments:data.sourceDocuments};
+  C.restoreExams(data.subjects);
   const questions=new Map();
   for(const s of data.subjects)for(const item of s.items){
     const q=C.sourceQuestion({...item,sid:s.id});

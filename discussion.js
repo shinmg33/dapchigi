@@ -642,15 +642,30 @@
     $('moreTalk').hidden=true;
     $('talkLoading').textContent='댓글을 불러오는 중…';
     try{
+      const selected=q?'':subject.value;
       let query=posts();
       if(q)query=query.where('thread','==',key(q));
-      else if(subject.value)query=query.where('group','==',subject.value);
+      else if(selected)query=query.where('group','==',groups.boardId(selected));
       query=query.orderBy('at',order).limit(40);
-      if(more&&cursor)query=query.startAfter(cursor);
+      // A shared historic index contains posts for both campuses. Advance by
+      // the last document read, even if a whole page belongs to the other campus.
+      const page=async()=>{
+        let after=more?cursor:null;
+        const campus=selected&&groups.boardId(selected)==='pathology';
+        const docs=[];
+        while(current(n)){
+          const snapshot=await (after?query.startAfter(after):query).get(server);
+          after=snapshot.docs.at(-1);
+          for(const d of snapshot.docs){
+            if(!campus||groups.viewId(d.data().thread.split('~')[0])===selected)docs.push(d);
+          }
+          if(snapshot.size<40||!campus||docs.length) return {docs,after,more:snapshot.size===40};
+        }
+      };
       const server={source:'server'};
       const focus=q&&!more&&key(q)===targetThread&&targetId;
       const [docs,own,rating]=await Promise.all([
-        query.get(server),
+        page(),
         q?api.db.collection('talkOwners').where('uid','==',uid).where('thread','==',key(q)).get(server):null,
         q?api.db.collection('talkVotes/'+uid+'/items').where('thread','==',key(q)).get(server):null
       ]);
@@ -665,7 +680,7 @@
         if(selected?.exists&&selected.data().thread===key(q))combined.set(focus,{...selected.data(),id:focus});
       }
       rows=[...combined.values()];
-      cursor=docs.docs.at(-1);$('moreTalk').hidden=docs.size<40;
+      cursor=docs.after;$('moreTalk').hidden=!docs.more;
       paint();
       if(focus){
         const hit=$('talk-'+focus);
@@ -808,7 +823,7 @@
     if(handle==='관리자'&&!api.state.admin&&!$('talkAnonymous').checked){notice('관리자 권한을 확인할 수 없습니다. 계정을 확인하거나 익명으로 작성해 주세요.');return;}
     if(!navigator.onLine){notice('온라인에서 등록할 수 있습니다.');return;}
     const user=uid, q=question, gen=session, thread=key(q), ref=posts().doc();
-    const data={thread,group:groups.viewId(q.sid),author:$('talkAnonymous').checked?'':handle,
+    const data={thread,group:groups.boardId(q.sid),author:$('talkAnonymous').checked?'':handle,
       at:stamp(),body,reply,photo:!!imageData,sticker:selected,up:0,down:0,deleted:false};
     const batch=api.db.batch();
     batch.set(ref,data);

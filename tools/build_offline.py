@@ -63,8 +63,13 @@ def main():
             assets[path] = hashlib.sha256(body).hexdigest()[:16]
             total += len(body)
         subjects[subject['id']] = {'title': subject['title'], 'count': len(subject['items']), 'bytes': total, 'files': paths}
+    # The split O/X reuses the same two pages, so it needs no new assets.
+    pm = next((s for s in data['subjects'] if s['id'] == 'pm'), None)
+    if pm and any(q['no']=='424' and q.get('pdfPage')==185 and 'O, O, X, O, X' in q.get('originalQuestionText','') for q in pm['items']) and not any(q['no']=='424-1' for q in pm['items']):
+        subjects['pm']['count'] += 1
     for group,title,keys in [('lm','진단검사의학',['lm2','lm3','lm4']),
-                             ('pathology','병리학',['path','path_cheonan1','path_cheonan2'])]:
+                             ('path_bucheon','부천 병리학',['path']),
+                             ('path_cheonan','천안 병리학',['path_cheonan1','path_cheonan2'])]:
         members = [subjects[id] for id in keys if id in subjects]
         if members:
             files = sorted({path for s in members for path in s['files']})

@@ -118,8 +118,9 @@ const server=http.createServer((req,res)=>{
   await page.waitForFunction(()=>document.getElementById('updateStatus').textContent.includes('최신 버전입니다'));
   assert.equal(await page.locator('#updateBadge').isVisible(),false);
   for(const [k,v]of Object.entries(saved))assert.equal(await page.evaluate(k=>localStorage.getItem(k),k),v);
-  await menu(true);await page.locator('#openOffline').click();await page.selectOption('#offlineSubject','pathology');
-  assert.match(await page.locator('#offlineSubject option[value=pathology]').innerText(),/112/);
+  await menu(true);await page.locator('#openOffline').click();await page.selectOption('#offlineSubject','path_cheonan');
+  assert.match(await page.locator('#offlineSubject option[value=path_cheonan]').innerText(),/43/);
+  assert.match(await page.locator('#offlineSubject option[value=path_bucheon]').innerText(),/69/);
   await page.locator('#downloadSubject').click();await page.waitForFunction(()=>document.getElementById('downloadStatus').textContent.includes('다운로드 완료'));
   await page.locator('#closeOffline').click();
   await context.setOffline(true);
