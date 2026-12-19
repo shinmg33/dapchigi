@@ -163,6 +163,7 @@
   window.addEventListener('resize',fit);
   function previous(){
     $('reportExisting').hidden=true;
+    $('reportEdit').hidden=false;
     const tools=$('reportExisting').querySelector('.rp-tools');
     tools.replaceChildren();
     $('reportPrevious').textContent='';
@@ -172,6 +173,7 @@
     if(!report)return;
     $('reportExisting').hidden=false;
     window.SCHReport.actions?.(report,tools);
+    $('reportEdit').hidden=!!tools.querySelector('[data-direct-edit]');
     $('reportPrevious').textContent=`이전 제보 · ${window.SCHReport.label(report)}${report.moderatorNote ? '\n답변 · '+report.moderatorNote : ''}`;
   }
   window.addEventListener('sch:report-inbox',previous);
@@ -445,6 +447,7 @@
       const candidate=reviewDraft(r);
       const button=node('button',candidate?'내가 승인하기':'내가 직접 고치기');
       button.type='button';button.className='rp-review-own';
+      if(!candidate)button.dataset.directEdit='true';
       button.onclick=()=>{
         if(!sameReport(r))return;
         const p=reviewDraft(r);
@@ -453,7 +456,7 @@
       box.append(button);
       if(candidate){
         const edit=node('button','내가 직접 고치기');
-        edit.type='button';edit.onclick=()=>{if(sameReport(r))openFeedback(r,true,true,reviewDraft(r)||{});};
+        edit.type='button';edit.dataset.directEdit='true';edit.onclick=()=>{if(sameReport(r))openFeedback(r,true,true,reviewDraft(r)||{});};
         box.append(edit);
       }
       if(step(r)==='admin')return;
@@ -465,6 +468,7 @@
     const add=(label,edit)=>{
       const b=node('button',label);
       b.type='button';
+      if(edit)b.dataset.directEdit='true';
       b.onclick=()=>{if(sameReport(r))openFeedback(r,edit,edit);};
       box.append(b);
     };

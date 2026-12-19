@@ -153,14 +153,14 @@ service cloud.firestore {
         && (!('suggestion' in d) || patch(d.suggestion));
     }
     function report(d,key) {
-      return d.keys().hasAll(['uid','sid','no','category','message','reporterName','status','moderatorNote','updatedAt','lastSubmittedAt'])
-        && d.keys().hasOnly(['uid','sid','no','category','message','reporterName','status','moderatorNote','updatedAt','lastSubmittedAt',
+      // Required fields are checked individually below, including binding the exact question ID.
+      return d.status=='open' && d.keys().hasOnly(['uid','sid','no','category','message','reporterName','status','moderatorNote','updatedAt','lastSubmittedAt',
              'followUp','previousNote','suggestion'])
         && namedMember(d.reporterName)
-        && ids(d) && d.uid==request.auth.uid && key==d.uid+'~'+d.sid+'~'+d.no && realQuestion(d.sid+'~'+d.no)
+        && d.uid==request.auth.uid && key==d.uid+'~'+d.sid+'~'+d.no && realQuestion(d.sid+'~'+d.no)
         && d.category in ['정답','해설','문제·선지','그림·표','기타']
         && d.message is string && d.message.size()>0 && d.message.size()<=4000
-        && d.status=='open' && d.moderatorNote=='' && d.updatedAt==request.time && d.lastSubmittedAt==request.time
+        && d.moderatorNote=='' && d.updatedAt==request.time && d.lastSubmittedAt==request.time
         && (!d.keys().hasAny(['followUp','previousNote','suggestion']) || (resource!=null && followUp(d,resource.data)));
     }
     function rate() {
@@ -171,7 +171,7 @@ service cloud.firestore {
     function reporterVote() {
       let d = request.resource.data;
       let old = resource.data;
-      return member() && old.uid == request.auth.uid && old.status == 'reviewing' && !old.get('proposal',{}).get('manual',false)
+      return d.status=='reviewing' && member() && old.uid == request.auth.uid && old.status == 'reviewing' && !old.get('proposal',{}).get('manual',false)
         && old.automation.phase == 'approval' && old.moderatorNote == '' && !('vote' in old)
         && d.diff(old).affectedKeys().hasOnly(['vote','voteId','votedAt','updatedAt'])
         && d.vote in ['O','X'] && d.voteId == old.proposal.id && d.voteId is string
@@ -235,7 +235,7 @@ service cloud.firestore {
         && patch(d.proposal.patch);
     }
     function manualVote(d,old) {
-      return member() && old.uid==me() && old.status=='reviewing' && old.moderatorNote==''
+      return d.status=='reviewing' && member() && old.uid==me() && old.status=='reviewing' && old.moderatorNote==''
         && old.get('automation',{}).get('phase','')=='approval' && old.proposal.manual==true
         && old.approvalRequested==false && !('vote' in old) && d.updatedAt==request.time
         && (d.approvalRequested==true
@@ -349,12 +349,12 @@ service cloud.firestore {
     match /reports/{key} {
       allow update: if request.resource.data.status=='resolved' && resource.data.status in ['open','reviewing']
         && publishReviewed(request.resource.data,resource.data,key);
+      allow update: if request.resource.data.status=='open' && resource.data.uid==request.auth.uid && report(request.resource.data,key) && rate();
       allow update: if reporterVote();
       allow update: if deferToAdmin(request.resource.data,resource.data);
       allow update: if manualVote(request.resource.data,resource.data);
       allow read: if request.auth != null && (resource.data.uid==request.auth.uid || admin());
-      allow create: if member() && report(request.resource.data,key) && rate();
-      allow update: if member() && resource.data.uid==request.auth.uid && report(request.resource.data,key) && rate();
+      allow create: if report(request.resource.data,key) && rate();
       allow update: if admin() && (reply(request.resource.data,resource.data)
         || sendProposal(request.resource.data,resource.data));
       allow delete: if false;
