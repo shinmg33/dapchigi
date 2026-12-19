@@ -103,3 +103,12 @@
   .theory-page article h1 { font-size: 1.5rem; }
   .theory-content { font-size: 1rem; }
 }
+
+.theory-review { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; margin-bottom:10px; font-size:.875rem; }
+.theory-review .concept-link,.theory-library>.concept-link { display:inline-flex; align-items:center; min-height:44px; color:var(--accent); text-decoration:none; font-size:.875rem; font-weight:600; }
+.theory-library>.concept-link { width:100%; padding:10px 12px; background:var(--accent-soft); }
+.theory-review .concept-link:hover { text-decoration:underline; }
+#reviewTheory { font-size:.875rem; font-weight:650; color:var(--accent); border-color:var(--accent); }
+#reviewTheory[aria-pressed=true] { background:var(--accent-soft); }
+#reviewTheoryStatus { font-size:.8125rem; color:var(--muted); }
+#reviewTheoryStatus:empty { display:none; }

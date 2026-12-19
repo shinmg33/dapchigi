@@ -8,11 +8,29 @@
  if(from&&/^[a-z0-9_]+:[a-z0-9-]+$/i.test(from)){
   const [subject,question]=from.split(':');$('backToQuestion').href='index.html?'+new URLSearchParams({subject,question});
   $('backToQuestion').textContent='보던 문제로';
+ }else if(from==='concepts'){
+  $('backToQuestion').href='index.html#review-concepts';
+  $('backToQuestion').textContent='개념노트로';
  }
  const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
  const norm=s=>s.toLowerCase().replace(/[\s·,()[\]-]/g,'').replaceAll('갑상선','갑상샘').replaceAll('전립선','전립샘');
  function href(key){const p=new URLSearchParams({id:key});if(from)p.set('from',from);return 'theory.html?'+p;}
  function trail(entry){const b=books.get(entry.book);return b.title+' · '+b.chapters.filter(c=>entry.chapters.includes(c.id)).map(c=>c.title).join(' / ');}
+ function paintReview(){
+  const button=$('reviewTheory'),marked=window.SCHConcepts?.state('kmle:'+current)==='review';
+  button.disabled=!current||!window.SCHConcepts;
+  button.setAttribute('aria-pressed',String(marked));
+  button.textContent=marked?'개념노트에서 해제':'개념노트에 추가';
+  $('reviewTheoryStatus').textContent='';
+ }
+ $('reviewTheory').onclick=()=>{
+  const entry=index.entries[current],store=window.SCHConcepts;
+  if(!entry||!store)return;
+  const id='kmle:'+current,remove=store.state(id)==='review';
+  const ok=store.mark({id,sid:entry.book,title:entry.title,text:trail(entry)},remove?null:'review');
+  $('reviewTheoryStatus').textContent=ok?(remove?'개념노트에서 해제했습니다.':'이 기기의 개념노트에 추가했습니다.'):'저장할 수 없습니다. 기기의 저장 공간을 확인해 주세요.';
+ };
+ window.addEventListener('sch:concept-change',paintReview);
  function link(key,detail=false){const e=index.entries[key];const a=node('a',e.title);a.href=href(key);a.dataset.theory=key;if(current===key)a.setAttribute('aria-current','page');if(detail)a.append(node('small',trail(e)));return a;}
  function showLibrary(open){document.body.classList.toggle('library-open',open);$('libraryToggle').setAttribute('aria-expanded',String(open));$('libraryToggle').textContent=open?'본문 보기':'목차·검색';}
  function renderList(){
@@ -38,7 +56,8 @@
   const result=globalThis.DAPCHIGI_THEORY_CONTENT?.[key];if(!result||result.key!==key)throw new Error('이론 자료를 확인할 수 없습니다.');return result;
  }
  async function show(key,push=false){
-  const turn=++generation;controller?.abort();controller=null;current=index.entries[key]?key:null;
+  const turn=++generation;controller?.abort();controller=null;current=Object.hasOwn(index.entries,key)?key:null;
+  paintReview();
   if(push)history.pushState({},'',href(key));
   $('theoryArticle').hidden=!current;$('theoryWelcome').hidden=!!current;renderList();
   if(!current){showLibrary(true);if(key)$('theoryWelcome').querySelector('h2').textContent='해당 이론을 찾을 수 없습니다. 목차에서 선택해주세요.';return;}

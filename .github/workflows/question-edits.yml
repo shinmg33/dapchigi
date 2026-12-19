@@ -54,3 +54,4 @@ jobs:
           export DAPCHIGI_BASE_URL=http://127.0.0.1:8783/dapchigi/
           curl -fsS --retry 10 --retry-connrefused --retry-delay 1 "$DAPCHIGI_BASE_URL" -o /dev/null
           node tests/browser-self-review.cjs
+          node tests/browser-concepts.cjs

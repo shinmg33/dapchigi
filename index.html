@@ -64,6 +64,8 @@
         <div class="settings-grid">
           <section class="control-section" aria-labelledby="toolsHeading"><h2 id="toolsHeading">학습 도구</h2>
             <label class="toggle"><input type="checkbox" id="reveal" name="reveal"> 답 바로 보기</label>
+            <label class="toggle"><input type="checkbox" id="readingAllYears" aria-describedby="readingYearHelp"> 개념은 연도 상관없이 다 보기</label>
+            <p id="readingYearHelp" class="section-help">한 문제씩 볼 때 읽기 카드에만 적용됩니다. 문제의 출제 연도 조건은 유지됩니다.</p>
             <label class="toggle"><input type="checkbox" id="floatingEnabled" name="floatingAnswers" checked aria-describedby="floatingHelp"> 문제·해설에서 플로팅 선택지</label>
             <p id="floatingHelp" class="section-help">긴 문제에서는 답을 고르고 제출합니다. 해설을 읽다가 선지가 화면 밖으로 사라지면 정답·내 선택과 함께 다시 표시합니다.</p>
             <div class="tool-group" id="hlTools" role="group" aria-label="형광펜 도구"><button type="button" id="hlPen" data-tool="pen" data-icon="pen" title="텍스트를 드래그해 형광펜 칠하기">형광펜</button><button type="button" id="hlColor" class="hl-color" data-color="yellow" title="형광펜 색상 변경" aria-label="형광펜 색상"></button><button type="button" id="hlEraser" data-tool="eraser" data-icon="eraser">지우개</button></div>
@@ -156,9 +158,15 @@
   <dialog id="notebook" aria-labelledby="notebookTitle">
     <header class="notebook-head">
       <div><button id="notebookBack" type="button" data-icon="left" aria-label="돌아가기"></button><h2 id="notebookTitle">오답노트</h2>
-        <button id="notebookStart" type="button">다시 풀기</button></div>
+        <button id="notebookStart" type="button">다시 풀기</button>
+        <a id="notebookTheory" href="theory.html?from=concepts" hidden>국시 이론 찾기</a></div>
     </header>
     <div class="notebook-body">
+      <div class="notebook-modes" role="group" aria-label="다시 볼 항목">
+        <button type="button" id="notebookQuestions" aria-pressed="true" aria-controls="notebookQuestionPane">다시 볼 문제</button>
+        <button type="button" id="notebookConcepts" aria-pressed="false" aria-controls="notebookConceptPane">다시 볼 개념 <b id="notebookConceptCount" aria-hidden="true">0</b></button>
+      </div>
+      <section id="notebookQuestionPane" aria-label="문제 목록">
       <div class="notebook-tabs" role="group" aria-label="모아볼 문제">
         <button type="button" data-shelf="wrong" data-icon="review"><span>틀린 문제</span><b>0</b></button>
         <button type="button" data-shelf="twice" data-icon="repeat"><span>2회 이상</span><b>0</b></button>
@@ -174,6 +182,21 @@
       <ul id="notebookList"></ul>
       <p id="notebookEmpty" hidden></p>
       <button id="notebookMore" type="button" hidden>더 보기</button>
+      </section>
+      <section id="notebookConceptPane" aria-label="개념노트" hidden>
+        <div class="concept-filters">
+          <select id="conceptKind" aria-label="개념 종류">
+            <option value="">전체 개념</option><option value="card">읽기 카드</option><option value="theory">국시 이론</option>
+          </select>
+          <input id="conceptSearch" type="search" aria-label="개념 검색" placeholder="과목·개념·내용 검색" maxlength="500" autocomplete="off">
+        </div>
+        <div class="notebook-summary"><strong id="conceptCount" role="status"></strong><button id="conceptReset" type="button" hidden>조건 초기화</button></div>
+        <p id="conceptNotice" role="status"></p>
+        <ul id="conceptList"></ul>
+        <p id="conceptEmpty" hidden></p>
+        <button id="conceptMore" type="button" hidden>더 보기</button>
+        <p class="concept-local">이 기기에 저장된 개념입니다. 국시 이론 본문은 이론 화면에서 따로 다운로드할 수 있습니다.</p>
+      </section>
     </div>
   </dialog>
   <div id="collectionContext" class="collection-context" hidden>
@@ -186,7 +209,7 @@
   <nav class="pager" id="pager" hidden>
     <button id="prev" type="button" aria-label="이전 문제" data-icon="left">이전</button>
     <div class="pager-pos">
-      <input id="jump" name="questionPosition" type="number" inputmode="numeric" autocomplete="off" min="1" aria-label="문제 위치"> / <span id="total"></span>
+      <input id="jump" name="questionPosition" type="number" inputmode="numeric" autocomplete="off" min="1" aria-label="문제 위치"> / <span id="total"></span><span id="readingPosition" hidden>개념</span>
     </div>
     <button id="next" type="button" aria-label="다음 문제" data-icon="right">다음</button>
   </nav>
@@ -333,6 +356,9 @@
   <script src="theory-index.js"></script>
   <script src="kmle-links.js"></script>
   <script src="floating-answers.js"></script>
+  <script src="reading-data.js"></script>
+  <script src="concept-notebook.js"></script>
+  <script src="reading-cards.js"></script>
   <script src="app.js"></script>
   <script src="offline-data.js"></script>
   <script src="pwa.js"></script>

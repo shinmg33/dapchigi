@@ -90,6 +90,8 @@
   let pos = 0;
   // Explicit links may open one question outside the saved study filters.
   let linkedQuestion = null;
+  const reading = window.SCHReadingCards;
+  let readingCard=null,pinnedReading=null,stepIndex=0,route=null,preferIntro=false;
   let openChatForItem = null;
   let toggleChatPane = () => {};
 
@@ -143,7 +145,8 @@
   function syncStudyURL() {
     if(location.protocol==='file:')return;
     const params=new URLSearchParams();params.set('subject',subject().id);
-    if(isSingle()&&queue[pos])params.set('question',Groups.cursor(queue[pos],subject().id));
+    if(isSingle()&&readingCard)params.set('concept',readingCard.id);
+    else if(isSingle()&&queue[pos])params.set('question',Groups.cursor(queue[pos],subject().id));
     const defaults={section:'',year:'',yearMode:'since',grade:'',filter:'all',scopeAll:false,query:'',sort:'default'};
     for(const [name,fallback]of Object.entries(defaults))if(studySettings()[name]!==fallback)params.set(name,String(studySettings()[name]));
     params.set('view',prefs.view);
@@ -155,8 +158,8 @@
     if(reset||'progressYear' in values)setProgressYear(values.progressYear||'');
     const keepLinkedFocus = !reset && linkedQuestion && queue[pos] === linkedQuestion;
     if(reset){
-      linkedQuestion = null;
-      Object.assign(prefs,{subject:subjects[0].id,reveal:false,sort:'default',view:matchMedia('(max-width: 640px)').matches?'single':'list',hlColor:'yellow',floatingAnswers:true,shortcuts:shortcuts.defaults,pos:{}});
+      linkedQuestion = null; readingCard=pinnedReading=null;
+      Object.assign(prefs,{readingAllYears:false,subject:subjects[0].id,reveal:false,sort:'default',view:matchMedia('(max-width: 640px)').matches?'single':'list',hlColor:'yellow',floatingAnswers:true,shortcuts:shortcuts.defaults,pos:{}});
       section='';year='';yearMode='since';gradeFilter='';query='';filter='all';scopeAll=false;
     }
     const before=JSON.stringify([studySettings(),prefs.pos]);
@@ -169,6 +172,9 @@
     for(const [sid,no]of Object.entries(clean.position))if(Groups.find(subjects,sid,no))prefs.pos[sid]=no;
     const group=Groups.viewId(values.subject);
     if(Groups.members.includes(values.subject)&&!clean.position[group]){const q=Groups.find(subjects,values.subject,prefs.pos[values.subject]);if(q)prefs.pos[group]=Groups.cursor(q);}
+    if(pinnedReading){
+      prefs.subject=Groups.viewId(pinnedReading.sid);prefs.view='single';scopeAll=false;
+    }
     if(keepLinkedFocus){
       if(!subjectById.get(prefs.subject)?.items.includes(linkedQuestion))prefs.subject=Groups.viewId(linkedQuestion.sid);
       prefs.pos[prefs.subject]=Groups.cursor(linkedQuestion,prefs.subject);prefs.view='single';
@@ -243,6 +249,11 @@
     if (filter === "A" && item.mode !== "A") return false;
     if (filter === "flag" && !item.flag) return false;
     if (filter === "unsolved" && rec && !staleGrading(item)) return false;
+    if (isSingle() && (filter === "unsolved" || filter === "all" || filter === "A") && !item.adminCorrection) {
+      const replacement=reading?.replacement(item);
+      if (replacement && (!reading.matchesYear(replacement,year,yearMode,prefs.readingAllYears===true)
+        || (filter==='unsolved' && window.SCHConcepts?.state(replacement.id)))) return false;
+    }
     if (isCollection(filter) && !inCollection(item,filter)) return false;
     return matchesSearch(item,query);
   }
@@ -472,6 +483,11 @@
     return fragment;
   }
 
+  function visibleTables(layouts,text,original){
+    if(!layouts?.length || text===original)return layouts;
+    const end=Array.from(text||'').length;
+    return layouts.filter(layout=>layout.end<=end);
+  }
   function readingZone(item, zone) {
     return Object.hasOwn(item.priorReading || {}, zone) ? 'audit-' + zone : zone;
   }
@@ -872,6 +888,8 @@
     const original = item.adminCorrection && window.SCHContent.originals.get(window.SCHContentCore.key(item.sid,item.no));
     const editedStem = original && original.stem !== item.stem;
     const editedChoices = original && JSON.stringify(original.choices) !== JSON.stringify(item.choices);
+    const displayStem = !editedStem && isSingle() && reading ? reading.trim(item,'stem') : item.stem;
+    const stemTables = visibleTables(item.sourceTables?.question,displayStem,item.stem);
     const ungraded = item.stemMissing || item.adminCorrection?.answerMode === 'ungraded';
     const manual = selfReview(item);
     const rec = visibleRecord(item);
@@ -918,7 +936,7 @@
       renderSharedCase(item.sharedCase),
       // Table offsets and statement locations refer to the original text only.
       el("div", { class: editedStem ? "stem-zone structured-stem" : "stem-zone", "data-hl-zone": editedStem ? 'admin-stem-'+window.SCHContentCore.readingId(item.stem) : stemZone(item) },
-        editedStem ? renderStem(item.stem) : renderStem(item.stem, item.sourceTables?.question, itemKey(item))),
+        editedStem ? renderStem(item.stem) : renderStem(displayStem, stemTables, itemKey(item))),
     );
 
     if (linkedQuestion === item && !matches(item)) card.append(el('div', {class:'linked-question-notice'}, [
@@ -1128,7 +1146,10 @@
         el('div', {class:'images'}, item.images.map(src=>zoomImage(src, '원문 참고 그림'))),
       ]));
       // Only source-derived text is primary. Old bundled model prose is retired.
-      const sourceText = item.learnerExplanation || item.questionExplanation || item.recoveredExplanation || item.originalAnswerText || '';
+      const originalText = isSingle() && reading ? reading.trim(item,'originalAnswerText') : item.originalAnswerText;
+      const sourceText = item.learnerExplanation || item.questionExplanation || item.recoveredExplanation || originalText || '';
+      const answerTables = sourceText === originalText
+        ? visibleTables(item.sourceTables?.explanation,sourceText,item.originalAnswerText) : item.sourceTables?.explanation;
       const zone = item.learnerExplanation ? 'learner-explain' : item.questionExplanation ? 'question-explain' : item.recoveredExplanation ? 'recovered-explain' : 'source-explain';
       const expWrap = el('div', {class:'explain' + (item.learnerExplanation ? ' learner-explanation' : '')}, [
         el('p', {class:'answer-line'}, item.answer.length
@@ -1173,7 +1194,7 @@
       const sourceBody = item.sourceExplanationDisputed ? el('details', {class:'related-source-explanation disputed-explanation'}, [el('summary',{},'정정 전 원문 해설 (오류 포함)')]) : sourceSection;
       sourceBody.append(el('p', {class:'source-label'}, item.explanationOrigin || (item.recoveredExplanation ? 'PDF에서 복구한 원문 해설' : '원문 해설')));
       if (sourceText) sourceBody.append(el('div', {class:'source-explanation', 'data-hl-zone':readingZone(item,zone)},
-        renderTableText(sourceText, item.sourceTables?.explanation)));
+        renderTableText(sourceText, answerTables)));
       else if (item.imported && item.bodyHtml) {
         const original = el('div', {'data-hl-zone':'explain', html:item.bodyHtml});
         const text = original.querySelector('.source-explanation');
@@ -1363,19 +1384,90 @@
       queue.unshift(linkedQuestion);
     }
     const idx = queue.findIndex((it) => itemKey(it) === keepKey);
-    pos = idx >= 0 ? idx : 0;
+    // Keep question positions stable. The navigation steps alone include the
+    // reading cards, including those from other years when explicitly enabled.
+    const ordered=scopeAll||!reading?[]:sortItems(subject().items.filter(q=>
+      (!section||q.section===section) && (filter!=='A'||q.mode==='A') &&
+      window.DapchigiFilters.matchesYear(q,'',yearMode,gradeFilter,itemGrade(q))));
+    route=reading?.plan(queue,ordered,{
+      year,yearMode,allYears:prefs.readingAllYears===true,filter,query,
+      state:id=>window.SCHConcepts?.state(id),pinned:pinnedReading?.id,linked:linkedQuestion
+    })||{steps:queue.map((_,pos)=>({pos})),questions:queue.map((_,i)=>i),concepts:new Map()};
+    const cardStep=route.concepts.get(pinnedReading?.id||readingCard?.id);
+    let next=cardStep??route.questions[idx]??0;
+    if(preferIntro && cardStep===undefined){
+      while(next>0 && route.steps[next-1].card && route.steps[next-1].pos===idx)next--;
+    }
+    preferIntro=false;
+    selectStep(next);
+  }
+
+  function selectStep(index){
+    stepIndex=index;
+    const step=route.steps[index];
+    pos=step?.pos??0;
+    readingCard=step?.card||null;
+  }
+
+  let paintReading=null;
+  function renderReading(card){
+    const store=window.SCHConcepts;
+    const title=shortTitle(subjectById.get(Groups.viewId(card.sid))?.title||card.sid);
+    const years=[...new Set(card.years||[])].sort((a,b)=>b-a).map(y=>y+'년');
+    const view=el('article',{class:'reading-card','data-concept-id':card.id,'aria-labelledby':'readingTitle'},[
+      el('div',{class:'reading-meta'},[el('span',{},'내용 정리'),title,years.length?' · '+years.join(', '):'']),
+      el('h2',{id:'readingTitle'},card.title),
+      card.regions?.length?el('small',{class:'reading-source'},'원문 '+[...new Set(card.regions.map(r=>r.page))].join(' · ')+'쪽'):null,
+      card.text?el('div',{class:'reading-text'},renderReadableText(card.text)):null
+    ]);
+    if(card.regions?.length)view.append(el('div',{class:'reading-figures'},card.regions.map((region,i)=>
+      renderSourceFigure(region,card.title+' 원문 그림 '+(i+1)))));
+    const buttons=el('div',{class:'reading-actions',role:'group','aria-label':'개념 학습 기록'});
+    const status=el('p',{class:'reading-status',role:'status'});
+    function paint(){
+      const state=store?.state(card.id);
+      for(const button of buttons.children)button.setAttribute('aria-pressed',String(button.dataset.reading===state));
+      status.textContent=state==='review'?'다시 볼 개념에 넣었습니다.':state==='read'?'읽기 완료로 기록했습니다.':'';
+    }
+    for(const [state,label] of [['read','다 읽었어요'],['review','다시 볼 개념에 넣기']]){
+      buttons.append(el('button',{type:'button','data-reading':state,onclick:()=>{
+        if(!store?.mark(card,state)){
+          status.textContent='기록을 저장할 수 없습니다. 기기의 저장 공간을 확인해 주세요.';return;
+        }
+        paint();renderStats();
+      }},label));
+    }
+    paintReading=paint;
+    paint();
+    const links=el('div',{class:'reading-links'},el('a',{href:conceptHash},'개념노트 보기'));
+    if(card.replaces)links.append(el('a',{href:'index.html?'+new URLSearchParams({subject:card.sid,question:card.replaces})},'원래 문항 보기'));
+    if(stepIndex<route.steps.length-1)links.append(el('button',{type:'button','data-icon':'right',onclick:()=>go(1)},'다음으로'));
+    else if(pinnedReading||filter==='unsolved')links.append(el('button',{type:'button',onclick:()=>{
+      clearStudyLink();prefs.view='list';render();commitPreferences(['view']);syncStudyURL();window.scrollTo({top:0});
+    }},'학습 목록으로 돌아가기'));
+    view.append(buttons,status,links);
+    return view;
   }
 
   function renderSingle() {
+    paintReading=null;
     const main = $("#list");
     main.replaceChildren();
     const item = queue[pos];
-    $("#empty").hidden = Boolean(item);
+    $("#empty").hidden = Boolean(item||readingCard);
     $("#total").textContent = queue.length;
     $("#jump").value = item ? pos + 1 : 0;
     $("#jump").max = queue.length;
-    $("#prev").disabled = pos <= 0;
-    $("#next").disabled = pos >= queue.length - 1;
+    $("#jump").disabled=!queue.length;
+    $("#readingPosition").hidden=!readingCard;
+    $("#prev").disabled = stepIndex <= 0;
+    $("#next").disabled = stepIndex >= route.steps.length - 1;
+    if(readingCard){
+      main.append(renderReading(readingCard));
+      document.title=readingCard.title+' · SCH library';
+      floatingAnswers?.refresh();
+      return;
+    }
     if (!item) return;
     main.append(renderCard(item));
     prefs.subject=subject().id;
@@ -1401,6 +1493,7 @@
     $("#reveal").disabled = blindReview();
     $("#reveal").checked = !blindReview() && prefs.reveal;
     $('#floatingEnabled').checked = prefs.floatingAnswers;
+    $('#readingAllYears').checked = prefs.readingAllYears===true;
     floatingAnswers?.refresh();
     const canChooseSubject=isCollection(filter);
     $("#collectionContext").hidden = !scopeAll && !canChooseSubject;
@@ -1417,6 +1510,7 @@
       rebuildQueue();
       renderSingle();
     } else {
+      readingCard=pinnedReading=null;
       renderList();
     }
     renderStats();
@@ -1426,15 +1520,16 @@
   function showPosition(next) {
     // Leave the explanation and the editable choice on screen until the
     // learner moves on. Then drop finished items from the filtered queue.
-    const rebuild = next !== pos && (linkedQuestion || finishedReview(queue[pos]));
-    pos = next;
-    if (rebuild) { linkedQuestion=null; render(); }
+    const rebuild = next !== stepIndex && (linkedQuestion || pinnedReading || finishedReview(queue[pos]) ||
+      (readingCard && filter==='unsolved' && window.SCHConcepts?.state(readingCard.id)));
+    selectStep(next);
+    if (rebuild) { pinnedReading=linkedQuestion=null; render(); }
     else { renderSingle(); renderStats(); }
   }
 
   function go(delta) {
-    const next = Math.min(Math.max(pos + delta, 0), queue.length - 1);
-    if (next === pos || next < 0) return;
+    const next = Math.min(Math.max(stepIndex + delta, 0), route.steps.length - 1);
+    if (next === stepIndex || next < 0) return;
     showPosition(next);
     commitPreferences([]); syncStudyURL();
     window.scrollTo({ top: 0 });
@@ -1474,10 +1569,14 @@
     );
   }
 
+  function clearStudyLink(){
+    linkedQuestion=pinnedReading=readingCard=null;
+  }
+
   function selectSubject(id) {
     if (!subjects.some((s) => s.id === id)) return;
     if (!scopeAll && prefs.subject === id && $("#subject").value === id) return;
-    linkedQuestion=null;
+    clearStudyLink();
     if (scopeAll) filter = 'all';
     scopeAll = false;
     prefs.subject = id;
@@ -1614,7 +1713,7 @@
 
   function openCollection(kind, sid = '', target=null) {
     if (sid && !subjectById.has(sid)) return;
-    linkedQuestion=null;
+    clearStudyLink();
     scopeAll = !sid; filter = kind; section = ''; year = ''; gradeFilter = ''; query = '';
     if (sid) prefs.subject = sid;
     queue = []; pos = 0; clearDrafts(); peeked.clear(); attemptedHere.clear(); retrying.clear();
@@ -1642,6 +1741,9 @@
   const notebookSubject=$('#notebookSubject'),notebookList=$('#notebookList');
   const shelves=[...notebook.querySelectorAll('[data-shelf]')];
   let shelf='wrong',limitRows=40,results=[],returnToAccount=false,bookScroll=0;
+  const conceptList=$('#conceptList'),conceptKind=$('#conceptKind'),conceptSearch=$('#conceptSearch');
+  const conceptHash='#review-concepts';
+  let conceptResults=[],conceptLimit=40;
   notebookYear.replaceChildren(...yearOptions('전체 연도'));
   notebookSubject.replaceChildren(el('option',{value:''},'전체 과목'),
     ...subjects.map(s=>el('option',{value:s.id},shortTitle(s.title))));
@@ -1669,7 +1771,61 @@
     notebookList.append(...results.slice(start,limitRows).map(notebookRow));
     $('#notebookMore').hidden=limitRows>=results.length;
   }
+  // Concepts have their own filters and never contribute to question scores.
+  function conceptInfo(item){
+    if(item.id.startsWith('kmle:'))return {kind:'theory',line:'국시 이론 · '+item.text};
+    const subjectName=subjectById.get(Groups.viewId(item.sid))?.title;
+    const years=item.years.map(y=>y+'년').join(', ');
+    return {kind:'card',line:['읽기 카드',subjectName?shortTitle(subjectName):item.sid,years].filter(Boolean).join(' · ')};
+  }
+  function conceptRow(item){
+    const {kind,line}=conceptInfo(item),theory=kind==='theory';
+    const href=theory?'theory.html?'+new URLSearchParams({id:item.id.slice(5),from:'concepts'}):
+      'index.html?'+new URLSearchParams({subject:item.sid,concept:item.id});
+    const body=el('div',{class:'concept-entry'},[
+      el('small',{},line),el('a',{href,class:'concept-open'},item.title)
+    ]);
+    if(!theory&&item.text)body.append(el('details',{},[
+      el('summary',{},'내용 펼쳐보기'),el('p',{},item.text)
+    ]));
+    const remove=el('button',{type:'button',class:'concept-remove','aria-label':item.title+' 개념노트에서 해제',onclick:()=>{
+      const i=[...conceptList.children].indexOf(remove.closest('li'));
+      if(!window.SCHConcepts.mark(item,theory?null:'read')){
+        $('#conceptNotice').textContent='변경할 수 없습니다. 기기의 저장 공간을 확인해 주세요.';
+        return;
+      }
+      drawNotebook();
+      $('#conceptNotice').textContent=item.title+' 항목을 개념노트에서 해제했습니다.';
+      (conceptList.children[Math.min(i,conceptList.childElementCount-1)]?.querySelector('a')||$('#notebookConcepts')).focus({preventScroll:true});
+    }},'해제');
+    return el('li',{'data-concept-id':item.id},[body,remove]);
+  }
+  function showConceptRows(){
+    conceptList.append(...conceptResults.slice(conceptList.childElementCount,conceptLimit).map(conceptRow));
+    $('#conceptMore').hidden=conceptLimit>=conceptResults.length;
+  }
+  function drawConcepts(saved){
+    const kind=conceptKind.value,term=conceptSearch.value.trim().toLowerCase();
+    conceptResults=saved.filter(item=>{
+      const info=conceptInfo(item);
+      return (!kind||kind===info.kind)&&(!term||[info.line,item.title,item.text].join(' ').toLowerCase().includes(term));
+    });
+    $('#conceptCount').textContent=format(conceptResults.length)+'개 개념';
+    $('#conceptReset').hidden=!kind&&!term;
+    $('#conceptEmpty').hidden=!!conceptResults.length;
+    $('#conceptEmpty').textContent=kind||term?'조건에 맞는 개념이 없습니다.':
+      '다시 볼 읽기 카드와 개념노트에 추가한 국시 이론이 여기에 모입니다.';
+    const top=notebook.scrollTop;
+    conceptList.replaceChildren();showConceptRows();notebook.scrollTop=top;
+  }
   function drawNotebook(){
+    const concepts=location.hash===conceptHash,saved=window.SCHConcepts?.reviews()||[];
+    $('#notebookQuestions').setAttribute('aria-pressed',String(!concepts));
+    $('#notebookConcepts').setAttribute('aria-pressed',String(concepts));
+    $('#notebookConceptCount').textContent=format(saved.length);
+    $('#notebookQuestionPane').hidden=$('#notebookStart').hidden=concepts;
+    $('#notebookConceptPane').hidden=$('#notebookTheory').hidden=!concepts;
+    if(concepts){drawConcepts(saved);return;}
     const since=notebookYear.value,term=notebookSearch.value.trim().toLowerCase();
     const items=(subjectById.get(notebookSubject.value)?.items||allItems);
     const buckets={wrong:[],twice:[],saved:[],ink:[]};
@@ -1721,6 +1877,8 @@
     notebookSubject.value=resume&&!scopeAll?subject().id:'';
     notebookYear.value=resume?year:returnToAccount?progressYear.value:'';
     notebookSearch.value=resume?query:'';
+    conceptKind.value=conceptSearch.value=$('#conceptNotice').textContent='';
+    conceptLimit=40;
     limitRows=40;bookScroll=0;
     if(location.hash!=='#review')history.pushState({notebook:true},'','#review');
     showNotebook();
@@ -1743,9 +1901,28 @@
   $('#notebookBack').onclick=leaveNotebook;
   notebook.oncancel=e=>{e.preventDefault();leaveNotebook();};
   function followNotebookLink(){
-    if(location.hash==='#review')showNotebook();
+    if(location.hash==='#review'||location.hash===conceptHash){
+      if(notebook.open)drawNotebook();else showNotebook();
+    }
     else if(notebook.open){hideNotebook();syncStudyURL();}
   }
+  function switchBook(hash){
+    if(location.hash===hash)return;
+    history.replaceState(history.state,'',hash);
+    $('#conceptNotice').textContent='';
+    drawNotebook();notebook.scrollTop=0;
+  }
+  $('#notebookQuestions').onclick=()=>switchBook('#review');
+  $('#notebookConcepts').onclick=()=>switchBook(conceptHash);
+  conceptKind.onchange=conceptSearch.oninput=()=>{
+    conceptLimit=40;$('#conceptNotice').textContent='';drawNotebook();notebook.scrollTop=0;
+  };
+  $('#conceptReset').onclick=()=>{conceptSearch.value=conceptKind.value='';conceptKind.onchange();};
+  $('#conceptMore').onclick=()=>{conceptLimit+=40;showConceptRows();};
+  window.addEventListener('sch:concept-change',event=>{
+    if(readingCard&&(!event.detail?.id||event.detail.id===readingCard.id))paintReading?.();
+    if(!event.detail?.id&&notebook.open)drawNotebook();
+  });
   window.addEventListener('popstate',followNotebookLink);
   window.addEventListener('hashchange',followNotebookLink);
   $('#notebookStart').onclick=()=>studyFromBook(results[0]);
@@ -1799,7 +1976,7 @@
     const sid = subject().id;
     const shared=subject().items.some(q=>q.alsoIn)?'\n다른 과목과 공유하는 문항의 기록도 함께 초기화됩니다.':'';
     if (!confirm(`"${subject().title}"\n\n풀이 기록, 필터, 검색을 모두 지우고 첫 문제로 돌아갈까요?${shared}`)) return;
-    linkedQuestion=null;
+    clearStudyLink();
     for(const q of subject().items)if(progress[q.sid])delete progress[q.sid][q.no];
     saveProgress();
     clearDrafts();
@@ -1849,7 +2026,7 @@
     if ([" ", "Enter"].includes(e.key) && e.target.closest("button, summary, a")) return;
     if (e.target.closest("input, select, textarea, [contenteditable], #floatingAnswers, #chatPane")) return;
     const action = shortcuts.match(e,prefs.shortcuts);
-    if (action<0) return;
+    if (action<0 || (readingCard && action!==0 && action!==1)) return;
     if (action===4) {
       e.preventDefault();
       if (!$("#chatPane").hidden) { toggleChatPane(false); return; }
@@ -1949,7 +2126,12 @@
       else if(name==='grade')gradeFilter=value;else if(name==='filter')filter=value;else if(name==='scopeAll')scopeAll=value;
       else if(name==='query')query=value;else prefs[name]=value;
     }
-    const urlQuestion=urlParams.get('question');
+    const requested=reading?.get(urlParams.get('concept'));
+    if(requested && subject().items.some(q=>q.sid===requested.sid)){
+      prefs.view='single';scopeAll=false;readingCard=requested;
+      if(!urlParams.has('view'))pinnedReading=requested;
+    }
+    const urlQuestion=requested?null:urlParams.get('question');
     const targetQuestion=Groups.find(subjects,urlSubj || prefs.subject,urlQuestion);
     const explicitQuestionLink=Boolean(targetQuestion && !urlParams.has('view'));
     if(targetQuestion){
@@ -2015,20 +2197,20 @@
     fillYears();
     fillGrades();
     $("#section").addEventListener("change", (e) => {
-      linkedQuestion=null;
-      section = e.target.value;
+      clearStudyLink();
+      section = e.target.value; preferIntro=true;
       render();
       window.scrollTo({ top: 0 });
     });
     $("#year").addEventListener("change", (e) => {
-      linkedQuestion=null;
+      clearStudyLink();
       year = e.target.value;
       render();
       window.scrollTo({ top: 0 });
     });
     $("#yearMode").value = yearMode;
     $("#yearMode").addEventListener("change", (e) => {
-      linkedQuestion=null;
+      clearStudyLink();
       yearMode = e.target.value === "exact" ? "exact" : "since";
       prefs.yearMode = yearMode;
       savePrefs();
@@ -2037,7 +2219,7 @@
       window.scrollTo({ top: 0 });
     });
     $("#grade")?.addEventListener("change", (e) => {
-      linkedQuestion=null;
+      clearStudyLink();
       gradeFilter = e.target.value;
       render();
       window.scrollTo({ top: 0 });
@@ -2045,7 +2227,7 @@
     const sortSel = $("#sort");
     sortSel.value = prefs.sort || "default";
     sortSel.addEventListener("change", () => {
-      linkedQuestion=null;
+      clearStudyLink();
       prefs.sort = sortSel.value;
       savePrefs();
       render();
@@ -2055,13 +2237,17 @@
     $("#view").addEventListener("click", (e) => {
       const btn = e.target.closest("button[data-view]");
       if (!btn || btn.dataset.view === prefs.view) return;
-      linkedQuestion=null;
-      prefs.view = btn.dataset.view;
+      clearStudyLink();
+      prefs.view = btn.dataset.view; preferIntro=prefs.view==='single';
       savePrefs();
       render();
       window.scrollTo({ top: 0 });
     });
 
+    $('#readingAllYears').onchange=e=>{
+      prefs.readingAllYears=e.target.checked;
+      pinnedReading=null;savePrefs();render();
+    };
     const reveal = $("#reveal");
     reveal.checked = prefs.reveal;
     reveal.addEventListener("change", () => { prefs.reveal = reveal.checked; savePrefs(); render(); });
@@ -2075,7 +2261,7 @@
       const sid = subject().id;
       const wasAll = scopeAll;
       scopeAll = false; prefs.subject = sid;
-      linkedQuestion=null;
+      clearStudyLink();
       filter = btn.dataset.filter;
       clearDrafts(); peeked.clear(); attemptedHere.clear(); retrying.clear(); openSourcePanels.clear();
       if (wasAll) { queue = []; section = ''; fillSections(); fillYears(); fillGrades(); }
@@ -2086,13 +2272,13 @@
     $('#reviewSubject').addEventListener('change', e => openCollection(filter,e.target.value));
     $('#leaveCollection').addEventListener('click', () => { const sid = subject().id; filter = 'all'; selectSubject(sid); });
 
-    $("#search").addEventListener("input", (e) => { linkedQuestion=null;query = e.target.value.trim().toLowerCase(); render(); });
+    $("#search").addEventListener("input", (e) => { clearStudyLink();query = e.target.value.trim().toLowerCase(); render(); });
 
     $("#prev").addEventListener("click", () => go(-1));
     $("#next").addEventListener("click", () => go(1));
     $("#jump").addEventListener("change", (e) => {
       const n = Number(e.target.value);
-      if (n >= 1 && n <= queue.length) showPosition(n - 1);
+      if (Number.isInteger(n) && n >= 1 && n <= queue.length) showPosition(route.questions[n-1]);
       else e.target.value = pos + 1;
     });
 
@@ -2490,7 +2676,7 @@
     };
 
     const currentItem = () => {
-      if (isSingle() && queue[pos]) return queue[pos];
+      if (isSingle() && !readingCard && queue[pos]) return queue[pos];
       const s = subject();
       if (targetNo != null) {
         const found = s.items.find((it) => it.sid === targetSid && String(it.no) === String(targetNo));
@@ -2846,6 +3032,8 @@
     const nextOwner=localStorage.getItem('dapchigi.sync.owner')||'guest', ownerChanged=studyOwner!==nextOwner;
     if(ownerChanged){
       notebookSearch.value=notebookSubject.value=notebookYear.value='';
+      conceptSearch.value=conceptKind.value=$('#conceptNotice').textContent='';
+      conceptList.replaceChildren();conceptResults=[];conceptLimit=40;
       shelf='wrong';bookScroll=0;limitRows=40;results=[];notebookList.replaceChildren();
     }
     if(ownerChanged){studyOwner=nextOwner;clearDrafts();peeked.clear();attemptedHere.clear();retrying.clear();openMemos.clear();openAiEdits.clear();aiDrafts.clear();openSourcePanels.clear();deferredPreferences=null;deferredRemote=false;}
@@ -2892,5 +3080,5 @@
     }
   });
   init();
-  if(location.hash==='#review')showNotebook();
+  followNotebookLink();
 })();
