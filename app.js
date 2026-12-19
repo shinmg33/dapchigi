@@ -665,7 +665,7 @@
     const list = getHls(no,card.dataset.sid);
     if (!list.length) return;
     list.forEach((h, idx) => {
-      const zoneEl = card.querySelector(`[data-hl-zone="${h.zone}"]`);
+      const zoneEl = card.querySelector(`[data-hl-zone="${h.zone}"], [data-hl-alias="${h.zone}"]`);
       if (zoneEl) wrapZoneRange(zoneEl, h.start, h.end, h.color || "yellow", idx);
     });
   }
@@ -928,6 +928,17 @@
     return block;
   }
 
+  // Each publication carries the whole solution, even for a figure-only edit.
+  // Compare with the full bank entry before single-question reading trims it.
+  function hasEditedExplanation(item, original) {
+    const edit = item.adminCorrection;
+    if (!edit) return false;
+    if (!original) return true;
+    const before = window.SCHContentCore.explanationOf(original);
+    const normalize = text => text.trim().replace(/\r\n?/g,'\n');
+    return normalize(edit.explanation) !== normalize(before || '별도로 작성된 해설이 없습니다.');
+  }
+
   function renderCard(item) {
     const original = item.adminCorrection && window.SCHContent.originals.get(window.SCHContentCore.key(item.sid,item.no));
     const editedStem = original && original.stem !== item.stem;
@@ -1165,14 +1176,26 @@
     }
 
     if (showAnswer) {
+      const d = item.adminCorrection;
+      const editedExplanation = hasEditedExplanation(item, original);
+      const editedAnswer = original && [...original.answer].sort((a,b)=>a-b).join(',') !== [...item.answer].sort((a,b)=>a-b).join(',');
+      const editedSolution = editedExplanation || editedAnswer;
+      const editNotes = d ? [
+        d.reason !== '커뮤니티 직접 수정' ? el('p', {class:'source-label'}, d.reason) : null,
+        d.references.length ? el('ul', {}, d.references.map(url=>el('li',{},el('a',{href:url,target:'_blank',rel:'noopener noreferrer'},url)))) : null,
+      ].filter(Boolean) : [];
       if (editedStem || editedChoices) {
         // Keep the old ranges available without applying them to different text.
         card.append(el('details',{class:'previous-question'},[
           el('summary',{},'정정 전 지문·보기와 기존 형광펜'),
+          ...(!editedSolution ? editNotes : []),
           editedStem ? el('div',{'data-hl-zone':stemZone(original)},renderStem(original.stem,original.sourceTables?.question,itemKey(original))) : null,
           ...original.choices.flatMap((text,i)=>text === item.choices[i] ? [] :
             [el('p',{},[`${i+1}. `,el('span',{'data-hl-zone':choiceZone(original,i)},text)])]),
         ]));
+      } else if (!editedSolution && editNotes.length) {
+        if (questionSource) questionSource.append(...editNotes);
+        else card.append(el('details',{class:'previous-question'},[el('summary',{},'문제 수정 근거'), ...editNotes]));
       }
       if (item.editorialPreviousChoices) card.append(el('details',{class:'previous-question'},[
         el('summary',{},'오탈자 수정 전 보기·기존 형광펜'),
@@ -1213,21 +1236,22 @@
         el('p', {class:'answer-line'}, item.answer.length
           ? `정답: ${item.answer.map(n=>CIRCLED[n-1] || n).join(', ')}` : ungraded ? '채점 제외 · 정답 미확정' : '원문 해설에서 답을 확인하세요.'),
       ]);
-      if (item.adminCorrection) {
-        const d = item.adminCorrection;
+      if (editedSolution) {
+        const keyLabel = answers => answers.map(n=>CIRCLED[n-1] || n).join(', ') || '채점 보류';
+        const title = editedExplanation ? (d.editorName ? '커뮤니티 직접 수정' : '정정 해설')
+          : `정답 변경 · ${keyLabel(original.answer)} → ${keyLabel(item.answer)}`;
         expWrap.append(el('section', {class:'admin-correction'}, [
-          el('strong', {}, `${d.editorName?'커뮤니티 직접 수정':'정정 해설'} · ${d.revision}판`),
-          el('p', {class:'source-label'}, d.reason),
-          el('div', {class:'source-explanation', 'data-hl-zone':`admin-explain-${d.revision}`}, renderReadableText(d.explanation)),
-          el('ul', {}, d.references.map(url=>el('li',{},el('a',{href:url,target:'_blank',rel:'noopener noreferrer'},url)))),
+          el('strong', {}, `${title} · ${d.revision}판`),
+          ...editNotes,
+          editedExplanation ? el('div', {class:'source-explanation', 'data-hl-zone':`admin-explain-${d.revision}`}, renderReadableText(d.explanation)) : null,
         ]));
       }
-      if (!item.adminCorrection && item.answerResolution) expWrap.append(el('div', {class:'answer-resolution'}, [
+      if (!editedSolution && item.answerResolution) expWrap.append(el('div', {class:'answer-resolution'}, [
         el('strong', {}, item.answer.length ? '채점 기준 검토' : '원문 확인이 필요한 문항'),
         el('p', {}, item.answerResolution.note),
       ]));
-      if (!item.adminCorrection && item.clinicalReview?.note) expWrap.append(el('p', {class:'source-label'}, item.clinicalReview.note));
-      if (!item.adminCorrection && item.editorialReview) expWrap.append(el('ul', {class:'ai-evidence'}, item.editorialReview.references.map(ref=>el('li',{},el('a',{href:ref.url,target:'_blank',rel:'noopener noreferrer'},ref.title)))));
+      if (!editedSolution && item.clinicalReview?.note) expWrap.append(el('p', {class:'source-label'}, item.clinicalReview.note));
+      if (!editedSolution && item.editorialReview) expWrap.append(el('ul', {class:'ai-evidence'}, item.editorialReview.references.map(ref=>el('li',{},el('a',{href:ref.url,target:'_blank',rel:'noopener noreferrer'},ref.title)))));
       if (item.sourceGroup?.length > 1) expWrap.append(el('details', {class:'related-source-explanation grouped-questions'}, [
         el('summary', {}, `같은 원문에 묶인 문제 ${item.sourceGroup.length}개`),
         el('p', {class:'source-label'}, '현재 문항의 보기와 정답에 맞춰 해설을 구분했습니다. 다른 문항은 각각 풀어볼 수 있습니다.'),
@@ -1246,7 +1270,7 @@
           href:'?' + new URLSearchParams({subject:other.sid,question:other.no})
         }, `따로 풀기 · ${Groups.number(other)}번 · ${other.source}`)));
       }
-      const sourceSection = item.adminCorrection ? el('details', {class:'related-source-explanation'}, el('summary',{},'정정 전 해설·원문 확인')) : expWrap;
+      const sourceSection = editedSolution ? el('details', {class:'related-source-explanation'}, el('summary',{},'정정 전 해설·원문 확인')) : expWrap;
       if (item.sourceExplanationDisputed && item.aiExplanation) {
         sourceSection.append(el('p',{class:'review-caution'},'원문 해설에 주의가 필요합니다. ' + item.aiExplanation.reason));
       }
@@ -1263,6 +1287,11 @@
         sourceBody.append(original);
       }
       else sourceBody.append(el('p', {class:'source-label'}, '원문에 별도 설명이 없습니다. 아래 원문에서 정답을 확인하세요.'));
+      // Retain marks from the old duplicate only for identical text offsets.
+      if (d && !editedExplanation) {
+        const source = sourceBody.querySelector('[data-hl-zone]');
+        if (source?.textContent === d.explanation) source.dataset.hlAlias = `admin-explain-${d.revision}`;
+      }
       if (sourceBody !== sourceSection) sourceSection.append(sourceBody);
       if (item.sourceExcerpt) {
         const part = item.sourceExcerpt;
@@ -1279,7 +1308,7 @@
       const answerSource = renderSourcePanel(item, true);
       if (answerSource) {
         sourceSection.append(answerSource);
-        if(continuedAnswer(item)&&!item.adminCorrection&&isSingle())answerSource.open=true;
+        if(continuedAnswer(item)&&!editedSolution&&isSingle())answerSource.open=true;
       }
       for (const [i,figure] of (item.answerFigures || []).entries()) {
         sourceSection.append(renderSourceFigure(figure, `${item.no}번 해설 그림 ${i+1}`));
@@ -2844,7 +2873,9 @@
       const choices = (it.choices || []).map((c, i) => `${CIRCLED[i] ?? (i + 1) + "."} ${c}`).join("\n");
       const ans = (it.answer || []).map((n) => CIRCLED[n - 1] ?? n).join(", ");
       const tmp = document.createElement("div");
-      tmp.textContent = it.adminCorrection?.explanation || (it.sourceExplanationDisputed ? it.answerResolution?.note : '') || it.learnerExplanation || it.questionExplanation || it.recoveredExplanation || it.originalAnswerText || "";
+      const original = it.adminCorrection && window.SCHContent.originals.get(window.SCHContentCore.key(it.sid,it.no));
+      const edit = hasEditedExplanation(it,original) ? it.adminCorrection : null;
+      tmp.textContent = edit?.explanation || (it.sourceExplanationDisputed ? it.answerResolution?.note : '') || it.learnerExplanation || it.questionExplanation || it.recoveredExplanation || it.originalAnswerText || "";
       if (!tmp.textContent && it.imported) tmp.innerHTML = it.bodyHtml || "";
       const exp = tmp.textContent.trim();
       const memo = getNote(it.no,it.sid);
@@ -2854,7 +2885,7 @@
         `[문제]\n${it.sharedCase?.text ? it.sharedCase.text+'\n' : ''}${it.stem}`,
         choices ? `[선지]\n${choices}` : "",
         ans ? `[정답] ${ans}` : "",
-        exp ? `[${it.adminCorrection?.editorName?'커뮤니티 수정 해설':it.adminCorrection || it.sourceExplanationDisputed ? '검토된 해설' : '원문 해설'}]\n${exp}` : "",
+        exp ? `[${edit?.editorName?'커뮤니티 수정 해설':edit || it.sourceExplanationDisputed ? '검토된 해설' : '원문 해설'}]\n${exp}` : "",
         memo ? `[학생 메모]\n${memo}` : "",
       ].filter(Boolean).join("\n\n");
     };

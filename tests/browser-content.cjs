@@ -481,7 +481,13 @@ const errors=[],pages=[];let browser,env;
  await reader.waitForFunction(()=>window.SCHContent?.questions.get('ob~226')?.adminCorrection?.figure?.[0]==='hidden');
  assert.equal(await reader.locator('img[src*="p0226_1.webp"]').filter({visible:true}).count(),0);
  assert.deepEqual(await reader.evaluate(()=>SCHContent.questions.get('ob~226').answer),[2]);
- console.log('Verified removing a default figure without changing the grade.');
+ const figureOnly=reader.locator('#q226');
+ await figureOnly.getByRole('button',{name:'해설 보기',exact:true}).click();
+ await figureOnly.locator('.explain .report-credit').waitFor();
+ assert.equal(await figureOnly.locator('.admin-correction').count(),0);
+ assert.equal(await figureOnly.locator('.explain .source-explanation').count(),1);
+ assert.doesNotMatch(await figureOnly.locator('.explain').textContent(),/정정 전 해설·원문 확인/);
+ console.log('Verified removing a default figure without changing the grade or duplicating the explanation.');
  // Older decision reports get a reviewable, revision-checked spacing draft.
  const spacingId=reporter.uid+'~ob~211';
  await env.withSecurityRulesDisabled(async c=>{

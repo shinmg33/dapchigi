@@ -107,6 +107,49 @@ const base=process.env.DAPCHIGI_BASE_URL;
   assert.equal(await page.locator('#list .card').first().getAttribute('data-sid'),'path');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   console.log('Verified the 2013 O/X, 2014 MCQ, independent answers and both campus routes.');
+  // Isolated offline cache. Re-selecting the same answer after a choice
+  // edit must not render a second copy of the unchanged solution.
+  const solution=page.locator('#q271 .explain');
+  const showCorrection=async kind=>{
+    await page.evaluate(async kind=>{
+      const C=SCHContentCore, q=SCHContent.originals.get('ob~271');
+      const draft={answerMode:'replace',answers:q.answer,explanation:C.explanationOf(q),
+        reason:'커뮤니티 직접 수정',references:[]};
+      if(kind==='choice'){
+        draft.choices=q.choices.map((text,i)=>i===0 ? text+' (수정)' : text);
+        localStorage.setItem('dapchigi.highlights.v1',JSON.stringify({ob:{271:[
+          {zone:'admin-explain-1',start:0,end:4,color:'yellow'}
+        ]}}));
+      }else if(kind==='key') draft.answerMode='ungraded';
+      else draft.explanation='새 해설을 확인합니다.';
+      const d={sid:q.sid,no:q.no,enabled:true,revision:kind==='choice'?1:2,editorName:'편집테스트',
+        basis:await C.basis(q),...C.normalize(draft,q.choices.length)};
+      localStorage.setItem('sch.content.corrections.v1.local',JSON.stringify([d]));
+    },kind);
+    await openItem('subject=ob&question=271&year=');
+    await page.waitForFunction(()=>SCHContent.corrections.has('ob~271'));
+    await page.locator('#q271').getByRole('button',{name:'해설 보기',exact:true}).click();
+    await solution.locator('.report-credit').waitFor();
+  };
+  await showCorrection('choice');
+  assert.match(await page.locator('#q271 .choice').first().innerText(),/수정/);
+  assert.match(await solution.locator('.answer-line').innerText(),/⑤/);
+  assert.equal(await solution.locator('.admin-correction').count(),0);
+  assert.doesNotMatch(await solution.textContent(),/정정 전 해설·원문 확인|커뮤니티 직접 수정/);
+  assert.equal(await solution.locator('.source-explanation').count(),1);
+  assert.match(await solution.locator('.source-explanation').innerText(),/혈압 저하/);
+  assert.equal(await solution.locator('.source-explanation mark').textContent(),'답: 5');
+  assert.equal(await solution.locator('[data-source-kind=answer]').count(),1);
+  assert.match(await solution.locator('.report-credit').innerText(),/편집테스트/);
+  await showCorrection('key');
+  assert.match(await solution.locator('.admin-correction').innerText(),/정답 변경 · ⑤ → 채점 보류/);
+  assert.equal(await solution.locator('.source-explanation').count(),1);
+  assert.equal(await solution.locator('.admin-correction .source-explanation').count(),0);
+  await showCorrection('explanation');
+  assert.match(await solution.locator('.admin-correction').innerText(),/새 해설/);
+  assert.equal(await solution.locator('details > summary').filter({hasText:'정정 전 해설·원문 확인'}).count(),1);
+  assert.match(await solution.locator('.related-source-explanation .source-explanation').first().textContent(),/혈압 저하/);
+  console.log('Verified OB 271 choice-only, grading-only and explanation edits with preserved highlights and credit.');
   assert.deepEqual(errors,[]);
   console.log('Verified real source cards, reading state, question navigation and KMLE notebook on mobile.');
  }finally{await browser.close()}
