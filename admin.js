@@ -149,7 +149,6 @@
   function combined(enabled){
     $('combinedEditor').hidden=!enabled;
     $('fieldEditor').hidden=$('explanationField').hidden=enabled;
-    $('editExplanation').required=!enabled;
     $('switchEditor').textContent=enabled?'항목별로 편집':'한 칸에서 편집';
     $('combinedError').textContent='';
     $('editAll').setCustomValidity('');
@@ -191,7 +190,7 @@
     const choices=d?.choices??q.choices;
     $('editChoices').value=choiceLines(choices);
     $('editExplanation').value=d?.explanation||sourceText(q);
-    $('editExplanation').required=!!$('editExplanation').value;
+    $('gradingError').hidden=true;
     $('editReason').value=d?.reason||'';
     $('editReferences').value=(d?.references||[]).join('\n');
     mode(missing?'ungraded':d?.answerMode||'keep').checked=true;
@@ -363,14 +362,14 @@
     previewed=d;box.hidden=false;controls();return d;
   }
   function editorWarning(e){
-    const message=e.message||api.errorMessage(e);
+    const message=e.code?api.errorMessage(e):e.message;
     $('editorStatus').textContent=message;
     const field=$('combinedError').textContent?$('editAll'):
-      /정답|채점/.test(message)?$('editGradingHelp'):
+      /정답|채점/.test(message)?$('gradingError'):
       /발문|보기/.test(message)?($('combinedEditor').hidden?(/발문/.test(message)?$('editStem'):$('editChoices')):$('editAll')):null;
     if(field){
       $('editChanges').textContent=message;
-      if(field===$('editGradingHelp'))field.textContent=message;
+      if(field===$('gradingError')){field.hidden=false;field.textContent=message;}
       field.scrollIntoView({block:'center'});
     }
   }
@@ -385,7 +384,7 @@
   };
   $('correctionForm').oninput=e=>{
     if(!q||!loaded||busy)return;
-    dirty=true;previewed=null;$('correctionPreview').hidden=true;$('editorStatus').textContent='';
+    dirty=true;previewed=null;$('correctionPreview').hidden=true;$('editorStatus').textContent='';$('gradingError').hidden=true;
     if(e.target===$('editAll')&&!syncCombined()){
       $('editChanges').textContent='구분 줄과 보기 내용을 확인하세요.';controls();return;
     }

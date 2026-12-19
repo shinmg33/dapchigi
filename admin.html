@@ -84,7 +84,7 @@
   <button type="button" id="loadSuggestion" hidden>제보자 수정안 불러오기</button>
   <button type="button" id="loadProposal" hidden>이전 수정안 불러오기</button>
 </section>
-<form id="correctionForm">
+<form id="correctionForm" novalidate>
   <div class="edit-panes">
   <section class="before" aria-labelledby="beforeTitle" tabindex="0">
     <h3 id="beforeTitle">편집 전 · 현재 문항</h3>
@@ -117,6 +117,7 @@
     <div id="editAnswers" class="admin-answer-options"></div>
     <label class="inline-label"><input type="radio" name="answerMode" value="ungraded"> 채점 보류</label>
     <p id="editGradingHelp" class="section-help" role="status"></p>
+    <strong id="gradingError" role="alert" hidden></strong>
   </fieldset>
   <label id="explanationField">정정 해설<textarea id="editExplanation" rows="9" maxlength="40000" required placeholder="학습자에게 표시할 해설을 입력하세요. HTML 없이 일반 텍스트로 저장됩니다."></textarea></label>
   </section>
