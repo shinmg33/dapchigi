@@ -163,8 +163,9 @@ setLogLevel('silent');
    const final={...applied,appliedProposal:p,moderatorNote:note};
    const correction={...value,...draft,no};
    if(initial.reporterName)correction.reporterName=initial.reporterName;
-   function post(db,{change={},receipt={},meta={},skip='',actor=uid}={}){
+   function post(db,{change={},receipt={},meta={},skip='',actor=uid,omit=[]}={}){
      const data={...correction,...change};
+     for(const field of omit)delete data[field];
      return runTransaction(db,async tx=>{
        if(skip!=='correction')tx.set(doc(db,path),data);
        if(skip!=='history')tx.set(doc(db,path+'/history/'+data.revision),{
@@ -344,6 +345,9 @@ setLogLevel('silent');
  await assertFails(manualEdit.edit(a,{actor:'editor'}));
  for(const invalid of [{answers:[21]},{references:['javascript:alert(1)']},{uid:'reporter'}])
    await assertFails(manualEdit.edit(a,{draft:{...finalPatch,...invalid}}));
+ const explanationOnly={answerMode:'keep',answers:[],reason:'사유',explanation:'해설만 변경',references:[]};
+ await assertFails(manualEdit.edit(a,{draft:explanationOnly,omit:['stem','choices'],
+   preview:{stem:'저장하지 않은 발문?',choices:proposal.beforeChoices,answers:proposal.beforeAnswers}}));
  await assertSucceeds(manualEdit.edit(a),'reporter edits the active administrator proposal and resolves the report');
  await manualEdit.verify();
  await assertFails(manualEdit.edit(a));

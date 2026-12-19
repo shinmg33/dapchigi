@@ -468,7 +468,7 @@
           <label class="rf-toggle"><input type="checkbox" id="rfMissing">원문에 발문이 복원되지 않음</label>
           <label>지문·발문<textarea id="rfStem" rows="4" maxlength="8000"></textarea></label>
           <div class="rf-row"><strong>보기와 정답</strong><button id="rfAdd" type="button">보기 추가</button></div>
-          <p id="rfChoiceHelp">정답인 보기를 모두 체크하세요. 보기 내용을 바꾸면 정답을 다시 선택해 주세요.</p>
+          <p id="rfChoiceHelp">정답인 보기를 모두 체크하세요. 맨 뒤에 보기를 추가하면 기존 정답이 유지돼요. 기존 보기를 고치거나 삭제하면 정답을 다시 선택해 주세요.</p>
           <div id="rfChoices"></div>
           <label class="rf-toggle"><input type="checkbox" id="rfUngraded">채점 보류</label>
           <label>해설<textarea id="rfExplanation" rows="5" maxlength="40000"></textarea></label>
@@ -485,6 +485,23 @@
       missing=find('#rfMissing'), ungraded=find('#rfUngraded'), explanation=find('#rfExplanation'),
       message=find('#rfText'), send=find('#rfSubmit'), status=find('#rfStatus');
     const nickname=find('#rfNickname');
+    // Put validation messages in the visible footer, including on mobile.
+    form.noValidate=true;
+    function warn(text,target){
+      status.textContent=text;
+      status.classList.add('rf-error');
+      if(target){
+        target.setAttribute('aria-invalid','true');
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:'center'});
+      }
+    }
+    function clearWarning(){
+      for(const field of form.querySelectorAll('[aria-invalid]'))field.removeAttribute('aria-invalid');
+      if(status.classList.contains('rf-error'))status.textContent='';
+      status.classList.remove('rf-error');
+    }
+    form.addEventListener('input',clearWarning);
     nickname.onclick=()=>window.SCHDiscussion?.askName();
     const title=proposal?'수정안 직접 다듬기':direct?'문항 직접 수정':edit?'수정안 제안하기':'추가 설명 보내기';
     find('#rfTitle').textContent=title;
@@ -528,13 +545,17 @@
         row.querySelector('button').setAttribute('aria-label',label+' 보기 삭제');
       });
     }
-    function addChoice(value='',correct=false){
+    function addChoice(value='',correct=false,appended=false){
       const row=node('div',null,'rf-choice'), check=node('input'), field=node('textarea'), remove=node('button','삭제');
       check.type='checkbox';check.checked=correct;
       field.rows=2;field.maxLength=2000;field.value=value;field.required=true;
       if(locked){field.readOnly=true;field.required=false;remove.hidden=true;}
-      field.oninput=clearKeys;
-      remove.type='button';remove.onclick=()=>{row.remove();clearKeys();numberRows();};
+      field.oninput=()=>{if(!appended)clearKeys();};
+      remove.type='button';remove.onclick=()=>{
+        clearWarning();
+        const keep=appended&&row===list.lastElementChild;
+        row.remove();if(!keep)clearKeys();numberRows();
+      };
       const label=node('label');
       label.append(check,node('span'));
       row.append(label,field,remove);
@@ -560,7 +581,11 @@
         if(missing.checked&&!explanation.value.trim())explanation.value='발문이 복원되지 않아 채점을 보류합니다.';
       };
       ungraded.onchange=()=>{ungraded.dataset.chosen='true';clearKeys();numberRows();};
-      find('#rfAdd').onclick=()=>{if(list.childElementCount<20){clearKeys();const f=addChoice();numberRows();f.focus();}};
+      find('#rfAdd').onclick=()=>{
+        if(list.childElementCount>=20)return;
+        clearWarning();
+        const f=addChoice('',false,true);numberRows();f.focus();
+      };
       numberRows();
     }
     function suggestion(){
@@ -638,6 +663,17 @@
       if(busy||sent||send.disabled||pending.has(key(r)))return;
       sync();
       if(send.disabled||uid!==r.uid)return;
+      clearWarning();
+      if(edit&&!prepared){
+        if(!locked){
+          const empty=rows().findIndex(row=>!row.querySelector('textarea').value.trim());
+          if(empty!==-1)return warn((empty+1)+'번 보기가 비었어요. 내용을 입력하거나 삭제해 주세요.',rows()[empty].querySelector('textarea'));
+        }
+        if(!missing.checked&&!stem.value.trim()&&q.stem)return warn('발문을 적거나 발문 미복원을 선택해 주세요.',stem);
+        if(!ungraded.checked&&!rows().some(row=>row.querySelector('input').checked)){
+          return warn('기존 보기가 바뀌었어요. 정답을 다시 체크하거나 채점 보류를 선택해 주세요.',list.querySelector('input')||ungraded);
+        }
+      }
       const text=message.value.trim();
       if(!edit&&!text){status.textContent='추가 설명을 적어 주세요.';message.focus();return;}
       try{
@@ -671,7 +707,7 @@
         status.textContent=edit?'수정안을 제안했어요. 관리자 검토 후 반영 여부를 확인할 수 있어요.':'추가 설명을 보냈어요. 재검토를 요청했습니다.';
         find('#rfClose').textContent='확인';
       }catch(err){
-        status.textContent=direct&&err.code==='permission-denied'?'저장하지 못했어요. 로그인과 업데이트 상태를 확인해 주세요.':api.errorMessage(err);
+        warn(direct&&err.code==='permission-denied'?'저장하지 못했어요. 로그인과 업데이트 상태를 확인해 주세요.':api.errorMessage(err));
       }finally{
         if(busy)pending.delete(key(r));
         busy=false;fields.inert=false;back.disabled=find('#rfClose').disabled=false;

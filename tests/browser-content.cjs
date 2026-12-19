@@ -154,10 +154,26 @@ const errors=[],pages=[];let browser,env;
  const panel=learner.locator('#reportFeedback'),submit=panel.locator('#rfSubmit');
  await submit.click();
  assert.match(await panel.locator('#rfStatus').innerText(),/바꿀 내용/);
+ // Appending a missing option keeps the existing numbering and answer.
+ const answerBefore=await panel.locator('#rfChoices input:checked').getAttribute('aria-label');
+ await panel.locator('#rfAdd').click();
+ await submit.click();
+ await panel.locator('#rfStatus.rf-error').waitFor();
+ assert.match(await panel.locator('#rfStatus').innerText(),/보기가 비었어요/);
+ await panel.locator('#rfChoices textarea').last().fill('빠진 보기 복원');
+ assert.equal(await panel.locator('#rfChoices input:checked').getAttribute('aria-label'),answerBefore);
+ await submit.click();
+ await panel.locator('#rfPreview .rf-after').waitFor();
+ assert.match(await panel.locator('.rf-after').innerText(),/빠진 보기 복원/);
+ assert.doesNotMatch(await panel.locator('.rf-before').innerText(),/빠진 보기 복원/);
+ await panel.locator('#rfBack').click();
+ await panel.locator('#rfChoices button').last().click();
  const newStem='가상 검증용 질문 <img src=x>에 맞는 보기는?';
  await panel.locator('#rfStem').fill(newStem);
  await panel.getByLabel('3번 보기',{exact:true}).fill('교체한 세 번째 보기');
  assert.equal(await panel.locator('#rfChoices input:checked').count(),0);
+ await submit.click();
+ assert.match(await panel.locator('#rfStatus.rf-error').innerText(),/정답을 다시/);
  await panel.getByLabel('3번 정답',{exact:true}).check();
  await panel.locator('#rfExplanation').fill('새 해설');
  await panel.locator('#rfReason').fill('누락된 지문과 선택지 정정');
@@ -330,6 +346,61 @@ const errors=[],pages=[];let browser,env;
  await admin.setViewportSize({width:390,height:844});
  assert(await admin.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'editor fits mobile');
  console.log('Verified pending administrator publication, combined editor, side-by-side comparison and tab reuse.');
+ // Simulate the two worker-owned documents, never real reports or AI calls.
+ const samples=await learner.evaluate(async()=>{
+   const all=[...SCHContent.originals.values()].filter(q=>q.sid==='an'&&q.no.startsWith('pdf-')&&
+     !SCHContent.corrections.has('an~'+q.no)&&q.choices.length===5&&q.answer.length===1&&q.stem&&
+     !q.stemMissing&&!SCHContentCore.fixedChoices(q)&&!SCHContentCore.missingPrompt(q)).slice(-2);
+   return Promise.all(all.map(async q=>{
+     const patch={stem:'자동 검토한 질문?',answerMode:'keep',answers:[],references:[],explanation:'검토 결과',reason:'원문 복원'};
+     return {no:q.no,basis:await SCHContent.getHash('an~'+q.no),
+       proposal:{id:crypto.randomUUID(),...SCHContentCore.comparePatch(q,q,patch,'문제·선지')}};
+   }));
+ });
+ const seedOffer=async({no,basis,proposal})=>{
+   const id=reporter.uid+'~an~'+no,submission=new Date();
+   await env.withSecurityRulesDisabled(async c=>{
+     const db=c.firestore();
+     await setDoc(doc(db,'reviewJobs/'+id),{phase:'approval',submission,basis,revision:0,proposalId:proposal.id,patch:proposal.patch});
+     await setDoc(doc(db,'reports/'+id),{uid:reporter.uid,no,sid:'an',reporterName:'문항검토자',status:'reviewing',
+       category:'문제·선지',message:'[원문 대조] 지문을 고쳐주세요.',moderatorNote:'',automation:{phase:'approval'},proposal,
+       lastSubmittedAt:submission,updatedAt:submission});
+   });
+   const toast=learner.locator('#reportNotice button').filter({hasText:'AI 수정안이 완성됐어요'});
+   await toast.waitFor();
+   assert.ok(!await receipt.isVisible());
+   await toast.click();
+   assert.match(await receipt.locator('.rp-after').innerText(),/자동 검토한 질문/);
+   return id;
+ };
+ const finalId=await seedOffer(samples[0]);
+ await receipt.locator('[data-edit-proposal]').click();
+ assert.equal(await panel.locator('#rfStem').inputValue(),'자동 검토한 질문?');
+ await panel.locator('#rfStem').fill('제보자가 직접 손본 질문?');
+ await submit.click();await panel.locator('#rfPreview').waitFor();
+ assert.match(await panel.locator('.rf-after').innerText(),/직접 손본 질문/);
+ await submit.click();
+ await panel.getByText('문항에 반영했어요',{exact:true}).waitFor();
+ await panel.locator('#rfClose').click();
+ await receipt.locator('.rp-after').filter({hasText:'직접 손본 질문'}).waitFor();
+ assert.ok(await admin.evaluate(async id=>{
+   const read=async path=>(await SCHContent.db.doc(path).get({source:'server'})).data();
+   const r=await read('reports/'+id), d=await read('corrections/an~'+r.no);
+   return r.reporterEdited&&r.status==='resolved'&&r.appliedProposal.stem===d.stem&&d.reporterName==='문항검토자';
+ },finalId));
+ await receipt.locator('footer button').click();
+ const delegatedId=await seedOffer(samples[1]);
+ await receipt.locator('[data-vote="X"]').click();
+ await receipt.getByText('관리자에게 맡겼어요',{exact:true}).waitFor();
+ await admin.locator('#refreshReports').click();
+ await admin.getByRole('button',{name:'위임받은 수정안 검수'}).click();
+ await admin.waitForFunction(()=>document.querySelector('#editStem').value==='자동 검토한 질문?');
+ assert.ok(await admin.evaluate(async id=>{
+   const r=(await SCHContent.db.doc('reports/'+id).get({source:'server'})).data();
+   return r.automation.phase==='admin'&&r.proposal&&!r.vote&&!(await SCHContent.db.doc('corrections/an~'+r.no).get({source:'server'})).exists;
+ },delegatedId));
+ await receipt.locator('footer button').click();
+ console.log('Verified AI final edit, live comparison, reporter credit and delegation without publication.');
  // Administrator sign-out removes private report content and editor drafts from DOM.
  await learner.evaluate(()=>firebase.auth().signOut());
  await learner.waitForFunction(()=>document.querySelector('#accountUid').textContent==='');

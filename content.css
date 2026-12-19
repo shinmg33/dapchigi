@@ -87,6 +87,8 @@ body:has(#reportFeedback[open]) {overflow:hidden}
 #reportFeedback p {font-size:.875rem;color:var(--muted);line-height:1.55;word-break:keep-all;margin:8px 0}
 #reportFeedback #rfStatus {margin:0;flex:1 1 9rem;overflow:auto;max-height:4.6em;overflow-wrap:anywhere;font-size:.83rem;color:var(--text)}
 #reportFeedback #rfStatus:empty {display:none}
+#reportFeedback #rfStatus.rf-error {padding:7px 10px;border-radius:8px;background:var(--warn-bg);color:var(--warn);font-weight:700}
+#reportFeedback [aria-invalid=true] {outline:2px solid var(--warn);outline-offset:2px}
 #reportFeedback :is(#rfHelp,#rfDetected) {background:var(--accent-soft);border-radius:10px;padding:10px 12px;color:var(--accent)}
 #rfNote p {white-space:pre-wrap}
 #rfEditor {min-width:0;margin:15px 0 0;border:none;padding:0}

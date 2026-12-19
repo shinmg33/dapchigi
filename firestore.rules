@@ -59,6 +59,17 @@ service cloud.firestore {
         && d.basis is string && d.basis.matches('^[a-f0-9]{64}$')
         && ('editorName' in d ? communityEdit(d,key) : admin()) && patchFields(d);
     }
+    function reporterChange(d,p,category) {
+      // With no active correction, omitted fields still have their original
+      // values. A receipt alone must not invent a different question or key.
+      return (resource==null || !resource.data.enabled)
+        ? (('stem' in d || p.stem==p.beforeStem) && ('choices' in d || p.choices==p.beforeChoices)
+          && p.stemMissing==d.get('stemMissing','stem' in d ? false : p.beforeStemMissing)
+          && (d.answerMode!='keep' || p.answers==p.beforeAnswers))
+        : d.diff(resource.data).affectedKeys().hasAny(category in ['문제·선지','그림·표','정답']
+          ? ['stem','choices','stemMissing','answerMode','answers']
+          : ['stem','choices','stemMissing','answerMode','answers','explanation']);
+    }
     function creditedReport(id,key,d) {
       let old=get(/databases/$(database)/documents/reports/$(id)).data;
       let r=getAfter(/databases/$(database)/documents/reports/$(id)).data;
@@ -69,7 +80,7 @@ service cloud.firestore {
         && r.updatedAt==request.time && r.status=='resolved' && r.appliedRevision==d.revision
         && (resource==null || d.basis==resource.data.basis)
         && (!(r.get('adminReviewed',false) || r.get('reporterEdited',false)) || patch(r.appliedProposal.patch))
-        && (!r.get('reporterEdited',false) || realQuestion(key))
+        && (!r.get('reporterEdited',false) || (realQuestion(key) && reporterChange(d,r.appliedProposal,old.category)))
         && ('reporterName' in old ? d.reporterName==old.reporterName && validName(d.reporterName)
              && get(profile(old.uid)).data.name==d.reporterName : !('reporterName' in d));
     }
