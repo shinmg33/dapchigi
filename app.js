@@ -242,7 +242,13 @@
     return m ? m[1] : "";
   };
 
+  // The five labels below are citations within their predecessor's answer
+  // box. Keep their IDs reachable for saved links, records and later edits.
+  const answerFragments=new Set(['uro:235','uro:266','uro:285','uro:327','uro:352']);
+  const fragmentOf=item=>!item.adminCorrection&&answerFragments.has(itemKey(item));
+  const continuedAnswer=item=>answerFragments.has(item.sid+':'+(Number(item.no)+1));
   function matches(item) {
+    if (fragmentOf(item) && !isCollection(filter) && !query && item!==linkedQuestion) return false;
     const rec = record(item.no, item.sid);
     if (section && item.section !== section) return false;
     if (!window.DapchigiFilters.matchesYear(item, year, yearMode, gradeFilter, itemGrade(item))) return false;
@@ -828,7 +834,7 @@
     return details;
   }
   function renderSourcePanel(item, answer = false) {
-    const label = answer ? "해설 원문 펼치기" : "문제 원문 펼치기";
+    const label = answer ? (continuedAnswer(item) ? "나뉘어 있던 해설 전체 보기" : "해설 원문 펼치기") : "문제 원문 펼치기";
     const images = item[answer ? "sourceAnswerImages" : "sourceImages"] || [];
     const pages = item[answer ? "sourceAnswerPages" : "sourcePages"] || [];
     const text = item[answer ? "originalAnswerText" : "originalQuestionText"];
@@ -998,6 +1004,10 @@
       list.append(row);
     });
     card.append(list);
+    if(fragmentOf(item))card.append(el('div',{class:'linked-question-notice'},[
+      '앞 문항의 해설에서 나뉜 부분입니다. ',
+      el('a',{href:'?subject=uro&question='+(Number(item.no)-1)},'원래 문항으로 이동')
+    ]));
     const questionSource = renderSourcePanel(item);
     if (questionSource && !item.questionSourceAfterAnswer) card.append(questionSource);
     if (!ungraded && (item.imported || item.legacySource) && item.choices.length && !item.answer.length) {
@@ -1218,7 +1228,10 @@
       if (item.images_a?.length) sourceSection.append(el('div', {class:'images'}, item.images_a.filter(src=>!item.sourceTableImages?.explanation?.includes(src)).map(src=>
         zoomImage(src, `${item.no}번 해설 이미지`))));
       const answerSource = renderSourcePanel(item, true);
-      if (answerSource) sourceSection.append(answerSource);
+      if (answerSource) {
+        sourceSection.append(answerSource);
+        if(continuedAnswer(item)&&!item.adminCorrection&&isSingle())answerSource.open=true;
+      }
       for (const [i,figure] of (item.answerFigures || []).entries()) {
         sourceSection.append(renderSourceFigure(figure, `${item.no}번 해설 그림 ${i+1}`));
       }

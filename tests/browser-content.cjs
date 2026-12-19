@@ -449,7 +449,8 @@ const errors=[],pages=[];let browser,env;
  await receipt.locator('footer button').click();
  await reader.goto(base+'?subject=ob&question=207');
  await reader.locator('.corrected-figure img').waitFor();
- await reader.waitForFunction(()=>document.querySelector('.corrected-figure img')?.naturalWidth>0);
+ await reader.waitForFunction(()=>window.SCHContent?.questions.get('ob~207')?.adminCorrection?.figure?.[1]===650 &&
+   document.querySelector('.corrected-figure img')?.naturalWidth>0);
  assert.deepEqual(await reader.evaluate(()=>{const q=SCHContent.questions.get('ob~207');return [q.answer,q.adminCorrection.figure,q.gradingVersion===SCHContent.originals.get('ob~207').gradingVersion];}),[[5],[109,650,4070,8332,6400],true]);
  console.log('Verified image-only change, report receipt, unchanged grading and second device.');
  // Administrator sign-out removes private report content and editor drafts from DOM.

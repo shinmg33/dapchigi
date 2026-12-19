@@ -796,10 +796,12 @@ window.SCHReadingData = [
   "years": [
    2021,
    2023,
-   2025
+   2025,
+   2026
   ],
-  "anchor": "897",
+  "anchor": "896",
   "members": [
+   "896",
    "897"
   ],
   "regions": [
@@ -1366,6 +1368,39 @@ window.SCHReadingData = [
      112,
      859,
      643
+    ]
+   }
+  ]
+ },
+ {
+  "id": "src-uro-141",
+  "sid": "uro",
+  "title": "음낭 팽대와 부종의 감별",
+  "text": "",
+  "years": [
+   2011,
+   2018,
+   2020
+  ],
+  "anchor": "351",
+  "members": [
+   "351",
+   "353",
+   "354"
+  ],
+  "regions": [
+   {
+    "src": "assets/sources/uro/p0141.webp",
+    "page": 141,
+    "size": [
+     893,
+     1263
+    ],
+    "rect": [
+     57,
+     92,
+     727,
+     393
     ]
    }
   ]
