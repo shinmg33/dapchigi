@@ -2,7 +2,18 @@
 
 [GitHub 기준 브랜치](https://github.com/shinmg33/dapchigi/tree/main) · [사용 중인 앱](https://shinmg33.github.io/dapchigi/) · [설치용 배포본](https://github.com/shinmg33/dapchigi/releases/latest) · [배포 내역](https://github.com/shinmg33/dapchigi/actions)
 
-**현재 코드 기준은 v2.3.0입니다.** [기존 데이터](https://github.com/shinmg33/dapchigi/commit/5383ffc05d2f1d8aff44a868515f4ec3212f96a6) 기준 고유 문항 9,497개, 원본 과목 ID 23개, 화면상 19과목, 학습용 이미지 12,651개, 국시 이론 20과목 711단원입니다. 최신 코드를 볼 때는 현재 브랜치의 `package.json`, `version.json`, Git 이력을 우선합니다.
+**현재 코드 기준은 v2.4.0입니다.** [기존 데이터](https://github.com/shinmg33/dapchigi/commit/5383ffc05d2f1d8aff44a868515f4ec3212f96a6) 기준 고유 문항 9,497개, 원본 과목 ID 23개, 화면상 19과목, 학습용 이미지 12,651개, 국시 이론 20과목 711단원입니다. 최신 코드를 볼 때는 현재 브랜치의 `package.json`, `version.json`, Git 이력을 우선합니다.
+
+## 개념 카드와 원문 그림 편집 · v2.4.0
+
+기준 커밋은 `a8785da`입니다. [문서별 원문 조사표와 동작 사양](../specs/024-reading-and-figures/spec.md)에 45종 4,862쪽의 자동 검사 범위와 수동으로 구분한 카드 71개를 기록했습니다. 원본 PDF 파일과 비공개 사용자 데이터는 포함하지 않습니다.
+
+- `reading-data.js`의 원문 위치, 문항 연결과 경계 정보를 `reading-cards.js`가 단일 학습 순서에 적용합니다. 연결된 시험 연도, 추가 기출, 선택 연도만 보기, 모든 연도 보기를 구분합니다. 개념을 읽어도 정답 통계와 기존 문항 번호는 유지됩니다.
+- `concept-notebook.js`의 개념 읽기 기록과 다시 볼 국시 이론은 이 브라우저에서 계정별로 저장됩니다. 기기 동기화와 기존 문제 백업에는 아직 포함하지 않습니다. 개념 링크는 `?subject=ob&concept=src-ob-93`, 개념노트는 `#review-concepts`입니다.
+- ‘내가 직접 고치기’에서 그림만 수정할 수 있습니다. `figure-editor.js`에서 원문의 한 영역을 선택하면 제보, 승인, 공개판, 이력 및 비교 화면에 반영됩니다. 산과 207번 원문 109쪽 두 그래프는 앱에 복원했으며, 정답 ⑤와 기존 채점 버전을 유지합니다. 개별 운영 제보를 자동으로 해결 상태로 바꾸지 않습니다.
+- [배포 전 검사](https://github.com/shinmg33/dapchigi/actions/runs/50420590984)에서 단위 검사 95개, Firestore 규칙 에뮬레이터와 Chrome의 관리자·제보자·두 번째 기기·모바일 학습을 확인합니다. Pages 배포 후에는 운영 DB를 연결하지 않은 브라우저로 배포 화면을 검사합니다. 규칙은 Pages와 별도로 게시해야 합니다. 운영 계정의 게시 결과와 기기별 PWA 갱신은 에뮬레이터 성공 여부와 별개입니다.
+
+다른 PC에서는 GitHub main을 동기화한 뒤 시작하세요. 이 변경은 GitHub를 통해 적용했습니다. 미니PC의 제보 처리기 설치 경로와 작업 스케줄러 설정은 그대로 둡니다. 인쇄된 기출 자료에서 문제와 해설이 같은 행에 있는 경우 원문과 대조한 뒤 경계를 추가하세요.
 
 ## 관리자 직접 검수와 수동 풀이 완료 · v2.3.0
 
