@@ -79,3 +79,51 @@ test('split verifiable alternatives without guessing a missing question or publi
     assert.ok(!attempt.patch);
   }
 });
+
+const spaced={...q,stem:'투 여 4시간 후 활 력징후를 측정했다. (정상 4-7 mg/dL) 이었다. 다음은?',
+  originalAnswerText:'기존 해설 유지',originalQuestionText:''};
+const spacingTask={q:spaced,category:'기타',message:'띄어쓰기 고쳐주세요'};
+const joined='투여 4시간 후 활력징후를 측정했다. (정상 4-7 mg/dL)이었다. 다음은?';
+const fixed={...draft,choices:[],stem:joined,answers:[1],reason:'띄어쓰기 교정'};
+test('Korean spacing gets an actual full draft and separate language review without clinical evidence',async()=>{
+  for(const message of [spacingTask.message,'[원문 대조] 띄어쓰기가 잘못됐어요.','문장에 공백 오류']){
+    let checked=0;
+    const run=async(prompt,schema,search)=>{
+      assert.equal(search,false);
+      if(!schema.properties.agree){assert.match(prompt,/띄어쓰기 교정/);return fixed;}
+      checked++;
+      assert.doesNotMatch(prompt,/"report":/);
+      const data=input(prompt);
+      assert.equal(data.proposed.stem,joined);assert.equal(data.proposed.explanation,spaced.originalAnswerText);
+      assert.deepEqual(data.proposed.answers,[1]);assert.deepEqual(data.proposed.choices,spaced.choices);
+      return {agree:true,medical:false,answers:[1],evidence:[]};
+    };
+    const {patch}=await decideWith(run,()=>assert.fail())({...spacingTask,message},yes);
+    assert.equal(checked,1);assert.equal(patch.stem,joined);assert.equal(patch.answerMode,'keep');
+    assert.equal(patch.choices,undefined);assert.deepEqual(patch.references,[]);
+  }
+});
+test('spacing cannot smuggle in new digits, units, line breaks, choices, grading, or a rejected edit',async()=>{
+  for(const change of [{stem:joined.replace('4시간','5시간')},{stem:joined.replace('4-7 mg','4-7mg')},
+    {stem:joined.replace('투여','투\n여')},{stem:joined.replace('후','전')},{medical:true},
+    {answers:[2]},{ungraded:true,answers:[]},{choices:['B','A']},{after:'새 해설',before:spaced.originalAnswerText},
+    {stem:spaced.stem},{stem:''}]){
+    const result=await decideWith(model({...fixed,...change}),async()=>links)(spacingTask,yes);
+    assert.ok(!result.patch,JSON.stringify(change));
+  }
+  for(const vote of [{medical:true},{agree:false},{answers:[2]}]){
+    const run=async(_,s)=>s.properties.agree?{agree:true,medical:false,answers:[1],...vote}:fixed;
+    assert.ok(!(await decideWith(run,async()=>links)(spacingTask,yes)).patch);
+  }
+  assert.equal(await decideWith(model(fixed))(spacingTask,async()=>false),null);
+});
+test('spacing may repair a choice or explanation without replacing the published question or its key',async()=>{
+  const old={stem:'현재 질문?',answerMode:'replace',choices:['활 력징후','다른 보기'],answers:[2],
+    explanation:'설 명 유지',references:[links[0]],reason:'이전 수정',enabled:true};
+  for(const d of [{choices:['활력징후','다른 보기']},{before:'설 명',after:'설명'}]){
+    const {patch}=await decideWith(model({...fixed,stem:'',answers:[2],...d}),()=>assert.fail())({...spacingTask,old},yes);
+    assert.equal(patch.stem,old.stem);assert.deepEqual(patch.choices,d.choices||old.choices);
+    assert.equal(patch.explanation,d.after?'설명 유지':old.explanation);
+    assert.deepEqual(patch.answers,[2]);assert.deepEqual(patch.references,old.references);
+  }
+});

@@ -141,6 +141,30 @@
       reason:'해설 끝에 붙어 있던 '+n+'번 보기를 분리해 복원했습니다.',references:q.adminCorrection?.references||[]};
     try{return comparePatch(base,q,d,'문제·선지');}catch{return null;}
   }
+  // Conservative, reviewable repairs for Korean words split at line wraps in
+  // older reports. Never import wording from a similar year's question.
+  const wrapRepairs=[
+    [/조 산아(?=[가-힣\s.,(]|$)/g,'조산아'],
+    [/황산마 그네슘/g,'황산마그네슘'],
+    [/투 여(?=\s*\d+\s*시간)/g,'투여'],
+    [/활 력징후/g,'활력징후'],
+    [/호흡 수(?=\s*\d+\s*회)/g,'호흡수'],
+    [/\) 이었다(?=[.。]|$)/g,')이었다'],
+    [/하였 다(?=[.。]|$)/g,'하였다']
+  ];
+  function spacingDraft(base,q){
+    if(!base||!q?.stem||q.stemMissing||!explanationOf(q))return null;
+    const stem=wrapRepairs.reduce((s,[pattern,value])=>s.replace(pattern,value),q.stem);
+    if(stem===q.stem||stem.replaceAll(' ','')!==q.stem.replaceAll(' ',''))return null;
+    try{
+      const p=comparePatch(base,q,{answerMode:'keep',...q.adminCorrection,stem,
+        reason:'지문에서 잘못 끊긴 단어의 띄어쓰기를 바로잡았습니다.',explanation:explanationOf(q)},'문제·선지');
+      if(p.before!==p.explanation||p.beforeAnswerMode!==p.answerMode||
+         JSON.stringify(p.beforeAnswers)!==JSON.stringify(p.answers)||
+         JSON.stringify(p.beforeChoices)!==JSON.stringify(p.choices))return null;
+      return p;
+    }catch{return null;}
+  }
   // The preview, public write and receipt all use a complete patch relative
   // to the immutable question, even when this is the second or later edit.
   function comparePatch(base,current,patch,category) {
@@ -195,5 +219,5 @@
       flag:ungraded ? true : replace ? false : base.flag, adminCorrection:active};
   }
   return {key, validId, reference, normalize, basis, valid, effective, categories, statuses,validFigure,figurePage,
-    MISSING_STEM, missingPrompt, splitStatements, readingId, fixedChoices, explanationOf, comparePatch, detachedChoice};
+    MISSING_STEM, missingPrompt, splitStatements, readingId, fixedChoices, explanationOf, comparePatch, detachedChoice, spacingDraft};
 });

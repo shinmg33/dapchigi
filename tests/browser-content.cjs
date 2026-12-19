@@ -410,8 +410,8 @@ const errors=[],pages=[];let browser,env;
    await setDoc(doc(db,'reports/'+decisionId),{uid:reporter.uid,sid:'ob',no:'206',reporterName:'문항검토자',
      status:'reviewing',category:'문제·선지',message:'보기 누락',moderatorNote:'',automation:{phase:'decision'},updatedAt:at,lastSubmittedAt:at});
  });
- await learner.locator('#reportNotice button').filter({hasText:'AI 검토 완료'}).click();
- await receipt.getByRole('button',{name:'내가 승인하기',exact:true}).click();
+ await learner.locator('#reportNotice button').filter({hasText:'수정 초안이 준비됐어요'}).click();
+ await receipt.getByRole('button',{name:'수정 전후 확인하기',exact:true}).click();
  await panel.locator('#rfPreview').waitFor();
  assert.equal(await panel.locator('.rf-before p').filter({hasText:/^5[.] /}).count(),0);
  assert.match(await panel.locator('.rf-after').innerText(),/5[.] 광범위 회음절개 및 자궁저부 압박/);
@@ -433,7 +433,7 @@ const errors=[],pages=[];let browser,env;
    await setDoc(doc(db,'reports/'+graphId),{uid:reporter.uid,sid:'ob',no:'207',reporterName:'문항검토자',
      status:'reviewing',category:'그림·표',message:'그림 복원',moderatorNote:'',automation:{phase:'decision'},updatedAt:at,lastSubmittedAt:at});
  });
- await learner.locator('#reportNotice button').filter({hasText:'AI 검토 완료'}).click();
+ await learner.locator('#reportNotice button').filter({hasText:'관리자에게 검토를 요청했어요'}).click();
  await receipt.getByRole('button',{name:'내가 직접 고치기',exact:true}).click();
  await panel.locator('#rfFigure summary').click();
  await panel.getByRole('button',{name:'심박동·자궁수축 그래프 선택'}).click();
@@ -453,6 +453,28 @@ const errors=[],pages=[];let browser,env;
    document.querySelector('.corrected-figure img')?.naturalWidth>0);
  assert.deepEqual(await reader.evaluate(()=>{const q=SCHContent.questions.get('ob~207');return [q.answer,q.adminCorrection.figure,q.gradingVersion===SCHContent.originals.get('ob~207').gradingVersion];}),[[5],[109,650,4070,8332,6400],true]);
  console.log('Verified image-only change, report receipt, unchanged grading and second device.');
+ // Older decision reports get a reviewable, revision-checked spacing draft.
+ const spacingId=reporter.uid+'~ob~211';
+ await env.withSecurityRulesDisabled(async c=>{
+   const db=c.firestore(),at=new Date();
+   await setDoc(doc(db,'reportReviews/'+spacingId),{state:'pending',sid:'ob',no:'211',lastSubmittedAt:at,updatedAt:at});
+   await setDoc(doc(db,'reports/'+spacingId),{uid:reporter.uid,sid:'ob',no:'211',reporterName:'문항검토자',
+     status:'reviewing',category:'기타',message:'띄어쓰기 고쳐주세요',moderatorNote:'',automation:{phase:'decision'},updatedAt:at,lastSubmittedAt:at});
+ });
+ await learner.locator('#reportNotice button').filter({hasText:'수정 초안이 준비됐어요'}).click();
+ await receipt.getByText('띄어쓰기 7곳',{exact:true}).waitFor();
+ assert.ok(await learner.evaluate(()=>!SCHContent.corrections.has('ob~211')));
+ await receipt.getByRole('button',{name:'이대로 수정 승인하기',exact:true}).click();
+ await receipt.getByRole('heading',{name:'문항에 반영했어요',exact:true}).waitFor();
+ await receipt.locator('footer button').click();
+ await reader.waitForFunction(()=>SCHContent.corrections.has('ob~211'));
+ assert.ok(await reader.evaluate(()=>{
+   const base=SCHContent.originals.get('ob~211'),q=SCHContent.questions.get('ob~211');
+   return q.stem.replaceAll(' ','')===base.stem.replaceAll(' ','')&&q.stem.length===base.stem.length-7&&
+     q.answer.join()==='1'&&JSON.stringify(q.choices)===JSON.stringify(base.choices)&&
+     SCHContentCore.explanationOf(q)===SCHContentCore.explanationOf(base)&&q.adminCorrection.reporterName==='문항검토자';
+ }));
+ console.log('Verified seven spacing fixes on approval and unchanged answers on second device.');
  // Administrator sign-out removes private report content and editor drafts from DOM.
  await learner.evaluate(()=>firebase.auth().signOut());
  await learner.waitForFunction(()=>document.querySelector('#accountUid').textContent==='');

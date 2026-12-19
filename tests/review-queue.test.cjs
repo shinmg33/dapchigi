@@ -621,3 +621,27 @@ test('late notification acknowledgement cannot consume the next submission',asyn
   await f.worker.notify(id,()=>assert.fail('stale request must not be sent'));
   assert.equal(f.get(review).state,'obsolete');
 });
+
+test('spacing review yields private before/after and the exact approved stem is published once',async()=>{
+  const {decideWith}=require('../tools/review-worker/codex.cjs');
+  const q={...question,stem:'환자의 활 력징후는?',originalAnswerText:'기존 해설'};
+  const decide=decideWith(async(prompt,schema,search)=>{
+    assert.equal(search,false);
+    return schema.properties.agree?{agree:true,medical:false,answers:[1]}:
+      {decision:'fix',reason:'띄어쓰기',stem:'환자의 활력징후는?',before:'',after:'',choices:[],
+       answers:[1],medical:false,stemMissing:false,ungraded:false};
+  });
+  const f=setup({questions:new Map([[key,q]]),decide});
+  const since=await f.worker.start();f.advance(1000);
+  f.submit('reader',{category:'기타',message:'띄어쓰기 교정',reporterName:'시험계정'});
+  f.db.data.set('talkProfiles/reader',{name:'시험계정'});
+  await f.worker.processReport(id,since);
+  const {proposal,automation}=f.get(report);
+  assert.equal(automation.phase,'approval');assert.equal(proposal.beforeStem,q.stem);
+  assert.equal(proposal.stem,'환자의 활력징후는?');assert.deepEqual(proposal.answers,q.answer);
+  assert.equal(f.get(correction),undefined);assert.equal(f.get(review),undefined);
+  await respond(f);await f.worker.vote(id);
+  assert.equal(f.get(report).automation.phase,'applied');assert.equal(f.get(correction).stem,proposal.stem);
+  assert.equal(f.get(correction).reporterName,'시험계정');assert.equal(f.get(correction).revision,1);
+  assert.equal(f.get(history+'1').correction.explanation,q.originalAnswerText);
+});

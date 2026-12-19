@@ -88,3 +88,17 @@ test('item edits separate prior grading, withdrawal restores base without changi
   assert.deepEqual(ungraded.answer,[]);
   assert.notEqual(ungraded.gradingVersion,base.gradingVersion);
 });
+
+test('spacing fallback only repairs known broken terms, preserving all other current fields',()=>{
+  const current={...base,stem:'활 력징후와 호흡 수 14회/분. 투 여 4시간 후 태아심박동은 양호하였 다.',originalAnswerText:'해설'};
+  const old={...draft,enabled:true,explanation:'이전 해설',references:['https://example.org/']};
+  const q={...current,...C.effective(current,old)};
+  const p=C.spacingDraft(current,q);
+  assert.equal(p.stem,'활력징후와 호흡수 14회/분. 투여 4시간 후 태아심박동은 양호하였다.');
+  assert.equal(p.beforeStem,current.stem);assert.deepEqual(p.choices,old.choices);
+  assert.deepEqual(p.answers,[3]);assert.equal(p.explanation,old.explanation);
+  assert.deepEqual(p.references,old.references);
+  assert.equal(C.spacingDraft(current,{...q,stem:p.stem}),null);
+  assert.equal(C.spacingDraft(current,{...q,stemMissing:true}),null);
+  assert.equal(C.spacingDraft(current,{...q,stem:'잘못 된 투 여, 10 mg, 호흡 수 증가'}),null);
+});

@@ -460,3 +460,11 @@ body:has(#reportProgressDetail[open]) {overflow:hidden}
 .crop-preview>img {max-width:100%;height:auto;display:block}
 .crop-result {position:relative;display:block;overflow:hidden;width:100%;background:white;line-height:1.5}
 .crop-result img {position:absolute;max-width:none!important;max-height:none!important;height:auto;display:block;margin:0}
+
+.rp-spaces {grid-column:1/-1;background:var(--surface);color:var(--text);padding:14px 16px;border:1px solid var(--line);border-radius:14px;margin:12px 0;min-width:0}
+.rp-spaces strong {display:block;font-size:.93rem;margin-bottom:8px}
+.rp-spaces div {display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:10px;line-height:1.5;font-size:.92rem;padding:5px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.rp-spaces span {color:var(--muted)}
+.rp-spaces b {color:var(--accent)}
+
+#reportProgressDetail .rp-summary {grid-column:1/-1;min-width:0}

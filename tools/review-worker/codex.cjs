@@ -83,6 +83,15 @@ async function evidence(items,read=fetch){
   return [...refs.values()];
 }
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+// Only an ordinary space between Hangul syllables or after a parenthesis
+// before a Korean suffix is eligible. Numbers, units and line breaks are fixed.
+function sameKoreanText(a,b){
+  const fixed=s=>s.replace(/([가-힣)]) +(?=[가-힣])/g,'$1');
+  return typeof a==='string'&&typeof b==='string'&&fixed(a)===fixed(b);
+}
+const spacingPrompt=' 이번 요청은 한글 띄어쓰기 교정이다. 현재 화면의 stem, choices, explanation에서 잘못 끊어지거나 붙은 낱말을 모두 찾아 실제 수정본을 작성하라. 원문 이미지의 줄바꿈이 낱말을 끊었어도 자연스럽게 복원한다. 예시: “활 력징후” → “활력징후”. 한글 사이 또는 닫는 괄호 뒤 조사 앞의 일반 공백만 바꾼다. 다른 문자, 숫자, 단위, 줄바꿈, 의미, 보기 순서와 정답은 그대로 둔다. 명확한 변경이 있을 때만 fix, 아니면 unclear. stem은 수정한 지문 전체, choices는 수정한 보기 전체 목록이다. 그대로 두면 각각 빈 문자열, 빈 배열이다. 해설은 단일한 구간 before와 대체문 after로 보내고 변경이 없으면 둘 다 비운다. answers, ungraded, stemMissing은 그대로 복사하고 medical은 false. 다른 종류의 오류도 함께 요청받았거나 의미가 달라질 수 있으면 unclear.';
+const spacingCheck=' 한글 띄어쓰기 교정만 독립 검수하라. 원래 문항과 proposed를 비교하라. 잘못 끊기거나 붙은 단어가 실제로 자연스럽게 교정되었고 문맥과 임상적 의미가 그대로이며 정답·수치·단위·보기 순서가 같을 때만 agree=true. 의미 변화가 의심되면 medical=true로 거부하라. 임상적 정답 자체를 재판정하지 말고 기존 answer를 answers에 복사한다. 외부 검색 없이 evidence는 빈 배열이다.';
+const spacingRequest=s=>/띄[어워]\s*쓰|띄[어워]\s*져|공백|붙여\s*쓰|단어\s*가?\s*끊/.test(s);
 function decideWith(run=invoke,verify=evidence,media=()=>[]){
   return async({q,old,category,message,followUp,instruction},writing)=>{
     const images=media(q), state={...q,...C.effective(q,old)};
@@ -98,9 +107,11 @@ function decideWith(run=invoke,verify=evidence,media=()=>[]){
     const review=category==='해설'&&message.startsWith('[원문 검토]');
     const focus=checkSource?' 원문 대조 요청이다. 원문 이미지와 화면에 표시되는 지문, 표의 행과 열, 보기의 개수·순서, 정답 번호, 해설의 누락·잘림·전사 오류를 우선 비교하라. 원문을 확인할 자료가 없으면 추정하지 마라.':
       review?' 원문 자체의 검토 요청이다. 전사가 정확해도 원문 자체의 오류, 부정확한 정답과 해설, 문항의 모호성 및 출제 당시 기준을 독립적으로 검토하라.':'';
-    const d=await run(rules+proposalPrompt+focus+'\n'+JSON.stringify({...data,report:scrub(message),
+    const request=[message,followUp,instruction].filter(Boolean).join('\n');
+    const spacing=spacingRequest(request)&&!/(정답|채점|그림|누락|잘리|빠지|번호|순서|달라요|숫자|삭제|용량|추가해)/.test(request);
+    const d=await run(rules+(spacing?spacingPrompt:proposalPrompt+focus)+'\n'+JSON.stringify({...data,report:scrub(message),
       followUp:scrub(followUp),guidance:scrub(instruction)}),draftSchema,false,images);
-    if(d.decision==='duplicate'&&old && !instruction && !focus && !followUp && /[가-힣a-z0-9]/i.test(message))return {duplicate:true};
+    if(!spacing&&d.decision==='duplicate'&&old && !instruction && !focus && !followUp && /[가-힣a-z0-9]/i.test(message))return {duplicate:true};
     if(d.decision!=='fix')return uncertain(d.reason,d.after,d.question);
     if(!await writing())return null;
     const unsafe=v=>typeof v!=='string'||v.replace(privateText,'[생략]')!==v||/[<>]|[\u0000-\u0008]/.test(v)||
@@ -127,7 +138,13 @@ function decideWith(run=invoke,verify=evidence,media=()=>[]){
         (state.stem?.trim()&&!split.length)))
       return uncertain('발문과 보기를 원문 손실 없이 분리할 수 없습니다.');
     const inSource=value=>value.trim()&&String(q.originalQuestionText||'').replace(/\s+/g,'').includes(value.replace(/\s+/g,''));
-    if(!images.length&&((stemChanged&&!marking&&!inSource(stem))||
+    const spacesOnly=!d.medical&&missing===state.stemMissing&&ungraded===data.ungraded&&
+      same([...d.answers].sort((a,b)=>a-b),[...current].sort((a,b)=>a-b))&&
+      sameKoreanText(state.stem,stem)&&sameKoreanText(text,explanation)&&
+      state.choices.length===choices.length&&choices.every((s,i)=>sameKoreanText(state.choices[i],s))&&
+      (stemChanged||choicesChanged||text!==explanation);
+    if(spacing&&!spacesOnly)return uncertain('띄어쓰기 외의 변경이 있거나 교정할 위치가 불확실합니다.');
+    if(!spacesOnly&&!images.length&&((stemChanged&&!marking&&!inSource(stem))||
         (choicesChanged&&!(marking&&same(split,choices))&&!choices.every(inSource))))
       return uncertain('바꿀 발문이나 보기를 원문에서 확인할 수 없습니다.');
     const answers=[...d.answers].sort((a,b)=>a-b);
@@ -137,9 +154,9 @@ function decideWith(run=invoke,verify=evidence,media=()=>[]){
     if(!ungraded&&((missing||stem===C.MISSING_STEM)||
         (answers.length&&C.missingPrompt({...q,stem,choices,stemMissing:false}))))
       return uncertain('발문을 확인할 수 없어 정답을 지정할 수 없습니다.');
-    const medical=d.medical||(!marking&&(change||stemChanged||choicesChanged))||
+    const medical=!spacesOnly&&(d.medical||(!marking&&(change||stemChanged||choicesChanged))||
       (editText&&(!d.before||d.before.length>60||d.after.length>60||
-        /[0-9%±=<>≤≥]/.test(d.before+d.after)||Math.abs(d.before.length-d.after.length)>2));
+        /[0-9%±=<>≤≥]/.test(d.before+d.after)||Math.abs(d.before.length-d.after.length)>2)));
     // Rebuild from the current *visible* question against the original bank.
     // An explanation-only patch must not reset previously restored choices.
     const answerMode=ungraded?'ungraded':same(choices,q.choices)&&same(answers,q.answer)&&
@@ -151,9 +168,17 @@ function decideWith(run=invoke,verify=evidence,media=()=>[]){
         ...(same(choices,q.choices)?{}:{choices})},category).patch;
     }catch(e){return uncertain(e.message);}
     if((q.manualReview||q.sourceExplanationDisputed)&&change&&!ungraded&&!instruction)return uncertain('원문 정답에 이견이 있어 확인이 필요합니다.',d.reason);
-    const proposed={stem,choices,stemMissing:missing,ungraded,answers,explanation,reason:d.reason};
-    const reviewer=await run(rules+verifyPrompt+'\n'+JSON.stringify({...data,proposed}),verdictSchema,medical,images);
-    if(!reviewer.agree||!same(answers,reviewer.answers))return uncertain(reviewer.reason||'독립 검토 결과가 일치하지 않습니다.',d.reason);
+    if(old?.figure&&!same(old.figure,patch.figure))return uncertain('기존 그림 편집을 유지할 수 없습니다.');
+    if(spacesOnly){
+      patch.reason='한글 띄어쓰기를 바로잡았습니다.';
+      const next=C.effective(q,{...patch,enabled:true});
+      if(next.stem!==stem||!same(next.choices,choices)||patch.explanation!==explanation||
+         next.manualReview!==state.manualReview||next.flag!==state.flag)
+        return uncertain('기존 문항과 채점 상태를 유지할 수 없습니다.');
+    }
+    const proposed={stem,choices,stemMissing:missing,ungraded,answers,explanation,reason:patch.reason};
+    const reviewer=await run(rules+(spacesOnly?spacingCheck:verifyPrompt)+'\n'+JSON.stringify({...data,proposed}),verdictSchema,medical,images);
+    if(!reviewer.agree||(spacesOnly&&reviewer.medical!==false)||!same(answers,reviewer.answers))return uncertain(reviewer.reason||'독립 검토 결과가 일치하지 않습니다.',d.reason);
     const refs=medical||reviewer.medical?await verify(reviewer.evidence):[];
     if((medical||reviewer.medical)&&refs.length<2)return uncertain('공개 근거 두 곳의 원문을 대조하지 못했습니다.',d.reason);
     patch.references=[...new Set([...refs,...(old?.references||[])])].slice(0,5);
