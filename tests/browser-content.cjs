@@ -150,7 +150,7 @@ const errors=[],pages=[];let browser,env;
  // A nickname holder can fix the actual question without filing another report.
  await learner.waitForFunction(()=>SCHContent.corrections.get('an~pdf-0340')?.revision===3);
  await learner.locator('.report-question').click();
- await learner.getByRole('button',{name:'그냥 내가 수정할게요',exact:true}).click();
+ await learner.getByRole('button',{name:'내가 직접 고치기',exact:true}).click();
  const panel=learner.locator('#reportFeedback'),submit=panel.locator('#rfSubmit');
  await submit.click();
  assert.match(await panel.locator('#rfStatus').innerText(),/바꿀 내용/);
@@ -425,6 +425,31 @@ const errors=[],pages=[];let browser,env;
    return d.choices.length===5&&d.answers.join()==='3'&&!d.explanation.endsWith(d.choices[4]);
  }));
  console.log('Verified decision review with missing fifth option restored and grading preserved.');
+ // Reporter's image-only change, live preview and rendering on a separate client.
+ const graphId=reporter.uid+'~ob~207';
+ await env.withSecurityRulesDisabled(async c=>{
+   const db=c.firestore(),at=new Date();
+   await setDoc(doc(db,'reportReviews/'+graphId),{state:'pending',sid:'ob',no:'207',lastSubmittedAt:at,updatedAt:at});
+   await setDoc(doc(db,'reports/'+graphId),{uid:reporter.uid,sid:'ob',no:'207',reporterName:'문항검토자',
+     status:'reviewing',category:'그림·표',message:'그림 복원',moderatorNote:'',automation:{phase:'decision'},updatedAt:at,lastSubmittedAt:at});
+ });
+ await learner.locator('#reportNotice button').filter({hasText:'AI 검토 완료'}).click();
+ await receipt.getByRole('button',{name:'내가 직접 고치기',exact:true}).click();
+ await panel.locator('#rfFigure summary').click();
+ await panel.getByRole('button',{name:'심박동·자궁수축 그래프 선택'}).click();
+ await submit.click();
+ await panel.locator('.rf-after .crop-result img').waitFor();
+ assert.match(await panel.locator('#rfPreview strong').first().innerText(),/변경 항목 +문제 그림$/);
+ await submit.click();
+ await panel.getByText('문항에 반영했어요',{exact:true}).waitFor();
+ await panel.locator('#rfClose').click();
+ await receipt.locator('.rp-after .crop-result img').waitFor();
+ await receipt.locator('footer button').click();
+ await reader.goto(base+'?subject=ob&question=207');
+ await reader.locator('.corrected-figure img').waitFor();
+ await reader.waitForFunction(()=>document.querySelector('.corrected-figure img')?.naturalWidth>0);
+ assert.deepEqual(await reader.evaluate(()=>{const q=SCHContent.questions.get('ob~207');return [q.answer,q.adminCorrection.figure,q.gradingVersion===SCHContent.originals.get('ob~207').gradingVersion];}),[[5],[109,716,4070,8332,6400],true]);
+ console.log('Verified image-only change, report receipt, unchanged grading and second device.');
  // Administrator sign-out removes private report content and editor drafts from DOM.
  await learner.evaluate(()=>firebase.auth().signOut());
  await learner.waitForFunction(()=>document.querySelector('#accountUid').textContent==='');

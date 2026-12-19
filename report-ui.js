@@ -46,7 +46,7 @@
       </fieldset>
       <button type="button" id="reportMore" class="ghost" hidden aria-controls="reportDetails" aria-expanded="false">세부 설명 추가 (선택)</button>
       <label id="reportDetails" hidden><span>제보 내용</span><textarea id="reportMessage" rows="4" maxlength="4000" disabled aria-describedby="reportHelp reportLength reportStatus"></textarea><small id="reportLength"></small></label>
-      <button type="button" id="reportEdit" aria-haspopup="dialog" aria-labelledby="reportEditTitle" aria-describedby="reportEditHint"><strong id="reportEditTitle">그냥 내가 수정할게요</strong><span id="reportEditHint">지문·보기·정답·해설을 직접 고치고 닉네임으로 바로 공개해요.</span></button>
+      <button type="button" id="reportEdit" aria-haspopup="dialog" aria-labelledby="reportEditTitle" aria-describedby="reportEditHint"><strong id="reportEditTitle">내가 직접 고치기</strong><span id="reportEditHint">그림만 고쳐도 돼요. 수정 전후를 확인한 뒤 닉네임으로 바로 공개해요.</span></button>
       <p id="reportHelp">계정 식별 정보를 제외하고 AI가 제보와 문항을 검토할 수 있어요. 관리자는 검수 후 직접 반영할 수 있어요. 개인정보는 적지 마세요.</p>
       <p class="report-credit-help">문항당 첫 제보에만 1크레딧이 쌓여요. 새로 제보하면 이전 제보와 답변이 대체돼요. 이어서 이야기하려면 ‘추가 설명 보내기’를 이용해 주세요.</p>
     </div>
@@ -296,6 +296,9 @@
     if((p.stem!==undefined&&typeof p.stem!=='string')||(p.beforeStem!==undefined&&typeof p.beforeStem!=='string')||
        (p.choices!==undefined&&!validChoices(p.choices))||(p.beforeChoices!==undefined&&!validChoices(p.beforeChoices))||
        (p.stemMissing===true&&p.answers.length)||(p.answerMode==='ungraded'&&p.answers.length))return null;
+    if(p.figure!==undefined||p.beforeFigure!==undefined){
+      if(!C.validFigure(p.figure)||!C.validFigure(p.beforeFigure)||JSON.stringify(p.figure)!==JSON.stringify(p.patch?.figure))return null;
+    }
     return p;
   }
   const proposalFor=r=>r?.status==='reviewing'&&!r.approvalRequested&&r.automation?.phase==='approval'&&r.moderatorNote===''
@@ -345,7 +348,7 @@
   const steps={
     open:['접수 완료','제보를 받았어요','검토가 시작되면 여기서 알려드릴게요.','chat'],
     followed:['추가 접수','추가 설명을 받았어요','관리자에게 재검토를 요청했어요. 아직 문항에는 반영되지 않았어요.','chat'],
-    answered:['답변 도착','답변 도착 · 수정안 없음','아직 문항을 바꾸지 않았어요. 추가 설명을 보내거나 직접 수정안을 제안할 수 있어요.','chat'],
+    answered:['답변 도착','답변 도착 · 수정안 없음','아직 문항을 바꾸지 않았어요. 추가 설명을 보내거나 직접 문항을 고칠 수 있어요.','chat'],
     clarify:['추가 설명 요청','관리자가 추가 설명을 요청했어요','아래 질문을 확인하고 설명이나 수정안을 보내 주세요.','chat'],
     changes:['재검토 요청','수정안 반영을 보류했어요','관리자에게 재검토를 요청했어요. 고칠 부분을 더 알려주실 수 있어요.','user'],
     review:['AI 검토 중','AI가 문항을 검토하고 있어요','문제와 보기, 정답, 해설을 대조하고 있어요.','search'],
@@ -376,10 +379,11 @@
     if((p.stem??p.beforeStem)!==p.beforeStem||!!(p.stemMissing??p.beforeStemMissing)!==!!p.beforeStemMissing)labels.push('발문');
     if(JSON.stringify(p.choices??p.beforeChoices)!==JSON.stringify(p.beforeChoices))labels.push('보기');
     if(answerText(p.answers,p.answerMode)!==answerText(p.beforeAnswers,p.beforeAnswerMode))labels.push('정답·채점');
+    if(JSON.stringify(p.figure)!==JSON.stringify(p.beforeFigure))labels.push('문제 그림');
     if(p.before!==p.explanation)labels.push('해설');
     return labels.join(' · ');
   }
-  function comparison(p){
+  function comparison(p,q){
     const box=node('div',null,'rf-comparison');
     box.append(node('strong','변경 항목  '+changedFields(p)));
     for(const after of [false,true]){
@@ -392,6 +396,7 @@
         card.append(row);
       };
       line((after?p.stem:p.beforeStem)||'발문 없음',p.beforeStem!==p.stem);
+      if(p.figure)card.append(SCHFigure.preview(q,after?p.figure:p.beforeFigure));
       choices.forEach((s,i)=>line((i+1)+'. '+s,p.beforeChoices[i]!==p.choices[i]));
       line(answerText(correct,after?p.answerMode:p.beforeAnswerMode),answerText(p.answers,p.answerMode)!==answerText(p.beforeAnswers,p.beforeAnswerMode));
       if(p.before!==p.explanation)line((after?p.explanation:p.before)||'해설 없음',true);
@@ -438,7 +443,7 @@
     if(needsReview(r)){
       box.hidden=false;
       const candidate=reviewDraft(r);
-      const button=node('button',candidate?'내가 승인하기':'직접 수정하고 승인하기');
+      const button=node('button',candidate?'내가 승인하기':'내가 직접 고치기');
       button.type='button';button.className='rp-review-own';
       button.onclick=()=>{
         if(!sameReport(r))return;
@@ -447,7 +452,7 @@
       };
       box.append(button);
       if(candidate){
-        const edit=node('button','직접 다듬고 반영하기');
+        const edit=node('button','내가 직접 고치기');
         edit.type='button';edit.onclick=()=>{if(sameReport(r))openFeedback(r,true,true,reviewDraft(r)||{});};
         box.append(edit);
       }
@@ -460,11 +465,11 @@
     const add=(label,edit)=>{
       const b=node('button',label);
       b.type='button';
-      b.onclick=()=>{if(sameReport(r))openFeedback(r,edit);};
+      b.onclick=()=>{if(sameReport(r))openFeedback(r,edit,edit);};
       box.append(b);
     };
     add(waitingForVote(r)?'수정 요청 남기기':'추가 설명 보내기',false);
-    if(!waitingForVote(r)&&!needsReview(r))add('수정안 제안하기',true);
+    if(!waitingForVote(r)&&!needsReview(r))add('내가 직접 고치기',true);
   }
   window.SCHReport.actions=actions;
   window.SCHReport.edit=q=>openFeedback({uid,sid:q.sid,no:q.no},true,true);
@@ -490,6 +495,7 @@
           <p id="rfDetected" hidden>질문 없이 보기만 있는 것으로 보여요. 원문에도 발문이 없다면 아래의 보기를 확인하고 채점을 보류해 주세요.</p>
           <label class="rf-toggle"><input type="checkbox" id="rfMissing">원문에 발문이 복원되지 않음</label>
           <label>지문·발문<textarea id="rfStem" rows="4" maxlength="8000"></textarea></label>
+          <div id="rfFigure"></div>
           <div class="rf-row"><strong>보기와 정답</strong><button id="rfAdd" type="button">보기 추가</button></div>
           <p id="rfChoiceHelp">정답인 보기를 모두 체크하세요. 맨 뒤에 보기를 추가하면 기존 정답이 유지돼요. 기존 보기를 고치거나 삭제하면 정답을 다시 선택해 주세요.</p>
           <div id="rfChoices"></div>
@@ -508,6 +514,7 @@
       missing=find('#rfMissing'), ungraded=find('#rfUngraded'), explanation=find('#rfExplanation'),
       message=find('#rfText'), send=find('#rfSubmit'), status=find('#rfStatus');
     const nickname=find('#rfNickname');
+    const crop=edit?SCHFigure.mount(find('#rfFigure'),base,proposal?.patch?.figure??q.adminCorrection?.figure):null;
     // Put validation messages in the visible footer, including on mobile.
     form.noValidate=true;
     function warn(text,target){
@@ -526,11 +533,11 @@
     }
     form.addEventListener('input',clearWarning);
     nickname.onclick=()=>window.SCHDiscussion?.askName();
-    const title=proposal?(proposal.patch?'수정안 직접 다듬기':'직접 수정하고 승인하기'):direct?'문항 직접 수정':edit?'수정안 제안하기':'추가 설명 보내기';
+    const title=proposal?(proposal.patch?'수정안 직접 다듬기':'내가 직접 고치기'):direct?'내가 직접 고치기':'추가 설명 보내기';
     find('#rfTitle').textContent=title;
     find('#rfName').textContent=window.SCHSubjects.number(q)+'번 · '+q.source;
     find('#rfHelp').textContent=proposal?(step(r)==='decision'?(proposal.patch?'해설 끝에서 분리한 보기 초안이에요. 원문과 대조해 주세요.':'확정된 수정안이 없어 현재 문항을 불러왔어요. 직접 고친 뒤 전후를 확인하세요.'):'도착한 수정안을 불러왔어요. 마지막으로 고친 뒤 전후를 확인하세요.')+' 게시하면 모두에게 반영되고 제보가 완료돼요.'+(r.reporterName?' 해설 끝에 제보자 닉네임이 남아요.':''):
-      direct?author+'님이 수정한 내용은 저장 즉시 모두에게 공개돼요. 해설 끝에 닉네임이 남아요.':
+      direct?(author||'회원')+'님이 수정한 내용은 저장 즉시 모두에게 공개돼요. 해설 끝에 닉네임이 남아요.':
       waitingForVote(r)?'보내면 현재 수정안 반영이 보류되고 다시 검토해요.':'이전 제보에 이어서 전달돼요. 추가 크레딧은 지급되지 않아요.';
     const note=r.moderatorNote||r.previousNote;
     find('#rfNote').hidden=!note;
@@ -538,7 +545,7 @@
     find('#rfNote').open=step(r)==='clarify';
     find('#rfCaption').textContent=edit?'관리자에게 남길 말 (선택)':'추가 설명 또는 요청 사항';
     message.required=!edit;
-    send.textContent=direct?'수정 전후 확인':edit?'수정안 제안하기':'재검토 요청하기';
+    send.textContent=direct?'수정 전후 확인':'재검토 요청하기';
     const back=find('#rfBack'),preview=find('#rfPreview'),editor=find('#rfEditor');
     let prepared=null;
     if(direct){
@@ -625,11 +632,13 @@
       const changed=prompt!==(q.stem||'').trim()||missing.checked!==!!q.stemMissing||!same(q.choices,choices)||
         !same(q.answer.slice().sort((a,b)=>a-b),ungraded.checked?[]:answers)||explanation.value.trim()!==original||
         (!q.answer.length&&!q.stemMissing&&q.adminCorrection?.answerMode!=='ungraded'&&ungraded.checked&&ungraded.dataset.chosen);
-      if(!changed)throw Error('발문, 보기, 정답 또는 해설에서 바꿀 내용을 입력해 주세요.');
+      const figure=crop.read(),figureChanged=!same(figure||[],q.adminCorrection?.figure||[]);
+      if(!changed&&!figureChanged)throw Error('발문, 그림, 보기, 정답 또는 해설에서 바꿀 내용을 입력해 주세요.');
       const d={explanation:explanation.value||(!original?'별도로 작성된 해설이 없습니다.':''),reason:find('#rfReason').value.trim()||
-        (missing.checked?'발문 미복원으로 채점 보류':direct?'커뮤니티 직접 수정':'제보자가 작성한 수정안'),
+        (figureChanged?(figure.length?'원문 '+figure[0]+'쪽 문제 그림 복원':'기본 문제 그림으로 복원'):missing.checked?'발문 미복원으로 채점 보류':direct?'커뮤니티 직접 수정':'제보자가 작성한 수정안'),
         answerMode:ungraded.checked?'ungraded':'replace',answers:ungraded.checked?[]:answers,
         references:proposal?.references||q.adminCorrection?.references||[]};
+      if(figure&&(figure.length||q.adminCorrection?.figure))d.figure=figure;
       if(prompt!==(base.stem||'').trim()||missing.checked)d.stem=prompt;
       if(missing.checked||base.stemMissing)d.stemMissing=missing.checked;
       if(!same(choices,base.choices))d.choices=choices;
@@ -704,7 +713,7 @@
         showPreview=false;
         if(direct&&!prepared){
           prepared=C.comparePatch(base,q,patch,proposal?r.category:undefined);
-          preview.replaceChildren(comparison(prepared));
+          preview.replaceChildren(comparison(prepared,base));
           preview.hidden=back.hidden=false;editor.hidden=true;
           find('#rfTitle').textContent='수정 전후 확인';
           send.textContent=proposal?'승인하고 모두에게 반영':'모두에게 바로 반영';
@@ -716,7 +725,7 @@
         status.textContent=direct?'문항을 저장하고 있어요.':'보내는 중…';
         const saved=proposal?await api.publishReporterEdit(r,patch,revision):
           direct?await api.editQuestion(q,patch,revision,r.uid,author):
-          await api.followUp(r,text||(edit?'문항 수정안을 제안합니다.':''),patch);
+          await api.followUp(r,text,patch);
         if(feedback?.dialog!==formDialog)return;
         if(direct){
           sent=true;send.hidden=back.hidden=find('#rfPrivacy').hidden=true;
@@ -728,7 +737,7 @@
           return;
         }
         sent=true;fields.hidden=true;send.hidden=true;
-        status.textContent=edit?'수정안을 제안했어요. 관리자 검토 후 반영 여부를 확인할 수 있어요.':'추가 설명을 보냈어요. 재검토를 요청했습니다.';
+        status.textContent='추가 설명을 보냈어요. 재검토를 요청했습니다.';
         find('#rfClose').textContent='확인';
       }catch(err){
         warn(direct&&err.code==='permission-denied'?'저장하지 못했어요. 로그인과 업데이트 상태를 확인해 주세요.':api.errorMessage(err));
@@ -803,7 +812,7 @@
             <p class="rp-credit" hidden></p>
             <div class="rp-votes">
               <button type="button" data-vote="O">이대로 반영하기</button>
-              <button type="button" data-edit-proposal>직접 다듬고 반영하기</button>
+              <button type="button" data-edit-proposal>내가 직접 고치기</button>
               <button type="button" data-vote="X">관리자에게 맡기기</button>
             </div>
             <p class="rp-vote-status" role="status"></p>
@@ -858,6 +867,10 @@
           const field=get(selector+' .rp-question-text');
           field.hidden=!text;
           field.textContent=text;
+          if(p.figure){
+            field.hidden=false;
+            field.append(SCHFigure.preview(api.originals.get(key(r)),selector==='.rp-before'?p.beforeFigure:p.figure));
+          }
         }
         get('.rp-why p').textContent=p.reason;
         get('.rp-why ul').replaceChildren(...p.references.map((url,i)=>{

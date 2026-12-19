@@ -82,8 +82,22 @@ setLogLevel('silent');
  await assertSucceeds(direct(b,{revision:2,editorName:'다른학생',stem:'원문에 발문이 복원되지 않았습니다.',
    stemMissing:true,answerMode:'ungraded',answers:[]},'stranger'),'second editor marking a missing stem');
  await assertFails(direct(a,{revision:2,stem:'덮어쓰기?'}));
- await assertSucceeds(direct(a,{revision:3,choices:Array.from({length:20},(_,i)=>String(i+1)),answers:[1,10,20],
-   references:Array.from({length:5},(_,i)=>'https://example.org/'+i)}),'maximum 20 choices and five references in a direct edit');
+ const crop=[1,0,0,10000,10000],corner=[1000,9950,9950,10000,10000];
+ const large={choices:Array.from({length:20},(_,i)=>String(i+1)),answers:[1,10,20],
+   references:Array.from({length:5},(_,i)=>'https://example.org/'+i)};
+ for(const figure of [null,'1',{},[1],[1,0,0,60],[1,0,0,60,60,60],
+   [0,0,0,50,50],[1001,0,0,50,50],[1.5,0,0,50,50],['1',0,0,50,50],
+   [1,-1,0,50,50],[1,0,-1,50,50],[1,0,0,10001,50],[1,0,0,50,10001],
+   [1,0.5,0,60,60],[1,0,0.5,60,60],[1,0,0,60.5,60],[1,0,0,60,60.5],
+   [1,1,0,50,50],[1,0,1,50,50],[1,100,0,50,50],[1,0,100,50,50]])
+   await assertFails(direct(a,{revision:3,...large,figure}));
+ await assertSucceeds(direct(a,{revision:3,...large,figure:crop}),'20 choices, five references and a full-page crop');
+ await assertFails(direct(a,{revision:4,...large,figure:crop}));
+ await assertFails(direct(a,{revision:4,...large,figure:corner},'reporter',false));
+ await assertSucceeds(direct(a,{revision:4,...large,figure:corner}),'change only the figure to a minimum-size crop');
+ await assertFails(direct(a,{revision:5,...large,figure:[],editorName:'다른학생'}));
+ await assertSucceeds(direct(a,{revision:5,...large,figure:[]}),'restore original figure');
+ await assertFails(direct(a,{revision:6,...large}));
  await assertSucceeds(getDoc(doc(admin,publicPath+'/history/2')));
  await assertFails(submit(a,{...report,no:'test-review'},true,'reports/reporter~an~test-review'));
  await assertFails(submit(guest));await assertFails(submit(b));await assertFails(submit(a,report,false));await assertFails(submit(unverified,{...report,uid:'unverified'},true,'reports/unverified~an~pdf-0340'));
@@ -99,14 +113,16 @@ setLogLevel('silent');
  await assertFails(submit(a,{...followUp,message:'바꾼 원제보'}));
  await assertFails(submit(a,{...followUp,suggestion:{...patch,answers:[4]}}));
  await assertFails(submit(a,{...followUp,automation:{phase:'applied'}}));
- await assertSucceeds(submit(a,followUp));
+ await assertFails(submit(a,{...followUp,suggestion:{...patch,figure:[1,0,0,40,70]}}));
+ await assertSucceeds(submit(a,{...followUp,suggestion:{...patch,figure:crop}}));
  const id=rp.slice('reports/'.length),pub='corrections/an~pdf-0340';
  const draftRef=doc(admin,'reportDrafts/'+id);
  const draft={state:'requested',sid:report.sid,no:report.no,actor:'editor',updatedAt:serverTimestamp(),
    lastSubmittedAt:(await getDoc(doc(admin,rp))).data().lastSubmittedAt,expectedRevision:0,
    draft:{...patch,stem:'원문에 발문이 복원되지 않았습니다.',stemMissing:true,answerMode:'ungraded',answers:[]}};
  await assertFails(setDoc(draftRef,{...draft,draft:{...draft.draft,answerMode:'replace',answers:[2]}}));
- await assertSucceeds(setDoc(draftRef,draft));
+ await assertFails(setDoc(draftRef,{...draft,draft:{...draft.draft,figure:[1,0,0,60,20]}}));
+ await assertSucceeds(setDoc(draftRef,{...draft,draft:{...draft.draft,figure:crop}}));
  await env.withSecurityRulesDisabled(c=>deleteDoc(doc(c.firestore(),'reportDrafts/'+id)));
  const proposal={id:'e9985d25-c44b-49ae-94d1-f42278eb83a9',basis:value.basis,revision:0,manual:true,patch,
    beforeStem:'기존 발문?',beforeChoices:['가','나'],beforeStemMissing:false,beforeAnswers:[1],
@@ -116,6 +132,9 @@ setLogLevel('silent');
  const accept={automation:{phase:'requested'},approvalRequested:true,suggestion:patch,updatedAt:serverTimestamp()};
  const hold={automation:{phase:'changes'},approvalRequested:false,updatedAt:serverTimestamp()};
  await assertFails(updateDoc(doc(a,rp),offer()));
+ for(const bad of [{figure:crop},{beforeFigure:corner,figure:crop},{beforeFigure:[],figure:corner},
+   {beforeFigure:[],figure:[1,0,0,49,50],patch:{...patch,figure:[1,0,0,49,50]}},{}])
+   await assertFails(updateDoc(doc(admin,rp),offer({proposal:{...proposal,patch:{...patch,figure:crop},...bad}})));
  await assertFails(updateDoc(doc(admin,rp),offer({proposal:{...proposal,revision:1}})));
  await assertFails(updateDoc(doc(admin,rp),offer({proposal:{...proposal,choices:['다른 보기']}})));
  await assertFails(updateDoc(doc(admin,rp),offer({proposal:{...proposal,beforeStem:proposal.stem,
@@ -153,12 +172,12 @@ setLogLevel('silent');
  // A reporter can accept a manual proposal in one write without ever receiving
  // administrator privileges or publishing a private account identifier.
  const note='확인하신 수정안을 문항에 반영했습니다.';
- async function pending(no,uid='reporter',draft=patch){
+ async function pending(no,uid='reporter',draft=patch,preview={}){
    const id=uid+'~an~'+no,ref='reports/'+id,path='corrections/an~'+no;
    const initial={...report,no,uid};
    if(uid==='legacy')delete initial.reporterName;
    await env.withSecurityRulesDisabled(c=>setDoc(doc(c.firestore(),ref),initial));
-   const p={...proposal,...draft,patch:draft};
+   const p={...proposal,...draft,patch:draft,...preview};
    await assertSucceeds(updateDoc(doc(admin,ref),offer({proposal:p,previousNote:''})),'admin proposing an immediate correction');
    const final={...applied,appliedProposal:p,moderatorNote:note};
    const correction={...value,...draft,no};
@@ -175,6 +194,16 @@ setLogLevel('silent');
    }
    return {ref,path,post,p};
  }
+ const cropOnly={...patch,stem:proposal.beforeStem,choices:proposal.beforeChoices,answers:proposal.beforeAnswers,
+   explanation:proposal.before,figure:crop};
+ const figureOffer=await pending('pdf-0312','reporter',cropOnly,{beforeFigure:[]});
+ await assertFails(figureOffer.post(a,{change:{figure:corner}}));
+ await assertFails(figureOffer.post(a,{omit:['figure']}));
+ await assertFails(figureOffer.post(a,{receipt:{appliedProposal:{...figureOffer.p,figure:corner}}}));
+ await assertSucceeds(figureOffer.post(a),'reporter accepts a figure-only correction');
+ const figureAudit=(await getDoc(doc(admin,figureOffer.path+'/history/1'))).data();
+ if(figureAudit.editorUid!=='reporter'||JSON.stringify(figureAudit.correction.figure)!==JSON.stringify(crop))
+   throw Error('Missing figure audit');
  const ready=await pending('pdf-0342');
  await assertFails(ready.post(b,{actor:'stranger'}));
  await assertFails(ready.post(admin,{actor:'editor'}));
@@ -214,11 +243,11 @@ setLogLevel('silent');
  const finalPatch={...patch,stem:'관리자가 검수한 발문은?',answers:[1,20],
    choices:Array.from({length:20},(_,i)=>'보기 '+(i+1)),explanation:'두 보기를 모두 인정합니다.',
    references:Array.from({length:5},(_,i)=>'https://example.org/reference/'+i)};
- async function adminFixture(no,prior={},revision=0) {
+ async function adminFixture(no,prior={},revision=0,previousFigure) {
    const old={...report,no,...prior},path='corrections/an~'+no;
    if(old.uid==='legacy')delete old.reporterName;
    const id=old.uid+'~an~'+no,ref='reports/'+id;
-   const original={...value,no,...patch,revision,editorName:'다른학생'};
+   const original={...value,no,...patch,revision,editorName:'다른학생',...(previousFigure?{figure:previousFigure}:{})};
    await env.withSecurityRulesDisabled(async context=>{
      const db=context.firestore();
      await setDoc(doc(db,ref),old);
@@ -253,6 +282,14 @@ setLogLevel('silent');
    return {commit,verify};
  }
  const aFor=uid=>uid==='legacy'?legacy:a;
+ const restore=await adminFixture('pdf-0313',{category:'그림·표'},1,corner);
+ await assertFails(restore.commit(admin,{draft:patch}));
+ await assertFails(restore.commit(admin,{draft:patch,preview:{beforeFigure:crop,figure:[]}}));
+ await assertSucceeds(restore.commit(admin,{draft:patch,preview:{beforeFigure:corner,figure:[]}}),
+   'administrator restores the original figure and omits the crop from the public correction');
+ const preserve=await adminFixture('pdf-0314',{},1,crop);
+ await assertSucceeds(preserve.commit(admin,{draft:{...finalPatch,figure:crop}}),
+   'unchanged crop remains in a full patch without extra preview fields');
  const openJob=await adminFixture('pdf-0330');
  for(const [db,actor] of [[a,'reporter'],[b,'stranger'],[unverified,'unverified'],[guest,'editor']])
    await assertFails(openJob.commit(db,{actor}));
@@ -329,6 +366,13 @@ setLogLevel('silent');
    }
    return {...task,edit,jobPath,verify};
  }
+ const figureEdit=await editable('pdf-0315',{worker:true});
+ await assertFails(figureEdit.edit(a,{draft:cropOnly}));
+ await assertFails(figureEdit.edit(a,{draft:cropOnly,preview:{beforeFigure:corner}}));
+ await assertFails(figureEdit.edit(a,{draft:cropOnly,preview:{beforeFigure:[]},change:{figure:corner}}));
+ await assertSucceeds(figureEdit.edit(a,{draft:cropOnly,preview:{beforeFigure:[]}}),
+   'reporter replaces an automatic suggestion with a figure-only edit');
+ await figureEdit.verify(figureEdit.p.id,cropOnly);
  const manualEdit=await editable('pdf-0320');
  for(const [db,actor] of [[b,'stranger'],[admin,'editor'],[nonGoogle,'reporter'],[guest,'reporter']])
    await assertFails(manualEdit.edit(db,{actor}));
@@ -428,6 +472,10 @@ setLogLevel('silent');
    const review=fields=>env.withSecurityRulesDisabled(ctx=>updateDoc(doc(ctx.firestore(),reviewPath),fields));
    return {...t,post,review,lastSubmittedAt,id};
  }
+ const cropDecision=await decision('pdf-0316',{revision:1});
+ await assertSucceeds(cropDecision.post(a,{draft:cropOnly,preview:{beforeFigure:[]}}),
+   'fresh decision changes only the active crop');
+ await cropDecision.verify(cropDecision.id,cropOnly);
  const fresh=await decision('pdf-0310');
  for(const [db,actor] of [[b,'stranger'],[admin,'editor'],[nonGoogle,'reporter'],[guest,'reporter']])
    await assertFails(fresh.post(db,{actor}));
@@ -446,7 +494,8 @@ setLogLevel('silent');
  await fresh.review({state:'pending',lastSubmittedAt:Timestamp.fromMillis(0)});
  await assertFails(fresh.post());
  await fresh.review({lastSubmittedAt:fresh.lastSubmittedAt});
- await assertSucceeds(fresh.post(),'reporter creates a new decision with no prior offer, 20 choices and five references');
+ await assertSucceeds(fresh.post(a,{draft:{...finalPatch,figure:corner},preview:{beforeFigure:[]}}),
+   'new decision with no prior offer, 20 choices, five references and a figure');
  await fresh.verify(fresh.id);
  await assertFails(fresh.post());
  const retained=await decision('pdf-0311',{retained:true,revision:1});

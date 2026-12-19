@@ -48,6 +48,7 @@
     $('publishAsAdmin').hidden=!unresolved(editReport)||!!agreed;
     $('publishAsAdmin').disabled=blocked||!navigator.onLine;
     $('switchEditor').disabled=blocked;
+    $('editFigure').inert=blocked;
     $('publishCorrection').disabled=blocked||!navigator.onLine;
     $('previewCorrection').disabled=blocked;
     $('withdrawCorrection').disabled=blocked||!navigator.onLine;
@@ -125,7 +126,7 @@
       active?.explanation||sourceText(q)];
   }
   const headings=['지문·발문','보기','정답','해설'];
-  let baseline=[];
+  let baseline=[], crop;
   function showBaseline(){
     baseline=currentFields();
     const [stem,choices,answer,explanation]=baseline;
@@ -133,6 +134,9 @@
       answer===null?'채점 보류':answer.join(', ')||'미지정',explanation||'해설 없음'].map((value,i)=>{
       const block=node('div');block.append(node('h4',headings[i]),node('p',value));return block;
     }));
+    const images=node('div');
+    images.append(node('h4','문제 그림'),SCHFigure.preview(q,active?.figure));
+    $('beforeQuestion').append(images);
     $('beforeQuestion').parentElement.scrollTop=0;
   }
   function showChanges(){
@@ -143,6 +147,9 @@
       $('beforeQuestion').children[i].classList.toggle('changed',different);
       return different;
     });
+    const figureChanged=!same(crop?.read()||[],active?.figure||[]);
+    $('beforeQuestion').lastElementChild.classList.toggle('changed',figureChanged);
+    if(figureChanged)changed.push('문제 그림');
     $('editChanges').textContent=changed.length?'변경한 항목 · '+changed.join(', '):'현재 문항과 같습니다.';
     return changed;
   }
@@ -183,6 +190,7 @@
     if(enable)$('editAll').focus();
   };
   function fill(d){
+    crop=SCHFigure.mount($('editFigure'),q,d?.figure??active?.figure);
     const missing=d?.stemMissing??!!q.stemMissing;
     lastStem=missing?q.stem:(d?.stem??q.stem);
     $('editStemMissing').checked=missing;
@@ -330,6 +338,8 @@
       references:$('editReferences').value.split('\n'),answerMode:selectedMode(),
       answers:selection()};
     const stem=$('editStem').value.trim(),missing=$('editStemMissing').checked,choices=readChoices();
+    const figure=crop.read();
+    if(figure&&(figure.length||active?.figure))proposed.figure=figure;
     if(missing||stem!==(q.stem||'').trim())proposed.stem=stem;
     if(missing!==!!q.stemMissing)proposed.stemMissing=missing;
     if(!same(choices,q.choices)){
@@ -350,6 +360,7 @@
       section.append(node('strong',label),node('p',patch?.stem??q.stem),
         node('p',variants.map((v,i)=>(i+1)+'. '+v).join('\n')||'보기 없음'),node('p','정답: '+grading),
         node('p',patch?.explanation||sourceText(q)||'해설 없음','compare-explanation'));
+      if(d.figure||active?.figure)section.children[1].after(SCHFigure.preview(q,patch?.figure));
       return section;
     }
     const panes=node('div',null,'preview-panes');

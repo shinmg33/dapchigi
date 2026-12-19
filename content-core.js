@@ -42,6 +42,22 @@
     try { const u = new URL(url); return u.protocol === 'https:' && !u.username && !u.password && url.length <= 2000; }
     catch { return false; }
   }
+  // Crop coordinates always refer to a shipped document. No remote URL or binary data.
+  function validFigure(value) {
+    if(!Array.isArray(value))return false;
+    if(!value.length)return true;
+    if(value.length!==5||!Array.from(value).every(Number.isInteger))return false;
+    const [page,x,y,right,bottom]=value;
+    return page>=1&&page<=1000&&x>=0&&y>=0&&right<=10000&&bottom<=10000&&right-x>=50&&bottom-y>=50;
+  }
+  function figurePage(q,figure,documents=globalThis.DAPCHIGI?.sourceDocuments){
+    if(!validFigure(figure)||!figure.length)return null;
+    const src=documents?.[q?.sourceDocument]?.pages?.[figure[0]-1];
+    if(typeof src!=='string'||!/^assets\/sources\/[\w/-]+\.webp$/.test(src))return null;
+    const page=figure[0];
+    const size=q.sourcePages?.find(p=>p.page===page)?.size||q.sourcePages?.[0]?.size||[595,842];
+    return {src,page,size,rect:figure.slice(1).map((n,i)=>n*size[i%2]/10000)};
+  }
   function normalize(draft, choiceCount) {
     const explanation = String(draft.explanation || '').trim();
     const reason = String(draft.reason || '').trim();
@@ -49,6 +65,10 @@
     const answerMode = draft.answerMode;
     const answers = answerMode === 'replace' ? [...new Set(draft.answers || [])].sort((a,b)=>a-b) : [];
     const edits = {};
+    if(Object.hasOwn(draft,'figure')){
+      if(!validFigure(draft.figure))throw Error('원문 그림의 페이지와 선택 범위를 확인해 주세요.');
+      edits.figure=draft.figure.slice();
+    }
     if (Object.hasOwn(draft,'stem')) {
       if (typeof draft.stem !== 'string' || !draft.stem.trim() || draft.stem.trim().length > 8000)
         throw new Error('발문을 8,000자 이내로 입력해 주세요.');
@@ -86,6 +106,7 @@
     return Array.from(new Uint8Array(hash), n=>n.toString(16).padStart(2,'0')).join('');
   }
   function valid(d, q, hash) {
+    if(d?.figure?.length&&!figurePage(q,d.figure))return false;
     if (!d || d.sid !== q.sid || String(d.no) !== String(q.no) || d.basis !== hash || !Number.isSafeInteger(d.revision) || d.revision < 1 || typeof d.enabled !== 'boolean') return false;
     if (d.editorName !== undefined && (d.reporterName !== undefined || typeof d.editorName !== 'string' || !/^[가-힣a-zA-Z0-9_]{2,16}$/.test(d.editorName))) return false;
     if (d.choices && fixedChoices(q) && JSON.stringify(q.choices)!==JSON.stringify(d.choices)) return false;
@@ -119,7 +140,10 @@
   // The preview, public write and receipt all use a complete patch relative
   // to the immutable question, even when this is the second or later edit.
   function comparePatch(base,current,patch,category) {
-    const clean=normalize(patch,base.choices.length);
+    const beforeFigure=current.adminCorrection?.figure;
+    const clean=normalize(beforeFigure&&!Object.hasOwn(patch,'figure')?{...patch,figure:beforeFigure}:patch,base.choices.length);
+    if(clean.figure?.length&&!figurePage(base,clean.figure))throw Error('이 문항의 원문에서 그림을 선택해 주세요.');
+    const figures=clean.figure?{beforeFigure:beforeFigure||[],figure:clean.figure}:{};
     const next=effective(base,{...clean,enabled:true});
     if(fixedChoices(base)&&JSON.stringify(base.choices)!==JSON.stringify(next.choices))
       throw Error('그림과 번호가 연결된 보기는 순서나 내용을 변경할 수 없어요.');
@@ -129,15 +153,16 @@
     const beforeAnswerMode=current.adminCorrection?.answerMode||(current.stemMissing?'ungraded':'keep');
     const beforeAnswers=current.answer.slice().sort((a,b)=>a-b);
     const answers=next.answer.slice().sort((a,b)=>a-b);
-    if((current.stem||'').trim()===(next.stem||'').trim() &&
+    if(JSON.stringify(beforeFigure||[])===JSON.stringify(clean.figure||[]) &&
+       (current.stem||'').trim()===(next.stem||'').trim() &&
        !!current.stemMissing===next.stemMissing && JSON.stringify(current.choices)===JSON.stringify(next.choices) &&
        JSON.stringify(beforeAnswers)===JSON.stringify(answers) &&
        (beforeAnswerMode==='ungraded')===(clean.answerMode==='ungraded')){
       if(['문제·선지','그림·표','정답'].includes(category))
-        throw Error('해설만 바뀌었어요. 제보한 발문, 보기 또는 채점 기준을 수정해 주세요.');
-      if(before===clean.explanation)throw Error('발문, 보기, 정답 또는 해설에서 바꿀 내용을 입력해 주세요.');
+        throw Error('해설만 바뀌었어요. 제보한 발문, 보기, 그림 또는 채점 기준을 수정해 주세요.');
+      if(before===clean.explanation)throw Error('발문, 그림, 보기, 정답 또는 해설에서 바꿀 내용을 입력해 주세요.');
     }
-    return {beforeStem:current.stem||'',beforeChoices:current.choices.slice(),beforeStemMissing:!!current.stemMissing,
+    return {...figures,beforeStem:current.stem||'',beforeChoices:current.choices.slice(),beforeStemMissing:!!current.stemMissing,
       beforeAnswers,beforeAnswerMode,before,stem:next.stem||'',choices:next.choices,stemMissing:next.stemMissing,
       answers,answerMode:clean.answerMode,explanation:clean.explanation,references:clean.references,reason:clean.reason,patch:clean};
   }
@@ -165,6 +190,6 @@
       manualReview:ungraded ? true : replace ? false : base.manualReview,
       flag:ungraded ? true : replace ? false : base.flag, adminCorrection:active};
   }
-  return {key, validId, reference, normalize, basis, valid, effective, categories, statuses,
+  return {key, validId, reference, normalize, basis, valid, effective, categories, statuses,validFigure,figurePage,
     MISSING_STEM, missingPrompt, splitStatements, readingId, fixedChoices, explanationOf, comparePatch, detachedChoice};
 });

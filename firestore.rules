@@ -30,11 +30,21 @@ service cloud.firestore {
       let allowed=numbers[0:count];
       return a.size()>0 && a.size()<=count && a==allowed.removeAll(allowed.removeAll(a));
     }
+    // Store only the page number and a rectangle in ten-thousandths.
+    // An empty selection restores the original figure.
+    function figure(f) {
+      return f is list && (f.size()==0 || (f.size()==5
+        && f[0] is int && f[0]>=1 && f[0]<=1000
+        && f[1] is int && f[2] is int && f[3] is int && f[4] is int
+        && f[1]>=0 && f[2]>=0 && f[3]<=10000 && f[4]<=10000
+        && f[3] - f[1] >= 50 && f[4] - f[2] >= 50));
+    }
     function patchFields(d) {
       let missing=d.get('stemMissing',false);
       return cleanText(d.explanation,40000) && cleanText(d.reason,1000)
         && references(d.references) && d.references.size()==d.references.toSet().size()
         && (!('stem' in d) || cleanText(d.stem,8000))
+        && (!('figure' in d) || figure(d.figure))
         && missing is bool && missing==(d.get('stem','')=='원문에 발문이 복원되지 않았습니다.')
         && (!missing || d.answerMode=='ungraded')
         && (!('choices' in d) || (d.answerMode!='keep' && d.choices is list && choices(d.choices)))
@@ -42,7 +52,7 @@ service cloud.firestore {
           || (d.answerMode=='replace' && answerSet(d.answers,'choices' in d ? d.choices.size() : 20)));
     }
     function patch(d) {
-      return d is map && d.keys().hasOnly(['explanation','reason','references','answerMode','answers','stem','choices','stemMissing'])
+      return d is map && d.keys().hasOnly(['explanation','reason','references','answerMode','answers','stem','choices','stemMissing','figure'])
         && patchFields(d);
     }
     function namedMember(name) {
@@ -51,11 +61,12 @@ service cloud.firestore {
     function communityEdit(d,key) {
       return namedMember(d.editorName) && !('reporterName' in d) && d.enabled && realQuestion(key)
         && (resource==null || (d.basis==resource.data.basis
-          && d.diff(resource.data).affectedKeys().hasAny(['stem','choices','stemMissing','answerMode','answers','explanation','enabled'])));
+          && (d.get('figure',[])!=resource.data.get('figure',[])
+            || d.diff(resource.data).affectedKeys().hasAny(['stem','choices','stemMissing','answerMode','answers','explanation','enabled']))));
     }
     function independentEdit(d,key) {
       return d.keys().hasOnly(['sid','no','basis','explanation','reason','references','answerMode','answers',
-          'stem','choices','stemMissing','editorName','enabled','revision','updatedAt'])
+          'stem','choices','stemMissing','figure','editorName','enabled','revision','updatedAt'])
         && d.basis is string && d.basis.matches('^[a-f0-9]{64}$')
         && ('editorName' in d ? communityEdit(d,key) : admin()) && patchFields(d);
     }
@@ -66,9 +77,10 @@ service cloud.firestore {
         ? (('stem' in d || p.stem==p.beforeStem) && ('choices' in d || p.choices==p.beforeChoices)
           && p.stemMissing==d.get('stemMissing','stem' in d ? false : p.beforeStemMissing)
           && (d.answerMode!='keep' || p.answers==p.beforeAnswers))
-        : d.diff(resource.data).affectedKeys().hasAny(category in ['문제·선지','그림·표','정답']
-          ? ['stem','choices','stemMissing','answerMode','answers']
-          : ['stem','choices','stemMissing','answerMode','answers','explanation']);
+        : (d.get('figure',[])!=resource.data.get('figure',[])
+          || d.diff(resource.data).affectedKeys().hasAny(category in ['문제·선지','그림·표','정답']
+            ? ['stem','choices','stemMissing','answerMode','answers']
+            : ['stem','choices','stemMissing','answerMode','answers','explanation']));
     }
     function creditedReport(id,key,d) {
       let old=get(/databases/$(database)/documents/reports/$(id)).data;
@@ -183,16 +195,23 @@ service cloud.firestore {
     }
     // Private proposals may be accepted unchanged or edited with a distinct
     // receipt. Neither a reply nor a handoff publishes a correction.
+    function figurePreview(p,path) {
+      let previous=(p.revision>0 && get(path).data.enabled) ? get(path).data.get('figure',[]) : [];
+      let next=p.patch.get('figure',[]);
+      return p.keys().hasAny(['beforeFigure','figure'])
+        ? p.beforeFigure==previous && p.figure==next : previous==next;
+    }
     function comparisonChanged(p,category) {
       return p.stem!=p.beforeStem || p.stemMissing!=p.beforeStemMissing || p.choices!=p.beforeChoices
         || p.answers!=p.beforeAnswers || (p.answerMode=='ungraded')!=(p.beforeAnswerMode=='ungraded')
+        || p.get('figure',[])!=p.get('beforeFigure',[])
         || (!(category in ['문제·선지','그림·표','정답']) && p.explanation!=p.before);
     }
     function manualProposal(p,key,category) {
       let path=/databases/$(database)/documents/corrections/$(key);
       return p is map && p.keys().hasOnly(['id','manual','patch','basis','revision','beforeStem','beforeChoices',
           'beforeStemMissing','beforeAnswers','beforeAnswerMode','before','stem','choices','stemMissing','answers',
-          'answerMode','explanation','references','reason'])
+          'answerMode','explanation','references','reason','figure','beforeFigure'])
         && p.manual==true && p.id is string && p.id.matches('^[a-fA-F0-9]{8}(-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}$')
         && p.basis is string && p.basis.matches('^[a-f0-9]{64}$')
         && p.revision is int && p.revision==(exists(path) ? get(path).data.revision : 0)
@@ -201,7 +220,8 @@ service cloud.firestore {
         && p.explanation==p.patch.explanation && p.reason==p.patch.reason && p.references==p.patch.references
         && p.answerMode==p.patch.answerMode && (p.answerMode=='keep' || p.answers==p.patch.answers)
         && p.stem==p.patch.get('stem',p.stem) && p.choices==p.patch.get('choices',p.choices)
-        && p.stemMissing==p.patch.get('stemMissing',p.stemMissing) && comparisonChanged(p,category);
+        && p.stemMissing==p.patch.get('stemMissing',p.stemMissing)
+        && figurePreview(p,path) && comparisonChanged(p,category);
     }
     function sendProposal(d,old) {
       return old.status in ['open','reviewing'] && old.get('automation',{}).get('phase','')!='approval'
@@ -257,9 +277,10 @@ service cloud.firestore {
       return old.automation.phase in ['approval','admin'] && pendingOffer(old) && old.proposal.patch is map
         && d.moderatorNote==(old.automation.phase=='admin' && p.patch==old.proposal.patch
           ? '확인하신 수정안을 문항에 반영했습니다.' : '직접 다듬은 수정안을 문항에 반영했습니다.')
-        // Keep the active offer ID and all of its original "before" fields.
+        // Keep the active offer ID. The figure preview is separately
+        // checked against the current version, including newly added crops.
         && p.diff(old.proposal).affectedKeys().hasOnly(['manual','basis','revision','patch','stem','choices',
-          'stemMissing','answers','answerMode','explanation','references','reason'])
+          'stemMissing','answers','answerMode','explanation','references','reason','figure','beforeFigure'])
         && (old.proposal.get('manual',false)
           ? old.approvalRequested==false && p.basis==old.proposal.basis && p.revision==old.proposal.revision
           : workerOffer(id,old,p));
@@ -308,7 +329,8 @@ service cloud.firestore {
       return d.automation=={'phase':'applied'} && d.updatedAt==request.time && d.approvalRequested==false
         && d.appliedRevision==p.revision+1 && c.enabled && c.updatedAt==request.time
         && c.revision==d.appliedRevision && c.basis==p.basis
-        && c.diff(p.patch).affectedKeys().hasOnly(['sid','no','revision','basis','updatedAt','enabled','reporterName'])
+        && c.get('figure',[])==p.patch.get('figure',[])
+        && c.diff(p.patch).affectedKeys().hasOnly(['sid','no','revision','basis','updatedAt','enabled','reporterName','figure'])
         && (d.get('reporterEdited',false)==true
           ? reporterEdit(d,old,id,key,p)
           : d.get('adminReviewed',false)==true && d.moderatorNote=='관리자가 검수한 수정안을 문항에 반영했습니다.'

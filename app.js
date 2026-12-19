@@ -932,7 +932,11 @@
       : '정답이 확정되지 않아 자동 채점하지 않습니다. 해설을 확인해 주세요.'));
     else if (item.questionNotice && !editedStem && !editedChoices) card.append(el('p', {class:'source-label question-notice'}, item.questionNotice));
     if (staleGrading(item)) card.append(el('p', {class:'source-label grading-revised'}, '지문, 보기 또는 채점 기준이 바뀐 문항입니다. 이전 학습 기록은 보관되어 있으며, 현재 기준으로 다시 풀 수 있습니다.'));
-    if (item.questionFigureRegions?.length) {
+    const correctedFigure=window.SCHContentCore.figurePage(item,item.adminCorrection?.figure);
+    if (correctedFigure) {
+      card.append(el('div',{class:'question-figures corrected-figure'},
+        renderSourceFigure(correctedFigure,item.no+'번 문제 그림')));
+    } else if (item.questionFigureRegions?.length) {
       card.append(el('div', {class:'question-figures'}, item.questionFigureRegions.map((region,i) =>
         renderSourceFigure(region, `${item.no}번 문제 그림 ${i+1}`))));
     } else if (item.images?.length && !item.hideQuestionFigures) {
