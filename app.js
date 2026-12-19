@@ -508,6 +508,8 @@
     return readingZone(item,item.learnerPreviousQuestion ? 'learner-stem' : item.questionRevision ? 'revised-stem' : 'stem');
   }
   function choiceZone(item,i) {
+    // 424 changed only its stem. Highlight offsets in its five choices still match.
+    if(item.questionRevision==='pm-424-mcq')return readingZone(item,'ch-'+i);
     const prefix = item.editorialPreviousChoices && item.editorialPreviousChoices[i] !== item.choices[i]
       ? 'editorial-' : item.learnerPreviousQuestion ? 'learner-' : item.questionRevision ? 'revised-' : '';
     return readingZone(item,`${prefix}ch-${i}`);
@@ -932,8 +934,12 @@
     const editedChoices = original && JSON.stringify(original.choices) !== JSON.stringify(item.choices);
     const displayStem = !editedStem && isSingle() && reading ? reading.trim(item,'stem') : item.stem;
     const stemTables = visibleTables(item.sourceTables?.question,displayStem,item.stem);
-    const ox=item.oxAnswers && !editedStem && !item.choices.length && !item.stemMissing &&
-      (!item.adminCorrection || item.adminCorrection.explanation===item.learnerExplanation);
+    const ox=item.oxAnswers && !item.choices.length && !item.stemMissing &&
+      item.stem.split(' / ').length===item.oxAnswers.length+1;
+    // A revised solution may override the imported key. Keep the input rows
+    // and defer to the published explanation when that happens.
+    const keepOxKey=!editedStem && (!item.adminCorrection ||
+      item.adminCorrection.explanation===item.learnerExplanation);
     const written = item.shortAnswer && !item.choices.length && !item.stemMissing;
     const ungraded = item.stemMissing || (!written && item.adminCorrection?.answerMode === 'ungraded');
     const manual = selfReview(item);
@@ -981,7 +987,7 @@
       ]),
       renderSharedCase(item.sharedCase),
       // Table offsets and statement locations refer to the original text only.
-      ox ? renderOx(item,rec,showAnswer) : el("div", { class: editedStem ? "stem-zone structured-stem" : "stem-zone", "data-hl-zone": editedStem ? 'admin-stem-'+window.SCHContentCore.readingId(item.stem) : stemZone(item) },
+      ox ? renderOx(item,rec,showAnswer && keepOxKey) : el("div", { class: editedStem ? "stem-zone structured-stem" : "stem-zone", "data-hl-zone": editedStem ? 'admin-stem-'+window.SCHContentCore.readingId(item.stem) : stemZone(item) },
         editedStem ? renderStem(item.stem) : renderStem(displayStem, stemTables, itemKey(item))),
     );
 
@@ -1233,8 +1239,9 @@
             : el('a', {href:'?' + new URLSearchParams({subject:item.sid,question:part.no})}, label));
         })),
       ]));
-      if (item.sourcePair) {
-        const other = window.SCHContent.questions.get(window.SCHContentCore.key(item.sid,item.sourcePair));
+      const pair=item.sourcePair || (item.questionRevision==='pm-424-mcq'?'424-1':item.oxAnswers?'424':null);
+      if (pair) {
+        const other = window.SCHContent.questions.get(window.SCHContentCore.key(item.sid,pair));
         if (other) expWrap.append(el('p',{class:'source-pair'},el('a',{
           href:'?' + new URLSearchParams({subject:other.sid,question:other.no})
         }, `따로 풀기 · ${Groups.number(other)}번 · ${other.source}`)));
