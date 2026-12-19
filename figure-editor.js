@@ -81,7 +81,12 @@
       if(!adjust.hidden)controls.forEach((input,i)=>input.value=String(value[i+1]/100));
       summary.textContent=C.hiddenFigure(value)?'문제 그림 없음 · 변경하기':
         value?.length?'문제 그림 편집 · '+value[0]+'쪽':'문제 그림 추가·교체·삭제';
+      const hasBase=!!(recommended||q.questionFigureRegions?.length||!q.hideQuestionFigures&&
+        q.images?.some(src=>!q.sourceTableImages?.question?.includes(src)));
+      quick.hidden=!hasBase&&!initial?.length&&!value?.length;
       hide.disabled=C.hiddenFigure(value);
+      hide.textContent=hide.disabled?'문제 그림 없음':'문제 그림 없애기';
+      restore.disabled=!value?.length;
       result.replaceChildren(preview(q,value));
     }
     function set(v){
@@ -92,7 +97,10 @@
     pageSelect.onchange=()=>{page=Number(pageSelect.value);show();};
     const hide=btn('문제 그림 없애기',()=>set(['hidden']));
     hide.className='crop-remove';
-    bar.append(hide,btn('기본 그림으로 복원',()=>set([])),btn('선택 취소',()=>set(initial)));
+    const quick=element('div',null,'crop-bar');
+    const restore=btn('기본 그림으로 복원',()=>set([]));
+    quick.append(hide,restore);
+    bar.append(btn('선택 취소',()=>set(initial)));
     if(max)bar.append(pageSelect);
     const point=e=>{
       const r=stage.getBoundingClientRect();
@@ -123,7 +131,7 @@
     details.append(bar,notice,result);
     if(max)details.append(stage,btn('숫자로 영역 지정',()=>set([page,1000,2500,9000,7500])),adjust);
     details.ontoggle=()=>{if(details.open)show();};
-    host.append(details);paint();
+    host.append(quick,details);paint();
     return {read:()=>value?.slice()};
   }
   // Use the same row and cell separators as the study screen. Delimiters

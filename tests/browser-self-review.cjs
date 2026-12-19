@@ -141,9 +141,13 @@ async function checkControls(card,selected){
     assert.match(await written.innerText(),/주관식/);
     assert.doesNotMatch(await written.innerText(),/RR\s*=|답 2|②|= 2/);
     await written.getByRole('button',{name:'해설 보기',exact:true}).tap();
-    assert.match(await written.locator('.explain').innerText(),/답 2[\s\S]*\(30\/1,500\) ÷ \(20\/2,000\) = 2/);
+    const solution=written.locator('.explain .source-explanation').first();
+    await solution.scrollIntoViewIfNeeded();
+    await solution.waitFor({state:'visible'});
+    assert.match(await solution.textContent(),/답 2[\s\S]*\(30\/1,500\) ÷ \(20\/2,000\) = 2/);
     const writtenRecord=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('dapchigi.progress.v1')).pm['78']);
     assert.deepEqual(await writtenRecord(),{picked:[2],ok:true,attempts:1});
+    await control(written,'exclude').scrollIntoViewIfNeeded();
     await control(written,'exclude').tap();
     assert.equal((await writtenRecord()).self,true);
     assert.equal((await writtenRecord()).attempts,2);
