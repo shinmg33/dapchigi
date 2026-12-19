@@ -471,7 +471,7 @@ const errors=[],pages=[];let browser,env;
  assert.ok(await reader.evaluate(()=>{
    const base=SCHContent.originals.get('ob~211'),q=SCHContent.questions.get('ob~211');
    return q.stem.replaceAll(' ','')===base.stem.replaceAll(' ','')&&q.stem.length===base.stem.length-7&&
-     q.answer.join()==='1'&&JSON.stringify(q.choices)===JSON.stringify(base.choices)&&
+     q.gradingVersion===base.gradingVersion&&q.answer.join()==='1'&&JSON.stringify(q.choices)===JSON.stringify(base.choices)&&
      SCHContentCore.explanationOf(q)===SCHContentCore.explanationOf(base)&&q.adminCorrection.reporterName==='문항검토자';
  }));
  console.log('Verified seven spacing fixes on approval and unchanged answers on second device.');

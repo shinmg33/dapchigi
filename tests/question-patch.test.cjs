@@ -102,3 +102,13 @@ test('spacing fallback only repairs known broken terms, preserving all other cur
   assert.equal(C.spacingDraft(current,{...q,stemMissing:true}),null);
   assert.equal(C.spacingDraft(current,{...q,stem:'잘못 된 투 여, 10 mg, 호흡 수 증가'}),null);
 });
+
+test('a pure Korean spacing repair keeps bank attempts while units, wording and answer edits still invalidate',()=>{
+  const item={...base,stem:'활 력징후는? (1 mg) 이었다.',choices:['조 산아','다른 보기']};
+  const spaced={...draft,stem:'활력징후는? (1 mg)이었다.',choices:['조산아','다른 보기'],answers:[1]};
+  const version=change=>C.effective(item,live(item,{...spaced,...change})).gradingVersion;
+  assert.equal(version({}),item.gradingVersion);
+  for(const change of [{answers:[2]},{stem:'활력징후는? (1mg)이었다.'},{stem:'활력징후는? (2 mg)이었다.'},{choices:['다른 보기','조산아']}]){
+    assert.notEqual(version(change),item.gradingVersion);
+  }
+});

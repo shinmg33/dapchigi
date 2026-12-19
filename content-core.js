@@ -201,6 +201,10 @@
     for (let i = 0; i < text.length; i++) id = Math.imul(id ^ text.charCodeAt(i),16777619);
     return (id >>> 0).toString(36);
   }
+  // A line-wrap repair on an otherwise unchanged bank item must not
+  // return it to the unsolved list. Keep numbers, units and newlines exact.
+  const gradingText=s=>typeof s==='string'?s.replace(/([가-힣)]) +(?=[가-힣])/g,'$1'):s;
+  const sameGradingText=(a,b)=>a===b||gradingText(a)===gradingText(b);
   function effective(base, correction) {
     const active = correction?.enabled ? correction : null;
     const stem = active?.stem ?? base.stem;
@@ -210,7 +214,8 @@
     const replace = active?.answerMode === 'replace';
     const answer = ungraded ? [] : (replace ? active.answers : base.answer).slice();
     const changed = JSON.stringify(answer.slice().sort((a,b)=>a-b)) !== JSON.stringify(base.answer.slice().sort((a,b)=>a-b));
-    const edited = stem !== base.stem || JSON.stringify(choices) !== JSON.stringify(base.choices);
+    const edited = !sameGradingText(stem,base.stem) || choices.length!==base.choices.length ||
+      choices.some((choice,i)=>!sameGradingText(choice,base.choices[i]));
     const suffix = edited ? '-q'+readingId(JSON.stringify([stem,choices])) : '';
     const gradingVersion = active && (edited || changed || ungraded)
       ? `admin-${active.basis}-${ungraded ? 'ungraded' : answer.join('-')}${suffix}` : base.gradingVersion;

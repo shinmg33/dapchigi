@@ -390,6 +390,7 @@
   // Align on the unchanged characters so a space is visible even on a
   // narrow screen. Include the surrounding word on both sides of the gap.
   function spacingSummary(p){
+    let total=0;
     const rows=[],fields=[[p.beforeStem,p.stem],[p.before,p.explanation]];
     if(p.choices&&p.beforeChoices){
       if(p.choices.length!==p.beforeChoices.length)return null;
@@ -401,24 +402,25 @@
       let i=0,j=0,x=0,y=0;
       while(i<a.length||j<b.length){
         if(a[i]===b[j]){
-          if(/\s/.test(a[i])){x=i+1;y=j+1;}
+          if(/[\s(]/.test(a[i])){x=i+1;y=j+1;}
           i++;j++;continue;
         }
         while(a[i]===' ')i++;
         while(b[j]===' ')j++;
-        while(i<a.length&&j<b.length&&a[i]===b[j]&&!/\s/.test(a[i])){i++;j++;}
-        rows.push([a.slice(x,i),b.slice(y,j)]);
+        while(i<a.length&&j<b.length&&a[i]===b[j]&&!/[\s(]/.test(a[i])){i++;j++;}
+        if(rows.length<20)rows.push([a.slice(x,i),b.slice(y,j)]);
+        total++;
       }
     }
     if(!rows.length)return null;
     const box=node('div',null,'rp-spaces');
-    box.append(node('strong','띄어쓰기 '+rows.length+'곳'));
-    for(const [before,after] of rows.slice(0,20)){
+    box.append(node('strong','띄어쓰기 '+total+'곳'));
+    for(const [before,after] of rows){
       const line=node('div');
       line.append(node('span',before),node('span','→'),node('b',after));
       box.append(line);
     }
-    if(rows.length>20)box.append(node('small','나머지 변경은 아래 전문에서 확인해 주세요.'));
+    if(total>20)box.append(node('small','나머지 변경은 아래 전문에서 확인해 주세요.'));
     return box;
   }
   function comparison(p,q){
@@ -485,7 +487,7 @@
   }
   function actions(r,box){
     box.replaceChildren();
-    if(waitingForVote(r)&&box.closest('#reportExisting')){
+    if(waitingForVote(r)&&progress&&box.closest('#reportExisting')){
       const inspect=node('button','수정안 확인하기');
       inspect.type='button';inspect.className='rp-review-own';
       inspect.onclick=()=>{if(sameReport(r)){document.getElementById('reportDialog').close();progress.open(r);}};
