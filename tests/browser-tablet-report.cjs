@@ -48,6 +48,8 @@ let env,browser,page;
     assert.equal(saved.data().reporterName,name);
   });
   await p.setViewportSize({width:800,height:1280});
+  await p.locator('#reportDialog').waitFor({state:'hidden'});
+  await trigger.tap();await p.getByRole('radio',{name:'기타',exact:true}).tap();
   assert(await send.isDisabled());assert.match(await send.textContent(),/초 후/);
   await input.fill('수정 제보');if(await send.isEnabled())await send.tap();
   await p.waitForTimeout(320);

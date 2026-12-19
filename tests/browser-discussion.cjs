@@ -73,7 +73,7 @@ let browser,a,b,env;
  await a.getByRole('radio',{name:'기타',exact:true}).check();
  await a.locator('#reportMessage').fill('테스트 제보');await a.locator('#reportSend').click();
  await a.waitForFunction(()=>document.querySelector('#accountCredit').textContent==='1');
- await a.locator('#reportClose').click();await a.locator('#openAccount').click();
+ await a.locator('#reportDialog').waitFor({state:'hidden'});await a.locator('#openAccount').click();
  await shot(a,'activity-account');
  await a.locator('#progressDetails summary').click();assert.equal(await a.locator('#subjectMeters li').count(),19);
  assert.match(await a.locator('#subjectMeters').innerText(),/병리학\s+0 \/ 112/);

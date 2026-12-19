@@ -34,6 +34,12 @@ function stubInbox(){
   });
   const auth={get currentUser(){return state.user;}};
   window.SCHContent={...original,state,auth,db,submitReport:async(q,category,message)=>sent.push([q.sid,q.no,category,message])};
+  window.SCHContent.deferToAdmin=async r=>{
+    const path='reports/'+r.uid+'~'+r.sid+'~'+r.no,latest=store.get(path);
+    if(!latest||!latest.lastSubmittedAt.isEqual(r.lastSubmittedAt)||latest.proposal.id!==r.proposal.id||latest.vote)
+      throw Error('이미 응답했거나 수정안이 바뀌었어요.');
+    votes.push([path,'admin',r.proposal.id]);
+  };
   const start=Date.now()-60000;
   const stamp=t=>({toMillis:()=>start+t,toDate:()=>new Date(start+t),isEqual:other=>start+t===other?.toMillis()});
   window.feed={
@@ -129,7 +135,8 @@ async function test(browser,url){
   assert.equal(await field.inputValue(),'.');
   await page.locator('#reportSend').click();
   await page.waitForFunction(()=>document.querySelector('#reportStatus').textContent.includes('접수했습니다'));
-  await page.locator('#reportClose').click();
+  await page.locator('#reportDialog').waitFor({state:'hidden'});
+  await page.locator('#reportNotice').waitFor();
   assert.deepEqual(await page.evaluate(()=>window.feed.sent[0].slice(2)),['기타','.']);
   await emit([active],{hasPendingWrites:true});await stage(null);
   await emit([active],{fromCache:true});await stage(null);
@@ -204,7 +211,8 @@ async function test(browser,url){
   const request={phase:'approval',proposal,submitted:-180000000,at:-179997000};
   const otherRequest={...request,no:'114',proposal:{...proposal,id:'2f5b3e2a-5392-4814-9e96-10314529aa38'}};
   const agree=detail.getByRole('button',{name:'이대로 반영하기',exact:true});
-  const hold=detail.getByRole('button',{name:'관리자의 검토가 필요합니다',exact:true});
+  const hold=detail.getByRole('button',{name:'관리자에게 맡기기',exact:true});
+  const notice=page.locator('#reportNotice button').filter({hasText:'AI 수정안이 완성됐어요'});
   const later=detail.getByRole('button',{name:'나중에',exact:true});
   const votes=()=>page.evaluate(()=>window.feed.votes);
   await emit([request],{fromCache:true});
@@ -215,6 +223,9 @@ async function test(browser,url){
   await emit([request,otherRequest]);await stage('수정안 도착');
   assert.ok(!await detail.isVisible());
   await page.locator('#reportClose').click();
+  await notice.waitFor();
+  assert.ok(!await detail.isVisible(),'a new proposal must not interrupt studying');
+  await notice.click();
   await detail.waitFor();
   assert.equal(await detail.locator('.rp-before p').textContent(),proposal.before);
   assert.equal(await detail.locator('.rp-after p').textContent(),proposal.explanation);
@@ -243,16 +254,17 @@ async function test(browser,url){
   await emit([applied,otherRequest]);await stage('문항 반영 완료');
   await detail.locator('select').selectOption('ob~114');
   await hold.click();
-  await emit([{...otherRequest,vote:'X',voteId:otherRequest.proposal.id,at:9000}]);
-  await stage('보류 전달 중');
+  await emit([{...otherRequest,phase:'admin',at:9000}]);
+  await stage('관리자 검수 대기');
   assert.ok(!await hold.isVisible());
-  assert.deepEqual((await votes()).at(-1),['reports/owner~ob~114','X',otherRequest.proposal.id]);
+  assert.deepEqual((await votes()).at(-1),['reports/owner~ob~114','admin',otherRequest.proposal.id]);
   await page.keyboard.press('Escape');
   await page.locator('#reportProgress[aria-expanded=false]').waitFor();
   // A new proposal for the same question is a fresh popup. A stale screen
   // cannot approve it after a competing account action or resubmission.
   const newer={...request,at:10000,proposal:{...proposal,id:'6b25e341-65d5-4494-8811-488d88001387'}};
   await emit([newer]);
+  await notice.click();
   await detail.waitFor();
   await agree.focus();
   const latest={...newer,at:11000,proposal:{...proposal,id:'97749fa3-e284-450b-b38c-570ce3b82065'}};
@@ -316,13 +328,14 @@ async function test(browser,url){
   await submit.click();
   assert.deepEqual(await page.evaluate(()=>window.feed.sent.at(-1).slice(2)),['문제·선지','[원문 대조] 앱에 옮긴 내용이 원문과 달라요.']);
   await login('first');
+  await page.locator('.report-question').first().click();
   assert.ok(await custom.isChecked());
   assert.equal(await field.inputValue(),'저장할 제보');
   await source.check();
   assert.ok(await field.isHidden());
   await submit.click();
   assert.deepEqual(await page.evaluate(()=>window.feed.sent.at(-1).slice(2)),['해설','[원문 검토] 원문 자체의 정답이나 해설을 검토해 주세요.']);
-  await page.locator('#reportClose').click();await page.locator('.report-question').first().click();
+  await page.locator('.report-question').first().click();
   assert.ok(await custom.isChecked());
   assert.equal(await field.inputValue(),'저장할 제보');
   await page.evaluate(()=>{
@@ -336,10 +349,24 @@ async function test(browser,url){
   await page.waitForFunction(()=>document.querySelector('#reportSend').getBoundingClientRect().bottom<=visualViewport.height);
   await page.locator('#reportClose').click();
   await page.setViewportSize({width:390,height:844});
+  await login('multiple');
+  await page.locator('.report-question').first().click();
+  const issues=page.locator('#reportCopyOptions');
+  assert.ok(await issues.isHidden());
+  await copy.check();
+  for(const value of ['missing','table','choices','grouped','custom'])await issues.locator('[value="'+value+'"]').check();
+  assert.ok(await field.isVisible()&&await submit.isDisabled());
+  await field.fill('두 문제의 공통 자료를 원문대로 연결해 주세요.');
+  await page.locator('#reportClose').click();await page.locator('.report-question').first().click();
+  assert.equal(await issues.locator('input:checked').count(),5);
+  await submit.click();
+  const combined=await page.evaluate(()=>window.feed.sent.at(-1)[3]);
+  for(const phrase of ['[원문 대조]','발문','표','보기','묶음','두 문제의 공통 자료'])assert.ok(combined.includes(phrase),phrase);
   await login('demo');
   await emit([{...request,category:'문제·선지',message:'[원문 대조] 앱에 옮긴 내용이 원문과 달라요.',proposal:{...proposal,
     before:'정답은 2번입니다.',explanation:'복수 정답 문항입니다. 1번과 3번이 정답입니다.',
     reason:'원문 정답표와 대조한 가상 예시입니다.',references:[]}}]);
+  await notice.click();
   await detail.waitFor();
   await capture('feedback-approval');
   assert.deepEqual(errors,[]);

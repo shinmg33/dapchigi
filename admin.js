@@ -13,6 +13,7 @@
   const mode=value=>document.querySelector('[name=answerMode][value='+value+']');
   const selectedMode=()=>document.querySelector('[name=answerMode]:checked').value;
   const pendingVote=r=>r?.status==='reviewing'&&!r.approvalRequested&&r.automation?.phase==='approval';
+  const delegated=r=>r?.status==='reviewing'&&r.automation?.phase==='admin';
   const unresolved=r=>!!r&&['open','reviewing'].includes(r.status);
   const canPropose=r=>unresolved(r)&&!pendingVote(r);
   const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -25,7 +26,7 @@
   function editMode(context){
     editReport=context;
     $('reportEditContext').hidden=!context;
-    $('reportEditLabel').textContent=pendingVote(context)?'제보자 확인 대기 · 관리자 검수 가능':'제보 검수';
+    $('reportEditLabel').textContent=delegated(context)?'제보자가 관리자 검수에 맡긴 수정안':pendingVote(context)?'제보자 확인 대기 · 관리자 검수 가능':'제보 검수';
     $('reportEditMessage').textContent=context?contextText(context):'';
     $('loadSuggestion').hidden=!context?.suggestion;
     $('loadSuggestion').textContent=context?.approvalRequested?'반영 요청 확인':'제보자 수정안 불러오기';
@@ -304,7 +305,7 @@
       $('editorVersion').textContent=published?'정정 '+revision+'판 · '+(published.enabled?'게시 중':'게시 중단')+' · '+date(published.updatedAt)+
         (mismatch?' · 원문과 달라 기존 정정이 적용되지 않습니다. 현재 기본 문항을 확인해 주세요.':''):'아직 정정된 내용이 없습니다.';
       $('editorStatus').textContent='';controls();
-      if((pendingVote(editReport)||editReport?.approvalRequested)&&editReport.proposal){
+      if((pendingVote(editReport)||delegated(editReport)||editReport?.approvalRequested)&&editReport.proposal){
         if(proposalCurrent(editReport.proposal)){
           restoreDraft(editReport.approvalRequested?editReport.suggestion:proposalDraft(editReport.proposal),
             editReport.approvalRequested?'반영 요청안':'대기 중인 수정안',true);
@@ -663,7 +664,7 @@
       if(box.isConnected&&api.state.admin&&profile.exists)reporter.prepend(node('strong',profile.data().name+' · '));
     }).catch(()=>{});
     const heading=node('p'),summary=node('div',null,'reply-summary');
-    const compose=node('button',pendingVote(r)?'대기 중인 수정안 검수':r.approvalRequested?'반영 요청 확인':r.suggestion?'제보자 수정안 검토':'문항 직접 편집','edit-report');
+    const compose=node('button',delegated(r)?'위임받은 수정안 검수':pendingVote(r)?'대기 중인 수정안 검수':r.approvalRequested?'반영 요청 확인':r.suggestion?'제보자 수정안 검토':'문항 직접 편집','edit-report');
     compose.type='button';compose.hidden=!item||!unresolved(r);compose.onclick=b.onclick;
     const locked=pendingVote(r)||r.approvalRequested;
     const edit=node('button','답변 수정'),form=node('div',null,'reply-form'),status=node('select');
@@ -692,7 +693,7 @@
     function display(editing,request=false){
       asking=request;
       const phase=r.automation?.phase;
-      const label=r.approvalRequested?'반영 요청 도착':pendingVote(r)?'제보자 승인 대기':
+      const label=delegated(r)?'관리자 검수 요청':r.approvalRequested?'반영 요청 도착':pendingVote(r)?'제보자 승인 대기':
         phase==='clarify'?'추가 설명 대기':phase==='changes'?'수정 요청 도착':C.statuses[r.status];
       heading.textContent=label+' · '+r.category+' · '+date(r.lastSubmittedAt);
       summary.hidden=!r.moderatorNote||(editing&&!request&&!locked);

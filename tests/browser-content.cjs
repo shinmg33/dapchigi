@@ -66,7 +66,8 @@ const errors=[],pages=[];let browser,env;
  assert.match(await learner.locator('#reportMessage').inputValue(),/원문/);
  await learner.locator('#reportSend').click();await learner.waitForFunction(()=>document.querySelector('#reportStatus').textContent.includes('접수했습니다'));
  assert.equal(await learner.evaluate(async()=> (await SCHContent.db.doc('reports/'+SCHContent.state.user.uid+'~an~pdf-0340').get({source:'server'})).data().reporterName),'문항검토자');
- await learner.screenshot({path:path.join(out,'report-mobile.png'),fullPage:false});await learner.locator('#reportClose').click();
+ await learner.locator('#reportDialog').waitFor({state:'hidden'});
+ await learner.screenshot({path:path.join(out,'report-mobile.png'),fullPage:false});
  // Non-admin remains locked out, including direct navigation.
  const memberAdmin=await learner.context().newPage();pages.push(memberAdmin);await memberAdmin.goto(base+'admin.html');await memberAdmin.waitForFunction(()=>window.SCHContent.state.user);assert(await memberAdmin.locator('#adminWorkspace').isHidden());await memberAdmin.close();
  await admin.goto(base+'admin.html?subject=an&question=pdf-0340');await admin.waitForFunction(()=>window.SCHContent?.auth);await login(admin,editor);await admin.waitForFunction(()=>!document.querySelector('#adminWorkspace').hidden);
@@ -196,6 +197,7 @@ const errors=[],pages=[];let browser,env;
  await admin.locator('#editReason').fill('원문과 다시 대조');
  await admin.locator('#previewCorrection').click();await admin.locator('#publishCorrection').click();
  const receipt=learner.locator('#reportProgressDetail');
+ await learner.locator('#reportNotice button').filter({hasText:'수정안이 도착했어요'}).click();
  await receipt.locator('.rp-votes [data-vote="O"]').waitFor();
  assert.match(await receipt.locator('.rp-before').innerText(),/가상 검증용/);
  assert.match(await receipt.locator('.rp-after').innerText(),/제보로 다시 수정한 질문/);

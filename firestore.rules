@@ -63,12 +63,13 @@ service cloud.firestore {
       let old=get(/databases/$(database)/documents/reports/$(id)).data;
       let r=getAfter(/databases/$(database)/documents/reports/$(id)).data;
       // The reports rule binds the public content to this receipt. A fresh
-      // admin edit has not passed sendProposal, so validate its draft here
+      // admin or reporter edit has not passed sendProposal, so validate it here
       // to keep the expression budget of each individual write bounded.
       return old.status in ['open','reviewing'] && id==old.uid+'~'+key && id.matches('^[^/]+$')
         && r.updatedAt==request.time && r.status=='resolved' && r.appliedRevision==d.revision
         && (resource==null || d.basis==resource.data.basis)
-        && (!r.get('adminReviewed',false) || patch(r.appliedProposal.patch))
+        && (!(r.get('adminReviewed',false) || r.get('reporterEdited',false)) || patch(r.appliedProposal.patch))
+        && (!r.get('reporterEdited',false) || realQuestion(key))
         && ('reporterName' in old ? d.reporterName==old.reporterName && validName(d.reporterName)
              && get(profile(old.uid)).data.name==d.reporterName : !('reporterName' in d));
     }
@@ -169,8 +170,8 @@ service cloud.firestore {
       allow create: if admin() && validDraft(request.resource.data);
       allow update: if admin() && resource.data.state!='requested' && validDraft(request.resource.data);
     }
-    // A manual proposal is private. A reporter can accept exactly that patch
-    // or return it. A reply alone cannot change a report to "applied".
+    // Private proposals may be accepted unchanged or edited with a distinct
+    // receipt. Neither a reply nor a handoff publishes a correction.
     function comparisonChanged(p,category) {
       return p.stem!=p.beforeStem || p.stemMissing!=p.beforeStemMissing || p.choices!=p.beforeChoices
         || p.answers!=p.beforeAnswers || (p.answerMode=='ungraded')!=(p.beforeAnswerMode=='ungraded')
@@ -224,6 +225,35 @@ service cloud.firestore {
         && d.get('proposal',old.proposal)==old.proposal && (!('suggestion' in d) || d.suggestion==old.suggestion)
         && d.appliedProposal==old.proposal;
     }
+    function ownsOffer(old) {
+      return talkMember() && old.uid==me() && old.status=='reviewing' && old.moderatorNote==''
+        && old.get('automation',{}).get('phase','')=='approval' && old.proposal.id is string
+        && old.get('approvalRequested',false)==false && !old.keys().hasAny(['vote','voteId','votedAt']);
+    }
+    function deferToAdmin(d,old) {
+      return d.get('automation',{})=={'phase':'admin'} && d.updatedAt==request.time
+        && d.diff(old).affectedKeys().hasOnly(['automation','updatedAt']) && ownsOffer(old);
+    }
+    function workerOffer(id,old,p) {
+      let job=get(/databases/$(database)/documents/reviewJobs/$(id)).data;
+      return job.phase=='approval' && job.submission==old.lastSubmittedAt && job.proposalId==old.proposal.id
+        && job.patch==old.proposal.patch && job.revision==p.revision && job.basis==p.basis;
+    }
+    function reporterEdit(d,old,id,key,p) {
+      return ownsOffer(old) && old.proposal.patch is map && !d.get('adminReviewed',false)
+        && d.moderatorNote=='직접 다듬은 수정안을 문항에 반영했습니다.'
+        && d.diff(old).affectedKeys().hasOnly(['status','moderatorNote','automation','updatedAt',
+          'approvalRequested','appliedProposal','appliedRevision','proposal','suggestion','reporterEdited'])
+        && !d.keys().hasAny(['proposal','suggestion'])
+        && ('reporterName' in old || validName(get(profile(old.uid)).data.name))
+        // Keep the active offer ID and all of its original "before" fields.
+        && p.diff(old.proposal).affectedKeys().hasOnly(['manual','basis','revision','patch','stem','choices',
+          'stemMissing','answers','answerMode','explanation','references','reason'])
+        && (old.proposal.get('manual',false)
+          ? old.approvalRequested==false && p.basis==old.proposal.basis && p.revision==old.proposal.revision
+          : workerOffer(id,old,p))
+        && manualProposal(p,key,old.category);
+    }
     function adminDecision(d,old,key) {
       return admin() && d.adminReviewed==true
         && d.moderatorNote=='관리자가 검수한 수정안을 문항에 반영했습니다.'
@@ -241,8 +271,10 @@ service cloud.firestore {
         && d.appliedRevision==p.revision+1 && c.enabled && c.updatedAt==request.time
         && c.revision==d.appliedRevision && c.basis==p.basis
         && c.diff(p.patch).affectedKeys().hasOnly(['sid','no','revision','basis','updatedAt','enabled','reporterName'])
-        && (d.get('adminReviewed',false)==true && d.moderatorNote=='관리자가 검수한 수정안을 문항에 반영했습니다.'
-          ? adminDecision(d,old,key) : acceptedProposal(d,old))
+        && (d.get('reporterEdited',false)==true
+          ? reporterEdit(d,old,id,key,p)
+          : d.get('adminReviewed',false)==true && d.moderatorNote=='관리자가 검수한 수정안을 문항에 반영했습니다.'
+            ? adminDecision(d,old,key) : acceptedProposal(d,old))
         && getAfter(/databases/$(database)/documents/corrections/$(key)/history/$(string(c.revision))).data.reportId==id;
     }
     function reply(d,old) {
@@ -258,6 +290,7 @@ service cloud.firestore {
       allow update: if request.resource.data.status=='resolved' && resource.data.status in ['open','reviewing']
         && publishReviewed(request.resource.data,resource.data,key);
       allow update: if reporterVote();
+      allow update: if deferToAdmin(request.resource.data,resource.data);
       allow update: if manualVote(request.resource.data,resource.data);
       allow read: if request.auth != null && (resource.data.uid==request.auth.uid || admin());
       allow create: if member() && report(request.resource.data,key) && rate();

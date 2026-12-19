@@ -293,6 +293,106 @@ setLogLevel('silent');
    const closed=await adminFixture(no,{status,moderatorNote:'처리 완료'});
    await assertFails(closed.commit());
  }
+ // A final edit belongs to this proposal, distinct from accepting an unchanged
+ // patch or from publishing an unrelated community edit.
+ const handoff={automation:{phase:'admin'},updatedAt:serverTimestamp()};
+ const editedText='직접 다듬은 수정안을 문항에 반영했습니다.';
+ async function editable(no,{worker=false,uid='reporter',revision=0}={}){
+   const task=await pending(no,uid);
+   const id=task.ref.slice('reports/'.length),jobPath='reviewJobs/'+id;
+   const {manual,basis,revision:oldRevision,...comparison}=task.p;
+   if(worker)await env.withSecurityRulesDisabled(async context=>{
+     const db=context.firestore(),r=doc(db,task.ref);
+     const submission=(await getDoc(r)).data().lastSubmittedAt;
+     if(revision)await setDoc(doc(db,task.path),{...value,no,revision,editorName:'다른학생',
+       explanation:comparison.before,stem:comparison.beforeStem,choices:comparison.beforeChoices,answers:comparison.beforeAnswers});
+     await updateDoc(r,{proposal:comparison,approvalRequested:deleteField(),
+       automation:{phase:'approval',reviewAt:submission,writeAt:submission}});
+     await setDoc(doc(db,jobPath),{proposalId:comparison.id,phase:'approval',submission,basis,patch,revision,actor:'sch-codex'});
+   });
+   const edit=(db,{draft=finalPatch,preview={},change={},receipt={},...options}={})=>{
+     const p={...task.p,revision,...draft,patch:draft,...preview};
+     return task.post(db,{...options,change:{revision:revision+1,...draft,basis:p.basis,...change},
+       receipt:{moderatorNote:editedText,appliedRevision:revision+1,appliedProposal:p,
+         reporterEdited:true,approvalRequested:false,...receipt}});
+   };
+   async function verify(){
+     const r=(await getDoc(doc(aFor(uid),task.ref))).data();
+     const c=(await getDoc(doc(guest,task.path))).data();
+     const h=(await getDoc(doc(admin,task.path+'/history/'+(revision+1)))).data();
+     if(!r.reporterEdited||r.adminReviewed||r.status!=='resolved'||r.automation.phase!=='applied'||
+       r.appliedProposal.id!==comparison.id||r.appliedProposal.patch.stem!==finalPatch.stem||
+       r.appliedRevision!==revision+1||'proposal' in r||'suggestion' in r||
+       c.stem!==finalPatch.stem||c.reporterName!==r.reporterName||'editorName' in c||'editorUid' in c||
+       h.reportId!==id||h.editorUid!==uid||h.correction.stem!==c.stem)throw Error('Reporter edit not committed as shown');
+   }
+   return {...task,edit,jobPath,verify};
+ }
+ const manualEdit=await editable('pdf-0320');
+ for(const [db,actor] of [[b,'stranger'],[admin,'editor'],[nonGoogle,'reporter'],[guest,'reporter']])
+   await assertFails(manualEdit.edit(db,{actor}));
+ for(const skip of ['history','report','correction'])await assertFails(manualEdit.edit(a,{skip}));
+ for(const change of [{reporterName:'다른학생'},{editorName:report.reporterName},{answers:[1]},
+     {enabled:false},{explanation:'다른 해설'},{uid:'reporter'}])await assertFails(manualEdit.edit(a,{change}));
+ for(const preview of [{id:require('node:crypto').randomUUID()},{basis:'d'.repeat(64)},{revision:1},
+     {before:'변조'},{beforeStem:'변조?'},{manual:false},{explanation:'다른 해설'}])
+   await assertFails(manualEdit.edit(a,{preview}));
+ for(const receipt of [{reporterEdited:false},{moderatorNote:note},{message:'변조'},{adminReviewed:true},
+     {proposal},{suggestion:patch},{vote:'O'},{approvalRequested:true}])
+   await assertFails(manualEdit.edit(a,{receipt}));
+ await assertFails(manualEdit.edit(a,{meta:{reportId:id}}));
+ await assertFails(manualEdit.edit(a,{actor:'editor'}));
+ for(const invalid of [{answers:[21]},{references:['javascript:alert(1)']},{uid:'reporter'}])
+   await assertFails(manualEdit.edit(a,{draft:{...finalPatch,...invalid}}));
+ await assertSucceeds(manualEdit.edit(a),'reporter edits the active administrator proposal and resolves the report');
+ await manualEdit.verify();
+ await assertFails(manualEdit.edit(a));
+ await assertFails(updateDoc(doc(a,manualEdit.ref),handoff));
+ const workerEdit=await editable('pdf-0321',{worker:true,revision:1});
+ await assertFails(getDoc(doc(a,workerEdit.jobPath)));
+ let job;
+ await env.withSecurityRulesDisabled(async context=>{job=(await getDoc(doc(context.firestore(),workerEdit.jobPath))).data();});
+ const replaceJob=data=>env.withSecurityRulesDisabled(context=>setDoc(doc(context.firestore(),workerEdit.jobPath),data));
+ for(const changed of [{phase:'decision'},{submission:Timestamp.fromMillis(1)},{proposalId:'obsolete'},
+     {patch:finalPatch},{revision:0},{basis:'e'.repeat(64)}]){
+   await replaceJob({...job,...changed});
+   await assertFails(workerEdit.edit(a));
+ }
+ await replaceJob(job);
+ await assertSucceeds(workerEdit.edit(a),'reporter edits a current worker proposal with 20 choices and five references');
+ await workerEdit.verify();
+ const privateEdit=await editable('pdf-0322',{uid:'legacy'});
+ await assertFails(privateEdit.edit(legacy));
+ await env.withSecurityRulesDisabled(context=>setDoc(doc(context.firestore(),'talkProfiles/legacy'),{name:'기존학생'}));
+ await assertFails(privateEdit.edit(legacy,{change:{reporterName:'기존학생'}}));
+ await assertSucceeds(privateEdit.edit(legacy),'legacy reporter with a profile edits without making their identity public');
+ await privateEdit.verify();
+ for(const worker of [true,false]){
+   const t=await editable(worker?'pdf-0323':'pdf-0324',{worker});
+   for(const db of [b,admin,guest,nonGoogle])await assertFails(updateDoc(doc(db,t.ref),handoff));
+   for(const change of [{proposal:deleteField()},{message:'변조'},{automation:{phase:'admin',flag:true}},
+       {status:'resolved'},{moderatorNote:'fake'},{updatedAt:Timestamp.fromMillis(1)}])
+     await assertFails(updateDoc(doc(a,t.ref),{...handoff,...change}));
+   await assertSucceeds(updateDoc(doc(a,t.ref),handoff),'reporter hands off an active '+(worker?'worker':'administrator')+' proposal');
+   const handed=(await getDoc(doc(a,t.ref))).data();
+   if(handed.proposal.id!==t.p.id||handed.status!=='reviewing'||handed.automation.phase!=='admin'||
+      (await getDoc(doc(guest,t.path))).exists())throw Error('Handoff must retain the offer and publish nothing');
+   await assertFails(updateDoc(doc(a,t.ref),handoff));
+   await assertFails(t.edit(a));
+   await assertFails(t.post(a));
+ }
+ const voted=await editable('pdf-0325',{worker:true});
+ await assertSucceeds(updateDoc(doc(a,voted.ref),{vote:'O',voteId:voted.p.id,votedAt:serverTimestamp(),updatedAt:serverTimestamp()}));
+ await assertFails(voted.edit(a));
+ await assertFails(updateDoc(doc(a,voted.ref),handoff));
+ const requested=await editable('pdf-0326');
+ await assertSucceeds(updateDoc(doc(a,requested.ref),accept));
+ await assertFails(requested.edit(a));
+ await assertFails(updateDoc(doc(a,requested.ref),handoff));
+ const outdated=await editable('pdf-0327');
+ await assertSucceeds(publish(a,{...community,no:'pdf-0327'},'reporter',true,outdated.path));
+ await assertFails(outdated.edit(a,{change:{revision:2},receipt:{appliedRevision:2},preview:{revision:1}}));
+ await assertSucceeds(updateDoc(doc(a,outdated.ref),handoff),'stale proposals can be handed to an administrator');
  const revoked=await adminFixture('pdf-0347');
  await env.withSecurityRulesDisabled(async c=>{
    const db=c.firestore();
@@ -305,6 +405,6 @@ setLogLevel('silent');
  await env.withSecurityRulesDisabled(async c=>{await setDoc(doc(c.firestore(),'admins/editor'),{active:false});});
  await assertFails(publish(admin,{...value,revision:3}));
  await assertFails(revoked.commit());
- console.log('Content rules passed: direct edits, follow-ups, reporter approvals, administrator publication, immutable history, validation and revocation.');
+ console.log('Content rules passed: direct edits, follow-ups, reporter approvals, final edits and handoffs, administrator publication, immutable history, validation and revocation.');
  }finally{await env.cleanup();}
 })().catch(e=>{console.error(e);process.exit(1);});

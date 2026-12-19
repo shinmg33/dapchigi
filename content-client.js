@@ -149,8 +149,8 @@
       tx.update(ref,{status:'reviewing',moderatorNote:note.trim(),automation:{phase:'clarify'},updatedAt:stamp()});
     });
   }
-  function manualProposal(base,version,draft,category){
-    return {id:crypto.randomUUID(),manual:true,basis:version.basis,revision:version.revision,
+  function manualProposal(base,version,draft,category,id=crypto.randomUUID()){
+    return {id,manual:true,basis:version.basis,revision:version.revision,
       ...C.comparePatch(base,version.current,draft,category)};
   }
   // An administrator can exchange a private proposal even when the review
@@ -202,21 +202,65 @@
     const keys=Object.keys(a);
     return keys.length===Object.keys(b).length&&keys.every(k=>Object.hasOwn(b,k)&&sameFields(a[k],b[k]));
   }
-  async function applyManual(tx,uid,ref,old,base,version,adminProposal=null){
-    const p=adminProposal||old.proposal,credit={};
+  async function activeOffer(tx,uid,ref,r){
+    const old=await readCurrent(tx,ref,r);
+    if(old.uid!==uid||old.status!=='reviewing'||old.automation?.phase!=='approval'||old.moderatorNote!==''||
+      old.approvalRequested||!old.proposal?.id||'vote' in old||'voteId' in old||'votedAt' in old||
+      ['category','message','reporterName','moderatorNote','followUp','suggestion','automation','proposal','approvalRequested']
+        .some(k=>!sameFields(old[k],r[k])))throw Error('제보 상태가 바뀌었어요. 최신 수정안을 다시 확인해 주세요.');
+    checkOwner(uid);
+    return old;
+  }
+  async function deferToAdmin(r){
+    const uid=signedIn(),ref=db.doc('reports/'+reportId(r));
+    if(r.uid!==uid)throw Error('제보자 계정을 다시 확인해 주세요.');
+    await db.runTransaction(async tx=>{
+      await activeOffer(tx,uid,ref,r);
+      tx.update(ref,{automation:{phase:'admin'},updatedAt:stamp()});
+    });
+  }
+  async function publishReporterEdit(r,draft,revision){
+    const uid=signedIn(),ref=db.doc('reports/'+reportId(r)),base=originals.get(C.key(r.sid,r.no));
+    if(r.uid!==uid||!base||!Number.isSafeInteger(revision)||revision<0)
+      throw Error('제보자 계정과 현재 문항의 판을 다시 확인해 주세요.');
+    return db.runTransaction(async tx=>{
+      const old=await activeOffer(tx,uid,ref,r),p=old.proposal;
+      const version=await readVersion(tx,base,revision);
+      const {id,manual,basis,revision:proposedRevision,...shown}=p;
+      // The worker keeps its version in a private job checked by the rules.
+      // A manual proposal carries the version in the report itself.
+      if(!p.patch||(manual===true&&(basis!==version.basis||proposedRevision!==revision)))
+        throw Error('수정안과 현재 문항의 판이 달라요. 관리자에게 검토를 맡겨 주세요.');
+      const original=C.comparePatch(base,version.current,p.patch,old.category);
+      const edited=manualProposal(base,version,draft,old.category,id);
+      // The worker has no DOMParser to extract a fallback from bundled HTML.
+      if(!manual&&shown.before===''&&base.bodyHtml&&!version.current.adminCorrection)
+        original.before=edited.before='';
+      if(!sameFields(shown,original))
+        throw Error('기존 수정안이 현재 문항과 달라요. 관리자에게 검토를 맡겨 주세요.');
+      return applyManual(tx,uid,ref,old,base,version,edited,true);
+    });
+  }
+  async function applyManual(tx,uid,ref,old,base,version,replacement=null,reporterEdited=false){
+    const p=replacement||old.proposal,credit={},adminReview=replacement&&!reporterEdited;
     // Reports predating the public credit notice remain anonymous.
-    if(Object.hasOwn(old,'reporterName')){
+    if(Object.hasOwn(old,'reporterName')||reporterEdited){
       const profile=(await tx.get(db.doc('talkProfiles/'+old.uid))).data();
-      if(!profile?.name||profile.name!==old.reporterName)throw Error('등록한 닉네임이 일치하지 않습니다.');
-      credit.reporterName=profile.name;
+      if(!profile?.name)throw Error('수정하려면 먼저 닉네임을 설정해 주세요.');
+      if(Object.hasOwn(old,'reporterName')){
+        if(profile.name!==old.reporterName)throw Error('등록한 닉네임이 일치하지 않습니다.');
+        credit.reporterName=profile.name;
+      }
     }
-    if(adminProposal)signedIn(true);
+    if(adminReview)signedIn(true);
     const appliedRevision=writeRevision(tx,uid,base,version,p.patch,true,credit,old);
     const remove=firebase.firestore.FieldValue.delete();
     tx.update(ref,{status:'resolved',automation:{phase:'applied'},appliedRevision,appliedProposal:p,proposal:remove,suggestion:remove,
       approvalRequested:false,updatedAt:stamp(),
-      ...(adminProposal?{adminReviewed:true,vote:remove,voteId:remove,votedAt:remove,
-        moderatorNote:'관리자가 검수한 수정안을 문항에 반영했습니다.'}:{moderatorNote:'확인하신 수정안을 문항에 반영했습니다.'})});
+      ...(adminReview?{adminReviewed:true,vote:remove,voteId:remove,votedAt:remove,
+        moderatorNote:'관리자가 검수한 수정안을 문항에 반영했습니다.'}
+        :reporterEdited?{reporterEdited:true,moderatorNote:'직접 다듬은 수정안을 문항에 반영했습니다.'}
+        :{moderatorNote:'확인하신 수정안을 문항에 반영했습니다.'})});
     return appliedRevision;
   }
   // An administrator can replace a pending proposal. Its vote does not
@@ -271,6 +315,7 @@
   }
   const api = window.SCHContent = {state, questions, originals, corrections, login, errorMessage, submitReport, saveCorrection, moderate,
     followUp,editQuestion,requestDetails,sendProposal,respondToProposal,publishReviewed,publishAsAdmin,
+    publishReporterEdit,deferToAdmin,
     get db(){return db;}, get auth(){return auth;}, getHash};
   api.ready = (async () => {
     try {
