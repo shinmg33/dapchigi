@@ -5,12 +5,12 @@ service cloud.firestore {
     function admin() { return member() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)) && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true; }
     function ids(d) { return d.sid is string && d.sid.matches('^[a-z0-9_]{1,60}$') && d.no is string && d.no.matches('^[a-zA-Z0-9_-]{1,60}$'); }
     function url(u) { return u is string && u.size() <= 2000 && u.matches('^https://[^ /]+/?.*'); }
-    function reference(u) {
-      return u is string && u.size()<=2000 && u.matches('^https://[^/@\\s?#]+([/?#]\\S*)?$');
-    }
     function references(r) {
-      return r is list && r.size() <= 5 && (r.size()<1 || reference(r[0])) && (r.size()<2 || reference(r[1]))
-        && (r.size()<3 || reference(r[2])) && (r.size()<4 || reference(r[3])) && (r.size()<5 || reference(r[4]));
+      let flat=r.join('␟');
+      let link='https://[^/@\\s?#␟]+([/?#][^\\s␟]*)?';
+      return r is list && r.size()<=5 && (r.size()==0 || (flat.split('␟')==r
+        && flat.matches('^'+link+'(␟'+link+'){0,4}$')
+        && !flat.matches('(?s).*[^␟]{1000}[^␟]{1000}[^␟].*')));
     }
     function cleanText(s,limit) {
       return s is string && s.size()>0 && s.size()<=limit && s==s.trim();
@@ -350,13 +350,14 @@ service cloud.firestore {
       allow update: if request.resource.data.status=='resolved' && resource.data.status in ['open','reviewing']
         && publishReviewed(request.resource.data,resource.data,key);
       allow update: if request.resource.data.status=='open' && resource.data.uid==request.auth.uid && report(request.resource.data,key) && rate();
+      allow update: if request.resource.data.status=='reviewing' && request.resource.data.get('automation',{})=={'phase':'approval'}
+        && admin() && sendProposal(request.resource.data,resource.data);
       allow update: if reporterVote();
       allow update: if deferToAdmin(request.resource.data,resource.data);
       allow update: if manualVote(request.resource.data,resource.data);
       allow read: if request.auth != null && (resource.data.uid==request.auth.uid || admin());
       allow create: if report(request.resource.data,key) && rate();
-      allow update: if admin() && (reply(request.resource.data,resource.data)
-        || sendProposal(request.resource.data,resource.data));
+      allow update: if admin() && reply(request.resource.data,resource.data);
       allow delete: if false;
     }
     match /reportReviews/{id} {
