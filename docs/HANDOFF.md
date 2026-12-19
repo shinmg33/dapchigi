@@ -2,7 +2,16 @@
 
 [GitHub 기준 브랜치](https://github.com/shinmg33/dapchigi/tree/main) · [사용 중인 앱](https://shinmg33.github.io/dapchigi/) · [설치용 배포본](https://github.com/shinmg33/dapchigi/releases/latest) · [배포 내역](https://github.com/shinmg33/dapchigi/actions)
 
-**현재 코드 기준은 v2.4.2입니다.** [기존 데이터](https://github.com/shinmg33/dapchigi/commit/5383ffc05d2f1d8aff44a868515f4ec3212f96a6) 기준 고유 문항 9,497개, 원본 과목 ID 23개, 화면상 19과목, 학습용 이미지 12,651개, 국시 이론 20과목 711단원입니다. 최신 코드를 볼 때는 현재 브랜치의 `package.json`, `version.json`, Git 이력을 우선합니다.
+**현재 코드 기준은 v2.4.4입니다.** 고유 문항 9,498개, 원본 과목 ID 23개, 화면상 20과목, 학습용 이미지 12,651개, 국시 이론 20과목 711단원입니다. 최신 코드는 현재 브랜치의 `package.json`, `version.json`, Git 이력을 우선합니다.
+
+## 예방의학 두 시험 복원과 병리학 캠퍼스 분리 · v2.4.4
+
+기존 [2.4.3](https://github.com/shinmg33/dapchigi/commit/417070db0519478d0422e667ab62bd5321d77c06) 위에서 작업했습니다. [변경 사양](../specs/025-campus-exams/spec.md)과 [배포 전 검사](https://github.com/shinmg33/dapchigi/actions/runs/50439341583)를 참고하세요.
+
+- 공개 합본 185~186쪽을 대조했습니다. 예방의학 424번은 2014년 1학년 기말 27번입니다. 문항 키와 정정 기준값을 유지하고 해설과 문제 영역을 나눴습니다. 2013년 1학년 기말 26번 O/X는 424-1번입니다. 합본 정답을 해설을 열 때만 표시하고 문장별 선택과 수동 복습 기록을 보관합니다.
+- 23개 원본 과목의 저장 키를 유지합니다. 부천 병리학 69문항과 천안 병리학 43문항을 별도 표시합니다. 통합 과목 노트는 처음 열 때 양쪽에서 이전 자료로 불러오고 이후 독립적으로 저장합니다. 기존 게시글의 group 값은 유지하고 thread의 원본 과목을 기준으로 조회합니다.
+- 재생성 시 data.js는 9,497개입니다. content-core.js의 restoreExams를 앱과 검토기가 공통 적용하여 고유 문항이 9,498개가 됩니다. 기본 자료가 재생성되면 tools/build_offline.py와 tools/discussion_keys.py 및 분리 조건을 함께 확인하세요. 원문 PDF를 배포하지 않습니다.
+- 운영 앱 배포, 새 키 pm~424-1의 Firestore 허용 목록 반영, 미니PC content-core.js와 tools/review-worker/start.cjs의 갱신은 개별 작업입니다. 설치본은 기존 버전·규칙·문항 정정을 대조한 뒤 갱신하고 수신 상태를 확인하세요. Node 117건, Firestore 에뮬레이터의 검토·알림·재제보 122건, 새 문항 ID의 허용·거부 및 모바일 Chrome의 두 시험·기존 캠퍼스 링크 검사를 통과했습니다. 배포 후 공개 앱 검사는 Pages의 check-study에서 확인합니다. 실제 사용자의 계정이나 댓글을 테스트용으로 수정하지 않습니다.
 
 ## 원문 자동 복원과 검토 지연 복구 · v2.4.3
 
