@@ -257,7 +257,8 @@ setLogLevel('silent');
      beforeAnswers:original.answers,beforeAnswerMode:original.answerMode} : {};
    const reviewed={...proposal,...before,...finalPatch,id:require('node:crypto').randomUUID(),revision,patch:finalPatch};
    function commit(db=admin,{actor='editor',skip='',edit={},meta={},receipt={},preview={},draft=finalPatch}={}){
-     const p={...reviewed,...draft,patch:draft,...preview};
+     const {figure,...displayFields}=draft;
+     const p={...reviewed,...displayFields,patch:draft,...preview};
      const data={...value,...draft,no,basis:p.basis,revision:revision+1,
        ...(old.reporterName?{reporterName:old.reporterName}:{}),...edit};
      const result={...applied,moderatorNote:reviewedText,adminReviewed:true,appliedRevision:revision+1,appliedProposal:p,
@@ -288,6 +289,7 @@ setLogLevel('silent');
  await assertSucceeds(restore.commit(admin,{draft:patch,preview:{beforeFigure:corner,figure:[]}}),
    'administrator restores the original figure and omits the crop from the public correction');
  const preserve=await adminFixture('pdf-0314',{},1,crop);
+ await assertFails(preserve.commit(admin,{draft:{...finalPatch,figure:crop},preview:{figure:crop}}));
  await assertSucceeds(preserve.commit(admin,{draft:{...finalPatch,figure:crop}}),
    'unchanged crop remains in a full patch without extra preview fields');
  const openJob=await adminFixture('pdf-0330');

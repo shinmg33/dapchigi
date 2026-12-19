@@ -32,6 +32,15 @@ const base=process.env.DAPCHIGI_BASE_URL;
   await page.locator('#prev').click();
   await card.waitFor();
   assert.equal(await card.locator('[data-reading=read]').getAttribute('aria-pressed'),'true');
+  await page.goto(base+'?subject=ob&question=207');
+  const graph=page.locator('#q207 .corrected-figure img');
+  await graph.waitFor();await graph.evaluate(i=>i.decode());
+  assert.match(await graph.getAttribute('src'),/ob\/p0109\.webp/);
+  assert.deepEqual(await page.evaluate(()=>{
+    const q=SCHSubjects.subjects.find(s=>s.id==='ob').items.find(q=>q.no==207);
+    const f=SCHContentCore.figurePage(q,[]);
+    return [q.answer,q.choices.length,f.rect.map((x,i)=>Math.round(x/f.size[i%2]*10000))];
+  }),[[5],5,[716,4070,8332,6400]]);
   await page.goto(base+'theory.html?from=concepts');
   const key=await page.evaluate(()=>Object.keys(window.DAPCHIGI_THEORY_INDEX.entries)[0]);
   await page.goto(base+'theory.html?from=concepts&id='+encodeURIComponent(key));

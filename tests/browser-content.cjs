@@ -437,6 +437,8 @@ const errors=[],pages=[];let browser,env;
  await receipt.getByRole('button',{name:'내가 직접 고치기',exact:true}).click();
  await panel.locator('#rfFigure summary').click();
  await panel.getByRole('button',{name:'심박동·자궁수축 그래프 선택'}).click();
+ const left=panel.locator('#rfFigure .crop-adjust input').first();
+ await left.fill('6.5');await left.blur();
  await submit.click();
  await panel.locator('.rf-after .crop-result img').waitFor();
  assert.match(await panel.locator('#rfPreview strong').first().innerText(),/변경 항목 +문제 그림$/);
@@ -448,7 +450,7 @@ const errors=[],pages=[];let browser,env;
  await reader.goto(base+'?subject=ob&question=207');
  await reader.locator('.corrected-figure img').waitFor();
  await reader.waitForFunction(()=>document.querySelector('.corrected-figure img')?.naturalWidth>0);
- assert.deepEqual(await reader.evaluate(()=>{const q=SCHContent.questions.get('ob~207');return [q.answer,q.adminCorrection.figure,q.gradingVersion===SCHContent.originals.get('ob~207').gradingVersion];}),[[5],[109,716,4070,8332,6400],true]);
+ assert.deepEqual(await reader.evaluate(()=>{const q=SCHContent.questions.get('ob~207');return [q.answer,q.adminCorrection.figure,q.gradingVersion===SCHContent.originals.get('ob~207').gradingVersion];}),[[5],[109,650,4070,8332,6400],true]);
  console.log('Verified image-only change, report receipt, unchanged grading and second device.');
  // Administrator sign-out removes private report content and editor drafts from DOM.
  await learner.evaluate(()=>firebase.auth().signOut());

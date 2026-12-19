@@ -51,6 +51,10 @@
     return page>=1&&page<=1000&&x>=0&&y>=0&&right<=10000&&bottom<=10000&&right-x>=50&&bottom-y>=50;
   }
   function figurePage(q,figure,documents=globalThis.DAPCHIGI?.sourceDocuments){
+    // Restore both CTG traces in the shipped question, also on a fresh offline install.
+    // A later correction takes precedence. Resetting returns to this source crop.
+    if((figure==null||Array.isArray(figure)&&!figure.length)&&q?.sid==='ob'&&String(q.no)==='207'&&q.sourceDocument==='ob.pdf')
+      figure=[109,716,4070,8332,6400];
     if(!validFigure(figure)||!figure.length)return null;
     const src=documents?.[q?.sourceDocument]?.pages?.[figure[0]-1];
     if(typeof src!=='string'||!/^assets\/sources\/[\w/-]+\.webp$/.test(src))return null;
