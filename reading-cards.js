@@ -2,14 +2,20 @@
    question IDs, grading and progress denominators remain question-based. */
 (function(root,create){
   if(typeof module==='object'&&module.exports)module.exports=create;
-  else root.SCHReadingCards=create(root.SCHReadingData||[]);
-})(globalThis,function create(data){
+  else root.SCHReadingCards=create(root.SCHReadingData||[],root.DAPCHIGI?.subjects);
+})(globalThis,function create(data,subjects){
   'use strict';
   const key=(sid,no)=>sid+':'+no;
   const itemKey=q=>key(q.sid,q.no);
   const byId=new Map(),replacements=new Map(),cuts=new Map();
-  for(const item of data){
-    if(!item?.id||!item.sid||!item.title||byId.has(item.id))continue;
+  const papers=new Map();
+  for(const s of subjects||[])for(const q of s.items){
+    if(q.otherPapers?.length)papers.set(key(s.id,q.no),q.otherPapers.map(p=>p.year).filter(Number.isInteger));
+  }
+  for(const source of data){
+    if(!source?.id||!source.sid||!source.title||byId.has(source.id))continue;
+    const other=(source.members||[]).flatMap(n=>papers.get(key(source.sid,n))||[]);
+    const item=other.length?{...source,years:[...new Set([...source.years,...other])]}:source;
     byId.set(item.id,item);
     if(item.replaces!=null&&item.replaces!=='')replacements.set(key(item.sid,item.replaces),item);
     for(const part of [item.trim].flat()){

@@ -31,3 +31,28 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: deployment
+  check-study:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: tests
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Verify the shipped study app without an account
+        env:
+          DAPCHIGI_BASE_URL: https://shinmg33.github.io/dapchigi/
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          for attempt in $(seq 1 15); do
+            curl -fsS "${DAPCHIGI_BASE_URL}version.json?v=${GITHUB_SHA}" -o "$RUNNER_TEMP/live-version.json" && cmp version.json "$RUNNER_TEMP/live-version.json" && break
+            sleep 5
+          done
+          cmp version.json "$RUNNER_TEMP/live-version.json"
+          node tests/browser-concepts.cjs

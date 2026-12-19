@@ -28,6 +28,11 @@ test('year opt-in changes only cards, even when the anchor is filtered out',()=>
   assert.deepEqual(order([],{year:2026,allYears:true}),['first','last']);
   assert.deepEqual(order(visible,{year:2021,pinned:'first'}),[1,'first',3,'last']);
 });
+test('a second paper can place a concept in a later exam year',()=>{
+  const reader=create([first],[{id:'pm',items:[{no:2,otherPapers:[{year:2024}]}]}]);
+  assert.equal(reader.matchesYear(reader.get('first'),2024,'exact',false),true);
+  assert.equal(reader.matchesYear(reader.get('first'),2023,'exact',false),false);
+});
 test('trimming is limited to the specified field, course and question',()=>{
   const reader=create([{...first,trim:{no:'2',field:'originalAnswerText',from:'다음 단원'}}]);
   const q={sid:'pm',no:2,originalAnswerText:'해설\n다음 단원',stem:'원문 다음 단원'};
