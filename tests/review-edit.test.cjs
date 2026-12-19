@@ -127,3 +127,27 @@ test('spacing may repair a choice or explanation without replacing the published
     assert.deepEqual(patch.answers,[2]);assert.deepEqual(patch.references,old.references);
   }
 });
+
+test('form-generated answer boilerplate must not override a specific spacing request',async()=>{
+  const header='[원문 검토] 원문 자체의 정답이나 해설을 검토해 주세요.';
+  for(const prefix of [header+' ',header+'\n','[원문 대조] 앱에 옮긴 내용이 원문과 달라요. ','[원문 대조] 원문과 비교해서 잘못 옮긴 부분을 수정해 주세요.\n']){
+    const detail='띄어쓰기가 이상해요';
+    const result=await decideWith(async(prompt,schema,search)=>{
+      if(!schema.properties.agree){
+        assert.equal(input(prompt).report,detail);
+        assert.match(prompt,/한글 띄어쓰기 교정/);
+        assert.doesNotMatch(prompt,/원문 자체의 정답이나 해설|정답과 해설, 문항의 모호성/);
+      }
+      assert.equal(search,false);
+      return model(fixed)(prompt,schema);
+    })({...spacingTask,category:prefix.includes('검토')?'해설':'문제·선지',message:prefix+detail},yes);
+    assert.equal(result.patch.stem,joined);
+  }
+  for(const detail of ['',' 띄어쓰기와 정답 모두 검토']){
+    const result=await decideWith(async prompt=>{
+      assert.match(prompt,/원문 자체의 검토 요청/);
+      return {decision:'unclear',reason:'근거 부족'};
+    })({...spacingTask,category:'해설',message:header+detail},()=>assert.fail());
+    assert.equal(result.patch,undefined);
+  }
+});

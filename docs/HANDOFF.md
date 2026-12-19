@@ -2,7 +2,15 @@
 
 [GitHub 기준 브랜치](https://github.com/shinmg33/dapchigi/tree/main) · [사용 중인 앱](https://shinmg33.github.io/dapchigi/) · [설치용 배포본](https://github.com/shinmg33/dapchigi/releases/latest) · [배포 내역](https://github.com/shinmg33/dapchigi/actions)
 
-**현재 코드 기준은 v2.4.1입니다.** [기존 데이터](https://github.com/shinmg33/dapchigi/commit/5383ffc05d2f1d8aff44a868515f4ec3212f96a6) 기준 고유 문항 9,497개, 원본 과목 ID 23개, 화면상 19과목, 학습용 이미지 12,651개, 국시 이론 20과목 711단원입니다. 최신 코드를 볼 때는 현재 브랜치의 `package.json`, `version.json`, Git 이력을 우선합니다.
+**현재 코드 기준은 v2.4.2입니다.** [기존 데이터](https://github.com/shinmg33/dapchigi/commit/5383ffc05d2f1d8aff44a868515f4ec3212f96a6) 기준 고유 문항 9,497개, 원본 과목 ID 23개, 화면상 19과목, 학습용 이미지 12,651개, 국시 이론 20과목 711단원입니다. 최신 코드를 볼 때는 현재 브랜치의 `package.json`, `version.json`, Git 이력을 우선합니다.
+
+## 제보의 수정 초안과 승인 · v2.4.2
+
+기준 커밋은 `ce4872c`입니다. [처리 사양](../specs/023-report-automation/spec.md)에 따라 양식의 자동 문구와 작성자가 입력한 내용을 구분합니다. 원문 검토를 고르고 띄어쓰기를 지적해도 정답을 다시 풀지 않습니다. AI가 작성하고 독립 검토한 변경을 승인 전후로 대조합니다. 앱에서는 ‘추가 설명 보내기’를 관리자의 질문이 있을 때만 표시합니다.
+
+- 산과 211번처럼 초안이 없는 대기 건은 현행 지문에서 확실한 공백 오류만 추려 별도로 비교합니다. 이 초안은 AI 검토 결과로 표시하지 않습니다. 전후를 본 제보자의 승인이나 관리자 검수 전에는 원문을 덮어쓰지 않습니다.
+- [브라우저·규칙 검사](https://github.com/shinmg33/dapchigi/actions/runs/50432876505)에서 모의 제보와 에뮬레이터로 승인 시 7곳 변경, 다른 기기 수신, 정답과 풀이 기록 유지를 검사했습니다. 실제 제보에 테스트용 변경을 쓰지 않았습니다. 새 문항 데이터나 Firestore 규칙은 없습니다.
+- Pages와 미니PC는 별도입니다. 기존 설치의 `tools/review-worker/codex.cjs`를 업데이트한 뒤 수신 상태와 모의 문항 교정을 확인하세요. 기존 미니PC에는 해당 설치본을 대조하는 별도 로컬 도구가 있습니다. Pages에 작업자나 설치 파일을 포함하지 않습니다. 새 커밋의 검사 결과와 실제 운영 버전은 Actions 및 version.json에서 확인하세요.
 
 ## 관리자 확인 대기 알림 · v2.4.1
 

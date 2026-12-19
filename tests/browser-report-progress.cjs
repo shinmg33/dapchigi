@@ -419,7 +419,7 @@ async function test(browser,url){
   await emit([{...applied,no:'207',submitted:9000,at:12000}]);await stage('문항 반영 완료');await toast.waitFor();
   await emit([{...decision,submitted:14000,at:15000}]);await stage('관리자 확인 대기');
   await login('spacing-reader');
-  const spacing={no:'211',phase:'decision',submitted:19000,at:20000,category:'기타',message:'띄어쓰기 고쳐주세요'};
+  const spacing={no:'211',phase:'decision',submitted:19000,at:20000,category:'해설',message:'[원문 검토] 원문 자체의 정답이나 해설을 검토해 주세요. 띄어쓰기 고쳐주세요'};
   await emit([spacing]);await stage('수정안 확인');
   await chip.click();
   await detail.getByText('띄어쓰기 7곳',{exact:true}).waitFor();

@@ -459,7 +459,7 @@ const errors=[],pages=[];let browser,env;
    const db=c.firestore(),at=new Date();
    await setDoc(doc(db,'reportReviews/'+spacingId),{state:'pending',sid:'ob',no:'211',lastSubmittedAt:at,updatedAt:at});
    await setDoc(doc(db,'reports/'+spacingId),{uid:reporter.uid,sid:'ob',no:'211',reporterName:'문항검토자',
-     status:'reviewing',category:'기타',message:'띄어쓰기 고쳐주세요',moderatorNote:'',automation:{phase:'decision'},updatedAt:at,lastSubmittedAt:at});
+     status:'reviewing',category:'해설',message:'[원문 검토] 원문 자체의 정답이나 해설을 검토해 주세요. 띄어쓰기 고쳐주세요',moderatorNote:'',automation:{phase:'decision'},updatedAt:at,lastSubmittedAt:at});
  });
  await learner.locator('#reportNotice button').filter({hasText:'수정 초안이 준비됐어요'}).click();
  await receipt.getByText('띄어쓰기 7곳',{exact:true}).waitFor();

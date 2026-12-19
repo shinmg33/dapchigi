@@ -91,6 +91,12 @@ function sameKoreanText(a,b){
 }
 const spacingPrompt=' 이번 요청은 한글 띄어쓰기 교정이다. 현재 화면의 stem, choices, explanation에서 잘못 끊어지거나 붙은 낱말을 모두 찾아 실제 수정본을 작성하라. 원문 이미지의 줄바꿈이 낱말을 끊었어도 자연스럽게 복원한다. 예시: “활 력징후” → “활력징후”. 한글 사이 또는 닫는 괄호 뒤 조사 앞의 일반 공백만 바꾼다. 다른 문자, 숫자, 단위, 줄바꿈, 의미, 보기 순서와 정답은 그대로 둔다. 명확한 변경이 있을 때만 fix, 아니면 unclear. stem은 수정한 지문 전체, choices는 수정한 보기 전체 목록이다. 그대로 두면 각각 빈 문자열, 빈 배열이다. 해설은 단일한 구간 before와 대체문 after로 보내고 변경이 없으면 둘 다 비운다. answers, ungraded, stemMissing은 그대로 복사하고 medical은 false. 다른 종류의 오류도 함께 요청받았거나 의미가 달라질 수 있으면 unclear.';
 const spacingCheck=' 한글 띄어쓰기 교정만 독립 검수하라. 원래 문항과 proposed를 비교하라. 잘못 끊기거나 붙은 단어가 실제로 자연스럽게 교정되었고 문맥과 임상적 의미가 그대로이며 정답·수치·단위·보기 순서가 같을 때만 agree=true. 의미 변화가 의심되면 medical=true로 거부하라. 임상적 정답 자체를 재판정하지 말고 기존 answer를 answers에 복사한다. 외부 검색 없이 evidence는 빈 배열이다.';
+// Labels inserted by the report form are not instructions typed by the
+// reporter. In particular the source option always mentions the answer.
+const detailsOnly=s=>String(s||'')
+  .replace(/^\[원문 검토\]\s*원문 자체의 정답이나 해설을 검토해 주세요\.\s*/,'')
+  .replace(/^\[원문 대조\]\s*(?:앱에 옮긴 내용이 원문과 달라요\.\s*)?/,'')
+  .replace('원문과 비교해서 잘못 옮긴 부분을 수정해 주세요.','').trim();
 const spacingRequest=s=>/띄[어워]\s*쓰|띄[어워]\s*져|공백|붙여\s*쓰|단어\s*가?\s*끊/.test(s);
 function decideWith(run=invoke,verify=evidence,media=()=>[]){
   return async({q,old,category,message,followUp,instruction},writing)=>{
@@ -107,9 +113,11 @@ function decideWith(run=invoke,verify=evidence,media=()=>[]){
     const review=category==='해설'&&message.startsWith('[원문 검토]');
     const focus=checkSource?' 원문 대조 요청이다. 원문 이미지와 화면에 표시되는 지문, 표의 행과 열, 보기의 개수·순서, 정답 번호, 해설의 누락·잘림·전사 오류를 우선 비교하라. 원문을 확인할 자료가 없으면 추정하지 마라.':
       review?' 원문 자체의 검토 요청이다. 전사가 정확해도 원문 자체의 오류, 부정확한 정답과 해설, 문항의 모호성 및 출제 당시 기준을 독립적으로 검토하라.':'';
-    const request=[message,followUp,instruction].filter(Boolean).join('\n');
-    const spacing=spacingRequest(request)&&!/(정답|채점|그림|누락|잘리|빠지|번호|순서|달라요|숫자|삭제|용량|추가해)/.test(request);
-    const d=await run(rules+(spacing?spacingPrompt:proposalPrompt+focus)+'\n'+JSON.stringify({...data,report:scrub(message),
+    const details=detailsOnly(message);
+    const request=[details,followUp,instruction].filter(Boolean).join('\n');
+    const spacing=spacingRequest(request)&&!/(정답|채점|그림|누락|잘리|빠지|번호|순서|달라요|숫자|삭제|용량|추가해|붙어\s*있던\s*보기)/.test(request);
+    const scope=details?' 사용자가 구체적으로 요청한 수정 범위를 우선하라. 관련 없는 문제를 새로 풀거나 해설만 작성하지 마라.':'';
+    const d=await run(rules+(spacing?spacingPrompt:proposalPrompt+focus+scope)+'\n'+JSON.stringify({...data,report:scrub(spacing?details:message),
       followUp:scrub(followUp),guidance:scrub(instruction)}),draftSchema,false,images);
     if(!spacing&&d.decision==='duplicate'&&old && !instruction && !focus && !followUp && /[가-힣a-z0-9]/i.test(message))return {duplicate:true};
     if(d.decision!=='fix')return uncertain(d.reason,d.after,d.question);
