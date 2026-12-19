@@ -40,7 +40,9 @@ function stubInbox(){
       throw Error('이미 응답했거나 수정안이 바뀌었어요.');
     votes.push([path,'admin',r.proposal.id]);
   };
-  const start=Date.now()-60000;
+  // Preserve the synthetic server timestamps across an actual page reload.
+  const start=Number(sessionStorage.getItem('mockReportStart'))||Date.now()-60000;
+  sessionStorage.setItem('mockReportStart',String(start));
   const stamp=t=>({toMillis:()=>start+t,toDate:()=>new Date(start+t),isEqual:other=>start+t===other?.toMillis()});
   window.feed={
     original,feeds,sent,votes,store,
@@ -371,6 +373,50 @@ async function test(browser,url){
   await notice.click();
   await detail.waitFor();
   await capture('feedback-approval');
+  await later.click();
+  await detail.waitFor({state:'hidden'});
+
+  // Explicitly waiting hides only this request. Closing with X is reversible.
+  const waiting=detail.getByRole('button',{name:'관리자 확인 기다리기',exact:true});
+  const toast=page.locator('#reportNotice');
+  const decision={no:'207',phase:'decision',at:6500,category:'기타',message:'그림 범위 수정'};
+  await login('waiter');await emit([decision]);
+  await toast.waitFor();await stage('관리자 확인 / 내가 승인하기');
+  await chip.click();await detail.locator('header button').click();
+  await detail.waitFor({state:'hidden'});await stage('관리자 확인 / 내가 승인하기');
+  await chip.click();await waiting.click();
+  await detail.waitFor({state:'hidden'});await stage(null);
+  await toast.waitFor({state:'hidden'});
+  assert.equal(await page.locator('#accountReports .inbox-item').count(),1);
+  await emit([decision,other]);await stage('접수 완료');
+  assert.ok(await chip.locator('.rp-count').isHidden());
+  await emit([decision]);await stage(null);
+
+  // No stale chip or popup on reload. A muted report remains fully accessible.
+  await page.reload();await login('waiter');await emit([decision]);await stage(null);
+  assert.ok(await toast.isHidden());
+  await page.locator('#openAccount').click();
+  await page.locator('button[aria-controls=reportInbox]').click();
+  await page.locator('#accountReports summary').click();
+  await page.locator('#accountReports').getByRole('button',{name:'검수 화면 열기'}).click();
+  await waiting.waitFor();
+  assert.match(await detail.locator('.rp-context').textContent(),/207번/);
+  await page.keyboard.press('Escape');await detail.waitFor({state:'hidden'});await stage(null);
+  assert.deepEqual(await votes(),[]);
+  await login('another-waiter');await emit([decision]);await stage('관리자 확인 / 내가 승인하기');
+  await login('waiter');await emit([decision]);await stage(null);
+  await emit([{...decision,phase:'admin',at:6600}]);await stage(null);
+  await emit([{...decision,phase:'clarify',at:7000,note:'추가 내용을 알려주세요.'}]);
+  await stage('추가 설명 요청');await toast.waitFor();
+  assert.equal(await page.locator('#reportUnread').textContent(),'1');
+  await emit([{...request,no:'207',at:8000,submitted:0}]);
+  await stage('수정안 도착');await notice.waitFor();
+  await emit([{...decision,submitted:9000,at:10000,phase:'admin'}]);
+  await stage('관리자 검수 대기');await chip.click();await waiting.click();
+  await detail.waitFor({state:'hidden'});await stage(null);
+  await emit([{...applied,no:'207',submitted:9000,at:12000}]);await stage('문항 반영 완료');await toast.waitFor();
+  await emit([{...decision,submitted:14000,at:15000}]);await stage('관리자 확인 / 내가 승인하기');
+  console.log('Verified waiting hides the chosen alert across reloads, preserves history and allows future replies.');
   assert.deepEqual(errors,[]);
 }
 

@@ -841,8 +841,35 @@
       return subjectNames.get(SCHSubjects.viewId(r.sid))+' '+SCHSubjects.number(question)+'번';
     }
     const finished=r=>r.status==='resolved'||r.status==='dismissed';
+    // Waiting is a local notification preference, never a vote or a report update.
+    // Only the current submission is muted. Replies and new offers bypass it.
+    const waitKey=r=>'sch.report.wait.'+r.uid+'.'+key(r);
+    const waitFallback=new Map();
+    function waitingQuietly(r){
+      if(!needsReview(r))return false;
+      const id=waitKey(r);
+      let marker=waitFallback.get(id);
+      if(!marker)try{marker=localStorage.getItem(id);}catch{}
+      if(!marker)return false;
+      const [submission,when]=marker.split('/');
+      return Number(submission)===received(r) && (!r.moderatorNote||Number(when)===updated(r));
+    }
+    function waitForAdmin(r){
+      const id=waitKey(r),marker=received(r)+'/'+updated(r);
+      try{localStorage.setItem(id,marker);waitFallback.delete(id);}
+      catch{waitFallback.set(id,marker);}
+      if(noticeKey===key(r))dismiss();
+    }
+    window.addEventListener('storage',e=>{
+      if(!uid||!e.key?.startsWith('sch.report.wait.'+uid+'.'))return;
+      waitFallback.delete(e.key);
+      const r=reports?.find(item=>waitKey(item)===e.key);
+      if(!r)return;
+      if(noticeKey===key(r)&&waitingQuietly(r))dismiss();
+      paint();
+    });
     // Older items, including unread legacy replies, stay available in 내 제보.
-    const recent=r=>received(r)>0 && updated(r)>=received(r) &&
+    const recent=r=>received(r)>0 && updated(r)>=received(r) && !waitingQuietly(r) &&
       (proposalFor(r)||['admin','decision','clarify'].includes(step(r))||Date.now()-updated(r)<86400000) && (!finished(r) || (r.moderatorNote && !seen(r)));
     const unavailable=()=>stale||failed||!navigator.onLine;
     let selected='',current=null,displayed='';
@@ -972,7 +999,8 @@
     new MutationObserver(offer).observe(panel,{attributes:true,attributeFilter:['inert']});
     function paint(){
       feedback?.sync();
-      const choices=(reports||[]).filter(r=>recent(r)||(panel.open&&key(r)===selected&&appliedFor(r)));
+      // A hidden report can still be opened explicitly from 내 제보.
+      const choices=(reports||[]).filter(r=>recent(r)||(panel.open&&key(r)===selected&&(appliedFor(r)||needsReview(r))));
       const r=choices.find(v=>key(v)===selected)||choices.find(waitingForVote)||choices[0];
       if(!r){
         if(panel.open)panel.close();
@@ -1050,7 +1078,11 @@
     chip.onclick=()=>open(current);
     select.onchange=()=>{markRead(current);selected=select.value;paint();};
     get('header button').onclick=()=>panel.close();
-    action.onclick=()=>failed&&navigator.onLine?subscribe(true):panel.close();
+    action.onclick=()=>{
+      if(failed&&navigator.onLine)return subscribe(true);
+      if(panel.open&&needsReview(current)&&sameReport(current))waitForAdmin(current);
+      panel.close();
+    };
     panel.onclick=e=>{if(e.target===panel)panel.close();};
     panel.onclose=()=>{
       if(panel.open || !selected)return;
