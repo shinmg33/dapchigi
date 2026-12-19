@@ -29,6 +29,21 @@ jobs:
           manifest = json.loads((ROOT/'offline-data.js').read_text().split(' = ',1)[1].rstrip(';\n'))
           print(fingerprints(ROOT, FILES, manifest['assets'], json.loads((ROOT/'package.json').read_text())['version']))
           PY
+      - name: Check chapter and page mapping
+        run: |
+          node <<'NODE'
+          global.window={};require('./data.js')
+          const db=window.DAPCHIGI, zip=require('node:zlib')
+          function emit(row){
+            const encoded=zip.deflateSync(Buffer.from(JSON.stringify(row))).toString('base64')
+            for(let start=0; start<encoded.length; start+=10000)console.log('MAPv1 '+encoded.slice(start,start+10000))
+            console.log('MAPend')
+          }
+          emit(Object.fromEntries(Object.entries(db.sourceDocuments).map(([k,v])=>[k,v.pages])))
+          for(const s of db.subjects){
+            emit(s.items.map(q=>[s.id,q.no,q.section,q.year,q.sourceDocument,q.pdfPage,q.sourcePages?.map(p=>[p.page,p.size,p.rect]),q.sourceAnswerPages?.map(p=>[p.page,p.size,p.rect]),q.examTags,q.source,q.stem.slice(0,36),q.choices?.length,(q.originalAnswerText||'').length,(q.originalAnswerText||'').split('\n').filter(t=>/개념|핵심|요약|단원|내용정리|노트정리/.test(t)).map(t=>t.slice(0,46))]))
+          }
+          NODE
       - run: npm ci --no-audit --no-fund
       - run: npm test
       - name: Check report dialog
