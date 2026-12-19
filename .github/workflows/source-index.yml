@@ -1,0 +1,27 @@
+name: Index public source pages
+on:
+  push:
+    branches: [feature/community-question-edits]
+    paths: [tools/scan_printed_pages.py, .github/workflows/source-index.yml]
+permissions:
+  contents: read
+jobs:
+  index:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            assets/sources
+            tools
+      - name: Scan public page text and layout
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-kor python3-numpy python3-pil
+          /usr/bin/python3 tools/scan_printed_pages.py ${{ matrix.shard }} 16
