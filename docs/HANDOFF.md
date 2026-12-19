@@ -2,7 +2,13 @@
 
 [GitHub 기준 브랜치](https://github.com/shinmg33/dapchigi/tree/main) · [사용 중인 앱](https://shinmg33.github.io/dapchigi/) · [설치용 배포본](https://github.com/shinmg33/dapchigi/releases/latest) · [배포 내역](https://github.com/shinmg33/dapchigi/actions)
 
-**현재 코드 기준은 v2.4.0입니다.** [기존 데이터](https://github.com/shinmg33/dapchigi/commit/5383ffc05d2f1d8aff44a868515f4ec3212f96a6) 기준 고유 문항 9,497개, 원본 과목 ID 23개, 화면상 19과목, 학습용 이미지 12,651개, 국시 이론 20과목 711단원입니다. 최신 코드를 볼 때는 현재 브랜치의 `package.json`, `version.json`, Git 이력을 우선합니다.
+**현재 코드 기준은 v2.4.1입니다.** [기존 데이터](https://github.com/shinmg33/dapchigi/commit/5383ffc05d2f1d8aff44a868515f4ec3212f96a6) 기준 고유 문항 9,497개, 원본 과목 ID 23개, 화면상 19과목, 학습용 이미지 12,651개, 국시 이론 20과목 711단원입니다. 최신 코드를 볼 때는 현재 브랜치의 `package.json`, `version.json`, Git 이력을 우선합니다.
+
+## 관리자 확인 대기 알림 · v2.4.1
+
+기준 커밋은 `c08ddad`입니다. [제보 사양](../specs/023-report-automation/spec.md)에 따라 ‘관리자 확인 기다리기’를 누른 제보만 상단 진행 표시와 임시 알림에서 숨깁니다. 제보 내역은 유지하며 내 계정에서 다시 열 수 있습니다. 숨김은 브라우저와 계정별로 저장합니다. 관리자에게 보이는 제보 상태, 작업자 및 Firestore 규칙은 그대로입니다.
+
+[제보 화면 검사](https://github.com/shinmg33/dapchigi/actions/runs/50424429515)는 모바일 Chrome과 모의 제보를 사용합니다. 닫기와 대기 구분, 다른 제보, 새로고침, 계정 전환, 내 제보에서 다시 열기, 새 질문·수정안·반영 결과·재제보를 확인합니다. 운영 DB에 시험 제보를 등록하지 않습니다. 다음 변경에서도 이 경로와 배포 후 모바일 동작을 확인하세요.
 
 ## 개념 카드와 원문 그림 편집 · v2.4.0
 
