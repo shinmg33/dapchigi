@@ -202,11 +202,15 @@
     const keys=Object.keys(a);
     return keys.length===Object.keys(b).length&&keys.every(k=>Object.hasOwn(b,k)&&sameFields(a[k],b[k]));
   }
-  async function activeOffer(tx,uid,ref,r){
+  async function activeOffer(tx,uid,ref,r,publishing=false){
     const old=await readCurrent(tx,ref,r);
-    if(old.uid!==uid||old.status!=='reviewing'||old.automation?.phase!=='approval'||old.moderatorNote!==''||
-      old.approvalRequested||!old.proposal?.id||'vote' in old||'voteId' in old||'votedAt' in old||
-      ['category','message','reporterName','moderatorNote','followUp','suggestion','automation','proposal','approvalRequested']
+    const phase=old.automation?.phase;
+    const pending=phase==='approval'||(publishing&&phase==='admin');
+    const fresh=publishing&&phase==='decision';
+    if(old.uid!==uid||old.status!=='reviewing'||old.moderatorNote!==''||old.approvalRequested||
+      (!fresh&&(!pending||!old.proposal?.id||'vote' in old||'voteId' in old||'votedAt' in old))||
+      ['category','message','reporterName','moderatorNote','followUp','suggestion','automation','proposal',
+        'approvalRequested','vote','voteId','votedAt']
         .some(k=>!sameFields(old[k],r[k])))throw Error('제보 상태가 바뀌었어요. 최신 수정안을 다시 확인해 주세요.');
     checkOwner(uid);
     return old;
@@ -224,8 +228,16 @@
     if(r.uid!==uid||!base||!Number.isSafeInteger(revision)||revision<0)
       throw Error('제보자 계정과 현재 문항의 판을 다시 확인해 주세요.');
     return db.runTransaction(async tx=>{
-      const old=await activeOffer(tx,uid,ref,r),p=old.proposal;
+      const old=await activeOffer(tx,uid,ref,r,true),p=old.proposal;
       const version=await readVersion(tx,base,revision);
+      if(old.automation.phase==='decision'){
+        // A rejected or obsolete offer is never an approval target. Compare
+        // the reporter's fresh draft with the current published version.
+        const next=manualProposal(base,version,draft,old.category);
+        if(sameFields(next.patch,p?.patch))
+          throw Error('이전 수정안은 승인할 수 없어요. 최신 문항을 기준으로 새 수정안을 작성해 주세요.');
+        return applyManual(tx,uid,ref,old,base,version,next,true);
+      }
       const {id,manual,basis,revision:proposedRevision,...shown}=p;
       // The worker keeps its version in a private job checked by the rules.
       // A manual proposal carries the version in the report itself.
@@ -255,12 +267,13 @@
     if(adminReview)signedIn(true);
     const appliedRevision=writeRevision(tx,uid,base,version,p.patch,true,credit,old);
     const remove=firebase.firestore.FieldValue.delete();
+    const approved=reporterEdited&&old.automation.phase==='admin'&&sameFields(p.patch,old.proposal.patch);
     tx.update(ref,{status:'resolved',automation:{phase:'applied'},appliedRevision,appliedProposal:p,proposal:remove,suggestion:remove,
       approvalRequested:false,updatedAt:stamp(),
-      ...(adminReview?{adminReviewed:true,vote:remove,voteId:remove,votedAt:remove,
-        moderatorNote:'관리자가 검수한 수정안을 문항에 반영했습니다.'}
-        :reporterEdited?{reporterEdited:true,moderatorNote:'직접 다듬은 수정안을 문항에 반영했습니다.'}
-        :{moderatorNote:'확인하신 수정안을 문항에 반영했습니다.'})});
+      ...(adminReview||reporterEdited?{vote:remove,voteId:remove,votedAt:remove}:{}),
+      ...(adminReview?{adminReviewed:true}:reporterEdited?{reporterEdited:true}:{}),
+      moderatorNote:adminReview?'관리자가 검수한 수정안을 문항에 반영했습니다.':
+        reporterEdited&&!approved?'직접 다듬은 수정안을 문항에 반영했습니다.':'확인하신 수정안을 문항에 반영했습니다.'});
     return appliedRevision;
   }
   // An administrator can replace a pending proposal. Its vote does not

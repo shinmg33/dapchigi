@@ -101,6 +101,21 @@
     return q.bodyHtml && typeof DOMParser!=='undefined'
       ? new DOMParser().parseFromString(q.bodyHtml,'text/html').body.textContent.trim() : '';
   }
+  // Some imports append a missing final option directly to its own explanation.
+  // Only suggest a move when the same marker already occurs on a separate line.
+  // This is a private preview. Never use the suggestion for automatic grading.
+  function detachedChoice(base,q){
+    if(!q||!base||q.stemMissing||fixedChoices(base)||q.choices.length<2||q.choices.length>=20)return null;
+    const text=explanationOf(q), n=q.choices.length+1, marker=String.fromCodePoint(0x2460+n-1);
+    const i=text.lastIndexOf(marker);
+    if(i<1||/\s/.test(text[i-1])||!text.slice(0,i).split('\n').some(s=>s.trimStart().startsWith(marker)))return null;
+    const value=text.slice(i+1).trim(),explanation=text.slice(0,i).trim();
+    if(value.length<2||value.length>300||/[\r\n①-⑳:：]/u.test(value)||q.choices.includes(value))return null;
+    const d={...q.adminCorrection,choices:[...q.choices,value],explanation,
+      answers:q.answer.slice(),answerMode:q.answer.length?'replace':'ungraded',
+      reason:'해설 끝에 붙어 있던 '+n+'번 보기를 분리해 복원했습니다.',references:q.adminCorrection?.references||[]};
+    try{return comparePatch(base,q,d,'문제·선지');}catch{return null;}
+  }
   // The preview, public write and receipt all use a complete patch relative
   // to the immutable question, even when this is the second or later edit.
   function comparePatch(base,current,patch,category) {
@@ -151,5 +166,5 @@
       flag:ungraded ? true : replace ? false : base.flag, adminCorrection:active};
   }
   return {key, validId, reference, normalize, basis, valid, effective, categories, statuses,
-    MISSING_STEM, missingPrompt, splitStatements, readingId, fixedChoices, explanationOf, comparePatch};
+    MISSING_STEM, missingPrompt, splitStatements, readingId, fixedChoices, explanationOf, comparePatch, detachedChoice};
 });

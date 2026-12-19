@@ -31,11 +31,11 @@
     $('loadSuggestion').hidden=!context?.suggestion;
     $('loadSuggestion').textContent=context?.approvalRequested?'반영 요청 확인':'제보자 수정안 불러오기';
     $('loadProposal').hidden=!context?.proposal;
-    $('publishCorrection').textContent=context?'제보자에게 수정안 보내기':'정정 내용 게시';
+    $('publishCorrection').textContent=context?'제보자에게 수정안 보내기':'최종 변경 게시';
     $('publishCorrection').classList.toggle('private-proposal',!!context);
     $('correctionHelp').textContent=!context?publishHelp:!unresolved(context)?'처리가 끝난 제보입니다. 문항 찾기에서 추가로 편집할 수 있습니다.':
       pendingVote(context)?'제보자가 확인 중입니다. 관리자가 검수 후 게시하면 대기 중인 요청이 종료되고 모두에게 반영됩니다.':
-      '관리자 검수 후 게시하면 바로 공개됩니다. 제보자에게 먼저 확인받으려면 미리보기 후 수정안을 보내세요.';
+      '최종 변경을 게시하면 제보자 확인 없이 모두에게 바로 반영됩니다. 먼저 확인받으려면 제보자에게 수정안을 보내세요.';
   }
   function controls(){
     const blocked=busy||!loaded||!api.state.admin;
@@ -48,7 +48,7 @@
     $('publishAsAdmin').hidden=!unresolved(editReport)||!!agreed;
     $('publishAsAdmin').disabled=blocked||!navigator.onLine;
     $('switchEditor').disabled=blocked;
-    $('publishCorrection').disabled=blocked||!navigator.onLine||!!(editReport&&(!canPropose(editReport)||!previewed));
+    $('publishCorrection').disabled=blocked||!navigator.onLine;
     $('previewCorrection').disabled=blocked;
     $('withdrawCorrection').disabled=blocked||!navigator.onLine;
     $('withdrawCorrection').hidden=!!editReport||!published?.enabled;
@@ -144,6 +144,7 @@
       return different;
     });
     $('editChanges').textContent=changed.length?'변경한 항목 · '+changed.join(', '):'현재 문항과 같습니다.';
+    return changed;
   }
   function combined(enabled){
     $('combinedEditor').hidden=!enabled;
@@ -190,6 +191,7 @@
     const choices=d?.choices??q.choices;
     $('editChoices').value=choiceLines(choices);
     $('editExplanation').value=d?.explanation||sourceText(q);
+    $('editExplanation').required=!!$('editExplanation').value;
     $('editReason').value=d?.reason||'';
     $('editReferences').value=(d?.references||[]).join('\n');
     mode(missing?'ungraded':d?.answerMode||'keep').checked=true;
@@ -305,7 +307,13 @@
       $('editorVersion').textContent=published?'정정 '+revision+'판 · '+(published.enabled?'게시 중':'게시 중단')+' · '+date(published.updatedAt)+
         (mismatch?' · 원문과 달라 기존 정정이 적용되지 않습니다. 현재 기본 문항을 확인해 주세요.':''):'아직 정정된 내용이 없습니다.';
       $('editorStatus').textContent='';controls();
-      if((pendingVote(editReport)||delegated(editReport)||editReport?.approvalRequested)&&editReport.proposal){
+      if(editReport?.automation?.phase==='decision'){
+        const found=C.detachedChoice(q,{...q,...C.effective(q,active)});
+        if(found){
+          $('reportEditLabel').textContent='해설 끝에서 분리한 보기 초안입니다. 원문과 대조해 주세요.';
+          restoreDraft(found.patch,'보기 복원안',true);
+        }
+      }else if((pendingVote(editReport)||delegated(editReport)||editReport?.approvalRequested)&&editReport.proposal){
         if(proposalCurrent(editReport.proposal)){
           restoreDraft(editReport.approvalRequested?editReport.suggestion:proposalDraft(editReport.proposal),
             editReport.approvalRequested?'반영 요청안':'대기 중인 수정안',true);
@@ -317,7 +325,9 @@
   }
   function draft(){
     if(!$('combinedEditor').hidden&&!syncCombined())throw Error($('combinedError').textContent);
-    const proposed={explanation:$('editExplanation').value,reason:$('editReason').value,
+    const changed=showChanges();
+    const proposed={explanation:$('editExplanation').value||(!baseline[3]?'원문 해설 없음':''),
+      reason:$('editReason').value.trim()||'관리자 검수 · '+(changed.join(', ')||'참고 자료')+' 수정',
       references:$('editReferences').value.split('\n'),answerMode:selectedMode(),
       answers:selection()};
     const stem=$('editStem').value.trim(),missing=$('editStemMissing').checked,choices=readChoices();
@@ -352,6 +362,18 @@
     }
     previewed=d;box.hidden=false;controls();return d;
   }
+  function editorWarning(e){
+    const message=e.message||api.errorMessage(e);
+    $('editorStatus').textContent=message;
+    const field=$('combinedError').textContent?$('editAll'):
+      /정답|채점/.test(message)?$('editGradingHelp'):
+      /발문|보기/.test(message)?($('combinedEditor').hidden?(/발문/.test(message)?$('editStem'):$('editChoices')):$('editAll')):null;
+    if(field){
+      $('editChanges').textContent=message;
+      if(field===$('editGradingHelp'))field.textContent=message;
+      field.scrollIntoView({block:'center'});
+    }
+  }
   function matchesSuggestion(d){
     if(!editReport?.approvalRequested||!editReport.suggestion||editReport.proposal?.revision!==revision||editReport.proposal?.basis!==originalHash)return false;
     try{return same(C.normalize(editReport.suggestion,q.choices.length),d);}
@@ -359,7 +381,7 @@
   }
   $('previewCorrection').onclick=()=>{
     try{preview();$('editorStatus').textContent='미리보기입니다. 아직 전송하거나 게시하지 않았습니다.';$('correctionPreview').scrollIntoView({block:'nearest'});}
-    catch(e){$('editorStatus').textContent=e.message;}
+    catch(e){editorWarning(e);}
   };
   $('correctionForm').oninput=e=>{
     if(!q||!loaded||busy)return;
@@ -375,7 +397,13 @@
     if(e.target===$('editChoices')||e.target===$('editAll')){
       const choices=readChoices();
       if(!same(choices,editorChoices)){
-        rebuildAnswers(choices);
+        const previous=editorChoices.length, modeBefore=selectedMode();
+        const keys=modeBefore==='keep'?q.answer:selection();
+        const appended=previous>0&&choices.length>=previous&&
+          (same(choices.slice(0,previous),editorChoices)||
+           previous>q.choices.length&&same(choices.slice(0,previous-1),editorChoices.slice(0,-1))&&
+           !keys.includes(previous));
+        rebuildAnswers(choices,appended?keys:[]);
         if(missing||!choices.length)mode('ungraded').checked=true;
         else if(selectedMode()==='keep'&&!same(choices,q.choices))mode('replace').checked=true;
       }
@@ -403,10 +431,10 @@
     if(busy||!loaded||!api.state.admin||!navigator.onLine||(editReport&&!canPropose(editReport)))return;
     const run=editorRun,item=q,context=editReport;
     try{
-      if(context&&(!previewed||!same(previewed,draft())||matchesSuggestion(previewed))){
-        $('editorStatus').textContent='미리보기에서 변경 사항을 확인해 주세요.';return;
-      }
       const d=preview();
+      if(context&&matchesSuggestion(d)){
+        $('editorStatus').textContent='제보자가 이미 승인했습니다. 승인된 내용 게시를 눌러 주세요.';return;
+      }
       if(context&&!confirm(questionLabel(item)+' 수정안을 제보자에게 보낼까요? 제보자가 확인하기 전에는 공개되지 않습니다.'))return;
       if(!context&&!confirm(questionLabel(item)+'의 편집 내용을 모든 사용자에게 게시할까요?'))return;
       busy=true;controls();
@@ -425,7 +453,7 @@
         dirty=false;busy=false;await selectQuestion(item,true);
         if(q===item&&!editReport)$('editorStatus').textContent='정정 내용을 게시했습니다. 연결된 기기에 자동으로 반영됩니다.';
       }
-    }catch(error){if(run===editorRun)$('editorStatus').textContent=api.errorMessage(error);}
+    }catch(error){if(run===editorRun)editorWarning(error);}
     finally{busy=false;controls();}
   };
   $('publishAsAdmin').onclick=async()=>{
@@ -445,7 +473,7 @@
       $('correctionPreview').querySelector('strong').textContent='게시 완료 · 정정 '+applied+'판';
       $('correctionPreview').scrollIntoView({block:'nearest'});
       refreshListIfIdle();
-    }catch(e){if(run===editorRun)$('editorStatus').textContent=api.errorMessage(e);}
+    }catch(e){if(run===editorRun)editorWarning(e);}
     finally{busy=false;controls();}
   };
   $('publishReviewed').onclick=async()=>{

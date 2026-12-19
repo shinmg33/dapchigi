@@ -165,7 +165,9 @@ async function test(browser,url){
   });
   await check([320,390,720,830,961,1110,1111,1168,1280,1500,390]);
   await page.emulateMedia({colorScheme:'dark'});
-  await emit([{phase:'decision',at:5500},other]);await stage('관리자 확인 중');
+  await emit([{phase:'decision',at:5500},other]);await stage('관리자 확인 / 내가 승인하기');
+  await detail.getByRole('button',{name:'직접 수정하고 승인하기'}).waitFor();
+  await check([320,390]);
   await emit([{phase:'retry',at:6000},other]);await stage('검토 대기');
   await emit([applied,other],{fromCache:true});await stage('연결 확인 중');
   assert.equal(await detail.locator('.rp-answer').isVisible(),false);

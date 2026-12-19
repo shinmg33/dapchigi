@@ -317,14 +317,14 @@ setLogLevel('silent');
        receipt:{moderatorNote:editedText,appliedRevision:revision+1,appliedProposal:p,
          reporterEdited:true,approvalRequested:false,...receipt}});
    };
-   async function verify(){
+   async function verify(expectedId=comparison.id,draft=finalPatch){
      const r=(await getDoc(doc(aFor(uid),task.ref))).data();
      const c=(await getDoc(doc(guest,task.path))).data();
      const h=(await getDoc(doc(admin,task.path+'/history/'+(revision+1)))).data();
      if(!r.reporterEdited||r.adminReviewed||r.status!=='resolved'||r.automation.phase!=='applied'||
-       r.appliedProposal.id!==comparison.id||r.appliedProposal.patch.stem!==finalPatch.stem||
-       r.appliedRevision!==revision+1||'proposal' in r||'suggestion' in r||
-       c.stem!==finalPatch.stem||c.reporterName!==r.reporterName||'editorName' in c||'editorUid' in c||
+       r.appliedProposal.id!==expectedId||r.appliedProposal.patch.stem!==draft.stem||
+       r.appliedRevision!==revision+1||['proposal','suggestion','vote','voteId','votedAt'].some(k=>k in r)||
+       c.stem!==draft.stem||c.reporterName!==r.reporterName||'editorName' in c||'editorUid' in c||
        h.reportId!==id||h.editorUid!==uid||h.correction.stem!==c.stem)throw Error('Reporter edit not committed as shown');
    }
    return {...task,edit,jobPath,verify};
@@ -382,8 +382,18 @@ setLogLevel('silent');
    if(handed.proposal.id!==t.p.id||handed.status!=='reviewing'||handed.automation.phase!=='admin'||
       (await getDoc(doc(guest,t.path))).exists())throw Error('Handoff must retain the offer and publish nothing');
    await assertFails(updateDoc(doc(a,t.ref),handoff));
-   await assertFails(t.edit(a));
+   await assertFails(t.edit(b,{actor:'stranger'}));
+   await assertFails(t.edit(a,{preview:{id:require('node:crypto').randomUUID()}}));
    await assertFails(t.post(a));
+   await assertFails(t.edit(a,{receipt:{moderatorNote:note}}));
+   await assertFails(t.edit(a,{draft:patch}));
+   if(worker){
+     await assertSucceeds(t.edit(a,{draft:patch,receipt:{moderatorNote:note}}),'reporter approves an unchanged handoff');
+     await t.verify(t.p.id,patch);
+   }else{
+     await assertSucceeds(t.edit(a),'reporter edits an administrator proposal after handing it off');
+     await t.verify();
+   }
  }
  const voted=await editable('pdf-0325',{worker:true});
  await assertSucceeds(updateDoc(doc(a,voted.ref),{vote:'O',voteId:voted.p.id,votedAt:serverTimestamp(),updatedAt:serverTimestamp()}));
@@ -397,6 +407,57 @@ setLogLevel('silent');
  await assertSucceeds(publish(a,{...community,no:'pdf-0327'},'reporter',true,outdated.path));
  await assertFails(outdated.edit(a,{change:{revision:2},receipt:{appliedRevision:2},preview:{revision:1}}));
  await assertSucceeds(updateDoc(doc(a,outdated.ref),handoff),'stale proposals can be handed to an administrator');
+ await assertFails(outdated.edit(a,{change:{revision:2},receipt:{appliedRevision:2},preview:{revision:1}}));
+ // The worker can enter decision without an offer or retain an obsolete draft.
+ // A fresh decision must not inherit an old proposal ID, patch, or vote.
+ async function decision(no,{retained=false,revision=0}={}){
+   const t=await editable(no,{worker:true,revision});
+   const id=require('node:crypto').randomUUID(),reviewPath=t.ref.replace('reports/','reportReviews/');
+   let lastSubmittedAt;
+   await env.withSecurityRulesDisabled(async context=>{
+     const db=context.firestore(),ref=doc(db,t.ref);
+     lastSubmittedAt=(await getDoc(ref)).data().lastSubmittedAt;
+     await updateDoc(ref,{automation:{phase:'decision'},suggestion:patch,
+       ...(retained?{vote:'X',voteId:t.p.id,votedAt:serverTimestamp()}:{proposal:deleteField()})});
+     await setDoc(doc(db,t.jobPath),{phase:'decision',submission:lastSubmittedAt});
+     await setDoc(doc(db,reviewPath),{state:'pending',lastSubmittedAt});
+   });
+   const post=(db=a,{preview={},receipt={},...rest}={})=>t.edit(db,{...rest,
+     preview:{id,beforeAnswerMode:revision?'replace':'keep',...preview},
+     receipt:{vote:deleteField(),voteId:deleteField(),votedAt:deleteField(),...receipt}});
+   const review=fields=>env.withSecurityRulesDisabled(ctx=>updateDoc(doc(ctx.firestore(),reviewPath),fields));
+   return {...t,post,review,lastSubmittedAt,id};
+ }
+ const fresh=await decision('pdf-0310');
+ for(const [db,actor] of [[b,'stranger'],[admin,'editor'],[nonGoogle,'reporter'],[guest,'reporter']])
+   await assertFails(fresh.post(db,{actor}));
+ for(const skip of ['history','correction','report'])await assertFails(fresh.post(a,{skip}));
+ await assertFails(updateDoc(doc(a,fresh.ref),handoff));
+ await assertFails(fresh.post(a,{receipt:{moderatorNote:note}}));
+ await assertFails(fresh.post(a,{receipt:{adminReviewed:true}}));
+ await assertFails(fresh.post(a,{receipt:{reporterEdited:false}}));
+ await assertFails(fresh.post(a,{change:{reporterName:'다른학생'}}));
+ await assertFails(fresh.post(a,{preview:{revision:1}}));
+ await assertFails(fresh.post(a,{preview:{stem:'다른 발문?'}}));
+ await assertFails(fresh.post(a,{meta:{reportId:id}}));
+ await assertFails(fresh.post(a,{draft:{...finalPatch,answers:[21]}}));
+ await fresh.review({state:'requested'});
+ await assertFails(fresh.post());
+ await fresh.review({state:'pending',lastSubmittedAt:Timestamp.fromMillis(0)});
+ await assertFails(fresh.post());
+ await fresh.review({lastSubmittedAt:fresh.lastSubmittedAt});
+ await assertSucceeds(fresh.post(),'reporter creates a new decision with no prior offer, 20 choices and five references');
+ await fresh.verify(fresh.id);
+ await assertFails(fresh.post());
+ const retained=await decision('pdf-0311',{retained:true,revision:1});
+ await assertFails(retained.post(a,{preview:{id:retained.p.id}}));
+ await assertFails(retained.post(a,{draft:patch}));
+ await assertFails(retained.post(a,{receipt:{vote:'X',voteId:retained.p.id,votedAt:serverTimestamp()}}));
+ for(const preview of [{beforeStem:'과거 질문?'},{beforeAnswers:[2]},{before:'다른 해설'},
+   {beforeChoices:['다른 보기']},{beforeAnswerMode:'keep'},{basis:'c'.repeat(64)}])
+   await assertFails(retained.post(a,{preview}));
+ await assertSucceeds(retained.post(),'new decision replaces a stale draft and vote against the latest published version');
+ await retained.verify(retained.id);
  const revoked=await adminFixture('pdf-0347');
  await env.withSecurityRulesDisabled(async c=>{
    const db=c.firestore();

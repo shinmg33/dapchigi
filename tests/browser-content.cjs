@@ -401,6 +401,30 @@ const errors=[],pages=[];let browser,env;
  },delegatedId));
  await receipt.locator('footer button').click();
  console.log('Verified AI final edit, live comparison, reporter credit and delegation without publication.');
+ // A decision may only have an administrator note. Reconstruct a candidate
+ // from the visible question and require the reporter to approve the diff.
+ const decisionId=reporter.uid+'~ob~206';
+ await env.withSecurityRulesDisabled(async c=>{
+   const db=c.firestore(),at=new Date();
+   await setDoc(doc(db,'reportReviews/'+decisionId),{state:'pending',sid:'ob',no:'206',lastSubmittedAt:at,updatedAt:at});
+   await setDoc(doc(db,'reports/'+decisionId),{uid:reporter.uid,sid:'ob',no:'206',reporterName:'문항검토자',
+     status:'reviewing',category:'문제·선지',message:'보기 누락',moderatorNote:'',automation:{phase:'decision'},updatedAt:at,lastSubmittedAt:at});
+ });
+ await learner.locator('#reportNotice button').filter({hasText:'AI 검토 완료'}).click();
+ await receipt.getByRole('button',{name:'내가 승인하기',exact:true}).click();
+ await panel.locator('#rfPreview').waitFor();
+ assert.equal(await panel.locator('.rf-before p').filter({hasText:/^5[.] /}).count(),0);
+ assert.match(await panel.locator('.rf-after').innerText(),/5[.] 광범위 회음절개 및 자궁저부 압박/);
+ assert.match(await panel.locator('.rf-after').innerText(),/정답 3번/);
+ await submit.click();
+ await panel.getByText('문항에 반영했어요',{exact:true}).waitFor();
+ await panel.locator('#rfClose').click();
+ await receipt.locator('footer button').click();
+ assert.ok(await admin.evaluate(async()=>{
+   const d=(await SCHContent.db.doc('corrections/ob~206').get({source:'server'})).data();
+   return d.choices.length===5&&d.answers.join()==='3'&&!d.explanation.endsWith(d.choices[4]);
+ }));
+ console.log('Verified decision review with missing fifth option restored and grading preserved.');
  // Administrator sign-out removes private report content and editor drafts from DOM.
  await learner.evaluate(()=>firebase.auth().signOut());
  await learner.waitForFunction(()=>document.querySelector('#accountUid').textContent==='');

@@ -356,7 +356,7 @@
     requested:['관리자 확인 대기','이전에 승인한 수정안이에요','이미 전달한 수정안은 관리자가 게시하면 이곳에서 확인할 수 있어요.','user'],
     held:['보류 전달 중','보류 요청을 받았어요','문항을 바꾸지 않고 관리자 확인을 기다려요.','user'],
     reviewing:['검토 중','제보를 검토하고 있어요','검토가 끝나면 답변을 알려드릴게요.','search'],
-    decision:['관리자 확인 중','관리자가 확인할 차례예요','추가 판단이 필요해 관리자에게 전달했어요.','user'],
+    decision:['관리자 확인 / 내가 승인하기','누가 검수할까요?','관리자에게도 전달됐어요. 기다리거나 직접 수정한 뒤 승인할 수 있어요.','user'],
     retry:['검토 대기','잠시 검토를 기다리고 있어요','제보는 접수돼 있어요. 다시 보낼 필요가 없어요.','refresh'],
     applied:['문항 반영 완료','문항에 반영했어요','해당 문제에서 바뀐 내용을 확인할 수 있어요.','check'],
     adminApplied:['관리자 반영 완료','관리자가 문항에 직접 반영했어요','해당 문제에서 바뀐 내용을 확인할 수 있어요.','check'],
@@ -427,9 +427,32 @@
     return uid===r.uid&&latest&&updated(latest)===updated(r)&&received(latest)===received(r)
       &&latest.proposal?.id===r.proposal?.id&&latest.status===r.status&&latest.vote===r.vote;
   };
+  const needsReview=r=>r?.status==='reviewing'&&['decision','admin'].includes(step(r));
+  function reviewDraft(r){
+    if(!needsReview(r))return null;
+    if(step(r)==='admin')return checkedProposal(r.proposal);
+    return C.detachedChoice(api.originals.get(key(r)),api.questions.get(key(r)));
+  }
   function actions(r,box){
     box.replaceChildren();
-    if(r.approvalRequested||(proposalFor(r)&&r.vote)||step(r)==='admin'){
+    if(needsReview(r)){
+      box.hidden=false;
+      const candidate=reviewDraft(r);
+      const button=node('button',candidate?'내가 승인하기':'직접 수정하고 승인하기');
+      button.type='button';button.className='rp-review-own';
+      button.onclick=()=>{
+        if(!sameReport(r))return;
+        const p=reviewDraft(r);
+        openFeedback(r,true,true,p||{},!!p);
+      };
+      box.append(button);
+      if(candidate){
+        const edit=node('button','직접 다듬고 반영하기');
+        edit.type='button';edit.onclick=()=>{if(sameReport(r))openFeedback(r,true,true,reviewDraft(r)||{});};
+        box.append(edit);
+      }
+      if(step(r)==='admin')return;
+    }else if(r.approvalRequested||(proposalFor(r)&&r.vote)){
       box.hidden=true;
       return;
     }
@@ -441,11 +464,11 @@
       box.append(b);
     };
     add(waitingForVote(r)?'수정 요청 남기기':'추가 설명 보내기',false);
-    if(!waitingForVote(r))add('수정안 제안하기',true);
+    if(!waitingForVote(r)&&!needsReview(r))add('수정안 제안하기',true);
   }
   window.SCHReport.actions=actions;
   window.SCHReport.edit=q=>openFeedback({uid,sid:q.sid,no:q.no},true,true);
-  function openFeedback(r,edit,direct=false,proposal=null){
+  function openFeedback(r,edit,direct=false,proposal=null,showPreview=false){
     if(feedback||!uid||((!direct||proposal)&&!sameReport(r)))return;
     // Live updates mutate the app's item in place. Keep this editor pinned to
     // the revision that supplied the text, including a withdrawn revision.
@@ -503,10 +526,10 @@
     }
     form.addEventListener('input',clearWarning);
     nickname.onclick=()=>window.SCHDiscussion?.askName();
-    const title=proposal?'수정안 직접 다듬기':direct?'문항 직접 수정':edit?'수정안 제안하기':'추가 설명 보내기';
+    const title=proposal?(proposal.patch?'수정안 직접 다듬기':'직접 수정하고 승인하기'):direct?'문항 직접 수정':edit?'수정안 제안하기':'추가 설명 보내기';
     find('#rfTitle').textContent=title;
     find('#rfName').textContent=window.SCHSubjects.number(q)+'번 · '+q.source;
-    find('#rfHelp').textContent=proposal?'도착한 수정안을 불러왔어요. 마지막으로 고친 뒤 전후를 확인하세요. 게시하면 모두에게 반영되고 제보가 완료돼요.'+(r.reporterName?' 해설 끝에 제보자 닉네임이 남아요.':''):
+    find('#rfHelp').textContent=proposal?(step(r)==='decision'?(proposal.patch?'해설 끝에서 분리한 보기 초안이에요. 원문과 대조해 주세요.':'확정된 수정안이 없어 현재 문항을 불러왔어요. 직접 고친 뒤 전후를 확인하세요.'):'도착한 수정안을 불러왔어요. 마지막으로 고친 뒤 전후를 확인하세요.')+' 게시하면 모두에게 반영되고 제보가 완료돼요.'+(r.reporterName?' 해설 끝에 제보자 닉네임이 남아요.':''):
       direct?author+'님이 수정한 내용은 저장 즉시 모두에게 공개돼요. 해설 끝에 닉네임이 남아요.':
       waitingForVote(r)?'보내면 현재 수정안 반영이 보류되고 다시 검토해요.':'이전 제보에 이어서 전달돼요. 추가 크레딧은 지급되지 않아요.';
     const note=r.moderatorNote||r.previousNote;
@@ -564,7 +587,7 @@
     }
     if(edit){
       const initial=proposal?{...q,stem:proposal.stem??q.stem,choices:proposal.choices??q.choices,
-        stemMissing:proposal.stemMissing??q.stemMissing,answer:proposal.answers}:q;
+        stemMissing:proposal.stemMissing??q.stemMissing,answer:proposal.answers??q.answer}:q;
       const detected=C.missingPrompt(initial);
       const candidates=initial.choices.length||proposal?initial.choices:detected&&!locked?C.splitStatements(q):[];
       if(locked)find('#rfChoiceHelp').textContent='그림에 연결된 보기는 그대로 두고 정답만 선택할 수 있어요.';
@@ -575,7 +598,7 @@
       if(proposal?.answerMode==='ungraded')ungraded.dataset.chosen='true';
       candidates.forEach((s,i)=>addChoice(s,!ungraded.checked&&initial.answer.includes(i+1)));
       explanation.value=proposal?.explanation??original;
-      if(proposal)find('#rfReason').value=proposal.reason;
+      if(proposal)find('#rfReason').value=proposal.reason||'';
       missing.onchange=()=>{
         clearKeys();numberRows();
         if(missing.checked&&!explanation.value.trim())explanation.value='발문이 복원되지 않아 채점을 보류합니다.';
@@ -677,13 +700,14 @@
       const text=message.value.trim();
       if(!edit&&!text){status.textContent='추가 설명을 적어 주세요.';message.focus();return;}
       try{
-        const patch=prepared?.patch||(edit?suggestion():null);
+        const patch=prepared?.patch||(showPreview&&proposal?.patch?proposal.patch:edit?suggestion():null);
+        showPreview=false;
         if(direct&&!prepared){
           prepared=C.comparePatch(base,q,patch,proposal?r.category:undefined);
           preview.replaceChildren(comparison(prepared));
           preview.hidden=back.hidden=false;editor.hidden=true;
           find('#rfTitle').textContent='수정 전후 확인';
-          send.textContent='모두에게 바로 반영';
+          send.textContent=proposal?'승인하고 모두에게 반영':'모두에게 바로 반영';
           status.textContent='아직 저장되지 않았어요.';
           fields.scrollTop=0;back.focus({preventScroll:true});return;
         }
@@ -725,6 +749,8 @@
     window.addEventListener('resize',fitFeedback);
     document.body.append(formDialog);formDialog.showModal();fitFeedback();sync();
     fields.scrollTop=0;
+    if(showPreview&&!send.disabled)form.requestSubmit();
+    showPreview=false;
   }
   const readKey=r=>'sch.seen.'+uid+'.'+key(r);
   const sessionSeen=new Map();
@@ -804,15 +830,15 @@
     const finished=r=>r.status==='resolved'||r.status==='dismissed';
     // Older items, including unread legacy replies, stay available in 내 제보.
     const recent=r=>received(r)>0 && updated(r)>=received(r) &&
-      (proposalFor(r)||['admin','clarify'].includes(step(r))||Date.now()-updated(r)<86400000) && (!finished(r) || (r.moderatorNote && !seen(r)));
+      (proposalFor(r)||['admin','decision','clarify'].includes(step(r))||Date.now()-updated(r)<86400000) && (!finished(r) || (r.moderatorNote && !seen(r)));
     const unavailable=()=>stale||failed||!navigator.onLine;
     let selected='',current=null,displayed='';
     const offered=new Set(), voting=new Map();
     const proposalKey=r=>key(r)+'~'+r.proposal.id;
     const popup=get('.rp-proposal');
     function showComparison(r){
-      const applied=appliedFor(r),p=applied||proposalFor(r)||(r&&step(r)==='admin'&&checkedProposal(r.proposal));
-      const id=p?key(r)+'~'+p.id+(applied?'~applied':''):'';
+      const applied=appliedFor(r),p=applied||proposalFor(r)||reviewDraft(r);
+      const id=p?key(r)+'~'+(p.id||'recovery-'+(api.corrections.get(key(r))?.revision||0))+(applied?'~applied':''):'';
       popup.hidden=!p;
       if(!p){
         displayed='';
@@ -846,7 +872,7 @@
       get('.rp-commit').textContent=applied?'':p.manual===true?
         '‘이대로 반영하기’를 누르면 모든 사용자의 문항이 바로 바뀌어요.':
         '‘이대로 반영하기’를 누르면 최종 검증 후 모든 사용자의 문항이 변경돼요.';
-      if(!applied)get('.rp-tools').hidden=!!entry?.locked||!waitingForVote(r);
+      if(!applied)get('.rp-tools').hidden=!!entry?.locked||(!waitingForVote(r)&&!needsReview(r));
       const credit=get('.rp-credit');
       credit.hidden=!r.reporterName;
       credit.textContent=r.reporterName?'등록하면 해설 끝에 “'+r.reporterName+'님의 제보로 수정된 페이지입니다.”라고 공개돼요.':'';
@@ -915,12 +941,13 @@
       if(!uid||!reports||document.hidden||unavailable()||panel.inert||
           document.querySelector('dialog[open],[role="dialog"][aria-modal="true"]:not([hidden])'))return;
       const token=r=>waitingForVote(r)?proposalKey(r):key(r)+'~reply~'+updated(r);
-      const incoming=reports.filter(r=>recent(r)&&(waitingForVote(r)||r.moderatorNote&&!seen(r))&&!offered.has(token(r)));
+      const incoming=reports.filter(r=>recent(r)&&(waitingForVote(r)||step(r)==='decision'||r.moderatorNote&&!seen(r))&&!offered.has(token(r)));
       if(!incoming.length)return;
       // Keep the current exercise, answer focus and scroll position intact.
       for(const r of incoming)offered.add(token(r));
       const first=incoming.find(waitingForVote)||incoming[0];
-      const title=waitingForVote(first)?(first.proposal.manual?'수정안이 도착했어요':'AI 수정안이 완성됐어요'):stepInfo(first)[1];
+      const title=waitingForVote(first)?(first.proposal.manual?'수정안이 도착했어요':'AI 수정안이 완성됐어요'):
+        step(first)==='decision'?'AI 검토 완료 · 직접 확인이 필요해요':stepInfo(first)[1];
       notify(first,title+(incoming.length>1?' 외 '+(incoming.length-1)+'건':''));
     }
     document.addEventListener('visibilitychange',offer);
@@ -948,7 +975,7 @@
       const stage=step(r), [label,title,hint,glyph]=stepInfo(r,stage);
       const offline=unavailable(), done=finished(r);
       const display=offline?(failed?'연결 재시도':'연결 확인 중'):label;
-      const muted=offline||stage==='decision'||stage==='retry';
+      const muted=offline||stage==='retry';
       chip.hidden=false;chip.dataset.phase=offline?'offline':stage;
       chip.classList.toggle('is-paused',muted);
       chip.querySelector('.rp-symbol').replaceChildren(icon(offline?'refresh':glyph));
@@ -964,7 +991,7 @@
       const times=[received(r),when(r.automation?.reviewAt),when(r.automation?.writeAt),done?updated(r):0];
       const lastReview=times[2]?2:times[1]?1:0;
       const position=done||proposalFor(r)?3:['open','followed'].includes(stage)?0:stage==='write'?2:stage==='retry'?lastReview:1;
-      const manualReply=['answered','clarify','changes','admin','requested','dismissed','resolved'].includes(stage);
+      const manualReply=['answered','clarify','changes','admin','decision','requested','dismissed','resolved'].includes(stage);
       get('ol').hidden=manualReply;
       chip.querySelector('.rp-bars').hidden=manualReply;
       get('li:last-child b').textContent=proposalFor(r)?'확인':'결과';
@@ -989,6 +1016,7 @@
       select.value=selected;
       get('h2').textContent=offline?'진행 상황을 확인할 수 없어요':title;
       get('.rp-description').textContent=offline?'마지막 상태는 ‘'+label+'’예요. 연결되면 다시 확인해요.':hint;
+      if(!offline&&stage==='decision'&&reviewDraft(r))get('.rp-description').textContent='해설 끝에 붙은 보기를 분리한 초안이에요. 원문과 비교해 승인하거나 관리자 확인을 기다려 주세요.';
       const applied=appliedFor(r);
       if(applied&&!offline)get('.rp-description').textContent=r.appliedRevision+'판에 반영된 항목  '+changedFields(applied)+' · 현재 문항은 이후에 다시 수정됐을 수 있어요.';
       actions(r,get('.rp-tools'));
@@ -1000,7 +1028,7 @@
       get('.rp-answer p').textContent=r.moderatorNote||'';
       get('footer a').href=questionUrl(r);
       get('footer a').textContent=applied?'수정한 문항 보기':'문제 보기';
-      action.textContent=failed&&navigator.onLine?'다시 연결':done?'확인':waitingForVote(r)?'나중에':manualReply?'닫기':'접고 문제 풀기';
+      action.textContent=failed&&navigator.onLine?'다시 연결':done?'확인':waitingForVote(r)?'나중에':needsReview(r)?'관리자 확인 기다리기':manualReply?'닫기':'접고 문제 풀기';
     }
     chip.onclick=()=>open(current);
     select.onchange=()=>{markRead(current);selected=select.value;paint();};
@@ -1027,8 +1055,8 @@
     const name=node('strong',window.SCHSubjects.number(q)+'번 · '+q.source);
     summary.append(state,name,node('small',r.category+' · '+date));
     box.append(summary);
-    if(progress&&(waitingForVote(r)||appliedFor(r)||step(r)==='admin')){
-      const inspect=node('button',appliedFor(r)?'반영된 수정 전후 보기':'수정안 확인하기');
+    if(progress&&(waitingForVote(r)||appliedFor(r)||needsReview(r))){
+      const inspect=node('button',appliedFor(r)?'반영된 수정 전후 보기':needsReview(r)?'검수 화면 열기':'수정안 확인하기');
       inspect.type='button';if(waitingForVote(r))box.classList.add('unread');
       inspect.onclick=()=>{
         if(uid!==r.uid || !box.isConnected)return;

@@ -236,33 +236,60 @@ service cloud.firestore {
         && d.get('proposal',old.proposal)==old.proposal && (!('suggestion' in d) || d.suggestion==old.suggestion)
         && d.appliedProposal==old.proposal;
     }
-    function ownsOffer(old) {
+    function ownsReview(old) {
       return talkMember() && old.uid==me() && old.status=='reviewing' && old.moderatorNote==''
-        && old.get('automation',{}).get('phase','')=='approval' && old.proposal.id is string
-        && old.get('approvalRequested',false)==false && !old.keys().hasAny(['vote','voteId','votedAt']);
+        && old.get('approvalRequested',false)==false;
+    }
+    function pendingOffer(old) {
+      return old.proposal.id is string && !old.keys().hasAny(['vote','voteId','votedAt']);
     }
     function deferToAdmin(d,old) {
       return d.get('automation',{})=={'phase':'admin'} && d.updatedAt==request.time
-        && d.diff(old).affectedKeys().hasOnly(['automation','updatedAt']) && ownsOffer(old);
+        && d.diff(old).affectedKeys().hasOnly(['automation','updatedAt']) && ownsReview(old)
+        && old.get('automation',{}).get('phase','')=='approval' && pendingOffer(old);
     }
     function workerOffer(id,old,p) {
       let job=get(/databases/$(database)/documents/reviewJobs/$(id)).data;
       return job.phase=='approval' && job.submission==old.lastSubmittedAt && job.proposalId==old.proposal.id
         && job.patch==old.proposal.patch && job.revision==p.revision && job.basis==p.basis;
     }
-    function reporterEdit(d,old,id,key,p) {
-      return ownsOffer(old) && old.proposal.patch is map && !d.get('adminReviewed',false)
-        && d.moderatorNote=='직접 다듬은 수정안을 문항에 반영했습니다.'
-        && d.diff(old).affectedKeys().hasOnly(['status','moderatorNote','automation','updatedAt',
-          'approvalRequested','appliedProposal','appliedRevision','proposal','suggestion','reporterEdited'])
-        && !d.keys().hasAny(['proposal','suggestion'])
-        && ('reporterName' in old || validName(get(profile(old.uid)).data.name))
+    function editOffer(d,old,id,p) {
+      return old.automation.phase in ['approval','admin'] && pendingOffer(old) && old.proposal.patch is map
+        && d.moderatorNote==(old.automation.phase=='admin' && p.patch==old.proposal.patch
+          ? '확인하신 수정안을 문항에 반영했습니다.' : '직접 다듬은 수정안을 문항에 반영했습니다.')
         // Keep the active offer ID and all of its original "before" fields.
         && p.diff(old.proposal).affectedKeys().hasOnly(['manual','basis','revision','patch','stem','choices',
           'stemMissing','answers','answerMode','explanation','references','reason'])
         && (old.proposal.get('manual',false)
           ? old.approvalRequested==false && p.basis==old.proposal.basis && p.revision==old.proposal.revision
-          : workerOffer(id,old,p))
+          : workerOffer(id,old,p));
+    }
+    function matchesPublished(p,c) {
+      return !c.enabled || (p.before==c.explanation && p.beforeAnswerMode==c.answerMode
+        && p.beforeStem==c.get('stem',p.beforeStem) && p.beforeChoices==c.get('choices',p.beforeChoices)
+        && p.beforeStemMissing==c.get('stemMissing','stem' in c ? false : p.beforeStemMissing)
+        && (c.answerMode=='keep' || p.beforeAnswers==c.answers));
+    }
+    function freshDecision(d,old,id,key,p) {
+      let prior=old.get('proposal',{});
+      let review=/databases/$(database)/documents/reportReviews/$(id);
+      let current=/databases/$(database)/documents/corrections/$(key);
+      return d.moderatorNote=='직접 다듬은 수정안을 문항에 반영했습니다.'
+        && p.id!=old.get('voteId','')
+        && (!(prior is map) || (p.id!=prior.get('id','') && p.patch!=prior.get('patch',{})))
+        // A queued administrator action takes priority over a late draft.
+        && (!exists(review) || (getAfter(review).data.state=='pending'
+          && getAfter(review).data.lastSubmittedAt==old.lastSubmittedAt))
+        && (!exists(current) || matchesPublished(p,get(current).data));
+    }
+    function reporterEdit(d,old,id,key,p) {
+      return ownsReview(old) && !d.get('adminReviewed',false)
+        && d.diff(old).affectedKeys().hasOnly(['status','moderatorNote','automation','updatedAt',
+          'approvalRequested','appliedProposal','appliedRevision','proposal','suggestion','reporterEdited',
+          'vote','voteId','votedAt'])
+        && !d.keys().hasAny(['proposal','suggestion','vote','voteId','votedAt'])
+        && ('reporterName' in old || validName(get(profile(old.uid)).data.name))
+        && (old.automation.phase=='decision' ? freshDecision(d,old,id,key,p) : editOffer(d,old,id,p))
         && manualProposal(p,key,old.category);
     }
     function adminDecision(d,old,key) {
