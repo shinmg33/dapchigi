@@ -228,7 +228,7 @@
   function proposalCurrent(p){
     if(p.manual||p.basis!=null||p.revision!=null)return p.basis===originalHash&&p.revision===revision;
     const [stem,choices,answer,explanation]=currentFields();
-    return p.before===explanation&&same(p.beforeAnswers,(answer||[]).slice().sort((a,b)=>a-b))&&
+    return same(p.beforeFigure||[],active?.figure||[])&&p.before===explanation&&same(p.beforeAnswers,(answer||[]).slice().sort((a,b)=>a-b))&&
       (p.beforeStem===undefined||p.beforeStem===stem)&&(!p.beforeChoices||same(p.beforeChoices,choices))&&
       (p.beforeAnswerMode===undefined||((p.beforeAnswerMode==='ungraded')===(answer===null)));
   }
@@ -309,7 +309,7 @@
       originalHash=hash;
       published=snapshot.exists?snapshot.data():null;revision=published?.revision||0;
       const mismatch=published&&!C.valid(published,q,hash);
-      active=published?.enabled&&!mismatch?published:null;
+      active=published?.enabled&&!mismatch?C.effective(q,published).adminCorrection:null;
       loaded=true;fill(active);
       $('editorVersion').textContent=published?'정정 '+revision+'판 · '+(published.enabled?'게시 중':'게시 중단')+' · '+date(published.updatedAt)+
         (mismatch?' · 원문과 달라 기존 정정이 적용되지 않습니다. 현재 기본 문항을 확인해 주세요.':''):'아직 정정된 내용이 없습니다.';
@@ -360,6 +360,7 @@
       section.append(node('strong',label),node('p',patch?.stem??q.stem),
         node('p',variants.map((v,i)=>(i+1)+'. '+v).join('\n')||'보기 없음'),node('p','정답: '+grading),
         node('p',patch?.explanation||sourceText(q)||'해설 없음','compare-explanation'));
+      SCHFigure.previewStem(section.children[1],patch?.stem??q.stem);
       if(d.figure||active?.figure)section.children[1].after(SCHFigure.preview(q,patch?.figure));
       return section;
     }

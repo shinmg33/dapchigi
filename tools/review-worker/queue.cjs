@@ -6,9 +6,13 @@ const {randomUUID}=require('node:crypto');
 const ms=t=>t?.toMillis?.()||0;
 const same=(a,b)=>!!a && !!b && a.isEqual(b);
 const day=t=>new Date(t+9*3600_000).toISOString().slice(0,10);
+const defaultLimits=Object.freeze({daily:1000,perUser:100});
+const resetAt=t=>Date.parse(day(t)+'T00:00:00+09:00')+86400000+10_000;
 const live=(r,j)=>r && j && same(j.submission,r.lastSubmittedAt) && r.status==='reviewing' &&
   r.automation?.phase===j.phase && !r.moderatorNote;
-const duration=12*60_000;
+// Renew ownership only while doing real work. A reboot should not strand a
+// submission through two entire model timeouts. Fence every late callback.
+const duration=90_000;
 const automated=['review','write','retry'];
 const fresh=r=>r.status==='open'&&!r.automation&&!r.proposal&&!r.vote;
 function earlier(submitted,since){
@@ -41,9 +45,20 @@ function matches(q,old,draft,report){
       equal(shown,{before:before||'원문 해설 없음',beforeAnswers,answers,explanation,reason,references});
   }catch{return false;}
 }
-function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, daily=30, perUser=6, includeBacklog=false}) {
+function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now,
+  heartbeatMs=25000, deadlineMs=330000,
+  daily=defaultLimits.daily, perUser=defaultLimits.perUser, includeBacklog=false}) {
   const ref=(name,id)=>db.doc(name+'/'+id);
   const read=async(tx,name,id)=>(await tx.get(ref(name,id))).data();
+  function retryAt(r,j){
+    const until=ms(j?.until);
+    if(j?.phase!=='retry'||r.automation?.phase!=='retry')return until;
+    // The previous worker marked quota waits only by a 00:00:10 KST
+    // deadline and no review start. Never shorten an active review lease.
+    const legacy=until===resetAt(now())&&!r.automation.reviewAt&&!r.automation.writeAt;
+    const prior=j.quota||(legacy?{daily:30,perUser:6}:null);
+    return prior&&(daily>prior.daily||perUser>prior.perUser)?0:until;
+  }
   async function start(){
     const control=ref('reviewControl','activation');
     await db.runTransaction(async tx=>{
@@ -70,7 +85,7 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, 
       const t=now();
       // A pre-existing reviewing job belongs to another flow, even if its
       // lease expired. Only our own opt-in claims can resume old submissions.
-      if(!isNew && (!live(r,j)||ms(j.until)>t||(backlog&&!j.backlog)))return;
+      if(!isNew && (!live(r,j)||retryAt(r,j)>t||(backlog&&!j.backlog)))return;
       if(isNew && current)return;
       const key=C.key(r.sid,r.no);
       const old=await read(tx,'corrections',key);
@@ -79,14 +94,15 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, 
       const spent=(await read(tx,'reviewUsage',user))?.count||0;
       const blocked=used>=daily || spent>=perUser;
       const phase=blocked?'retry':'review';
-      const expiry=blocked?Date.parse(day(t)+'T00:00:00+09:00')+86400000+10_000:t+duration;
+      const expiry=blocked?resetAt(t):t+duration;
       const job={submission:r.lastSubmittedAt,phase,until:time(expiry),lease,...(backlog?{backlog:true}:{}),
+        ...(blocked?{quota:{daily,perUser}}:{}),
         instruction:current?j.instruction||'':'',attempts:current?j.attempts||0:0,revision:old?.revision||0};
       if(isNew&&!replyOnly)tx.delete(ref('reportReviews',id));
       tx.set(ref('reviewJobs',id),job);
       tx.update(ref('reports',id),{status:'reviewing',updatedAt:stamp(),
         ...(replyOnly?{previousNote:r.moderatorNote,moderatorNote:''}:{}),
-        automation:blocked?{phase}:{phase,reviewAt:stamp()}});
+        automation:blocked?{phase,retryAt:job.until,delay:'quota'}:{phase,reviewAt:stamp()}});
       if(blocked)return;
       tx.set(ref('reviewUsage',counter),{count:used+1});
       tx.set(ref('reviewUsage',user),{count:spent+1});
@@ -100,6 +116,10 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, 
       const change=(phase,fields={},jobFields={})=>{
         const automation={...r.automation,phase};
         if(phase==='write')automation.writeAt=stamp();
+        if(phase==='retry'&&jobFields.until){
+          automation.retryAt=jobFields.until;
+          automation.delay=jobFields.delay||'changed';
+        }
         tx.update(ref('reports',id),{...fields,automation,updatedAt:stamp()});
         tx.update(ref('reviewJobs',id),{phase,...jobFields});
         return true;
@@ -129,7 +149,7 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, 
       const allowed=(await read(tx,'admins',a.actor))?.active===true;
       const finish=state=>tx.update(ref('reportDrafts',id),{state,updatedAt:stamp()});
       if(!allowed || !q || !same(r?.lastSubmittedAt,a.lastSubmittedAt) || !['open','reviewing'].includes(r.status)
-        || r.approvalRequested || ['approval','requested'].includes(r.automation?.phase)
+        || r.approvalRequested || r.proposal?.manual || ['approval','requested','changes','clarify'].includes(r.automation?.phase)
         || r.sid!==a.sid || r.no!==a.no || (old?.revision||0)!==a.expectedRevision){
         finish('obsolete');return;
       }
@@ -191,14 +211,33 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, 
     const task=await claim(id,since);
     if(!task)return;
     const {job,key,r,old}=task, q=questions.get(key);
+    let busy=false,deadline,expired=false;
+    const pulse=setInterval(async()=>{
+      if(busy||expired)return;
+      busy=true;
+      try{
+        const owned=await guarded(task,({tx})=>{
+          if(expired)return false;
+          tx.update(ref('reviewJobs',id),{until:time(now()+duration)});
+          return true;
+        });
+        if(!owned)clearInterval(pulse);
+      }catch{/* A subsequent heartbeat or the expiry timer recovers ownership. */}
+      finally{busy=false;}
+    },heartbeatMs);
     try {
       await checkRelease();
       const basis=q?await C.basis(q):null;
       const problem=!q||old&&!C.valid(old,q,basis);
       const result=problem?{reason:'현재 문항이나 이전 정정의 기준이 변경됐습니다.'}:
         r.suggestion&&!job.instruction?{reason:'제보자가 보낸 수정안이 있습니다.',question:'수정안을 불러와 원문과 비교해 주세요.'}:
-        await decide({q,old:old?.enabled?old:null,category:r.category,message:r.message,followUp:r.followUp,instruction:job.instruction},
-          ()=>guarded(task,({change})=>change('write')));
+        await Promise.race([
+          decide({q,old:old?.enabled?old:null,category:r.category,message:r.message,followUp:r.followUp,instruction:job.instruction},
+            ()=>expired?false:guarded(task,({change})=>!expired&&change('write'))),
+          new Promise((_,reject)=>{deadline=setTimeout(()=>{
+            expired=true;reject(Error('review-timeout'));
+          },deadlineMs);})
+        ]);
       if(!result)return; // lost ownership
       if(result.patch)await checkRelease();
       return await guarded(task,async({tx,change,j,r:latest})=>{
@@ -224,10 +263,11 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, 
       });
     } catch (error) {
       // Outages are not editorial decisions. Never send a bogus completion or fall back to paid API auth.
+      const delay=/timeout/.test(error.message)?'timeout':error.message==='codex-login'?'auth':'connection';
       await guarded(task,({change,j})=>change('retry',{},
-        {attempts:j.attempts+1,until:time(now()+Math.min(6*3600_000,60000*(2**Math.min(9,j.attempts))))}));
+        {attempts:j.attempts+1,delay,until:time(now()+Math.min(6*3600_000,60000*(2**Math.min(9,j.attempts))))}));
       throw error;
-    }
+    }finally{expired=true;clearInterval(pulse);clearTimeout(deadline);}
   }
   async function action(id) {
     return db.runTransaction(async tx=>{
@@ -268,6 +308,6 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, 
         tx.update(doc,{notify:'done'});
     });
   }
-  return {start,processReport,action,notify,manual,vote,includeBacklog};
+  return {start,processReport,action,notify,manual,vote,includeBacklog,retryAt};
 }
-module.exports={queue,fresh,beforeActivation,legacyReply};
+module.exports={queue,fresh,beforeActivation,legacyReply,defaultLimits};

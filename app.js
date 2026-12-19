@@ -896,7 +896,8 @@
     const editedChoices = original && JSON.stringify(original.choices) !== JSON.stringify(item.choices);
     const displayStem = !editedStem && isSingle() && reading ? reading.trim(item,'stem') : item.stem;
     const stemTables = visibleTables(item.sourceTables?.question,displayStem,item.stem);
-    const ungraded = item.stemMissing || item.adminCorrection?.answerMode === 'ungraded';
+    const written = item.shortAnswer && !item.choices.length && !item.stemMissing;
+    const ungraded = item.stemMissing || (!written && item.adminCorrection?.answerMode === 'ungraded');
     const manual = selfReview(item);
     const rec = visibleRecord(item);
     const multi = !manual && item.answer.length > 1;
@@ -916,12 +917,13 @@
         el('button',{type:'button',class:'comment-jump','data-icon':'chat',hidden:'',
           'aria-haspopup':'dialog',onclick:openComments},el('span',{class:'comment-tally'})),
         el("span", {}, item.source),
+        written ? el("span", {class:'badge'}, '주관식') : null,
         examHistory(item),
         ...(item.otherPapers || []).filter(p=>p.source!==item.source).map(p=>el('span',{class:'source-label'},'· '+p.source)),
         isSingle() ? el("span", {}, `· ${scopeAll ? shortTitle(subjectById.get(Groups.viewId(item.sid)).title) : item.section}`) : null,
         Study.wrongCount(record(item.no,item.sid)) ? el("span", { class: "wrong-count" }, `누적 오답 ${Study.wrongCount(record(item.no,item.sid))}회`) : null,
         item.mode === "A" ? el("span", { class: "badge a" }, "최근 3개년") : null,
-        item.flag ? el("span", { class: "badge flag" }, item.stemMissing ? "발문 미복원" : ungraded ? "채점 제외" : item.imported ? "원문 답 확인" : "기존 답안 재검토") : null,
+        item.flag && !written ? el("span", { class: "badge flag" }, item.stemMissing ? "발문 미복원" : ungraded ? "채점 제외" : item.imported ? "원문 답 확인" : "기존 답안 재검토") : null,
         subject().hasPdf
           ? (() => {
               const basePdf = item.pdfFile ? `pdf/${item.pdfFile}` : `pdf/${subject().id}.pdf`;
@@ -957,13 +959,14 @@
     else if (item.questionNotice && !editedStem && !editedChoices) card.append(el('p', {class:'source-label question-notice'}, item.questionNotice));
     if (staleGrading(item)) card.append(el('p', {class:'source-label grading-revised'}, '지문, 보기 또는 채점 기준이 바뀐 문항입니다. 이전 학습 기록은 보관되어 있으며, 현재 기준으로 다시 풀 수 있습니다.'));
     const correctedFigure=window.SCHContentCore.figurePage(item,item.adminCorrection?.figure);
+    const figureHidden=window.SCHContentCore.hiddenFigure(item.adminCorrection?.figure);
     if (correctedFigure) {
       card.append(el('div',{class:'question-figures corrected-figure'},
         renderSourceFigure(correctedFigure,item.no+'번 문제 그림')));
-    } else if (item.questionFigureRegions?.length) {
+    } else if (!figureHidden && item.questionFigureRegions?.length) {
       card.append(el('div', {class:'question-figures'}, item.questionFigureRegions.map((region,i) =>
         renderSourceFigure(region, `${item.no}번 문제 그림 ${i+1}`))));
-    } else if (item.images?.length && !item.hideQuestionFigures) {
+    } else if (!figureHidden && item.images?.length && !item.hideQuestionFigures) {
       card.append(
         el("div", { class: "images" }, item.images.filter(src=>!item.sourceTableImages?.question?.includes(src)).map((src) =>
           zoomImage(src, `${item.no}번 문제 이미지`),
@@ -1151,7 +1154,7 @@
         card.append(previous);
       }
       if (questionSource && item.questionSourceAfterAnswer) card.append(questionSource);
-      if (item.hideQuestionFigures && item.images?.length) card.append(el('details', {class:'previous-question'}, [
+      if (!figureHidden && item.hideQuestionFigures && item.images?.length) card.append(el('details', {class:'previous-question'}, [
         el('summary', {}, '원문 참고 그림 보기'),
         el('div', {class:'images'}, item.images.map(src=>zoomImage(src, '원문 참고 그림'))),
       ]));

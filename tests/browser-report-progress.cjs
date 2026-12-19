@@ -147,6 +147,7 @@ async function test(browser,url){
   await chip.press('Enter');await detail.waitFor();
   assert.match(await detail.locator('.rp-context').textContent(),/^산과 115번/);
   assert.match(await detail.locator('.rp-request p').textContent(),/문항 전체 검토 요청/);
+  await emit([{phase:'write',submitted:-250000,at:-240000}]);await stage('검토 지연');
   await emit([writing]);await stage('수정안 작성 중');
   assert.equal(await detail.locator('li[aria-current=step] b').innerText(),'작성');
   assert.equal(await detail.locator('time[datetime]').count(),3);

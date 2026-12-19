@@ -120,6 +120,33 @@ async function checkControls(card,selected){
     await page.reload();
     await page.locator('#empty').waitFor();
     assert.equal(await page.locator('#list .card').count(),0);
+
+    // Use the original bad import to exercise the browser's offline path, not
+    // a pre-corrected fixture. An old option-2 attempt stays in local history.
+    const raw=require('node:fs').readFileSync('data.js','utf8');
+    const actual=JSON.parse(raw.replace(/^window\.DAPCHIGI = /,'').replace(/;\s*$/,''));
+    const pm=actual.subjects.find(s=>s.id==='pm');
+    bank.subjects=[{id:'pm',title:pm.title,items:pm.items.filter(q=>q.no==='78')}];
+    await page.evaluate(()=>{
+      const progress=JSON.parse(localStorage.getItem('dapchigi.progress.v1'));
+      progress.pm={'78':{picked:[2],ok:true,attempts:1}};
+      localStorage.setItem('dapchigi.progress.v1',JSON.stringify(progress));
+    });
+    await page.goto(base+'?subject=pm&view=list&filter=all');
+    const written=page.locator('#list .card[data-sid="pm"][data-no="78"]');
+    await checkControls(written);
+    assert.equal(await written.locator('.choice').count(),0);
+    assert.equal(await written.locator('.stem-table tr').count(),4);
+    assert.equal(await written.locator('.stem-table td').count(),12);
+    assert.match(await written.innerText(),/주관식/);
+    assert.doesNotMatch(await written.innerText(),/RR\s*=|답 2|②|= 2/);
+    await written.getByRole('button',{name:'해설 보기',exact:true}).tap();
+    assert.match(await written.locator('.explain').innerText(),/답 2[\s\S]*\(30\/1,500\) ÷ \(20\/2,000\) = 2/);
+    const writtenRecord=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('dapchigi.progress.v1')).pm['78']);
+    assert.deepEqual(await writtenRecord(),{picked:[2],ok:true,attempts:1});
+    await control(written,'exclude').tap();
+    assert.equal((await writtenRecord()).self,true);
+    assert.equal((await writtenRecord()).attempts,2);
     assert.deepEqual(errors,[]);
     console.log('Manual notebook decisions, retries, unsolved queue, reload and automatic grading passed.');
   }finally{await browser.close();}

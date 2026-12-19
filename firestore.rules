@@ -31,9 +31,9 @@ service cloud.firestore {
       return a.size()>0 && a.size()<=count && a==allowed.removeAll(allowed.removeAll(a));
     }
     // Store only the page number and a rectangle in ten-thousandths.
-    // An empty selection restores the original figure.
+    // [] restores the original figure. The explicit hidden state has no page or URL.
     function figure(f) {
-      return f is list && (f.size()==0 || (f.size()==5
+      return f is list && (f.size()==0 || f==['hidden'] || (f.size()==5
         && f[0] is int && f[0]>=1 && f[0]<=1000
         && f[1] is int && f[2] is int && f[3] is int && f[4] is int
         && f[1]>=0 && f[2]>=0 && f[3]<=10000 && f[4]<=10000

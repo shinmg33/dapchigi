@@ -453,6 +453,35 @@ const errors=[],pages=[];let browser,env;
    document.querySelector('.corrected-figure img')?.naturalWidth>0);
  assert.deepEqual(await reader.evaluate(()=>{const q=SCHContent.questions.get('ob~207');return [q.answer,q.adminCorrection.figure,q.gradingVersion===SCHContent.originals.get('ob~207').gradingVersion];}),[[5],[109,650,4070,8332,6400],true]);
  console.log('Verified image-only change, report receipt, unchanged grading and second device.');
+ // A shipped image must be removable independently of stem and answers.
+ const hiddenId=reporter.uid+'~ob~226';
+ await env.withSecurityRulesDisabled(async c=>{
+   const db=c.firestore(),at=new Date();
+   await setDoc(doc(db,'reportReviews/'+hiddenId),{state:'pending',sid:'ob',no:'226',lastSubmittedAt:at,updatedAt:at});
+   await setDoc(doc(db,'reports/'+hiddenId),{uid:reporter.uid,sid:'ob',no:'226',reporterName:'문항검토자',
+     status:'reviewing',category:'그림·표',message:'불필요한 그림 삭제',moderatorNote:'',automation:{phase:'decision'},updatedAt:at,lastSubmittedAt:at});
+ });
+ await learner.locator('#reportNotice button').filter({hasText:'관리자에게 검토를 요청했어요'}).click();
+ await receipt.getByRole('button',{name:'내가 직접 고치기',exact:true}).click();
+ await panel.locator('#rfFigure summary').click();
+ const hide=panel.getByRole('button',{name:'문제 그림 없애기',exact:true});
+ await hide.click();
+ await panel.getByRole('button',{name:'기본 그림으로 복원',exact:true}).click();
+ await panel.locator('#rfFigure .crop-preview img').waitFor();
+ await hide.click();
+ await submit.click();
+ await panel.locator('.rf-before .crop-preview img').waitFor();
+ assert.match(await panel.locator('.rf-after .crop-preview').innerText(),/문제 그림 없음/);
+ await submit.click();
+ await panel.getByText('문항에 반영했어요',{exact:true}).waitFor();
+ await panel.locator('#rfClose').click();
+ await receipt.locator('.rp-after .crop-preview').filter({hasText:'문제 그림 없음'}).waitFor();
+ await receipt.locator('footer button').click();
+ await reader.goto(base+'?subject=ob&question=226');
+ await reader.waitForFunction(()=>window.SCHContent?.questions.get('ob~226')?.adminCorrection?.figure?.[0]==='hidden');
+ assert.equal(await reader.locator('img[src*="p0226_1.webp"]').filter({visible:true}).count(),0);
+ assert.deepEqual(await reader.evaluate(()=>SCHContent.questions.get('ob~226').answer),[2]);
+ console.log('Verified removing a default figure without changing the grade.');
  // Older decision reports get a reviewable, revision-checked spacing draft.
  const spacingId=reporter.uid+'~ob~211';
  await env.withSecurityRulesDisabled(async c=>{

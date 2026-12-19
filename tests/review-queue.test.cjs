@@ -351,6 +351,54 @@ test('a resubmission or manual resolution during editing wins over late AI compl
   }
 });
 
+test('abandoned write is recoverable after 90s and its old owner cannot publish',async()=>{
+  const f=setup({decide:async(_,writing)=>{
+    assert.equal(await writing(),true);
+    const initial=f.get(job).lease;
+    const other=f.restart({decide:approve});
+    f.advance(89999);await other.processReport(id,since);
+    assert.equal(f.get(job).lease,initial);
+    f.advance(1);await other.processReport(id,since);
+    assert.equal(f.get(job).phase,'approval');
+    assert.notEqual(f.get(job).lease,initial);
+    return unsure;
+  }});
+  const since=await f.worker.start();f.submit();
+  await f.worker.processReport(id,since);
+  assert.equal(f.get(report).automation.phase,'approval');
+  assert.equal(f.get(review),undefined);
+  assert.equal(f.get(correction),undefined);
+});
+test('active heartbeat keeps a slow reviewer in charge',async()=>{
+  const f=setup({heartbeatMs:5,decide:async(_,writing)=>{
+    f.advance(40000);
+    const end=Date.now()+2000;
+    while(f.get(job).until.toMillis()!==f.stamp().toMillis()+90000&&Date.now()<end)
+      await new Promise(resolve=>setTimeout(resolve,5));
+    f.advance(51000);
+    await f.restart({decide:async()=>unsure}).processReport(id,since);
+    assert.equal(await writing(),true);
+    return fixed;
+  }});
+  const since=await f.worker.start();f.submit();
+  await f.worker.processReport(id,since);
+  assert.equal(f.get(report).automation.phase,'approval');
+});
+test('stalled verification becomes a timed retry, never a published response',async()=>{
+  let late;
+  const f=setup({deadlineMs:30,decide:async(_,writing)=>{
+    late=writing;await writing();return new Promise(()=>{});
+  }});
+  const since=await f.worker.start();f.submit();
+  await assert.rejects(f.worker.processReport(id,since),/review-timeout/);
+  const a=f.get(report).automation;
+  assert.equal(a.phase,'retry');assert.equal(a.delay,'timeout');
+  assert.equal(a.retryAt.toMillis(),f.stamp().toMillis()+60000);
+  assert.equal(await late(),false);
+  assert.equal(f.get(correction),undefined);
+  f.advance(60000);await f.restart({decide:approve}).processReport(id,since);
+  assert.equal(f.get(report).automation.phase,'approval');
+});
 test('expired lease cannot write the outcome owned by a replacement worker',async()=>{
   const f=setup({decide:async(input,writing)=>{
     f.advance(13*60_000);
@@ -440,6 +488,67 @@ test('daily and per-user quotas defer work until the next Korean day without dou
   await f.worker.processReport(id,since);
   assert.equal(f.get(report).automation.phase,'approval');
   assert.equal(f.get('reviewUsage/all-2026-12-19').count,1);
+});
+
+const usage='reviewUsage/all-2026-12-18',personal=usage+'-reader';
+const resetAt=Date.parse('2026-12-19T00:00:10+09:00');
+test('defaults allow the 100th personal and 1000th total attempt, then defer without charging',async()=>{
+  for(const [total,spent] of [[250,99],[999,2]]){
+    const f=setup(),since=await f.worker.start();
+    f.change(usage,{count:total});f.change(personal,{count:spent});
+    await f.worker.processReport(f.submit(),since);
+    assert.equal(f.get(report).automation.phase,'approval');
+    f.advance(10_000);
+    await f.worker.processReport(f.submit(),since);
+    assert.equal(f.get(report).automation.phase,'retry');
+    assert.deepEqual(f.get(job).quota,{daily:1000,perUser:100});
+    assert.equal(f.worker.retryAt(f.get(report),f.get(job)),resetAt);
+    assert.equal(f.get(usage).count,total+1);assert.equal(f.get(personal).count,spent+1);
+  }
+});
+
+test('raising only one exhausted limit cannot loop or charge, raising both admits one competing worker',async()=>{
+  for(const partial of [{daily:1000,perUser:6},{daily:30,perUser:100}]){
+    let calls=0;
+    const f=setup({daily:30,perUser:6,decide:async(...args)=>{calls++;return approve(...args);}});
+    const since=await f.worker.start();
+    f.change(usage,{count:30});f.change(personal,{count:6});
+    await f.worker.processReport(f.submit(),since);
+    const one=f.restart(partial);
+    assert.equal(one.retryAt(f.get(report),f.get(job)),0);
+    await one.processReport(id,since);
+    assert.deepEqual(f.get(job).quota,partial);
+    assert.equal(one.retryAt(f.get(report),f.get(job)),resetAt);
+    const commits=f.db.commits.length;
+    await one.processReport(id,since);
+    assert.equal(f.db.commits.length,commits);assert.equal(calls,0);
+    const both={daily:1000,perUser:100};
+    await Promise.all([f.restart(both).processReport(id,since),f.restart(both).processReport(id,since)]);
+    assert.equal(calls,1);assert.equal(f.get(report).automation.phase,'approval');
+    assert.equal(f.get(usage).count,31);assert.equal(f.get(personal).count,7);
+  }
+});
+
+test('legacy quota waits resume on an increase, preserving outage and conflict timers',async()=>{
+  const f=setup({daily:30,perUser:6}),since=await f.worker.start();
+  f.change(personal,{count:6});
+  await f.worker.processReport(f.submit(),since);
+  const {quota,...legacy}=f.get(job);
+  f.db.data.set(job,legacy);
+  const raised=f.restart({perUser:100});
+  assert.equal(f.worker.retryAt(f.get(report),legacy),resetAt);
+  assert.equal(raised.retryAt(f.get(report),legacy),0);
+  assert.equal(raised.retryAt(f.get(report),{...legacy,until:time(resetAt-1)}),resetAt-1);
+  for(const field of ['reviewAt','writeAt']){
+    f.change(report,{automation:{phase:'retry',[field]:f.stamp()}});
+    assert.equal(raised.retryAt(f.get(report),legacy),resetAt);
+    await raised.processReport(id,since);
+    assert.equal(f.get(job),legacy);
+  }
+  f.change(report,{automation:{phase:'retry'}});
+  await raised.processReport(id,since);
+  assert.equal(f.get(report).automation.phase,'approval');
+  assert.equal(f.get(personal).count,7);
 });
 
 test('private decision ignores unprivileged or invalid choices, then retries with explicit instruction',async()=>{
@@ -571,8 +680,9 @@ test('a submitted suggestion is reviewed by an administrator and is never writte
   assert.equal(f.get(correction),undefined);assert.deepEqual(f.get(report).suggestion,patch);
 });
 
-test('an old manual draft cannot override a newer request already accepted in the browser',async()=>{
-  for(const fields of [{approvalRequested:true},{automation:{phase:'requested'}}]){
+test('an old manual draft cannot override an approval, a returned proposal or a clarification',async()=>{
+  for(const fields of [{approvalRequested:true},{automation:{phase:'requested'}},
+    {automation:{phase:'changes'}},{automation:{phase:'clarify'}},{proposal:{manual:true,id:'prior'}}]){
     const f=await pending();
     f.change(report,fields);
     f.db.data.set('admins/editor',{active:true});
@@ -580,7 +690,7 @@ test('an old manual draft cannot override a newer request already accepted in th
       expectedRevision:0,draft:patch,lastSubmittedAt:f.get(report).lastSubmittedAt});
     await f.worker.manual(id);
     assert.equal(f.get('reportDrafts/'+id).state,'obsolete');
-    assert.equal(f.get(report).proposal,undefined);
+    assert.deepEqual(f.get(report).proposal,fields.proposal);
   }
 });
 

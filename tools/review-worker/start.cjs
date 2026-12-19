@@ -1,20 +1,31 @@
 'use strict';
 const path=require('node:path'),fs=require('node:fs');
 const {login,decideWith}=require('./codex.cjs');
-const {queue,fresh,beforeActivation,legacyReply}=require('./queue.cjs');
+const {queue,fresh,beforeActivation,legacyReply,defaultLimits}=require('./queue.cjs');
 const C=require('../../content-core.js');
 const root=path.resolve(__dirname,'../..');
 function load(){
   const raw=fs.readFileSync(path.join(root,'data.js'),'utf8');
   const data=JSON.parse(raw.replace(/^window\.DAPCHIGI = /,'').replace(/;\s*$/,''));
+  globalThis.DAPCHIGI={sourceDocuments:data.sourceDocuments};
   const questions=new Map();
-  for(const s of data.subjects)for(const q of s.items)questions.set(C.key(s.id,q.no),{...q,sid:s.id});
+  for(const s of data.subjects)for(const item of s.items){
+    const q=C.sourceQuestion({...item,sid:s.id});
+    const src=data.sourceDocuments?.[q.sourceDocument]?.pages?.[q.pdfPage-1];
+    if(!q.sourcePages?.length&&src)q.sourcePages=[{src,page:q.pdfPage}];
+    // The web client uses DOMParser on shipped markup. Preserve that text in
+    // figure-only and transcription proposals from the headless worker too.
+    if(!C.explanationOf(q)&&q.bodyHtml){
+      const entities={'&lt;':'<','&gt;':'>','&amp;':'&','&quot;':'"','&#x27;':"'"};
+      q.learnerExplanation=q.bodyHtml.replace(/<[^>]*>/g,'')
+        .replace(/&(?:lt|gt|amp|quot|#x27);/g,s=>entities[s]).trim();
+    }
+    questions.set(C.key(s.id,q.no),q);
+  }
   return questions;
 }
 function media(q){
-  const files=[...new Set([...(q.sourcePages||[]),...(q.sourceAnswerPages||[])].map(p=>p.src))];
-  return files.filter(f=>/^assets\/sources\/[a-z0-9_/-]+\.webp$/i.test(f)).map(f=>path.join(root,f))
-    .filter(f=>fs.existsSync(f)).slice(0,5);
+  return require('./pc-bank.cjs').filesFor(q).map(f=>path.join(root,f)).filter(f=>fs.existsSync(f));
 }
 function limit(name,value){
   const n=Number(process.env[name]||value);
@@ -86,7 +97,7 @@ function watch(db,worker,since,send,ready=()=>{}){
       schedule(tag,async()=>{
         const job=(await db.doc('reviewJobs/'+id).get()).data();
         if(!job?.submission?.isEqual(r.lastSubmittedAt)||job.phase!==r.automation.phase||(backlog&&!job.backlog))return;
-        schedule(tag,()=>run(id,r.lastSubmittedAt),job.until.toMillis()-Date.now()+200);
+        schedule(tag,()=>run(id,r.lastSubmittedAt),worker.retryAt(r,job)-Date.now()+200);
       });
     }
   }
@@ -113,16 +124,23 @@ async function start(){
     console.log('Read-only checks passed. Use --live to activate new reports.');return;
   }
   const includeBacklog=process.argv.includes('--include-backlog');
+  const daily=limit('SCH_REVIEW_DAILY',defaultLimits.daily);
+  const perUser=limit('SCH_REVIEW_PER_USER',defaultLimits.perUser);
+  const decide=decideWith(undefined,undefined,media);
+  const prepare=process.env.SCH_PC_CACHE==='1'?require('./pc-bank.cjs').prepare:null;
   const worker=queue({db,questions,stamp:()=>FieldValue.serverTimestamp(),time:t=>Timestamp.fromMillis(t),includeBacklog,
-    decide:decideWith(undefined,undefined,media),checkRelease,
-    daily:limit('SCH_REVIEW_DAILY',30),perUser:limit('SCH_REVIEW_PER_USER',6)});
+    decide:prepare?async(input,writing)=>{await prepare(input.q);return decide(input,writing);}:decide,checkRelease,
+    daily,perUser});
   const send=await require('./alerts.cjs').setup(db);
   const since=await worker.start();
-  const stop=watch(db,worker,since,send,()=>
+  const stop=watch(db,worker,since,send,()=>{
     console.log('Listening for new SCH library reports since '+since.toDate().toISOString()+
-      (includeBacklog?' and earlier open or reply-only reports.':'.')));
+      (includeBacklog?' and earlier open or reply-only reports.':'.'));
+    if(process.send)process.send({state:'ready',daily,perUser});
+  });
   process.once('SIGINT',async()=>{stop();await db.terminate();process.exit(0);});
 }
+if(require.main===module&&process.send)process.once('disconnect',()=>process.exit(1));
 if(require.main===module)start().catch(e=>{
   const known=['codex-login','quota-config','question-release','unexpected-emulator','dot-config'];
   console.error('Startup failed:',known.includes(e.message)?e.message:(e.code||'check Firestore credentials or network'));

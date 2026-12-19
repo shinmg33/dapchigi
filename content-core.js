@@ -42,15 +42,18 @@
     try { const u = new URL(url); return u.protocol === 'https:' && !u.username && !u.password && url.length <= 2000; }
     catch { return false; }
   }
+  // An empty array restores the original media. Hiding is an explicit edit.
+  const hiddenFigure = value => Array.isArray(value)&&value.length===1&&value[0]==='hidden';
   // Crop coordinates always refer to a shipped document. No remote URL or binary data.
   function validFigure(value) {
     if(!Array.isArray(value))return false;
-    if(!value.length)return true;
+    if(!value.length||hiddenFigure(value))return true;
     if(value.length!==5||!Array.from(value).every(Number.isInteger))return false;
     const [page,x,y,right,bottom]=value;
     return page>=1&&page<=1000&&x>=0&&y>=0&&right<=10000&&bottom<=10000&&right-x>=50&&bottom-y>=50;
   }
   function figurePage(q,figure,documents=globalThis.DAPCHIGI?.sourceDocuments){
+    if(hiddenFigure(figure))return null;
     // Restore both CTG traces in the shipped question, also on a fresh offline install.
     // A later correction takes precedence. Resetting returns to this source crop.
     if((figure==null||Array.isArray(figure)&&!figure.length)&&q?.sid==='ob'&&String(q.no)==='207'&&q.sourceDocument==='ob.pdf')
@@ -102,15 +105,40 @@
     if (!['keep','replace','ungraded'].includes(answerMode) || (answerMode === 'replace' && (!answers.length || answers.some(n=>!Number.isInteger(n) || n<1 || n>choiceCount || n>20)))) throw new Error('현재 보기에 해당하는 정답을 선택해 주세요.');
     return {explanation, reason, references, answerMode, answers, ...edits};
   }
+  // The 2015 short answer on pm.pdf p.42 was imported as five options:
+  // three table rows followed by two lines from the answer box. Match the
+  // verified import only. Later exports and other years remain untouched.
+  function sourceQuestion(q) {
+    if(q.sid!=='pm'||String(q.no)!=='78'||q.sourceDocument!=='pm.pdf'||q.pdfPage!==42||
+       q.source!=='2015 1학년 예방의학 중간 / 주1번'||q.year!==2015||
+       q.stem!=='흡연과 심근경색증과의 관련성을 조사한 코호트 연구 결과이다. 비흡연자와 비교하여 흡연을 하는 사람들의 심근경색증 발생에 대한 비교 위험도는? / 하루 흡연량 | 심근경색증 발생군 | 정상군 | 계'||
+       JSON.stringify(q.choices)!==JSON.stringify(['0 개비 | 20 | 1,980 | 2,000','1-14 개비 | 10 | 990 | 1,000',
+         '15 개비 이상 | 20 | 480 | 500','RR = 30/1500 / 20 / 2000','= 2'])||
+       q.answer?.length!==1||q.answer[0]!==2)return q;
+    const stem=[q.stem,...q.choices.slice(0,3)].join(' / ');
+    const page=q.sourcePages?.[0];
+    // The gap above the answer box is at y=190 in the shipped PDF coordinates.
+    const regions=page?.page===42&&page.src==='assets/sources/pm/p0042.webp'?{
+      sourceCombined:false,sourcePages:[{...page,rect:[0,66.85,594.75,190]}],
+      sourceAnswerPages:[{...page,rect:[0,190,594.75,250.02]}]
+    }:{questionSourceAfterAnswer:true};
+    return {...q,...regions,header:q.source,stem,choices:[],answer:[],shortAnswer:true,manualReview:true,
+      questionRevision:'pm-78-written',gradingVersion:'pm-78-written-v1',
+      importBasis:[q.stem,q.choices,q.answer],
+      originalQuestionText:stem.split(' / ').join('\n'),
+      originalAnswerText:'RR = 30/1500 / 20 / 2000\n= 2\n답 2',
+      learnerExplanation:'답 2\n\n흡연군 발생 위험 = (10 + 20) / (1,000 + 500) = 30/1,500 = 2%\n비흡연군 발생 위험 = 20/2,000 = 1%\n비교위험도(RR) = (30/1,500) ÷ (20/2,000) = 2'};
+  }
   async function basis(q) {
-    const basis = [q.stem, q.choices, q.answer];
+    // Keep existing revision checks tied to the immutable bank.
+    const basis = q.importBasis?.slice() || [q.stem, q.choices, q.answer];
     if (q.sharedCase) basis.push(q.sharedCase);
     const bytes = new TextEncoder().encode(JSON.stringify(basis));
     const hash = await crypto.subtle.digest('SHA-256', bytes);
     return Array.from(new Uint8Array(hash), n=>n.toString(16).padStart(2,'0')).join('');
   }
   function valid(d, q, hash) {
-    if(d?.figure?.length&&!figurePage(q,d.figure))return false;
+    if(d?.figure?.length&&!hiddenFigure(d.figure)&&!figurePage(q,d.figure))return false;
     if (!d || d.sid !== q.sid || String(d.no) !== String(q.no) || d.basis !== hash || !Number.isSafeInteger(d.revision) || d.revision < 1 || typeof d.enabled !== 'boolean') return false;
     if (d.editorName !== undefined && (d.reporterName !== undefined || typeof d.editorName !== 'string' || !/^[가-힣a-zA-Z0-9_]{2,16}$/.test(d.editorName))) return false;
     if (d.choices && fixedChoices(q) && JSON.stringify(q.choices)!==JSON.stringify(d.choices)) return false;
@@ -170,7 +198,8 @@
   function comparePatch(base,current,patch,category) {
     const beforeFigure=current.adminCorrection?.figure;
     const clean=normalize(beforeFigure&&!Object.hasOwn(patch,'figure')?{...patch,figure:beforeFigure}:patch,base.choices.length);
-    if(clean.figure?.length&&!figurePage(base,clean.figure))throw Error('이 문항의 원문에서 그림을 선택해 주세요.');
+    if(clean.figure?.length&&!hiddenFigure(clean.figure)&&!figurePage(base,clean.figure))throw Error('이 문항의 원문에서 그림을 선택해 주세요.');
+    if(base.shortAnswer&&clean.choices?.length)throw Error('원문이 주관식인 문항입니다. 표는 지문에, 계산식은 해설에 입력해 주세요.');
     const figures=clean.figure?{beforeFigure:beforeFigure||[],figure:clean.figure}:{};
     const next=effective(base,{...clean,enabled:true});
     if(fixedChoices(base)&&JSON.stringify(base.choices)!==JSON.stringify(next.choices))
@@ -206,7 +235,12 @@
   const gradingText=s=>typeof s==='string'?s.replace(/([가-힣)]) +(?=[가-힣])/g,'$1'):s;
   const sameGradingText=(a,b)=>a===b||gradingText(a)===gradingText(b);
   function effective(base, correction) {
-    const active = correction?.enabled ? correction : null;
+    // A cached correction to the bad multiple-choice import must not turn the
+    // numerical result back into an option number or reintroduce the answer.
+    const obsolete=base.shortAnswer&&correction&&(correction.choices?.length||
+      correction.answerMode==='replace'||correction.stem===base.importBasis?.[0]||
+      /RR\s*=\s*30\s*\/\s*1,?500/i.test(correction.stem||''));
+    const active = correction?.enabled&&!obsolete ? correction : null;
     const stem = active?.stem ?? base.stem;
     const choices = (active?.choices ?? base.choices).slice();
     const stemMissing = active?.stemMissing ?? (active?.stem ? false : !!base.stemMissing);
@@ -223,6 +257,6 @@
       manualReview:ungraded ? true : replace ? false : base.manualReview,
       flag:ungraded ? true : replace ? false : base.flag, adminCorrection:active};
   }
-  return {key, validId, reference, normalize, basis, valid, effective, categories, statuses,validFigure,figurePage,
+  return {key, validId, reference, normalize, basis, valid, effective, categories, statuses,validFigure,hiddenFigure,figurePage,sourceQuestion,
     MISSING_STEM, missingPrompt, splitStatements, readingId, fixedChoices, explanationOf, comparePatch, detachedChoice, spacingDraft};
 });

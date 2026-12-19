@@ -355,7 +355,7 @@
     clarify:['추가 설명 요청','관리자가 추가 설명을 요청했어요','아래 질문을 확인하고 설명이나 수정안을 보내 주세요.','chat'],
     changes:['재검토 요청','수정안 반영을 보류했어요','관리자에게 재검토를 요청했어요. 고칠 부분을 더 알려주실 수 있어요.','user'],
     review:['AI 검토 중','AI가 문항을 검토하고 있어요','문제와 보기, 정답, 해설을 대조하고 있어요.','search'],
-    write:['수정안 작성 중','AI가 수정안을 작성하고 있어요','변경할 내용과 답변을 정리하고 있어요.','pen'],
+    write:['수정안 작성 중','AI가 초안을 한 번 더 검토하고 있어요','수정 전후와 원문을 다시 대조하고 있어요. 확인이 끝나면 알려드릴게요.','pen'],
     approval:['수정안 도착','수정안을 확인해 주세요','수정 전후를 비교하고 그대로 반영하거나 직접 고칠 수 있어요. 판단이 어려우면 관리자에게 맡겨 주세요.','review'],
     admin:['관리자 검수 대기','관리자에게 맡겼어요','수정안과 제보를 전달했어요. 관리자가 처리하면 알려드릴게요.','user'],
     agreed:['반영 대기','반영 동의를 받았어요','검증을 거쳐 실제로 반영되면 알려드릴게요.','refresh'],
@@ -369,8 +369,22 @@
     resolved:['답변 도착','답변이 도착했어요','내 계정의 내 제보에서도 확인할 수 있어요.','chat'],
     dismissed:['검토 완료','검토를 마쳤어요','내 계정의 내 제보에서도 확인할 수 있어요.','chat']
   };
-  const stepInfo=(r,stage=step(r))=>stage==='decision'&&reviewDraft(r)?
-    ['수정안 확인','수정 전후를 확인해 주세요','초안을 승인하거나 직접 고칠 수 있어요.','review']:steps[stage==='applied'&&r.adminReviewed===true?'adminApplied':stage];
+  const slowAt=r=>['review','write'].includes(step(r))&&updated(r)?updated(r)+180000:0;
+  function stepInfo(r,stage=step(r)){
+    const slow=slowAt(r);
+    if(slow&&slow<=Date.now())return ['검토 지연','검토가 평소보다 오래 걸려요',
+      '마지막 진행 기록 이후 3분이 지났어요. 검토가 중단되면 자동으로 다시 시도해요. 다시 제보할 필요는 없어요.','refresh'];
+    if(stage==='retry'&&millis(r.automation.retryAt)){
+      const cause={quota:'오늘 검토 한도에 도달했어요.',timeout:'검토 시간이 길어져 중단됐어요.',
+        auth:'검토기 로그인을 확인하고 있어요.',connection:'검토 서비스 연결을 확인하고 있어요.',
+        changed:'검토 중 문항이 바뀌었어요.'}[r.automation.delay]||'제보는 접수돼 있어요.';
+      const t=millis(r.automation.retryAt);
+      return ['검토 대기','자동 재시도를 기다리고 있어요',cause+' '+
+        (t>Date.now()?new Date(t).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+'부터 다시 시도해요.':'다시 검토할 순서를 기다리고 있어요.'),'refresh'];
+    }
+    if(stage==='decision'&&reviewDraft(r))return ['수정안 확인','수정 전후를 확인해 주세요','초안을 승인하거나 직접 고칠 수 있어요.','review'];
+    return steps[stage==='applied'&&r.adminReviewed===true?'adminApplied':stage];
+  }
   window.SCHReport.label=r=>stepInfo(r)[0];
   window.SCHReport.find=q=>uid&&uid===api.state.user?.uid&&reports?.find(r=>r.sid===q.sid&&String(r.no)===String(q.no));
   const questionText=(stem,choices,missing)=>[
@@ -437,6 +451,7 @@
         card.append(row);
       };
       line((after?p.stem:p.beforeStem)||'발문 없음',p.beforeStem!==p.stem);
+      if(!p.stemMissing||!after)window.SCHFigure?.previewStem?.(card.lastElementChild,after?p.stem:p.beforeStem);
       if(p.figure)card.append(SCHFigure.preview(q,after?p.figure:p.beforeFigure));
       choices.forEach((s,i)=>line((i+1)+'. '+s,p.beforeChoices[i]!==p.choices[i]));
       line(answerText(correct,after?p.answerMode:p.beforeAnswerMode),answerText(p.answers,p.answerMode)!==answerText(p.beforeAnswers,p.beforeAnswerMode));
@@ -692,7 +707,7 @@
       const figure=crop.read(),figureChanged=!same(figure||[],q.adminCorrection?.figure||[]);
       if(!changed&&!figureChanged)throw Error('발문, 그림, 보기, 정답 또는 해설에서 바꿀 내용을 입력해 주세요.');
       const d={explanation:explanation.value||(!original?'별도로 작성된 해설이 없습니다.':''),reason:find('#rfReason').value.trim()||
-        (figureChanged?(figure.length?'원문 '+figure[0]+'쪽 문제 그림 복원':'기본 문제 그림으로 복원'):missing.checked?'발문 미복원으로 채점 보류':direct?'커뮤니티 직접 수정':'제보자가 작성한 수정안'),
+        (figureChanged?(C.hiddenFigure(figure)?'문제 그림 없음으로 변경':figure.length?'원문 '+figure[0]+'쪽 문제 그림 복원':'기본 문제 그림으로 복원'):missing.checked?'발문 미복원으로 채점 보류':direct?'커뮤니티 직접 수정':'제보자가 작성한 수정안'),
         answerMode:ungraded.checked?'ungraded':'replace',answers:ungraded.checked?[]:answers,
         references:proposal?.references||q.adminCorrection?.references||[]};
       if(figure&&(figure.length||q.adminCorrection?.figure))d.figure=figure;
@@ -959,6 +974,13 @@
           const field=get(selector+' .rp-question-text');
           field.hidden=!text;
           field.textContent=text;
+          const beforeSide=selector==='.rp-before';
+          const stem=beforeSide?p.beforeStem:p.stem??p.beforeStem;
+          if(stem?.includes(' | ')&&window.SCHFigure?.previewStem){
+            SCHFigure.previewStem(field,stem);
+            const choices=beforeSide?p.beforeChoices:p.choices??p.beforeChoices;
+            if(choices?.length)field.append(node('div',questionText('',choices,false)));
+          }
           if(p.figure){
             field.hidden=false;
             field.append(SCHFigure.preview(api.originals.get(key(r)),selector==='.rp-before'?p.beforeFigure:p.figure));
@@ -1007,6 +1029,7 @@
         const p=r.proposal, q=api.questions.get(key(r));
         if((p.manual&&p.revision!==(api.corrections.get(key(r))?.revision||0))||
            (p.beforeStem!==undefined&&p.beforeStem!==(q.stem||''))||
+           JSON.stringify(p.beforeFigure||[])!==JSON.stringify(q.adminCorrection?.figure||[])||
            (p.beforeChoices&&JSON.stringify(p.beforeChoices)!==JSON.stringify(q.choices))){
           get('.rp-vote-status').textContent='수정안 작성 후 문항이 바뀌었어요. 관리자에게 검수를 맡겨 주세요.';return;
         }
@@ -1074,7 +1097,9 @@
     document.addEventListener('visibilitychange',offer);
     document.addEventListener('close',()=>queueMicrotask(offer),true);
     new MutationObserver(offer).observe(panel,{attributes:true,attributeFilter:['inert']});
+    let nextUpdate;
     function paint(){
+      clearTimeout(nextUpdate);
       feedback?.sync();
       // A hidden report can still be opened explicitly from 내 제보.
       const choices=(reports||[]).filter(r=>recent(r)||(panel.open&&key(r)===selected&&(appliedFor(r)||needsReview(r))));
@@ -1097,7 +1122,9 @@
       const stage=step(r), [label,title,hint,glyph]=stepInfo(r,stage);
       const offline=unavailable(), done=finished(r);
       const display=offline?(failed?'연결 재시도':'연결 확인 중'):label;
-      const muted=offline||stage==='retry';
+      const next=slowAt(r)||millis(r.automation?.retryAt);
+      if(next>Date.now()&&next-Date.now()<86410000)nextUpdate=setTimeout(paint,next-Date.now()+100);
+      const muted=offline||stage==='retry'||label==='검토 지연';
       chip.hidden=false;chip.dataset.phase=offline?'offline':stage;
       chip.classList.toggle('is-paused',muted);
       chip.querySelector('.rp-symbol').replaceChildren(icon(offline?'refresh':glyph));

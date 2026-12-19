@@ -9,6 +9,10 @@
   };
   function preview(q,value){
     const box=element('div',null,'crop-preview');
+    if(C.hiddenFigure(value)){
+      box.textContent='문제 그림 없음 · 원문과 해설은 유지됩니다.';
+      return box;
+    }
     const page=C.figurePage(q,value);
     if(!page){
       const media=q?.questionFigureRegions?.length?q.questionFigureRegions:q?.hideQuestionFigures?[]:
@@ -36,13 +40,12 @@
     host.replaceChildren();
     const pages=window.DAPCHIGI?.sourceDocuments?.[q.sourceDocument]?.pages||[];
     const max=Math.min(1000,pages.length);
-    host.hidden=!max;
-    if(!max)return {read:()=>initial};
+    host.hidden=false;
     const recommended=q.sid==='ob'&&String(q.no)==='207'&&q.sourceDocument==='ob.pdf'?[109,716,4070,8332,6400]:null;
-    const first=initial?.[0]||q.sourcePages?.[0]?.page||q.pdfPage||1;
+    const first=(!C.hiddenFigure(initial)&&initial?.[0])||q.sourcePages?.[0]?.page||q.pdfPage||1;
     let value=initial?.slice(),page=Math.min(max,Math.max(1,first)),drag=null;
     const details=element('details',null,'crop-picker'),summary=element('summary','문제 그림 추가·교체');
-    const info=element('p','원문에서 필요한 부분을 드래그하세요. 선택 영역이 기존 문제 그림을 대체합니다. 글이나 정답을 바꾸지 않아도 돼요.');
+    const info=element('p','잘못 들어간 그림은 ‘문제 그림 없애기’를 누르세요. 원문 페이지와 해설 그림은 유지돼요.'+(max?' 그림을 교체하려면 원문에서 필요한 부분을 드래그하세요.':''));
     const bar=element('div',null,'crop-bar'), stage=element('div',null,'crop-stage');
     const img=element('img'),rect=element('span'),result=element('div'),notice=element('p');
     const pageSelect=element('select');
@@ -51,7 +54,7 @@
     pageSelect.value=String(page);
     const btn=(title,fn)=>{const b=element('button',title);b.type='button';b.onclick=fn;return b;};
     const updateRect=v=>{
-      rect.hidden=!v||v[0]!==page;
+      rect.hidden=v?.length!==5||v[0]!==page;
       if(rect.hidden)return;
       const [,x,y,r,b]=v;
       rect.style.cssText='left:'+x/100+'%;top:'+y/100+'%;width:'+(r-x)/100+'%;height:'+(b-y)/100+'%';
@@ -68,23 +71,29 @@
       l.append(input);adjust.append(l);return input;
     });
     function show(){
+      if(!max)return;
       pageSelect.value=String(page);
       img.src=SCHAssets.path(pages[page-1]);updateRect(value);
     }
     function paint(){
       updateRect(value);
-      adjust.hidden=!value?.length;
-      if(value?.length)controls.forEach((input,i)=>input.value=String(value[i+1]/100));
-      summary.textContent=value?.length?'문제 그림 편집 · '+value[0]+'쪽':'문제 그림 추가·교체';
-      result.replaceChildren(...(value?.length?[preview(q,value)]:[]));
+      adjust.hidden=value?.length!==5;
+      if(!adjust.hidden)controls.forEach((input,i)=>input.value=String(value[i+1]/100));
+      summary.textContent=C.hiddenFigure(value)?'문제 그림 없음 · 변경하기':
+        value?.length?'문제 그림 편집 · '+value[0]+'쪽':'문제 그림 추가·교체·삭제';
+      hide.disabled=C.hiddenFigure(value);
+      result.replaceChildren(preview(q,value));
     }
     function set(v){
       value=v?.slice();notice.textContent='';
-      if(v?.length&&page!==v[0]){page=v[0];show();}
+      if(v?.length===5&&page!==v[0]){page=v[0];show();}
       paint();host.dispatchEvent(new Event('input',{bubbles:true}));
     }
     pageSelect.onchange=()=>{page=Number(pageSelect.value);show();};
-    bar.append(pageSelect,btn('선택 취소',()=>set(initial)),btn('기본 그림으로 복원',()=>set([])));
+    const hide=btn('문제 그림 없애기',()=>set(['hidden']));
+    hide.className='crop-remove';
+    bar.append(hide,btn('기본 그림으로 복원',()=>set([])),btn('선택 취소',()=>set(initial)));
+    if(max)bar.append(pageSelect);
     const point=e=>{
       const r=stage.getBoundingClientRect();
       return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height].map(n=>Math.round(Math.min(1,Math.max(0,n))*10000));
@@ -110,10 +119,30 @@
     stage.append(img,rect);notice.setAttribute('role','status');
     details.append(summary,info);
     if(recommended)details.append(btn('심박동·자궁수축 그래프 선택',()=>set(recommended)));
-    details.append(bar,stage,btn('숫자로 영역 지정',()=>set([page,1000,2500,9000,7500])),adjust,notice,result);
+    result.setAttribute('aria-live','polite');
+    details.append(bar,notice,result);
+    if(max)details.append(stage,btn('숫자로 영역 지정',()=>set([page,1000,2500,9000,7500])),adjust);
     details.ontoggle=()=>{if(details.open)show();};
     host.append(details);paint();
     return {read:()=>value?.slice()};
   }
-  window.SCHFigure={mount,preview};
+  // Use the same row and cell separators as the study screen. Delimiters
+  // inside choices and explanation formulae must stay literal.
+  function previewStem(host,stem){
+    if(!stem?.includes(' | '))return;
+    const frag=document.createDocumentFragment();
+    let table;
+    for(const part of stem.split(' / ')){
+      if(!part.includes(' | ')){table=null;frag.append(element('div',part));continue;}
+      if(!table){
+        const wrap=element('div',null,'stem-table-wrap');
+        table=element('table',null,'stem-table');wrap.append(table);frag.append(wrap);
+      }
+      const row=element('tr'),tag=table.rows.length?'td':'th';
+      for(const cell of part.split(' | '))row.append(element(tag,cell.trim()));
+      table.append(row);
+    }
+    host.replaceChildren(frag);
+  }
+  window.SCHFigure={mount,preview,previewStem};
 })();

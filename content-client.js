@@ -4,6 +4,8 @@
   const questions = new Map(), originals = new Map(), hashes = new Map(), corrections = new Map();
   for (const subject of window.DAPCHIGI.subjects) for (const q of subject.items) {
     q.sid = subject.id;
+    const source=C.sourceQuestion(q);
+    if(source!==q)Object.assign(q,source);
     const id = C.key(q.sid, q.no);
     questions.set(id, q);
     originals.set(id, {...q, answer:q.answer.slice(), choices:q.choices.slice()});
