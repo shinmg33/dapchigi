@@ -18,15 +18,18 @@ const control=(card,action)=>card.locator('.actions [data-notebook="'+action+'"]
 
 async function checkControls(card,selected){
   await card.waitFor();
+  // The list skips layout for distant questions with content-visibility:auto.
+  await control(card,'exclude').scrollIntoViewIfNeeded();
+  await control(card,'exclude').waitFor({state:'visible'});
   const buttons=card.getByRole('button',{name:/오답노트|맞혔어요|틀렸어요|복습할게요/});
   assert.equal(await buttons.count(),2,'only one pair of manual review buttons');
   for(const [action,label] of Object.entries(labels)){
     const button=control(card,action);
-    assert.equal(await button.innerText(),label);
+    assert.equal(await button.textContent(),label);
     assert.equal(await button.getAttribute('aria-pressed'),String(action===selected));
   }
   if(selected){
-    assert.match(await card.locator('.result').innerText(),/풀이 완료/);
+    assert.match(await card.locator('.result').textContent(),/풀이 완료/);
     assert.equal(await card.locator('.explain').isVisible(),true);
   }
 }
