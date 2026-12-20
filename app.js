@@ -249,7 +249,34 @@
     return m ? m[1] : "";
   };
 
-  // The five labels below are citations within their predecessor's answer
+  let sameExams=window.SCHContentCore.occupationalIndex(allItems);
+  const hasAttempt=q=>!!record(q.no,q.sid)&&!staleGrading(q);
+  const completedExam=q=>hasAttempt(q)||!!sameExams.get(q)?.some(hasAttempt);
+  const groupedStudy=()=>!query&&!isCollection(filter);
+  function studyList(items,preferred) {
+    const list=sortItems(items.filter(matches));
+    if(!groupedStudy())return list;
+    return window.SCHContentCore.collapseOccupational(list,sameExams,hasAttempt,preferred,linkedQuestion);
+  }
+  const uniqueExams=items=>window.SCHContentCore.collapseOccupational(items,sameExams,hasAttempt);
+  function completion(items){
+    const unique=uniqueExams(items),total=unique.length;
+    const solved=unique.filter(q=>sameExams.has(q)?completedExam(q):!!record(q.no,q.sid)).length;
+    return {solved,total,percent:total?solved*100/total:0};
+  }
+  function repeatedExamLinks(q){
+    const others=sameExams.get(q);
+    if(!others)return null;
+    const years=[...new Set(others.map(x=>x.year))].sort((a,b)=>a-b);
+    return el('details',{class:'same-exams'},[
+      el('summary',{},'동일 기출 · '+years.join(' · ')+'년'),
+      el('ul',{},others.map(x=>{
+        const label=x.source+' ('+x.no+'번)';
+        return el('li',{},x===q?label+' · 현재 문항':el('a',{href:'?'+new URLSearchParams({subject:x.sid,question:x.no,view:'single',year:'',section:'',filter:'all',grade:'',query:''})},label));
+      }))
+    ]);
+  }
+  // The labels below are citations within their predecessor's answer
   // box. Keep their IDs reachable for saved links, records and later edits.
   const answerFragments=new Set(['uro:235','uro:266','uro:285','uro:301','uro:327','uro:329','uro:352']);
   const fragmentOf=item=>!item.adminCorrection&&answerFragments.has(itemKey(item));
@@ -261,7 +288,7 @@
     if (!window.DapchigiFilters.matchesYear(item, year, yearMode, gradeFilter, itemGrade(item))) return false;
     if (filter === "A" && item.mode !== "A") return false;
     if (filter === "flag" && !item.flag) return false;
-    if (filter === "unsolved" && rec && !staleGrading(item)) return false;
+    if (filter === "unsolved" && (groupedStudy()?completedExam(item):rec && !staleGrading(item))) return false;
     if (isSingle() && (filter === "unsolved" || filter === "all" || filter === "A") && !item.adminCorrection) {
       const replacement=reading?.replacement(item);
       if (replacement && (!reading.matchesYear(replacement,year,yearMode,prefs.readingAllYears===true)
@@ -974,7 +1001,7 @@
           'aria-haspopup':'dialog',onclick:openComments},el('span',{class:'comment-tally'})),
         el("span", {}, item.source),
         written ? el("span", {class:'badge'}, ox?'O/X':'주관식') : null,
-        examHistory(item),
+        examHistory(item),repeatedExamLinks(item),
         ...(item.otherPapers || []).filter(p=>p.source!==item.source).map(p=>el('span',{class:'source-label'},'· '+p.source)),
         isSingle() ? el("span", {}, `· ${scopeAll ? shortTitle(subjectById.get(Groups.viewId(item.sid)).title) : item.section}`) : null,
         Study.wrongCount(record(item.no,item.sid)) ? el("span", { class: "wrong-count" }, `누적 오답 ${Study.wrongCount(record(item.no,item.sid))}회`) : null,
@@ -1469,7 +1496,7 @@
     main.replaceChildren();
     let lastSection = null;
     let count = 0;
-    const list = sortItems(subject().items.filter(matches));
+    const list = studyList(subject().items);
     for (const item of list) {
       if (prefs.sort !== "qnum" && item.section !== lastSection) {
         main.append(el("h2", { class: "section-title" }, item.section));
@@ -1484,7 +1511,7 @@
   function rebuildQueue() {
     const saved = Groups.find(subjects,prefs.subject,prefs.pos[prefs.subject]);
     const keepKey = queue[pos] ? itemKey(queue[pos]) : saved ? itemKey(saved) : '';
-    queue = sortItems(scopeItems().filter(matches));
+    queue = studyList(scopeItems(),queue[pos]||saved);
     if(linkedQuestion && (scopeAll || subject().items.includes(linkedQuestion)) && !queue.includes(linkedQuestion)){
       queue.unshift(linkedQuestion);
     }
@@ -1650,7 +1677,7 @@
     const curId = subject().id;
     tabs.replaceChildren(
       ...subjects.map((s) => {
-        const {solved,total,percent} = Groups.completion(s,progress);
+        const {solved,total,percent} = completion(s.items);
         const countLabel = solved ? `${solved}/${total}` : `${total}`;
         const button = el(
           "button",
@@ -1729,11 +1756,11 @@
     if (!dialog?.open) return;
     const since=progressYear.value;
     const pool=since?allItems.filter(q=>window.DapchigiFilters.matchesYear(q,since)):allItems;
-    const {solved,total}=Groups.completion({items:pool},progress);
+    const {solved,total}=completion(pool);
     const wrong=pool.filter(q=>inCollection(q,'wrong')).length;
     const rows=subjects.map(s=>{
       const items=since?s.items.filter(q=>window.DapchigiFilters.matchesYear(q,since)):s.items;
-      const meter=Groups.completion({items},progress);
+      const meter=completion(items);
       return el('li',{},[
         el('strong',{},shortTitle(s.title)),el('span',{},format(meter.solved)+' / '+format(meter.total)),
         el('b',{},meter.total?percentText(meter.percent):'—'),
@@ -1764,17 +1791,17 @@
   function renderStats() {
     updateAccountStats();
     const items = scopeItems();
-    const recs = items.map((it) => record(it.no,it.sid)).filter(Boolean);
+    const recs = (groupedStudy()?uniqueExams(items):items).map((it) => record(it.no,it.sid)).filter(Boolean);
     const ok = recs.filter((r) => r.ok).length;
     const pct = recs.length ? Math.round((ok / recs.length) * 100) : 0;
     $("#stats").innerHTML =
-      `푼 문제 <b>${recs.length}</b>/${items.length} · 정답 <b>${ok}</b> (${pct}%)`;
-    const count = items.filter(matches).length;
+      `푼 문제 <b>${recs.length}</b>/${groupedStudy()?uniqueExams(items).length:items.length} · 정답 <b>${ok}</b> (${pct}%)`;
+    const count = studyList(items,queue[pos]).length;
     const range = year ? `${year}년${yearMode === "since" ? " 이후 (선택 연도 포함)" : "만"}` : "전체 연도";
     $("#yearHint").textContent = `${range} · 현재 조건 ${count}문제 · 대표 출제 연도 기준${year ? " · 연도 미상 제외" : ""}`;
     renderSubjectTabs();
     renderCollections();
-    const meter = Groups.completion(subject(),progress);
+    const meter = completion(subject().items);
     $('#activeSubjPill').style.setProperty('--solved-percent',`${meter.percent}%`);
     $('#activeSubjPill').title = `${meter.solved}/${meter.total} 풀이 (${Math.round(meter.percent)}%)`;
   }
@@ -2250,7 +2277,7 @@
     const sel = $("#subject");
     for(const term of new Set(subjects.map(s=>s.term))){
       sel.append(el('optgroup',{label:term},subjects.filter(s=>s.term===term).map(s=>
-        el("option", { value: s.id }, `${s.title} (${s.items.length})`))));
+        el("option", { value: s.id }, `${s.title} (${uniqueExams(s.items).length})`))));
     }
     sel.value = subject().id;
     sel.hidden = false;
@@ -3123,6 +3150,10 @@
     contentUpdates.clear(); renderStats(); floatingAnswers?.refresh?.();
   }
   window.addEventListener('sch:content-changed',event=>{
+    if(event.detail.some(q=>q.sid==='pm'&&q.source?.includes('직업환경의학'))){
+      sameExams=window.SCHContentCore.occupationalIndex(allItems);
+      reviewFilterChanged=true;
+    }
     for (const item of event.detail) {
       contentUpdates.add(window.SCHContentCore.key(item.sid,item.no));
       if(item.gradingChanged){

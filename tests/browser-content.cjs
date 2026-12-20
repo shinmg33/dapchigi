@@ -403,6 +403,17 @@ const errors=[],pages=[];let browser,env;
  console.log('Verified AI final edit, live comparison, reporter credit and delegation without publication.');
  // A decision may only have an administrator note. Reconstruct a candidate
  // from the visible question and require the reporter to approve the diff.
+ // Replay the uncorrected legacy import for the suggestion path. The
+ // deployed item itself already ships with the restored fifth option.
+ const raw=fs.readFileSync(path.join(root,'data.js'),'utf8');
+ const legacy206=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1)).subjects
+   .find(s=>s.id==='ob').items.find(q=>String(q.no)==='206');
+ await learner.evaluate(q=>{
+   for(const map of [SCHContent.originals,SCHContent.questions]){
+     const item=map.get('ob~206');
+     Object.assign(item,q,{learnerExplanation:q.learnerExplanation||q.originalAnswerText});
+   }
+ },legacy206);
  const decisionId=reporter.uid+'~ob~206';
  await env.withSecurityRulesDisabled(async c=>{
    const db=c.firestore(),at=new Date();
@@ -454,11 +465,11 @@ const errors=[],pages=[];let browser,env;
  assert.deepEqual(await reader.evaluate(()=>{const q=SCHContent.questions.get('ob~207');return [q.answer,q.adminCorrection.figure,q.gradingVersion===SCHContent.originals.get('ob~207').gradingVersion];}),[[5],[109,650,4070,8332,6400],true]);
  console.log('Verified image-only change, report receipt, unchanged grading and second device.');
  // A shipped image must be removable independently of stem and answers.
- const hiddenId=reporter.uid+'~ob~226';
+ const hiddenId=reporter.uid+'~ob~120';
  await env.withSecurityRulesDisabled(async c=>{
    const db=c.firestore(),at=new Date();
-   await setDoc(doc(db,'reportReviews/'+hiddenId),{state:'pending',sid:'ob',no:'226',lastSubmittedAt:at,updatedAt:at});
-   await setDoc(doc(db,'reports/'+hiddenId),{uid:reporter.uid,sid:'ob',no:'226',reporterName:'문항검토자',
+   await setDoc(doc(db,'reportReviews/'+hiddenId),{state:'pending',sid:'ob',no:'120',lastSubmittedAt:at,updatedAt:at});
+   await setDoc(doc(db,'reports/'+hiddenId),{uid:reporter.uid,sid:'ob',no:'120',reporterName:'문항검토자',
      status:'reviewing',category:'그림·표',message:'불필요한 그림 삭제',moderatorNote:'',automation:{phase:'decision'},updatedAt:at,lastSubmittedAt:at});
  });
  await learner.locator('#reportNotice button').filter({hasText:'관리자에게 검토를 요청했어요'}).click();
@@ -477,11 +488,11 @@ const errors=[],pages=[];let browser,env;
  await panel.locator('#rfClose').click();
  await receipt.locator('.rp-after .crop-preview').filter({hasText:'문제 그림 없음'}).waitFor();
  await receipt.locator('footer button').click();
- await reader.goto(base+'?subject=ob&question=226');
- await reader.waitForFunction(()=>window.SCHContent?.questions.get('ob~226')?.adminCorrection?.figure?.[0]==='hidden');
- assert.equal(await reader.locator('img[src*="p0226_1.webp"]').filter({visible:true}).count(),0);
- assert.deepEqual(await reader.evaluate(()=>SCHContent.questions.get('ob~226').answer),[2]);
- const figureOnly=reader.locator('#q226');
+ await reader.goto(base+'?subject=ob&question=120');
+ await reader.waitForFunction(()=>window.SCHContent?.questions.get('ob~120')?.adminCorrection?.figure?.[0]==='hidden');
+ assert.equal(await reader.locator('img[src*="p0120_1.webp"]').filter({visible:true}).count(),0);
+ assert.deepEqual(await reader.evaluate(()=>SCHContent.questions.get('ob~120').answer),[2]);
+ const figureOnly=reader.locator('#q120');
  await figureOnly.getByRole('button',{name:'해설 보기',exact:true}).click();
  await figureOnly.locator('.explain .report-credit').waitFor();
  assert.equal(await figureOnly.locator('.admin-correction').count(),0);

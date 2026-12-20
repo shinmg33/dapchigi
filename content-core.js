@@ -110,6 +110,67 @@
   }
   // pm.pdf p.185 contains two independent exams in one imported record.
   // Retain the original ID/hash so published corrections still apply to the MCQ.
+  // Match only the reviewed occupational medicine imports. Recheck the live
+  // wording and the answer by content so a later edit separates variants.
+  const occupationalSets=[[592,148,617],[593,171],[594,169,619],[595,172],[596,173],[597,221],[234,579,598],[599,216,624],[285,600,625],[601,284,626],[602,299,627],[603,300,628],[604,629,266],[605,280,630],[606,250,631],[607,251],[608,252,633],[609,318,634],[610,303,584],[611,304,585],[612,322,637],[613,340],[614,324,639,657],[615,326,640],[616,349]];
+  function occupationalIndex(items) {
+    const byNo=new Map(items.filter(q=>q.sid==='pm').map(q=>[String(q.no),q]));
+    const index=new Map();
+    const clean=s=>s.normalize('NFC').trim().replace(/([.!?]) \/ /g,'$1 ')
+      .replace(/([0-9])\s+(?=[0-9])/g,'$1␠').replace(/\s+/g,'').replace(/\.$/,'');
+    for(const ids of occupationalSets){
+      const buckets=new Map();
+      for(const no of ids){
+        const q=byNo.get(String(no));
+        if(!q||!q.source?.includes('직업환경의학')||!q.stem||q.stemMissing||q.shortAnswer||
+          q.manualReview||q.flag||!q.answer?.length||!q.choices?.length||q.sharedCase||q.sourceGroup?.length||
+          q.questionFigureRegions?.length||q.images?.length||fixedChoices(q)||q.sourceTables?.question?.length||
+          q.adminCorrection?.figure?.length||q.adminCorrection?.answerMode==='ungraded')continue;
+        const values=q.choices.map(clean);
+        if(values.some(x=>!x)||new Set(values).size!==values.length||q.answer.some(i=>!values[i-1]))continue;
+        const answers=q.answer.map(i=>values[i-1]).sort();
+        const key=JSON.stringify([clean(q.stem.replace(/^(?:10|11|12)\. /,'').replace(/ \/ /g,' ')),values.slice().sort(),answers]);
+        if(!buckets.has(key))buckets.set(key,[]);
+        buckets.get(key).push(q);
+      }
+      for(const list of buckets.values())if(list.length>1)for(const q of list)index.set(q,list);
+    }
+    return index;
+  }
+  // Filter first, then choose a visible representative. Records, notes and
+  // source links always refer to the actual exam, even for permuted choices.
+  function collapseOccupational(items,index,completed,preferred,linked){
+    const available=new Set(items),seen=new Set(),out=[];
+    for(const q of items){
+      const group=index.get(q);
+      if(!group){out.push(q);continue;}
+      if(seen.has(group))continue;
+      seen.add(group);
+      const visible=group.filter(x=>available.has(x));
+      out.push(visible.includes(linked)?linked:visible.includes(preferred)?preferred:
+        visible.find(completed)||visible.find(x=>x.answerFigures?.length||x.adminCorrection?.answerFigure?.length)||visible[0]);
+    }
+    return out;
+  }
+
+  function restoreOccupationalImports(subjects){
+    const items=subjects.find(s=>s.id==='pm')?.items;
+    if(!items)return;
+    const get=no=>items.find(q=>String(q.no)===no);
+    const bad=get('266'),exam=get('604');
+    const matches=(q,hash)=>q?.sourceDocument==='pm.pdf'&&q.pdfPage===122&&
+      readingId(JSON.stringify([q.stem,q.choices,q.answer]))===hash;
+    if(!matches(bad,'1sa0493')||!matches(exam,'c61bvb')||exam.sourcePages?.[0]?.page!==122)return;
+    const p=exam.sourcePages[0];
+    for(const q of [bad,exam]){
+      Object.assign(q,{header:q.source,importBasis:[q.stem,q.choices,q.answer],stem:exam.stem,
+        choices:exam.choices.slice(),answer:[1],originalQuestionText:exam.originalQuestionText,
+        originalAnswerText:exam.originalAnswerText,learnerExplanation:explanationOf(exam),manualReview:false,
+        sourceCombined:false,sourcePageFallback:false,sourcePages:[{...p,rect:[0,410,p.size[0],537]}],
+        sourceAnswerPages:[{...p,rect:[0,537,p.size[0],640]}]});
+    }
+  }
+
   // The public surgery scans are 595.32 by 841.92 PDF points. Reuse the
   // existing media URLs so the same crops work offline and in the worker.
   function surgeryRegion(page,top,bottom,left=0,right=595.32){
@@ -984,6 +1045,7 @@
   function restoreExams(subjects){
     restoreSurgeryExams(subjects);
     restoreExtraSurgery(subjects);
+    restoreOccupationalImports(subjects);
     const items=subjects.find(s=>s.id==='pm')?.items;
     const index=items?.findIndex(q=>String(q.no)==='424');
     if(index==null||index<0||items.some(q=>q.no==='424-1'))return;
@@ -1189,6 +1251,6 @@
       manualReview:ungraded ? true : replace ? false : base.manualReview,
       flag:ungraded ? true : replace ? false : base.flag, adminCorrection:active};
   }
-  return {key, validId, reference, normalize, basis, valid, effective, categories, statuses,validFigure,hiddenFigure,figurePage,answerFigurePage,sourceQuestion,
+  return {occupationalIndex,collapseOccupational,key, validId, reference, normalize, basis, valid, effective, categories, statuses,validFigure,hiddenFigure,figurePage,answerFigurePage,sourceQuestion,
     restoreExams, alignExamLabel, MISSING_STEM, missingPrompt, splitStatements, readingId, fixedChoices, explanationOf, comparePatch, detachedChoice, spacingDraft};
 });

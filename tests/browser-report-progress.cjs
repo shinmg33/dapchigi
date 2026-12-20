@@ -174,6 +174,11 @@ async function test(browser,url){
   assert.equal(await detail.getByRole('button',{name:'추가 설명 보내기'}).count(),0);
   assert.ok(await detail.locator('.rp-proposal').isHidden());
   await check([320,390]);
+  // End the simulated update layout so the account menu is available again.
+  await page.evaluate(()=>{
+    document.getElementById('topbar').classList.remove('has-update');
+    const badge=document.getElementById('updateBadge');badge.hidden=true;delete badge.dataset.kind;badge.textContent='';
+  });
   await emit([{phase:'retry',at:6000},other]);await stage('검토 대기');
   await emit([applied,other],{fromCache:true});await stage('연결 확인 중');
   assert.equal(await detail.locator('.rp-answer').isVisible(),false);

@@ -481,3 +481,9 @@ body:has(#reportProgressDetail[open]) {overflow:hidden}
 .ox-buttons button[aria-pressed=true] {background:var(--accent);color:var(--bg);opacity:1}
 .ox-key {white-space:nowrap;color:var(--accent);font-size:.93rem}
 @media(max-width:600px){.ox-row{grid-template-columns:minmax(0,1fr);gap:8px}.ox-key{order:-1;margin-right:auto}}
+
+.same-exams {max-width:100%;color:var(--accent);font-size:.875rem}
+.same-exams summary {cursor:pointer;font-weight:600;min-height:2rem;display:list-item;line-height:2rem}
+.same-exams ul {margin:.15rem 0 .5rem;padding:0;list-style:none;line-height:1.65;color:var(--muted)}
+.same-exams li {overflow-wrap:anywhere;padding:.22rem 0}
+.same-exams a {text-underline-offset:.2em;color:var(--accent)}
