@@ -198,21 +198,22 @@ service cloud.firestore {
     }
     // Private proposals may be accepted unchanged or edited with a distinct
     // receipt. Neither a reply nor a handoff publishes a correction.
+    // A displayed pair must match both the current publication and the patch.
+    // An omitted pair is safe only when the crop is unchanged.
     function cropPair(p,old,field,before) {
-      let previous=old.get(field,[]);
-      let next=p.patch.get(field,[]);
-      return p.keys().hasAny([field,before])
-        ? p[before]==previous && p[field]==next : previous==next;
+      return field in p
+        ? p[before]==old.get(field,[]) && p[field]==p.patch.get(field,[])
+        : !(before in p) && old.get(field,[])==p.patch.get(field,[]);
     }
     function figurePreview(p,path) {
       let old=(p.revision>0 && get(path).data.enabled) ? get(path).data : {};
       return cropPair(p,old,'figure','beforeFigure') && cropPair(p,old,'answerFigure','beforeAnswerFigure');
     }
     function comparisonChanged(p,category) {
-      return p.stem!=p.beforeStem || p.stemMissing!=p.beforeStemMissing || p.choices!=p.beforeChoices
+      return ('figure' in p && p.figure!=p.beforeFigure)
+        || ('answerFigure' in p && p.answerFigure!=p.beforeAnswerFigure)
+        || p.stem!=p.beforeStem || p.stemMissing!=p.beforeStemMissing || p.choices!=p.beforeChoices
         || p.answers!=p.beforeAnswers || (p.answerMode=='ungraded')!=(p.beforeAnswerMode=='ungraded')
-        || p.get('figure',[])!=p.get('beforeFigure',[])
-        || p.get('answerFigure',[])!=p.get('beforeAnswerFigure',[])
         || (!(category in ['문제·선지','그림·표','정답']) && p.explanation!=p.before);
     }
     function manualProposal(p,key,category) {
@@ -220,15 +221,15 @@ service cloud.firestore {
       return p is map && p.keys().hasOnly(['id','manual','patch','basis','revision','beforeStem','beforeChoices',
           'beforeStemMissing','beforeAnswers','beforeAnswerMode','before','stem','choices','stemMissing','answers',
           'answerMode','explanation','references','reason','figure','beforeFigure','answerFigure','beforeAnswerFigure'])
-        && p.manual==true && p.id is string && p.id.matches('^[a-fA-F0-9]{8}(-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}$')
-        && p.basis is string && p.basis.matches('^[a-f0-9]{64}$')
+        && p.manual==true && p.id.matches('^[a-fA-F0-9]{8}(-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}$')
+        && p.basis.matches('^[a-f0-9]{64}$')
         && p.revision is int && p.revision==(exists(path) ? get(path).data.revision : 0)
         && p.before is string && p.beforeAnswers is list && p.beforeStem is string && p.beforeChoices is list
         && p.stem is string && p.choices is list && p.answers is list
-        && p.explanation==p.patch.explanation && p.reason==p.patch.reason && p.references==p.patch.references
-        && p.answerMode==p.patch.answerMode && (p.answerMode=='keep' || p.answers==p.patch.answers)
-        && p.stem==p.patch.get('stem',p.stem) && p.choices==p.patch.get('choices',p.choices)
-        && p.stemMissing==p.patch.get('stemMissing',p.stemMissing)
+        // Validate common fields in one map comparison. Only keep-mode can
+        // use the displayed baseline answers in place of the empty patch list.
+        && p.keys().hasAll(['explanation','reason','references','answerMode','stemMissing'])
+        && p.diff(p.patch).changedKeys().hasOnly(p.answerMode=='keep' ? ['answers'] : [])
         && figurePreview(p,path) && comparisonChanged(p,category);
     }
     function sendProposal(d,old) {
@@ -236,7 +237,7 @@ service cloud.firestore {
         && d.diff(old).affectedKeys().hasOnly(['status','moderatorNote','proposal','automation','updatedAt',
           'approvalRequested','previousNote','vote','voteId','votedAt'])
         && !d.keys().hasAny(['vote','voteId','votedAt'])
-        && d.status=='reviewing' && d.moderatorNote=='' && d.automation=={'phase':'approval'}
+        && d.moderatorNote==''
         && d.approvalRequested==false && d.updatedAt==request.time
         && d.previousNote==(old.moderatorNote!='' ? old.moderatorNote : old.get('previousNote',''))
         && d.proposal.id!=old.get('proposal',{}).get('id','') && manualProposal(d.proposal,d.sid+'~'+d.no,d.category)
@@ -356,11 +357,11 @@ service cloud.firestore {
             && cleanText(d.moderatorNote,1000)));
     }
     match /reports/{key} {
+      allow update: if request.resource.data.status=='reviewing' && request.resource.data.get('automation',{})=={'phase':'approval'}
+        && admin() && sendProposal(request.resource.data,resource.data);
       allow update: if request.resource.data.status=='resolved' && resource.data.status in ['open','reviewing']
         && publishReviewed(request.resource.data,resource.data,key);
       allow update: if request.resource.data.status=='open' && resource.data.uid==request.auth.uid && report(request.resource.data,key) && rate();
-      allow update: if request.resource.data.status=='reviewing' && request.resource.data.get('automation',{})=={'phase':'approval'}
-        && admin() && sendProposal(request.resource.data,resource.data);
       allow update: if reporterVote();
       allow update: if deferToAdmin(request.resource.data,resource.data);
       allow update: if manualVote(request.resource.data,resource.data);

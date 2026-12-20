@@ -430,6 +430,214 @@
     return r;
   }
 
+  // The 2020 exam has two parallel columns. A y-only cut would show the
+  // answer with the question and discard figures continued on the next page.
+  // Each row gives the import label and arrays of [page,left,top,right,bottom]
+  // for question, explanation, explanation figures and question figures.
+  const verifiedLayouts = {
+    96: ['9nc0wo',[[49,40,671,568,800]],[[50,40,41,542,96]]],
+    126: ['1bkiosj',[[59,40,260,558,439]],[[59,40,439,553,495]]],
+    665: ['1xu5m7',[[1,38,320,391,631]],[[1,392,320,564,480]],[[1,42,632,391,691],[2,42,102,391,386]]],
+    666: ['1oreni1',[[2,33,421,391,786],[3,40,103,391,218]],[[2,392,434,564,686]],[],[[2,29,503,275,741]]],
+    667: ['1vhjdj6',[[3,40,279,391,448]],[[3,392,288,564,518]],[[3,45,453,383,684]]],
+    668: ['w41ywn',[[3,40,722,391,789],[4,40,102,391,270]],[[3,392,722,564,800],[4,392,103,564,165]],[[4,40,278,391,477]]],
+    669: ['jbfqpa',[[4,40,516,391,718]],[[4,392,513,564,763]],[[5,42,110,391,396]]],
+    670: ['9f5iy3',[[5,40,432,391,631]],[[5,392,432,564,600]],[[5,42,634,391,699],[6,40,106,391,337]]],
+    671: ['1s6f7bm',[[6,40,402,391,602]],[[6,392,394,564,428]],[[7,40,100,391,402]]],
+    672: ['k0s0ng',[[7,40,431,391,686]],[[7,392,431,564,591]]],
+    673: ['xzblq4',[[8,67,636,323,762],[9,67,76,531,146],[9,67,146,380,361]],[[9,67,458,540,550]],[[9,75,551,519,768]]],
+    674: ['19p9cl9',[[10,64,136,530,164],[10,64,164,261,193],[10,64,193,530,331]],[[10,69,331,540,516]]],
+    675: ['1y5kqxa',[[10,64,565,274,589],[10,64,589,535,733]],[[10,69,733,535,772],[11,69,79,535,120]]],
+    676: ['eyqnqn',[[11,63,136,535,164],[11,63,164,126,188],[11,63,188,535,473]],[[11,69,492,535,643]]],
+    677: ['1kf09zn',[[12,66,362,535,501],[12,66,501,221,528],[12,66,528,535,667]],[[12,68,667,535,710]]],
+    678: ['a7a4q0',[[12,66,725,323,760],[13,66,77,535,220]],[[13,66,220,535,298]]],
+    679: ['hfte4a',[[15,30,291,389,444]],[[15,390,316,565,480]]],
+    680: ['1xyc9jb',[[15,30,480,389,644]],[[15,390,495,565,644]]],
+    681: ['1rcxyds',[[15,30,689,389,791],[16,30,104,389,155]],[[15,390,655,565,802],[16,390,107,565,206]]],
+    682: ['lf4xqk',[[16,30,446,389,804]],[[16,390,456,565,749]],[],[[16,32,472,252,638]]],
+    683: ['m6659i',[[17,30,103,389,274]],[[17,390,117,565,274]]],
+    684: ['k3rjbo',[[18,30,320,394,800]],[[18,395,320,564,405]],[[19,36,161,394,500]]],
+    685: ['u9mvl4',[[19,31,712,394,796],[20,31,104,394,188]],[[19,395,650,564,699]],[[20,75,188,391,407]]],
+    686: ['3yqko',[[20,31,420,394,590]],[[20,395,355,564,519]]],
+    687: ['15ku9ep',[[20,31,626,394,802],[21,31,103,394,253]],[[20,395,550,564,717]],[[21,38,255,359,346]]],
+    688: ['1lgj0b3',[[22,31,164,394,584]],[[22,395,103,564,246]],[[22,40,593,394,797],[23,31,102,394,178]],[[22,48,173,357,285]]],
+    689: ['1cz0bzj',[[23,31,255,394,422]],[[23,395,100,564,498]]],
+    718: ['x7ixzt',[[21,30,368,570,495]],[[21,30,495,570,640]]],
+    775: ['1pm87m3',[[8,62,151,535,279]],[[8,62,279,535,425]]],
+    777: ['d1wya8',[[8,62,557,535,652]],[[8,62,652,535,739],[9,62,78,535,179]]],
+    778: ['14u9pl',[[9,62,186,535,224]],[[9,62,224,535,447]],[[9,76,320,517,438]]],
+  };
+  function restoreExamLayout(q,row) {
+    const n=Number(q.no);
+    const file=n<665?'pm':n<718?'pm-01':n===718?'pm-03':'pm-06';
+    const doc=file.replace('-','/')+'.pdf';
+    const size=file==='pm'?[594.75,842.25]:[file==='pm-01'?595.2:595.32,841.92];
+    const regions=(list=[])=>list.map(([page,...rect])=>({
+      src:'assets/sources/'+file+'/p'+String(page).padStart(4,'0')+'.webp',size,page,rect}));
+    const [,stems,answers,figures,illustrations]=row;
+    const sourcePages=regions(stems), sourceAnswerPages=regions(answers), answerFigures=regions(figures);
+    const r={...q,importBasis:[q.stem,q.choices,q.answer],header:q.source,pdfFile:doc,sourceDocument:doc,
+      pdfPage:sourcePages[0].page,sourcePages,sourceAnswerStartPage:sourceAnswerPages[0].page,
+      sourceAnswerPages:[...sourceAnswerPages,...answerFigures],sourceCombined:false,sourcePageFallback:false,
+      sourceImages:[],sourceAnswerImages:[],images:[],images_a:[],answerFigures,
+      questionFigureRegions:regions(illustrations),questionSourceAfterAnswer:false};
+    if(doc!==q.sourceDocument) delete r.pdfName;
+    for(const prop of ['recoveredExplanation','sourceTables','learnerSourceReview','learnerReview'])delete r[prop];
+    const lines=q.originalQuestionText.split('\n');
+    let solution=q.originalAnswerText;
+    const setAnswer=i=>{r.answer=[i]; r.manualReview=r.flag=false; r.answerText=String(i);};
+    switch(n){
+      case 96: solution='답 1\n'+lines[6]; break;
+      case 126:
+        r.source=r.header='2014 1학년 예방의학 기말 / 5번';
+        r.stem=[lines[2].split('있다.')[1],lines[0],lines[1].replace(' 다. ',' / 다. '),'라. 잠복기간을 알 수 있다.'].join(' / ');
+        solution='답 5\n'+lines.slice(8).join(' ');break;
+      case 665:
+      case 666:
+      case 667:
+      case 668:
+      case 669:
+      case 670: {
+        const clean={
+          665:'정답 1번\n12개월 간 매월 1회 체중을 측정하는 설계는 참여자들로 하여금 자신의 행동을 수정하게 할 가능성이 높다. 문제의 운동 프로그램에 참여하지 않은 사람들조차도 매월 자신의 체중이 측정 받는다는 사실 때문에 건강관리, 식이관리에 신경을 쓸 가능성이 높다. 측정 자체가 사람의 행동을 변화시키는 것은 호손효과',
+          666:'정답 4번\n검사를 중복으로 시행하면 첫 번째에서 양성 판정을 받은 사람 중에서 다시 검사를 시행하므로 첫 번째 검사에서 위양성 받은 사람들이 두 번째 검사에서 일부 탈락한다. 실제 환자 수는 검사에 영향을 받지 않는데 검사에서 양성 나오는 사람은 검사를 2번 했을 때 더 적어지므로 민감도는 감소. 같은 논리를 위음성에도 적용하면 특이도는 증가함을 알 수 있다.',
+          667:'정답 3번\n① 율이 분모에 시간 개념을 포함\n② 율에 관한 설명\n③ 정답\n④ 분율이 0~1 사이\n⑤ 교차비는 환자-대조군 연구에서 사용되는 지표로 두 대응비(odds)의 비로 이루어짐',
+          668:'정답 4번\n총사망자 중 결핵으로 인한 사망자의 비율을 나타내는 수치이다. 특정 연도의 특정 질환에 의한 사망자수를 해당 연도의 총 사망자 수로 나눈 값을 비례사망률이라고 한다.',
+          669:'정답 4번\n환자-대조군 연구는 연구하고자 하는 질병에 이환된 집단을 환자군, 해당 질병이 없는 군을 대조군으로 선정합니다. 두 군 간에 질병의 원인 또는 위험요인이라고 의심되는 요인이 과거에 노출된 분율을 구하여 비교함으로써 질병 유무와 연구하고자 하는 요인의 상관관계를 odds ratio로 제시하는 설계를 갖는 연구입니다.\n희귀한 질병을 연구할 수 있는 것은 환자-대조군 연구의 장점',
+          670:'정답 5번\n노출군과 비노출군이 모두 포함된 전체 인구집단(우리나라 전체 국민)에서 질병 발생의 어느 정도가 특정 요인의 노출에 기인한 것인지(음주로 인한 식도암)를 파악하는 데 활용되는 지표로는 인구집단 기여위험도와 인구집단 기여위험분율이 활용된다.'
+        };
+        solution=clean[n];
+        if(n===666)r.stem=q.stem.replace('분별 잠혈','분변잠혈');
+        break;
+      }
+      case 672:
+        solution='정답 4번\n가설검정에서 귀무가설이 기각될 수 있는 최소 유의수준을 p-value라고 합니다. 즉 귀무가설이 참일 때 검정통계량이 계산된 검정통계량의 값보다 더 극단에 위치할 확률입니다.';break;
+      case 673:
+        solution='정답 4번\n교육연수기간을 4그룹으로 나눔. 범주형 변수 / 흡연 여부도 범주형 변수\n보기는 각 연수기간 그룹에 따른 흡연율의 차이가 있는지 알아보는 검사로, 범주형-범주형 이므로 카이제곱 검정이 적합하다.';break;
+      case 674:
+        solution='정답 5번\n코호트 연구는 특정 인구집단을 선정하고 그 연구대상으로부터 특정 질병의 발생에 관여할 것으로 의심되는 특성, 인자에 노출된 정보를 수집한 후 질병의 발생을 전향적으로 추적관찰함으로써 요인에 노출되지 않은 집단에 비해 노출된 집단에서의 질병 발생률을 비교하는 연구\n콕스비례위험모형은 생존분석에서 가장 많이 사용되는 분석법으로 여러 가지 혼란변수를 통제한 상태에서 집단들 간의 위험도를 비교하고, 생존기간 및 관찰인년을 고려하여 평가함';break;
+      case 675:
+        r.stem=q.stem.replace(/ 2$/,'');
+        r.choices=[...q.choices.slice(0,4),lines[5].replace(/^5\) /,'')];
+        setAnswer(2);
+        solution='정답 2번\n사회역학의 방법론\n위험요인의 맥락화 개념 적용, 생애과정 관점에서 접근, 다학제적 접근, 다수준모형 분석법, 인구집단 전략(고위험접근 전략과 반대)';break;
+      case 676:
+        solution='정답 2번\n환경적 요인이 주요 결정요인이라면 한국에 살고 있는 한국인과 이주해간 한국인의 표준화사망비가 크게 차이가 나야 하는데 100:90으로 큰 차이가 없다.\n유전적 요인이 주요 결정요인이라면 한국인과 미국백인의 표준화사망비가 크고 이주해간 한국인과 그 자녀의 표준화사망비의 차이가 별로 없어야 한다. 보기에서 한국인과 미국백인의 사망비 차이가 뚜렷하므로 유전적 요인이 주요 결정요인이라고 할 수 있다.';break;
+      case 677:
+        r.stem=q.stem.replace(/ 5$/,'').replaceAll('\n',' ');
+        r.choices=[...q.choices.slice(0,4),lines[10].replace(/^5\) /,'')];r.answerText='5';
+        solution='답 5\n'+lines[11];break;
+      case 678:
+        setAnswer(1);solution='답 1\n'+lines.slice(6,8).join('\n');break;
+      case 679: solution=solution.replace('\n위 뇌','\n4위 뇌').replace('\n위 자','\n5위 자'); break;
+      case 680:
+        r.stem=q.stem.replace('원\n인','원인');
+        solution='정답 1번\n30대 사망원인 통계\n1위 자살\n2위 악성신생물\n3위 심장 질환\n4위 운수 사고\n5위 뇌혈관 질환';break;
+      case 681:
+        setAnswer(3);
+        solution='정답 3번\n1. 고령화사회(aging society) 65세 이상 인구가 총인구를 차지하는 비율이 7% 이상\n2. 고령사회(aged society) 65세 이상 인구가 총인구를 차지하는 비율이 14% 이상\n3. 초고령사회(post-aged society) 65세 이상 인구가 총인구를 차지하는 비율이 20% 이상인 사회를 말한다.';break;
+      case 682:
+        r.choices=['(100÷1,000)×100 = 10.0 (%)','(100÷400)×100 = 25.0 (%)','(150÷400)×100 = 37.5 (%)','(250÷350)×100 = 71.4 (%)','(300÷350)×100 = 85.7 (%)'];
+        // The printed solution uses 50 where its own list says 100. Do not grade automatically.
+        solution='원문 정답 ④\n감수성 있는 학생 1,000−600−50=350명\n무증상 감염자 150명, 유증상 감염자 100명, 감염에 의한 사망자 0명\n원문 마지막 계산식의 유증상 감염자 수와 위 수치가 일치하지 않아 채점을 보류합니다.';break;
+      case 683:
+        setAnswer(4);
+        solution='정답 4번\n직접 전파는 병원소와 새로운 숙주 간 병원체 이동에 중간매개체 없이 바로 전파되는 것(비말)\n간접 전파는 공기나 물, 음식과 같은 중간 매개체를 거친 후 전파되는 것(공기매개전파, 식품매개전파, 혈액매개전파)';break;
+      case 684: solution='정답 2번\n비교위험도\n아래 해설 참조';break;
+      case 685:
+        r.stem=q.stem.replace('6단게','6단계');solution='정답 5번\n그림 참조';break;
+      case 686:
+        r.stem=q.stem.replace('면역비율 을','면역비율을').replace('감염 병','감염병');
+        r.choices=['A','B','C','D','E'];setAnswer(5);
+        r.questionFigureRegions=regions([[20,38,474,265,585]]);
+        solution='정답 5번\n2단계 감염자수가 높은(R>1) 감염병은 질병의 유행이 일어날 수 있기 때문에 예방접종을 필요로 한다.\n2단계 감염자수 R=(1-p)R0\np는 집단 면역 비율, R0는 감염 재생산수\n계산 결과 감염병 E가 R값이 1.2로 예방접종을 필요로 한다.';break;
+      case 688:
+        r.choices=[...q.choices.slice(0,3),'이산형 곡선(bimodal curve)',q.choices[3]];
+        r.editorialPreviousChoices=q.choices;
+        solution='정답 3번\n불규칙한 봉우리 크기와 비교적 일정한 봉우리 간격을 특징으로 한다. 곡선의 봉우리의 크기가 커지는 전형적인 증식형 유행곡선을 보인다. (예. 호흡기질환)\n다른 선지들은 예방의학 교재 1권 p.306~307 읽고 참고';break;
+      case 689:
+        setAnswer(1);
+        solution='정답 1번\n2005 WHO 보고서(10개 항목)';
+        r.answerFigures=sourceAnswerPages;break;
+      case 718:
+        solution=solution.replace('원\n인','원인').replace('접\n근','접근');break;
+      case 775:
+        r.stem=q.stem.replace('인 과성','인과성').replace(/ ([ㄴㄷㄹ]\.)/g,' / $1');break;
+      case 777:
+        r.stem=q.stem.replace(/ ([ㄱㄴㄷㄹ]\.)/g,' / $1');
+        solution=solution.replace('\n8\n','\n').replace('사례꾼','사례군');break;
+      case 778:
+        r.stem=lines[0];
+        solution=lines.slice(1,4).join(' ').replace('비 교','비교')+'\n'+lines[4]+lines[5]+'\n'+lines[6];break;
+    }
+    const previous=q.learnerExplanation||q.recoveredExplanation||q.originalAnswerText;
+    if(previous&&solution!==previous) r.priorReading={...r.priorReading,
+      [q.learnerExplanation?'learner-explain':'source-explain']:previous};
+    if(q.stem!==r.stem)r.priorReading={...r.priorReading,[q.learnerPreviousQuestion?'learner-stem':'stem']:q.stem};
+    r.learnerExplanation=r.originalAnswerText=solution;
+    r.originalQuestionText=[r.stem.replaceAll(' / ','\n'),...r.choices.map((v,i)=>String.fromCodePoint(0x2460+i)+' '+v)].join('\n');
+    if(String(q.answer)!==String(r.answer)) r.gradingVersion='source-pm~'+n+'-v1';
+    return r;
+  }
+  function restoreAdditionalSource(q) {
+    if(q.sid!=='pm'||q.importBasis||q.adminCorrection||!Object.hasOwn(verifiedLayouts,q.no))return q;
+    const row=verifiedLayouts[q.no];
+    if (readingId(JSON.stringify([q.sourceDocument,q.pdfPage,q.stem,q.choices,q.answer,
+      q.originalQuestionText,q.originalAnswerText,q.learnerExplanation,q.images,q.images_a]))!==row[0]) return q;
+    return restoreExamLayout(q,row);
+  }
+
+  // Verified on the bundled page scans. Only change the matching import.
+  // User edits to figures are applied later and still take precedence.
+  const clipImports={
+    'em~445':'922k5h','ps~34':'1avs8nu','pm~641':'1i714h1','ns~325':'8eqtbu',
+    'cs~45':'1vdw9ua','cs~82':'15i4fm5','cs~83':'7jhmjk','su~560':'5k011e',
+    'pedi~469':'1m3jle9','su~496':'1q4tn58','su~893-2':'1wztarw'
+  };
+  function restoreEmptyClips(q){
+    const id=q.sid+'~'+q.no;
+    if(!Object.hasOwn(clipImports,id)||clipImports[id]!==readingId(JSON.stringify([
+      q.source,q.sourceDocument,q.pdfPage,q.sourcePages,q.sourceAnswerPages,q.questionFigureRegions,q.answerFigures
+    ])))return q;
+    const [p,next]=q.sourcePages,[a,more]=q.sourceAnswerPages;
+    const crop=(page,top,bottom,left=0,right=page.size[0])=>({...page,rect:[left,top,right,bottom]});
+    switch(id){
+      // No continuation of these answers. In pm/15.pdf, p.49 is blank and
+      // p.50 starts the next exam. In ns.pdf the illustration is on p.166.
+      case 'em~445': return {...q,sourcePages:[crop(p,p.rect[1],445)],sourceAnswerPages:[crop(a,445,802)]};
+      case 'ps~34': return {...q,sourceAnswerPages:[crop(a,a.rect[1],799)]};
+      case 'pm~641': return {...q,sourcePages:[crop(p,p.rect[1],438)],sourceAnswerPages:[crop(a,438,585)]};
+      case 'ns~325': return {...q,sourceAnswerPages:[crop(a,a.rect[1],820)],
+        answerFigures:[crop(a,494,678,31,378)]};
+      // The first line of the solution (including the answer) was in the question.
+      case 'cs~45': return {...q,sourcePages:[crop(p,p.rect[1],767),crop(next,81,145)],
+        sourceAnswerPages:[crop(a,145,686)]};
+      case 'cs~82': return {...q,sourcePages:[crop(p,p.rect[1],665)],sourceAnswerPages:[a]};
+      case 'cs~83': {
+        // Different option order from the 2023 case on pp.70–71. The 2022
+        // version begins on p.72. Its explanatory notes ②–⑤ continue on p.73.
+        const continuation={...more,page:73,src:'assets/sources/cs/p0073.webp'};
+        return {...q,pdfPage:72,sourceAnswerStartPage:72,sourceMatch:'tag',
+          sourcePages:[crop(more,126,410)],sourceAnswerPages:[crop(more,410,760),crop(continuation,82,230)],
+          questionFigureRegions:[crop(more,187.6,346,69,497)],images:[]};
+      }
+      case 'su~560': return {...q,sourcePages:[crop(p,p.rect[1],759)]};
+      // Extend the lower edge through the bottom of the oral photograph.
+      case 'pedi~469': return {...q,questionFigureRegions:[crop(p,599,755.9,389,560)]};
+      // The CT itself is complete. Move the printed answer back into the solution.
+      case 'su~496': return {...q,sourcePages:[crop(p,p.rect[1],449)],sourceAnswerPages:[crop(a,449,650)]};
+      case 'su~893-2': {
+        // The lower legs are beside the explanation. Separate the right
+        // column from the answer so neither crop clips the angiogram.
+        const angiogram=crop(p,459,574,467,538);
+        return {...q,questionFigureRegions:[angiogram],
+          sourcePages:[crop(p,p.rect[1],458),crop(p,458,533,0,462),angiogram],
+          sourceAnswerPages:[crop(a,539,588,0,462)]};
+      }
+    }
+    return q;
+  }
+
   function restoreExams(subjects){
     restoreSurgeryExams(subjects);
     const items=subjects.find(s=>s.id==='pm')?.items;
@@ -468,6 +676,8 @@
   function sourceQuestion(q) {
     q=restoreReviewedSource(q);
     q=restoreAuditedQuestion(q);
+    q=restoreAdditionalSource(q);
+    q=restoreEmptyClips(q);
     if(q.sid!=='pm'||String(q.no)!=='78'||q.sourceDocument!=='pm.pdf'||q.pdfPage!==42||
        q.source!=='2015 1학년 예방의학 중간 / 주1번'||q.year!==2015||
        q.stem!=='흡연과 심근경색증과의 관련성을 조사한 코호트 연구 결과이다. 비흡연자와 비교하여 흡연을 하는 사람들의 심근경색증 발생에 대한 비교 위험도는? / 하루 흡연량 | 심근경색증 발생군 | 정상군 | 계'||

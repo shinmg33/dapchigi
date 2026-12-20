@@ -39,6 +39,7 @@ function inspectBank(root,postprocess=x=>x){
     if(!stem.trim()&&!questionFigures||q.stemMissing||C.missingPrompt(q))review('missing-prompt');
     if(choices.some(s=>!s.trim()))fail('blank-choice');
     if(new Set(answer).size!==answer.length || answer.some(n=>!Number.isInteger(n)||n<1||n>choices.length))fail('invalid-key');
+    if(choices.length&&/[?？]\s*[1-5①-⑤](?:번)?\s*$/.test(stem))review('inline-number-after-stem');
     if(q.shortAnswer&&(choices.length||answer.length))fail('written-with-choices');
     if(q.oxAnswers && (q.oxAnswers.length!==stem.split(' / ').length-1||q.oxAnswers.some(o=>!['O','X'].includes(o))))fail('invalid-ox');
     if(choices.filter(s=>(s.match(/\|/g)||[]).length>=2).length>=2 &&
@@ -91,9 +92,12 @@ function inspectBank(root,postprocess=x=>x){
     if(!pages.length&&!q.sourceImages?.length)review('no-question-source');
     if(!answerPages.length&&!q.sourceAnswerImages?.length&&!q.sourceCombined)review('no-answer-source');
     if(!q.sourceCombined&&pages.length&&answerPages.length&&pages.at(-1).src===answerPages[0].src){
-      const delta=answerPages[0].rect[1]-pages.at(-1).rect[3];
-      if(delta < -15)review('overlapping-source-regions');
-      if(delta > 50)review('uncovered-source-gap');
+      const p=pages.at(-1).rect,a=answerPages[0].rect;
+      // Columns on the same page can share y coordinates without overlapping.
+      if(Math.min(p[2],a[2])-Math.max(p[0],a[0])>0){
+        if(Math.min(p[3],a[3])-Math.max(p[1],a[1])>15)review('overlapping-source-regions');
+        if(a[1]-p[3]>50)review('uncovered-source-gap');
+      }
     }
     if(!questionFigures&&!q.photoQuestion&&cues.test(stem))review('possible-missing-figure');
     if(q.choiceMediaMissing?.length)review('incomplete-choice-media');
