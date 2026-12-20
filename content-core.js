@@ -702,6 +702,172 @@
     return r;
   }
 
+  // Line and page breaks verified against the cited scans. Zero denotes self-review.
+  // Rows contain import signature, key, question/answer/figure slices.
+  // A slice is [page, top, bottom, left?, right?] in original source coordinates.
+  const verifiedLinePages = {
+    'ns~18':['kkz20l',5,[[10,231,340]],[[10,340,496]]],
+    'ns~21':['1o65v9p',4,[[11,246,277,26,168.5],[11,277,410]],[[11,410,660]],[[11,437,648,41,222]]],
+    'ns~94':['5ydcwo',0,[[50,209.5,489]],[[50,489,831]]],
+    'ns~113':['1eu27gj',0,[[58,325,448]],[[58,448,699]]],
+    'ns~122':['7njwvv',0,[[63,540,569],[63,590,671]],[[63,671,801],[64,29,230]],[[64,36.8,166,70,472]]],
+    'ns~258':['c8hhyp',3,[[133,480,708]],[[133,708,772],[134,25,218]]],
+    'ns~346':['atszg9',2,[[180,347,669]],[[180,669,808]]],
+    'uro~286':['182l1sa',3,[[110,478,597]],[[110,597,692]]],
+    'su~537':['22bwjl',3,[[264,367,651]],[[264,655,693]]],
+    'su~601':['qd6b99',1,[[296,512,632]],[[296,632,660]]],
+    'su~698':['v4y0yz',1,[[350,213,402]],[[350,402,760],[351,80,224]]],
+    'su~952':['115dmi',3,[[471,718,775],[472,82,190]],[[472,190,367]]],
+    'su~955':['3kbf8y',1,[[473,571,706]],[[473,706,757]]],
+    'pm~206':['1qhvpoq',0,[[95,381,592]],[[95,592,726]]],
+    'pm~408':['1a8jdie',0,[[180,566,610],[180,720,759]],[[180,610,701],[180,759,811],[181,61,229]]],
+    'pm~892':['1u3ie7p',2,[[17,441,584]],[[17,584,760]]],
+    'pm~893':['92ny11',4,[[18,81,224]],[[18,224,747]],[[18,407,737,77,497]]],
+    'pm~971':['t82pex',0,[[17,592,768]],[[18,84,341]]],
+    'og~642':['12jom4t',3,[[318,762,811],[319,30,118.5]],[[319,118.5,498]]],
+    'ob~206':['1xiusu0',3,[[108,565,749],[109,29,58]],[[109,58,274]]],
+    'ob~226':['195gwwq',2,[[117,254,438]],[[117,438,699]],[[117,493,688,43,377]]],
+    'em~225':['1rt7hgu',0,[[102,543,573],[102,573,587,34,164],[102,587,638]],[[102,638,719],[103,31,665]]],
+    'path~43':['1n3lxbb',4,[[47,616,770]],[[48,27,251]]],
+  };
+  function matchesLineImport(q,stamp){
+    return readingId(JSON.stringify([q.sourceDocument,q.pdfPage,q.stem,q.choices,q.answer,q.originalQuestionText,q.originalAnswerText,q.learnerExplanation,q.images,q.images_a,q.recoveredExplanation]))===stamp;
+  }
+  function restoreLineBoundary(q){
+    const id=key(q.sid,q.no),row=verifiedLinePages[id];
+    if(!row||q.importBasis||q.adminCorrection)return q;
+    const [stamp,answer,questionPages,solutionPages,figures]=row;
+    if(!matchesLineImport(q,stamp))return q;
+    const sourceDocument=id==='pm~893'?'pm/11.pdf':q.sourceDocument;
+    const size=id==='pm~893'?[595.32,841.92]:q.sourcePages[0].size, file=sourceDocument.replace(/\.pdf$/,'').replace('/','-');
+    const regions=list=>list.map(([page,top,bottom,x=0,end=size[0]])=>({
+      src:'assets/sources/'+file+'/p'+String(page).padStart(4,'0')+'.webp',size,page,rect:[x,top,end,bottom]}));
+    const r={...q,sourceDocument,sourceMatch:'tag',importBasis:[q.stem,q.choices,q.answer],header:q.source,sourceCombined:false,sourcePageFallback:false,
+      sourceImages:[],sourceAnswerImages:[],sourcePages:regions(questionPages),sourceAnswerPages:regions(solutionPages),
+      pdfPage:questionPages[0][0],sourceAnswerStartPage:solutionPages[0][0],questionSourceAfterAnswer:false,
+      answer:answer?[answer]:[],answerText:answer?String(answer):'',manualReview:!answer,flag:!answer};
+    if(figures){r.answerFigures=regions(figures);r.images_a=[];}
+    for(const k of ['learnerSourceReview','recoveredExplanation','sourceTables','learnerReview'])delete r[k];
+    let text=q.originalAnswerText;
+    const lines=q.originalQuestionText.split('\n');
+    switch(id){
+      case 'ns~18':
+      case 'ns~258':
+        text=text.replace(/^[^\n]+/,'원문 정정 답 '+answer+'번'); break;
+      case 'ns~21':
+        r.stem='다음 (a)가 가리키는 뇌신경의 이름은?';
+        r.images=[];r.questionFigureRegions=regions([[11,277,404,36,161]]); break;
+      case 'ns~94':
+        r.choices=[...q.choices,lines.at(-1)];
+        text=text.replace(/^[^\n]+/,'원문은 ③을 ②로 정정했지만 해설에서도 근거가 불확실하다고 밝혀 채점을 보류합니다.'); break;
+      case 'ns~113':
+        r.choices=[...q.choices.slice(0,3),...q.choices[3].split('\n')];
+        text='원문에 사진이 없고 정답도 불확실해 채점을 보류합니다.\n'+text; break;
+      case 'ns~122':
+        // The labelled comparison images on p.64 illustrate the commentary.
+        r.stem=lines[0].replace(/^20\. /,'');
+        r.images=[];r.questionNotice='원문에 실제 시험 영상이 없습니다. 해설에서 비교용 영상을 확인할 수 있습니다.';
+        text=['원문 정답은 ③이지만 시험 영상이 없고 해설에 따라 답이 달라져 채점을 보류합니다.',
+          lines[1],...lines.slice(7)].join('\n'); break;
+      case 'ns~346':
+      case 'uro~286':
+        r.choices=[...q.choices,lines.at(-1)];
+        if(id==='uro~286')r.stem=q.stem.replace('6 시간','6시간').replace('헐압','혈압')
+          .replace('넬라른카테터','넬라톤카테터').replace('소변랑','소변량');
+        break;
+      case 'su~537':
+        r.stem=q.stem.replace(/^13\. /,'');
+        r.header=r.source='2022 3학년 외과학 / 02-25번';break;
+      case 'su~601':
+        r.images=[];r.questionFigureRegions=regions([[296,515,616,435,521]]);
+        text=lines[6].replace(/^#17 /,'');break;
+      case 'su~698':
+        r.stem=q.stem.replace('변비있는','변비 있는').replace('직장내에는 병변이 업었다','직장 내에는 병변이 없었다');
+        text='답 ① 3도 내치핵\n\n'+lines.slice(5).join('\n').replace('의미합니.','의미합니다.')
+          .replace('정복이 됩니.','정복이 됩니다.').replace('것은3도','것은 3도'); break;
+      case 'su~952':
+        r.header=r.source='2021 3학년 외과학 / 2-42번';
+        r.examTags=[{year:2021,grade:'3',number:'2-42'}];
+        r.choices=q.choices.slice();r.choices[1]='(원문 미복원)';
+        text+='\n'+lines.slice(6).join('\n');break;
+      case 'su~955':
+        r.stem=lines[1];r.year=2013;r.header=r.source='2013 4학년 외과학 / 4번';
+        r.examTags=[{year:2013,grade:'4',number:'4'}];break;
+      case 'pm~206':
+      case 'ob~206':
+      case 'ob~226': {
+        const pos=text.lastIndexOf('⑤');
+        r.choices=[...q.choices,text.slice(pos+1).split('\n')[0].trim()];
+        text=text.slice(0,pos).trim();
+        if(id==='pm~206')text=text.replace(/^답 :\?+/,'원문에서 정답이 확정되지 않아 채점을 보류합니다.');
+        if(id==='ob~226')r.images=[];
+        break;
+      }
+      case 'pm~408':
+        r.unnumbered=false;r.shortAnswer=true;
+        r.header=r.source='2013 1학년 예방의학 기말 / 주11·주12번';
+        r.examTags=['주11','주12'].map(number=>({year:2013,grade:'1',number}));
+        r.stem='주11. '+lines[0]+' / 주12. '+lines[7];
+        text='주11. 정책의제 채택 사례\n'+lines.slice(1,6).join('\n')+
+          '\n\n주12. 정책결정 참여자\n'+text.replace(/^답\)\s*/,'');break;
+      case 'pm~892':
+        // p.18 is a separate exam question, now attached to pm~893.
+        break;
+      case 'pm~971':
+        r.stem=q.stem.split(' (해설자')[0];
+        r.questionNotice='원문에 보기 내용과 번호가 불확실하다고 적혀 있습니다.';
+        text='원문에 정답이 물음표로 표시되어 채점을 보류합니다.\n'+text;break;
+      case 'og~642':
+        r.stem=q.stem.split('?')[0]+'?';
+        text='원문 정정 답 ③\n'+text.split('\n').slice(2).join('\n');break;
+      case 'em~225':
+        r.section='뱀 물림 / 동물 물림';
+        text='원문 해설이 정답으로 지목한 ⑤가 복원되지 않아 채점을 보류합니다.\n'+text;break;
+      case 'path~43':
+        text+='\n\n'+lines.slice(5).join('\n');break;
+    }
+    const prior=q.learnerExplanation||q.recoveredExplanation||q.originalAnswerText;
+    if(prior!==text)r.priorReading={...r.priorReading,[q.learnerExplanation?'learner-explain':'source-explain']:prior};
+    if(r.choices!==q.choices)r.editorialPreviousChoices=q.choices;
+    if(q.stem!==r.stem)r.priorReading={...r.priorReading,[q.learnerPreviousQuestion?'learner-stem':'stem']:q.stem};
+    r.learnerExplanation=r.originalAnswerText=text;
+    r.originalQuestionText=[r.stem.replaceAll(' / ','\n'),...r.choices.map((v,i)=>String.fromCodePoint(0x2460+i)+' '+v)].join('\n');
+    if(String(q.answer)!==String(r.answer))r.gradingVersion='source-'+id+'-v1';
+    return r;
+  }
+
+  // The 2014 question was followed by three distinct cases inside its imported
+  // question text. Recover them before applying the first case's display fix.
+  function restoreExtraSurgery(subjects){
+    const items=subjects.find(s=>s.id==='su')?.items;
+    const index=items?.findIndex(q=>String(q.no)==='601');
+    if(index==null||index<0)return;
+    const q=items[index];
+    if(!matchesLineImport(q,verifiedLinePages['su~601'][0]))return;
+    const lines=q.originalQuestionText.split('\n'),crop=surgeryRegion;
+    const cases=[
+      [8,5,[[2019,'3','2-32'],[2017,'4','41']],
+        [crop(296,663,780),crop(297,80,119)],[crop(297,119,146)],[crop(296,675,775,433,519)]],
+      [16,3,[[2019,'3','1-39'],[2019,'4','32']],
+        [crop(297,151,376)],[crop(297,376,402)],[crop(297,196,289,72,331)]],
+      [25,4,[[2013,'3','1-67'],[2015,'4','28']],
+        [crop(297,429,564)],[crop(297,564,591)],[]]
+    ];
+    cases.forEach(([i,correct,tags,pages,answers,figures],k)=>{
+      const no='601-'+(k+1),stem=lines[i],choices=lines.slice(i+1,i+6).map(v=>v.slice(1).trim());
+      if(items.some(x=>String(x.no)===no||x.stem===stem))return;
+      const examTags=tags.map(([year,grade,number])=>({year,grade,number}));
+      const {year,grade,number}=examTags.reduce((a,b)=>a.year>=b.year?a:b);
+      const source=year+' '+grade+'학년 외과학 / '+number+'번';
+      const solution=i===25?q.originalAnswerText:lines[i+6].replace(/^#17 /,'');
+      items.splice(index+k+1,0,{sid:'su',no,section:q.section,year,source,examTags,header:source,
+        mode:q.mode,flag:false,manualReview:false,structured:true,legacySource:true,headerHtml:'',bodyHtml:'',
+        stem,choices,answer:[correct],originalQuestionText:lines.slice(i,i+6).join('\n'),originalAnswerText:solution,
+        pdfPage:pages[0].page,sourceAnswerStartPage:answers[0].page,sourceMatch:'tag',sourceDocument:'su.pdf',
+        sourcePages:pages,sourceAnswerPages:answers,questionFigureRegions:figures,explanationPolicy:'source-first-v1'});
+    });
+  }
+
   // Verified on the bundled page scans. Only change the matching import.
   // User edits to figures are applied later and still take precedence.
   const clipImports={
@@ -754,6 +920,40 @@
   }
 
   function alignSource(q){
+    // These standalone records came from the reference line inside the
+    // solution box. Keep the archived IDs, reunite the answer with its exam.
+    if(q.sid==='uro'&&q.sourceDocument==='uro.pdf' && !q.adminCorrection){
+      const p=q.sourceAnswerPages?.[0],no=String(q.no);
+      const stamp=readingId(JSON.stringify([q.stem,q.choices,q.answer]));
+      if((no==='300'&&p?.page===117&&stamp==='1gmikbh')||(no==='328'&&p?.page===130&&stamp==='zk4rx3')){
+        const bottom=no==='300'?251:545;
+        const answer='답: '+(no==='300'?'④':'③');
+        const end=q.originalAnswerText.trimEnd();
+        return {...q,originalAnswerText:end.endsWith(answer)?end:end+'\n'+answer,
+          sourceAnswerPages:[{...p,rect:[0,p.rect[1],p.size[0],bottom]}]};
+      }
+      if(no==='330'&&p?.page===131&&stamp==='1avcjj4'){
+        const source=q.sourcePages[0];
+        return {...q,answerFigures:[{...source,src:source.src.replace('p0131.webp','p0130.webp'),
+          page:130,rect:[24,587,572,778]}]};
+      }
+    }
+    if(q.sid==='pm' && q.sourceDocument==='pm/15.pdf' && !q.importBasis && !q.adminCorrection){
+      const stamp=readingId(JSON.stringify([q.stem,q.choices,q.answer]));
+      const p=q.sourceAnswerPages?.[0];
+      if(p?.page===35 && String(q.no)==='621' && stamp==='hrdsqc'){
+        return {...q,sourcePages:q.sourcePages.filter(s=>s.page===34),sourceAnswerPages:[{...p,rect:[40,63,555,362]}],
+          answerFigures:[{...p,rect:[61,208,510,354]}]};
+      }
+      // Exam 23-6. The explanation identifies the fourth option throughout.
+      if(p?.page===35 && String(q.no)==='622' && stamp==='z82h5d' && q.originalAnswerText?.startsWith('정답 3\n')){
+        const solution=q.originalAnswerText.replace(/^정답 3/,'답 4').replace('질환\n입니다.','질환입니다.');
+        return {...q,importBasis:[q.stem,q.choices,q.answer],answer:[4],header:q.source,
+          manualReview:false,flag:false,sourceCombined:false,sourcePageFallback:false,
+          originalAnswerText:solution,learnerExplanation:solution,gradingVersion:'pm-622-key4',questionRevision:'pm-622-key4',
+          sourcePages:[{...p,rect:[40,418,555,618]}],sourceAnswerPages:[{...p,rect:[40,668,555,730]}]};
+      }
+    }
     // The 2022 item ends on p114. The reference belongs to p115, where
     // the same answer line is already present in the original explanation.
     if(q.sid==='pm' && String(q.no)==='607' && q.sourceDocument==='pm.pdf' && q.pdfPage===114 &&
@@ -783,6 +983,7 @@
 
   function restoreExams(subjects){
     restoreSurgeryExams(subjects);
+    restoreExtraSurgery(subjects);
     const items=subjects.find(s=>s.id==='pm')?.items;
     const index=items?.findIndex(q=>String(q.no)==='424');
     if(index==null||index<0||items.some(q=>q.no==='424-1'))return;
@@ -821,6 +1022,7 @@
     q=restoreAuditedQuestion(q);
     q=restoreAdditionalSource(q);
     q=restoreVerifiedAnswers(q);
+    q=restoreLineBoundary(q);
     q=restoreEmptyClips(q);
     q=alignSource(q);
     if(q.sid!=='pm'||String(q.no)!=='78'||q.sourceDocument!=='pm.pdf'||q.pdfPage!==42||
@@ -961,7 +1163,11 @@
     const obsolete=base.shortAnswer&&correction&&(correction.choices?.length||
       correction.answerMode==='replace'||base.importBasis && correction.stem===base.importBasis[0]||
       /RR\s*=\s*30\s*\/\s*1,?500/i.test(correction.stem||''));
-    const active = correction?.enabled&&!obsolete ? correction : null;
+    // Ignore only the superseded hold still in an offline cache. A future
+    // moderator can still suspend this question with a new revision.
+    const supersededHold=base.questionRevision==='pm-622-key4' && correction?.revision===1 &&
+      correction.answerMode==='ungraded' && readingId(JSON.stringify([correction.reason,correction.explanation]))==='18n8qtk';
+    const active = correction?.enabled&&!obsolete&&!supersededHold ? correction : null;
     // The first published repair included the exam label inside the question.
     const labelOnly = base.questionRevision==='pm-424-mcq' &&
       active?.stem==='[2014년 1학년 예방의학 기말 27번] '+base.stem;

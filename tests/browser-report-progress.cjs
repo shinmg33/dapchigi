@@ -200,7 +200,8 @@ async function test(browser,url){
   await stage('연결 재시도');
   await detail.locator('footer button').click();
   assert.equal(await page.evaluate(()=>window.feed.feeds[0].closed),true);
-  await emit([active]);await stage('AI 검토 중');
+  // Reconnection must resume the new submission, not replay the closed one.
+  await emit([{...active,submitted:9000,at:11000}]);await stage('AI 검토 중');
   await page.evaluate(()=>{window.feed.login('next');window.feed.emit([{message:'private'}],{},1);});
   await stage(null);
   await detail.waitFor({state:'hidden'});
@@ -466,6 +467,10 @@ async function test(browser,url){
   const spacing={no:'211',phase:'decision',submitted:19000,at:20000,category:'해설',message:'[원문 검토] 원문 자체의 정답이나 해설을 검토해 주세요. 띄어쓰기 고쳐주세요'};
   await emit([{...spacing,phase:'review'}]);await stage('AI 검토 중');
   await chip.click();await detail.locator('header button').click();await stage(null);
+  await emit([{...spacing,at:21000}]);await stage(null);
+  assert.ok(await toast.isHidden());
+  // A separate account that has not dismissed the same report can see the draft.
+  await login('spacing-preview');
   await emit([{...spacing,at:21000}]);await stage('수정안 확인');
   await chip.click();
   await detail.getByText('띄어쓰기 7곳',{exact:true}).waitFor();

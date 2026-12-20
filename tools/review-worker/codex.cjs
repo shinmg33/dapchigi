@@ -144,10 +144,61 @@ function visualContext(q,old,images){
     canHide:pages.length>0&&(overridden?currentRegions.length>0:complete&&!!(currentImages.length+currentRegions.length)),
     canReset:pages.length>0&&overridden&&complete&&!!(defaultImages.length+defaultRegions.length)};
 }
-function withinSource(q,pages,figure){
-  if(!C.validFigure(figure)||!figure.length||!C.figurePage(q,figure))return false;
+function withinSource(q,pages,figure,resolve=C.figurePage){
+  if(!C.validFigure(figure)||!figure.length||!resolve(q,figure))return false;
   const [p,x,y,r,b]=figure;
   return pages.some(({page,bounds:[l,t,right,bottom]=[]})=>page===p&&x>=l&&y>=t&&r<=right&&b<=bottom);
+}
+// An explanation scan has its own schema. This path can neither propose a
+// question crop nor re-solve the exam or rewrite text, even in a malformed reply.
+const answerDraft=format({decision:{type:'string',enum:['fix','unclear']},answerFigure:arr({type:'integer'})});
+const answerCheck=format({agree:{type:'boolean'},sourceVerified:{type:'boolean'},answerFigure:arr({type:'integer'})});
+function answerArtRequest(request){
+  const s=request.replace(/\s/g,'');
+  const target=/(?:해설|풀이|정답지)(?:란|부분|쪽|칸)?(?:이|은|을|의|에|에는|에서|도|으로)?(?:포함된|있는|있던|나오는|들어간|첨부된|들어갈|나온|붙은|원문|원래|참고|아래|중)?(?:그림|사진|이미지|도표|표(?!기|현|시)|그래프|삽화|영상|캡[쳐처])/.test(s);
+  const reversed=/(?:그림|사진|이미지|도표)(?:으로|로|형식으로|형태로)?(?:되어있는|된|나온|만있는|을|를)?(?:해설|풀이)(?:란|쪽|에|로|이|을|만|누락|$)/.test(s);
+  const pair=s.includes('그림이빠지거나잘못연결됐어요')&&s.includes('해설이빠지거나잘렸어요');
+  if(!target&&!pair&&!reversed)return '';
+  if(!target&&!pair&&/(?:문제|문항)(?:의|에|쪽)?(?:그림|사진|이미지)(?:에|으로|로)해설이/.test(s))return '';
+  return /(?:문제|문항|발문|지문|보기|선지)(?:(?:의|에|쪽|도|을|를)?(?:그림|사진|이미지|표)|(?:와|과|랑|및)(?:해설|풀이))|보기가빠지거나|정답이원문과|지문이잘리거나|발문이빠지고/.test(s)?'mixed':'answer';
+}
+async function restoreAnswerArt(q,state,request,category,images,run,writing,uncertain){
+  const review=()=>uncertain('이 문항의 해설 그림 범위를 원문에서 확정하지 못했습니다.');
+  if(q.sourceCombined||q.sourcePageFallback||!q.sourceAnswerPages?.length)return review();
+  const files=images.filter(file=>q.sourceAnswerPages.some(p=>imageNumber([file],p.src)));
+  const pages=attachedPages(q,files,q.sourceAnswerPages);
+  if(pages.length!==q.sourceAnswerPages.length||pages.some(p=>!p.bounds))return review();
+  for(const [i,p] of pages.entries()){
+    const {rect,size}=q.sourceAnswerPages[i];
+    p.bounds=rect.map((v,j)=>(j<2?Math.ceil:Math.floor)(10000*v/size[j%2]));
+    if(!C.validFigure([p.page,...p.bounds]))return review();
+  }
+  const old=state.adminCorrection;
+  const current=old?.answerFigure?.length?C.answerFigurePage(q,old.answerFigure):null;
+  const context={source:q.source,stem:state.stem,explanation:C.explanationOf(state),pages,
+    currentRegions:attachedPages(q,files,old?.answerFigure?.length?current?[current]:[]:q.answerFigures||[])};
+  const scope=' 이 문항의 해설 그림만 복원한다. pages.image는 첨부 순서(1부터), page는 원문 쪽수, bounds는 해설 경계다. answerFigure=[쪽수,왼쪽,위,오른쪽,아래]는 전체 페이지 기준 각 축 0~10000 정수다. 한 해설 영역 안에서 모든 필요한 해설 그림·표와 범례를 온전히 포함하고 문제나 다른 해설, 개인정보를 제외한다. 기존 해설 그림 전체를 교체한다. 의학적 판단이나 외부 검색은 하지 마라.';
+  const d=await run(rules+scope+' 해설 그림 복원만 요청했고 원문에서 누락·잘림을 확인한 경우에만 fix. 다른 수정도 요청했거나 불확실하면 unclear, answerFigure=[].\n'+
+    JSON.stringify({...context,report:scrub(request)}),answerDraft,false,files);
+  const crop=d?.answerFigure;
+  if(d?.decision!=='fix'||Object.keys(d).length!==2||!withinSource(q,pages,crop,C.answerFigurePage)||same(crop,old?.answerFigure))return review();
+  // Reject shared/overlapping question content, including invalid source maps.
+  const clip=C.answerFigurePage(q,crop),[x,y,right,bottom]=clip.rect;
+  if(!q.sourceAnswerPages.some(p=>p.page===clip.page&&x>=p.rect[0]&&y>=p.rect[1]&&right<=p.rect[2]&&bottom<=p.rect[3])||
+     q.sourcePages?.some(p=>p.page===clip.page&&(!p.rect||x<p.rect[2]&&y<p.rect[3]&&right>p.rect[0]&&bottom>p.rect[1])))return review();
+  if(!await writing())return null;
+  const verdict=await run(rules+scope+' 제안된 좌표 내부를 원문과 독립 대조하라. 정확하고 완전한 해설 그림일 때만 agree와 sourceVerified를 true로 하고 같은 좌표를 그대로 반환하라. 아니면 둘 다 false, answerFigure=[].\n'+
+    JSON.stringify({...context,proposed:{answerFigure:crop}}),answerCheck,false,files);
+  if(verdict?.agree!==true||verdict.sourceVerified!==true||Object.keys(verdict).length!==3||!same(verdict.answerFigure,crop))return review();
+  try{
+    const draft={answerMode:state.stemMissing?'ungraded':'keep',...old,answerFigure:crop,
+      explanation:context.explanation||'원문 해설 그림을 확인해 주세요.',reason:'AI 검토 · 원문 '+crop[0]+'쪽에서 해설 그림을 복원했습니다.'};
+    const {patch}=C.comparePatch(q,state,draft,category);
+    const next=C.effective(q,{...patch,enabled:true});
+    if(!same(patch.figure,old?.figure)||!same(patch.answerFigure,crop)||!next.adminCorrection||
+        ['stem','stemMissing','choices','answer','manualReview','flag'].some(k=>!same(next[k],state[k])))return review();
+    return {patch,reply:'승인하신 해설 그림을 반영했습니다. 변경 전후를 확인해 주세요.'};
+  }catch{return review();}
 }
 // A raw-answer suffix can be a distractor OR a discussion of one. Supply
 // the exact reversible move to both readers; it is never published by regex.
@@ -198,6 +249,9 @@ function decideWith(run=invoke,verify=evidence,media=()=>[]){
       review?' 원문 자체의 검토 요청이다. 전사가 정확해도 원문 자체의 오류, 부정확한 정답과 해설, 문항의 모호성 및 출제 당시 기준을 독립적으로 검토하라.':'';
     const details=detailsOnly(message);
     const request=[details,followUp,instruction].filter(Boolean).join('\n');
+    const art=answerArtRequest(request);
+    if(art==='mixed')return uncertain('문제와 해설 그림의 수정 범위를 각각 확인해 주세요.');
+    if(art)return restoreAnswerArt(q,state,request,category,images,run,writing,uncertain);
     const spacing=spacingRequest(request)&&!/(정답|채점|그림|사진|표가|주관식|누락|잘리|빠지|번호|순서|달라요|숫자|삭제|용량|추가해|붙어\s*있던\s*보기)/.test(request);
     const visual=visualContext(q,old,images);
     const table=!spacing&&visual.pages.length&&shortTable(q,state,text);

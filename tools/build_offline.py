@@ -70,7 +70,8 @@ def main():
     su = next((s for s in data['subjects'] if s['id'] == 'su'), None)
     if su:
         numbers = {q['no'] for q in su['items']}
-        subjects['su']['count'] += sum(n in numbers and n+'-1' not in numbers for n in ('616','898'))
+        subjects['su']['count'] += sum(n.split('-')[0] in numbers and n not in numbers
+                                       for n in ('601-1','601-2','601-3','616-1','898-1'))
     for group,title,keys in [('lm','진단검사의학',['lm2','lm3','lm4']),
                              ('path_bucheon','부천 병리학',['path']),
                              ('path_cheonan','천안 병리학',['path_cheonan1','path_cheonan2'])]:

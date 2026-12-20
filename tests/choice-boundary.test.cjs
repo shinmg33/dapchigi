@@ -31,3 +31,15 @@ test('no imported option repeats the first complete answer line or shows an answ
     }
   }
 });
+
+test('PM 622 uses option four and the same plain explanation without a duplicate edit',async()=>{
+  const raw=original('pm~622'),q=load('pm~622');
+  assert.equal(await C.basis(raw),await C.basis(q));
+  assert.deepEqual(q.answer,[4]);
+  assert.equal(q.choices[3],'근골격계 질환');
+  assert.match(C.explanationOf(q),/^답 4\n.*근골격계 질환/);
+  assert.equal(q.manualReview,false);
+  assert.ok(q.sourcePages[0].rect[3]<q.sourceAnswerPages[0].rect[1]);
+  assert.deepEqual(C.effective(q,{enabled:true,answerMode:'ungraded',revision:3}).answer,[]);
+  assert.equal(load('pm~621').sourcePages.at(-1).page,34);
+});

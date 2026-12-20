@@ -251,7 +251,7 @@
 
   // The five labels below are citations within their predecessor's answer
   // box. Keep their IDs reachable for saved links, records and later edits.
-  const answerFragments=new Set(['uro:235','uro:266','uro:285','uro:327','uro:352']);
+  const answerFragments=new Set(['uro:235','uro:266','uro:285','uro:301','uro:327','uro:329','uro:352']);
   const fragmentOf=item=>!item.adminCorrection&&answerFragments.has(itemKey(item));
   const continuedAnswer=item=>answerFragments.has(item.sid+':'+(Number(item.no)+1));
   function matches(item) {

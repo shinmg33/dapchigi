@@ -954,7 +954,8 @@
       const [submission,when,closedDraft]=marker.split('/');
       if(Number(submission)!==received(r)||r.moderatorNote&&Number(when)!==updated(r))return false;
       const draft=draftTag(r);
-      return !draft||draft===closedDraft;
+      // A suggestion reconstructed by this device is not a new reply.
+      return !draft||draft.startsWith('local-')||draft===closedDraft;
     }
     function waitForAdmin(r){
       if(!r||r.uid!==uid||!received(r))return;

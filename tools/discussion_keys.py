@@ -35,7 +35,7 @@ def pattern():
     # restoreExams reuses the imported pages for the split records.
     if {'su~616','su~898'} <= keys:
         i=next(i for i,g in enumerate(groups) if g.startswith('^su~'))
-        clauses[i]="key in ['su~616-1','su~898-1'] || "+clauses[i]
+        clauses[i]="key in ['su~601-1','su~601-2','su~601-3','su~616-1','su~898-1'] || "+clauses[i]
     if 'pm~424' in keys and 'pm~424-1' not in keys:
         i=next(i for i,g in enumerate(groups) if g.startswith('^pm~'))
         clauses[i]="key=='pm~424-1' || "+clauses[i]
