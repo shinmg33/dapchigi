@@ -110,6 +110,97 @@
   }
   // pm.pdf p.185 contains two independent exams in one imported record.
   // Retain the original ID/hash so published corrections still apply to the MCQ.
+  // Duplicated choices verified on the scans. Do not invent replacements
+  // or remove original option numbers, including repeated distractors.
+  function restoreVerifiedOptions(q) {
+    if(q.adminCorrection||q.importBasis)return q;
+    const id=q.sid+'~'+q.no;
+    if(id!=='pm~539'&&id!=='derm~329'&&id!=='pm~824')return q;
+    const stamp=readingId(JSON.stringify([q.stem,q.choices,q.answer]));
+    if(id==='pm~539'&&q.sourceDocument==='pm.pdf'&&q.pdfPage===221&&stamp==='tu9udg'&&
+        q.originalAnswerText?.includes('BMI ≥25 kg/m2 : 비만')){
+      // pp.221–222 print BMI 23 three times. The keyed second choice does
+      // not match the definition given in the explanation on that same page.
+      const note='원문 ①~③이 모두 같은 값이고, 표시된 답 ②가 해설의 기준과 달라 자동 채점을 보류합니다.';
+      const text=note+'\n\n'+q.originalAnswerText.replace(/^답\) 2 /,'원문 해설 ')
+        .replace(/BMI ≥|(?=- 복부비만)|(?=WHO는)/g,t=>'\n'+t);
+      return {...q,header:q.source,headerHtml:'',answer:[],answerText:'',flag:true,manualReview:true,
+        importBasis:[q.stem,q.choices,q.answer],gradingVersion:'pm-539-duplicate-hold',
+        priorReading:{...q.priorReading,'learner-explain':q.learnerExplanation||q.originalAnswerText},
+        learnerExplanation:text,questionNotice:'원문에 같은 보기가 반복되고 해설과 일치하는 보기가 없어 자동 채점을 보류합니다.'};
+    }
+    if(id==='derm~329'&&q.sourceDocument==='derm.pdf'&&q.pdfPage===158&&stamp==='17cvk81'&&
+        q.sourceAnswerPages?.[0]?.page===159&&q.learnerExplanation?.includes('추가 텍스트 설명이 없습니다')){
+      // Multi-select: both 8 and 9 are expressly keyed, also at the foot
+      // of the common explanation. Crop out the next question and its key.
+      const p=q.sourceAnswerPages[0], figure={...p,rect:[27,216,569,439]};
+      const text=q.originalAnswerText+'\n원문 ⑧과 ⑨는 같은 보기이며 두 번호 모두 정답으로 표시되어 있습니다.';
+      return {...q,learnerExplanation:text,questionSourceAfterAnswer:false,answerFigures:[figure],
+        sourceAnswerPages:[p,figure],priorReading:{...q.priorReading,'learner-explain':q.learnerExplanation}};
+    }
+    if(id==='pm~824'&&q.sourceDocument==='pm/09.pdf'&&q.pdfPage===4&&stamp==='1hnz91j'&&
+        !q.learnerExplanation&&q.originalAnswerText?.includes('유병률-100/10000=10%')&&
+        q.originalAnswerText.endsWith('총 1000명')){
+      // Both the stem and total cell give 1,000, not 10,000. Keep the
+      // original visible on the scan and retain the table offsets.
+      const text=q.originalAnswerText.replace('유병률-100/10000=10%','유병률 100/1,000=10%');
+      return {...q,learnerExplanation:text,priorReading:{...q.priorReading,'source-explain':q.originalAnswerText}};
+    }
+    return q;
+  }
+
+  // Two exams share the first four choices. The note under the answer
+  // explicitly identifies the different last choice in the second exam.
+  function restoreAnesthesiaExams(subjects){
+    const items=subjects.find(s=>s.id==='an')?.items;
+    const i=items?.findIndex(q=>q.no==='pdf-0103');
+    if(i==null||i<0||items.some(q=>q.no==='pdf-0103-2'))return;
+    const q=items[i];
+    if(q.sourceDocument!=='an.pdf'||q.pdfPage!==48||!q.bodyHtml?.includes('5번 갑상선 기능 항진증 대신 6번 만성 알코올 투여')||
+       readingId(JSON.stringify([q.stem,q.choices,q.answer]))!=='amxjz0')return;
+    const basis=[q.stem,q.choices,q.answer],variants=q.choices.at(-1).split(/\n○6\s+/);
+    const figure={src:'assets/sources/an/p0047.webp',page:47,rect:[48,498,443,756],size:[595,841]};
+    const part=(grade,number,n)=>{
+      const source=grade+'학년 마취통증의학 22-'+number;
+      const choices=[...q.choices.slice(0,4),variants[n]];
+      const text=[q.stem,...choices.map((s,i)=>String.fromCodePoint(0x2460+i)+' '+s)].join('\n');
+      return {source,examTags:[{year:2022,grade,number}],choices,originalQuestionText:text,
+        searchText:text,learnerExplanation:'답 4 · 임신',answerFigures:[figure],sourcePair:n?q.no:q.no+'-2'};
+    };
+    items.splice(i+1,0,{...q,...part('2','11',1),no:q.no+'-2'});
+    Object.assign(q,part('4','10',0),{importBasis:basis,gradingVersion:'an-22-10-split'});
+  }
+
+  // Checked against the published exam scans. Some "위 표 참조" answers
+  // refer to a figure in a preceding answer. Clip only the referenced area,
+  // leaving the other question, answer key and commentary out.
+  const verifiedArt={
+    'pedi~526':['691qcy',286,[41,45,358,275]], // Shared tetanus prophylaxis table
+    'pedi~527':['1hm9yqp',286,[41,45,358,275]],
+    'pedi~728':['1w0f1v3',380,[39,595,560,699]], // Four drug groups
+    'pedi~1186':['pr5m9t',594,[149,132,363,210]], // Both examples are in the solution box
+    'em~9-2':['1hikmwv',5,[46,204,391,582]], // Basic life support summary
+    'og~318':['ifi861',163,[46,342,421,449]], // Germ cell tumour markers
+    'pm~286':['daw20c',132,[66,343,365,512]], // Two heat injury tables
+    'pm~292':['q6ieeq',134,[65,380,416,679]], // Graph and radiation effects table
+    'pm~325':['1nrz6c6',148,[59,193,328,348]], // Highlighted sampling times
+    'pm~330':['1hvp663',150,[60,113,314,259]], // Highlighted metabolites
+    'rm~155':['41y6z0',79,[425,94,555,262]], // Diagram in the solution
+    'eye~pdf-0214':['1s2bwt9',97,[40,419.5,166,527.5],[595.32,841.92]]
+  };
+  function restoreVerifiedArt(q){
+    const id=q.sid+'~'+q.no,row=verifiedArt[id];
+    if(!row||q.adminCorrection||q.images_a?.length||q.answerFigures?.length)return q;
+    const [stamp,page,rect,size=q.sourceAnswerPages?.[0]?.size]=row;
+    if(!size||readingId(JSON.stringify([q.source,q.sourceDocument,q.pdfPage,q.sourceAnswerPages,q.images,q.sourceAnswerImages]))!==stamp)return q;
+    const src='assets/sources/'+q.sid+'/p'+String(page).padStart(4,'0')+'.webp';
+    const r={...q,answerFigures:[{src,page,rect:rect.slice(),size:size.slice()}]};
+    // Both texts explicitly say the question photograph was unavailable.
+    // The legacy question image came from the corresponding solution.
+    if(id==='pedi~1186'||id==='rm~155')r.images=[];
+    return r;
+  }
+
   // Match only the reviewed occupational medicine imports. Recheck the live
   // wording and the answer by content so a later edit separates variants.
   const occupationalSets=[[592,148,617],[593,171],[594,169,619],[595,172],[596,173],[597,221],[234,579,598],[599,216,624],[285,600,625],[601,284,626],[602,299,627],[603,300,628],[604,629,266],[605,280,630],[606,250,631],[607,251],[608,252,633],[609,318,634],[610,303,584],[611,304,585],[612,322,637],[613,340],[614,324,639,657],[615,326,640],[616,349]];
@@ -169,6 +260,150 @@
         sourceCombined:false,sourcePageFallback:false,sourcePages:[{...p,rect:[0,410,p.size[0],537]}],
         sourceAnswerPages:[{...p,rect:[0,537,p.size[0],640]}]});
     }
+  }
+
+  // 2023 occupational medicine, exam 7–24. Match the printed year and number
+  // on pp.36–47, not the similar 2022 prompts in pm.pdf. Exam 25 is already
+  // bounded on p.48 by restoreEmptyClips. Coordinates are PDF points.
+  const pm2023Clips={
+    623:['4gptrc', [[36,68,237]],  [[36,254,765]]],
+    624:['2lr473', [[37,68,221]],  [[37,227,504]]],
+    625:['p7pex4', [[37,582,753]], [[38,96,239]]],
+    626:['t31ygh', [[38,305,452]], [[38,491,687]]],
+    627:['1one927',[[39,68,209]],  [[39,231,402]]],
+    628:['1v03gz7',[[39,491,646]], [[39,688,765],[40,68,214]],['방 문하였다','방문하였다']],
+    629:['og2yd0', [[40,258,414]], [[40,438,551]],['주소 로','주소로']],
+    630:['19phiv', [[40,596,772]], [[41,95,172]],['호소 하였고','호소하였고']],
+    631:['ok72va', [[41,238,432]], [[41,456,518]],['체 중이','체중이']],
+    // Exam 23-16, p.42 explicitly gives ③. Keep the rightmost image text.
+    632:['1k8cg2b',[[41,584,749]], [[42,68,664,595.2]]],
+    633:['219wty', [[43,68,211]],  [[43,232,467]]],
+    634:['16tg5m9',[[43,535,717]], [[43,740,765],[44,67,190,585]],['빈혈소견 을','빈혈소견을']],
+    635:['1ti9ro9',[[44,292,453]], [[44,478,640]]],
+    636:['11hbkhy',[[45,67,235]],  [[45,262,385]]],
+    637:['jgsblh', [[45,451,647]], [[45,690,761],[46,67,252]]],
+    638:['1fkvzqn',[[46,319,511]], [[46,536,690]],['주 변','주변'],['중 금속은','중금속은']],
+    639:['1i6z6ez',[[47,68,225]],  [[47,248,448]]],
+    640:['xl6zlr', [[47,489,770]], [[48,95,216]],['병 가 후','병가 후']]
+  };
+  function restoreOccupational2023(q){
+    if(q.sid!=='pm'||q.year!==2023||q.adminCorrection||q.importBasis||!Object.hasOwn(pm2023Clips,q.no))return q;
+    const [stamp,question,answer,...joins]=pm2023Clips[q.no];
+    if(q.source!=='2023 3학년 직업환경의학 / '+(Number(q.no)-616)+'번'||
+       readingId(JSON.stringify([q.stem,q.choices,q.answer]))!==stamp)return q;
+    const crop=([page,top,bottom,right=555])=>({
+      src:'assets/sources/pm-15/p'+String(page).padStart(4,'0')+'.webp',
+      page,rect:[40,top,right,bottom],size:[595.2,841.92]
+    });
+    const r={...q,importBasis:[q.stem,q.choices,q.answer],header:q.source,
+      sourceDocument:'pm/15.pdf',pdfFile:'pm/15.pdf',pdfName:'2020-2025 본과3학년 직업환경의학 해설.pdf'.normalize('NFD'),
+      sourceMatch:'tag',sourceCombined:false,sourcePageFallback:false,questionSourceAfterAnswer:false,
+      pdfPage:question[0][0],sourceAnswerStartPage:answer[0][0],
+      sourcePages:question.map(crop),sourceAnswerPages:answer.map(crop)};
+    delete r.learnerSourceReview;
+    for(const [from,to] of joins)r.stem=r.stem.replace(from,to);
+    if(String(q.no)==='634'){
+      // Exam 18 continues with the table on p.44. The next subject line
+      // belongs to exam 19. Keep the searchable transcript and show the table.
+      r.originalAnswerText=q.originalAnswerText.replace(/\n23-19 유해가스\s*$/,'').replace('è 미나마타병','→ 미나마타병');
+      const start=r.originalAnswerText.indexOf('유해금속별 임상 증상');
+      if(start!==-1)r.sourceTables={...q.sourceTables,explanation:[{
+        mode:'source',start,end:Array.from(r.originalAnswerText).length,region:r.sourceAnswerPages[1]
+      }]};
+    }
+    return r;
+  }
+
+  // Occupational medicine papers in pm/15.pdf. Match the exam edition even
+  // when the same question appeared elsewhere with a different explanation.
+  // Source rectangles use PDF points, not the WebP image pixel dimensions.
+  const occupationalCrops={
+    568:[2021,'rgblrc',[[6,284,501]],[[6,502,777],[7,62,115]]],
+    569:[2021,'1fhvijq',[[7,123,301]],[[7,305,575]]],
+    570:[2021,'15ljxkz',[[7,580,766]],[[8,61,410]]],
+    571:[2021,'f9e5cz',[[8,415,597]],[[8,598,772],[9,64,620]]],
+    572:[2021,'xfh3da',[[9,625,770]],[[10,82,187]]],
+    573:[2021,'1w6q6h0',[[10,191,356]],[[10,357,461]]],
+    574:[2021,'w5z5s5',[[10,466,720]],[[10,721,777],[11,61,154]]],
+    575:[2021,'jqb644',[[11,155,319]],[[11,320,392]]],
+    576:[2021,'17lh6yj',[[11,395,537]],[[11,538,630]]],
+    577:[2021,'1bvox1w',[[11,634,777]],[[12,79,170]]],
+    578:[2021,'19mcvm6',[[12,174,336]],[[12,337,583]]],
+    579:[2021,'1oufbm1',[[12,586,731]],[[12,732,771],[13,62,134]]],
+    580:[2021,'16rguwf',[[13,138,370]],[[13,371,598]],[[13,516,593,56,502]]],
+    581:[2021,'1ojwbyn',[[13,602,765]],[[14,78,188]]],
+    582:[2021,'lya073',[[14,191,335]],[[14,336,683]]],
+    583:[2021,'8mouj9',[[14,688,773],[15,64,191]],[[15,192,300]]],
+    584:[2021,'128a2f0',[[15,304,483]],[[15,484,628]]],
+    585:[2021,'1ulf9eg',[[15,631,772],[16,65,97]],[[16,98,190]]],
+    586:[2021,'m3vbmu',[[16,193,372]],[[16,373,517]]],
+    587:[2021,'1dq0ici',[[16,519,738]],[[16,739,779],[17,62,152]]],
+    588:[2021,'1oax7kr',[[17,156,319]],[[17,320,444]]],
+    589:[2021,'fwwi1z',[[17,448,628]],[[17,629,736]]],
+    590:[2021,'15n5tak',[[17,739,772],[18,62,210]],[[18,211,301]]],
+    591:[2021,'qwrucl',[[18,304,448]],[[18,449,524]]],
+    592:[2022,'24fjej',[[19,109,258]],[[19,259,474]]],
+    593:[2022,'15zh9p4',[[19,484,640]],[[19,641,779]]],
+    594:[2022,'f5me0i',[[20,89,237]],[[20,238,524]]],
+    595:[2022,'1rsxylp',[[20,557,709]],[[21,90,230]]],
+    596:[2022,'5row2',[[21,240,372]],[[21,373,511]]],
+    597:[2022,'1f2ejud',[[21,514,639]],[[21,640,747]]],
+    598:[2022,'1oufbm1',[[22,66,189]],[[22,190,303]]],
+    599:[2022,'5t1w4l',[[22,318,452]],[[22,453,727]]],
+    600:[2022,'p7pex4',[[23,64,200]],[[23,201,626]]],
+    601:[2022,'t31ygh',[[23,629,777]],[[24,78,278]]],
+    602:[2022,'1one927',[[24,294,415]],[[24,430,625]]],
+    603:[2022,'6k9j6g',[[25,80,219]],[[25,235,427]]],
+    605:[2022,'1xwrwfb',[[26,65,199]],[[26,202,367]]],
+    606:[2022,'1325gys',[[26,368,510]],[[26,511,644]]],
+    608:[2022,'1i6mmhk',[[27,347,464]],[[27,465,694]]],
+    609:[2022,'1v6tszx',[[27,698,773],[28,64,138]],[[28,139,272]]],
+    610:[2022,'nk7zx6',[[28,280,415]],[[28,416,561]]],
+    611:[2022,'1ulf9eg',[[28,564,677]],[[28,678,753],[29,64,184]]],
+    612:[2022,'jgsblh',[[29,186,331]],[[29,332,546]]],
+    613:[2022,'5udgsp',[[30,65,225]],[[30,226,370]]],
+    614:[2022,'1i6z6ez',[[30,410,538]],[[30,539,702]]],
+    615:[2022,'1t241yc',[[31,65,290]],[[31,291,395]]],
+    616:[2022,'18eyeg0',[[31,421,617]],[[31,618,715]]],
+    617:[2023,'18h0vgn',[[32,132,321]],[[32,322,480]]],
+    618:[2023,'kf2kof',[[32,516,702]],[[32,703,753],[33,64,335]]],
+    619:[2023,'id92eo',[[33,391,581]],[[33,582,718]]],
+    620:[2023,'fapcym',[[34,64,250]],[[34,251,557]],[[34,375,550,50,546]]],
+    657:[2025,'12ajnl9',[[61,655,753],[62,90,200]],[[62,205,563]]],
+  };
+  function restoreOccupationalPages(q) {
+    if(q.sid!=='pm'||q.adminCorrection)return q;
+    const entry=occupationalCrops[q.no];
+    if(!entry||q.year!==entry[0]||!q.originalAnswerText||
+        readingId(JSON.stringify([q.stem,q.choices,q.answer]))!==entry[1])return q;
+    const clips=rows=>rows.map(([page,top,bottom,left=0,right=595.2])=>({
+      src:'assets/sources/pm-15/p'+String(page).padStart(4,'0')+'.webp',page,
+      rect:[left,top,right,bottom],size:[595.2,841.92]
+    }));
+    const r={...q,sourceDocument:'pm/15.pdf',pdfFile:'pm/15.pdf',pdfName:'2020-2025 본과3학년 직업환경의학 해설.pdf'.normalize('NFD'),sourceMatch:'tag',sourcePageFallback:false,
+      sourceCombined:false,questionSourceAfterAnswer:false,sourceImages:[],sourceAnswerImages:[],
+      sourcePages:clips(entry[2]),sourceAnswerPages:clips(entry[3]),
+      pdfPage:entry[2][0][0],sourceAnswerStartPage:entry[3][0][0]};
+    // Exact edition takes precedence over automatic explanation matching.
+    const old=q.learnerExplanation||q.recoveredExplanation||q.originalAnswerText;
+    let solution=q.originalAnswerText;
+    if(String(q.no)==='580'){
+      // Broken OCR of the fractions on p.13. Preserve the actual typeset formula.
+      solution=solution.split('\n측정농도-')[0].trimEnd();
+    }
+    if(String(q.no)==='620'){
+      // p.34 appends a related 2022 exam as a boxed illustration. Keep its
+      // different answer number inside that box, separate from the 2023 key.
+      solution=solution.split('\n본3 22-4')[0].trimEnd();
+    }
+    if(entry[4])r.answerFigures=clips(entry[4]);
+    if(old!==solution){
+      r.priorReading={...r.priorReading,[q.learnerExplanation?'learner-explain':'source-explain']:old};
+      r.learnerExplanation=solution;
+    }
+    r.originalAnswerText=solution;
+    delete r.recoveredExplanation;
+    return r;
   }
 
   // The public surgery scans are 595.32 by 841.92 PDF points. Reuse the
@@ -934,7 +1169,7 @@
   const clipImports={
     'em~445':'922k5h','ps~34':'1avs8nu','pm~641':'1i714h1','ns~325':'8eqtbu',
     'cs~45':'1vdw9ua','cs~82':'15i4fm5','cs~83':'7jhmjk','su~560':'5k011e',
-    'pedi~469':'1m3jle9','su~496':'1q4tn58','su~893-2':'1wztarw'
+    'pedi~469':'1m3jle9','su~496':'1q4tn58','su~893-2':'1wztarw','cs~106':'163x5y7','derm~50':'3o33tb'
   };
   function restoreEmptyClips(q){
     const id=q.sid+'~'+q.no;
@@ -944,6 +1179,8 @@
     const [p,next]=q.sourcePages,[a,more]=q.sourceAnswerPages;
     const crop=(page,top,bottom,left=0,right=page.size[0])=>({...page,rect:[left,top,right,bottom]});
     switch(id){
+      case 'cs~106':return {...q,sourcePages:[crop(p,p.rect[1],740)],sourceAnswerPages:[crop(a,82,258)]};
+      case 'derm~50':return {...q,sourcePages:[p,crop(next,0,337)],sourceAnswerPages:[crop(a,337,453)]};
       // No continuation of these answers. In pm/15.pdf, p.49 is blank and
       // p.50 starts the next exam. In ns.pdf the illustration is on p.166.
       case 'em~445': return {...q,sourcePages:[crop(p,p.rect[1],445)],sourceAnswerPages:[crop(a,445,802)]};
@@ -1015,6 +1252,19 @@
           sourcePages:[{...p,rect:[40,418,555,618]}],sourceAnswerPages:[{...p,rect:[40,668,555,730]}]};
       }
     }
+    if(q.sid==='pm'&&q.sourceDocument==='pm.pdf'&&/^(?:28[6-9]|29[013-6])$/.test(q.no)&&!q.adminCorrection){
+      const tail='지속적인 소음노출이 단속적인 소음 노출보다 더 큰 장해를 초래함.';
+      const old=explanationOf(q);
+      if(old.endsWith(tail)){
+        q={...q,learnerExplanation:old.slice(0,-tail.length).trimEnd(),
+          originalAnswerText:q.originalAnswerText?.endsWith(tail)?q.originalAnswerText.slice(0,-tail.length).trimEnd():q.originalAnswerText,
+          priorReading:{...q.priorReading,'source-explain':old}};
+      }
+    }
+    if(q.sid==='ob'&&String(q.no)==='358'&&!q.importBasis&&!q.adminCorrection&&
+       readingId(JSON.stringify([q.stem,q.choices,q.answer]))==='1o3s987'){
+      q={...q,importBasis:[q.stem,q.choices,q.answer],choices:q.choices.map(s=>s.replace(/^[⑥-⑩]\s*/,''))};
+    }
     // The 2022 item ends on p114. The reference belongs to p115, where
     // the same answer line is already present in the original explanation.
     if(q.sid==='pm' && String(q.no)==='607' && q.sourceDocument==='pm.pdf' && q.pdfPage===114 &&
@@ -1046,6 +1296,7 @@
     restoreSurgeryExams(subjects);
     restoreExtraSurgery(subjects);
     restoreOccupationalImports(subjects);
+    restoreAnesthesiaExams(subjects);
     const items=subjects.find(s=>s.id==='pm')?.items;
     const index=items?.findIndex(q=>String(q.no)==='424');
     if(index==null||index<0||items.some(q=>q.no==='424-1'))return;
@@ -1085,6 +1336,10 @@
     q=restoreAdditionalSource(q);
     q=restoreVerifiedAnswers(q);
     q=restoreLineBoundary(q);
+    q=restoreVerifiedOptions(q);
+    q=restoreVerifiedArt(q);
+    q=restoreOccupational2023(q);
+    q=restoreOccupationalPages(q);
     q=restoreEmptyClips(q);
     q=alignSource(q);
     if(q.sid!=='pm'||String(q.no)!=='78'||q.sourceDocument!=='pm.pdf'||q.pdfPage!==42||

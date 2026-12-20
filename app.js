@@ -3150,7 +3150,7 @@
     contentUpdates.clear(); renderStats(); floatingAnswers?.refresh?.();
   }
   window.addEventListener('sch:content-changed',event=>{
-    if(event.detail.some(q=>q.sid==='pm'&&q.source?.includes('직업환경의학'))){
+    if(event.detail.some(q=>q.sid==='pm'&&window.SCHContent.questions.get('pm~'+q.no)?.source?.includes('직업환경의학'))){
       sameExams=window.SCHContentCore.occupationalIndex(allItems);
       reviewFilterChanged=true;
     }

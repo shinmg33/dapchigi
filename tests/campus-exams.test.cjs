@@ -13,7 +13,7 @@ test('Two pages produce independent 2013 and 2014 exams without invalidating the
   const pm=views.find(s=>s.id==='pm'),mc=G.find(views,'pm','424'),ox=G.find(views,'pm','424-1');
   assert.equal(pm.items.filter(q=>q.no==='424-1').length,1);
   assert.equal(pm.items.length,993);
-  assert.equal(G.unique(views).length,9503);
+  assert.equal(G.unique(views).length,9504);
   assert.equal(await C.basis(original),await C.basis(mc));
   assert.notEqual(await C.basis(ox),await C.basis(mc));
   for(const [q,y,n] of [[mc,2014,'27'],[ox,2013,'26']]){

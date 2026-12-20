@@ -67,6 +67,9 @@ def main():
     pm = next((s for s in data['subjects'] if s['id'] == 'pm'), None)
     if pm and any(q['no']=='424' and q.get('pdfPage')==185 and 'O, O, X, O, X' in q.get('originalQuestionText','') for q in pm['items']) and not any(q['no']=='424-1' for q in pm['items']):
         subjects['pm']['count'] += 1
+    an = next((s for s in data['subjects'] if s['id'] == 'an'), None)
+    if an and any(q['no']=='pdf-0103' and '○6' in q['choices'][-1] for q in an['items']) and not any(q['no']=='pdf-0103-2' for q in an['items']):
+        subjects['an']['count'] += 1
     su = next((s for s in data['subjects'] if s['id'] == 'su'), None)
     if su:
         numbers = {q['no'] for q in su['items']}

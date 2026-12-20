@@ -42,3 +42,34 @@ test('Changed text, numbers, keys, or a new figure break a group. Choice reorder
     assert.equal(C.occupationalIndex([a,changed]).size,0);
   }
 });
+
+test('Year-specific sources keep their figures and never share a wrong-key variant',()=>{
+  for(let n=617;n<=641;n++){
+    const q=byNo(n);
+    assert.equal(q.sourceDocument,'pm/15.pdf',String(n));
+    const p=q.sourcePages.at(-1),a=q.sourceAnswerPages[0];
+    assert.ok(p.page<a.page||p.page===a.page&&p.rect[3]<=a.rect[1],String(n));
+  }
+  assert.deepEqual(byNo(632).answer,[3]);
+  assert.equal(byNo(285).answerFigures[0].page,131);
+  assert.equal(byNo(625).sourceAnswerPages[0].page,38);
+  for(const n of [286,287,288,289,290,291,293,294,295,296])assert.doesNotMatch(C.explanationOf(byNo(n)),/지속적인 소음노출이/);
+  assert.match(C.explanationOf(byNo(267)),/지속적인 소음노출이/);
+  assert.deepEqual(byNo(539).answer,[]);
+  assert.match(C.explanationOf(byNo(824)),/100\/1,000=10%/);
+});
+test('Anesthesia versions with different last options stay distinct by grade',()=>{
+  C.restoreExams(bank.subjects);
+  const a=load('an~pdf-0103'),b=load('an~pdf-0103-2');
+  assert.equal(a.choices.length,5);assert.equal(b.choices.length,5);
+  assert.equal(a.choices.at(-1),'갑상선 기능 항진증');
+  assert.equal(b.choices.at(-1),'만성 알코올 투여');
+  assert.ok(F.matchesYear(a,'2022','exact','4')&&!F.matchesYear(a,'2022','exact','2'));
+  assert.ok(F.matchesYear(b,'2022','exact','2')&&!F.matchesYear(b,'2022','exact','4'));
+  assert.deepEqual(a.answer,b.answer);
+  assert.equal(a.answerFigures[0].page,47);
+  assert.deepEqual(load('pedi~1186').images,[]);
+  assert.ok(load('pedi~1186').answerFigures.length);
+  assert.equal(load('cs~106').sourcePages.length,1);
+  assert.equal(load('derm~50').sourcePages.at(-1).rect[3],337);
+});
