@@ -3,7 +3,8 @@
   "version": "2.4.5",
   "private": true,
   "scripts": {
-    "test": "node --test tests/*.test.cjs",
+    "test": "node --test tests/*.test.cjs && npm run audit:sources",
+    "audit:sources": "node tools/audit-source-regions.cjs",
     "test:preview": "node tests/browser-variants.cjs && node tests/browser-statements.cjs && node tests/browser-elimination.cjs",
     "build:sdk": "esbuild tools/firebase-entry.js --bundle --minify --platform=browser --outfile=vendor/firebase.js",
     "test:rules": "node tests/firestore-rules.cjs",
