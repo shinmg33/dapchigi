@@ -51,6 +51,13 @@ setLogLevel('silent');
  await assertFails(reportSplit('424-2'));
  await assertFails(reportSplit('993'));
  await assertSucceeds(reportSplit('424-1'),'registered PM OX only');
+ for(const [sid,no,wrong] of [['derm','13-2','13-3'],['eye','pdf-0440-2','pdf-0440-3']]){
+   const uid='split'+sid,db=env.authenticatedContext(uid,google).firestore();
+   await env.withSecurityRulesDisabled(async c=>{await setDoc(doc(c.firestore(),'talkProfiles/'+uid),{name:'원문확인'});});
+   const file=n=>submit(db,{...report,uid,reporterName:'원문확인',sid,no:n},true,'reports/'+uid+'~'+sid+'~'+n);
+   await assertFails(file(wrong));
+   await assertSucceeds(file(no),'restored source '+sid+' '+no);
+ }
  await env.withSecurityRulesDisabled(async c=>{await setDoc(doc(c.firestore(),'talkProfiles/unverified'),{name:report.reporterName});});
  const patch={stem:'바르게 복원된 발문은?',choices:['수정한 첫 보기','두 번째 보기','복구한 보기'],answers:[3],
    answerMode:'replace',reason:'선지 누락',explanation:'세 번째 보기를 복원했습니다.',references:[]};

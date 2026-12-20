@@ -1292,7 +1292,347 @@
     return source===q.source?q:{...q,source,header:q.header?.replace(q.source,source)||source};
   }
 
+  // Several answer boxes were imported above the answer label. These offsets
+  // are in PDF points, verified on the cited published pages. Never split by
+  // content heuristics when a source has changed or a user edit is present.
+  function restoreBoxedExams(subjects) {
+    const stamps={'path~26':'1y5rx9','path~66':'1n6bzyt','ns~428':'jrpflb',
+      'derm~12':'1nouebz','derm~13':'5383os','derm~119':'1tnugud','derm~148':'wgn4wa',
+      'derm~149':'zm2gyr','derm~154':'lqh923','derm~200':'bkaci7','derm~231':'1de27ek','derm~272':'1xnwhpz'};
+    for(const [id,stamp] of Object.entries(stamps)){
+      const [sid,no]=id.split('~'),items=subjects.find(s=>s.id===sid)?.items;
+      const i=items?.findIndex(q=>q.no===no);
+      if(i==null||i<0)continue;
+      const q=items[i];
+      if(q.importBasis||q.adminCorrection||q.sourceDocument!==sid+'.pdf'||
+        readingId(JSON.stringify([q.stem,q.choices,q.answer,q.originalQuestionText,q.originalAnswerText]))!==stamp)continue;
+      const size=q.sourcePages[0].size,lines=q.originalQuestionText.split('\n'),before=[q.stem,q.choices,q.answer];
+      const slice=(start,end)=>lines.slice(start,end).join('\n');
+      const regions=list=>list.map(([page,top,bottom,x=28,right=570])=>({
+        src:'assets/sources/'+sid+'/p'+String(page).padStart(4,'0')+'.webp',page,size,rect:[x,top,right,bottom]}));
+      function record(question,solution,pages,answers,figures=[],art=[]){
+        return {originalQuestionText:question,originalAnswerText:solution,learnerExplanation:solution,
+          sourcePages:regions(pages),sourceAnswerPages:regions(answers),sourceCombined:false,sourcePageFallback:false,
+          pdfPage:pages[0][0],sourceAnswerStartPage:answers[0][0],sourceMatch:'document-region',
+          questionFigureRegions:regions(figures),answerFigures:regions(art),questionSourceAfterAnswer:false,
+          images:[],images_a:[],sourceImages:[],sourceAnswerImages:[],bodyHtml:'',headerHtml:'',searchText:question+'\n'+solution};
+      }
+      const printed=(start,end)=>[q.originalAnswerText,slice(start,end)].filter(Boolean).join('\n\n');
+      const extra=[];
+      function add(suffix,exams,stem,choices,answer,data){
+        const [year,grade,number]=exams[0],source=year+' '+grade+'학년 피부과학 / '+number+'번';
+        const key=no+'-'+suffix;
+        if(items.some(x=>x.no===key))return;
+        extra.push({sid,no:key,year,section:q.section,source,header:source,stem,choices,answer,answerText:answer.join(', '),
+          examTags:exams.map(([year,grade,number])=>({year,grade,number})),sourceDocument:q.sourceDocument,
+          structured:true,legacySource:true,explanationPolicy:'source-first-v1',mode:choices.length?'B':'A',
+          shortAnswer:!choices.length,flag:false,manualReview:!answer.length,...data});
+      }
+      let patch;
+      switch(id){
+        case 'path~26':
+          patch=record(slice(0,6),printed(6),[[20,582,701]],[[20,701,744],[21,34,327]],[],[[21,46,193,331,554]]);break;
+        case 'path~66':
+          patch=record(lines[0],slice(1,9),[[68,182,214]],[[68,214,532]]);break;
+        case 'ns~428':
+          patch=record(slice(7),q.originalAnswerText,[[217,615,714]],[[217,714,739,28,585]]);break;
+        case 'derm~12':
+          patch=record(slice(0,6),printed(6),[[6,345,452]],[[6,452,604]]);break;
+        case 'derm~13':{
+          const explanation=slice(26),answers=[[7,309,472]],shared=[[6,612,775]];
+          patch={...record(slice(0,10)+'\n'+slice(13,15),'답 ⑦\n\n'+explanation,[...shared,[7,74,137]],answers),
+            examTags:[{year:2013,grade:'3',number:'R7'}]};
+          add(1,[[2013,'3','R6']],slice(11,13).replace('\n',' '),q.choices.slice(),[1,6,7,9],
+            record(slice(0,13),'답 ①, ⑥, ⑦, ⑨\n\n'+explanation,[[6,612,798],[7,33,69]],answers));
+          add(2,[[2015,'4','R2'],[2014,'4','R2'],[2012,'3','2-R1']],slice(16,18).replace('\n',' '),
+            lines.slice(18,26).map(l=>l.slice(1).trim()),[1,6,7],
+            record(slice(15,26),'답 ①, ⑥, ⑦\n\n'+slice(26,31),[[7,145,306]],answers));
+          break;
+        }
+        case 'derm~119':{
+          const shared=[53,505,665],art=[[54,446,618,35,531]];
+          patch=record(slice(0,12),'답 ②, ④, ⑦',[shared,[53,670,701]],[[53,701,715]],[],art);
+          add(1,[[2013,'3','R5']],lines[14],q.choices.slice(),[2],
+            record(slice(0,10)+'\n'+slice(13,15),'답 ②',[shared,[53,715,742]],[[53,742,756]],[],art));
+          add(2,[[2012,'3','1-18'],[2012,'3','2-11']],lines[17],lines.slice(18,23).map(l=>l.slice(1).trim()),[4],
+            record(slice(16),'답 ④',[[53,756,802],[54,34,90]],[[54,90,103]],[],art));
+          break;
+        }
+        case 'derm~148':
+          patch=record(slice(0,7),printed(7),[[73,595,663],[74,32,289]],[[74,289,801],[75,33,286]],
+            [[74,34,202,34,294]],[[75,50,171,38,424]]);break;
+        case 'derm~149':
+          patch=record(slice(0,6),printed(6),[[75,297,586]],[[75,586,804],[76,33,468]],
+            [[75,357,508,34,275]],[[76,325,449,38,424]]);break;
+        case 'derm~154':
+          patch=record(lines[0],printed(1),[[78,586,644]],[[78,644,767]]);break;
+        case 'derm~200':
+          patch=record(slice(0,6),printed(6),[[100,486,739]],[[100,739,805],[101,32,333]],[[100,534,654,34,378]]);break;
+        case 'derm~231':{
+          const source='2021 3학년 피부과학 / 19번';
+          patch={...record(slice(5),'답 ①',[[113,49,313]],[[113,313,328]],[[113,107,245,35,315]],
+            [[113,384,503,34,559]]),year:2021,source,header:source,examTags:[{year:2021,grade:'3',number:'19'}]};
+          const stem='체간에 발진이 있는 사진이 제시되었다. 진단은?';
+          add(1,[[2019,'3','15']],stem,[],[],record(stem,'답 돌발피진(장미진)\nHHV-6',
+            [[112,360,505,34,237]],[[112,505,780,29,232]],[[112,360,505,34,237]],[[112,509,775,35,230]]));
+          break;
+        }
+        case 'derm~272':
+          patch=record(slice(0,6),printed(6),[[130,311,560]],[[130,560,669]],[[130,359,478,34,482]]);break;
+      }
+      Object.assign(q,patch,{importBasis:before});
+      for(const k of ['learnerReview','learnerPreviousQuestion','sourceTables','recoveredExplanation','questionExplanation'])delete q[k];
+      if(extra.length)items.splice(i+1,0,...extra);
+    }
+  }
+
+  // Checked against eye.pdf pp.67, 125–126, 144–146, 172–173 and 181–182.
+  // Run before grouping, in both the student app and the review worker.
+  function restoreEyeExams(subjects){
+    const items=subjects.find(s=>s.id==='eye')?.items;
+    if(!items)return;
+    const original=(no,stamp)=>{
+      const q=items.find(x=>x.no===no);
+      if(!q||q.adminCorrection||q.importBasis||q.sourceDocument!=='eye.pdf')return;
+      if(readingId(JSON.stringify([q.source,q.sourceDocument,q.pdfPage,q.stem,q.choices,q.answer,q.bodyHtml,q.searchText]))===stamp)return q;
+    };
+    const clip=([page,top,bottom,right=564])=>({src:'assets/sources/eye/p'+String(page).padStart(4,'0')+'.webp',
+      page,rect:[31,top,right,bottom],size:[595.32,841.92]});
+    const pages=(questions,answers)=>({pdfPage:questions[0][0],sourceAnswerStartPage:answers[0][0],
+      sourceImages:[],sourceAnswerImages:[],sourceCombined:false,questionSourceAfterAnswer:false,
+      sourcePages:questions.map(clip),sourceAnswerPages:answers.map(clip)});
+    const prompt=(stem,choices)=>[stem,...choices.map((s,i)=>String.fromCodePoint(0x2460+i)+' '+s)].join('\n');
+    const text=(stem,choices,answer)=>{
+      const question=prompt(stem,choices);
+      return {stem,choices,originalQuestionText:question,originalAnswerText:answer,searchText:question+'\n'+answer,
+        bodyHtml:'<p class="source-label">원문 해설</p><div class="source-explanation">'+
+          answer.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</div>'};
+    };
+    // Both scans print a lone 6 on the fifth line. The explanation in 25-64
+    // explicitly calls it ⑤. Neither exam has an additional sixth alternative.
+    for(const [id,stamp,question,answers] of [
+      ['pdf-0352','hc2sul',[146,75,229],[[146,232,367]]],
+      ['pdf-0421','fwn467',[172,348,463],[[172,470,694],[173,32,462]]]
+    ]){
+      const q=original(id,stamp);
+      if(!q)continue;
+      const choices=[...q.choices.slice(0,3),...q.choices[3].split('\n6\n')];
+      if(choices.length!==5)continue;
+      const originalQuestionText=prompt(q.stem,choices);
+      const originalAnswerText=q.bodyHtml.match(/class="source-explanation">([\s\S]+)<\/div>$/)[1];
+      Object.assign(q,{importBasis:[q.stem,q.choices,q.answer],choices,originalQuestionText,originalAnswerText,
+        questionRevision:'eye-'+id+'-five',searchText:q.searchText.replace('\n6\n','\n⑤ ')},pages([question],answers));
+    }
+    const exam=(year,grade,number)=>({year,years:[year],examTags:[{year,grade,number}],
+      source:grade+' 학년 안과학 '+String(year).slice(-2)+'-'+number});
+    for(const [id,stamp,marker,first,second,answer] of [
+      ['pdf-0128','x5lgct','\n2 학년 20-12\n',pages([[67,159,293]],[[67,298,432]]),
+        pages([[67,441,581]],[[67,582,775]]),4],
+      ['pdf-0294','2yv6qd','\n05.',pages([[126,45,548]],[[126,549,585]]),
+        pages([[126,45,509,459],[126,595,612]],[[126,613,648]]),2],
+      ['pdf-0348','zqa9o0','\nR type 2. ',pages([[144,567,655]],[[144,660,747]]),
+        pages([[144,567,618],[144,756,778]],[[145,32,104]]),null],
+      ['pdf-0440','1ejm0gq','\n안구 파열에 대한',pages([[181,236,344]],[[181,344,630]]),
+        pages([[181,639,742]],[[182,32,103]]),1]
+    ]){
+      const q=original(id,stamp),no=id+'-2';
+      if(!q||items.some(x=>x.no===no))continue;
+      const joined=q.bodyHtml.match(/class="source-explanation">([\s\S]+)<\/div>$/)?.[1];
+      if(!joined||!q.searchText.endsWith(joined)||!joined.includes(marker))continue;
+      const [solution,tail]=joined.split(marker);
+      const [question,explanation]=tail.split('\n해설:\n');
+      if(!explanation)continue;
+      const [title,...options]=question.split(/\n[①-⑤] /);
+      const shared=id==='pdf-0294'||id==='pdf-0348';
+      const choices=shared?q.choices.slice():options;
+      if(!shared&&choices.length!==5)continue;
+      const stem=(id==='pdf-0440'?'안구 파열에 대한':'')+title.replace(/\n/g,' ');
+      const next={sid:'eye',no,displayNo:Number(id.slice(4))+'-2',section:q.section,mode:q.mode,
+        pdfFile:q.pdfFile,pdfName:q.pdfName,sourceDocument:q.sourceDocument,explanationPolicy:q.explanationPolicy,
+        structured:true,imported:true,flag:false,manualReview:false,images:[],images_a:[],
+        answer:answer?[answer]:[],answerText:answer?String.fromCodePoint(0x245f+answer):'1 6 7',
+        headerHtml:'',...second,...text(stem,choices,'해설:\n'+explanation)};
+      const patch={...first,...text(q.stem,q.choices,solution),importBasis:[q.stem,q.choices,q.answer]};
+      if(shared){patch.sourcePair=no;next.sourcePair=id;}
+      if(id==='pdf-0128'){
+        Object.assign(patch,exam(2020,'2','13'));
+        Object.assign(next,exam(2020,'2','12'));
+      }else if(id==='pdf-0294'){
+        // The same five numbered fundus photographs are used for both prompts.
+        Object.assign(patch,exam(2018,'4','04'));
+        Object.assign(next,exam(2018,'4','05'),{choiceMedia:{...q.choiceMedia},
+          choiceMediaMissing:[],choiceMediaReview:q.choiceMediaReview});
+      }else if(id==='pdf-0348'){
+        // Neither R-type key is official. Preserve both printed suggestions
+        // inside their respective explanations without scoring them as facts.
+        const hold={manualReview:true,flag:true};
+        Object.assign(patch,exam(2019,'3','R-01'),hold,{answer:[],gradingVersion:'eye-r01-review'});
+        Object.assign(next,exam(2019,'3','R-02'),hold);
+      }else{
+        // There is no exam label between the answer box and the next prompt.
+        Object.assign(patch,exam(2022,'4','11'));
+        Object.assign(next,{source:'안과학 · 연도 미상',year:null,years:[],examTags:[],unnumbered:true});
+      }
+      Object.assign(q,patch);
+      items.splice(items.indexOf(q)+1,0,next);
+    }
+  }
+
+  // Reviewed against the archived scans. Guard the imported text and keep
+  // its original basis so saved work and cloud revisions retain their IDs.
+  const reviewEdgeImports={
+    'pm~804':'1ov257x',
+    'pm~805':'16okmic',
+    'pm~811':'1as0i28',
+    'pm~814':'gqzz4g',
+    'pm~902':'1ebmqfk',
+    'pm~903':'56tzdv',
+    'ns~66':'1tla6j5',
+    'ns~382':'n1b608',
+    'ob~389':'8ujol7',
+    'pm~356':'5yxxxo',
+    'uro~344':'knare0',
+    'an~pdf-0062':'lkcmjv',
+  };
+  function restoreReviewEdges(q){
+    const id=q.sid+'~'+q.no, expected=reviewEdgeImports[id];
+    if(!expected||q.adminCorrection||q.importBasis||
+        readingId(JSON.stringify([q.sourceDocument,q.pdfPage,q.stem,q.choices,q.answer,
+          q.originalQuestionText,q.originalAnswerText,q.learnerExplanation,q.recoveredExplanation,q.sourceImages]))!==expected)return q;
+    const r={...q,importBasis:[q.stem,q.choices,q.answer],header:q.source,headerHtml:''};
+    if(id==='an~pdf-0062'){
+      // The final line of the bundled JPEG is the answer box (OCR: 담).
+      return {...r,choices:[...q.choices.slice(0,4),'(복원X)'],editorialPreviousChoices:q.choices,
+        questionSourceAfterAnswer:true};
+    }
+    const scans=[...q.sourcePages,...q.sourceAnswerPages];
+    const crop=(page,top,bottom,left=0,right)=>{
+      const base=scans.find(p=>p.page===page)||scans[0];
+      return {...base,page,src:base.src.replace(/p\d+\.webp$/,'p'+String(page).padStart(4,'0')+'.webp'),
+        rect:[left,top,right??base.size[0],bottom]};
+    };
+    const split=(problem,answer)=>{
+      r.sourcePages=problem;r.sourceAnswerPages=answer;
+      r.pdfPage=problem[0].page;r.sourceAnswerStartPage=answer[0].page;
+      r.sourceImages=[];r.sourceAnswerImages=[];r.sourceMatch='tag';r.sourceCombined=false;
+      r.sourcePageFallback=false;r.questionSourceAfterAnswer=false;
+    };
+    const changeLast=value=>{r.choices=[...q.choices.slice(0,4),value];};
+    const prior=q.learnerExplanation||q.recoveredExplanation||q.originalAnswerText;
+    let solution=q.originalAnswerText;
+    switch(id){
+      case 'pm~804':
+      case 'pm~811':
+      case 'pm~814':
+      case 'ns~382': {
+        const [choice,marker]={
+          'pm~804':['조직의 구조','직업보건 기출입니다.'],
+          'pm~811':['지식, 태도 및 실천 모형','건강관련행태 파트입니다.'],
+          'pm~814':['결과','의료관리 – 의료의 질 파트입니다.'],
+          'ns~382':[q.choices[4].split(' 사진이 정말')[0],'사진이 정말 안보입니다.']
+        }[id];
+        const at=q.originalQuestionText.lastIndexOf(marker);
+        if(at<0)return q;
+        changeLast(choice);
+        solution=q.originalQuestionText.slice(at).trim()+'\n'+solution;
+        if(id==='pm~804')split([crop(4,194,296)],[crop(4,296,637)]);
+        if(id==='pm~811'){
+          r.stem=r.stem.replace('변 화를','변화를');
+          split([crop(7,783,832),crop(8,30,136)],[crop(8,136,630),crop(9,29,550)]);
+        }
+        if(id==='pm~814')split([crop(10,600,743)],[crop(10,743,805),crop(11,30,183)]);
+        if(id==='ns~382'){
+          split([crop(197,429,727)],[crop(197,727,825),crop(198,28,203)]);
+          r.stem=r.stem.replace(/^9\. /,'');
+          r.manualReview=true;r.flag=true;r.answerText='';
+          r.questionNotice='원문에 확정된 정답이 없어 자동 채점을 보류합니다.';
+        }
+        break;
+      }
+      case 'pm~805':
+        split([crop(4,642,755)],[crop(5,29,169)]);
+        solution=q.learnerExplanation+'\n'+solution;
+        break;
+      case 'pm~902':
+        changeLast('S, U2');
+        split([crop(5,80,360)],[crop(5,360,761),crop(6,75,373)]);
+        r.stem=q.stem.split(' (해설자:')[0].replace('위 한','위한');
+        // Include the graph legend in the problem. The screening table
+        // underneath the second diagram belongs to the following question.
+        r.images=[];r.images_a=[];
+        r.questionFigureRegions=[crop(5,141,351,70,311)];
+        r.answerFigures=[crop(5,541,731,76,325),crop(6,94,221,85,275),crop(6,228,345,85,486)];
+        break;
+      case 'pm~903':
+        split([crop(6,379,487)],[crop(6,487,774)]);
+        r.images=[];r.images_a=[];r.answerFigures=[crop(6,490,765,232,512)];
+        break;
+      case 'ob~389':
+        // The printed key and individual rationales both say 가 and 다.
+        split([crop(207,368,489)],[crop(207,489,661)]);
+        r.answer=[1,3];r.answerText='가, 다';r.gradingVersion='ob-389-ga-da';
+        solution=solution.replace(/\n회음부 관리\s*$/,'');
+        break;
+      case 'ns~66': {
+        // The initial block is the previous question's rationale. Its
+        // reference to 23-82 is not an exam label for the following CT case.
+        const lines=q.originalQuestionText.split('2학년 신경외과학 본시 25-42\n')[1]?.split('\n');
+        if(!lines||lines.length!==6)return q;
+        r.stem=lines[0].replace('다은과','다음과');
+        r.choices=lines.slice(1).map(v=>v.replace(/^[①-⑤]\s*/,''));
+        r.source=r.header='2025 2학년 신경외과학 / 42번';
+        r.year=2025;r.examTags=[{year:2025,grade:'2',number:'42'}];
+        r.gradingVersion='ns-66-25-42';
+        r.images=[];r.questionFigureRegions=[crop(35,270,400,29,165)];
+        split([crop(35,202,487)],[crop(35,487,568)]);
+        solution=solution.split('\n해설자:')[0];
+        break;
+      }
+      case 'uro~344':
+        // The answer is a count, not the fourth choice.
+        r.stem=q.originalQuestionText.split('\n').slice(1).join('\n');
+        r.choices=[];r.answer=[];r.answerText='4개 (나, 다, 라, 사)';
+        r.shortAnswer=true;r.manualReview=true;r.flag=true;r.gradingVersion='uro-344-count';
+        r.questionNotice='질환의 개수를 묻는 문항입니다. 해설에서 원문 답을 확인하세요.';
+        split([crop(137,62,239)],[crop(137,239,502)]);
+        break;
+      case 'pm~356': {
+        // R-type: a common list of 21 entries followed by 22 prompts.
+        // Two prompts request fewer choices than their printed keys give.
+        const other=solution.match(/^\d\d- ?R\d+(?:, \d\d-R\d+)?\n.*$/gm);
+        if(other?.length!==21)return q;
+        const prompts=['15-R1, 14-R1\n'+q.choices[4],...other];
+        const tags=prompts.map(x=>x.split('\n')[0].replace('- R','-R'));
+        r.examTags=tags.flatMap(t=>t.split(', ').map(label=>{
+          const [year,number]=label.split('-');
+          return {year:2000+Number(year),grade:'1',number};
+        }));
+        r.source=r.header='2013~2016 1학년 예방의학 기말 / R형';
+        r.stem='공통 답가지에서 각 문항이 요구하는 개수만큼 고르세요.\n\n'+
+          prompts.map((v,i)=>tags[i]+'  '+v.split('\n')[1]).join('\n\n');
+        r.choices=[];r.answer=[];r.answerText='';r.shortAnswer=true;r.manualReview=true;r.flag=true;
+        r.questionNotice='공통 답가지와 22개 소문항입니다. 일부 문항은 고를 개수와 원문 정답 수가 달라 자동 채점을 보류합니다.';
+        r.gradingVersion='pm-356-r-type';
+        r.images=[];r.questionFigureRegions=[crop(160,448,607,51,457)];
+        split([crop(160,417,639),crop(161,64,89)],
+          [crop(161,89,792),crop(162,63,806),crop(163,74,522)]);
+        solution='15-R1, 14-R1\n'+solution;
+        break;
+      }
+    }
+    if(q.stem!==r.stem)r.priorReading={...r.priorReading,[q.learnerPreviousQuestion?'learner-stem':'stem']:q.stem};
+    if(r.choices!==q.choices)r.editorialPreviousChoices=q.choices;
+    if(solution!==prior)r.priorReading={...r.priorReading,[q.learnerExplanation?'learner-explain':'source-explain']:prior};
+    r.learnerExplanation=r.originalAnswerText=solution;
+    delete r.recoveredExplanation;
+    r.originalQuestionText=[r.stem.replaceAll(' / ','\n'),
+      ...r.choices.map((s,i)=>s.match(/^[가나다라]\. /)?s:String.fromCodePoint(0x2460+i)+' '+s)].join('\n');
+    return r;
+  }
+
   function restoreExams(subjects){
+    restoreBoxedExams(subjects);
+    restoreEyeExams(subjects);
     restoreSurgeryExams(subjects);
     restoreExtraSurgery(subjects);
     restoreOccupationalImports(subjects);
@@ -1336,6 +1676,7 @@
     q=restoreAdditionalSource(q);
     q=restoreVerifiedAnswers(q);
     q=restoreLineBoundary(q);
+    q=restoreReviewEdges(q);
     q=restoreVerifiedOptions(q);
     q=restoreVerifiedArt(q);
     q=restoreOccupational2023(q);

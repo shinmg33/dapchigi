@@ -141,6 +141,15 @@ const base=process.env.DAPCHIGI_BASE_URL;
   await openItem('subject=su&question=616-1&year=');
   assert.match(await page.locator('#list .card .stem-zone').innerText(),/FAP/);
   console.log('Verified PM exam 9 image and independent surgery questions 616-1 and 898-1.');
+  await openItem('subject=derm&question=119-1&year=2013&yearMode=exact');
+  const sharedCard=page.locator('#list .card[data-no="119-1"]');
+  assert.match(await sharedCard.locator('.stem-zone').innerText(),/Methacholine/i);
+  assert.equal(await sharedCard.locator('.choice').count(),9);
+  await openItem('subject=eye&question=pdf-0440-2&year=');
+  const eyeCard=page.locator('#list .card[data-no="pdf-0440-2"]');
+  assert.match(await eyeCard.locator('.stem-zone').innerText(),/안구 파열/);
+  assert.equal(await eyeCard.locator('.choice').count(),5);
+  console.log('Verified restored dermatology R5 and untimed ophthalmology question.');
   // Isolated offline cache. Re-selecting the same answer after a choice
   // edit must not render a second copy of the unchanged solution.
   const solution=page.locator('#q271 .explain');

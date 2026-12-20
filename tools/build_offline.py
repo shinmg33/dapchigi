@@ -75,6 +75,13 @@ def main():
         numbers = {q['no'] for q in su['items']}
         subjects['su']['count'] += sum(n.split('-')[0] in numbers and n not in numbers
                                        for n in ('601-1','601-2','601-3','616-1','898-1'))
+    for sid, additions in {
+        'derm': ('13-1', '13-2', '119-1', '119-2', '231-1'),
+        'eye': ('pdf-0128-2', 'pdf-0294-2', 'pdf-0348-2', 'pdf-0440-2'),
+    }.items():
+        numbers = {q['no'] for s in data['subjects'] if s['id'] == sid for q in s['items']}
+        if numbers:
+            subjects[sid]['count'] += sum(n.rsplit('-',1)[0] in numbers and n not in numbers for n in additions)
     for group,title,keys in [('lm','진단검사의학',['lm2','lm3','lm4']),
                              ('path_bucheon','부천 병리학',['path']),
                              ('path_cheonan','천안 병리학',['path_cheonan1','path_cheonan2'])]:

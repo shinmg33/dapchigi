@@ -39,6 +39,12 @@ def pattern():
     if 'an~pdf-0103' in keys and 'an~pdf-0103-2' not in keys:
         i=next(i for i,g in enumerate(groups) if g.startswith('^an~'))
         clauses[i]="key=='an~pdf-0103-2' || "+clauses[i]
+    if 'derm~13' in keys:
+        i=next(i for i,g in enumerate(groups) if g.startswith('^derm~'))
+        clauses[i]="key in ['derm~13-1','derm~13-2','derm~119-1','derm~119-2','derm~231-1'] || "+clauses[i]
+    if 'eye~pdf-0128' in keys:
+        i=next(i for i,g in enumerate(groups) if g.startswith('^eye~'))
+        clauses[i]="key in ['eye~pdf-0128-2','eye~pdf-0294-2','eye~pdf-0348-2','eye~pdf-0440-2'] || "+clauses[i]
     if 'pm~424' in keys and 'pm~424-1' not in keys:
         i=next(i for i,g in enumerate(groups) if g.startswith('^pm~'))
         clauses[i]="key=='pm~424-1' || "+clauses[i]
