@@ -1248,6 +1248,9 @@
         waitForAdmin(current);markRead(current);
       }
       panel.close();
+      // A native dialog queues its close event for a later animation frame.
+      // Clear the completed report before a second click can reopen it.
+      finishClose();
     }
     get('header button').onclick=closeCurrent;
     action.onclick=()=>{
@@ -1256,13 +1259,14 @@
     };
     panel.onclick=e=>{if(e.target===panel)closeCurrent();};
     panel.oncancel=e=>{e.preventDefault();closeCurrent();};
-    panel.onclose=()=>{
+    function finishClose(){
       if(panel.open || !selected)return;
       selected='';
       chip.setAttribute('aria-expanded','false');
       paint();
       (chip.hidden?$('openAccount'):chip)?.focus({preventScroll:true});
-    };
+    }
+    panel.onclose=finishClose;
     return {paint,quiet:waitingQuietly,reset(){dismiss();offered.clear();voting.clear();},open};
   }
   const brand=document.querySelector('#topbar .brand');

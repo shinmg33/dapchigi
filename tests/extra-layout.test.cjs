@@ -32,7 +32,7 @@ test('Parallel columns and next-page continuations stay on their own side of the
     assert.doesNotMatch(r.stem,/\? *[1-5]$/);
     assert.ok(r.manualReview||r.answer.length,id);
     const reimport={...q,stem:q.stem+' 변경'};
-    assert.deepEqual(C.sourceQuestion(reimport),reimport);
+    assert.deepEqual(C.sourceQuestion(reimport),C.alignExamLabel(reimport));
   }
   for(const [no,key] of [[675,2],[677,5],[678,1],[680,1],[681,3],[683,4],[686,5],[688,3],[689,1],[718,4]]){
     const r=load('pm~'+no);

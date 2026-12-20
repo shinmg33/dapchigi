@@ -181,7 +181,14 @@ async function test(browser,url){
   assert.equal(await detail.locator('.rp-answer p').innerText(),applied.note);
   assert.equal(await detail.locator('.rp-answer img').count(),0);
   assert.equal(await page.locator('#reportUnread').textContent(),'1');
+  // The chip is already visible when another submission is pending. Check
+  // what a second click would see before the native dialog close event.
+  await detail.locator('footer button').evaluate(button=>button.addEventListener('click',()=>{
+    const progress=document.querySelector('#reportProgress');
+    window.feed.atClose=[progress.getAttribute('aria-expanded'),progress.querySelector('strong').textContent];
+  },{once:true}));
   await detail.locator('footer button').click();
+  assert.deepEqual(await page.evaluate(()=>window.feed.atClose),['false','접수 완료']);
   await page.locator('#reportUnread[hidden]').waitFor({state:'attached'});
   await stage('접수 완료');
   await emit([{status:'open',at:9000,submitted:9000,message:'재제보'}]);

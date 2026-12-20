@@ -25,7 +25,7 @@ test('Reviewed page slices preserve existing publication keys, source boundaries
     }
     assert.equal(C.effective(r,{enabled:true,stem:'사용자가 수정한 발문',answerMode:'keep'}).stem,'사용자가 수정한 발문');
     const reimport={...q,stem:q.stem+' 변경'};
-    assert.deepEqual(C.sourceQuestion(reimport),reimport);
+    assert.deepEqual(C.sourceQuestion(reimport),C.alignExamLabel(reimport));
   }
 });
 test('Moved answer material, recovered options and written question are independently usable',()=>{

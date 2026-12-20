@@ -587,6 +587,121 @@
     return restoreExamLayout(q,row);
   }
 
+  // Matched against the printed stem and options on each cited page, not the
+  // number in an adjacent "similar question" solution. Zero means disputed.
+  // Rows contain import signature, key, question/answer/figure slices.
+  // A slice is [page, top, bottom, left?, right?] in original source coordinates.
+  const verifiedAnswerPages = {
+    'pedi~161':['gg1sls',5,[[94,291,429]],[[94,429,569]]],
+    'pedi~162':['1dmkxs1',5,[[94,588,751]],[[94,751,815]]],
+    'pedi~219':['xax2ww',4,[[123,339,493]],[[123,493,742]]],
+    'pedi~254':['nov4rh',3,[[142,582,730]],[[142,730,817],[143,26,109]]],
+    'pedi~255':['rt8zde',2,[[143,115,233]],[[143,233,318]]],
+    'pedi~371':['1urhphv',0,[[201,458,598]],[[201,598,815],[202,24,516]],[[201,633,779,36,438],[202,132,323,44,200]]],
+    'pedi~415':['4nwo6i',4,[[222,751,817],[223,26,87]],[[223,87,737]],[[223,356,711,45,270]]],
+    'pedi~499':['tbz42l',3,[[274,119,252]],[[274,252,537]]],
+    'pedi~563':['9amva4',3,[[303,457,790]],[[303,790,817],[304,27,82]]],
+    'pedi~808':['ipngm3',2,[[423,443,695]],[[423,695,788]]],
+    'pedi~873':['1zzor5',4,[[452,662,815],[453,27,70]],[[453,70,131]]],
+    'pedi~907':['4foums',4,[[469,428,547]],[[469,547,815]]],
+    'pedi~958':['1tnwph4',1,[[491,221,358]],[[491,358,653]]],
+    'em~337':['14h4srv',2,[[156,349,579]],[[156,579,802],[157,28,581]]],
+    'ob~142':['fxl10z',5,[[69,567,613],[70,31,338]],[[70,338,697]],[[70,508,670,40,483]]],
+    'ob~449':['1inm8d6',4,[[240,32,319.2]],[[240,319.2,696]],[[240,558,693,45,210]]],
+    'su~200':['1agwpq5',4,[[99,261,426]],[[99,426,596]]],
+    'su~538':['1rhkxki',1,[[264,708,768],[265,79,162]],[[265,162,292]]],
+    'pm~700':['mdbua4',4,[[10,361,481]],[[10,481,575]]],
+    'pm~702':['z21els',3,[[11,31,138]],[[11,138,278]]],
+    'pm~735':['e5einw',0,[[30,189,298]],[[30,298,740],[31,30,504]],[[30,590,737,39,400],[31,32,497,42,402]]],
+    'pm~738':['1r01y9p',1,[[1,165,326]],[[1,326,370]]],
+    'path~54':['1q9yws8',3,[[56,237,339]],[[56,339,427]]],
+    'derm~307':['2iabft',0,[[147,248,532]],[[147,532,770]]],
+    'uro~63':['1ty5xct',2,[[28,485,625]],[[28,625,720]]],
+    'uro~236':['1u18xim',5,[[92,214,331]],[[92,331,373]]],
+    'ns~71':['1g8flke',4,[[38,264,376]],[[38,376,652]],[[38,412,617,36,263]]],
+    'rm~107':['1agxjm3',4,[[59,401,506]],[[59,506,632]]],
+    'og~547':['1f971xl',4,[[276,460,574]],[[276,574,722]]],
+  };
+  function restoreVerifiedAnswers(q){
+    const id=key(q.sid,q.no),row=verifiedAnswerPages[id];
+    if(!row||q.importBasis||q.adminCorrection)return q;
+    const [stamp,answer,questionPages,solutionPages,figures]=row;
+    if(readingId(JSON.stringify([q.sourceDocument,q.pdfPage,q.stem,q.choices,q.answer,
+      q.originalQuestionText,q.originalAnswerText,q.learnerExplanation,q.images,q.images_a,q.recoveredExplanation]))!==stamp)return q;
+    const size=q.sourcePages[0].size, file=q.sourceDocument.replace(/\.pdf$/,'').replace('/','-');
+    const regions=list=>list.map(([page,top,bottom,x=0,end=size[0]])=>({
+      src:'assets/sources/'+file+'/p'+String(page).padStart(4,'0')+'.webp',size,page,rect:[x,top,end,bottom]}));
+    const r={...q,importBasis:[q.stem,q.choices,q.answer],header:q.source,sourceCombined:false,sourcePageFallback:false,
+      sourceImages:[],sourceAnswerImages:[],sourcePages:regions(questionPages),sourceAnswerPages:regions(solutionPages),
+      pdfPage:questionPages[0][0],sourceAnswerStartPage:solutionPages[0][0],questionSourceAfterAnswer:false,
+      answer:answer?[answer]:[],answerText:answer?String(answer):'',manualReview:!answer,flag:!answer};
+    if(figures){r.answerFigures=regions(figures);r.images_a=[];}
+    for(const k of ['learnerSourceReview','recoveredExplanation','sourceTables','learnerReview'])delete r[k];
+    let text=q.originalAnswerText;
+    switch(id){
+      case 'pedi~254':
+      case 'pedi~255':
+        r.stem=q.stem.replace(' (선지 1개 미복원)','');
+        r.choices=q.choices.slice();
+        r.choices.splice(id==='pedi~254'?1:0,0,'부신백질이영양증');
+        break;
+      case 'pedi~371':
+        text='원문에 정답이 물음표와 함께 기재되어 채점을 보류합니다.\n'+text;break;
+      case 'pedi~499':
+        r.choices=['홍역',...q.choices]; break;
+      case 'pedi~563':
+        r.images=[];r.questionFigureRegions=regions([[303,490,688,45,257]]);break;
+      case 'pedi~808':
+        r.images=[];r.questionFigureRegions=regions([[423,493,611,34,315]]);break;
+      case 'pedi~873':
+        // "위 해설 참조" refers to the explanation above, not that exam's choice number.
+        text+='\n\n'+q.recoveredExplanation.replace(/^답\s*:\s*⑤\s*/,'');break;
+      case 'pedi~907':
+        // Printed as a continuation (6..10). Its ‘답 ④’ refers to the 4th of these five rows.
+        r.choices=['홍역','돌발진','장티푸스','급성 출혈','말라리아 감염'];break;
+      case 'em~337':
+        text=text.replace(/\n—-+\n/,'\n\n').replace('이전 해설자의 해설도 첨부합니다.\n답: 5',
+          '이전 해설자는 ⑤를 제시했습니다. 아래는 이전 해설입니다.');break;
+      case 'ob~142':
+        r.images=[];r.questionFigureRegions=regions([[70,31,251,45,312]]);break;
+      case 'ob~449':
+        text=text.split('\n4-22-12')[0];r.stem=q.stem.replace(/ {2,}/g,' ');break;
+      case 'su~200':
+        text=text.replace('\n답: 5.','\n유사 문항의 보기 번호는 ⑤입니다.');break;
+      case 'su~538':
+        r.source=r.header='2021 3학년 외과학 / 1-25번';
+        r.examTags=[{year:2021,grade:'3',number:'1-25'}];break;
+      case 'pm~735':
+        text='원문 풀이에서 ④와 ⑤를 각각 제시해 채점을 보류합니다.\n'+text;break;
+      case 'pm~738':
+        r.stem=q.stem.replace(' /다음',' / 다음').replace(/ 충분조건([BC]):/g,' / 충분조건$1:');break;
+      case 'ns~71':
+        r.images=[];text=q.recoveredExplanation;break;
+      case 'derm~307':
+        r.stem=q.stem.replace(' 8-1) 8-2)','');
+        r.source=r.header='2023 3학년 피부과학 / 17번';
+        r.examTags=[{year:2023,grade:'3',number:'17'},{year:2023,grade:'4',number:'16'}];
+        text='원문 해설의 첫 정답 ③과 마지막 정답 ④가 일치하지 않아 채점을 보류합니다.\n'+text;break;
+      case 'rm~107': {
+        // The 2025 options 3 and 4 are reversed in the older commentary.
+        const [line,,,a,b,c,d,e]=text.split('\n');
+        text=[line,a,b,d.replace(/^4\)/,'3)'),c.replace(/^3\)/,'4)'),e].join('\n');
+        break;
+      }
+      case 'og~547':
+        r.choices=[...q.choices.slice(0,3),'헤마토크릿 증가','혈청 칼륨 감소'];
+        text+='\n\n원문 보기에는 “S 혈청 칼륨”까지만 남아 있어 해설 마지막 문장의 “칼륨 감소”로 ⑤를 복원했습니다.';break;
+    }
+    const prior=q.learnerExplanation||q.recoveredExplanation||q.originalAnswerText;
+    if(prior!==text)r.priorReading={...r.priorReading,[q.learnerExplanation?'learner-explain':'source-explain']:prior};
+    if(r.choices!==q.choices)r.editorialPreviousChoices=q.choices;
+    if(q.stem!==r.stem)r.priorReading={...r.priorReading,[q.learnerPreviousQuestion?'learner-stem':'stem']:q.stem};
+    r.learnerExplanation=r.originalAnswerText=text;
+    r.originalQuestionText=[r.stem.replaceAll(' / ','\n'),...r.choices.map((v,i)=>String.fromCodePoint(0x2460+i)+' '+v)].join('\n');
+    if(String(q.answer)!==String(r.answer))r.gradingVersion='source-'+id+'-v1';
+    return r;
+  }
+
   // Verified on the bundled page scans. Only change the matching import.
   // User edits to figures are applied later and still take precedence.
   const clipImports={
@@ -638,6 +753,34 @@
     return q;
   }
 
+  function alignSource(q){
+    // The 2022 item ends on p114. The reference belongs to p115, where
+    // the same answer line is already present in the original explanation.
+    if(q.sid==='pm' && String(q.no)==='607' && q.sourceDocument==='pm.pdf' && q.pdfPage===114 &&
+      !q.adminCorrection && !q.importBasis && readingId(JSON.stringify([q.stem,q.choices,q.answer]))==='1tm166h'){
+      const [choice,tail]=q.choices[4].split('\n');
+      if(choice==='흉막석회화 정도' && q.originalAnswerText?.startsWith(tail+'\n') && q.originalQuestionText?.endsWith(tail)){
+        return {...q,header:q.source,importBasis:[q.stem,q.choices,q.answer],
+          choices:[...q.choices.slice(0,4),choice],
+          originalQuestionText:q.originalQuestionText.slice(0,-tail.length).trimEnd(),
+          sourcePages:q.sourcePages.map(p=>p.page===114?{...p,rect:[0,592.32,594.75,702]}:p)};
+      }
+    }
+    return alignExamLabel(q);
+  }
+  function alignExamLabel(q){
+    // Only reconcile labels if the year and exam number identify one tag.
+    // Retain distinct course names and never infer a year from a range.
+    const m=q.source?.match(/^((?:19|20)\d{2}) ([1-4])학년(.*?) \/ ([0-9-]+)번$/);
+    if(!m || q.year!==Number(m[1]) || !q.examTags?.length)return q;
+    const sameYear=q.examTags.filter(t=>t.year===q.year);
+    const matches=sameYear.filter(t=>/^[1-4]$/.test(t.grade) && /^\d+(?:-\d+)*$/.test(t.number)
+      && (String(t.number)===m[4] || (sameYear.length===1 && String(t.number).startsWith(m[4]+'-'))));
+    if(matches.length!==1)return q;
+    const source=m[1]+' '+matches[0].grade+'학년'+m[3]+' / '+matches[0].number+'번';
+    return source===q.source?q:{...q,source,header:q.header?.replace(q.source,source)||source};
+  }
+
   function restoreExams(subjects){
     restoreSurgeryExams(subjects);
     const items=subjects.find(s=>s.id==='pm')?.items;
@@ -677,7 +820,9 @@
     q=restoreReviewedSource(q);
     q=restoreAuditedQuestion(q);
     q=restoreAdditionalSource(q);
+    q=restoreVerifiedAnswers(q);
     q=restoreEmptyClips(q);
+    q=alignSource(q);
     if(q.sid!=='pm'||String(q.no)!=='78'||q.sourceDocument!=='pm.pdf'||q.pdfPage!==42||
        q.source!=='2015 1학년 예방의학 중간 / 주1번'||q.year!==2015||
        q.stem!=='흡연과 심근경색증과의 관련성을 조사한 코호트 연구 결과이다. 비흡연자와 비교하여 흡연을 하는 사람들의 심근경색증 발생에 대한 비교 위험도는? / 하루 흡연량 | 심근경색증 발생군 | 정상군 | 계'||
@@ -839,5 +984,5 @@
       flag:ungraded ? true : replace ? false : base.flag, adminCorrection:active};
   }
   return {key, validId, reference, normalize, basis, valid, effective, categories, statuses,validFigure,hiddenFigure,figurePage,answerFigurePage,sourceQuestion,
-    restoreExams, MISSING_STEM, missingPrompt, splitStatements, readingId, fixedChoices, explanationOf, comparePatch, detachedChoice, spacingDraft};
+    restoreExams, alignExamLabel, MISSING_STEM, missingPrompt, splitStatements, readingId, fixedChoices, explanationOf, comparePatch, detachedChoice, spacingDraft};
 });

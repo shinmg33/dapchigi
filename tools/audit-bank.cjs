@@ -54,7 +54,9 @@ function inspectBank(root,postprocess=x=>x){
     if(!choices.length&&!q.shortAnswer&&!q.oxAnswers&&/①.*②.*③.*[④➃].*⑤/s.test(raw))review('original-options');
     if(new Set(choices.map(compact)).size!==choices.length&&!q.choiceMedia)review('duplicate-option');
     if(/(?:^|\n| \/ )(?:정답|답)\s*[:：)]\s*[1-5①-⑤]|(?:정답|답)[:：]\s*[①-⑤]/.test(stem))review('answer-in-stem');
-    if(choices.some(s=>/(?:정답|해설)\s*[:：]|[\r\n]답\s*[:：)]/.test(s)))review('answer-in-choice');
+    if(choices.some(s=>/(?:정답|해설|출처)\s*[:：]|(?:^|\s)정?답\s*(?:[:：)]|[①-⑩1-9]|[OX]\b)|(?:\s|\/)Ref\.\s|참고문헌/i.test(s)))review('answer-in-choice');
+    const first=explanation.split('\n')[0].trim();
+    if(first.length>=3&&choices.some(s=>s.includes('\n'+first)))review('repeated-answer-line');
     const marked=[...explanation.matchAll(answerKeys)].map(m=>Number(m[1].normalize('NFKC')));
     if(!q.answerResolution&&!q.sourceExplanationDisputed&&answer.length===1){
       if(marked.length&&!marked.includes(answer[0]))review('printed-answer-disagrees');
