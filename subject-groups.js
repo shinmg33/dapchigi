@@ -37,6 +37,21 @@
   ];
   const unique=subjects=>[...new Set(subjects.flatMap(s=>s.items))];
   const number=q=>q.displayNo || String(q.no).replace(/^pdf-0*/,'');
+  // A grouped view has its own array. Keep existing display numbers stable
+  // whether the page restorations run before or after the group is built.
+  const groupedViews=new WeakMap();
+  function numberSplit(parent,item){
+    item.displayNo=number(parent)+'-'+item.no.split('-').at(-1);
+  }
+  function insertSplit(source,parent,extra){
+    for(const view of groupedViews.get(source)||[]){
+      if(!view.members)continue;
+      const i=view.items.indexOf(parent);
+      if(i<0)continue;
+      for(const item of extra)numberSplit(parent,item);
+      view.items.splice(i+1,0,...extra);
+    }
+  }
   function group(source){
     // The original combined preventive-medicine export lost its final five
     // headings. Restore only those mislabeled rows, preserving source IDs.
@@ -57,6 +72,10 @@
       const merged={id:group.id,title:group.title,hasPdf:false,members:parts.map(p=>p.id),items:parts.flatMap(p=>p.items)};
       let serial=0;
       for(const q of merged.items){
+        if(q.reviewSplit){
+          const parent=merged.items.find(p=>p.sid===q.sid&&String(p.no)===q.splitFrom);
+          if(parent){numberSplit(parent,q);continue;}
+        }
         const part=q.examVariant;
         if(!part || part.index===1) serial++;
         q.displayNo=part ? `${serial}-${part.index}` : String(serial);
@@ -74,6 +93,7 @@
       const i=result.findIndex(s=>s.id===q.alsoIn);
       if(i>=0) result[i]={...result[i],items:[...result[i].items,q]};
     }
+    groupedViews.set(source,result);
     return result;
   }
   function find(subjects,sid,position){
@@ -84,7 +104,7 @@
     const total=subject.items.length,solved=subject.items.filter(q=>Boolean(progress[q.sid]?.[q.no])).length;
     return {total,solved,percent:total?solved/total*100:0};
   }
-  const api={members,viewId,boardId,positions,cursor,number,group,find,completion,unique};
+  const api={insertSplit,members,viewId,boardId,positions,cursor,number,group,find,completion,unique};
   if(typeof module==='object'&&module.exports)module.exports=api;
   root.SCHSubjects=api;
   if(root.DAPCHIGI)api.subjects=group(root.DAPCHIGI.subjects);

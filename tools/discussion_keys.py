@@ -21,6 +21,29 @@ def regex(words):
     if len(branches)>1 or '' in words:value='('+value+')'
     return value+('?' if '' in words else '')
 
+# Additional exam records restored from the same public pages by content-core.js.
+REVIEW_SPLITS = (
+    'derm~104-1', 'derm~155-1', 'derm~258-1', 'derm~344-1', 'derm~38-1', 'derm~79-1', 'ent~183-1', 'ent~22-1',
+    'lm2~pdf-0051-1', 'ns~217-2', 'ns~218-3', 'ns~232-2', 'ns~378-2', 'ob~101-2', 'ob~287-2', 'ob~376-2',
+    'og~110-2', 'og~155-2', 'og~316-2', 'og~350-2', 'og~411-2', 'og~422-2', 'og~424-2', 'og~456-2',
+    'og~508-2', 'og~66-2', 'path~15-1', 'path~15-2', 'path~16-1', 'path~18-1', 'path~18-2', 'path~19-1',
+    'path~23-1', 'path~25-1', 'path~25-2', 'path~27-1', 'path~29-1', 'path~29-2', 'path~29-3', 'path~29-4',
+    'path~29-5', 'path~31-1', 'path~39-1', 'path~39-2', 'path~41-1', 'path~42-1', 'path~42-2', 'path~42-3',
+    'path~45-1', 'path~45-2', 'path~45-3', 'path~55-1', 'path~56-1', 'path~56-2', 'path~58-1', 'path~59-1',
+    'path~61-1', 'path~62-1', 'path~62-2', 'pm~10-1', 'pm~126-1', 'pm~126-2', 'pm~136-1', 'pm~136-2',
+    'pm~136-3', 'pm~136-4', 'pm~137-1', 'pm~141-1', 'pm~141-2', 'pm~2-1', 'pm~2-2', 'pm~207-1',
+    'pm~213-1', 'pm~281-1', 'pm~3-1', 'pm~300-1', 'pm~338-1', 'pm~401-1', 'pm~41-1', 'pm~42-1',
+    'pm~434-1', 'pm~450-1', 'pm~453-1', 'pm~455-1', 'pm~530-1', 'pm~534-1', 'pm~55-1', 'pm~55-2',
+    'pm~555-1', 'pm~555-2', 'pm~556-1', 'pm~557-1', 'pm~557-2', 'pm~557-3', 'pm~56-1', 'pm~56-2',
+    'pm~566-1', 'pm~57-1', 'pm~69-1', 'pm~69-2', 'pm~69-3', 'pm~774-1', 'pm~774-2', 'pm~92-1',
+    'pm~92-2', 'pm~92-3', 'pm~928-1', 'pm~929-1', 'pm~96-1', 'rm~123-2', 'rm~134-2', 'rm~154-2',
+    'rm~154-3', 'rm~154-4', 'su~323-1', 'su~394-1', 'su~449-1', 'su~527-1', 'su~527-2', 'su~535-1',
+    'su~535-2', 'su~535-3', 'su~535-4', 'su~535-5', 'su~535-6', 'su~535-7', 'su~540-1', 'su~540-2',
+    'su~559-1', 'su~559-2', 'su~559-3', 'su~561-1', 'su~577-1', 'su~603-1', 'su~693-1', 'su~693-2',
+    'su~875-1', 'su~896-1', 'su~939-1', 'uro~305-1', 'uro~360-1', 'uro~360-2', 'uro~360-3', 'uro~360-4',
+    'uro~360-5', 'uro~360-6', 'uro~360-7', 'uro~360-8', 'uro~360-9',
+)
+
 def pattern():
     data=json.loads((root/'data.js').read_text(encoding='utf8').removeprefix('window.DAPCHIGI = ').rstrip(';\n'))
     keys={s['id']+'~'+q['no'] for s in data['subjects'] for q in s['items']}
@@ -48,6 +71,9 @@ def pattern():
     if 'pm~424' in keys and 'pm~424-1' not in keys:
         i=next(i for i,g in enumerate(groups) if g.startswith('^pm~'))
         clauses[i]="key=='pm~424-1' || "+clauses[i]
+    extra = [k for k in REVIEW_SPLITS if k.rsplit('-', 1)[0] in keys and k not in keys]
+    for i in reversed(range(0, len(extra), 20)):
+        clauses.insert(0, "key in ['" + "','".join(extra[i:i+20]) + "']")
     return ' ||\n        '.join(clauses)
 
 if __name__=='__main__':

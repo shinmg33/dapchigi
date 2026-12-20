@@ -17,10 +17,10 @@ const exams=pm.filter(q=>q.source.includes('직업환경의학'));
 const byNo=n=>pm.find(q=>q.no===String(n));
 const groups=C.occupationalIndex(pm);
 test('Occupational medicine repetitions keep exam IDs and separate conflicting keys',()=>{
-  assert.equal(exams.length,131);
+  assert.equal(exams.length,132);
   assert.equal(new Set(groups.values()).size,25);
   assert.equal(groups.size,69);
-  assert.equal(C.collapseOccupational(exams,groups,()=>false).length,87);
+  assert.equal(C.collapseOccupational(exams,groups,()=>false).length,88);
   assert.deepEqual(groups.get(byNo(607)).map(q=>q.no).sort(),['251','607']);
   assert.equal(groups.has(byNo(632)),false);
   assert.equal(groups.has(byNo(564)),false);

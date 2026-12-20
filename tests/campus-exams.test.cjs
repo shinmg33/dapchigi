@@ -12,8 +12,8 @@ test('Two pages produce independent 2013 and 2014 exams without invalidating the
   C.restoreExams(subjects);
   const pm=views.find(s=>s.id==='pm'),mc=G.find(views,'pm','424'),ox=G.find(views,'pm','424-1');
   assert.equal(pm.items.filter(q=>q.no==='424-1').length,1);
-  assert.equal(pm.items.length,993);
-  assert.equal(G.unique(views).length,9513);
+  assert.equal(pm.items.length,1043);
+  assert.equal(G.unique(views).length,9662);
   assert.equal(await C.basis(original),await C.basis(mc));
   assert.notEqual(await C.basis(ox),await C.basis(mc));
   for(const [q,y,n] of [[mc,2014,'27'],[ox,2013,'26']]){
@@ -45,7 +45,7 @@ test('Two pages produce independent 2013 and 2014 exams without invalidating the
 test('Campus routes, exam photos and progress remain scoped to original keys',()=>{
   const [b,c]=['path_bucheon','path_cheonan'].map(id=>views.find(s=>s.id===id));
   assert.equal(views.length,20);
-  assert.equal(b.items.length,69);
+  assert.equal(b.items.length,102);
   assert.deepEqual(c.members,['path_cheonan1','path_cheonan2']);
   assert.equal(c.items.length,43);
   assert.ok(b.items.every(q=>q.sourceDocument==='path.pdf'));
@@ -68,7 +68,7 @@ test('Campus routes, exam photos and progress remain scoped to original keys',()
   assert.equal(G.positions(views,{pathology:G.cursor(c.items[0]),path_cheonan:G.cursor(c.items[2])}).path_cheonan,G.cursor(c.items[2]));
   assert.equal(G.viewId('pathology',null,'천안 병리학 사진'),c.id);
   const offline=read('offline-data.js').subjects;
-  assert.equal(offline.pm.count,993);
+  assert.equal(offline.pm.count,1043);
   for(const s of [b,c]){
     const parts=s.members.map(id=>offline[id]);
     assert.equal(offline[s.id].count,s.items.length);

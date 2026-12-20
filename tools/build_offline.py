@@ -5,8 +5,10 @@ from pathlib import Path
 
 if __package__:
     from .package_app import FILES
+    from .discussion_keys import REVIEW_SPLITS
 else:
     from package_app import FILES
+    from discussion_keys import REVIEW_SPLITS
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -82,6 +84,11 @@ def main():
         numbers = {q['no'] for s in data['subjects'] if s['id'] == sid for q in s['items']}
         if numbers:
             subjects[sid]['count'] += sum(n.rsplit('-',1)[0] in numbers and n not in numbers for n in additions)
+    # The reviewed variants reuse existing source pages and artwork.
+    keys = {s['id'] + '~' + q['no'] for s in data['subjects'] for q in s['items']}
+    for key in REVIEW_SPLITS:
+        if key.rsplit('-', 1)[0] in keys and key not in keys:
+            subjects[key.split('~')[0]]['count'] += 1
     for group,title,keys in [('lm','진단검사의학',['lm2','lm3','lm4']),
                              ('path_bucheon','부천 병리학',['path']),
                              ('path_cheonan','천안 병리학',['path_cheonan1','path_cheonan2'])]:

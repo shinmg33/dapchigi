@@ -279,7 +279,7 @@
   // The labels below are citations within their predecessor's answer
   // box. Keep their IDs reachable for saved links, records and later edits.
   const answerFragments=new Set(['uro:235','uro:266','uro:285','uro:301','uro:327','uro:329','uro:352']);
-  const fragmentOf=item=>!item.adminCorrection&&answerFragments.has(itemKey(item));
+  const fragmentOf=item=>!item.adminCorrection&&(item.answerFragment||answerFragments.has(itemKey(item)));
   const continuedAnswer=item=>answerFragments.has(item.sid+':'+(Number(item.no)+1));
   function matches(item) {
     if (fragmentOf(item) && !isCollection(filter) && !query && item!==linkedQuestion) return false;
@@ -1307,10 +1307,8 @@
         }, `따로 풀기 · ${Groups.number(other)}번 · ${other.source}`)));
       }
       const sourceSection = editedSolution ? el('details', {class:'related-source-explanation'}, el('summary',{},'정정 전 해설·원문 확인')) : expWrap;
-      if (item.sourceExplanationDisputed && item.aiExplanation) {
-        sourceSection.append(el('p',{class:'review-caution'},'원문 해설에 주의가 필요합니다. ' + item.aiExplanation.reason));
-      }
-      const sourceBody = item.sourceExplanationDisputed ? el('details', {class:'related-source-explanation disputed-explanation'}, [el('summary',{},'정정 전 원문 해설 (오류 포함)')]) : sourceSection;
+      if (item.sourceExplanationDisputed) sourceSection.append(el('p',{class:'review-caution'},'원문 해설에 오류가 보고되었습니다. 원문과 함께 확인하세요.'));
+      const sourceBody = item.sourceExplanationDisputed ? el('details', {class:'related-source-explanation disputed-explanation'}, [el('summary',{},'원문 해설 확인')]) : sourceSection;
       sourceBody.append(el('p', {class:'source-label'}, item.explanationOrigin || (item.recoveredExplanation ? 'PDF에서 복구한 원문 해설' : '원문 해설')));
       if (sourceText) sourceBody.append(el('div', {class:'source-explanation', 'data-hl-zone':readingZone(item,zone)},
         renderTableText(sourceText, answerTables)));
@@ -1368,16 +1366,6 @@
           el('summary', {}, `관련 원문 해설 · ${part.no}번`),
           el('p', {class:'source-label'}, part.source),
           el('div', {class:'source-explanation'}, renderReadableText(part.text)),
-        ]));
-      }
-      if (item.aiExplanation) {
-        const ai = item.aiExplanation;
-        sourceSection.append(el('details', {class:'ai-generated-explanation'}, [
-          el('summary', {}, 'AI 생성답변'),
-          el('p', {class:'source-label'}, (item.sourceExplanationDisputed ? '' : ai.reason+' · ')+`검토 ${ai.reviewedOn}`),
-          ...ai.paragraphs.map(text=>el('p', {}, text)),
-          el('ul', {class:'ai-evidence'}, ai.references.map(ref=>el('li', {},
-            el('a', {href:ref.url,target:'_blank',rel:'noopener noreferrer'},ref.title)))),
         ]));
       }
       if (item.priorReading) {
