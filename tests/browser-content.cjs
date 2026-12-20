@@ -41,12 +41,12 @@ const errors=[],pages=[];let browser,env;
   },user);
   await p.waitForFunction(uid=>window.SCHContent.state.user?.uid===uid&&window.SCHContent.state.user?.emailVerified,user.uid);
  }
- // Source-checked corrections and opt-in AI content.
+ // Source-checked corrections with no generated answer panel.
  for(const [no,answer] of [['pdf-0333',5],['pdf-0340',5],['pdf-0342',2]]){
   await open(guest,no);assert.equal(await guest.locator('.explain').count(),0);
   await guest.locator('.choice').nth(answer-1).click();await guest.locator('.result.ok').waitFor();
   assert.match(await guest.locator('.answer-line').innerText(),new RegExp(['①','②','③','④','⑤'][answer-1]));
-  if(no!=='pdf-0333'){assert.equal(await guest.locator('.disputed-explanation').getAttribute('open'),null);assert.equal(await guest.locator('.ai-generated-explanation').getAttribute('open'),null);}
+  if(no!=='pdf-0333'){assert.equal(await guest.locator('.disputed-explanation').getAttribute('open'),null);assert.equal(await guest.locator('.ai-generated-explanation').count(),0);}
   if(no==='pdf-0333')assert.match(await guest.locator('[data-hl-zone="explain"]').textContent(),/답: ④/,'old explanation highlight zone is retained');
   if(no==='pdf-0340')assert.equal(await guest.locator('[data-hl-zone="ch-4"]').textContent(),'Norpepinephrine','original spelling and highlights remain in a folded copy');
  }

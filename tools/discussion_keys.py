@@ -72,8 +72,9 @@ def pattern():
         i=next(i for i,g in enumerate(groups) if g.startswith('^pm~'))
         clauses[i]="key=='pm~424-1' || "+clauses[i]
     extra = [k for k in REVIEW_SPLITS if k.rsplit('-', 1)[0] in keys and k not in keys]
-    for i in reversed(range(0, len(extra), 20)):
-        clauses.insert(0, "key in ['" + "','".join(extra[i:i+20]) + "']")
+    if extra:
+        assert all(re.fullmatch('[a-z0-9_~-]+', k) for k in extra)
+        clauses.insert(0, "key.matches('^(" + '|'.join(extra) + ")$')")
     return ' ||\n        '.join(clauses)
 
 if __name__=='__main__':

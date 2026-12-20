@@ -51,7 +51,8 @@ setLogLevel('silent');
  await assertFails(reportSplit('424-2'));
  await assertFails(reportSplit('993'));
  await assertSucceeds(reportSplit('424-1'),'registered PM OX only');
- for(const [sid,no,wrong] of [['derm','13-2','13-3'],['eye','pdf-0440-2','pdf-0440-3']]){
+ for(const [sid,no,wrong] of [['derm','13-2','13-3'],['eye','pdf-0440-2','pdf-0440-3'],
+     ['path','29-5','29-6'],['pm','136-4','136-5'],['su','535-7','535-8'],['uro','360-9','360-10']]){
    const uid='split'+sid,db=env.authenticatedContext(uid,google).firestore();
    await env.withSecurityRulesDisabled(async c=>{await setDoc(doc(c.firestore(),'talkProfiles/'+uid),{name:'원문확인'});});
    const file=n=>submit(db,{...report,uid,reporterName:'원문확인',sid,no:n},true,'reports/'+uid+'~'+sid+'~'+n);
