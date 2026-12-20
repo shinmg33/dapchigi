@@ -49,6 +49,7 @@
     $('publishAsAdmin').disabled=blocked||!navigator.onLine;
     $('switchEditor').disabled=blocked;
     $('editFigure').inert=blocked;
+    $('editAnswerFigure').inert=blocked;
     $('publishCorrection').disabled=blocked||!navigator.onLine;
     $('previewCorrection').disabled=blocked;
     $('withdrawCorrection').disabled=blocked||!navigator.onLine;
@@ -126,7 +127,7 @@
       active?.explanation||sourceText(q)];
   }
   const headings=['지문·발문','보기','정답','해설'];
-  let baseline=[], crop;
+  let baseline=[], crop, answerCrop;
   function showBaseline(){
     baseline=currentFields();
     const [stem,choices,answer,explanation]=baseline;
@@ -136,7 +137,9 @@
     }));
     const images=node('div');
     images.append(node('h4','문제 그림'),SCHFigure.preview(q,active?.figure));
-    $('beforeQuestion').append(images);
+    const answerImages=node('div');
+    answerImages.append(node('h4','해설 그림'),SCHFigure.preview(q,active?.answerFigure,true));
+    $('beforeQuestion').append(images,answerImages);
     $('beforeQuestion').parentElement.scrollTop=0;
   }
   function showChanges(){
@@ -148,7 +151,10 @@
       return different;
     });
     const figureChanged=!same(crop?.read()||[],active?.figure||[]);
-    $('beforeQuestion').lastElementChild.classList.toggle('changed',figureChanged);
+    const answerFigureChanged=!same(answerCrop?.read()||[],active?.answerFigure||[]);
+    $('beforeQuestion').children[4].classList.toggle('changed',figureChanged);
+    $('beforeQuestion').children[5].classList.toggle('changed',answerFigureChanged);
+    if(answerFigureChanged)changed.push('해설 그림');
     if(figureChanged)changed.push('문제 그림');
     $('editChanges').textContent=changed.length?'변경한 항목 · '+changed.join(', '):'현재 문항과 같습니다.';
     return changed;
@@ -191,6 +197,7 @@
   };
   function fill(d){
     crop=SCHFigure.mount($('editFigure'),q,d?.figure??active?.figure);
+    answerCrop=SCHFigure.mount($('editAnswerFigure'),q,d?.answerFigure??active?.answerFigure,true);
     const missing=d?.stemMissing??!!q.stemMissing;
     lastStem=missing?q.stem:(d?.stem??q.stem);
     $('editStemMissing').checked=missing;
@@ -228,7 +235,7 @@
   function proposalCurrent(p){
     if(p.manual||p.basis!=null||p.revision!=null)return p.basis===originalHash&&p.revision===revision;
     const [stem,choices,answer,explanation]=currentFields();
-    return same(p.beforeFigure||[],active?.figure||[])&&p.before===explanation&&same(p.beforeAnswers,(answer||[]).slice().sort((a,b)=>a-b))&&
+    return same(p.beforeAnswerFigure||[],active?.answerFigure||[])&&same(p.beforeFigure||[],active?.figure||[])&&p.before===explanation&&same(p.beforeAnswers,(answer||[]).slice().sort((a,b)=>a-b))&&
       (p.beforeStem===undefined||p.beforeStem===stem)&&(!p.beforeChoices||same(p.beforeChoices,choices))&&
       (p.beforeAnswerMode===undefined||((p.beforeAnswerMode==='ungraded')===(answer===null)));
   }
@@ -340,6 +347,8 @@
     const stem=$('editStem').value.trim(),missing=$('editStemMissing').checked,choices=readChoices();
     const figure=crop.read();
     if(figure&&(figure.length||active?.figure))proposed.figure=figure;
+    const answerFigure=answerCrop.read();
+    if(answerFigure&&(answerFigure.length||active?.answerFigure))proposed.answerFigure=answerFigure;
     if(missing||stem!==(q.stem||'').trim())proposed.stem=stem;
     if(missing!==!!q.stemMissing)proposed.stemMissing=missing;
     if(!same(choices,q.choices)){
@@ -362,6 +371,7 @@
         node('p',patch?.explanation||sourceText(q)||'해설 없음','compare-explanation'));
       SCHFigure.previewStem(section.children[1],patch?.stem??q.stem);
       if(d.figure||active?.figure)section.children[1].after(SCHFigure.preview(q,patch?.figure));
+      if(d.answerFigure||active?.answerFigure)section.append(node('h4','해설 그림'),SCHFigure.preview(q,patch?.answerFigure,true));
       return section;
     }
     const panes=node('div',null,'preview-panes');
@@ -429,6 +439,7 @@
     if((d.stem??q.stem)===(active?.stem??q.stem)&&same(d.choices||q.choices,active?.choices||q.choices)&&
        !!d.stemMissing===!!(active?.stemMissing??q.stemMissing)&&same(before,after)&&
        (d.answerMode==='ungraded')===(active?.answerMode==='ungraded')&&
+       same(d.figure||[],active?.figure||[])&&same(d.answerFigure||[],active?.answerFigure||[])&&
        d.explanation===(active?.explanation||sourceText(q)).trim()&&same(d.references,active?.references||[]))
       throw Error('현재 문항과 같습니다. 제보된 부분을 수정해 주세요.');
     return api.sendProposal(report,item,d,expectedRevision);

@@ -67,6 +67,10 @@ def main():
     pm = next((s for s in data['subjects'] if s['id'] == 'pm'), None)
     if pm and any(q['no']=='424' and q.get('pdfPage')==185 and 'O, O, X, O, X' in q.get('originalQuestionText','') for q in pm['items']) and not any(q['no']=='424-1' for q in pm['items']):
         subjects['pm']['count'] += 1
+    su = next((s for s in data['subjects'] if s['id'] == 'su'), None)
+    if su:
+        numbers = {q['no'] for q in su['items']}
+        subjects['su']['count'] += sum(n in numbers and n+'-1' not in numbers for n in ('616','898'))
     for group,title,keys in [('lm','진단검사의학',['lm2','lm3','lm4']),
                              ('path_bucheon','부천 병리학',['path']),
                              ('path_cheonan','천안 병리학',['path_cheonan1','path_cheonan2'])]:

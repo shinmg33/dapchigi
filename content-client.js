@@ -31,7 +31,7 @@
   }
   // A timestamp, a new revision number or an inactive draft doesn't change what the student reads.
   const visibleCorrection = d => d?.enabled
-    ? JSON.stringify([d.stem,d.choices,d.stemMissing,d.explanation,d.reason,d.references,d.answerMode,d.answers,d.reporterName,d.editorName,d.figure]) : null;
+    ? JSON.stringify([d.stem,d.choices,d.stemMissing,d.explanation,d.reason,d.references,d.answerMode,d.answers,d.reporterName,d.editorName,d.figure,d.answerFigure]) : null;
   async function apply(rows, persist = false) {
     const run = ++serial, next = new Map();
     await Promise.all(rows.map(async d => {

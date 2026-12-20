@@ -32,7 +32,10 @@ def pattern():
         groups.append(part)
     assert all(any(re.fullmatch(p,k) for p in groups) for k in keys)
     clauses=["key.matches('"+p+"')" for p in groups]
-    # The published import is immutable. restoreExams adds this one split record.
+    # restoreExams reuses the imported pages for the split records.
+    if {'su~616','su~898'} <= keys:
+        i=next(i for i,g in enumerate(groups) if g.startswith('^su~'))
+        clauses[i]="key in ['su~616-1','su~898-1'] || "+clauses[i]
     if 'pm~424' in keys and 'pm~424-1' not in keys:
         i=next(i for i,g in enumerate(groups) if g.startswith('^pm~'))
         clauses[i]="key=='pm~424-1' || "+clauses[i]

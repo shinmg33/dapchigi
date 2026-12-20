@@ -107,6 +107,21 @@ const base=process.env.DAPCHIGI_BASE_URL;
   assert.equal(await page.locator('#list .card').first().getAttribute('data-sid'),'path');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   console.log('Verified the 2013 O/X, 2014 MCQ, independent answers and both campus routes.');
+  await openItem('subject=pm&question=285&year=');
+  const heat=page.locator('#q285');
+  assert.equal(await heat.locator('.explain img').count(),0);
+  await heat.getByRole('button',{name:'해설 보기',exact:true}).click();
+  const answerImage=heat.locator('.explain .source-clip img[alt*="해설 그림"]').first();
+  await answerImage.scrollIntoViewIfNeeded();await answerImage.evaluate(img=>img.decode());
+  assert.match(await answerImage.getAttribute('src'),/pm\/p0131\.webp/);
+  assert.doesNotMatch(await heat.locator('.explain').innerText(),/추출된 원문에는 추가/);
+  await openItem('subject=su&question=898-1&year=');
+  assert.equal(await page.locator('#list .card .choice').count(),5);
+  assert.equal(await page.locator('#list .card .question-figures img').count(),2);
+  assert.equal(await page.locator('#total').innerText(),'982');
+  await openItem('subject=su&question=616-1&year=');
+  assert.match(await page.locator('#list .card .stem-zone').innerText(),/FAP/);
+  console.log('Verified PM exam 9 image and independent surgery questions 616-1 and 898-1.');
   // Isolated offline cache. Re-selecting the same answer after a choice
   // edit must not render a second copy of the unchanged solution.
   const solution=page.locator('#q271 .explain');

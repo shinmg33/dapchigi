@@ -148,14 +148,15 @@ async function test(browser,url){
   assert.match(await detail.locator('.rp-context').textContent(),/^산과 115번/);
   assert.match(await detail.locator('.rp-request p').textContent(),/문항 전체 검토 요청/);
   await emit([{phase:'write',submitted:-250000,at:-240000}]);await stage('검토 지연');
-  await emit([writing]);await stage('수정안 작성 중');
+  await emit([{...writing,submitted:-5000}]);await stage('수정안 작성 중');
   assert.equal(await detail.locator('li[aria-current=step] b').innerText(),'작성');
   assert.equal(await detail.locator('time[datetime]').count(),3);
   assert.equal(await detail.locator('.rp-answer').isVisible(),false);
   assert.equal(await chip.locator('.current').evaluate(e=>getComputedStyle(e).animationName),'none');
   await check([320,390,720,830,961,1110,1111,1168,1280,1500,390]);
   await page.keyboard.press('Escape');
-  await page.locator('#reportProgress[aria-expanded="false"]:focus').waitFor();
+  await stage(null);await page.locator('#openAccount:focus').waitFor();
+  await emit([{...writing,phase:'retry',submitted:-5000,at:4500}]);await stage(null);
   await emit([writing,other]);await stage('접수 완료');
   assert.equal(await chip.locator('.rp-count').textContent(),'+1');
   await chip.click();
@@ -248,7 +249,13 @@ async function test(browser,url){
   await emit([request,otherRequest]);
   assert.ok(!await detail.isVisible());
   assert.deepEqual(await votes(),[]);
-  await chip.click();
+  assert.equal(await page.locator('#reportUnread').textContent(),'1');
+  assert.match(await chip.locator('.rp-question').innerText(),/114번/);
+  await page.locator('#openAccount').click();
+  await page.locator('button[aria-controls=reportInbox]').click();
+  const parked=page.locator('#accountReports [data-key="ob~115"]');
+  await parked.locator('summary').click();
+  await parked.getByRole('button',{name:'수정안 확인하기',exact:true}).click();
   await emit([request,otherRequest],{fromCache:true});
   assert.ok(await agree.isDisabled() && await hold.isDisabled());
   await emit([request,otherRequest]);
@@ -256,7 +263,8 @@ async function test(browser,url){
   assert.deepEqual(await votes(),[['reports/owner~ob~115','O',proposal.id]]);
   assert.ok(await agree.isDisabled()&&await hold.isDisabled());
   assert.doesNotMatch(await detail.locator('h2').innerText(),/반영했어요/);
-  await emit([{...request,vote:'O',voteId:proposal.id,at:3000},otherRequest]);await stage('반영 대기');
+  await emit([{...request,vote:'O',voteId:proposal.id,at:3000},otherRequest]);
+  assert.match(await detail.locator('h2').innerText(),/반영 동의/);
   assert.ok(!await agree.isVisible());
   await emit([applied,otherRequest]);await stage('문항 반영 완료');
   await detail.locator('select').selectOption('ob~114');
@@ -266,7 +274,7 @@ async function test(browser,url){
   assert.ok(!await hold.isVisible());
   assert.deepEqual((await votes()).at(-1),['reports/owner~ob~114','admin',otherRequest.proposal.id]);
   await page.keyboard.press('Escape');
-  await page.locator('#reportProgress[aria-expanded=false]').waitFor();
+  await page.locator('#reportProgress[aria-expanded=false]').waitFor({state:'attached'});
   // A new proposal for the same question is a fresh popup. A stale screen
   // cannot approve it after a competing account action or resubmission.
   const newer={...request,at:10000,proposal:{...proposal,id:'6b25e341-65d5-4494-8811-488d88001387'}};
@@ -379,15 +387,43 @@ async function test(browser,url){
   await later.click();
   await detail.waitFor({state:'hidden'});
 
-  // Explicitly waiting hides only this request. Closing with X is reversible.
-  const waiting=detail.getByRole('button',{name:'관리자 확인 기다리기',exact:true});
+  // Both manual dismissal and explicit waiting silence this submission.
+  // A delayed initial server snapshot must not revive the receipt.
   const toast=page.locator('#reportNotice');
+  const closeNotice=toast.getByRole('button',{name:'제보 알림 닫기'});
+  await login('quick-close');
+  await page.locator('.report-question').first().click();
+  await copy.check();await submit.click();await closeNotice.click();
+  await emit([{status:'open',at:2000}]);await stage(null);
+  await emit([active]);await stage(null);
+  await emit([writing]);await stage(null);
+  await emit([{phase:'decision',at:5500}]);await stage(null);assert.ok(await toast.isHidden());
+  await emit([{phase:'admin',at:5600}]);await stage(null);assert.ok(await toast.isHidden());
+  await emit([other,writing]);await stage('접수 완료');
+  assert.ok(await chip.locator('.rp-count').isHidden());
+  await chip.click();
+  await detail.getByRole('button',{name:'닫고 문제 풀기'}).click();await stage(null);
+  await page.reload();await login('quick-close');await emit([other,writing]);await stage(null);
+  await emit([{phase:'clarify',at:6000,note:'확인할 그림은 어디에 있나요?'},other]);
+  await stage('추가 설명 요청');await closeNotice.click();await stage(null);
+  assert.equal(await page.locator('#reportUnread').textContent(),'');
+  await emit([{phase:'clarify',at:7000,note:'수정 내용을 알려주세요.'},other]);
+  await stage('추가 설명 요청');await closeNotice.click();await stage(null);
+  await emit([{...request,submitted:0,at:8000}]);await stage('수정안 도착');await closeNotice.click();
+  await stage(null);await emit([{...request,submitted:0,at:8500}]);await stage(null);
+  await emit([{...newer,submitted:0,at:9000}]);await stage('수정안 도착');await notice.waitFor();
+  await closeNotice.click();await stage(null);assert.deepEqual(await votes(),[]);
+  await emit([{status:'open',submitted:10000,at:10000}]);await stage('접수 완료');
+  await page.locator('.report-question').first().click();await page.locator('#reportClose').click();
+  await stage(null);
+  await emit([{phase:'decision',submitted:10000,at:12000}]);await stage(null);
+  assert.ok(await toast.isHidden());
+  console.log('Verified explicit close across delayed receipt, review, retries, handoff, new replies and replacement drafts.');
+  const waiting=detail.getByRole('button',{name:'관리자 확인 기다리기',exact:true});
   const decision={no:'207',phase:'decision',at:6500,category:'기타',message:'그림 범위 수정'};
   await login('waiter');await emit([decision]);
   await toast.waitFor();await stage('관리자 확인 대기');
   await chip.click();await detail.locator('header button').click();
-  await detail.waitFor({state:'hidden'});await stage('관리자 확인 대기');
-  await chip.click();await waiting.click();
   await detail.waitFor({state:'hidden'});await stage(null);
   await toast.waitFor({state:'hidden'});
   assert.equal(await page.locator('#accountReports .inbox-item').count(),1);
@@ -404,7 +440,7 @@ async function test(browser,url){
   await page.locator('#accountReports').getByRole('button',{name:'검수 화면 열기'}).click();
   await waiting.waitFor();
   assert.match(await detail.locator('.rp-context').textContent(),/207번/);
-  await page.keyboard.press('Escape');await detail.waitFor({state:'hidden'});await stage(null);
+  await waiting.click();await detail.waitFor({state:'hidden'});await stage(null);
   assert.deepEqual(await votes(),[]);
   await login('another-waiter');await emit([decision]);await stage('관리자 확인 대기');
   await login('waiter');await emit([decision]);await stage(null);
@@ -421,7 +457,9 @@ async function test(browser,url){
   await emit([{...decision,submitted:14000,at:15000}]);await stage('관리자 확인 대기');
   await login('spacing-reader');
   const spacing={no:'211',phase:'decision',submitted:19000,at:20000,category:'해설',message:'[원문 검토] 원문 자체의 정답이나 해설을 검토해 주세요. 띄어쓰기 고쳐주세요'};
-  await emit([spacing]);await stage('수정안 확인');
+  await emit([{...spacing,phase:'review'}]);await stage('AI 검토 중');
+  await chip.click();await detail.locator('header button').click();await stage(null);
+  await emit([{...spacing,at:21000}]);await stage('수정안 확인');
   await chip.click();
   await detail.getByText('띄어쓰기 7곳',{exact:true}).waitFor();
   assert.match(await detail.locator('.rp-before .rp-question-text').innerText(),/황산마 그네슘/);
@@ -433,6 +471,7 @@ async function test(browser,url){
   assert.match(await page.locator('#rfStem').inputValue(),/투여 4시간/);
   await page.locator('#rfClose').click();
   await waiting.click();await stage(null);
+  await emit([{...spacing,at:22000}]);await stage(null);assert.ok(await toast.isHidden());
   await emit([{...spacing,submitted:24000,at:25000,message:'그림을 고쳐주세요'}]);
   await stage('관리자 확인 대기');await chip.click();
   assert.equal(await detail.locator('.rp-spaces').count(),0);

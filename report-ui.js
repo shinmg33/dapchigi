@@ -189,7 +189,10 @@
     dialog.querySelector('.report-fields').scrollTop=0;
     if(!matchMedia('(pointer: coarse)').matches)(dialog.querySelector('input[type=radio]:checked')||choices[0]).focus({preventScroll:true});
   }};
-  $('reportClose').onclick=()=>dialog.close();
+  $('reportClose').onclick=()=>{
+    if(!busy&&current)window.SCHReport.closeProgress?.(current);
+    dialog.close();
+  };
   dialog.addEventListener('close',()=>{if(dialog.open)return;clearTimeout(countdown);++session;opener?.focus({preventScroll:true});});
   input.addEventListener('input',()=>{saveDraft();buttons();});
   $('reportMore').onclick=()=>{extra=true;buttons();input.focus();};
@@ -222,6 +225,7 @@
     const kind=kinds[choices.value], text=input.disabled?'':input.value.trim();
     const message=[prefix(),text].filter(Boolean).join('\n');
     const sentSession=session,sentKey=draftKey(),sentOwner=owner,question=current;
+    const previousSubmission=window.SCHReport.find?.(question)?.lastSubmittedAt?.toMillis?.()||0;
     saveDraft();
     const sentDraft=draftValue(),remaining=draftValue(true);
     busy=true;buttons();$('reportStatus').textContent='서버에 제출 중…';
@@ -235,12 +239,13 @@
       }catch{}
       if(sentOwner!==owner||owner!==api.state.user?.uid)return;
       cooldown=Date.now()+10000;
-      if(sentSession===session){
+      const closed=sentSession!==session||!dialog.open;
+      if(!closed){
         $('reportForm').reset();
         $('reportStatus').textContent='제보를 접수했습니다.';
         dialog.close();
       }else buttons();
-      window.dispatchEvent(new CustomEvent('sch:report-sent',{detail:{sid:question.sid,no:question.no}}));
+      window.dispatchEvent(new CustomEvent('sch:report-sent',{detail:{sid:question.sid,no:question.no,previousSubmission,closed}}));
     }
     catch(e){
       if(sentSession!==session)return;
@@ -301,6 +306,10 @@
        (p.stemMissing===true&&p.answers.length)||(p.answerMode==='ungraded'&&p.answers.length))return null;
     if(p.figure!==undefined||p.beforeFigure!==undefined){
       if(!C.validFigure(p.figure)||!C.validFigure(p.beforeFigure)||JSON.stringify(p.figure)!==JSON.stringify(p.patch?.figure))return null;
+    }
+    if(p.answerFigure!==undefined||p.beforeAnswerFigure!==undefined||p.patch?.answerFigure!==undefined){
+      if(!C.validFigure(p.answerFigure)||!C.validFigure(p.beforeAnswerFigure)||
+          JSON.stringify(p.answerFigure)!==JSON.stringify(p.patch?.answerFigure))return null;
     }
     return p;
   }
@@ -399,6 +408,7 @@
     if(answerText(p.answers,p.answerMode)!==answerText(p.beforeAnswers,p.beforeAnswerMode))labels.push('정답·채점');
     if(JSON.stringify(p.figure)!==JSON.stringify(p.beforeFigure))labels.push('문제 그림');
     if(p.before!==p.explanation)labels.push('해설');
+    if(JSON.stringify(p.answerFigure)!==JSON.stringify(p.beforeAnswerFigure))labels.push('해설 그림');
     return labels.join(' · ');
   }
   // Align on the unchanged characters so a space is visible even on a
@@ -456,6 +466,7 @@
       choices.forEach((s,i)=>line((i+1)+'. '+s,p.beforeChoices[i]!==p.choices[i]));
       line(answerText(correct,after?p.answerMode:p.beforeAnswerMode),answerText(p.answers,p.answerMode)!==answerText(p.beforeAnswers,p.beforeAnswerMode));
       if(p.before!==p.explanation)line((after?p.explanation:p.before)||'해설 없음',true);
+      if(p.answerFigure)card.append(node('strong','해설 그림'),SCHFigure.preview(q,after?p.answerFigure:p.beforeAnswerFigure,true));
       box.append(card);
     }
     box.append(node('p',p.reason));
@@ -573,6 +584,7 @@
           <div id="rfChoices"></div>
           <label class="rf-toggle"><input type="checkbox" id="rfUngraded">채점 보류</label>
           <label>해설<textarea id="rfExplanation" rows="5" maxlength="40000"></textarea></label>
+          <div id="rfAnswerFigure"></div>
           <label>수정 이유 (선택)<textarea id="rfReason" rows="2" maxlength="1000" placeholder="원문과 다른 부분이나 근거를 적어 주세요."></textarea></label>
         </fieldset>
         <label><span id="rfCaption"></span><textarea id="rfText" rows="4" maxlength="4000" placeholder="예) 82쪽에는 그림과 보기만 있고 질문 문장이 없습니다."></textarea></label>
@@ -587,6 +599,7 @@
       message=find('#rfText'), send=find('#rfSubmit'), status=find('#rfStatus');
     const nickname=find('#rfNickname');
     const crop=edit?SCHFigure.mount(find('#rfFigure'),base,proposal?.patch?.figure??q.adminCorrection?.figure):null;
+    const answerCrop=edit?SCHFigure.mount(find('#rfAnswerFigure'),base,proposal?.patch?.answerFigure??q.adminCorrection?.answerFigure,true):null;
     // Put validation messages in the visible footer, including on mobile.
     form.noValidate=true;
     function warn(text,target){
@@ -705,12 +718,15 @@
         !same(q.answer.slice().sort((a,b)=>a-b),ungraded.checked?[]:answers)||explanation.value.trim()!==original||
         (!q.answer.length&&!q.stemMissing&&q.adminCorrection?.answerMode!=='ungraded'&&ungraded.checked&&ungraded.dataset.chosen);
       const figure=crop.read(),figureChanged=!same(figure||[],q.adminCorrection?.figure||[]);
-      if(!changed&&!figureChanged)throw Error('발문, 그림, 보기, 정답 또는 해설에서 바꿀 내용을 입력해 주세요.');
+      const answerFigure=answerCrop.read(),answerChanged=!same(answerFigure||[],q.adminCorrection?.answerFigure||[]);
+      if(!changed&&!figureChanged&&!answerChanged)throw Error('발문, 그림, 보기, 정답 또는 해설에서 바꿀 내용을 입력해 주세요.');
       const d={explanation:explanation.value||(!original?'별도로 작성된 해설이 없습니다.':''),reason:find('#rfReason').value.trim()||
-        (figureChanged?(C.hiddenFigure(figure)?'문제 그림 없음으로 변경':figure.length?'원문 '+figure[0]+'쪽 문제 그림 복원':'기본 문제 그림으로 복원'):missing.checked?'발문 미복원으로 채점 보류':direct?'커뮤니티 직접 수정':'제보자가 작성한 수정안'),
+        (answerChanged?(C.hiddenFigure(answerFigure)?'해설 그림 삭제':answerFigure.length?'원문 '+answerFigure[0]+'쪽 해설 그림 복원':'기본 해설 그림으로 복원'):
+         figureChanged?(C.hiddenFigure(figure)?'문제 그림 없음으로 변경':figure.length?'원문 '+figure[0]+'쪽 문제 그림 복원':'기본 문제 그림으로 복원'):missing.checked?'발문 미복원으로 채점 보류':direct?'커뮤니티 직접 수정':'제보자가 작성한 수정안'),
         answerMode:ungraded.checked?'ungraded':'replace',answers:ungraded.checked?[]:answers,
         references:proposal?.references||q.adminCorrection?.references||[]};
       if(figure&&(figure.length||q.adminCorrection?.figure))d.figure=figure;
+      if(answerFigure&&(answerFigure.length||q.adminCorrection?.answerFigure))d.answerFigure=answerFigure;
       if(prompt!==(base.stem||'').trim()||missing.checked)d.stem=prompt;
       if(missing.checked||base.stemMissing)d.stemMissing=missing.checked;
       if(!same(choices,base.choices))d.choices=choices;
@@ -848,7 +864,7 @@
     badge();
   }
   function badge(){
-    const n=reports?.filter(r=>waitingForVote(r)||(r.moderatorNote && !seen(r))).length || 0;
+    const n=reports?.filter(r=>(waitingForVote(r)||(r.moderatorNote && !seen(r)))&&!progress?.quiet(r)).length || 0;
     const count=$('reportUnread')||$('accountBadge');
     count.hidden=!n;
     count.textContent=n?String(n):'';
@@ -910,32 +926,54 @@
       return subjectNames.get(SCHSubjects.viewId(r.sid))+' '+SCHSubjects.number(question)+'번';
     }
     const finished=r=>r.status==='resolved'||r.status==='dismissed';
-    // Waiting is a local notification preference, never a vote or a report update.
-    // Only the current submission is muted. Replies and new offers bypass it.
+    // Mute just the submission the learner closed. A progress timestamp can
+    // change on every worker retry, so only a reply or a real draft breaks silence.
     const waitKey=r=>'sch.report.wait.'+r.uid+'.'+key(r);
     const waitFallback=new Map();
+    function storeWait(id,marker){
+      try{localStorage.setItem(id,marker);waitFallback.delete(id);}
+      catch{waitFallback.set(id,marker);}
+    }
+    function draftTag(r){
+      if(waitingForVote(r))return r.proposal.id;
+      if(step(r)!=='decision')return '';
+      const draft=reviewDraft(r);
+      return draft?'local-'+(draft.localSpacing?'spacing':'choice')+'-'+(api.corrections.get(key(r))?.revision||0):'';
+    }
     function waitingQuietly(r){
-      if(!needsReview(r))return false;
       const id=waitKey(r);
       let marker=waitFallback.get(id);
       if(!marker)try{marker=localStorage.getItem(id);}catch{}
       if(!marker)return false;
-      const [submission,when]=marker.split('/');
-      return Number(submission)===received(r) && (!r.moderatorNote||Number(when)===updated(r));
+      // The submit transaction can finish before its first inbox snapshot.
+      if(marker.startsWith('pending/')){
+        if(received(r)<=Number(marker.slice(8)))return false;
+        marker=received(r)+'/0/';
+        storeWait(id,marker);
+      }
+      const [submission,when,closedDraft]=marker.split('/');
+      if(Number(submission)!==received(r)||r.moderatorNote&&Number(when)!==updated(r))return false;
+      const draft=draftTag(r);
+      return !draft||draft===closedDraft;
     }
     function waitForAdmin(r){
-      const id=waitKey(r),marker=received(r)+'/'+updated(r);
-      try{localStorage.setItem(id,marker);waitFallback.delete(id);}
-      catch{waitFallback.set(id,marker);}
+      if(!r||r.uid!==uid||!received(r))return;
+      storeWait(waitKey(r),[received(r),updated(r),draftTag(r)].join('/'));
       if(noticeKey===key(r))dismiss();
+      badge();
     }
+    window.SCHReport.closeProgress=q=>{
+      const r=window.SCHReport.find(q);
+      if(!r||r.moderatorNote||draftTag(r))return;
+      waitForAdmin(r);paint();
+    };
     window.addEventListener('storage',e=>{
       if(!uid||!e.key?.startsWith('sch.report.wait.'+uid+'.'))return;
       waitFallback.delete(e.key);
       const r=reports?.find(item=>waitKey(item)===e.key);
       if(!r)return;
       if(noticeKey===key(r)&&waitingQuietly(r))dismiss();
-      paint();
+      badge();paint();
     });
     // Older items, including unread legacy replies, stay available in 내 제보.
     const recent=r=>received(r)>0 && updated(r)>=received(r) && !waitingQuietly(r) &&
@@ -980,6 +1018,11 @@
             SCHFigure.previewStem(field,stem);
             const choices=beforeSide?p.beforeChoices:p.choices??p.beforeChoices;
             if(choices?.length)field.append(node('div',questionText('',choices,false)));
+          }
+          const explanation=get(selector+' p');
+          if(p.answerFigure){
+            explanation.hidden=false;
+            explanation.append(node('strong','해설 그림'),SCHFigure.preview(api.originals.get(key(r)),beforeSide?p.beforeAnswerFigure:p.answerFigure,true));
           }
           if(p.figure){
             field.hidden=false;
@@ -1030,6 +1073,7 @@
         if((p.manual&&p.revision!==(api.corrections.get(key(r))?.revision||0))||
            (p.beforeStem!==undefined&&p.beforeStem!==(q.stem||''))||
            JSON.stringify(p.beforeFigure||[])!==JSON.stringify(q.adminCorrection?.figure||[])||
+           JSON.stringify(p.beforeAnswerFigure||[])!==JSON.stringify(q.adminCorrection?.answerFigure||[])||
            (p.beforeChoices&&JSON.stringify(p.beforeChoices)!==JSON.stringify(q.choices))){
           get('.rp-vote-status').textContent='수정안 작성 후 문항이 바뀌었어요. 관리자에게 검수를 맡겨 주세요.';return;
         }
@@ -1055,17 +1099,29 @@
     readNotice.type=hideNotice.type='button';
     hideNotice.setAttribute('aria-label','제보 알림 닫기');
     notice.append(readNotice,hideNotice);document.body.append(notice);
-    let noticeTimer,noticeKey='';
+    let noticeTimer,noticeKey='',noticeReport=null,receipt=null;
     function dismiss(){
-      clearTimeout(noticeTimer);notice.hidden=true;noticeKey='';readNotice.textContent='';
+      clearTimeout(noticeTimer);notice.hidden=true;noticeKey='';noticeReport=receipt=null;readNotice.textContent='';
     }
     function notify(r,title){
-      dismiss();noticeKey=key(r);
+      dismiss();noticeKey=key(r);noticeReport=r;
       readNotice.replaceChildren(node('strong',title),node('span',name(r)+' · 진행 상황 보기'));
       notice.hidden=false;live.textContent=name(r)+' · '+title;
       noticeTimer=setTimeout(dismiss,12000);
     }
-    hideNotice.onclick=dismiss;
+    function quietReceipt(q,previousSubmission){
+      const r=window.SCHReport.find(q);
+      // Closing an acknowledgement must not consume an unseen answer.
+      const marker=r&&received(r)>previousSubmission?received(r)+'/0/':'pending/'+previousSubmission;
+      storeWait(waitKey({uid,sid:q.sid,no:q.no}),marker);
+      badge();paint();
+    }
+    hideNotice.onclick=()=>{
+      const r=noticeReport, pending=receipt;
+      dismiss();
+      if(pending)quietReceipt(r,pending.previousSubmission);
+      else if(r){waitForAdmin(r);paint();}
+    };
     readNotice.onclick=()=>{
       const r=reports?.find(item=>key(item)===noticeKey);
       dismiss();if(r)open(r);
@@ -1073,8 +1129,12 @@
     window.addEventListener('sch:report-sent',e=>{
       const q=api.questions.get(key(e.detail));
       if(!uid||!q)return;
-      const text=reports?.find(r=>key(r)===key(q));
-      if(!text||!waitingForVote(text))notify(q,'제보를 접수했어요. 결과가 오면 알려드릴게요.');
+      const {previousSubmission=0,closed}=e.detail;
+      if(closed)return quietReceipt(q,previousSubmission);
+      const r=window.SCHReport.find(q);
+      if(r&&received(r)>previousSubmission&&(draftTag(r)||r.moderatorNote||waitingQuietly(r)))return;
+      notify(q,'제보를 접수했어요. 결과가 오면 알려드릴게요.');
+      receipt={previousSubmission};
     });
     function open(r){
       dismiss();
@@ -1102,7 +1162,7 @@
       clearTimeout(nextUpdate);
       feedback?.sync();
       // A hidden report can still be opened explicitly from 내 제보.
-      const choices=(reports||[]).filter(r=>recent(r)||(panel.open&&key(r)===selected&&(appliedFor(r)||needsReview(r))));
+      const choices=(reports||[]).filter(r=>recent(r)||(panel.open&&key(r)===selected));
       const r=choices.find(v=>key(v)===selected)||choices.find(waitingForVote)||choices[0];
       if(!r){
         if(panel.open)panel.close();
@@ -1125,7 +1185,7 @@
       const next=slowAt(r)||millis(r.automation?.retryAt);
       if(next>Date.now()&&next-Date.now()<86410000)nextUpdate=setTimeout(paint,next-Date.now()+100);
       const muted=offline||stage==='retry'||label==='검토 지연';
-      chip.hidden=false;chip.dataset.phase=offline?'offline':stage;
+      chip.hidden=waitingQuietly(r);chip.dataset.phase=offline?'offline':stage;
       chip.classList.toggle('is-paused',muted);
       chip.querySelector('.rp-symbol').replaceChildren(icon(offline?'refresh':glyph));
       chip.querySelector('.rp-question').textContent=name(r);
@@ -1179,25 +1239,31 @@
       get('.rp-answer p').textContent=r.moderatorNote||'';
       get('footer a').href=questionUrl(r);
       get('footer a').textContent=applied?'수정한 문항 보기':'문제 보기';
-      action.textContent=failed&&navigator.onLine?'다시 연결':done?'확인':waitingForVote(r)?'나중에':needsReview(r)?'관리자 확인 기다리기':manualReply?'닫기':'접고 문제 풀기';
+      action.textContent=failed&&navigator.onLine?'다시 연결':done?'확인':waitingForVote(r)?'나중에':needsReview(r)?'관리자 확인 기다리기':manualReply?'닫기':'닫고 문제 풀기';
     }
     chip.onclick=()=>open(current);
     select.onchange=()=>{markRead(current);selected=select.value;paint();};
-    get('header button').onclick=()=>panel.close();
+    function closeCurrent(){
+      if(panel.open&&current&&sameReport(current)){
+        waitForAdmin(current);markRead(current);
+      }
+      panel.close();
+    }
+    get('header button').onclick=closeCurrent;
     action.onclick=()=>{
       if(failed&&navigator.onLine)return subscribe(true);
-      if(panel.open&&needsReview(current)&&sameReport(current))waitForAdmin(current);
-      panel.close();
+      closeCurrent();
     };
-    panel.onclick=e=>{if(e.target===panel)panel.close();};
+    panel.onclick=e=>{if(e.target===panel)closeCurrent();};
+    panel.oncancel=e=>{e.preventDefault();closeCurrent();};
     panel.onclose=()=>{
       if(panel.open || !selected)return;
-      markRead(current);selected='';
+      selected='';
       chip.setAttribute('aria-expanded','false');
       paint();
       (chip.hidden?$('openAccount'):chip)?.focus({preventScroll:true});
     };
-    return {paint,reset(){dismiss();offered.clear();voting.clear();},open};
+    return {paint,quiet:waitingQuietly,reset(){dismiss();offered.clear();voting.clear();},open};
   }
   const brand=document.querySelector('#topbar .brand');
   const progress=brand&&window.SCHUI?tracker(brand):null;
@@ -1210,8 +1276,8 @@
     const name=node('strong',window.SCHSubjects.number(q)+'번 · '+q.source);
     summary.append(state,name,node('small',r.category+' · '+date));
     box.append(summary);
-    if(progress&&(waitingForVote(r)||appliedFor(r)||needsReview(r))){
-      const inspect=node('button',appliedFor(r)?'반영된 수정 전후 보기':needsReview(r)?'검수 화면 열기':'수정안 확인하기');
+    if(progress&&(r.status==='open'||r.status==='reviewing'||appliedFor(r))){
+      const inspect=node('button',appliedFor(r)?'반영된 수정 전후 보기':needsReview(r)?'검수 화면 열기':waitingForVote(r)?'수정안 확인하기':'진행 상황 보기');
       inspect.type='button';if(waitingForVote(r))box.classList.add('unread');
       inspect.onclick=()=>{
         if(uid!==r.uid || !box.isConnected)return;

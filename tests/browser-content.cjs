@@ -510,6 +510,28 @@ const errors=[],pages=[];let browser,env;
      SCHContentCore.explanationOf(q)===SCHContentCore.explanationOf(base)&&q.adminCorrection.reporterName==='문항검토자';
  }));
  console.log('Verified seven spacing fixes on approval and unchanged answers on second device.');
+ // A picture-only direct edit of the explanation stays out of the exam.
+ await learner.goto(base+'?subject=pm&question=285');
+ await learner.locator('#q285 .report-question').click();
+ await learner.getByRole('button',{name:'내가 직접 고치기',exact:true}).click();
+ const pane=panel.locator('#rfAnswerFigure');
+ await pane.locator('summary').click();
+ assert.equal(await pane.locator('select').inputValue(),'131');
+ await pane.getByRole('button',{name:'숫자로 해설 영역 지정'}).click();
+ await submit.click();
+ await panel.locator('.rf-after .crop-result img').waitFor();
+ assert.match(await panel.locator('#rfPreview strong').first().innerText(),/변경 항목 +해설 그림$/);
+ await submit.click();
+ await panel.getByText('문항에 반영했어요',{exact:true}).waitFor();
+ await panel.locator('#rfClose').click();
+ await reader.goto(base+'?subject=pm&question=285');
+ await reader.waitForFunction(()=>window.SCHContent?.questions.get('pm~285')?.adminCorrection?.answerFigure?.[0]===131);
+ assert.equal(await reader.locator('#q285 .corrected-answer-figure').count(),0);
+ await reader.locator('#q285').getByRole('button',{name:'해설 보기',exact:true}).click();
+ await reader.locator('#q285 .explain .corrected-answer-figure img').waitFor();
+ assert.equal(await reader.locator('#q285 .admin-correction').count(),0);
+ assert.deepEqual(await reader.evaluate(()=>{const q=SCHContent.questions.get('pm~285');return [q.answer,q.adminCorrection.figure||[],q.adminCorrection.answerFigure,q.gradingVersion===SCHContent.originals.get('pm~285').gradingVersion]}),[[4],[],[131,1000,2500,9000,7500],true]);
+ console.log('Verified answer-only crop preview, direct publication, hidden until reveal, and unchanged grade on another device.');
  // Administrator sign-out removes private report content and editor drafts from DOM.
  await learner.evaluate(()=>firebase.auth().signOut());
  await learner.waitForFunction(()=>document.querySelector('#accountUid').textContent==='');

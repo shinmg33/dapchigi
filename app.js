@@ -936,7 +936,8 @@
     if (!original) return true;
     const before = window.SCHContentCore.explanationOf(original);
     const normalize = text => text.trim().replace(/\r\n?/g,'\n');
-    return normalize(edit.explanation) !== normalize(before || '별도로 작성된 해설이 없습니다.');
+    if(!before && ['별도로 작성된 해설이 없습니다.','원문 해설 없음'].includes(normalize(edit.explanation)))return false;
+    return normalize(edit.explanation) !== normalize(before);
   }
 
   function renderCard(item) {
@@ -1228,7 +1229,15 @@
       ]));
       // Only source-derived text is primary. Old bundled model prose is retired.
       const originalText = isSingle() && reading ? reading.trim(item,'originalAnswerText') : item.originalAnswerText;
-      const sourceText = item.learnerExplanation || item.questionExplanation || item.recoveredExplanation || originalText || '';
+      const selectedAnswer = d?.answerFigure;
+      const answerCrop = selectedAnswer?.length && window.SCHContentCore.answerFigurePage(item,selectedAnswer);
+      const defaultArt = !selectedAnswer?.length;
+      const answerImages = defaultArt ? (item.images_a||[]).filter(src=>!item.sourceTableImages?.explanation?.includes(src)) : [];
+      const answerFigures = defaultArt ? item.answerFigures||[] : [];
+      const rawText = item.learnerExplanation || item.questionExplanation || item.recoveredExplanation || originalText || '';
+      const placeholder = /추출된 원문에는 추가 텍스트 설명이 없습니다\./;
+      const minimalText = !rawText || placeholder.test(rawText) || /^\s*(?:정?답\s*[:.)]?\s*)?[①-⑳\d, ]+\s*번?\s*[.)]?\s*(?:해설\s*[:)]?)?\s*$/.test(rawText);
+      const sourceText = answerCrop && placeholder.test(rawText) ? rawText.split(placeholder)[0].trim() : rawText;
       const answerTables = sourceText === originalText
         ? visibleTables(item.sourceTables?.explanation,sourceText,item.originalAnswerText) : item.sourceTables?.explanation;
       const zone = item.learnerExplanation ? 'learner-explain' : item.questionExplanation ? 'question-explain' : item.recoveredExplanation ? 'recovered-explain' : 'source-explain';
@@ -1303,14 +1312,19 @@
       if (item.editorialReview && item.originalAnswerText && item.bodyHtml) sourceSection.append(el('details',{class:'previous-question'},[
         el('summary',{},'정리 전 원문 글·기존 형광펜'),el('div',{'data-hl-zone':'explain',html:item.bodyHtml}),
       ]));
-      if (item.images_a?.length) sourceSection.append(el('div', {class:'images'}, item.images_a.filter(src=>!item.sourceTableImages?.explanation?.includes(src)).map(src=>
+      // Answer artwork never goes in the question, even when the answer is revised.
+      if(answerCrop)expWrap.append(el('div',{class:'answer-figure corrected-answer-figure'},
+        renderSourceFigure(answerCrop,item.no+'번 해설 그림')));
+      if (answerImages.length) sourceSection.append(el('div', {class:'images'}, answerImages.map(src=>
         zoomImage(src, `${item.no}번 해설 이미지`))));
       const answerSource = renderSourcePanel(item, true);
       if (answerSource) {
         sourceSection.append(answerSource);
-        if(continuedAnswer(item)&&!editedSolution&&isSingle())answerSource.open=true;
+        if(!editedSolution && isSingle() && (continuedAnswer(item) ||
+          (minimalText && defaultArt && !answerImages.length && !answerFigures.length && item.sourceAnswerPages?.length)))
+          answerSource.open=true;
       }
-      for (const [i,figure] of (item.answerFigures || []).entries()) {
+      for (const [i,figure] of answerFigures.entries()) {
         sourceSection.append(renderSourceFigure(figure, `${item.no}번 해설 그림 ${i+1}`));
       }
       for (const paper of item.otherPapers || []) {

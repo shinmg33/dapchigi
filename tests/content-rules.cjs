@@ -105,6 +105,11 @@ setLogLevel('silent');
  await assertFails(direct(a,{revision:5,...large,figure:[],editorName:'다른학생'}));
  await assertSucceeds(direct(a,{revision:5,...large,figure:[]}),'restore original figure');
  await assertFails(direct(a,{revision:6,...large}));
+ for(const answerFigure of [null,'https://example.org',{},['hidden',1],[0,10,10,100,100],[1,0,0,45,100],[2,1,0,10001,300]])
+   await assertFails(direct(a,{revision:6,...large,answerFigure}));
+ await assertSucceeds(direct(a,{revision:6,...large,answerFigure:crop}),'answer-only crop');
+ await assertSucceeds(direct(a,{revision:7,...large,answerFigure:['hidden']}),'hide only the explanation picture');
+ await assertSucceeds(direct(a,{revision:8,...large,answerFigure:[]}),'restore only the explanation picture');
  await assertSucceeds(getDoc(doc(admin,publicPath+'/history/2')));
  await assertFails(submit(a,{...report,no:'test-review'},true,'reports/reporter~an~test-review'));
  await assertFails(submit(guest));await assertFails(submit(b));await assertFails(submit(a,report,false));await assertFails(submit(unverified,{...report,uid:'unverified'},true,'reports/unverified~an~pdf-0340'));
@@ -203,6 +208,12 @@ setLogLevel('silent');
  }
  const cropOnly={...patch,stem:proposal.beforeStem,choices:proposal.beforeChoices,answers:proposal.beforeAnswers,
    explanation:proposal.before,figure:crop};
+ const {figure:ignored,...noQuestionImage}=cropOnly;
+ const answerOffer=await pending('pdf-0317','reporter',{...noQuestionImage,answerFigure:crop},{beforeAnswerFigure:[]});
+ await assertFails(answerOffer.post(a,{change:{answerFigure:corner}}));
+ await assertFails(answerOffer.post(a,{omit:['answerFigure']}));
+ await assertFails(answerOffer.post(a,{receipt:{appliedProposal:{...answerOffer.p,answerFigure:corner}}}));
+ await assertSucceeds(answerOffer.post(a),'approval for the exact displayed explanation picture');
  const figureOffer=await pending('pdf-0312','reporter',cropOnly,{beforeFigure:[]});
  await assertFails(figureOffer.post(a,{change:{figure:corner}}));
  await assertFails(figureOffer.post(a,{omit:['figure']}));

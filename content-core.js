@@ -52,18 +52,21 @@
     const [page,x,y,right,bottom]=value;
     return page>=1&&page<=1000&&x>=0&&y>=0&&right<=10000&&bottom<=10000&&right-x>=50&&bottom-y>=50;
   }
-  function figurePage(q,figure,documents=globalThis.DAPCHIGI?.sourceDocuments){
+  function figurePage(q,figure,documents=globalThis.DAPCHIGI?.sourceDocuments,answer=false){
     if(hiddenFigure(figure))return null;
     // Restore both CTG traces in the shipped question, also on a fresh offline install.
     // A later correction takes precedence. Resetting returns to this source crop.
-    if((figure==null||Array.isArray(figure)&&!figure.length)&&q?.sid==='ob'&&String(q.no)==='207'&&q.sourceDocument==='ob.pdf')
+    if(!answer&&(figure==null||Array.isArray(figure)&&!figure.length)&&q?.sid==='ob'&&String(q.no)==='207'&&q.sourceDocument==='ob.pdf')
       figure=[109,716,4070,8332,6400];
     if(!validFigure(figure)||!figure.length)return null;
     const src=documents?.[q?.sourceDocument]?.pages?.[figure[0]-1];
     if(typeof src!=='string'||!/^assets\/sources\/[\w/-]+\.webp$/.test(src))return null;
     const page=figure[0];
-    const size=q.sourcePages?.find(p=>p.page===page)?.size||q.sourcePages?.[0]?.size||[595,842];
+    const size=q.sourceAnswerPages?.find(p=>p.page===page)?.size||q.sourcePages?.find(p=>p.page===page)?.size||q.sourcePages?.[0]?.size||[595,842];
     return {src,page,size,rect:figure.slice(1).map((n,i)=>n*size[i%2]/10000)};
+  }
+  function answerFigurePage(q,value) {
+    return figurePage(q,value,undefined,true);
   }
   function normalize(draft, choiceCount) {
     const explanation = String(draft.explanation || '').trim();
@@ -72,9 +75,9 @@
     const answerMode = draft.answerMode;
     const answers = answerMode === 'replace' ? [...new Set(draft.answers || [])].sort((a,b)=>a-b) : [];
     const edits = {};
-    if(Object.hasOwn(draft,'figure')){
-      if(!validFigure(draft.figure))throw Error('원문 그림의 페이지와 선택 범위를 확인해 주세요.');
-      edits.figure=draft.figure.slice();
+    for(const field of ['figure','answerFigure'])if(Object.hasOwn(draft,field)){
+      if(!validFigure(draft[field]))throw Error('원문 그림의 페이지와 선택 범위를 확인해 주세요.');
+      edits[field]=draft[field].slice();
     }
     if (Object.hasOwn(draft,'stem')) {
       if (typeof draft.stem !== 'string' || !draft.stem.trim() || draft.stem.trim().length > 8000)
@@ -107,7 +110,328 @@
   }
   // pm.pdf p.185 contains two independent exams in one imported record.
   // Retain the original ID/hash so published corrections still apply to the MCQ.
+  // The public surgery scans are 595.32 by 841.92 PDF points. Reuse the
+  // existing media URLs so the same crops work offline and in the worker.
+  function surgeryRegion(page,top,bottom,left=0,right=595.32){
+    return {src:'assets/sources/su/p'+String(page).padStart(4,'0')+'.webp',page,
+      size:[595.32,841.92],rect:[left,top,right,bottom]};
+  }
+  // Verify the exact text import before moving a boundary or a grading key.
+  const surgerySources={
+    '615':['1ghccnn','2022 3학년 외과학 / 02-18번'],  // pp.306–307
+    '617':['18js8k6','2015 3학년 외과학 / 2-38번'],   // pp.307–308
+    '644':['1o5ds8z','2025 4학년 외과학 / 38번'],     // pp.318–320
+    '646':['fjqzij','2015 3학년 외과학 / 1-37번'],    // p.321
+    '843':['egfqxm','2023 3학년 외과학 / 02-27번'],   // p.411
+    '844':['7flxfg','2017 2학년 소화기학 / 4번'],      // p.412 also lists surgery 15-42
+    '897':['2ysprx','2025 3학년 외과학 / 01-31번'],   // p.438
+    '899':['6syear','2021 3학년 외과학 / 2-01번']     // pp.440–441
+  };
+  function restoreSurgeryNeighbor(q){
+    const no=String(q.no);
+    if(q.sourceDocument!=='su.pdf'||q.sid&&q.sid!=='su'||!Object.hasOwn(surgerySources,no))return q;
+    const [signature,source]=surgerySources[no];
+    if(readingId(JSON.stringify([q.stem,q.choices,q.answer,q.originalQuestionText,q.originalAnswerText]))!==signature)return q;
+    const patch={source,header:(q.header||'').replace(q.source,source)};
+    if(no==='644'){
+      // p.319 shows the CT on the left, then the endoscopy. The printed
+      // answer and the subsequent fourth-year annotation on p.320 disagree.
+      patch.stem=q.stem.replace(/ \/ \([가-힣]{3}\) \/ /,' / ');
+      patch.images=['assets/img/su/p0644_2.webp','assets/img/su/p0644_1.webp'];
+      patch.header=source;
+      patch.answer=[];patch.manualReview=true;patch.flag=true;
+      patch.gradingVersion='su-644-source-conflict-v1';
+      patch.answerResolution={previousAnswer:q.answer.slice(),
+        note:'합본 319쪽의 답은 ①이고 320쪽의 4학년 38번 추가 해설은 ③을 제시합니다. 두 기록이 달라 자동 채점을 보류합니다.'};
+    }
+    if(no==='843'){
+      patch.stem=q.stem.replace('반발압통 이','반발압통이').replace('혈액검사 는','혈액검사는')
+        .replace('알칼 리','알칼리').replace('아밀라아 제','아밀라아제');
+      patch.sourceAnswerPages=[surgeryRegion(411,525,591)];
+    }
+    if(no==='897'){
+      // The original embedded JPEG has two panels. Only the first was printed.
+      patch.stem=q.stem.replace(/ \/ \([가-힣]{3}\)$/,'');
+      patch.questionFigureRegions=[surgeryRegion(438,203,504,71,224)];
+    }
+    if(no==='899'){
+      // The last line is the printed key. The full explanation starts on
+      // p.440 before that key and continues around two figures on p.441.
+      const [question,explanation]=q.originalQuestionText.split('\n해설\n');
+      patch.originalQuestionText=question;
+      patch.originalAnswerText=q.originalAnswerText+'\n\n'+explanation;
+      patch.learnerExplanation=patch.originalAnswerText;
+      patch.learnerReview={reason:'문제 부분으로 들어간 합본 440~441쪽 해설을 복원했습니다.',source:{document:q.sourceDocument,page:440}};
+      patch.priorReading={...q.priorReading,'learner-explain':q.learnerExplanation};
+      patch.sourcePages=[surgeryRegion(440,278.82,508)];
+      patch.sourceAnswerPages=[surgeryRegion(440,508,841.92),surgeryRegion(441,0,519.56)];
+      patch.sourceAnswerStartPage=440;patch.questionSourceAfterAnswer=false;
+      // The scan has just a dash at ③. Do not invent its wording.
+      patch.choices=q.choices.slice();patch.choices[2]='원문 보기 미복원';
+      patch.priorReading['revised-ch-2']=q.choices[2];
+    }
+    if(patch.stem&&patch.stem!==q.stem)patch.priorReading={...q.priorReading,stem:q.stem};
+    if(patch.stem||patch.choices||patch.answer)patch.importBasis=q.importBasis||[q.stem,q.choices,q.answer];
+    return {...q,...patch};
+  }
+  function restoreSurgeryExams(subjects){
+    const items=subjects.find(s=>s.id==='su')?.items;
+    if(!items)return;
+    for(const q of items){
+      const restored=restoreSurgeryNeighbor(q);
+      if(restored!==q)Object.assign(q,restored);
+    }
+    function add(after,year,grade,number,section,stem,choices,answer,solution,pages,answerPages,figures=[]){
+      const no=after+'-1',index=items.findIndex(q=>String(q.no)===after&&q.sourceDocument==='su.pdf');
+      if(index<0||items.some(q=>String(q.no)===no||q.examTags?.some(t=>t.year===year&&t.grade===grade&&t.number===number)))return;
+      const source=year+' '+grade+'학년 외과학 / '+number+'번';
+      const text=[stem,...choices.map((choice,i)=>String.fromCodePoint(0x2460+i)+' '+choice)].join('\n');
+      items.splice(index+1,0,{sid:'su',no,section,year,source,examTags:[{year,grade,number}],header:source,
+        stem,choices,answer:[answer],originalQuestionText:text,originalAnswerText:solution,
+        mode:year>=2024?'A':'B',flag:false,manualReview:false,structured:true,legacySource:true,headerHtml:'',bodyHtml:'',
+        pdfPage:pages[0].page,sourceAnswerStartPage:answerPages[0].page,sourceMatch:'tag',sourceDocument:'su.pdf',
+        sourcePages:pages,sourceAnswerPages:answerPages,questionFigureRegions:figures,explanationPolicy:'source-first-v1'});
+    }
+    // 16-45 is distinct from 15-2-38 on the following page. Both the
+    // age range at ① and the order of the next two choices differ.
+    add('616',2016,'4','45','결장직장의 용종, 유전성결장암증후군',
+      '가족성 선종성 용종증(FAP)과 유전성 비용종성 대장암(HNPCC)에서 추천되는 선별 검사 내용 중 맞는 것은?',[
+        '가족성 선종성 용종증의 경우 10~12세부터 매년 대장 내시경을 시행한다',
+        '유전성 비용종성 대장암의 경우 30세부터 2년마다 대장 내시경을 시행한다.',
+        '가족성 선종성 용종증의 경우 40세부터 매년 상부 위장관 내시경을 시행한다.',
+        '유전성 비용종성 대장암의 경우 40세부터 자궁 내막암에 대한 선별 검사를 매년 시행한다.',
+        '유전성 비용종성 대장암의 경우 50세부터 담낭과 담도암에 대한 선별 검사를 매년 시행한다.'
+      ],1,'답: 1.\n해설:\nFAP : 10~15세부터 매년 대장내시경 #17 정확히는 sigmoidoscopy\nHNPCC : 20~25세부터 1~2년 간격으로 대장 내시경.\n추가적으로 자궁내막/난소, 비뇨기 초음파 검사, 위내시경을 30~35세부터 1~2년 간격으로 시행.',
+      [surgeryRegion(307,551.12,660)],[surgeryRegion(307,660,744.95)]);
+    // 25-01-46 has two images on p.439 and choices ③–⑤ before the
+    // answer box on p.440. The related 2022/2023 questions are on p.442.
+    add('898',2025,'3','01-46','급성 동맥 폐쇄',
+      '59세 남자가 걷다가 갑작스러운 우측 종아리 통증과 뻣뻣해지는 느낌을 느껴 내원하였다. 발을 보니 좌측에 비해 창백하였고 족배동맥(발등동맥) 맥박이 느껴지지 않았다. 혈압은 150/89 mmHg, 맥박은 100회/분 체온은 36.6°C이었다. 환자에서 촬영한 심전도검사와 컴퓨터단층혈관조영 사진은 다음과 같았다. 진단은?',
+      ['버거씨 병','레이노병','베흐체트','급성동맥폐쇄증','결절다발동맥염'],4,
+      '답: 4번\nEKG를 보면 Afib을 관찰할 수 있고, Angio 상에서 Rt. Popliteal a. 부위 혈류가 관찰되지 않는 소견이 있습니다. 즉 Afib에 의해 혈전이 발생하여 해당 부위를 막은 것을 유추할 수 있고,\n*급성 동맥 폐쇄의 증상 (6P): pain, pallor, paresthesia, paralysis, pulselessness, poikilothermia (=cold sensation)\n환자는 6P 중 pain, pallor, paralysis, pulselessness를 호소하고 있습니다.',
+      [surgeryRegion(439,314.82,841.92),surgeryRegion(440,0,133)],[surgeryRegion(440,133,232)],
+      [surgeryRegion(439,370.8,640,71.5,266.5),surgeryRegion(439,640,739.5,71.5,266.5)]);
+  }
+
+  // Public source pages checked against the individual reports, Dec 2026.
+  // Keep original publication fingerprints and attach evidence to the exam.
+  const reviewedDec = {'pm~285':'p7pex4','su~616':'lfqd9a','su~645':'dg56uw','su~843-2':'69iih2','su~898':'1t8ya7r'};
+  function restoreReviewedSource(q){
+    const id=key(q.sid,q.no);
+    if(!reviewedDec[id]||q.sourceDocument!==q.sid+'.pdf'||q.importBasis)return q;
+    const importBasis=[q.stem,q.choices,q.answer];
+    if(readingId(JSON.stringify(importBasis))!==reviewedDec[id])return q;
+    const page=(n,rect)=>{
+      const ref=[...q.sourcePages,...q.sourceAnswerPages].find(p=>p.page===n);
+      return {...ref,rect};
+    };
+    const out={...q,importBasis,header:q.source,sourceCombined:false};
+    if(id==='pm~285'){
+      out.sourcePages=[page(131,[0,81,594.75,203])];
+      out.sourceAnswerPages=[page(131,[39,203,546,615])];
+      out.answerFigures=[page(131,[49,238,398,582])];
+      out.learnerExplanation='답 ④ · 중추성 체온 조절 기능 장애, 열사병';
+      out.explanationOrigin='2022 직업환경의학 9번 · 합본 131쪽';
+      return out;
+    }
+    const reference=(title,url)=>{out.editorialReview={references:[{title,url}]};};
+    const exam=q.examTags[0];
+    out.header=out.source=exam.year+' '+exam.grade+'학년 외과학 / '+exam.number+'번';
+    out.gradingVersion='review-246-'+id;
+    out.explanationOrigin='원문 대조 · 2026년 12월 20일';
+    if(id==='su~616'){
+      out.sourcePages=[page(307,[0,235.21,595.32,377])];
+      out.sourceAnswerPages=[page(307,[62,388,535,495])];
+      out.answer=[2];
+      out.originalAnswerText='합본 답란 ⑤. 같은 해설에서는 게실염 진단에 CT가 가장 유용하다고 설명합니다.';
+      out.learnerExplanation='② 복부·골반 CT(APCT)\n좌하복부 통증과 발열로 급성 게실염이 의심됩니다. 항생제 치료 48시간 뒤에도 발열이 지속되므로 농양이나 천공 등 합병증을 평가합니다. 정맥 조영 복부·골반 CT가 적절합니다.';
+      out.answerResolution={note:'합본 307쪽 답란은 ⑤ MRI로 적혀 있으나, 같은 문항의 해설과 ACR 권고에 근거해 ②로 채점합니다. 공식 정답은 확인되지 않았습니다.'};
+      reference('ACR · 좌하복부 통증 및 게실염, 항목 2·3','https://gravitas.acr.org/ACPortal/TopicNarrative?topicId=20');
+    }else if(id==='su~898'){
+      out.stem='34세 남성이 고혈압, 당뇨병, 만성콩팥병으로 좌상완의 인조혈관을 통해 투석 중이다. 1주 전부터 투석 부위의 열감, 고름, 발열, 오한이 있다. 의식은 명료하며 활력징후는 정상이다. 처치는?';
+      out.images=[];out.questionFigureRegions=[];out.answer=[5];
+      out.sourcePages=[q.sourcePages[0],page(439,[0,0,595.32,185])];
+      out.sourceAnswerPages=[page(439,[60,191,535,260])];
+      out.sourceAnswerStartPage=439;
+      out.originalAnswerText=out.learnerExplanation='⑤ 인조혈관 제거\n투석용 인조혈관 감염입니다. 합본에서는 단순 배액만으로는 감염원을 제거할 수 없으므로 인조혈관을 제거하여 감염을 조절한 뒤 새 혈관 통로를 마련하는 것으로 설명합니다.';
+      reference('ESVS · 인조혈관 감염 지침, 투석용 혈관 접근로','https://ourarchive.otago.ac.nz/view/delivery/64OTAGO_INST/12461275540001891/13462235940001891#page=48');
+    }else{
+      out.answer=[];out.flag=true;out.manualReview=true;
+      if(id==='su~645'){
+        out.images=[];
+        out.questionFigureRegions=[page(321,[193,80,401,235]),page(321,[150,235,445,379])];
+        out.stem=q.stem.split(' / ').at(-1);
+        out.learnerExplanation='합본 321쪽에는 ② 좌측 결장반절제술이 기재되어 있습니다. ④ 전방절제술을 제안한 이견은 병변이 구불결장에 있다는 해석에 근거합니다. 절제 범위를 결정하려면 종양의 위치와 림프혈관 배액 영역을 확인해야 합니다. 현재 복원된 영상과 지문만으로는 두 수술 중 하나를 확정하기 어렵습니다.';
+        out.answerResolution={note:'합본 답 ②와 ④라는 이견이 있어 채점을 보류합니다. 유사 문항의 영상은 다릅니다.'};
+        reference('ASCRS · 결장암 수술의 절제 범위','https://fascrs.org/ascrs/media/files/downloads/Clinical%20Practice%20Guidelines/cpg_treatment_of_colon_cancer.pdf#page=4');
+      }else{
+        out.stem='음주력이 있는 34세 남성이 2일 전부터 복통과 구토를 호소한다. 3개월 전 급성 췌장염으로 치료받았다. CT에서 췌장 두부에 커다란 단일 농양이 보였다. 치료 방법은?';
+        out.learnerExplanation='합본 411~412쪽은 ④ 경피적 배농으로 적고 있습니다. 증상이 있는 성숙한 가성낭종이 위나 십이지장에 인접해 있다면 ② 내시경적 배농을 고려합니다. 벽으로 둘러싸인 괴사에서도 내시경적 배액과 경피적 배액 모두 초기 접근법이 될 수 있습니다. 발병 후 3개월이라는 정보만으로 병변의 종류와 접근 경로를 확정할 수 없습니다.';
+        out.answerResolution={note:'합본 답 ④와 복원 의견 ②가 다릅니다. 원래 CT와 ① 보기가 없어 채점을 보류합니다.'};
+        reference('대한소화기내시경학회 · 췌장 주위 액체저류의 내시경 치료 지침','https://www.e-ce.org/upload/pdf/ce-2021-185.pdf#page=6');
+        out.editorialReview.references.push({title:'AGA · 췌장 괴사 관리 권고 7·8',url:'https://pubmed.ncbi.nlm.nih.gov/31479658/'});
+      }
+    }
+    out.originalQuestionText=[out.stem,...out.choices.map((v,i)=>String.fromCodePoint(0x2460+i)+' '+v)].join('\n');
+    if(out.stem!==q.stem)out.priorReading={...q.priorReading,stem:q.stem};
+    return out;
+  }
+
+  // Manually aligned to the public page images. The label detects changed
+  // imports. The original SHA-256 basis remains the publication guard.
+  // [import label, source page of answer, top, split, bottom, ...]
+  // Where the question begins on the previous page, keep that first crop.
+  const reviewedPages = {
+    'pm~60': ['170ykmz',35,116,232,334,6],
+    'pm~71': ['mg99nf',39,293,405,490,6],
+    'pm~79': ['6u5g0k',42,250,386,449],
+    'pm~80': ['1r3gtwh',43,121,233,335,24],
+    'pm~81': ['1cxghfi',43,337,465,721],
+    'pm~82': ['v7xywv',44,180,350,707,23],
+    'pm~93': ['1mzofdj',49,71,183,240,21],
+    'pm~95': ['q4st4a',49,467,611,669,6],
+    'pm~99': ['pvi4o2',51,0,201,266,6],
+    'pm~107': ['1r97u45',53,0,83,140,9],
+    'pm~111': ['wuwk1s',54,0,127,182,6],
+    'pm~112': ['ocnunh',54,188,297,426,6],
+    'pm~118': ['jjc6le',56,0,173,272,6],
+    'pm~120': ['mn7zmu',56,610,724,821,9],
+    'pm~142': ['1k9q7m2',65,609,724,771,16],
+    'pm~312': ['gavv1q',142,506,615,815],
+    'pm~314': ['qe7z0b',143,301,420,552],
+    'pm~317': ['11v69de',144,386,568,805],
+    'pm~319': ['1ttc3u0',145,314,457,568],
+    'pm~339': ['g71n94',154,78,266,330],
+    'pm~346': ['1yc1jlc',156,589,696,818],
+    'pm~350': ['i5yeip',158,65,186,331],
+    'pm~455': ['pvz1li',195,648,771,808],
+    'pm~530': ['djiel6',218,457,571,673],
+    'pm~555': ['95t3se',228,108,229,440],
+    'pm~556': ['3oljef',229,83,204,285],
+    'pm~557': ['1myyxf7',229,405,525,677],
+    'ob~54': ['1jeomrw',26,484,649,741],
+    'ob~316': ['5nys9g',166,276,481,730],
+    'og~329': ['8znyzd',170,0,27,443],
+  };
+
+  function restoreAuditedQuestion(q) {
+    const id=key(q.sid,q.no), row=reviewedPages[id];
+    if (!row || q.importBasis || q.adminCorrection) return q;
+    const [stamp,page,top,split,bottom,answerLine]=row;
+    if (readingId(JSON.stringify([q.sourceDocument,q.pdfPage,q.stem,q.choices,q.answer,
+      q.originalQuestionText,q.originalAnswerText,q.learnerExplanation,q.images,q.images_a]))!==stamp) return q;
+    const p=q.sourcePages?.find(v=>v.page===page)||q.sourceAnswerPages?.find(v=>v.page===page);
+    if (!p || p.src!=='assets/sources/'+q.sid+'/p'+String(page).padStart(4,'0')+'.webp') return q;
+    const crop=(y,end,x=0,right=p.size[0])=>({...p,rect:[x,y,right,end]});
+    const previous=['pm~99','pm~107','pm~111','pm~118','og~329'].includes(id);
+    const question=previous ? q.sourcePages.slice(0,1) : [];
+    if(id!=='og~329') question.push(crop(top,split));
+    const r={...q,importBasis:[q.stem,q.choices,q.answer],sourceCombined:false,sourcePageFallback:false,
+      pdfPage:question[0].page,sourcePages:question,sourceAnswerStartPage:page,sourceAnswerPages:[crop(split,bottom)]};
+    const lines=q.originalQuestionText.split('\n');
+    const exam=(year,grade,name,number,others=[])=>{
+      r.year=year;
+      r.source=year+' '+grade+'학년 '+name+' / '+number+'번';
+      r.examTags=[{year,grade,number},...others];
+      r.unnumbered=false;
+    };
+    const solution=text=>{
+      const previousText=q.learnerExplanation || q.originalAnswerText;
+      if (text!==previousText) r.priorReading={...r.priorReading,
+        [q.learnerExplanation?'learner-explain':'source-explain']:previousText};
+      r.learnerExplanation=r.originalAnswerText=text;
+    };
+    if (answerLine) {
+      const recovered=lines.slice(answerLine).join('\n').replaceAll('♘','었').replace(/\n\.$/,'').trim();
+      solution('답: '+q.answer.join(', ')+'번\n'+recovered);
+    }
+    const fifth={
+      'ob~54':'⑤ 정상 임신',
+      'ob~316':'⑤ 기존 고혈압이 단백뇨가 동반된 경우 (Pre-existing hypertension plus superimposed preeclampsia)',
+      'pm~314':'직업성 천식','pm~317':'크롬','pm~319':'페인트칠','pm~339':'⑤ Carbon disulfide',
+      'pm~346':'⑤ polychlorinated biphenyls (PCBs)',
+      'pm~350':'⑤ 파라퀴트 중독시 폐부종을 예방하기 위해 초기에 산소를 공급하는 것은 치료에 도움이 된다.',
+    }[id];
+    if(fifth){
+      if(q.choices.length!==4 || !q.originalAnswerText.endsWith(fifth))return q;
+      r.choices=[...q.choices,fifth.replace(/^⑤ /,'')];
+      solution(q.originalAnswerText.slice(0,-fifth.length).trimEnd());
+    }
+    switch(id){
+      case 'og~329':
+        r.editorialPreviousChoices=q.choices;
+        r.choices=[...q.choices.slice(0,3),'레이저치료','자궁절제술'];
+        break;
+      case 'ob~316':
+        r.images_a=[...q.images]; r.images=[]; break;
+      case 'pm~60': exam(2016,'1','예방의학 중간','24'); break;
+      case 'pm~79':
+        r.stem=[q.stem.slice(1),...q.choices.slice(0,3)].join(' / ');
+        r.choices=[]; r.answer=[]; r.shortAnswer=true; r.manualReview=true;
+        r.questionRevision='pm-79-written'; r.unnumbered=false;
+        solution('RR = (30/1,000) ÷ (10/1,000) = 3\n답 3');
+        break;
+      case 'pm~80': exam(2017,'1','예방의학 중간','7'); break;
+      case 'pm~81': r.answerFigures=[crop(553,687,109,475)]; break;
+      case 'pm~82':
+        exam(2015,'3','예방의학','9',[{year:2017,grade:'1',number:'11'}]);
+        // Two distinct stems share a single explanation on p.44.
+        r.relatedSourceExplanations=[...(q.relatedSourceExplanations||[]),{
+          no:q.no, text:lines.slice(17,23).join('\n'), source:lines[16]}];
+        break;
+      case 'pm~93':
+        exam(2013,'1','예방의학 기말','7');
+        r.section='2-6. 분야별 역학연구'; break;
+      case 'pm~95': r.stem=q.stem.replace('피료제로써','치료제로써'); break;
+      case 'pm~99':
+        exam(2013,'1','예방의학 기말','1');
+        r.questionFigureRegions=[crop(38,185,40,233)]; break;
+      case 'pm~107':
+        exam(2014,'1','예방의학 기말','3');
+        r.stem='우리나라의 사망 원인 중 증가 양상을 보이는 질환은? / 가. 뇌혈관질환 / 나. 자살 / 다. 운수사고 / 라. 악성신생물';
+        break;
+      case 'pm~111': r.questionFigureRegions=[crop(14,126,43,215)]; break;
+      case 'pm~120': exam(2016,'1','예방의학 중간','21'); break;
+      case 'pm~142': exam(2015,'3','예방의학','15'); break;
+      case 'pm~312':
+        r.choices=[...lines.slice(1,5),'카드뮴']; r.answer=[5]; r.manualReview=false; r.flag=false;
+        solution(q.originalAnswerText.replace(/\n카드뮴$/,''));
+        r.answerFigures=[crop(669,791,50,224)]; break;
+      case 'pm~339':
+        exam(2015,'1','예방의학 중간','24',[{year:2014,grade:'1',number:'12'}]); break;
+      case 'pm~346': exam(2015,'3','예방의학','30'); break;
+      case 'pm~350':
+        exam(2013,'4','예방의학','23',[{year:2013,grade:'1',number:'19'}]); break;
+      case 'pm~455':
+        exam(2016,'1','예방의학 기말','30'); r.answer=[3]; solution(lines[6]); break;
+      case 'pm~530':
+      case 'pm~555':
+      case 'pm~556':
+      case 'pm~557': {
+        const answer={'pm~530':2,'pm~555':3,'pm~556':1,'pm~557':4}[id];
+        const body=lines.slice(6,id==='pm~530'?7:8).join('\n');
+        r.choices=lines.slice(1,6).map(line=>line.replace(/^[①-⑤➃]\s*/,''));
+        r.answer=[answer]; r.answerText=String(answer); r.manualReview=false; r.flag=false;
+        solution('답: '+answer+'번\n'+body.replace(/답\s*[):]\s*[1-5]번?$/,'').replace(/([①-⑧])/g,'\n$1')
+          .replace(/(environment| x|policy|health) *([2-5]:)/g,'$1\n$2').trim());
+        if(id==='pm~530')r.section='건강증진과 보건교육';
+        else {
+          r.section='국제보건';
+          if(id!=='pm~556')exam(2015,'1','예방의학 기말',id==='pm~555'?'76':'78');
+        }
+        break;
+      }
+    }
+    if (r.stem!==q.stem) r.priorReading={...r.priorReading,[q.learnerPreviousQuestion?'learner-stem':'stem']:q.stem};
+    r.header=r.source;
+    r.originalQuestionText=[r.stem.replaceAll(' / ','\n'),...r.choices.map((v,i)=>String.fromCodePoint(0x2460+i)+' '+v)].join('\n');
+    // Only a changed answer or a different response type invalidates an attempt.
+    if (String(q.answer)!==String(r.answer)) r.gradingVersion='source-'+id+'-v1';
+    return r;
+  }
+
   function restoreExams(subjects){
+    restoreSurgeryExams(subjects);
     const items=subjects.find(s=>s.id==='pm')?.items;
     const index=items?.findIndex(q=>String(q.no)==='424');
     if(index==null||index<0||items.some(q=>q.no==='424-1'))return;
@@ -142,6 +466,8 @@
   // three table rows followed by two lines from the answer box. Match the
   // verified import only. Later exports and other years remain untouched.
   function sourceQuestion(q) {
+    q=restoreReviewedSource(q);
+    q=restoreAuditedQuestion(q);
     if(q.sid!=='pm'||String(q.no)!=='78'||q.sourceDocument!=='pm.pdf'||q.pdfPage!==42||
        q.source!=='2015 1학년 예방의학 중간 / 주1번'||q.year!==2015||
        q.stem!=='흡연과 심근경색증과의 관련성을 조사한 코호트 연구 결과이다. 비흡연자와 비교하여 흡연을 하는 사람들의 심근경색증 발생에 대한 비교 위험도는? / 하루 흡연량 | 심근경색증 발생군 | 정상군 | 계'||
@@ -172,6 +498,7 @@
   }
   function valid(d, q, hash) {
     if(d?.figure?.length&&!hiddenFigure(d.figure)&&!figurePage(q,d.figure))return false;
+    if(d?.answerFigure?.length&&!hiddenFigure(d.answerFigure)&&!answerFigurePage(q,d.answerFigure))return false;
     if (!d || d.sid !== q.sid || String(d.no) !== String(q.no) || d.basis !== hash || !Number.isSafeInteger(d.revision) || d.revision < 1 || typeof d.enabled !== 'boolean') return false;
     if (d.editorName !== undefined && (d.reporterName !== undefined || typeof d.editorName !== 'string' || !/^[가-힣a-zA-Z0-9_]{2,16}$/.test(d.editorName))) return false;
     if (d.choices && fixedChoices(q) && JSON.stringify(q.choices)!==JSON.stringify(d.choices)) return false;
@@ -230,10 +557,15 @@
   // to the immutable question, even when this is the second or later edit.
   function comparePatch(base,current,patch,category) {
     const beforeFigure=current.adminCorrection?.figure;
-    const clean=normalize(beforeFigure&&!Object.hasOwn(patch,'figure')?{...patch,figure:beforeFigure}:patch,base.choices.length);
+    const beforeAnswerFigure=current.adminCorrection?.answerFigure;
+    const clean=normalize({...(beforeFigure?{figure:beforeFigure}:{}),
+      ...(beforeAnswerFigure?{answerFigure:beforeAnswerFigure}:{}),...patch},base.choices.length);
+    if(clean.answerFigure?.length&&!hiddenFigure(clean.answerFigure)&&!answerFigurePage(base,clean.answerFigure))
+      throw Error('이 문항의 해설 원문에서 그림을 선택해 주세요.');
     if(clean.figure?.length&&!hiddenFigure(clean.figure)&&!figurePage(base,clean.figure))throw Error('이 문항의 원문에서 그림을 선택해 주세요.');
     if(base.shortAnswer&&clean.choices?.length)throw Error('원문이 주관식인 문항입니다. 표는 지문에, 계산식은 해설에 입력해 주세요.');
     const figures=clean.figure?{beforeFigure:beforeFigure||[],figure:clean.figure}:{};
+    if(clean.answerFigure)Object.assign(figures,{beforeAnswerFigure:beforeAnswerFigure||[],answerFigure:clean.answerFigure});
     const next=effective(base,{...clean,enabled:true});
     if(fixedChoices(base)&&JSON.stringify(base.choices)!==JSON.stringify(next.choices))
       throw Error('그림과 번호가 연결된 보기는 순서나 내용을 변경할 수 없어요.');
@@ -244,6 +576,7 @@
     const beforeAnswers=current.answer.slice().sort((a,b)=>a-b);
     const answers=next.answer.slice().sort((a,b)=>a-b);
     if(JSON.stringify(beforeFigure||[])===JSON.stringify(clean.figure||[]) &&
+       JSON.stringify(beforeAnswerFigure||[])===JSON.stringify(clean.answerFigure||[]) &&
        (current.stem||'').trim()===(next.stem||'').trim() &&
        !!current.stemMissing===next.stemMissing && JSON.stringify(current.choices)===JSON.stringify(next.choices) &&
        JSON.stringify(beforeAnswers)===JSON.stringify(answers) &&
@@ -295,6 +628,6 @@
       manualReview:ungraded ? true : replace ? false : base.manualReview,
       flag:ungraded ? true : replace ? false : base.flag, adminCorrection:active};
   }
-  return {key, validId, reference, normalize, basis, valid, effective, categories, statuses,validFigure,hiddenFigure,figurePage,sourceQuestion,
+  return {key, validId, reference, normalize, basis, valid, effective, categories, statuses,validFigure,hiddenFigure,figurePage,answerFigurePage,sourceQuestion,
     restoreExams, MISSING_STEM, missingPrompt, splitStatements, readingId, fixedChoices, explanationOf, comparePatch, detachedChoice, spacingDraft};
 });
