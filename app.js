@@ -662,10 +662,21 @@
       pos += len;
     }
     if (start != null && end != null && start > end) [start, end] = [end, start];
-    return start != null && end != null && end > start ? [start, end] : null;
+    if(start==null||end==null||end<=start)return null;
+    // Offsets remain in the original text on disk and on other devices.
+    for(const [at,size] of (root.stemGaps||[]).slice().reverse()){
+      if(start>=at)start+=size;
+      if(end>at)end+=size;
+    }
+    return [start,end];
   }
 
   function wrapZoneRange(root, start, end, color, idx) {
+    for(const [at,size] of root.stemGaps||[]){
+      if(start>at)start=Math.max(at,start-size);
+      if(end>at)end=Math.max(at,end-size);
+    }
+    if(start>=end)return;
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     const segs = [];
     let pos = 0, node;
@@ -1471,6 +1482,10 @@
       ]));
       else expWrap.append(el('a',{class:'theory-browse',href:'theory.html?'+new URLSearchParams({from})},'국시 이론에서 직접 찾기'));
       card.append(expWrap);
+    }
+    if(item.stemGaps){
+      const zone=card.querySelector('[data-hl-zone="'+stemZone(item)+'"]');
+      if(zone)zone.stemGaps=item.stemGaps;
     }
     applyCardHighlights(card, item.no);
     floatingAnswers?.register(card,item);

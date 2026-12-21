@@ -678,7 +678,7 @@
       return field;
     }
     if(edit){
-      const initial=proposal?{...q,stem:proposal.stem??q.stem,choices:proposal.choices??q.choices,
+      const initial=proposal?{...q,stem:C.questionText(q,proposal.stem)??q.stem,choices:proposal.choices??q.choices,
         stemMissing:proposal.stemMissing??q.stemMissing,answer:proposal.answers??q.answer}:q;
       const detected=C.missingPrompt(initial);
       const candidates=initial.choices.length||proposal?initial.choices:detected&&!locked?C.splitStatements(q):[];
@@ -986,7 +986,8 @@
     const popup=get('.rp-proposal');
     const localId=(r,p)=>key(r)+'~spacing~'+received(r)+'~'+updated(r)+'~'+p.revision;
     function showComparison(r){
-      const applied=appliedFor(r),p=applied||proposalFor(r)||reviewDraft(r);
+      const applied=appliedFor(r),raw=applied||proposalFor(r)||reviewDraft(r);
+      const p=raw&&{...raw,stem:C.questionText(r,raw.stem),beforeStem:C.questionText(r,raw.beforeStem)};
       const id=p?.localSpacing?localId(r,p):p?key(r)+'~'+(p.id||'recovery-'+(api.corrections.get(key(r))?.revision||0))+(applied?'~applied':''):'';
       const local=!!p?.localSpacing&&!p.id, canApprove=local||waitingForVote(r);
       const summary=get('.rp-summary');
@@ -1072,7 +1073,7 @@
       if(button.hasAttribute('data-edit-proposal')){
         const p=r.proposal, q=api.questions.get(key(r));
         if((p.manual&&p.revision!==(api.corrections.get(key(r))?.revision||0))||
-           (p.beforeStem!==undefined&&p.beforeStem!==(q.stem||''))||
+           (p.beforeStem!==undefined&&C.questionText(q,p.beforeStem)!==(q.stem||''))||
            JSON.stringify(p.beforeFigure||[])!==JSON.stringify(q.adminCorrection?.figure||[])||
            JSON.stringify(p.beforeAnswerFigure||[])!==JSON.stringify(q.adminCorrection?.answerFigure||[])||
            (p.beforeChoices&&JSON.stringify(p.beforeChoices)!==JSON.stringify(q.choices))){

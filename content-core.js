@@ -2787,10 +2787,95 @@
     items.splice(index+1,0,ox);
   }
 
+  // Only the reviewed signatures in these two imports are unlabelled.
+  // Match the same three-syllable tokens as the source, without publishing
+  // another roster. Medical labels such as (대조군) must survive verbatim.
+  const signatures=new Map([
+    ['su',new Set(['v6k7g','1brlnb7','ayurnb','359nlk','tkwd0k'])],
+    ['an',new Set(['lb8gbi','j8y1t7','dsrbb8','1uxpnz6','5y7uug'])]
+  ]);
+  function questionText(q,text) {
+    if(!text||typeof text!=='string')return text;
+    const known=signatures.get(q?.sid);
+    if(!known&&!/출\s*제\s*교\s*수|해\s*설\s*자|검토|작성자|교수님|prof\./i.test(text))return text;
+    // The second half of exam number 15-15 wrapped into the question.
+    if(q?.sid==='lm4'&&q.no==='pdf-0106')text=text.replace(/^15 (?=\(출제교수)/,'');
+    // Keep the line break or paragraph separator if text follows it.
+    const byline=/(\n| \/)?[ \t]*[（(]([^()（）]{2,36})[）)](\n?)/gu;
+    const clean=text.replace(byline,(whole,lead,inside,tail,index)=>{
+      const tag=inside.replace(/\s+/g,'');
+      const signed=known?.has(readingId(tag))&&/^[가-힣]{3}$/.test(tag);
+      const labelled=/^(?:(?:출제교수|작성자)[:：]?|(?:해설자|검토자?)[:：])\/?(?:\d{2})?[가-힣]{2,4}(?:또는[가-힣]{2,4}추정)?$/.test(tag);
+      const lecturer=(q?.sid==='uro'||q?.sid==='su')&&/^prof\.[가-힣]{3}$/i.test(tag);
+      if(!signed&&!labelled&&!lecturer){
+        if(q?.sid==='lm3')return whole.replace(/\([가-힣]{3} 교수님 (?=수혈 증례|학생 출제 문제)/,'(');
+        return whole;
+      }
+      const end=index+whole.length;
+      if(!index||end===text.length)return '';
+      if(tail)return tail;
+      if(lead===' /'&&text.startsWith(' / ',end))return '';
+      return lead||'';
+    });
+    if(q?.sid!=='ns')return clean;
+    return clean.replace(/(^|\n| \/ )(?:해설자|검토자)[ \t]*:[ \t]*[가-힣]{3}(?:, [가-힣]{3})?(?=$|\n| \/ )/g,'');
+  }
+  // A byline usually ends the prompt. Mid-sentence removals are limited
+  // to verified breaks before a table, lab panel, dialogue or citation.
+  const continuedStems=new Set([
+    'su~26','su~134','su~174','su~259','su~497','su~530','su~598','su~753','su~864','su~916',
+    'pm~915','uro~266','an~pdf-0130','an~pdf-0338','lm4~pdf-0106'
+  ]);
+  function cleanQuestion(q) {
+    const patch={};
+    const fields=['stem','source','header','headerHtml','originalQuestionText','searchText'];
+    // Examples copied into these explanations carry the same question labels.
+    if(q.sid==='pm'||q.sid==='og')fields.push('recoveredExplanation','originalAnswerText');
+    for(const field of fields){
+      if(field==='stem'&&!/[)）]\s*$/.test(q.stem)&&!continuedStems.has(key(q.sid,q.no)))continue;
+      const text=questionText(q,q[field]);
+      if(text!==q[field])patch[field]=text;
+    }
+    if(q.sid==='lm4'&&q.no==='pdf-0106'&&patch.stem&&q.source?.endsWith('15-'))patch.source=q.source+'15';
+    for(const field of ['previousQuestion','learnerPreviousQuestion','priorReading']){
+      const old=q[field];
+      if(!old)continue;
+      for(const [zone,text] of Object.entries(old)){
+        if(zone==='choices'&&Array.isArray(text)){
+          const values=text.map(v=>questionText(q,v)||v);
+          if(values.some((v,i)=>v!==text[i]))(patch[field]??={...old})[zone]=values;
+        }
+        if(!zone.endsWith('stem')&&!(q.sid==='pm'&&zone.endsWith('explain')))continue;
+        const cleaned=questionText(q,text);
+        if(cleaned!==text)(patch[field]??={...old})[zone]=cleaned;
+      }
+    }
+    if(!Object.keys(patch).length)return q;
+    // Preserve the immutable correction key and legacy highlighter offsets.
+    if(patch.stem){
+      patch.importBasis=q.importBasis||[q.stem,q.choices,q.answer];
+      const before=q.stem.replaceAll(' / ',''), after=patch.stem.replaceAll(' / ','');
+      const gaps=[];
+      for(let i=0,j=0;j<after.length;i++,j++){
+        const start=i;
+        while(i<before.length&&before[i]!==after[j])i++;
+        if(i===before.length)break;
+        if(i>start)gaps.push([j,i-start]);
+      }
+      if(gaps.length)patch.stemGaps=gaps;
+    }
+    return {...q,...patch};
+  }
+  // Match and split the unmodified import before removing bylines. Old
+  // corrections and worker proposals may still contain the original label.
+  function sourceQuestion(q,skipPageReview=false){
+    const item=restoredQuestion(q,skipPageReview);
+    return skipPageReview===true?item:cleanQuestion(item);
+  }
   // The 2015 short answer on pm.pdf p.42 was imported as five options:
   // three table rows followed by two lines from the answer box. Match the
   // verified import only. Later exports and other years remain untouched.
-  function sourceQuestion(q,skipPageReview=false) {
+  function restoredQuestion(q,skipPageReview=false) {
     if(q.pageReviewed||q.reviewSplit)return q;
     q=restoreReviewedSource(q);
     q=restoreAuditedQuestion(q);
@@ -2952,7 +3037,7 @@
     // The first published repair included the exam label inside the question.
     const labelOnly = base.questionRevision==='pm-424-mcq' &&
       active?.stem==='[2014년 1학년 예방의학 기말 27번] '+base.stem;
-    const stem = labelOnly ? base.stem : active?.stem ?? base.stem;
+    const stem = labelOnly ? base.stem : questionText(base,active?.stem) ?? base.stem;
     const choices = (active?.choices ?? base.choices).slice();
     const stemMissing = active?.stemMissing ?? (active?.stem ? false : !!base.stemMissing);
     const ungraded = active?.answerMode === 'ungraded' || stemMissing;
@@ -2961,15 +3046,16 @@
     const changed = JSON.stringify(answer.slice().sort((a,b)=>a-b)) !== JSON.stringify(base.answer.slice().sort((a,b)=>a-b));
     const edited = !sameGradingText(stem,base.stem) || choices.length!==base.choices.length ||
       choices.some((choice,i)=>!sameGradingText(choice,base.choices[i]));
-    const suffix = edited ? '-q'+readingId(JSON.stringify([stem,choices])) : '';
+    const suffix = edited ? '-q'+readingId(JSON.stringify([active?.stem??stem,choices])) : '';
     const gradingVersion = active && (edited || changed || ungraded)
       ? `admin-${active.basis}-${ungraded ? 'ungraded' : answer.join('-')}${suffix}` : base.gradingVersion;
     const equivalentGradingVersion = labelOnly && !changed && !edited && !ungraded
       ? 'admin-'+active.basis+'-4-q'+readingId(JSON.stringify([active.stem,choices])) : undefined;
     return {stem, choices, stemMissing, answer, gradingVersion, equivalentGradingVersion,
       manualReview:ungraded ? true : replace ? false : base.manualReview,
-      flag:ungraded ? true : replace ? false : base.flag, adminCorrection:active};
+      flag:ungraded ? true : replace ? false : base.flag,
+      adminCorrection:active?.stem&&active.stem!==stem&&!labelOnly?{...active,stem}:active};
   }
   return {occupationalIndex,collapseOccupational,key, validId, reference, normalize, basis, valid, effective, categories, statuses,validFigure,hiddenFigure,figurePage,answerFigurePage,sourceQuestion,
-    restoreExams, alignExamLabel, MISSING_STEM, missingPrompt, splitStatements, readingId, fixedChoices, explanationOf, comparePatch, detachedChoice, spacingDraft};
+    restoreExams, alignExamLabel, MISSING_STEM, missingPrompt, splitStatements, readingId, fixedChoices, explanationOf, comparePatch, detachedChoice, spacingDraft, questionText};
 });

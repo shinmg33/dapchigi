@@ -199,7 +199,7 @@
     crop=SCHFigure.mount($('editFigure'),q,d?.figure??active?.figure);
     answerCrop=SCHFigure.mount($('editAnswerFigure'),q,d?.answerFigure??active?.answerFigure,true);
     const missing=d?.stemMissing??!!q.stemMissing;
-    lastStem=missing?q.stem:(d?.stem??q.stem);
+    lastStem=missing?q.stem:(C.questionText(q,d?.stem)??q.stem);
     $('editStemMissing').checked=missing;
     $('editStem').value=missing?C.MISSING_STEM:lastStem;
     const choices=d?.choices??q.choices;
@@ -236,7 +236,7 @@
     if(p.manual||p.basis!=null||p.revision!=null)return p.basis===originalHash&&p.revision===revision;
     const [stem,choices,answer,explanation]=currentFields();
     return same(p.beforeAnswerFigure||[],active?.answerFigure||[])&&same(p.beforeFigure||[],active?.figure||[])&&p.before===explanation&&same(p.beforeAnswers,(answer||[]).slice().sort((a,b)=>a-b))&&
-      (p.beforeStem===undefined||p.beforeStem===stem)&&(!p.beforeChoices||same(p.beforeChoices,choices))&&
+      (p.beforeStem===undefined||C.questionText(q,p.beforeStem)===stem)&&(!p.beforeChoices||same(p.beforeChoices,choices))&&
       (p.beforeAnswerMode===undefined||((p.beforeAnswerMode==='ungraded')===(answer===null)));
   }
   function proposalDraft(p){

@@ -73,6 +73,28 @@ const base=process.env.DAPCHIGI_BASE_URL;
     await page.goto(base+'?view=single&filter=all&section=&query=&grade=&scopeAll=false&'+params);
     await page.locator('#list .card').first().waitFor();
   };
+  await openItem('subject=su&question=416&year=');
+  const surgery416=page.locator('#list .card[data-sid="su"][data-no="416"]');
+  assert.match((await surgery416.locator('.stem-zone').innerText()).trim(),/무엇인가\?$/);
+  assert.equal(await surgery416.locator('.choice').count(),5);
+  await page.evaluate(()=>{
+    const q=window.SCHContent.originals.get('su~416');
+    const tag=q.importBasis[0].slice(q.stem.length).trim();
+    if(!tag||[q.stem,q.source,q.originalQuestionText,q.searchText].some(s=>s?.includes(tag)))
+      throw Error('Unclean question text');
+    const data=JSON.parse(localStorage.getItem('dapchigi.highlights.v1')||'{}');
+    const original=window.SCHContent.originals.get('su~26').importBasis[0].replaceAll(' / ','');
+    const start=original.indexOf('WBC 19,500');
+    data.su={...data.su,26:[{zone:'stem',start,end:start+10,color:'yellow'}]};
+    localStorage.setItem('dapchigi.highlights.v1',JSON.stringify(data));
+  });
+  await openItem('subject=su&question=26&year=');
+  assert.equal(await page.locator('#q26 .stem-zone mark.hl').allTextContents().then(a=>a.join('')),'WBC 19,500');
+  await openItem('subject=pm&question=915&year=');
+  const pm915=await page.locator('#q915 .stem-zone').innerText();
+  assert.doesNotMatch(pm915,/해\s*설\s*자/);
+  assert.match(pm915,/A 지역과 B 지역/);
+  console.log('Verified clean question bylines, editable source, lab highlights and retained table on mobile.');
   await openItem('subject=pm&question=424&year=2014&yearMode=exact');
   const mc=page.locator('#list .card[data-no="424"]');
   assert.equal(await mc.locator('.choice').count(),5);
