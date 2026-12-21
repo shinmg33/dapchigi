@@ -314,6 +314,7 @@ const errors=[],pages=[];let browser,env;
  await whole.fill('[지문]\n잘못된 입력');
  await admin.locator('#publishAsAdmin').click();
  assert.match(await admin.locator('#combinedError').textContent(),/보기/);
+ assert(await admin.locator('#reviewConfirm').isHidden());
  await whole.fill('[지문]\n관리자가 고친 질문?\n[보기]\n첫 보기\n둘째 보기\n[해설]\n관리자 해설 <b>그대로</b>');
  await admin.locator('[name=answerMode][value=replace]').check();
  await admin.locator('#editAnswers input[value="1"]').check();
@@ -324,14 +325,28 @@ const errors=[],pages=[];let browser,env;
  assert.equal(await admin.locator('#correctionPreview b').count(),0);
  assert.equal(await anon.evaluate(async no=>(await SCHContent.db.doc('corrections/an~'+no).get({source:'server'})).exists,unsolved),false);
  await admin.locator('#publishAsAdmin').click();
+ const confirmReview=admin.getByRole('dialog',{name:'검수한 내용을 게시할까요?'});
+ assert(await confirmReview.isVisible());
+ assert.equal(await admin.locator('#reviewQuestion').innerText(),await admin.locator('#editorTitle').innerText());
+ assert.match(await admin.locator('#reviewChanges').innerText(),/보기/);
+ await admin.locator('#clearReviewNote').check();
+ await admin.keyboard.press('Escape');
+ await confirmReview.waitFor({state:'hidden'});
+ assert.equal(await anon.evaluate(async no=>(await SCHContent.db.doc('corrections/an~'+no).get({source:'server'})).exists,unsolved),false);
+ await admin.locator('#publishAsAdmin').click();
+ assert.equal(await admin.locator('#clearReviewNote').isChecked(),false);
+ await admin.locator('#clearReviewNote').check();
+ await admin.getByRole('button',{name:'게시하고 제보 완료'}).click();
  await admin.waitForFunction(()=>document.querySelector('#editorStatus').textContent.includes('관리자 검수로 게시했습니다'));
+ assert.match(await admin.locator('#editorStatus').innerText(),/기본 완료 문구를 지웠습니다/);
  assert(await anon.evaluate(async key=>{
    const r=(await SCHContent.db.doc('reports/'+key).get({source:'server'})).data();
    const d=(await SCHContent.db.doc('corrections/an~'+r.no).get({source:'server'})).data();
-   return r.adminReviewed&&r.status==='resolved'&&r.automation.phase==='applied'&&!r.proposal&&!r.vote&&
+   return r.adminReviewed&&r.status==='resolved'&&r.moderatorNote===''&&r.automation.phase==='applied'&&!r.proposal&&!r.vote&&
      r.appliedProposal.stem===d.stem&&d.stem==='관리자가 고친 질문?'&&d.choices.length===2&&
      d.answers[0]===1&&r.appliedRevision===d.revision&&d.revision===1;
  },reviewKey));
+ console.log('Verified in-page admin confirmation, cancel, explicit publication and cleared receipt.');
  const [studyTab]=await Promise.all([admin.context().waitForEvent('page'),admin.locator('#questionLink').click()]);
  await studyTab.waitForURL('**/*question='+unsolved);
  await admin.locator('#adminSubject').selectOption('an');
@@ -543,6 +558,39 @@ const errors=[],pages=[];let browser,env;
  assert.equal(await reader.locator('#q285 .admin-correction').count(),0);
  assert.deepEqual(await reader.evaluate(()=>{const q=SCHContent.questions.get('pm~285');return [q.answer,q.adminCorrection.figure||[],q.adminCorrection.answerFigure,q.gradingVersion===SCHContent.originals.get('pm~285').gradingVersion]}),[[4],[],[131,1000,2500,9000,7500],true]);
  console.log('Verified answer-only crop preview, direct publication, hidden until reveal, and unchanged grade on another device.');
+ // Test a decision with no proposed patch. A grade-only change must work on
+ // a narrow screen and keep the printed explanation and the approval credit.
+ const gradeNo=await admin.evaluate(()=>[...SCHContent.originals.values()].find(q=>q.sid==='su'&&
+   q.answer.length===1&&q.choices.length===5&&q.stem&&!q.stemMissing&&SCHContentCore.explanationOf(q)&&
+   !SCHContent.corrections.has('su~'+q.no)&&!SCHContentCore.missingPrompt(q)).no);
+ const gradeKey='su~'+gradeNo,gradeId=reporter.uid+'~'+gradeKey;
+ await env.withSecurityRulesDisabled(async c=>{
+   const db=c.firestore(),at=new Date();
+   const submission={sid:'su',no:gradeNo,lastSubmittedAt:at,updatedAt:at};
+   await setDoc(doc(db,'reportReviews/'+gradeId),{...submission,state:'pending'});
+   await setDoc(doc(db,'reports/'+gradeId),{...submission,uid:reporter.uid,reporterName:'문항검토자',
+     status:'reviewing',category:'문제·선지',message:'원문 채점 확인 테스트',moderatorNote:'',automation:{phase:'decision'}});
+ });
+ const row=admin.locator('.review-card').filter({hasText:'원문 채점 확인 테스트'});
+ await row.getByRole('button',{name:'문항 직접 편집'}).click();
+ const hold=admin.getByRole('radio',{name:'채점 보류',exact:true});
+ await hold.check();
+ const printed=await admin.locator('#editExplanation').inputValue();
+ await admin.locator('#publishAsAdmin').click();
+ await confirmReview.waitFor();
+ assert.ok(await confirmReview.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+ assert.match(await confirmReview.innerText(),/정답/);
+ await admin.locator('#clearReviewNote').check();
+ await admin.locator('#reviewCommit').click();
+ await admin.getByText(/관리자 검수로 게시했습니다.*기본 완료 문구를 지웠습니다/).waitFor();
+ await row.waitFor({state:'detached'});
+ assert.ok(await admin.evaluate(async({gradeKey,gradeId,printed})=>{
+   const read=async path=>(await SCHContent.db.doc(path).get({source:'server'})).data();
+   const d=await read('corrections/'+gradeKey),r=await read('reports/'+gradeId),h=await read('corrections/'+gradeKey+'/history/1');
+   return d.revision===1&&d.answerMode==='ungraded'&&!d.answers.length&&d.explanation===printed&&
+     d.reporterName==='문항검토자'&&r.moderatorNote===''&&r.status==='resolved'&&h.reportId===gradeId;
+ },{gradeKey,gradeId,printed}));
+ console.log('Verified a mobile decision with grading on hold, original explanation, credit, saved history and an empty receipt.');
  // Administrator sign-out removes private report content and editor drafts from DOM.
  await learner.evaluate(()=>firebase.auth().signOut());
  await learner.waitForFunction(()=>document.querySelector('#accountUid').textContent==='');

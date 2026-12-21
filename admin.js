@@ -75,6 +75,7 @@
     $('adminNetwork').textContent=status;
     const next=admin?user.uid:'';
     if(identity!==next){
+      if($('reviewConfirm').open)$('reviewConfirm').close('cancel');
       identity=next;++editorRun;++reportsRun;loaded=false;dirty=false;q=null;published=null;previewed=active=null;editMode(null);
       editorChoices=[];lastStem=originalHash='';$('editAnswers').replaceChildren();$('editorStatus').textContent='';
       baseline=[];$('beforeQuestion').replaceChildren();$('editChanges').textContent='';$('combinedError').textContent='';
@@ -478,19 +479,60 @@
     }catch(error){if(run===editorRun)editorWarning(error);}
     finally{busy=false;controls();}
   };
+  function confirmReview(item){
+    const dialog=$('reviewConfirm'),clear=$('clearReviewNote');
+    $('reviewQuestion').textContent=questionLabel(item);
+    $('reviewChanges').textContent=$('editChanges').textContent;
+    clear.checked=false;dialog.returnValue='';
+    dialog.showModal();
+    return new Promise(resolve=>dialog.addEventListener('close',()=>{
+      resolve(dialog.returnValue==='publish'?{clear:clear.checked}:null);
+    },{once:true}));
+  }
+  // Publishing and the automatic receipt are a single, rules-checked write.
+  // Clear only that receipt. A later reply, revision or new report wins.
+  async function clearReviewReceipt(context,applied,actor){
+    const report=api.db.doc('reports/'+context.id);
+    const key=C.key(context.sid,context.no);
+    const history=api.db.doc('corrections/'+key+'/history/'+applied);
+    return api.db.runTransaction(async tx=>{
+      const receipt=(await tx.get(report)).data(),entry=(await tx.get(history)).data();
+      if(!api.state.admin||identity!==actor||api.auth.currentUser?.uid!==actor||
+         !entry||entry.editorUid!==actor||entry.reportId!==context.id||
+         !receipt||receipt.uid!==context.uid||C.key(receipt.sid,receipt.no)!==key||
+         !receipt.lastSubmittedAt?.isEqual(context.lastSubmittedAt)||receipt.status!=='resolved'||
+         !receipt.adminReviewed||receipt.automation?.phase!=='applied'||receipt.appliedRevision!==applied)
+        return false;
+      if(receipt.moderatorNote==='')return true;
+      if(!entry.updatedAt?.isEqual(receipt.updatedAt)||
+         receipt.moderatorNote!=='관리자가 검수한 수정안을 문항에 반영했습니다.')return false;
+      tx.update(report,{moderatorNote:'',updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+      return true;
+    });
+  }
   $('publishAsAdmin').onclick=async()=>{
-    if(busy||!loaded||!api.state.admin||!navigator.onLine||!unresolved(editReport))return;
-    const run=editorRun,item=q,context=editReport;
+    if(busy||!loaded||!api.state.admin||!navigator.onLine||!unresolved(editReport)||$('reviewConfirm').open)return;
+    const run=editorRun,item=q,context=editReport,actor=identity,version=revision;
     try{
       const d=preview();
       C.comparePatch(item,{...item,...C.effective(item,active)},d,context.category);
-      if(!confirm(questionLabel(item)+'을 검수하셨나요?\n제보자 확인 없이 모든 사용자에게 게시하고 이 제보를 완료합니다.'))return;
+      const decision=await confirmReview(item);
+      if(!decision||run!==editorRun||actor!==identity||api.auth.currentUser?.uid!==actor||
+         !api.state.admin||!loaded||editReport!==context||item!==q)return;
+      if(revision!==version||!same(d,draft()))throw Error('편집 내용이 바뀌었습니다. 다시 확인해 주세요.');
       busy=true;controls();$('editorStatus').textContent='문항과 제보 상태를 확인하고 있습니다.';
-      const applied=await api.publishAsAdmin(context,item,d,revision);
+      const applied=await api.publishAsAdmin(context,item,d,version);
       if(run!==editorRun||!api.state.admin)return;
       dirty=false;loaded=false;previewed=null;
+      let note='';
+      if(decision.clear){
+        $('editorStatus').textContent='게시했습니다. 기본 완료 문구를 확인하고 있습니다.';
+        const cleared=await clearReviewReceipt(context,applied,actor).catch(()=>false);
+        if(run!==editorRun||!api.state.admin)return;
+        note=cleared?'기본 완료 문구를 지웠습니다. ':'기본 완료 문구를 지우지 못했습니다. 완료 목록을 확인하세요. ';
+      }
       $('editorVersion').textContent='정정 '+applied+'판 · 게시 중';
-      $('editorStatus').textContent='관리자 검수로 게시했습니다. 아래에서 실제 반영된 내용을 확인하세요.';
+      $('editorStatus').textContent='관리자 검수로 게시했습니다. '+note+'아래에서 실제 반영된 내용을 확인하세요.';
       $('reportEditLabel').textContent='관리자 검수 완료';
       $('correctionPreview').querySelector('strong').textContent='게시 완료 · 정정 '+applied+'판';
       $('correctionPreview').scrollIntoView({block:'nearest'});

@@ -2,6 +2,13 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><title>문항 관리 · SCH library</title><link rel="icon" href="icons/library.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="content.css">
 <style>
   #editor {scroll-margin-block-start:1rem}
+  #reviewConfirm {width:min(29rem,calc(100% - 2rem));line-height:1.55;overflow-wrap:anywhere}
+  #reviewConfirm .review-target {padding:.85rem;background:var(--accent-soft);border-radius:.65rem}
+  #reviewConfirm .review-target span {display:block;color:var(--accent)}
+  #reviewConfirm label {display:flex;align-items:center;margin-bottom:.3rem}
+  #reviewConfirm input {width:1.15rem;height:1.15rem}
+  #reviewConfirm .section-help {margin-top:0}
+  #reviewCommit {background:var(--accent);color:var(--bg);font-weight:700;flex:1}
   .admin-page .section-help {line-height:1.6;overflow-wrap:anywhere}
   .admin-report .edit-report {width:100%;margin-block:.6rem;text-align:center;background:var(--accent-soft);color:var(--accent);border-color:transparent}
   .admin-report .reply-form {background:var(--bg);padding:.7rem;border-radius:.7rem}
@@ -58,6 +65,19 @@
 <p class="section-help">읽기·쓰기·삭제는 미국 태평양 시간 자정부터의 Firestore 모니터링 수치입니다. 지연과 과금 기준 차이가 있을 수 있습니다. 최신 통계 조회에는 Google 모니터링 읽기 권한이 필요합니다. 인증 정보는 저장하지 않습니다.</p>
 <a href="https://console.firebase.google.com/project/dapchigi-shinmg33/firestore/usage" rel="noopener noreferrer" target="_blank">Firebase 사용량 열기 ↗</a></details>
 </section>
+<dialog class="content-dialog" id="reviewConfirm" aria-labelledby="reviewConfirmTitle" aria-describedby="reviewTarget reviewImpact">
+  <form method="dialog">
+    <h2 id="reviewConfirmTitle">검수한 내용을 게시할까요?</h2>
+    <p class="review-target" id="reviewTarget"><strong id="reviewQuestion"></strong><span id="reviewChanges"></span></p>
+    <p id="reviewImpact">제보자의 추가 확인 없이 모든 사용자에게 즉시 반영하고 이 제보를 완료합니다.</p>
+    <label><input type="checkbox" id="clearReviewNote" aria-describedby="reviewNoteHelp">기본 완료 문구 지우기</label>
+    <p class="section-help" id="reviewNoteHelp">게시 직후 기본 문구를 지웁니다. 접속 중인 제보자에게는 잠시 보일 수 있어요. 수정 이력은 남습니다.</p>
+    <div class="content-buttons">
+      <button type="submit" value="cancel" autofocus>취소</button>
+      <button type="submit" id="reviewCommit" value="publish">게시하고 제보 완료</button>
+    </div>
+  </form>
+</dialog>
 <div id="adminWorkspace" class="admin-columns" hidden>
 <section id="reviewQueue" class="admin-box" aria-labelledby="reviewTitle">
   <div class="review-heading">
