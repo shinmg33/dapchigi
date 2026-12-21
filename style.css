@@ -1241,3 +1241,28 @@ dialog, .canvas-body, .chat-messages { overscroll-behavior: contain; }
 .reading-links a:hover { text-decoration:underline; }
 .reading-links button { margin-left:auto; font-size:.86rem; }
 @media(max-width:420px) { #readingPosition { display:none; } .reading-actions button { flex-basis:100%; } }
+
+/* Study menu: use the active pager's positions, including in a sorted list. */
+#openStudiedRange { color:var(--accent); border-color:var(--accent); }
+#studiedNotice { margin-top:12px; padding:8px 12px; background:var(--ok-bg); color:var(--ok); border-radius:10px; font-size:.9rem; }
+#studiedNotice:not([hidden]),.studied-head,.studied-batch { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+#studiedNotice button,.studied-batch button { flex:none; color:var(--accent); }
+#studiedRange { color:var(--text); background:var(--card); width:min(460px,calc(100% - 24px)); max-height:90dvh; padding:clamp(16px,4vw,24px); border:1px solid var(--line); border-radius:16px; overflow:auto; overflow-wrap:anywhere; }
+#studiedRange::backdrop { background:rgb(8 16 30 / .54); }
+.studied-head h2 { font-size:1.12rem; margin:0; }
+#studiedClose { flex:none; width:44px; padding:0; }
+#studiedClose svg { margin:0; }
+#studiedRange p { font-size:.9rem; line-height:1.6; color:var(--muted); margin:8px 0; }
+#studiedRange #studiedScope,#studiedHistory summary { color:var(--accent); font-weight:650; }
+.studied-fields { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:12px; align-items:end; margin-top:18px; }
+.studied-fields > span { line-height:46px; }
+.studied-fields .field input { font-size:1rem; font-variant-numeric:tabular-nums; }
+#studiedPreview { padding:12px 14px; margin:16px 0; background:var(--surface); border-radius:10px; font-size:.9rem; }
+#studiedPreview strong { color:var(--accent); }
+#studiedPreview p { margin-bottom:0; }
+#studiedRange #studiedError,#studiedPreview[data-invalid=true] { color:var(--bad); }
+#studiedApply { width:100%; background:var(--accent-fill); color:white; border-color:transparent; font-weight:650; min-height:48px; font-size:1rem; }
+#studiedApply:enabled:hover { opacity:.92; }
+#studiedHistory { margin-top:16px; border-top:1px solid var(--line); padding-top:6px; }
+.studied-batch { padding-block:8px; border-top:1px solid var(--line); font-size:.9rem; }
+.studied-batch small { display:block; color:var(--muted); }

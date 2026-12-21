@@ -121,6 +121,28 @@ async function checkControls(card,selected){
     await page.locator('#empty').waitFor();
     assert.equal(await page.locator('#list .card').count(),0);
 
+    // In a review list, position 1 is question 2. Restore both missed
+    // attempts without changing the other four stored answers.
+    await list('twice',[2]);
+    const beforeRange=await record(2);
+    if(await page.locator('#studyControls').isHidden())await page.locator('#toggleBar').tap();
+    await page.locator('#openStudiedRange').tap();
+    await page.locator('#studiedTo').fill('2');
+    assert.ok(await page.locator('#studiedApply').isDisabled());
+    await page.locator('#studiedTo').fill('1');
+    assert.match(await page.locator('#studiedPreview').innerText(),/오답노트/);
+    await page.locator('#studiedApply').tap();
+    await page.locator('#empty').waitFor();
+    assert.equal((await record(2)).ok,true);
+    assert.equal((await record(2)).wrongCount,2);
+    assert.equal((await record(2)).gradingVersion,'review-v2');
+    assert.equal((await record(1)).studiedAt,undefined);
+    await page.locator('#studiedNotice button').tap();
+    await card(2).waitFor();
+    assert.deepEqual(await record(2),beforeRange);
+    await page.locator('#toggleBar').tap();
+    console.log('Verified list position, wrong notebook exclusion, empty state and exact undo.');
+
     // Use the original bad import to exercise the browser's offline path, not
     // a pre-corrected fixture. An old option-2 attempt stays in local history.
     const raw=require('node:fs').readFileSync('data.js','utf8');

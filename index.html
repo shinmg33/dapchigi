@@ -48,7 +48,10 @@
           <label class="field"><span>문제 검색</span><input id="search" name="search" type="search" placeholder="질환명, 출처, 보기…" autocomplete="off"></label>
         </div>
         <p class="year-hint" id="yearHint" aria-live="polite"></p>
-        <div class="filters" id="filters" role="group" aria-label="문제 필터"><button type="button" data-filter="all" class="active">전체</button><button type="button" data-filter="A">최근 3개년</button><button type="button" data-filter="unsolved">안 푼 문제</button><button type="button" data-filter="wrong">틀린 문제</button><button type="button" data-filter="flag">재검토</button></div>
+        <div class="filters" id="filters" role="group" aria-label="문제 필터"><button type="button" data-filter="all" class="active">전체</button><button type="button" data-filter="A">최근 3개년</button><button type="button" data-filter="unsolved">안 푼 문제</button><button type="button" data-filter="wrong">틀린 문제</button><button type="button" data-filter="flag">재검토</button>
+          <button type="button" id="openStudiedRange" data-icon="check" aria-haspopup="dialog" aria-controls="studiedRange">이미 공부한 부분 제외하기</button>
+        </div>
+        <div id="studiedNotice" role="status" hidden></div>
       </section>
       <section id="collections" class="control-section collection-nav" aria-label="전체 과목 모아보기">
         <div class="control-heading"><h2>전체 과목 모아보기</h2><button type="button" id="menuNotebook" data-icon="review">오답노트</button></div>
@@ -217,6 +220,29 @@
   <main id="list" tabindex="-1" aria-label="문제 풀이"></main>
   <p id="empty" class="empty" hidden>조건에 맞는 문제가 없습니다. 학습 메뉴에서 연도·학년이나 문제 필터를 바꿔보세요.</p>
   <div class="hint" id="hint" hidden aria-label="학습 단축키"></div>
+  <dialog id="studiedRange" aria-labelledby="studiedTitle" aria-describedby="studiedHelp">
+    <div class="studied-head">
+      <h2 id="studiedTitle">이미 공부한 부분 제외하기</h2>
+      <button type="button" id="studiedClose" aria-label="닫기" data-icon="close"></button>
+    </div>
+    <p id="studiedScope"></p>
+    <p id="studiedHelp">현재 필터와 정렬을 적용한 목록에서 몇 번째 문제부터 몇 번째 문제까지 제외할지 입력하세요.</p>
+    <form id="studiedForm" novalidate>
+      <div class="studied-fields">
+        <label class="field"><span>시작 순번</span><input type="number" id="studiedFrom" min="1" step="1" required inputmode="numeric" autocomplete="off"></label>
+        <span aria-hidden="true">~</span>
+        <label class="field"><span>끝 순번</span><input type="number" id="studiedTo" min="1" step="1" required inputmode="numeric" autocomplete="off"></label>
+      </div>
+      <div id="studiedPreview" role="status" aria-live="polite" aria-atomic="true"></div>
+      <button type="submit" id="studiedApply" disabled>정답 처리하고 제외</button>
+    </form>
+    <details id="studiedHistory" hidden>
+      <summary></summary>
+      <p>제외를 취소하면 이전 풀이 기록으로 돌아갑니다.</p>
+      <div id="studiedBatches"></div>
+    </details>
+    <p id="studiedError" role="alert" hidden></p>
+  </dialog>
   <dialog id="keyDialog" class="content-dialog" aria-labelledby="keyTitle">
     <div class="content-dialog-head"><h2 id="keyTitle">학습 단축키</h2><button id="keyCancel" type="button">취소</button></div>
     <p class="section-help" role="status" id="keyNote"></p>

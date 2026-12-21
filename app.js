@@ -88,7 +88,7 @@
   let peeked = new Set();
   // One-at-a-time view navigates a snapshot of the filtered list, so grading
   // a question under "안 푼 문제" doesn't yank it away mid-view.
-  let queue = [];
+  let queue = [], listedItems = [];
   let pos = 0;
   // Explicit links may open one question outside the saved study filters.
   let linkedQuestion = null;
@@ -253,6 +253,8 @@
   const hasAttempt=q=>!!record(q.no,q.sid)&&!staleGrading(q);
   const completedExam=q=>hasAttempt(q)||!!sameExams.get(q)?.some(hasAttempt);
   const groupedStudy=()=>!query&&!isCollection(filter);
+  const studied=q=>!!record(q.no,q.sid)?.studiedAt&&!staleGrading(q);
+  const excludedFromStudy=q=>studied(q)||(groupedStudy()&&sameExams.get(q)?.some(studied));
   function studyList(items,preferred) {
     const list=sortItems(items.filter(matches));
     if(!groupedStudy())return list;
@@ -282,6 +284,7 @@
   const fragmentOf=item=>!item.adminCorrection&&(item.answerFragment||answerFragments.has(itemKey(item)));
   const continuedAnswer=item=>answerFragments.has(item.sid+':'+(Number(item.no)+1));
   function matches(item) {
+    if(excludedFromStudy(item))return false;
     if (fragmentOf(item) && !isCollection(filter) && !query && item!==linkedQuestion) return false;
     const rec = record(item.no, item.sid);
     if (section && item.section !== section) return false;
@@ -384,7 +387,7 @@
     if (!selfReview(item) || contentUpdates.has(window.SCHContentCore.key(item.sid,item.no))) return;
     const current = visibleRecord(item);
     if (current && include === (Study.inWrongReview(current) || Study.inWrongReview(current,true))) return;
-    const result = Study.afterSelfReview(record(item.no,item.sid), pending[itemKey(item)] ?? [], include, !!current?.self);
+    const result = Study.afterSelfReview(record(item.no,item.sid), pending[itemKey(item)] ?? [], include, !!current?.self && !current.studiedAt);
     finishAttempt(item, result);
     document.getElementById(cardId(item))?.querySelector('[data-notebook][aria-pressed="true"]')?.focus({preventScroll:true});
   }
@@ -1485,6 +1488,7 @@
     let lastSection = null;
     let count = 0;
     const list = studyList(subject().items);
+    listedItems=list;
     for (const item of list) {
       if (prefs.sort !== "qnum" && item.section !== lastSection) {
         main.append(el("h2", { class: "section-title" }, item.section));
@@ -1600,6 +1604,8 @@
   }
 
   function render() {
+    $("#studiedNotice").hidden=true;
+    if($("#studiedRange").open)$("#studiedRange").close();
     const single = isSingle();
     document.body.classList.toggle("single", single);
     $("#pager").hidden = !single;
@@ -1625,7 +1631,7 @@
     $('#empty').textContent = filter==='ink'?'손필기한 문제가 없습니다. 문제의 손필기 버튼을 눌러 보세요.':blindReview()
       ? '현재 조건에 맞는 오답이 없습니다. 다른 과목을 고르거나 학습 조건을 바꿔보세요.'
       : '조건에 맞는 문제가 없습니다. 학습 메뉴에서 연도·학년이나 문제 필터를 바꿔보세요.';
-    for (const button of $('#filters').children) { button.classList.toggle('active',!scopeAll && button.dataset.filter === filter); button.setAttribute('aria-pressed',String(!scopeAll && button.dataset.filter === filter)); }
+    for (const button of $('#filters').querySelectorAll('[data-filter]')) { button.classList.toggle('active',!scopeAll && button.dataset.filter === filter); button.setAttribute('aria-pressed',String(!scopeAll && button.dataset.filter === filter)); }
     if (single) {
       rebuildQueue();
       renderSingle();
@@ -1843,6 +1849,7 @@
       $('#yearMode').value=yearMode;
       query=notebookSearch.value.trim().toLowerCase();
       queue=[target];
+      if(studied(target))linkedQuestion=target;
       if(!$('#studyControls').hidden)$('#toggleBar').click();
       if(!$('#appSettings').hidden)$('#toggleSettings').click();
     }
@@ -2092,6 +2099,134 @@
     $("#closeLightbox").focus();
   }
 
+  function bindStudiedRange() {
+    const dialog=$('#studiedRange'), form=$('#studiedForm'), notice=$('#studiedNotice');
+    const from=$('#studiedFrom'), to=$('#studiedTo'), preview=$('#studiedPreview');
+    const apply=$('#studiedApply'), history=$('#studiedHistory'), error=$('#studiedError');
+    let slots=[], owner, baseline;
+    const questionLabel=q=>shortTitle(subjectById.get(Groups.viewId(q.sid)).title)+' '+Groups.number(q)+'번';
+    const rangeLabel=items=>questionLabel(items[0])+(items.length>1?' ~ '+questionLabel(items.at(-1)):'');
+    function showError(message) {
+      error.hidden=false;
+      error.textContent=message;
+    }
+    function previewRange(){
+      const items=Study.studyRange(slots,from.value,to.value);
+      apply.disabled=!items?.length;
+      preview.dataset.invalid=String(!items && !!(from.value&&to.value));
+      if(!items){
+        preview.textContent=Number(from.value)>Number(to.value)&&to.value&&Number(from.value)<=slots.length
+          ? '끝 순번은 시작 순번과 같거나 더 커야 해요.'
+          : '1부터 '+format(slots.length)+'까지의 순번을 입력하세요.';
+        return;
+      }
+      if(!items.length){
+        preview.textContent='이 구간에는 제외할 문제가 없어요.';
+        return;
+      }
+      const skipped=Number(to.value)-Number(from.value)+1-items.length;
+      const wrong=items.filter(q=>Study.inWrongReview(record(q.no,q.sid))||Study.inWrongReview(record(q.no,q.sid),true)).length;
+      preview.replaceChildren(
+        el('strong',{},items.length+'문제 · '+rangeLabel(items)),
+        el('p',{},'선택한 문제를 정답으로 기록하고 풀이 목록에서 숨겨요.'),
+      );
+      if(wrong)preview.append(el('p',{},'오답노트에서도 '+wrong+'문제가 빠져요. 누적 오답 횟수는 유지돼요.'));
+      if(skipped)preview.append(el('p',{},'개념이나 필터 밖의 항목 '+skipped+'개는 건너뛰어요.'));
+    }
+
+    function change(items,at,restore=false){
+      if(!items?.length)return;
+      // The current page may have been left open during a sign-in or a
+      // progress change in another tab. Never overwrite the newer snapshot.
+      if(owner!==studyOwner || owner!==(localStorage.getItem('dapchigi.sync.owner')||'guest') ||
+         baseline!==localStorage.getItem(STORE_KEY) || JSON.stringify(progress)!==(baseline || '{}')){
+        if(!dialog.open)dialog.showModal();
+        showError('계정이나 풀이 기록이 바뀌었어요. 새로고침 후 다시 선택하세요.');
+        apply.disabled=true;
+        return;
+      }
+      if(restore && items.some(q=>record(q.no,q.sid)?.studiedAt!==at))return;
+      const next=Study.changeStudied(progress,items,at,restore);
+      try { saveStudy('progress',STORE_KEY,next); }
+      catch {
+        if(!dialog.open)dialog.showModal();
+        showError('기기에 저장할 수 없어요. 저장 공간을 확인해 주세요.');
+        return;
+      }
+      Object.assign(progress,next);
+      baseline=localStorage.getItem(STORE_KEY);
+      for(const q of items){
+        clearDraft(q);
+        peeked.delete(itemKey(q)); attemptedHere.delete(itemKey(q)); retrying.delete(itemKey(q));
+      }
+      // Preserve the visible question or move forward past the selected block.
+      if(isSingle() && !restore && queue[pos] && excludedFromStudy(queue[pos])){
+        const nextPos=queue.findIndex((q,i)=>i>pos&&!excludedFromStudy(q));
+        pos=nextPos>=0?nextPos:Math.max(0,queue.findLastIndex(q=>!excludedFromStudy(q)));
+      }
+      clearStudyLink();
+      dialog.close();
+      render();
+      commitPreferences([]);
+      notice.replaceChildren(el('span',{},items.length+(restore?'문제의 이전 기록을 복원했어요.':'문제를 정답 처리하고 제외했어요.')));
+      if(!restore)notice.append(el('button',{type:'button',onclick:()=>change(items,at,true)},'되돌리기'));
+      notice.hidden=false;
+    }
+
+    function open(){
+      error.hidden=true;
+      owner=studyOwner;
+      baseline=localStorage.getItem(STORE_KEY);
+      // Use exactly the rendered order. Grading may have changed filter
+      // membership while the original positions are still on the screen.
+      slots=(isSingle()?queue:listedItems).map((q,i)=>{
+        const concept=isSingle() && route?.steps[route.questions[i]]?.card;
+        return concept || fragmentOf(q) || (q===linkedQuestion&&!matches(q)) || studied(q) ? null : q;
+      });
+      const scope=scopeAll?'전체 과목':shortTitle(subject().title);
+      $('#studiedScope').textContent=scope+' · 현재 목록 '+format(slots.length)+'문제';
+      form.hidden=!slots.some(Boolean);
+      $('#studiedHelp').textContent=form.hidden?'지금 목록에 제외할 문제가 없어요.':
+        '현재 필터와 정렬을 적용한 '+(isSingle()?'상단 위치 칸의 순번':'목록의 순서')+'을 사용해요. 문항에 적힌 고유 번호와 다를 수 있어요.';
+      from.max=to.max=String(slots.length);
+      from.value='1';
+      to.value='';
+      to.placeholder=slots.length?'최대 '+format(slots.length):'';
+      previewRange();
+      const batches=new Map();
+      for(const q of scopeItems()){
+        const at=record(q.no,q.sid)?.studiedAt;
+        if(!at)continue;
+        if(!batches.has(at))batches.set(at,[]);
+        batches.get(at).push(q);
+      }
+      history.hidden=!batches.size;
+      history.open=form.hidden && !!batches.size;
+      history.querySelector('summary').textContent='제외한 구간 보기 · '+batches.size+'개';
+      $('#studiedBatches').replaceChildren(...[...batches].sort(([a],[b])=>b-a).map(([at,items])=>{
+        const label=new Date(at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'});
+        return el('div',{class:'studied-batch'},[
+          el('span',{},[items.length+'문제 · '+label,el('small',{},rangeLabel(items))]),
+          el('button',{type:'button','data-restore-range':at,onclick:()=>change(items,at,true)},'제외 취소')
+        ]);
+      }));
+      dialog.showModal();
+      dialog.scrollTop=0;
+    }
+    // Invalidate previews when the queue, grades or account changes.
+    for(const name of ['dapchigi:remote','sch:content-changed','sch:ink'])window.addEventListener(name,()=>{
+      if(dialog.open)dialog.close();
+      notice.hidden=true;
+    });
+    $('#openStudiedRange').addEventListener('click',open);
+    $('#studiedClose').addEventListener('click',()=>dialog.close());
+    form.addEventListener('input',previewRange);
+    form.addEventListener('submit',e=>{
+      e.preventDefault();
+      if(!apply.disabled)change(Study.studyRange(slots,from.value,to.value),Date.now());
+    });
+  }
+
   function resetAll() {
     const sid = subject().id;
     const shared=subject().items.some(q=>q.alsoIn)?'\n다른 과목과 공유하는 문항의 기록도 함께 초기화됩니다.':'';
@@ -2116,7 +2251,7 @@
     $("#grade").value = "";
     fillYears();
     $("#search").value = "";
-    for (const b of $("#filters").children) b.classList.toggle("active", b.dataset.filter === "all");
+    for (const b of $('#filters').querySelectorAll('[data-filter]')) b.classList.toggle("active", b.dataset.filter === "all");
     prefs.reveal = false;
     prefs.sort = "default";
     $("#reveal").checked = false;
@@ -2259,7 +2394,7 @@
       prefs.view='single';prefs.pos[prefs.subject]=Groups.cursor(targetQuestion,prefs.subject);
       // A shared question link may override filters. A saved app cursor
       // should not reinsert a just-finished item on refresh.
-      if(explicitQuestionLink || (!matches(targetQuestion) && !finishedReview(targetQuestion)))linkedQuestion=targetQuestion;
+      if(explicitQuestionLink || (!matches(targetQuestion) && !excludedFromStudy(targetQuestion) && !finishedReview(targetQuestion)))linkedQuestion=targetQuestion;
     }
     $('#search').value=query;
     const sel = $("#subject");
@@ -2386,7 +2521,7 @@
       filter = btn.dataset.filter;
       clearDrafts(); peeked.clear(); attemptedHere.clear(); retrying.clear(); openSourcePanels.clear();
       if (wasAll) { queue = []; section = ''; fillSections(); fillYears(); fillGrades(); }
-      for (const b of $("#filters").children) b.classList.toggle("active", b === btn);
+      for (const b of $('#filters').querySelectorAll('[data-filter]')) b.classList.toggle("active", b === btn);
       render();
     });
     document.querySelectorAll('[data-collection]').forEach(button => button.addEventListener('click', () => openCollection(button.dataset.collection)));
@@ -2403,6 +2538,7 @@
       else e.target.value = pos + 1;
     });
 
+    bindStudiedRange();
     $("#reset").addEventListener("click", resetAll);
     $("#lightboxViewport").addEventListener("click", e => { if (e.target.id === "lightboxViewport") closeLightbox(); });
     $("#closeLightbox").addEventListener("click", closeLightbox);
@@ -3145,7 +3281,7 @@
     for (const item of event.detail) {
       contentUpdates.add(window.SCHContentCore.key(item.sid,item.no));
       if(item.gradingChanged){
-        if (filter === 'unsolved' && record(item.no,item.sid)?.self) reviewFilterChanged = true;
+        if (record(item.no,item.sid)?.studiedAt || (filter === 'unsolved' && record(item.no,item.sid)?.self)) reviewFilterChanged = true;
         clearDraft(item);
         peeked.delete(itemKey(item));
         attemptedHere.delete(itemKey(item));

@@ -168,6 +168,50 @@ const base=process.env.DAPCHIGI_BASE_URL;
   assert.equal(await follow.locator('.answer-resolution').count(),0);
   assert.match(await follow.locator('.explain').innerText(),/답: ③ 경과관찰/);
   console.log('Verified pedi 769 complete printed explanation and image, and pedi 782 option three scored correct.');
+  {
+    const oldSort=await page.locator('#sort').inputValue();
+    await openItem('subject=ps&year=2022&yearMode=exact&sort=qnum');
+    const total=async()=>Number(await page.locator('#total').innerText());
+    const at=async n=>{
+      await page.locator('#jump').evaluate((el,n)=>{el.value=String(n);el.dispatchEvent(new Event('change',{bubbles:true}));},n);
+      return page.locator('#list .card[data-sid="ps"]').getAttribute('data-no');
+    };
+    const range=async()=>{
+      if(await page.locator('#studyControls').isHidden())await page.locator('#toggleBar').click();
+      await page.locator('#openStudiedRange').click();
+      await page.locator('#studiedRange').waitFor();
+    };
+    const records=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('dapchigi.progress.v1')).ps||{});
+    const count=await total(),ids=[await at(2),await at(3)],next=await at(4);
+    assert.notDeepEqual(ids,['2','3']);
+    await range();
+    await page.locator('#studiedFrom').fill('3');
+    await page.locator('#studiedTo').fill('2');
+    assert.ok(await page.locator('#studiedApply').isDisabled());
+    await page.locator('#studiedFrom').fill('2');
+    await page.locator('#studiedTo').fill('3');
+    assert.match(await page.locator('#studiedPreview').innerText(),/2\s*문제/);
+    await page.locator('#studiedApply').click();
+    assert.equal(await total(),count-2);
+    await page.reload();
+    await page.locator('#list .card').waitFor();
+    const saved=await records();
+    assert.deepEqual(Object.keys(saved).sort(),[...ids].sort());
+    for(const no of ids){assert.equal(saved[no].ok,true);assert.ok(saved[no].studiedAt>0);assert.deepEqual(saved[no].picked,[]);}
+    assert.equal(await total(),count-2);
+    assert.equal(await at(2),next);
+    await range();
+    const history=page.locator('#studiedHistory');
+    if(!await history.evaluate(el=>el.open))await history.locator('summary').click();
+    await history.locator('[data-restore-range]').click();
+    assert.equal(await total(),count);
+    assert.deepEqual(await records(),{});
+    assert.deepEqual([await at(2),await at(3)],ids);
+    await page.locator('#sort').selectOption(oldSort);
+    await page.locator('#toggleBar').click();
+    console.log('Verified filtered position range, saved progress, reload and restore on mobile.');
+  }
+
   // Isolated offline cache. Re-selecting the same answer after a choice
   // edit must not render a second copy of the unchanged solution.
   const solution=page.locator('#q271 .explain');

@@ -25,7 +25,40 @@
     const solved = items.filter(item => Boolean(records[item.no])).length;
     return {solved, total: items.length, percent: items.length ? solved / items.length * 100 : 0};
   };
-  const api = {wrongCount, attemptCount, afterAttempt, afterSelfReview, isSaved, inWrongReview, completion};
+
+  // The pager is one-based. Null slots are reading cards or links outside
+  // this study set: keep their positions without writing a question record.
+  function studyRange(slots, from, to) {
+    if (!/^\d+$/.test(from) || !/^\d+$/.test(to)) return null;
+    const first=Number(from), last=Number(to);
+    if (first<1 || first>last || last>slots.length) return null;
+    return slots.slice(first-1,last).filter(Boolean);
+  }
+
+  // One capture for the whole range, including untouched subjects. Retain
+  // the previous attempt for undo without recording a fictional choice.
+  function changeStudied(progress, items, at, restore=false) {
+    const next={...progress};
+    for(const q of items){
+      const {sid,no}=q;
+      if(next[sid]===progress[sid])next[sid]={...progress[sid]};
+      const prior=next[sid][no];
+      if(restore){
+        if(prior?.studiedAt!==at)continue;
+        if(prior.beforeStudied)next[sid][no]=prior.beforeStudied;
+        else delete next[sid][no];
+        continue;
+      }
+      const previous=prior?.studiedAt ? prior.beforeStudied : prior;
+      const current=previous?.ok && (previous.gradingVersion||'')===(q.gradingVersion||'');
+      const manual=!q.answer.length || !q.choices.length || q.stemMissing || q.adminCorrection?.answerMode==='ungraded';
+      const result=current ? previous : afterAttempt(previous,[],true,manual,at);
+      next[sid][no]={...result,gradingVersion:q.gradingVersion||'',excludeWrong:true,studiedAt:at,
+        ...(previous ? {beforeStudied:previous} : {})};
+    }
+    return next;
+  }
+  const api = {studyRange, changeStudied, wrongCount, attemptCount, afterAttempt, afterSelfReview, isSaved, inWrongReview, completion};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.DapchigiStudy = api;
 })(typeof globalThis !== 'undefined' ? globalThis : window);
