@@ -770,6 +770,7 @@ test('repair after a failed first attempt keeps a single claim and publishes onl
   f.submit('reader',{category:'문제·선지',message:'[원문 대조] 해설이 빠지거나 잘렸어요.'});
   await f.worker.processReport(id,since);
   assert.equal(f.get(job).modelCalls,3);assert.equal(f.get(job).secondLook,true);
+  assert.ok(f.get(report).automation.recheckAt);
   assert.equal(f.get('reviewUsage/all-2026-12-18-reader').count,1);
   assert.equal(f.get(report).automation.phase,'approval');assert.equal(f.get(review),undefined);
   assert.equal(f.get(correction),undefined);assert.equal(f.get(report).proposal.explanation,'원문: 한글');

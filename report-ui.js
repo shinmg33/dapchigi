@@ -383,6 +383,8 @@
     const slow=slowAt(r);
     if(slow&&slow<=Date.now())return ['검토 지연','검토가 평소보다 오래 걸려요',
       '마지막 진행 기록 이후 3분이 지났어요. 검토가 중단되면 자동으로 다시 시도해요. 다시 제보할 필요는 없어요.','refresh'];
+    if(['review','write'].includes(stage)&&millis(r.automation?.recheckAt))
+      return ['AI 재검토 중','원문과 다시 대조하고 있어요','첫 검토에서 확인이 필요한 부분을 다시 살펴보고 있어요. 공부를 계속하셔도 돼요.','search'];
     if(stage==='retry'&&millis(r.automation.retryAt)){
       const cause={quota:'오늘 검토 한도에 도달했어요.',timeout:'검토 시간이 길어져 중단됐어요.',
         auth:'검토기 로그인을 확인하고 있어요.',connection:'검토 서비스 연결을 확인하고 있어요.',

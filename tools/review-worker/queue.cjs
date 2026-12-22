@@ -212,7 +212,15 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now,
     if(!task)return;
     const {job,key,r,old}=task, q=questions.get(key);
     const controller=new AbortController();
-    const active=()=>!expired&&guarded(task,()=>!expired);
+    const active=secondLook=>!expired&&guarded(task,({tx,r})=>{
+      if(expired)return false;
+      if(secondLook&&!r.automation.recheckAt){
+        // A fresh budget only for a real second pass, never per heartbeat.
+        deadline?.refresh();
+        tx.update(ref('reports',id),{automation:{...r.automation,recheckAt:stamp()},updatedAt:stamp()});
+      }
+      return true;
+    });
     let busy=false,deadline,expired=false;
     const pulse=setInterval(async()=>{
       if(busy||expired)return;

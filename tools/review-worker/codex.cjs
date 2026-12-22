@@ -286,7 +286,7 @@ function decideWith(execute=invoke,verify=evidence,media=()=>[]){
     const blocked=new Set();
     const run=async(prompt,schema,search,images)=>{
       signal?.throwIfAborted();
-      if(modelCalls&&!await active())throw Error('review-ownership');
+      if(modelCalls&&!await active(!!feedback&&!schema.properties.agree))throw Error('review-ownership');
       modelCalls++;
       if(feedback&&!schema.properties.agree){
         const i=prompt.lastIndexOf('\n'),context=JSON.parse(prompt.slice(i+1));
@@ -406,9 +406,9 @@ function decideWith(execute=invoke,verify=evidence,media=()=>[]){
     if(trimming&&(change||stemChanged||choicesChanged||figureChanged||q.sourceExplanationDisputed))
       return uncertain('뒤에 붙은 문항과 이 문항의 해설 경계를 다시 확인해 주세요.');
     const restoring=!spacesOnly&&!marking&&(stemChanged||choicesChanged||figureChanged||continuation||trimming);
-    const sourceOnly=restoring&&d.medical===false&&(!editText||continuation)&&
+    const sourceOnly=!needsEvidence&&restoring&&d.medical===false&&(!editText||continuation)&&
       (shortAnswer||(!change&&answers.every(n=>sameKoreanText(state.choices[n-1],choices[n-1]))));
-    const medical=!spacesOnly&&!sourceOnly&&(needsEvidence||d.medical||(!marking&&(change||stemChanged||choicesChanged))||
+    const medical=needsEvidence||!spacesOnly&&!sourceOnly&&(d.medical||(!marking&&(change||stemChanged||choicesChanged))||
       (editText&&(!d.before||d.before.length>60||d.after.length>60||
         /[0-9%±=<>≤≥]/.test(d.before+d.after)||Math.abs(d.before.length-d.after.length)>2)));
     // Rebuild from the current *visible* question against the original bank.
@@ -440,7 +440,7 @@ function decideWith(execute=invoke,verify=evidence,media=()=>[]){
       ...(restoring||figureChanged?{figureAction,figure,shortAnswer}:{})};
     const inspect=sourceOnly||figureChanged||restoring&&visual.pages.length>0;
     const prompt=spacesOnly?spacingCheck:sourceOnly?sourceCheck:verifyPrompt;
-    const fingerprint=JSON.stringify({...proposed,reason:undefined});
+    const fingerprint=JSON.stringify({...patch,reason:undefined});
     if(rejected===fingerprint)return uncertain('앞서 독립 검토에서 보류한 것과 같은 수정안입니다.',d.reason,feedback.reason);
     const reviewer=await run(rules+prompt+(inspect?compareSource:'')+(medical?citationGuide:'')+
       (continuation?' 추가된 해설 전체가 answerPages의 해당 문항에 인쇄된 내용 그대로이고 다른 문항이나 새 답이 섞이지 않은지 대조하라.':'')+
@@ -450,6 +450,7 @@ function decideWith(execute=invoke,verify=evidence,media=()=>[]){
     if(reviewer.agree!==true||((spacesOnly||sourceOnly)&&reviewer.medical!==false)||
        (inspect&&reviewer.sourceVerified!==true)||!same(answers,reviewer.answers)){
       rejected=fingerprint;
+      needsEvidence=needsEvidence||medical||reviewer.medical===true;
       return uncertain(reviewer.reason||'독립 검토 결과가 일치하지 않습니다.',d.reason);
     }
     const refs=medical||reviewer.medical?await verify(reviewer.evidence):[];

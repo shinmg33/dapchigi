@@ -43,9 +43,10 @@ function filesFor(q){
   const pages=[...new Set([...(q.sourcePages||[]),...(q.sourceAnswerPages||[]),
     ...Object.values(q.choiceMedia||{}),...(q.answerFigures||[])].map(p=>p.src))];
   const sources=pages.filter(f=>/^assets\/sources\/[a-z0-9_/-]+\.webp$/i.test(f)).slice(0,6);
-  const pictures=(q.images||[]).filter(f=>/^(?:assets\/)?img\/[a-z0-9_/-]+\.webp$/i.test(f)&&
-    !q.hideQuestionFigures&&!q.questionFigureRegions?.length&&!q.sourceTableImages?.question?.includes(f)).slice(0,2);
-  const shared=(q.sharedCase?.images||[]).filter(f=>/^(?:assets\/)?img\/[a-z0-9_/-]+\.webp$/i.test(f)).slice(0,2);
+  const image=f=>/^(?:assets\/)?img\/[a-z0-9_/-]+\.(?:webp|jpe?g|png)$/i.test(f);
+  const pictures=(q.images||[]).filter(f=>image(f)&&
+    !q.hideQuestionFigures&&!q.questionFigureRegions?.length&&!q.sourceTableImages?.question?.includes(f)).slice(0,6);
+  const shared=(q.sharedCase?.images||[]).filter(image).slice(0,2);
   return [...sources,...new Set([...pictures,...shared])];
 }
 async function prepare(q){

@@ -94,9 +94,23 @@ test('similar explanations cannot change a key or clear a dispute without verifi
   assert.ok(!(await run({...task,q:{...q,manualReview:true}},yes)).patch);assert.equal(searches,2);
 });
 test('shared images and per-choice source pages are included without accepting arbitrary paths',()=>{
+  assert.deepEqual(filesFor({...q,images:['assets/img/test/a.jpeg','img/test/b.PNG'],
+    sharedCase:{images:['assets/img/test/c.jpg','assets/img/../bad.jpg']}}),
+    [src,next,'assets/img/test/a.jpeg','img/test/b.PNG','assets/img/test/c.jpg']);
   assert.deepEqual(filesFor({...q,sourceAnswerPages:[],choiceMedia:{1:answer},
     sharedCase:{images:['assets/img/test/one.webp','../bad.webp','https://www.example.org/p.webp']}}),
     [src,next,'assets/img/test/one.webp']);
+});
+test('retry cannot bypass the medical evidence requirement by relabeling a continuation as transcription',async t=>{
+  setup(t);
+  let round=0,checks=0;
+  const run=decideWith(async(p,s,search)=>{
+    if(!s.properties.agree)return {...draft,choices:[],before:q.originalAnswerText,
+      after:q.originalAnswerText+'\n비교 지표는 10이다.',medical:++round===1};
+    assert.equal(search,true);return {...ok,medical:round===1};
+  },async()=>{checks++;return [];},()=>[src,next]);
+  const result=await run({...task,message:'[원문 대조] 해설이 빠지거나 잘렸어요.'},yes);
+  assert.equal(checks,2);assert.ok(!result.patch);
 });
 test('the same import hash cannot conceal a stale repaired bank',async()=>{
   const local={version:'a',questionHash:'unchanged'};

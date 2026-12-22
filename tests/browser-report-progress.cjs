@@ -52,12 +52,13 @@ function stubInbox(){
       window.dispatchEvent(new Event('sch:content-state'));
     },
     emit(rows,metadata={},index=feeds.length-1){
-      const docs=rows.map(({sid='ob',no='115',phase,status='reviewing',at=3000,submitted=0,
+      const docs=rows.map(({sid='ob',no='115',phase,rechecking,status='reviewing',at=3000,submitted=0,
         note='',message='.',uid=feeds[index].uid,id,proposal,vote,voteId,category='해설',reporterName='공부중'})=>{
         const data={sid,no,uid,status,category,message,reporterName,moderatorNote:note,
           updatedAt:stamp(at),lastSubmittedAt:stamp(submitted)};
         if(phase){
           data.automation={phase,reviewAt:stamp(submitted+1000)};
+          if(rechecking)data.automation.recheckAt=stamp(at);
           if(['write','applied','approval'].includes(phase))data.automation.writeAt=stamp(submitted+2000);
         }
         if(proposal)data.proposal=proposal;
@@ -148,6 +149,7 @@ async function test(browser,url){
   assert.match(await detail.locator('.rp-context').textContent(),/^산과 115번/);
   assert.match(await detail.locator('.rp-request p').textContent(),/문항 전체 검토 요청/);
   await emit([{phase:'write',submitted:-250000,at:-240000}]);await stage('검토 지연');
+  await emit([{...writing,at:3300,submitted:-5000,rechecking:true}]);await stage('AI 재검토 중');
   await emit([{...writing,submitted:-5000}]);await stage('수정안 작성 중');
   assert.equal(await detail.locator('li[aria-current=step] b').innerText(),'작성');
   assert.equal(await detail.locator('time[datetime]').count(),3);
