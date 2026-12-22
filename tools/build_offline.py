@@ -5,10 +5,10 @@ from pathlib import Path
 
 if __package__:
     from .package_app import FILES
-    from .discussion_keys import REVIEW_SPLITS
+    from .discussion_keys import REVIEW_SPLITS, emergency_additions
 else:
     from package_app import FILES
-    from discussion_keys import REVIEW_SPLITS
+    from discussion_keys import REVIEW_SPLITS, emergency_additions
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -65,6 +65,9 @@ def main():
             assets[path] = hashlib.sha256(body).hexdigest()[:16]
             total += len(body)
         subjects[subject['id']] = {'title': subject['title'], 'count': len(subject['items']), 'bytes': total, 'files': paths}
+    em = next((s for s in data['subjects'] if s['id'] == 'em'), None)
+    if em:
+        subjects['em']['count'] += len(emergency_additions(em))
     # The split O/X reuses the same two pages, so it needs no new assets.
     pm = next((s for s in data['subjects'] if s['id'] == 'pm'), None)
     if pm and any(q['no']=='424' and q.get('pdfPage')==185 and 'O, O, X, O, X' in q.get('originalQuestionText','') for q in pm['items']) and not any(q['no']=='424-1' for q in pm['items']):

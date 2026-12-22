@@ -44,13 +44,29 @@ REVIEW_SPLITS = (
     'uro~360-5', 'uro~360-6', 'uro~360-7', 'uro~360-8', 'uro~360-9',
 )
 
+# Text imports added after the source export. Keep IDs tied to printed exam numbers.
+EMERGENCY_2026 = (
+    '591', '592', '593', '594', '595', '596', '597', '598', '600', '601', '602',
+    '603', '604', '606', '607', '608', '609', '610', '612', '613', '615', '618',
+    '619', '620', '621', '622', '623', '624', '625', '626', '627', '628', '629',
+    '630', '631', '632', '633', '634', '635', '636', '638', '639', '640', '641',
+    '642', '643', '644', '645', '646', '648', '649', '652', '655', '656', '658',
+)
+
+def emergency_additions(subject):
+    numbers = {q['no'] for q in subject['items']}
+    return set(EMERGENCY_2026) - numbers if '590' in numbers else set()
+
 def pattern():
     data=json.loads((root/'data.js').read_text(encoding='utf8').removeprefix('window.DAPCHIGI = ').rstrip(';\n'))
     keys={s['id']+'~'+q['no'] for s in data['subjects'] for q in s['items']}
     assert all(re.fullmatch('[a-zA-Z0-9_~-]+',k) for k in keys)
     groups=[]
     for s in data['subjects']:
-        part='^'+s['id']+'~'+regex({q['no'] for q in s['items']})+'$'
+        ids={q['no'] for q in s['items']}
+        if s['id']=='em':
+            ids.update(emergency_additions(s))
+        part='^'+s['id']+'~'+regex(ids)+'$'
         assert len(part)<=4096 and part.count('(')<100
         groups.append(part)
     assert all(any(re.fullmatch(p,k) for p in groups) for k in keys)

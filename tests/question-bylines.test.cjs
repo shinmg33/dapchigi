@@ -63,5 +63,5 @@ test('Audit all displayed stems, source titles and searchable question copies fo
     }
   }
   assert.equal(gaps,15);
-  assert.equal(questions.size,9662);
+  assert.equal(questions.size,9717);
 });
