@@ -158,5 +158,106 @@
     }
     host.replaceChildren(frag);
   }
-  window.SCHFigure={mount,preview,previewStem};
+  // Read the full published page independently of the two crop pickers. The
+  // source is the original question, never a live correction or draft value.
+  function sourceReader(toggle,host,q){
+    const pages=window.DAPCHIGI?.sourceDocuments?.[q.sourceDocument]?.pages;
+    const question=q.sourcePages?.[0],answer=q.sourceAnswerPages?.[0];
+    const first=question?.page||q.pdfPage;
+    const last=answer?.page||q.sourceAnswerStartPage||first;
+    const valid=p=>Number.isInteger(p)&&p>0&&typeof pages?.[p-1]==='string'&&!!pages[p-1];
+    const reopen=!host.hidden;
+    host.hidden=true;
+    host.replaceChildren();
+    toggle.onclick=null;
+    toggle.setAttribute('aria-expanded','false');
+    toggle.hidden=!valid(first);
+    if(toggle.hidden)return;
+    const id=host.id;
+    const controls=element('div',null,'rf-source-controls');
+    const jumps=element('div'),nav=element('div'),zoom=element('div');
+    const view=element('div',null,'rf-source-view'),sheet=element('div',null,'rf-source-sheet');
+    const notice=element('div',null,'rf-source-notice'),mark=element('span');
+    const input=element('input');
+    let page=0,scale=100,image;
+    function button(parent,suffix,text,label,action){
+      const b=element('button',text);
+      b.id=id+suffix;b.type='button';b.title=label;b.setAttribute('aria-label',label);
+      b.onclick=action;parent.append(b);
+      return b;
+    }
+    const questionBtn=button(jumps,'Question','문제','문제 위치로 이동',()=>open(first,question));
+    const answerBtn=button(jumps,'Answer','해설','해설 위치로 이동',()=>open(last,answer,true));
+    answerBtn.disabled=!valid(last);
+    const prev=button(nav,'Prev','‹','이전 페이지',()=>open(page-1));
+    input.id=id+'Page';input.type='number';input.min='1';input.max=String(pages.length);
+    input.inputMode='numeric';input.autocomplete='off';input.setAttribute('aria-label','원문 PDF 쪽수');
+    const jump=()=>{
+      if(valid(input.valueAsNumber)&&input.valueAsNumber!==page)open(input.valueAsNumber);
+      else input.value=String(page);
+    };
+    input.onkeydown=e=>{
+      if(e.key==='Enter'){e.preventDefault();e.stopPropagation();jump();}
+    };
+    input.onchange=jump;
+    // Navigating the book must never count as a form edit or clear a warning.
+    for(const type of ['change','input'])input.addEventListener(type,e=>e.stopPropagation());
+    nav.append(input,element('span','/ '+pages.length));
+    const next=button(nav,'Next','›','다음 페이지',()=>open(page+1));
+    const out=button(zoom,'ZoomOut','−','원문 축소',()=>resize(scale-25));
+    const fit=button(zoom,'Fit','100%','원문 너비에 맞추기',()=>resize(100));
+    const plus=button(zoom,'ZoomIn','+','원문 확대',()=>resize(scale+25));
+    function resize(value){
+      const ratio=value/scale;
+      const x=(view.scrollLeft+view.clientWidth/2)*ratio;
+      const y=(view.scrollTop+view.clientHeight/2)*ratio;
+      scale=value;
+      sheet.style.width=scale+'%';fit.textContent=scale+'%';
+      out.disabled=scale<=100;plus.disabled=scale>=300;
+      view.scrollLeft=x-view.clientWidth/2;view.scrollTop=y-view.clientHeight/2;
+    }
+    function open(number,region,isAnswer=false){
+      if(!valid(number))return;
+      page=number;input.value=String(page);
+      prev.disabled=page===1;next.disabled=page===pages.length;
+      const anchored=!!region?.rect&&region.size?.[1]>0;
+      questionBtn.classList.toggle('at-source',!isAnswer&&(anchored||number===first));
+      answerBtn.classList.toggle('at-source',isAnswer);
+      const img=element('img');
+      img.alt='PDF 원문 '+page+'쪽';img.draggable=false;
+      image=img;mark.hidden=true;
+      notice.hidden=false;notice.textContent='원문 '+page+'쪽 불러오는 중…';
+      img.onload=()=>{
+        if(img!==image)return;
+        notice.hidden=true;
+        const y=anchored?region.rect[1]/region.size[1]:0;
+        if(anchored){
+          mark.style.top=y*100+'%';
+          mark.style.height=(region.rect[3]-region.rect[1])/region.size[1]*100+'%';
+          mark.hidden=false;
+        }
+        view.scrollLeft=0;view.scrollTop=Math.max(0,y*img.clientHeight-14);
+      };
+      img.onerror=()=>{
+        if(img!==image)return;
+        img.hidden=true;
+        notice.textContent='원문을 불러오지 못했어요. 연결을 확인해 주세요.';
+        button(notice,'Retry','다시 시도','원문 다시 시도',()=>open(number,region,isAnswer));
+      };
+      sheet.replaceChildren(img,mark);
+      img.src=SCHAssets.path(pages[page-1]);
+    }
+    controls.append(jumps,nav,zoom);
+    notice.setAttribute('role','status');
+    view.tabIndex=0;view.setAttribute('role','region');view.setAttribute('aria-label','원문 PDF 전체 페이지');
+    view.append(sheet,notice);host.append(controls,view);
+    out.disabled=true;
+    toggle.onclick=()=>{
+      host.hidden=!host.hidden;
+      toggle.setAttribute('aria-expanded',String(!host.hidden));
+      if(!host.hidden&&!page)open(first,question);
+    };
+    if(reopen)toggle.onclick();
+  }
+  window.SCHFigure={mount,preview,previewStem,sourceReader};
 })();

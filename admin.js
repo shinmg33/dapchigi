@@ -298,6 +298,7 @@
     for(const b of $('adminResults').children)b.setAttribute('aria-current',String($('adminSubject').value===window.SCHSubjects.viewId(q.sid)&&b.dataset.question===String(q.no)));
     $('adminOriginal').textContent=`${q.sharedCase?.text ? q.sharedCase.text+'\n\n' : ''}${q.stem}\n\n${q.choices.map((c,i)=>`${i+1}. ${c}`).join('\n')}\n\n앱 기본 정답: ${q.answer.join(', ')||'미지정'}\n\n원문 해설\n${sourceText(q)}`;
     sourceImages(q);
+    SCHFigure.sourceReader($('adminSourceToggle'),$('adminSource'),q);
     active=null;originalHash='';
     fill(null);$('editorVersion').textContent='';
     try{

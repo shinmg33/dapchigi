@@ -571,7 +571,13 @@
     formDialog.classList.toggle('rf-wide',edit);
     formDialog.setAttribute('aria-labelledby','rfTitle');
     formDialog.innerHTML=`<form>
-      <div class="content-dialog-head"><h2 id="rfTitle"></h2><button type="button" class="ghost" id="rfClose">닫기</button></div>
+      <div class="content-dialog-head">
+        <h2 id="rfTitle"></h2>
+        <button type="button" id="rfSourceToggle" class="rf-source-toggle" aria-controls="rfSource" aria-expanded="false" hidden>원문 PDF</button>
+        <button type="button" class="ghost" id="rfClose">닫기</button>
+      </div>
+      <div class="rf-workspace">
+      <aside id="rfSource" class="rf-source" aria-label="문항 원문" hidden></aside>
       <div class="rf-fields">
         <strong id="rfName"></strong>
         <p id="rfHelp"></p>
@@ -623,6 +629,7 @@
         <label><span id="rfCaption"></span><textarea id="rfText" rows="4" maxlength="4000" placeholder="예) 82쪽에는 그림과 보기만 있고 질문 문장이 없습니다."></textarea></label>
         <div id="rfPreview" hidden></div>
         <p id="rfPrivacy">관리자가 검수 후 바로 반영하거나 제보자에게 수정안 확인을 요청할 수 있어요. 개인정보는 적지 마세요.</p>
+      </div>
       </div>
       <div class="rf-footer"><p role="status" id="rfStatus"></p><button id="rfNickname" type="button" hidden>닉네임 만들기</button><button id="rfBack" type="button" hidden>다시 편집</button><button type="submit" id="rfSubmit"></button></div>
     </form>`;
@@ -767,6 +774,7 @@
       if(changes.textContent!==summary)changes.textContent=summary;
     }
     if(edit){
+      SCHFigure.sourceReader(find('#rfSourceToggle'),find('#rfSource'),base);
       const toggle=find('#rfShowCurrent');
       toggle.onclick=()=>{
         const top=find('.rf-columns').getBoundingClientRect().bottom;

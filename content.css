@@ -82,7 +82,65 @@ body:has(#reportFeedback[open]) {overflow:hidden}
 #reportFeedback h2 {font-size:1.1rem;letter-spacing:-.03em;word-break:keep-all}
 #reportFeedback button {white-space:normal;line-height:1.35;height:auto;border-radius:10px;font-weight:600}
 #rfSubmit {background:var(--accent-fill);border:0;padding-inline:16px;color:white}
-#reportFeedback .rf-fields {min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px var(--rf-pad);overflow-wrap:anywhere}
+#reportFeedback .rf-fields {min-height:0;min-width:0;flex:1;overflow:auto;overscroll-behavior:contain;padding:16px var(--rf-pad);overflow-wrap:anywhere}
+#reportFeedback .rf-workspace {display:flex;min-width:0;min-height:0}
+#reportFeedback #rfTitle {margin-right:auto}
+#reportFeedback #rfClose,.rf-source-toggle {flex:none}
+.rf-source-toggle {color:var(--accent);background:var(--accent-soft);border-color:transparent}
+.rf-source-toggle[aria-expanded=true] {background:var(--accent-fill);color:white}
+.rf-source-toggle::before {content:'＋';margin-right:.3em}
+.rf-source-toggle[aria-expanded=true]::before {content:'−'}
+#reportFeedback.rf-wide[open]:has(#rfSource:not([hidden])) {width:min(120rem,calc(100% - 16px))}
+#reportFeedback:has(#rfSource:not([hidden])) form {height:calc(var(--rf-h,100dvh) - 20px - env(safe-area-inset-bottom))}
+#reportFeedback:has(#rfSource:not([hidden])) .rf-workspace {flex:1}
+.rf-source {display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--bg);overflow:hidden;container-type:inline-size}
+#rfSource {flex:0 0 36%;border-right:1px solid var(--line)}
+.rf-source-controls,.rf-source-controls>div {display:flex;align-items:center;gap:3px;justify-content:center}
+.rf-source-controls {flex:none;flex-wrap:wrap;justify-content:space-between;gap:5px;padding:7px;background:var(--surface);border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.rf-source-controls span {white-space:nowrap;color:var(--muted);font-size:.8rem;padding-right:3px}
+:is(.admin-page,#reportFeedback) .rf-source-controls :is(button,input) {
+  min-height:38px;min-width:34px;padding:4px 7px;font-size:.83rem;line-height:1;border-radius:8px;white-space:nowrap
+}
+:is(.admin-page,#reportFeedback) .rf-source-controls input {
+  appearance:textfield;width:3.1rem;min-width:0;font-size:1rem;text-align:center;padding:2px
+}
+.rf-source-controls input::-webkit-inner-spin-button {appearance:none}
+:is(.admin-page,#reportFeedback) .rf-source-controls button:is([id$=Prev],[id$=Next],[id$=ZoomIn],[id$=ZoomOut]) {font-size:1.2rem}
+.rf-source-controls .at-source {border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.rf-source-view {position:relative;overflow:auto;min-height:0;flex:1;overscroll-behavior:contain;overflow-anchor:none}
+.rf-source-view:focus-visible {outline:2px solid var(--accent);outline-offset:-2px}
+.rf-source-sheet {position:relative;width:100%;background:white}
+.rf-source-sheet img {display:block;width:100%;max-width:none;height:auto}
+.rf-source-sheet span {position:absolute;left:0;width:4px;background:#3266ce;pointer-events:none}
+.rf-source-notice {position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;background:var(--bg);color:var(--muted);text-align:center;padding:10px;font-size:.875rem}
+.admin-reference {margin-bottom:10px}
+.admin-reference:has(#adminSource:not([hidden])) {position:sticky;top:0;z-index:3;background:var(--card);padding:6px 0}
+#adminSource {margin-top:6px;border:1px solid var(--line);border-radius:10px;height:34dvh}
+.admin-workspace #correctionForm {min-width:0}
+@media(min-width:1340px) {
+  main.admin-page:has(#editor:not([hidden]) #adminSource:not([hidden])) {max-width:2090px}
+  .admin-columns:has(#editor:not([hidden]) #adminSource:not([hidden])) {grid-template-columns:minmax(245px,1fr) minmax(0,4fr)}
+  .admin-workspace:has(#adminSource:not([hidden])) {display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);gap:14px;align-items:start}
+  #adminSource {height:calc(100dvh - 84px)}
+}
+@container (max-width:435px) {
+  .rf-source-controls {justify-content:center;column-gap:8px}
+  :is(.admin-page,#reportFeedback) .rf-source-controls :is(button,input) {padding-inline:4px;min-width:31px}
+}
+@container (max-width:365px) {
+  .rf-source-controls>div:nth-child(2) {order:-1;flex-basis:100%}
+  .rf-source-controls {padding:4px}
+  :is(.admin-page,#reportFeedback) .rf-source-controls :is(button,input) {min-height:34px}
+}
+@media(max-width:1079px) and (orientation:portrait),(max-width:839px) {
+  #reportFeedback .rf-workspace {flex-direction:column}
+  #rfSource {flex:0 0 40%;border-right:0;border-bottom:1px solid var(--line)}
+}
+@media(max-width:480px) {
+  #reportFeedback .content-dialog-head {gap:5px;padding:6px 9px}
+  #reportFeedback .content-dialog-head button {padding-inline:8px;font-size:.83rem}
+  #reportFeedback h2#rfTitle {font-size:.94rem}
+}
 #rfName {font-size:.9rem;color:var(--accent)}
 #reportFeedback p {font-size:.875rem;color:var(--muted);line-height:1.55;word-break:keep-all;margin:8px 0}
 #reportFeedback #rfStatus {margin:0;flex:1 1 9rem;overflow:auto;max-height:4.6em;overflow-wrap:anywhere;font-size:.83rem;color:var(--text)}

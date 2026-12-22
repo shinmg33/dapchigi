@@ -104,6 +104,11 @@
   <button type="button" id="loadSuggestion" hidden>제보자 수정안 불러오기</button>
   <button type="button" id="loadProposal" hidden>이전 수정안 불러오기</button>
 </section>
+<div class="admin-workspace">
+<div class="admin-reference">
+  <button type="button" id="adminSourceToggle" class="rf-source-toggle" aria-controls="adminSource" aria-expanded="false" hidden>원문 PDF</button>
+  <aside id="adminSource" class="rf-source" aria-label="문항 원문" hidden></aside>
+</div>
 <form id="correctionForm" novalidate>
   <div class="edit-panes">
   <section class="before" aria-labelledby="beforeTitle" tabindex="0">
@@ -157,5 +162,6 @@
   <p id="editorStatus" class="admin-status" role="status" aria-live="polite"></p>
   <div id="correctionPreview" class="admin-preview" hidden></div>
 </form>
+</div>
 <div class="content-buttons"><button type="button" id="reloadCorrection" class="ghost">현재 게시본 다시 불러오기</button><button type="button" id="loadHistory" class="ghost">정정 이력 보기</button></div><div id="correctionHistory" class="admin-history"></div></div></section></div>
 </main><script src="study-assets.js"></script><script src="data.js"></script><script src="subject-groups.js"></script><script src="vendor/firebase.js"></script><script src="cloud-config.js"></script><script src="content-core.js"></script><script src="figure-editor.js"></script><script src="content-client.js"></script><script src="usage.js"></script><script src="admin.js"></script></body></html>
