@@ -200,6 +200,11 @@ const errors=[],pages=[];let browser,env;
  assert.equal(await panel.locator('#rfChanges').textContent(),'1개 항목 변경');
  await learner.setViewportSize({width:390,height:844});
  assert.ok(await panel.evaluate(d=>[d,d.querySelector('#rfSource'),d.querySelector('.rf-fields')].every(x=>x.scrollWidth<=x.clientWidth+1&&x.clientHeight>0)));
+ await learner.setViewportSize({width:360,height:360});
+ await panel.locator('.rf-source-view').waitFor();
+ await learner.waitForFunction(()=>document.querySelector('#reportFeedback').classList.contains('rf-short'));
+ assert.ok(await panel.evaluate(d=>d.querySelector('.rf-source-view').clientHeight>24&&d.querySelector('.rf-fields').clientHeight>64));
+ await learner.setViewportSize({width:390,height:844});
  await toggleSource.click();
  assert.equal(await toggleSource.getAttribute('aria-expanded'),'false');
  assert.ok(await source.isHidden());
@@ -447,6 +452,11 @@ const errors=[],pages=[];let browser,env;
  await studyTab.close();
  await admin.setViewportSize({width:390,height:844});
  assert(await admin.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'editor fits mobile');
+ await admin.locator('#adminSourceToggle').click();
+ await admin.locator('#adminSourceQuestion').click();
+ assert.equal(await admin.locator('#adminSourcePage').inputValue(),'144');
+ assert(await admin.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'admin PDF fits mobile');
+ await admin.locator('#adminSourceToggle').click();
  console.log('Verified pending administrator publication, combined editor, side-by-side comparison and tab reuse.');
  // Simulate the two worker-owned documents, never real reports or AI calls.
  const samples=await learner.evaluate(async()=>{

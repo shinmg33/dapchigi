@@ -856,6 +856,7 @@
     function fitFeedback(){
       const v=window.visualViewport;
       formDialog.style.setProperty('--rf-h',(v?.height||innerHeight)+'px');
+      formDialog.classList.toggle('rf-short',(v?.height||innerHeight)<520);
       formDialog.style.setProperty('--rf-top',(v?.offsetTop||0)+'px');
       if(fields.contains(document.activeElement))document.activeElement.scrollIntoView({block:'nearest'});
     }

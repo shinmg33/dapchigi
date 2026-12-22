@@ -179,7 +179,12 @@
     const view=element('div',null,'rf-source-view'),sheet=element('div',null,'rf-source-sheet');
     const notice=element('div',null,'rf-source-notice'),mark=element('span');
     const input=element('input');
-    let page=0,scale=100,image;
+    let page=0,scale=100,image,pendingY=null;
+    function align(){
+      if(pendingY===null||host.hidden||!image.clientHeight)return;
+      view.scrollLeft=0;view.scrollTop=Math.max(0,pendingY*image.clientHeight-14);
+      pendingY=null;
+    }
     function button(parent,suffix,text,label,action){
       const b=element('button',text);
       b.id=id+suffix;b.type='button';b.title=label;b.setAttribute('aria-label',label);
@@ -225,7 +230,7 @@
       answerBtn.classList.toggle('at-source',isAnswer);
       const img=element('img');
       img.alt='PDF 원문 '+page+'쪽';img.draggable=false;
-      image=img;mark.hidden=true;
+      image=img;pendingY=null;mark.hidden=true;
       notice.hidden=false;notice.textContent='원문 '+page+'쪽 불러오는 중…';
       img.onload=()=>{
         if(img!==image)return;
@@ -236,7 +241,7 @@
           mark.style.height=(region.rect[3]-region.rect[1])/region.size[1]*100+'%';
           mark.hidden=false;
         }
-        view.scrollLeft=0;view.scrollTop=Math.max(0,y*img.clientHeight-14);
+        pendingY=y;align();
       };
       img.onerror=()=>{
         if(img!==image)return;
@@ -256,6 +261,7 @@
       host.hidden=!host.hidden;
       toggle.setAttribute('aria-expanded',String(!host.hidden));
       if(!host.hidden&&!page)open(first,question);
+      else if(!host.hidden)align();
     };
     if(reopen)toggle.onclick();
   }

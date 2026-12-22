@@ -132,9 +132,28 @@ body:has(#reportFeedback[open]) {overflow:hidden}
   .rf-source-controls {padding:4px}
   :is(.admin-page,#reportFeedback) .rf-source-controls :is(button,input) {min-height:34px}
 }
+@media(max-width:1339px) {
+  .admin-workspace:has(#adminSource:not([hidden])) .edit-panes .before {
+    top:calc(34dvh + 70px);max-height:min(36dvh,calc(66dvh - 84px))
+  }
+  .admin-workspace:has(#adminSource:not([hidden])) #correctionForm :is(input,textarea,select,button,summary) {
+    scroll-margin-top:calc(34dvh + 76px)
+  }
+}
 @media(max-width:1079px) and (orientation:portrait),(max-width:839px) {
   #reportFeedback .rf-workspace {flex-direction:column}
   #rfSource {flex:0 0 40%;border-right:0;border-bottom:1px solid var(--line)}
+}
+/* The on-screen keyboard can leave less than a page toolbar's height. */
+#reportFeedback.rf-short .rf-source-controls {
+  flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:4px;padding:3px
+}
+#reportFeedback.rf-short .rf-source-controls>div {flex:none;order:0}
+#reportFeedback.rf-short .rf-source-controls :is(button,input) {min-height:32px;padding:2px;min-width:28px}
+#reportFeedback.rf-short #rfEditor .rf-columns {position:static}
+@media(min-width:640px) {
+  #reportFeedback.rf-short .rf-workspace {flex-direction:row}
+  #reportFeedback.rf-short #rfSource {flex-basis:42%}
 }
 @media(max-width:480px) {
   #reportFeedback .content-dialog-head {gap:5px;padding:6px 9px}
