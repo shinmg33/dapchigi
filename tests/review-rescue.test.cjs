@@ -110,3 +110,33 @@ test('the same import hash cannot conceal a stale repaired bank',async()=>{
   core='first';await check();assert.equal(reads,3);
   live.questionHash='changed';await assert.rejects(check(),/question-release/);
 });
+test('only the exact following question can be removed from a recovered answer, after two readings',async t=>{
+  setup(t);
+  const before='\n11. 다른 문항의 기호는?\n① 가\n② 나\n③ 다\n답 2';
+  const item={...q,recoveredExplanation:q.originalAnswerText+before};
+  const message='[원문 대조] 원문과 비교해서 잘못 옮긴 부분을 수정해 주세요.\n뒷 문항까지 해설로 들어갔어요';
+  assert.equal(C.reportCategory(task.category,message),'해설');
+  for(const trim of [before,before.slice(1),before.slice(0,-3)]){
+    const result=await decide(async(p,s)=>{
+      if(s.properties.agree){assert.match(p,/다음 문항에만/);return ok;}
+      assert.equal(parse(p).candidate.before,before);
+      return {...draft,choices:[],before:trim,after:'',reason:'해설 경계 복원'};
+    })({...task,message,q:item},yes);
+    if(trim.endsWith('답 2'))assert.equal(result.patch.explanation,q.originalAnswerText);
+    else assert.ok(!result.patch);
+  }
+});
+test('the six checked answer boxes stop before the next question without changing IDs or keys',()=>{
+  const bank=require('../tools/review-worker/start.cjs').load();
+  for(const [no,bottom] of [[560,450],[717,327],[796,708],[885,449],[894,604],[913,149]]){
+    const item=bank.get('pm~'+no);
+    assert.deepEqual(item.answer,({560:[],717:[4],796:[2],885:[3],894:[5],913:[4]})[no]);
+    assert.equal(item.manualReview,no===560);
+    assert.equal(item.sourceAnswerPages.length,1);
+    assert.equal(item.sourceAnswerPages[0].rect[3],bottom);
+    assert.equal(C.explanationOf(item),item.originalAnswerText);
+  }
+  assert.doesNotMatch(C.explanationOf(bank.get('pm~717')),/사회역학/);
+  assert.equal(bank.get('pm~718').sourceTables,undefined);
+  assert.match(C.explanationOf(bank.get('pm~718')),/다학제적 접근이 필수적/);
+});

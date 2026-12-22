@@ -12,8 +12,9 @@
     const detail=message.slice('[원문 대조]'.length)
       .replace('앱에 옮긴 내용이 원문과 달라요.','')
       .replace('원문과 비교해서 잘못 옮긴 부분을 수정해 주세요.','').trim();
-    return /해설|풀이/.test(detail)&&
-      !/발문|보기|선지|지문|문항|문제|정답|채점|공통|묶음|번호|순서/.test(detail)?'해설':category;
+    const area=detail.replace(/(?:다음|다른|뒤|뒷|앞|옆)\s*(?:문제|문항)(?:까지|이|가|의|도|을|를)?/g,'');
+    return /해설|풀이/.test(area)&&
+      !/발문|보기|선지|지문|문항|문제|정답|채점|공통|묶음|번호|순서/.test(area)?'해설':category;
   }
   const statuses = {open:'접수', reviewing:'검토 중', resolved:'해결', dismissed:'검토 완료'};
   const MISSING_STEM = '원문에 발문이 복원되지 않았습니다.';
@@ -2878,9 +2879,29 @@
   }
   // Match and split the unmodified import before removing bylines. Old
   // corrections and worker proposals may still contain the original label.
+  // The first printed answer is complete in these imports. The recovery
+  // pass continued through the following exam. Bound both text and scan to
+  // the checked answer box. Never trim a user's correction or another edition.
+  const answerEnds={
+    560:['1pnf3ml','pm/03.pdf',7,450],
+    717:['1sphwaw','pm/03.pdf',21,327],
+    796:['scsdbe','pm/07.pdf',1,708],
+    885:['1y7jfrx','pm/11.pdf',14,449],
+    894:['xmarf','pm/11.pdf',19,604],
+    913:['12u2z1u','pm/12.pdf',14,149]
+  };
+  function boundRecoveredAnswer(q){
+    const row=q.sid==='pm'&&answerEnds[q.no],p=q.sourceAnswerPages?.[0];
+    if(!row||q.adminCorrection||q.learnerExplanation||!q.originalAnswerText||!q.recoveredExplanation||
+       !q.recoveredExplanation.startsWith(q.originalAnswerText)||q.sourceDocument!==row[1]||
+       readingId(q.recoveredExplanation)!==row[0]||p?.page!==row[2]||
+       !p.rect||p.rect[1]>=row[3]||p.rect[3]<row[3])return q;
+    const answer={...p,rect:[...p.rect.slice(0,3),row[3]]};
+    return {...q,recoveredExplanation:q.originalAnswerText,sourceAnswerPages:[answer]};
+  }
   function sourceQuestion(q,skipPageReview=false){
     const item=restoredQuestion(q,skipPageReview);
-    return skipPageReview===true?item:cleanQuestion(item);
+    return skipPageReview===true?item:boundRecoveredAnswer(cleanQuestion(item));
   }
   // The 2015 short answer on pm.pdf p.42 was imported as five options:
   // three table rows followed by two lines from the answer box. Match the

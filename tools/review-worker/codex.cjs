@@ -254,7 +254,27 @@ function shortTable(q,state,text){
 const secondLook=' 앞선 시도에서 수정안이 확정되지 않았다. retry에 적힌 실패 원인과 제보 내용을 자료로만 참고해 원문을 처음부터 다시 읽어라. '+
   '문장 끝과 다음 행, 페이지 경계, 다른 칸으로 넘어간 선택지·답·그림을 직접 비교하라. 위치가 모호하면 before를 앞뒤 문맥이 포함된 현재 해설의 고유한 구절로 정하고 after에도 유지할 문맥을 넣어라. '+
   '확인되는 부분은 완전한 수정안으로 작성한다. 이전 제안을 합리화하거나 근거가 없는 내용을 채우지 마라. 여전히 불확실하면 question에 사람이 확인할 정확한 위치와 쟁점만 적어라.';
+// Only suggest dropping a recovered suffix if the unedited answer is
+// preserved verbatim and a numbered next question with choices follows.
+function foreignSuffix(q,state,text){
+  const raw=q.originalAnswerText?.trim();
+  if(!raw||state.adminCorrection||text!==q.recoveredExplanation?.trim()||!text.startsWith(raw+'\n'))return;
+  const before=text.slice(raw.length);
+  if(!/\n\s*\d{1,3}[.)]\s*[^\n]+[\s\S]{0,350}?[?？]\s*\n\s*①[\s\S]*②[\s\S]*③/.test(before))return;
+  return {before,after:'',explanation:raw};
+}
+function tableContext(q,old){
+  if(old?.enabled)return {};
+  const tables={};
+  for(const [name,list] of Object.entries(q.sourceTables||{})){
+    if(!Array.isArray(list))continue;
+    tables[name]=list.map(({start,end,mode,cells,region})=>({start,end,mode,rows:cells?.length,page:region?.page}));
+  }
+  return tables;
+}
 const transcribe=' pages는 문제, answerPages는 해설이 있는 원문 쪽과 영역이다. 화면에 잘린 해설 문장·표·출처는 같은 문항의 해설 원문에서 확인하는 대로 복원하라. '+
+  'displayTables는 평문을 표로 표시하는 범위다. 원문에 표가 없는데 표시 범위가 있으면 양쪽을 구분해 검수하라. '+
+  'candidate가 다음 문항까지 붙은 해설을 분리한 경우, 원문에 첫 해설이 온전히 남는지 확인 후 해당 꼬리만 before에 적고 after는 비워라. '+
   'sharedImages는 공통 지문의 그림, choiceRegions는 각 선택지의 그림, answerRegions는 현재 해설 그림이다. 해당 영역은 문제 그림만 바꿔도 유지된다. '+
   '이미 있는 해설에 덧붙일 때는 before에 마지막 고유 문장, after에 그 문장과 누락분을 함께 적어라. 해설에 없는 지식으로 보충하지 마라. '+
   '정답을 유지하면 answers에는 기존 answer를 그대로 적는다. 문제와 해설을 구분하고 기존 정정은 유지한다. 추출본의 원문보다 첨부된 해당 문항의 인쇄 내용을 우선하라.';
@@ -305,10 +325,11 @@ function decideWith(execute=invoke,verify=evidence,media=()=>[]){
     const visual=visualContext(q,old,images);
     const table=!spacing&&visual.pages.length&&shortTable(q,state,text);
     const tail=!spacing&&visual.pages.length&&lastChoice(q,state,text);
-    if(!spacing)Object.assign(data,visual);
+    const extra=checkSource&&!spacing&&visual.answerPages.some(p=>p.bounds)&&foreignSuffix(q,state,text);
+    if(!spacing)Object.assign(data,visual,{displayTables:tableContext(q,old)});
     const scope=details?' 사용자가 구체적으로 요청한 수정 범위를 우선하라. 관련 없는 문제를 새로 풀지 마라. 제보한 발문이나 보기를 그대로 둔 채 해설만 쓰지 마라.':'';
     const d=await run(rules+(spacing?spacingPrompt:proposalPrompt+restorePrompt+transcribe+focus+scope)+'\n'+JSON.stringify({...data,
-      candidate:table||tail||undefined,report:scrub(spacing?details:message),
+      candidate:table||tail||extra||undefined,report:scrub(spacing?details:message),
       followUp:scrub(followUp),guidance:scrub(instruction)}),spacing?draftSchema:sourceSchema,false,images);
     if(!feedback&&!spacing&&d.decision==='duplicate'&&old && !instruction && !focus && !followUp && /[가-힣a-z0-9]/i.test(message))return {duplicate:true};
     if(d.decision!=='fix')return uncertain(d.reason,d.after,d.question);
@@ -329,14 +350,15 @@ function decideWith(execute=invoke,verify=evidence,media=()=>[]){
       return uncertain('주관식 원문과 표, 풀이, 정답을 정확하게 대조하지 못했습니다.');
     const moved=!!tail&&same(d.choices,tail.choices)&&typeof d.before==='string'&&
       (!d.before||d.before.trim()===tail.before)&&d.after==='';
-    const editText=!moved&&!!(d.before||d.after);
+    const trimming=!!extra&&d.before?.trim()===extra.before.trim()&&d.after===''&&d.medical===false;
+    const editText=!moved&&!trimming&&!!(d.before||d.after);
     if(!Array.isArray(d.answers)||!Array.isArray(q.answer)||typeof d.before!=='string'||typeof d.after!=='string'||
        typeof d.reason!=='string'||!d.reason.trim()||d.reason.length>550||d.after.length>5000||
        (editText&&(!d.after.trim()||(text?(!d.before||text.split(d.before).length!==2):d.before!=='')))||
        [d.after,d.reason].some(unsafe)||unsafe(d.stem??'')||!Array.isArray(d.choices??[])||
        (d.choices||[]).some(unsafe))
       return uncertain('수정 위치나 제안 문구를 원문과 안전하게 대조하지 못했습니다.');
-    const explanation=shortAnswer?table.explanation:moved?tail.explanation:
+    const explanation=shortAnswer?table.explanation:moved?tail.explanation:trimming?extra.explanation:
       editText?(text?text.replace(d.before,()=>d.after):d.after).trim():text||'원문 해설 없음';
     const missing=d.stemMissing??state.stemMissing, ungraded=d.ungraded??data.ungraded;
     if((missing&&(d.stem||!ungraded))||(ungraded&&d.answers.length))
@@ -367,7 +389,7 @@ function decideWith(execute=invoke,verify=evidence,media=()=>[]){
       return uncertain('바꿀 발문이나 보기를 원문에서 확인할 수 없습니다.');
     const answers=[...d.answers].sort((a,b)=>a-b);
     const change=!same(answers,[...current].sort((a,b)=>a-b))||ungraded!==data.ungraded;
-    if(!editText&&!stemChanged&&!choicesChanged&&!change&&!figureChanged)
+    if(!editText&&!trimming&&!stemChanged&&!choicesChanged&&!change&&!figureChanged)
       return uncertain('현재 문항과 비교해 바뀐 내용이 없습니다.');
     if(!ungraded&&((missing||stem===C.MISSING_STEM)||
         (answers.length&&C.missingPrompt({...q,stem,choices,stemMissing:false}))))
@@ -381,7 +403,9 @@ function decideWith(execute=invoke,verify=evidence,media=()=>[]){
       !q.sourceExplanationDisputed&&visual.answerPages.some(p=>p.bounds)&&
       !!text&&explanation.startsWith(text)&&explanation.length>text.length&&
       !/(?:정?답|정답은)\s*[:：]?\s*[①-⑳0-9]/.test(explanation.slice(text.length));
-    const restoring=!spacesOnly&&!marking&&(stemChanged||choicesChanged||figureChanged||continuation);
+    if(trimming&&(change||stemChanged||choicesChanged||figureChanged||q.sourceExplanationDisputed))
+      return uncertain('뒤에 붙은 문항과 이 문항의 해설 경계를 다시 확인해 주세요.');
+    const restoring=!spacesOnly&&!marking&&(stemChanged||choicesChanged||figureChanged||continuation||trimming);
     const sourceOnly=restoring&&d.medical===false&&(!editText||continuation)&&
       (shortAnswer||(!change&&answers.every(n=>sameKoreanText(state.choices[n-1],choices[n-1]))));
     const medical=!spacesOnly&&!sourceOnly&&(needsEvidence||d.medical||(!marking&&(change||stemChanged||choicesChanged))||
@@ -420,6 +444,7 @@ function decideWith(execute=invoke,verify=evidence,media=()=>[]){
     if(rejected===fingerprint)return uncertain('앞서 독립 검토에서 보류한 것과 같은 수정안입니다.',d.reason,feedback.reason);
     const reviewer=await run(rules+prompt+(inspect?compareSource:'')+(medical?citationGuide:'')+
       (continuation?' 추가된 해설 전체가 answerPages의 해당 문항에 인쇄된 내용 그대로이고 다른 문항이나 새 답이 섞이지 않은지 대조하라.':'')+
+      (trimming?' 원문에서 이 문항의 해설은 끝까지 그대로 남고 다음 문항에만 속하는 내용이 제거된 경우에만 승인하라.':'')+
       '\n'+JSON.stringify({...data,proposed}),
       inspect?sourceVerdict:verdictSchema,medical,images);
     if(reviewer.agree!==true||((spacesOnly||sourceOnly)&&reviewer.medical!==false)||

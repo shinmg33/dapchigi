@@ -6,7 +6,13 @@
   for (const subject of window.DAPCHIGI.subjects) for (const q of subject.items) {
     q.sid = subject.id;
     const source=C.sourceQuestion(q);
-    if(source!==q)Object.assign(q,source);
+    // Keep object identity for subject lists, but discard fields deliberately
+    // removed by sourceQuestion. An old table can otherwise split restored
+    // paragraphs using offsets from an unrelated page (e.g. pm 718).
+    if(source!==q){
+      for(const field of Object.keys(q))if(!Object.hasOwn(source,field))delete q[field];
+      Object.assign(q,source);
+    }
     const id = C.key(q.sid, q.no);
     questions.set(id, q);
     originals.set(id, {...q, answer:q.answer.slice(), choices:q.choices.slice()});

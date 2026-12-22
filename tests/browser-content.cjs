@@ -531,7 +531,8 @@ const errors=[],pages=[];let browser,env;
  const hide=panel.getByRole('button',{name:'문제 그림 없애기',exact:true});
  await hide.click();
  await panel.getByRole('button',{name:'기본 그림으로 복원',exact:true}).click();
- await panel.locator('#rfFigure .crop-preview img').waitFor();
+ // The expanded picker replaces the collapsed summary preview on screen.
+ await panel.locator('#rfFigure .crop-preview img').filter({visible:true}).waitFor();
  await hide.click();
  await submit.click();
  await panel.locator('.rf-before .crop-preview img').waitFor();
@@ -574,6 +575,20 @@ const errors=[],pages=[];let browser,env;
      SCHContentCore.explanationOf(q)===SCHContentCore.explanationOf(base)&&q.adminCorrection.reporterName==='문항검토자';
  }));
  console.log('Verified seven spacing fixes on approval and unchanged answers on second device.');
+ // The learner must see the same restored question and answer as the worker.
+ for(const no of [717,718]){
+   await reader.goto(base+'?subject=pm&question='+no);
+   const card=reader.locator('#q'+no);
+   await card.getByRole('button',{name:'해설 보기',exact:true}).click();
+   const text=card.locator('.explain .source-explanation');
+   await text.waitFor();
+   assert.equal(await text.locator('table').count(),0);
+   if(no===717){
+     assert.match(await text.innerText(),/제일 낮음/);
+     assert.doesNotMatch(await text.innerText(),/사회역학/);
+   }else assert.match(await text.innerText(),/다학제적 접근이 필수적/);
+ }
+ console.log('Verified answer boundary and prose instead of a stale five-row table.');
  // A picture-only direct edit of the explanation stays out of the exam.
  await learner.goto(base+'?subject=pm&question=285');
  await learner.locator('#q285 .report-question').click();
