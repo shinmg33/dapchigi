@@ -230,7 +230,7 @@
     const sentDraft=draftValue(),remaining=draftValue(true);
     busy=true;buttons();$('reportStatus').textContent='서버에 제출 중…';
     try{
-      await api.submitReport(question,kind.category,message);
+      await api.submitReport(question,C.reportCategory?.(kind.category,message)??kind.category,message);
       try{
         if(sentDraft===localStorage.getItem(sentKey)){
           if(remaining)localStorage.setItem(sentKey,remaining);
@@ -566,6 +566,7 @@
     const original=C.explanationOf(q),locked=C.fixedChoices(base);
     const formDialog=node('dialog',null,'content-dialog');
     formDialog.id='reportFeedback';
+    formDialog.classList.toggle('rf-wide',edit);
     formDialog.setAttribute('aria-labelledby','rfTitle');
     formDialog.innerHTML=`<form>
       <div class="content-dialog-head"><h2 id="rfTitle"></h2><button type="button" class="ghost" id="rfClose">닫기</button></div>
@@ -573,18 +574,48 @@
         <strong id="rfName"></strong>
         <p id="rfHelp"></p>
         <details id="rfNote"><summary>관리자 답변 보기</summary><p></p></details>
-        <fieldset id="rfEditor">
-          <legend>수정할 문항</legend>
-          <p id="rfDetected" hidden>질문 없이 보기만 있는 것으로 보여요. 원문에도 발문이 없다면 아래의 보기를 확인하고 채점을 보류해 주세요.</p>
-          <label class="rf-toggle"><input type="checkbox" id="rfMissing">원문에 발문이 복원되지 않음</label>
-          <label>지문·발문<textarea id="rfStem" rows="4" maxlength="8000"></textarea></label>
-          <div id="rfFigure"></div>
-          <div class="rf-row"><strong>보기와 정답</strong><button id="rfAdd" type="button">보기 추가</button></div>
-          <p id="rfChoiceHelp">정답인 보기를 모두 체크하세요. 맨 뒤에 보기를 추가하면 기존 정답이 유지돼요. 기존 보기를 고치거나 삭제하면 정답을 다시 선택해 주세요.</p>
-          <div id="rfChoices"></div>
-          <label class="rf-toggle"><input type="checkbox" id="rfUngraded">채점 보류</label>
-          <label>해설<textarea id="rfExplanation" rows="5" maxlength="40000"></textarea></label>
-          <div id="rfAnswerFigure"></div>
+        <fieldset id="rfEditor" aria-label="수정할 문항">
+          <div class="rf-columns">
+            <strong>수정 전</strong>
+            <button type="button" id="rfShowCurrent" aria-pressed="true">수정 전 표시</button>
+            <div><strong>수정 후 <small>편집 중</small></strong><span id="rfChanges" role="status"></span></div>
+          </div>
+          <div class="rf-pair">
+            <div class="rf-current"><strong>지문·발문</strong><div id="rfCurrentStem" class="rf-reading"></div></div>
+            <div class="rf-draft">
+              <label for="rfStem">지문·발문</label>
+              <textarea id="rfStem" rows="4" maxlength="8000"></textarea>
+              <div id="rfStemTable" hidden></div>
+              <p id="rfDetected" hidden>질문 없이 보기만 있는 것으로 보여요. 원문에도 발문이 없다면 아래의 보기를 확인하고 채점을 보류해 주세요.</p>
+              <label class="rf-toggle"><input type="checkbox" id="rfMissing">원문에 발문이 복원되지 않음</label>
+            </div>
+          </div>
+          <div class="rf-pair">
+            <div class="rf-current" id="rfCurrentFigure"><strong>문제 그림</strong></div>
+            <div class="rf-draft"><strong>문제 그림</strong><div id="rfFigure"></div></div>
+          </div>
+          <div class="rf-pair">
+            <div class="rf-current">
+              <strong>보기와 정답</strong>
+              <div id="rfCurrentKey" class="rf-key"></div>
+              <div id="rfCurrentChoices"></div>
+            </div>
+            <div class="rf-draft">
+              <strong>보기와 정답</strong>
+              <div class="rf-row"><span id="rfDraftKey" class="rf-key"></span><button id="rfAdd" type="button">보기 추가</button></div>
+              <div id="rfChoices"></div>
+              <label class="rf-toggle"><input type="checkbox" id="rfUngraded">채점 보류</label>
+              <p id="rfChoiceHelp">정답을 모두 체크하세요. 기존 보기를 고치거나 삭제하면 정답을 다시 선택해야 해요. 맨 뒤에 보기를 추가하면 기존 정답은 유지돼요.</p>
+            </div>
+          </div>
+          <div class="rf-pair">
+            <div class="rf-current"><strong>해설</strong><div id="rfCurrentExplanation" class="rf-reading"></div></div>
+            <div class="rf-draft"><label for="rfExplanation">해설</label><textarea id="rfExplanation" rows="5" maxlength="40000"></textarea></div>
+          </div>
+          <div class="rf-pair">
+            <div class="rf-current" id="rfCurrentAnswerFigure"><strong>해설 그림</strong></div>
+            <div class="rf-draft"><strong>해설 그림</strong><div id="rfAnswerFigure"></div></div>
+          </div>
           <label>수정 이유 (선택)<textarea id="rfReason" rows="2" maxlength="1000" placeholder="원문과 다른 부분이나 근거를 적어 주세요."></textarea></label>
         </fieldset>
         <label><span id="rfCaption"></span><textarea id="rfText" rows="4" maxlength="4000" placeholder="예) 82쪽에는 그림과 보기만 있고 질문 문장이 없습니다."></textarea></label>
@@ -637,10 +668,11 @@
       message.closest('label').hidden=message.disabled=true;
       find('#rfPrivacy').textContent='수정 이유도 공개돼요. 개인정보는 적지 마세요.';
     }
+    let editScroll=0;
     back.onclick=()=>{
       prepared=null;back.hidden=preview.hidden=true;editor.hidden=false;
       find('#rfTitle').textContent=title;send.textContent='수정 전후 확인';
-      status.textContent='';fields.scrollTop=0;stem.focus();
+      status.textContent='';fields.scrollTop=editScroll;send.focus({preventScroll:true});
     };
     find('#rfEditor').hidden=find('#rfEditor').disabled=!edit;
     const rows=()=>[...list.children];
@@ -669,7 +701,7 @@
       remove.type='button';remove.onclick=()=>{
         clearWarning();
         const keep=appended&&row===list.lastElementChild;
-        row.remove();if(!keep)clearKeys();numberRows();
+        row.remove();if(!keep)clearKeys();numberRows();refreshDraft();
       };
       const label=node('label');
       label.append(check,node('span'));
@@ -677,7 +709,83 @@
       list.append(row);
       return field;
     }
+    const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    const currentAnswers=(q.answer||[]).slice().sort((a,b)=>a-b);
+    const currentMode=q.adminCorrection?.answerMode||(q.stemMissing?'ungraded':'keep');
+    const currentChoices=find('#rfCurrentChoices'),draftKey=find('#rfDraftKey'),table=find('#rfStemTable');
+    let tablePrompt;
+    // Read unfinished input without normalizing it. The final review still
+    // validates and freezes the exact patch before anything can be published.
+    function readDraft(){
+      const items=rows();
+      const choices=locked?q.choices:items.map(row=>row.querySelector('textarea').value.trim());
+      const answers=items.flatMap((row,i)=>row.querySelector('input').checked?[i+1]:[]);
+      const prompt=missing.checked?C.MISSING_STEM:stem.value.trim();
+      return {choices,answers,prompt};
+    }
+    function refreshDraft(){
+      const {choices,answers,prompt}=readDraft();
+      let count=0;
+      const mark=(target,changed)=>{
+        target.closest('.rf-pair').classList.toggle('rf-edited',changed);
+        if(changed)count++;
+      };
+      mark(stem,prompt!==(q.stem||'').trim()||missing.checked!==!!q.stemMissing);
+      if(tablePrompt!==prompt){
+        table.hidden=missing.checked||!prompt.includes(' | ');
+        table.replaceChildren();
+        if(!table.hidden)SCHFigure.previewStem(table,prompt);
+        tablePrompt=prompt;
+      }
+      const hold=ungraded.checked&&(missing.checked||currentMode==='ungraded'||!!currentAnswers.length||!!ungraded.dataset.chosen||!same(choices,q.choices));
+      draftKey.textContent=ungraded.checked||answers.length?answerText(answers,hold?'ungraded':'keep'):'정답을 선택하세요';
+      draftKey.classList.toggle('rf-key-needed',!ungraded.checked&&!answers.length);
+      const keyChanged=draftKey.textContent!==find('#rfCurrentKey').textContent;
+      mark(list,keyChanged||!same(choices,q.choices));
+      const items=rows();
+      for(let i=0;i<Math.max(q.choices.length,items.length);i++){
+        const changed=choices[i]!==q.choices[i]||answers.includes(i+1)!==currentAnswers.includes(i+1);
+        items[i]?.classList.toggle('rf-edited',changed);
+        currentChoices.children[i]?.classList.toggle('rf-edited',changed);
+      }
+      mark(explanation,explanation.value.trim()!==original);
+      for(const [picker,host,answer] of [[crop,find('#rfFigure'),false],[answerCrop,find('#rfAnswerFigure'),true]]){
+        const value=picker.read()||[],before=q.adminCorrection?.[answer?'answerFigure':'figure']||[];
+        mark(host,!same(value,before));
+        // Leave the picker and its active image selection intact as text changes.
+        const key=JSON.stringify(value);
+        if(host.dataset.preview!==key){
+          host.querySelector(':scope > .crop-preview')?.remove();
+          const picture=SCHFigure.preview(base,value,answer);
+          if(picture.childElementCount)host.prepend(picture);
+          host.dataset.preview=key;
+        }
+      }
+      const changes=find('#rfChanges'),summary=count?count+'개 항목 변경':'변경 없음';
+      if(changes.textContent!==summary)changes.textContent=summary;
+    }
     if(edit){
+      const toggle=find('#rfShowCurrent');
+      toggle.onclick=()=>{
+        const top=find('.rf-columns').getBoundingClientRect().bottom;
+        const pair=[...editor.querySelectorAll('.rf-pair')].find(row=>row.getBoundingClientRect().bottom>top);
+        toggle.setAttribute('aria-pressed',String(toggle.getAttribute('aria-pressed')!=='true'));
+        if(pair)fields.scrollTop+=pair.getBoundingClientRect().top-top;
+      };
+      const currentStem=find('#rfCurrentStem');
+      currentStem.textContent=q.stem||'발문 없음';
+      SCHFigure.previewStem(currentStem,q.stem);
+      find('#rfCurrentExplanation').textContent=original||'해설 없음';
+      find('#rfCurrentFigure').append(SCHFigure.preview(base,q.adminCorrection?.figure));
+      find('#rfCurrentAnswerFigure').append(SCHFigure.preview(base,q.adminCorrection?.answerFigure,true));
+      find('#rfCurrentKey').textContent=answerText(currentAnswers,currentMode);
+      q.choices.forEach((choice,i)=>{
+        const line=node('div',null,'rf-option');
+        line.append(node('b',(i+1)+'번'),node('span',choice));
+        if(currentAnswers.includes(i+1))line.classList.add('rf-correct');
+        currentChoices.append(line);
+      });
+      if(!q.choices.length)currentChoices.textContent='보기 없음';
       const initial=proposal?{...q,stem:C.questionText(q,proposal.stem)??q.stem,choices:proposal.choices??q.choices,
         stemMissing:proposal.stemMissing??q.stemMissing,answer:proposal.answers??q.answer}:q;
       const detected=C.missingPrompt(initial);
@@ -699,23 +807,22 @@
       find('#rfAdd').onclick=()=>{
         if(list.childElementCount>=20)return;
         clearWarning();
-        const f=addChoice('',false,true);numberRows();f.focus();
+        const f=addChoice('',false,true);numberRows();refreshDraft();f.focus();
       };
-      numberRows();
+      numberRows();refreshDraft();
+      editor.addEventListener('input',refreshDraft);
+      editor.addEventListener('change',refreshDraft);
     }
     function suggestion(){
-      const choices=locked?q.choices:rows().map(row=>row.querySelector('textarea').value.trim());
+      const {choices,answers,prompt}=readDraft();
       if(!locked&&choices.some(s=>!s))throw Error('빈 보기를 채우거나 삭제해 주세요.');
-      const answers=rows().flatMap((row,i)=>row.querySelector('input').checked?[i+1]:[]);
-      const prompt=missing.checked?C.MISSING_STEM:stem.value.trim();
       if(!prompt&&q.stem)throw Error('발문을 적거나 발문 미복원을 선택해 주세요.');
       if(!missing.checked&&prompt===C.MISSING_STEM)throw Error('발문 미복원을 선택하거나 복원한 발문을 적어 주세요.');
       if(!ungraded.checked&&C.missingPrompt({...q,stem:prompt,choices,stemMissing:false})&&(!prompt||prompt===q.stem))
         throw Error('질문이 확인되지 않아요. 발문을 복원하거나 채점을 보류해 주세요.');
       if(!ungraded.checked&&!answers.length)throw Error('정답이나 채점 보류를 선택해 주세요.');
-      const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
       const changed=prompt!==(q.stem||'').trim()||missing.checked!==!!q.stemMissing||!same(q.choices,choices)||
-        !same(q.answer.slice().sort((a,b)=>a-b),ungraded.checked?[]:answers)||explanation.value.trim()!==original||
+        !same(currentAnswers,ungraded.checked?[]:answers)||explanation.value.trim()!==original||
         (!q.answer.length&&!q.stemMissing&&q.adminCorrection?.answerMode!=='ungraded'&&ungraded.checked&&ungraded.dataset.chosen);
       const figure=crop.read(),figureChanged=!same(figure||[],q.adminCorrection?.figure||[]);
       const answerFigure=answerCrop.read(),answerChanged=!same(answerFigure||[],q.adminCorrection?.answerFigure||[]);
@@ -800,8 +907,9 @@
         const patch=prepared?.patch||(showPreview&&proposal?.patch?proposal.patch:edit?suggestion():null);
         showPreview=false;
         if(direct&&!prepared){
-          prepared=C.comparePatch(base,q,patch,proposal?r.category:undefined);
+          prepared=C.comparePatch(base,q,patch,proposal?(C.reportCategory?.(r.category,r.message)??r.category):undefined);
           preview.replaceChildren(comparison(prepared,base));
+          editScroll=fields.scrollTop;
           preview.hidden=back.hidden=false;editor.hidden=true;
           find('#rfTitle').textContent='수정 전후 확인';
           send.textContent=proposal?'이대로 수정 승인하기':'모두에게 바로 반영';

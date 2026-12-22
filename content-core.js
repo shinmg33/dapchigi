@@ -5,6 +5,16 @@
 })(globalThis, () => {
   'use strict';
   const categories = ['정답', '해설', '문제·선지', '그림·표', '기타'];
+  // Older clients file even an explanation-only transcription as 문제·선지.
+  // Keep the stricter no-explanation-only rule for mixed / question requests.
+  function reportCategory(category,message){
+    if(category!=='문제·선지'||!message?.startsWith('[원문 대조]'))return category;
+    const detail=message.slice('[원문 대조]'.length)
+      .replace('앱에 옮긴 내용이 원문과 달라요.','')
+      .replace('원문과 비교해서 잘못 옮긴 부분을 수정해 주세요.','').trim();
+    return /해설|풀이/.test(detail)&&
+      !/발문|보기|선지|지문|문항|문제|정답|채점|공통|묶음|번호|순서/.test(detail)?'해설':category;
+  }
   const statuses = {open:'접수', reviewing:'검토 중', resolved:'해결', dismissed:'검토 완료'};
   const MISSING_STEM = '원문에 발문이 복원되지 않았습니다.';
   const questionCue = /[?？]|(?:고르|선택하|쓰|기술하|구하|표시하|설명하|답하|서술하)(?:시오|십시오|세요|라)|(?:다음|아래|위)\s*(?:보기|그림|표|사진)\s*(?:에서|중|을|를)|다음\s*중|(?:옳은|맞는|틀린|적절한|않은)\s*것[은을]/;
@@ -3056,6 +3066,6 @@
       flag:ungraded ? true : replace ? false : base.flag,
       adminCorrection:active?.stem&&active.stem!==stem&&!labelOnly?{...active,stem}:active};
   }
-  return {occupationalIndex,collapseOccupational,key, validId, reference, normalize, basis, valid, effective, categories, statuses,validFigure,hiddenFigure,figurePage,answerFigurePage,sourceQuestion,
+  return {occupationalIndex,collapseOccupational,key, validId, reference, normalize, basis, valid, effective, categories, reportCategory, statuses,validFigure,hiddenFigure,figurePage,answerFigurePage,sourceQuestion,
     restoreExams, alignExamLabel, MISSING_STEM, missingPrompt, splitStatements, readingId, fixedChoices, explanationOf, comparePatch, detachedChoice, spacingDraft, questionText};
 });

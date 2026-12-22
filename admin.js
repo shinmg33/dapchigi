@@ -515,7 +515,7 @@
     const run=editorRun,item=q,context=editReport,actor=identity,version=revision;
     try{
       const d=preview();
-      C.comparePatch(item,{...item,...C.effective(item,active)},d,context.category);
+      C.comparePatch(item,{...item,...C.effective(item,active)},d,C.reportCategory(context.category,context.message));
       const decision=await confirmReview(item);
       if(!decision||run!==editorRun||actor!==identity||api.auth.currentUser?.uid!==actor||
          !api.state.admin||!loaded||editReport!==context||item!==q)return;

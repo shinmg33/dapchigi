@@ -166,7 +166,7 @@
       if(!['open','reviewing'].includes(old.status)||old.automation?.phase==='approval')
         throw Error('현재 수정안을 보낼 수 없는 제보입니다.');
       const version=await readVersion(tx,base,revision);
-      const proposal=manualProposal(base,version,draft,old.category);
+      const proposal=manualProposal(base,version,draft,C.reportCategory(old.category,old.message));
       const {vote,voteId,votedAt,...rest}=old;
       checkOwner(uid);
       tx.set(ref,{...rest,proposal,automation:{phase:'approval'},status:'reviewing',approvalRequested:false,
@@ -192,7 +192,7 @@
       const version=await readVersion(tx,base,p.revision);
       // The reporter approves what was shown, including the before/after text.
       // Reconstruct it against this transaction's exact version before writing.
-      const preview=C.comparePatch(base,version.current,p.patch,old.category);
+      const preview=C.comparePatch(base,version.current,p.patch,C.reportCategory(old.category,old.message));
       if(!sameFields(p,{id:p.id,manual:true,basis:version.basis,revision:version.revision,...preview}))
         throw Error('문항이 수정안과 일치하지 않아요. 관리자에게 재검토를 요청해 주세요.');
       return applyManual(tx,uid,ref,old,base,version);
@@ -236,7 +236,7 @@
       if(old.automation.phase==='decision'){
         // A rejected or obsolete offer is never an approval target. Compare
         // the reporter's fresh draft with the current published version.
-        const next=manualProposal(base,version,draft,old.category);
+        const next=manualProposal(base,version,draft,C.reportCategory(old.category,old.message));
         if(sameFields(next.patch,p?.patch))
           throw Error('이전 수정안은 승인할 수 없어요. 최신 문항을 기준으로 새 수정안을 작성해 주세요.');
         return applyManual(tx,uid,ref,old,base,version,next,true);
@@ -246,8 +246,8 @@
       // A manual proposal carries the version in the report itself.
       if(!p.patch||(manual===true&&(basis!==version.basis||proposedRevision!==revision)))
         throw Error('수정안과 현재 문항의 판이 달라요. 관리자에게 검토를 맡겨 주세요.');
-      const original=C.comparePatch(base,version.current,p.patch,old.category);
-      const edited=manualProposal(base,version,draft,old.category,id);
+      const original=C.comparePatch(base,version.current,p.patch,C.reportCategory(old.category,old.message));
+      const edited=manualProposal(base,version,draft,C.reportCategory(old.category,old.message),id);
       // The worker has no DOMParser to extract a fallback from bundled HTML.
       if(!manual&&shown.before===''&&base.bodyHtml&&!version.current.adminCorrection)
         original.before=edited.before='';
@@ -293,7 +293,7 @@
       if(!['open','reviewing'].includes(old.status)||fields.some(k=>!sameFields(old[k],r[k])))
         throw Error('제보 상태가 바뀌었어요. 최신 내용을 다시 확인해 주세요.');
       const version=await readVersion(tx,base,revision);
-      const proposal=manualProposal(base,version,draft,old.category);
+      const proposal=manualProposal(base,version,draft,C.reportCategory(old.category,old.message));
       return applyManual(tx,uid,ref,old,base,version,proposal);
     });
   }

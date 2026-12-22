@@ -91,8 +91,7 @@ body:has(#reportFeedback[open]) {overflow:hidden}
 #reportFeedback [aria-invalid=true] {outline:2px solid var(--warn);outline-offset:2px}
 #reportFeedback :is(#rfHelp,#rfDetected) {background:var(--accent-soft);border-radius:10px;padding:10px 12px;color:var(--accent)}
 #rfNote p {white-space:pre-wrap}
-#rfEditor {min-width:0;margin:15px 0 0;border:none;padding:0}
-#rfEditor legend {padding:0;font-weight:700}
+#rfEditor {min-width:0;margin:0;border:none;padding:0}
 #reportFeedback textarea {font-size:1rem;font-weight:400;padding:10px;line-height:1.5}
 #reportFeedback textarea:disabled {opacity:.55}
 #reportFeedback label {font-weight:600;font-size:.92rem}
@@ -109,6 +108,70 @@ body:has(#reportFeedback[open]) {overflow:hidden}
 #reportFeedback .rf-comparison p {white-space:pre-wrap;color:var(--text);font-size:.95rem;margin:.35em 0}
 #reportFeedback .rf-comparison .rf-changed {padding-inline-start:10px;border-left:3px solid var(--control-line);font-weight:600}
 #reportFeedback .rf-after :is(h3,.rf-changed) {color:var(--accent);border-color:var(--accent)}
+/* Keep each part of the published question beside its corresponding input.
+   A single scroller keeps the two sides together as tables and images grow. */
+#reportFeedback.rf-wide[open] {width:min(75rem,calc(100% - 16px));max-width:none;--rf-pad:clamp(10px,2vw,22px)}
+#reportFeedback.rf-wide .rf-fields {padding-top:10px}
+#reportFeedback.rf-wide #rfHelp {padding:0;color:var(--muted);background:none;margin:4px 0 10px}
+#rfEditor {--pair-cols:minmax(0, .9fr) minmax(0, 1.1fr);--cell-pad:clamp(10px,1.4vw,16px)}
+#rfEditor :is(.rf-columns,.rf-pair) {display:grid;grid-template-columns:var(--pair-cols);gap:12px}
+#rfEditor .rf-columns {position:sticky;top:-10px;z-index:2;background:var(--card);padding:6px 0}
+#rfEditor .rf-columns :is(div,strong) {display:flex;align-items:center;gap:8px}
+#rfEditor .rf-columns > :is(div,strong) {min-height:42px;padding:6px var(--cell-pad);border-radius:10px;background:var(--surface);font-size:.95rem}
+#rfEditor .rf-columns > div {background:var(--accent-soft);color:var(--accent);justify-content:space-between}
+#rfEditor .rf-columns small {font-size:.8rem;font-weight:500}
+#rfChanges {font-size:.82rem;font-weight:650;letter-spacing:-.02em}
+#rfShowCurrent {display:none}
+#rfEditor .rf-pair {margin:4px 0 10px}
+#rfEditor :is(.rf-current,.rf-draft) {min-width:0;padding:var(--cell-pad);border-radius:12px;border:1px solid var(--line)}
+#rfEditor .rf-current {background:var(--bg);line-height:1.6}
+#rfEditor :is(.rf-current,.rf-draft)>:first-child {display:flex;align-items:center;gap:8px;margin:0 0 7px;font-size:.92rem;line-height:1.55;font-weight:700}
+#rfEditor .rf-current>strong {color:var(--muted)}
+#rfEditor .rf-edited>.rf-draft {border-color:var(--accent)}
+#rfEditor .rf-edited>.rf-draft>:first-child::after {
+  content:'변경';padding:1px 7px;border-radius:5px;color:var(--accent);background:var(--accent-soft);font-size:.75rem
+}
+#rfEditor .rf-reading {white-space:pre-wrap;max-height:min(45dvh,30rem);overflow:auto}
+#rfEditor textarea {display:block;field-sizing:content;max-height:max(9rem,min(45dvh,30rem))}
+#rfEditor :is(#rfStem,#rfExplanation) {min-height:7.5rem}
+#rfEditor :is(textarea,button,summary,input,select) {scroll-margin-block:68px 14px}
+#rfEditor .rf-key {display:flex;align-items:center;min-height:44px;color:var(--accent);font-size:.91rem;font-weight:700}
+#rfEditor .rf-key-needed {color:var(--warn)}
+#rfEditor :is(#rfCurrentKey,.rf-row) {margin:0 0 8px}
+#rfEditor .rf-option {display:flex;align-items:baseline;gap:10px;padding:10px;min-height:46px;line-height:1.5;border:1px solid transparent;border-radius:8px;margin:8px 0;white-space:pre-wrap}
+#rfEditor .rf-option b {white-space:nowrap;font-size:.88rem;color:var(--muted)}
+#rfEditor .rf-option.rf-correct {background:var(--accent-soft)}
+#rfEditor .rf-correct b,#rfChoices label:has(:checked) {color:var(--accent);font-weight:750}
+#rfEditor .rf-option.rf-edited {border-color:var(--control-line)}
+#rfChoices .rf-choice {margin:8px 0}
+#rfChoices label {margin:0;white-space:nowrap}
+#rfChoices .rf-choice.rf-edited textarea {border-color:var(--accent);background:var(--accent-soft)}
+#rfEditor .rf-draft>:last-child,#rfEditor .rf-draft .crop-picker {margin-bottom:0}
+#rfEditor .rf-draft .crop-picker:not([open]) {padding:5px 10px;font-size:.92rem}
+#rfEditor .rf-draft :has(> .crop-picker[open]) > .crop-preview {display:none}
+#rfEditor #rfChoiceHelp {font-size:.81rem;margin:4px 0 0}
+#rfEditor #rfReason {min-height:4.5rem}
+@media (min-width:780px) {
+  .rf-comparison {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rf-comparison > :not(section) {grid-column:1/-1}
+}
+@media (max-width:779px) {
+  #rfEditor {--pair-cols:minmax(0,1fr)}
+  #rfEditor .rf-columns {display:flex;gap:6px}
+  #rfEditor .rf-columns > strong,#rfEditor .rf-columns small {display:none}
+  #rfEditor .rf-columns > div {flex:1;font-size:.83rem;padding:5px 8px;gap:4px}
+  #rfEditor #rfShowCurrent {display:block;padding:5px 8px;font-size:.81rem}
+  #rfEditor #rfShowCurrent[aria-pressed=true] {border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  #rfEditor #rfShowCurrent[aria-pressed=true]::before {content:'✓ ';font-weight:800}
+  #rfEditor #rfChanges {font-size:.75rem}
+  #rfEditor .rf-pair {gap:0;margin-bottom:15px}
+  #rfEditor .rf-current {border-radius:10px 10px 0 0;border-bottom:0}
+  #rfEditor .rf-current>strong::before {content:'수정 전 ·'}
+  #rfEditor:has(#rfShowCurrent[aria-pressed=true]) .rf-draft {border-radius:0 0 10px 10px}
+  #rfEditor:has(#rfShowCurrent[aria-pressed=false]) .rf-current {display:none}
+  #rfEditor .rf-reading {max-height:11rem}
+  #rfEditor .rf-option {min-height:0;margin:3px 0;padding:4px 8px}
+}
 @media (max-width:480px) {
   #reportFeedback .rf-footer #rfStatus {flex-basis:100%}
   #reportFeedback .rf-footer button {flex:auto;padding-inline:9px}
@@ -453,9 +516,9 @@ body:has(#reportProgressDetail[open]) {overflow:hidden}
 .crop-bar[hidden] {display:none}
 .crop-bar button {min-height:44px;white-space:normal}
 .crop-bar .crop-remove {border-color:currentColor;color:var(--accent);font-weight:700}
-:is(.rf-comparison,.rp-question-text,.preview-panes) .stem-table-wrap {max-width:100%;overflow:auto;margin:.5rem 0;white-space:normal}
-:is(.rf-comparison,.rp-question-text,.preview-panes) .stem-table {border-collapse:collapse;font-size:.9em}
-:is(.rf-comparison,.rp-question-text,.preview-panes) .stem-table :is(th,td) {padding:.35rem .5rem;border:1px solid var(--line);word-break:keep-all}
+:is(#rfEditor,.rf-comparison,.rp-question-text,.preview-panes) .stem-table-wrap {max-width:100%;overflow:auto;margin:.5rem 0;white-space:normal}
+:is(#rfEditor,.rf-comparison,.rp-question-text,.preview-panes) .stem-table {border-collapse:collapse;font-size:.9em}
+:is(#rfEditor,.rf-comparison,.rp-question-text,.preview-panes) .stem-table :is(th,td) {padding:.35rem .5rem;border:1px solid var(--line);word-break:keep-all}
 .crop-bar {display:flex;gap:.4rem;flex-wrap:wrap;margin:.5rem 0}
 .crop-stage {position:relative;overflow:hidden;touch-action:none;cursor:crosshair;user-select:none;margin:.5rem auto}
 .crop-stage img {display:block;width:100%;pointer-events:none;height:auto;max-height:none}

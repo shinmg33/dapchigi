@@ -40,17 +40,21 @@ async function bank(){
 }
 let manifest;
 function filesFor(q){
-  const pages=[...new Set([...(q.sourcePages||[]),...(q.sourceAnswerPages||[])].map(p=>p.src))];
-  const sources=pages.filter(f=>/^assets\/sources\/[a-z0-9_/-]+\.webp$/i.test(f)).slice(0,5);
+  const pages=[...new Set([...(q.sourcePages||[]),...(q.sourceAnswerPages||[]),
+    ...Object.values(q.choiceMedia||{}),...(q.answerFigures||[])].map(p=>p.src))];
+  const sources=pages.filter(f=>/^assets\/sources\/[a-z0-9_/-]+\.webp$/i.test(f)).slice(0,6);
   const pictures=(q.images||[]).filter(f=>/^(?:assets\/)?img\/[a-z0-9_/-]+\.webp$/i.test(f)&&
     !q.hideQuestionFigures&&!q.questionFigureRegions?.length&&!q.sourceTableImages?.question?.includes(f)).slice(0,2);
-  return [...sources,...new Set(pictures)];
+  const shared=(q.sharedCase?.images||[]).filter(f=>/^(?:assets\/)?img\/[a-z0-9_/-]+\.webp$/i.test(f)).slice(0,2);
+  return [...sources,...new Set([...pictures,...shared])];
 }
 async function prepare(q){
   if(!manifest)manifest=JSON.parse(fs.readFileSync(path.join(root,'offline-data.js'),'utf8').replace(/^globalThis\.DAPCHIGI_OFFLINE = /,'').replace(/;\s*$/,'')).assets;
   const files=filesFor(q);
   const hash=b=>crypto.createHash('sha256').update(b).digest('hex').slice(0,16);
-  await Promise.all(files.filter(f=>manifest[f]).map(async f=>{
+  await Promise.all(files.map(async f=>{
+    // An incomplete attachment set is a cache problem, not an ambiguous report.
+    if(!manifest[f])throw Error('image-integrity');
     const dest=path.join(root,f);
     if(fs.existsSync(dest)&&hash(fs.readFileSync(dest))===manifest[f])return;
     const b=await bytes(site+f,16000000);

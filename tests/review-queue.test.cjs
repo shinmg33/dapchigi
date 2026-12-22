@@ -755,3 +755,25 @@ test('spacing review yields private before/after and the exact approved stem is 
   assert.equal(f.get(correction).reporterName,'시험계정');assert.equal(f.get(correction).revision,1);
   assert.equal(f.get(history+'1').correction.explanation,q.originalAnswerText);
 });
+
+test('repair after a failed first attempt keeps a single claim and publishes only after approval',async()=>{
+  const {decideWith}=require('../tools/review-worker/codex.cjs');
+  const q={...question,originalAnswerText:'원문: 한그르'};
+  let n=0;
+  const decide=decideWith(async(prompt,schema)=>{
+    if(schema.properties.agree)return {agree:true,medical:false,answers:[1]};
+    return {decision:'fix',before:n++?'한그르':'없는 문자',after:'한글',choices:[],answers:[1],
+      reason:'원문 오자 교정',medical:false};
+  });
+  const f=setup({questions:new Map([[key,q]]),decide});
+  const since=await f.worker.start();f.advance(1000);
+  f.submit('reader',{category:'문제·선지',message:'[원문 대조] 해설이 빠지거나 잘렸어요.'});
+  await f.worker.processReport(id,since);
+  assert.equal(f.get(job).modelCalls,3);assert.equal(f.get(job).secondLook,true);
+  assert.equal(f.get('reviewUsage/all-2026-12-18-reader').count,1);
+  assert.equal(f.get(report).automation.phase,'approval');assert.equal(f.get(review),undefined);
+  assert.equal(f.get(correction),undefined);assert.equal(f.get(report).proposal.explanation,'원문: 한글');
+  await respond(f);
+  assert.equal(f.get(correction).explanation,'원문: 한글');
+  assert.equal(f.get(report).automation.phase,'applied');
+});

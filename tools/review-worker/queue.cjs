@@ -31,7 +31,7 @@ function legacyReply(r,since){
     Object.keys(r).every(key=>legacyFields.has(key));
 }
 function compare(q,old,draft,report){
-  return C.comparePatch(q,{...q,...C.effective(q,old)},draft,report.category);
+  return C.comparePatch(q,{...q,...C.effective(q,old)},draft,C.reportCategory(report.category,report.message));
 }
 // Older proposals included only answers and explanation. Never publish a
 // change that was not visible to the person who approved the proposal.
@@ -46,7 +46,7 @@ function matches(q,old,draft,report){
   }catch{return false;}
 }
 function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now,
-  heartbeatMs=25000, deadlineMs=330000,
+  heartbeatMs=25000, deadlineMs=420000,
   daily=defaultLimits.daily, perUser=defaultLimits.perUser, includeBacklog=false}) {
   const ref=(name,id)=>db.doc(name+'/'+id);
   const read=async(tx,name,id)=>(await tx.get(ref(name,id))).data();
@@ -211,6 +211,8 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now,
     const task=await claim(id,since);
     if(!task)return;
     const {job,key,r,old}=task, q=questions.get(key);
+    const controller=new AbortController();
+    const active=()=>!expired&&guarded(task,()=>!expired);
     let busy=false,deadline,expired=false;
     const pulse=setInterval(async()=>{
       if(busy||expired)return;
@@ -221,7 +223,7 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now,
           tx.update(ref('reviewJobs',id),{until:time(now()+duration)});
           return true;
         });
-        if(!owned)clearInterval(pulse);
+        if(!owned){clearInterval(pulse);controller.abort();}
       }catch{/* A subsequent heartbeat or the expiry timer recovers ownership. */}
       finally{busy=false;}
     },heartbeatMs);
@@ -233,9 +235,10 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now,
         r.suggestion&&!job.instruction?{reason:'제보자가 보낸 수정안이 있습니다.',question:'수정안을 불러와 원문과 비교해 주세요.'}:
         await Promise.race([
           decide({q,old:old?.enabled?old:null,category:r.category,message:r.message,followUp:r.followUp,instruction:job.instruction},
-            ()=>expired?false:guarded(task,({change})=>!expired&&change('write'))),
+            ()=>expired?false:guarded(task,({change,j})=>!expired&&(j.phase==='write'||change('write'))),
+            active,controller.signal),
           new Promise((_,reject)=>{deadline=setTimeout(()=>{
-            expired=true;reject(Error('review-timeout'));
+            expired=true;reject(Error('review-timeout'));controller.abort();
           },deadlineMs);})
         ]);
       if(!result)return; // lost ownership
@@ -251,7 +254,7 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now,
           let comparison;
           try{comparison=compare(q,current,answer.patch,latest);}
           catch(e){answer={reason:e.message};}
-          if(comparison)return propose(tx,id,latest,j,comparison,basis,'sch-codex',answer.reply);
+          if(comparison)return propose(tx,id,latest,{...j,...answer.metrics},comparison,basis,'sch-codex',answer.reply);
         }
         if(answer.duplicate && current?.enabled && !problem)
           return change('duplicate',{status:'resolved',moderatorNote:'기존 정정과 같은 내용입니다. 이번 제보로 새로 바뀐 부분은 없습니다.'},{instruction:''});
@@ -259,7 +262,7 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now,
           reason:answer.reason||'정정 근거가 불분명합니다.',proposal:answer.proposal||'',
           question:answer.question||'그대로 안내할까요? 다시 검토할 부분을 지정할 수도 있습니다.',
           lastSubmittedAt:r.lastSubmittedAt,updatedAt:stamp(),notify:'pending'});
-        return change('decision',{}, {instruction:''});
+        return change('decision',{}, {instruction:'',...result.metrics});
       });
     } catch (error) {
       // Outages are not editorial decisions. Never send a bogus completion or fall back to paid API auth.
@@ -267,7 +270,7 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now,
       await guarded(task,({change,j})=>change('retry',{},
         {attempts:j.attempts+1,delay,until:time(now()+Math.min(6*3600_000,60000*(2**Math.min(9,j.attempts))))}));
       throw error;
-    }finally{expired=true;clearInterval(pulse);clearTimeout(deadline);}
+    }finally{expired=true;controller.abort();clearInterval(pulse);clearTimeout(deadline);}
   }
   async function action(id) {
     return db.runTransaction(async tx=>{

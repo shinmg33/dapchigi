@@ -34,16 +34,34 @@ function limit(name,value){
   return n;
 }
 const version=JSON.parse(fs.readFileSync(path.join(root,'version.json'),'utf8'));
-async function checkRelease(){
-  const res=await fetch('https://shinmg33.github.io/dapchigi/version.json?worker='+Date.now(),
-    {redirect:'error',signal:AbortSignal.timeout(15000)});
-  if(!res.ok||(await res.json()).questionHash!==version.questionHash)throw Error('question-release');
+// questionHash covers the imported files but not the repairs in content-core.
+// Compare that module once per deployed version before using local questions.
+function releaseGuard(read,localVersion,core){
+  let verified;
+  return async()=>{
+    const get=async name=>{
+      const response=await read('https://shinmg33.github.io/dapchigi/'+name+'?worker='+Date.now(),
+        {redirect:'error',signal:AbortSignal.timeout(15000)});
+      if(!response.ok)throw Error('question-release');
+      return response;
+    };
+    const live=await (await get('version.json')).json();
+    if(!live.version||live.questionHash!==localVersion.questionHash)throw Error('question-release');
+    if(live.version===verified)return;
+    const response=await get('content-core.js');
+    if(!Buffer.from(await response.arrayBuffer()).equals(core))throw Error('question-release');
+    verified=live.version;
+  };
 }
+const checkRelease=releaseGuard(fetch,version,fs.readFileSync(path.join(root,'content-core.js')));
 function watch(db,worker,since,send,ready=()=>{}){
-  // Serialize expensive model runs. Decisions, approvals and notifications can proceed immediately.
+  // Two reports may progress at once. Claims are acquired after a slot opens
+  // so a slow evidence check cannot exhaust the next report's lease.
   const waits=new Map(),stops=[],pending=new Set();
-  let serial=Promise.resolve(),waitingForSnapshots=3;
+  const slots=new Set();
+  let waitingForSnapshots=3,stopped=false;
   function schedule(key,fn,delay=0){
+    if(stopped)return;
     clearTimeout(waits.get(key));
     waits.set(key,setTimeout(async()=>{
       waits.delete(key);
@@ -69,8 +87,11 @@ function watch(db,worker,since,send,ready=()=>{}){
   async function run(id,submission){
     if(pending.has(id))return;
     pending.add(id);
-    const task=serial.then(()=>worker.processReport(id,since));
-    serial=task.catch(()=>{});
+    while(slots.size>=2)await Promise.race(slots);
+    if(stopped){pending.delete(id);return;}
+    const task=Promise.resolve().then(()=>worker.processReport(id,since));
+    const slot=task.catch(()=>{}).finally(()=>slots.delete(slot));
+    slots.add(slot);
     let failed=false;
     try{await task;}catch{failed=true;console.warn('Review paused. Check Codex login, release, limits and network.');}
     finally{pending.delete(id);}
@@ -110,7 +131,7 @@ function watch(db,worker,since,send,ready=()=>{}){
     else if(a.notify!=='done')schedule('notify:'+id,()=>worker.notify(id,send),
       Math.max(0,(a.next?.toMillis()||0)-Date.now()+100));
   });
-  return ()=>{stops.forEach(stop=>stop());for(const timer of waits.values())clearTimeout(timer);};
+  return ()=>{stopped=true;stops.forEach(stop=>stop());for(const timer of waits.values())clearTimeout(timer);};
 }
 async function start(){
   login();
@@ -130,7 +151,7 @@ async function start(){
   const decide=decideWith(undefined,undefined,media);
   const prepare=process.env.SCH_PC_CACHE==='1'?require('./pc-bank.cjs').prepare:null;
   const worker=queue({db,questions,stamp:()=>FieldValue.serverTimestamp(),time:t=>Timestamp.fromMillis(t),includeBacklog,
-    decide:prepare?async(input,writing)=>{await prepare(input.q);return decide(input,writing);}:decide,checkRelease,
+    decide:prepare?async(input,...args)=>{await prepare(input.q);return decide(input,...args);}:decide,checkRelease,
     daily,perUser});
   const send=await require('./alerts.cjs').setup(db);
   const since=await worker.start();
@@ -147,4 +168,4 @@ if(require.main===module)start().catch(e=>{
   console.error('Startup failed:',known.includes(e.message)?e.message:(e.code||'check Firestore credentials or network'));
   process.exit(1);
 });
-module.exports={watch,media,load};
+module.exports={watch,media,load,releaseGuard};
