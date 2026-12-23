@@ -4,7 +4,7 @@ Run from repository root with opencv-python-headless and numpy installed.
 Candidates only. Verify each crop visually before publishing any replacement.
 """
 import concurrent.futures as cf
-import json, os, subprocess, sys, time
+import json, os, subprocess, time
 from collections import Counter
 from pathlib import Path
 import cv2 as cv
@@ -31,7 +31,7 @@ console.log(JSON.stringify(out));
 """
 rows = json.loads(subprocess.check_output(["node", "-e", source]))
 print("Overlay inventory", len(rows), Counter(r[1] for r in rows), flush=True)
-deadline = int(os.getenv("SCH_SCAN_SECONDS", "205"))
+deadline = int(os.getenv("SCH_SCAN_SECONDS", "0"))
 def load(src):
     if not src.startswith("assets/") or ".." in src or not Path(src).is_file():
         return None
@@ -94,10 +94,9 @@ def match_sift(fig,page,a,ad):
 
 def inspect(row):
     key,side,index,src,regions = row
-    if time.monotonic()-start>deadline:return "timeout",None
+    if deadline and time.monotonic()-start>deadline:return "timeout",None
     if not regions:return "page-missing",None
     fig = None
-    colored=False
     matched=False
     candidates=[]
     for path,num,rect in regions:
@@ -108,7 +107,6 @@ def inspect(row):
         page=p[y0:y1,x0:x1]
         if page.size<100:continue
         col=colour(page)
-        colored=True
         if fig is None:
             fig=load(src)
             if fig is None:return "figure-missing",None
@@ -146,7 +144,7 @@ def inspect(row):
         absbox=[max(x0,l+x0-4),max(y0,t+y0-4),min(x1,r+x0+4,W),min(y1,d+y0+4,H)]
         candidates.append([key,side,index,num,list(map(int,absbox)),[W,H],n,span,round(sim,3),int(fallback)])
     if candidates:return 'candidate',max(candidates,key=lambda c:c[-2])
-    return ('matched' if matched else 'unmatched' if colored else 'no-colour'),None
+    return ('matched' if matched else 'unmatched'),None
 
 def run(row):
     try:return inspect(row)
@@ -160,3 +158,5 @@ with cf.ThreadPoolExecutor(max_workers=min(4,os.cpu_count() or 2)) as pool:
         if candidate:print('MARK',json.dumps(candidate,separators=(',',':')),flush=True)
         if i%750==749:print('Overlay progress',i+1,round(time.monotonic()-start,1),dict(counts),flush=True)
 print('Overlay end',len(rows),round(time.monotonic()-start,1),dict(counts),flush=True)
+if any(k.startswith('error-') or k=='timeout' for k in counts):
+    raise SystemExit("Incomplete scan. Review the status counts before using candidates.")

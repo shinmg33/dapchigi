@@ -55,25 +55,3 @@ jobs:
           curl -fsS --retry 10 --retry-connrefused --retry-delay 1 "$DAPCHIGI_BASE_URL" -o /dev/null
           node tests/browser-self-review.cjs
           node tests/browser-concepts.cjs
-  verify-manifest:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - name: Inspect the release manifest for the offline package
-        run: |
-          python3 - <<'PY'
-          from tools.build_offline import ROOT, FILES, release_bytes
-          import json,hashlib
-          manifest = json.loads((ROOT/'offline-data.js').read_text().split(' = ',1)[1].rstrip(';\n'))
-          app,questions={},hashlib.sha256()
-          for name in sorted(set(FILES) - {'offline-data.js','version.json','.nojekyll'}):
-              digest=hashlib.sha256(release_bytes(ROOT/name))
-              if name in {'data.js','image-sizes.js','kmle-links.js'}:
-                  questions.update(name.encode()+b'\0'+digest.digest())
-              else:
-                  app[name]=digest.hexdigest()
-          questions.update(json.dumps(manifest['assets'],sort_keys=True).encode())
-          print('Release parts',json.dumps(dict(app=app,questions=questions.hexdigest())))
-          PY
