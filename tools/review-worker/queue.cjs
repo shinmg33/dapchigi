@@ -46,7 +46,7 @@ function matches(q,old,draft,report){
   }catch{return false;}
 }
 function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now,
-  heartbeatMs=25000, deadlineMs=420000,
+  heartbeatMs=25000, deadlineMs=690000,
   daily=defaultLimits.daily, perUser=defaultLimits.perUser, includeBacklog=false}) {
   const ref=(name,id)=>db.doc(name+'/'+id);
   const read=async(tx,name,id)=>(await tx.get(ref(name,id))).data();

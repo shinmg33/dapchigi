@@ -778,3 +778,32 @@ test('repair after a failed first attempt keeps a single claim and publishes onl
   assert.equal(f.get(correction).explanation,'원문: 한글');
   assert.equal(f.get(report).automation.phase,'applied');
 });
+
+test('a free-form missing option reaches approval, not a decision or publication, until its preview is approved',async()=>{
+  const {decideWith}=require('../tools/review-worker/codex.cjs');
+  const q={...question,originalQuestionText:'문항\n① A\n② B\n③ C',originalAnswerText:'답 1'};
+  const message='끝에 보기가 더 있어야 해요. 원문에서 찾아 추가해주세요.';
+  const decide=decideWith(async(prompt,schema,search)=>{
+    assert.equal(search,false);
+    if(!schema.properties.agree){
+      assert.ok(prompt.includes(message));
+      return {decision:'fix',targets:['choices'],before:'',after:'',choices:['A','B','C'],answers:[1],
+        reason:'마지막 보기 추가',medical:false,stemMissing:false,ungraded:false,figureAction:'keep',figure:[],answerFigure:[]};
+    }
+    assert.ok(!prompt.includes(message));
+    return {agree:true,medical:false,answers:[1],sourceVerified:true,evidence:[]};
+  });
+  const f=setup({questions:new Map([[key,q]]),decide});
+  const since=await f.worker.start();f.advance(1000);
+  f.submit('reader',{category:'기타',message});
+  await f.worker.processReport(id,since);
+  assert.equal(f.get(report).automation.phase,'approval');
+  assert.equal(f.get(job).modelCalls,2);
+  assert.equal(f.get(review),undefined);
+  assert.equal(f.get(correction),undefined);
+  assert.deepEqual(f.get(report).proposal.beforeChoices,q.choices);
+  assert.deepEqual(f.get(report).proposal.choices,['A','B','C']);
+  await respond(f);
+  assert.deepEqual(f.get(correction).choices,['A','B','C']);
+  assert.equal(f.get(report).automation.phase,'applied');
+});

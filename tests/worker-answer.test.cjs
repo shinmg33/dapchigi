@@ -47,17 +47,44 @@ test('a separate explanation-only draft preserves the approved question image, w
   assert.equal(plain.patch.explanation,q.originalAnswerText);
   assert.equal(plain.patch.answerMode,'keep');
 });
-test('unavailable, mixed, overlapping or unverifiable answer crops never become question edits',async t=>{
+test('unavailable, overlapping or unverifiable answer crops never become question edits',async t=>{
   setup(t);
   for(const change of [{sourceCombined:true},{sourceAnswerPages:[]},{sourceAnswerPages:[{...answer,src:other}]},
     {sourcePages:[{...page,rect:[0,0,500,560]}]}])
     assert.ok(!(await decide()({...request,q:{...q,...change}},yes)).patch);
   assert.ok(!(await decide(draft,verdict,[other])(request,yes)).patch);
-  assert.ok(!(await decide()({...request,message:'문제 그림과 해설 그림을 모두 수정'},yes)).patch);
   for(const answerFigure of [[],['hidden'],[2,...crop.slice(1)],[1,500,4999,9400,7920],[1,500,5100,9400,8001]])
     assert.ok(!(await decide({...draft,answerFigure})(request,yes)).patch);
   for(const extra of [{figure:crop},{answers:[2]},{decision:'unclear'}])
     assert.ok(!(await decide({...draft,...extra})(request,yes)).patch);
   for(const extra of [{sourceVerified:false},{agree:false},{answerFigure:[]},{medical:true}])
     assert.ok(!(await decide(draft,{...verdict,...extra})(request,yes)).patch);
+});
+test('mixed edits compare both crops in one draft and refuse partial, overlapping or unverified changes',async t=>{
+  setup(t);
+  const task={q,category:'기타',message:'문제 그림과 해설 그림을 모두 수정'};
+  const figure=[1,200,100,9800,3900];
+  const both={...draft,targets:['figure','answerFigure'],figureAction:'crop',figure,
+    reason:'원문에서 두 그림을 복원했습니다.',medical:false,answers:[1],choices:[],before:'',after:'',stem:''};
+  const check={...verdict,medical:false,answers:[1],evidence:[]};
+  for(const [d,v,expected] of [[both,check,true],[{...both,figure:[],figureAction:'keep'},check,false],
+    [{...both,answerFigure:[]},check,false],[{...both,answerFigure:figure},check,false],
+    [{...both,figure:crop},check,false],[both,{...check,answerFigure:[]},false],
+    [both,{...check,sourceVerified:false},false]]){
+    let edits=0;
+    const result=await decideWith(async(p,s,search)=>{
+      const data=JSON.parse(p.split('\n').at(-1));
+      assert.equal(search,false);
+      assert.equal(data.answerCropPages[0].image,2);
+      if(!s.properties.agree){edits++;assert.equal(data.report,task.message);return d;}
+      assert.ok(!('report' in data));assert.ok(s.properties.answerFigure);
+      assert.deepEqual(data.proposed.figure,figure);assert.deepEqual(data.proposed.answerFigure,crop);
+      return v;
+    },()=>assert.fail(),()=>[other,src])(task,yes);
+    assert.ok(edits>0);assert.equal(!!result.patch,expected);
+    if(expected){
+      assert.deepEqual(result.patch.figure,figure);assert.deepEqual(result.patch.answerFigure,crop);
+      assert.equal(result.patch.answerMode,'keep');assert.equal(result.patch.explanation,q.originalAnswerText);
+    }
+  }
 });

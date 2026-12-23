@@ -1,6 +1,6 @@
 'use strict';
 const path=require('node:path'),fs=require('node:fs');
-const {login,decideWith}=require('./codex.cjs');
+const {login,decideWith,reviewProfile}=require('./codex.cjs');
 const {queue,fresh,beforeActivation,legacyReply,defaultLimits}=require('./queue.cjs');
 const C=require('../../content-core.js');
 const root=path.resolve(__dirname,'../..');
@@ -135,6 +135,7 @@ function watch(db,worker,since,send,ready=()=>{}){
 }
 async function start(){
   login();
+  reviewProfile();
   if(process.env.FIRESTORE_EMULATOR_HOST)throw Error('unexpected-emulator');
   const {Firestore,FieldValue,Timestamp}=require('@google-cloud/firestore');
   const db=new Firestore({projectId:'dapchigi-shinmg33'});
@@ -164,7 +165,7 @@ async function start(){
 }
 if(require.main===module&&process.send)process.once('disconnect',()=>process.exit(1));
 if(require.main===module)start().catch(e=>{
-  const known=['codex-login','quota-config','question-release','unexpected-emulator','dot-config'];
+  const known=['codex-login','codex-model','quota-config','question-release','unexpected-emulator','dot-config'];
   console.error('Startup failed:',known.includes(e.message)?e.message:(e.code||'check Firestore credentials or network'));
   process.exit(1);
 });
