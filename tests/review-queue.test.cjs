@@ -969,6 +969,10 @@ test('numbered source bleed on non-MCQ pages becomes a verified, approvable draf
     assert.equal(calls,2);
     const preview=f.get(report).proposal;
     assert.equal(f.get(report).automation.phase,'approval');
+      assert.equal(f.get(report).category,'해설');
+      assert.equal(f.get(report).message,message);
+      assert.equal(f.get('reviewJobs/'+id).reportedCategory,'문제·선지');
+      assert.equal(C.comparePatch(q,q,preview.patch,f.get(report).category).explanation,original);
     assert.equal(f.get(saved),undefined);
     assert.equal(preview.before,q.recoveredExplanation.trim());assert.equal(preview.explanation,original);
     assert.deepEqual(preview.beforeAnswers,preview.answers);

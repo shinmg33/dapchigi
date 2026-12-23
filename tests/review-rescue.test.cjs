@@ -4,7 +4,8 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const C=require('../content-core.js');
 const {decideWith}=require('../tools/review-worker/codex.cjs');
-const {filesFor}=require('../tools/review-worker/pc-bank.cjs');
+const {filesFor,imageBytes}=require('../tools/review-worker/pc-bank.cjs');
+const {createHash}=require('node:crypto');
 const {releaseGuard}=require('../tools/review-worker/start.cjs');
 const src='assets/sources/test/p0001.webp',next='assets/sources/test/p0002.webp';
 const page={src,page:1,rect:[0,0,500,450],size:[500,1000]};
@@ -23,6 +24,40 @@ function setup(t){
   t.after(()=>{globalThis.DAPCHIGI=previous;});
 }
 const decide=run=>decideWith(run,()=>assert.fail('unexpected medical verification'),()=>[next,src]);
+const fixture=Buffer.from('verified image'), expected=createHash('sha256').update(fixture).digest('hex').slice(0,16);
+test('the worker uses the separate media site for cropped pictures and the app site for PDF pages',async()=>{
+  const picture='assets/img/pm/p0769_1.webp',urls=[];
+  const files=filesFor({...q,images:[picture]});
+  assert.deepEqual(files,[src,next,picture]);
+  for(const f of files)await imageBytes(f,expected,async(url,max)=>{
+    urls.push(url);assert.equal(max,16000000);return fixture;
+  });
+  assert.deepEqual(urls,[
+    'https://shinmg33.github.io/dapchigi/'+src,
+    'https://shinmg33.github.io/dapchigi/'+next,
+    'https://shinmg33.github.io/dapchigi-media/'+picture
+  ]);
+});
+test('a failed host or stale image falls back only to the pinned copy with the same manifest hash',async()=>{
+  for(const wrong of [false,true]){
+    const urls=[];
+    const result=await imageBytes(src,expected,async url=>{
+      urls.push(url);
+      if(urls.length===1){if(wrong)return Buffer.from('bad');throw Error('offline');}
+      return fixture;
+    });
+    assert.equal(result,fixture);assert.equal(urls.length,2);
+    assert.match(urls[1],/^https:\/\/raw\.githubusercontent\.com\/shinmg33\/dapchigi\/[0-9a-f]{40}\/assets\/sources\/test\/p0001\.webp$/);
+  }
+});
+test('an unverifiable image is never silently dropped or passed to the reviewer',async()=>{
+  await assert.rejects(imageBytes(src,expected,async()=>Buffer.from('unknown')),/image-integrity/);
+  await assert.rejects(imageBytes(src,expected,async()=>{throw Error('offline');}),/image-download/);
+  let calls=0;
+  for(const file of ['assets/img/../private.webp','assets/img/url?file=x.webp','some.pdf'])
+    await assert.rejects(imageBytes(file,expected,async()=>{calls++;return fixture;}),/image-integrity/);
+  assert.equal(calls,0);
+});
 test('unclear first pass or invalid span triggers one targeted repair and a blind second reading',async t=>{
   setup(t);
   for(const initial of [{decision:'unclear',reason:'원문 확인 필요'},{...draft,before:'없는 부분',after:'교체'}]){

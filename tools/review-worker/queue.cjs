@@ -167,9 +167,15 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, 
   function propose(tx,id,r,job,comparison,basis,actor,reply) {
     const proposal={id:randomUUID(),...comparison};
     const {vote,voteId,votedAt,...current}=r;
-    tx.set(ref('reports',id),{...current,proposal,status:'reviewing',moderatorNote:'',
+    // Both the editor and Firestore evaluate the stored category. Reclassify
+    // only a proven, reviewable split. Keep the submitted category for the
+    // worker to revalidate against the original constraints at acceptance.
+    const q=questions.get(C.key(r.sid,r.no));
+    const split=actor==='sch-codex'&&r.category==='문제·선지'&&job.revision===0&&
+      require('./codex.cjs').isSourceSplit(q,q,comparison.patch,r.category,r.message);
+    tx.set(ref('reports',id),{...current,...(split?{category:'해설'}:{}),proposal,status:'reviewing',moderatorNote:'',
       automation:{...r.automation,phase:'approval'},updatedAt:stamp()});
-    tx.set(ref('reviewJobs',id),{...job,phase:'approval',instruction:'',proposalId:proposal.id,
+    tx.set(ref('reviewJobs',id),{...job,...(split?{reportedCategory:r.category}:{}),phase:'approval',instruction:'',proposalId:proposal.id,
       patch:comparison.patch,basis,actor,reply});
     tx.delete(ref('reportReviews',id));
     return true;
@@ -216,7 +222,7 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, 
         (await read(tx,'talkProfiles',r.uid))?.name===r.reporterName&&
         (r.reporterName!=='관리자'||(await read(tx,'admins',r.uid))?.active===true));
       const stale=!validCredit||!allowed||!q||await C.basis(q)!==j.basis||(current?.revision||0)!==j.revision||
-        !matches(q,current,j.patch,r);
+        !matches(q,current,j.patch,j.reportedCategory?{...r,category:j.reportedCategory}:r);
       const {proposal,vote,voteId,votedAt,...rest}=r;
       if(r.vote==='X'||stale){
         tx.set(ref('reportReviews',id),{state:'pending',sid:r.sid,no:r.no,
