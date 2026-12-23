@@ -310,14 +310,46 @@ const base=process.env.DAPCHIGI_BASE_URL;
   assert.equal(await solution.locator('.full-source').count(),1);
   assert.match(await solution.locator('.report-credit').innerText(),/편집테스트/);
   await showCorrection('key');
-  assert.match(await solution.locator('.admin-correction').innerText(),/정답 변경 · ⑤ → 채점 보류/);
+  assert.match(await solution.locator('.answer-line').innerText(),/채점 제외/);
+  assert.equal(await solution.locator('.admin-correction').count(),0);
+  assert.doesNotMatch(await solution.textContent(),/정답 변경|정정 전 해설·원문 확인/);
   assert.equal(await solution.locator('.source-explanation').count(),1);
-  assert.equal(await solution.locator('.admin-correction .source-explanation').count(),0);
+  assert.ok(await solution.locator('.source-explanation').isVisible());
+  assert.match(await solution.locator('.source-explanation').innerText(),/혈압 저하/);
   await showCorrection('explanation');
   assert.match(await solution.locator('.admin-correction').innerText(),/새 해설/);
   assert.equal(await solution.locator('details > summary').filter({hasText:'정정 전 해설·원문 확인'}).count(),1);
   assert.match(await solution.locator('.related-source-explanation .source-explanation').first().textContent(),/혈압 저하/);
   console.log('Verified OB 271 choice-only, grading-only and explanation edits with preserved highlights and credit.');
+  // A newly assigned answer must not put the only explanation behind a disclosure.
+  // Use isolated local corrections, never write to the published question bank.
+  await page.evaluate(async()=>{
+    const C=SCHContentCore,docs=[];
+    for(const [id,key] of [['pm~928-1',3],['pedi~481-2',5]]){
+      const q=SCHContent.originals.get(id);
+      docs.push({sid:q.sid,no:q.no,enabled:true,revision:1,editorName:'편집테스트',
+        basis:await C.basis(q),...C.normalize({answerMode:'replace',answers:[key],
+          explanation:C.explanationOf(q),reason:'커뮤니티 직접 수정',references:[]},q.choices.length)});
+    }
+    localStorage.setItem('sch.content.corrections.v1.local',JSON.stringify(docs));
+  });
+  for(const [sid,no,letter] of [['pm','928-1','③'],['pedi','481-2','⑤']]){
+    await openItem('subject='+sid+'&question='+no+'&year=');
+    await page.waitForFunction(id=>SCHContent.corrections.has(id),sid+'~'+no);
+    const card=page.locator('#q'+no),exp=card.locator('.explain');
+    await card.getByRole('button',{name:'해설 보기',exact:true}).click();
+    await exp.locator('.report-credit').waitFor();
+    assert.equal(await exp.locator('.answer-line').innerText(),'정답: '+letter);
+    assert.equal(await exp.locator('.admin-correction,.answer-resolution').count(),0);
+    assert.doesNotMatch(await exp.textContent(),/정답 변경|정정 전 해설·원문 확인|커뮤니티 직접 수정/);
+    const body=exp.locator('.source-explanation').first();
+    assert.ok(await body.isVisible());
+    if(sid==='pm'){
+      assert.equal(await exp.locator('.source-explanation').count(),1);
+      assert.match(await body.innerText(),/보팔 사고에서 유출된 물질/);
+    }else assert.ok(await exp.locator('.review-caution').first().isVisible());
+  }
+  console.log('Verified assigned answer on PM 928-1 and changed answer on PEDI 481-2 with visible original explanations.');
   const marked=await reveal(879);
   assert.equal(await marked.locator('summary').filter({hasText:/표시 전 그림 보기|해설 원문 펼치기/}).count(),0);
   await marked.locator('.full-source summary').first().click();

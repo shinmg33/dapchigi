@@ -1238,7 +1238,9 @@
       const d = item.adminCorrection;
       const editedExplanation = hasEditedExplanation(item, original);
       const editedAnswer = original && [...original.answer].sort((a,b)=>a-b).join(',') !== [...item.answer].sort((a,b)=>a-b).join(',');
-      const editedSolution = editedExplanation || editedAnswer;
+      // A changed key supersedes old grading advice, but the original
+      // explanation remains the main text until its contents actually change.
+      const showOriginalReview = !editedExplanation && !editedAnswer;
       const editNotes = d ? [
         d.reason !== '커뮤니티 직접 수정' ? el('p', {class:'source-label'}, d.reason) : null,
         d.references.length ? el('ul', {}, d.references.map(url=>el('li',{},el('a',{href:url,target:'_blank',rel:'noopener noreferrer'},url)))) : null,
@@ -1247,12 +1249,12 @@
         // Keep the old ranges available without applying them to different text.
         card.append(el('details',{class:'previous-question'},[
           el('summary',{},'정정 전 지문·보기와 기존 형광펜'),
-          ...(!editedSolution ? editNotes : []),
+          ...(!editedExplanation ? editNotes : []),
           editedStem ? el('div',{'data-hl-zone':stemZone(original)},renderStem(original.stem,original.sourceTables?.question,itemKey(original))) : null,
           ...original.choices.flatMap((text,i)=>text === item.choices[i] ? [] :
             [el('p',{},[`${i+1}. `,el('span',{'data-hl-zone':choiceZone(original,i)},text)])]),
         ]));
-      } else if (!editedSolution && editNotes.length) {
+      } else if (!editedExplanation && editNotes.length) {
         if (questionSource) questionSource.append(...editNotes);
         else card.append(el('details',{class:'previous-question'},[el('summary',{},'문제 수정 근거'), ...editNotes]));
       }
@@ -1303,22 +1305,20 @@
         el('p', {class:'answer-line'}, item.answer.length
           ? `정답: ${item.answer.map(n=>CIRCLED[n-1] || n).join(', ')}` : ungraded ? '채점 제외 · 정답 미확정' : '원문 해설에서 답을 확인하세요.'),
       ]);
-      if (editedSolution) {
-        const keyLabel = answers => answers.map(n=>CIRCLED[n-1] || n).join(', ') || '채점 보류';
-        const title = editedExplanation ? (d.editorName ? '커뮤니티 직접 수정' : '정정 해설')
-          : `정답 변경 · ${keyLabel(original.answer)} → ${keyLabel(item.answer)}`;
+      if (editedExplanation) {
+        const title = d.editorName ? '커뮤니티 직접 수정' : '정정 해설';
         expWrap.append(el('section', {class:'admin-correction'}, [
           el('strong', {}, `${title} · ${d.revision}판`),
           ...editNotes,
-          editedExplanation ? el('div', {class:'source-explanation', 'data-hl-zone':`admin-explain-${d.revision}`}, renderReadableText(d.explanation)) : null,
+          el('div', {class:'source-explanation', 'data-hl-zone':`admin-explain-${d.revision}`}, renderReadableText(d.explanation)),
         ]));
       }
-      if (!editedSolution && item.answerResolution) expWrap.append(el('div', {class:'answer-resolution'}, [
+      if (showOriginalReview && item.answerResolution) expWrap.append(el('div', {class:'answer-resolution'}, [
         el('strong', {}, item.answer.length ? '채점 기준 검토' : '원문 확인이 필요한 문항'),
         el('p', {}, item.answerResolution.note),
       ]));
-      if (!editedSolution && item.clinicalReview?.note) expWrap.append(el('p', {class:'source-label'}, item.clinicalReview.note));
-      if (!editedSolution && item.editorialReview) expWrap.append(el('ul', {class:'ai-evidence'}, item.editorialReview.references.map(ref=>el('li',{},el('a',{href:ref.url,target:'_blank',rel:'noopener noreferrer'},ref.title)))));
+      if (showOriginalReview && item.clinicalReview?.note) expWrap.append(el('p', {class:'source-label'}, item.clinicalReview.note));
+      if (showOriginalReview && item.editorialReview) expWrap.append(el('ul', {class:'ai-evidence'}, item.editorialReview.references.map(ref=>el('li',{},el('a',{href:ref.url,target:'_blank',rel:'noopener noreferrer'},ref.title)))));
       if (item.sourceGroup?.length > 1) expWrap.append(el('details', {class:'related-source-explanation grouped-questions'}, [
         el('summary', {}, `같은 원문에 묶인 문제 ${item.sourceGroup.length}개`),
         el('p', {class:'source-label'}, '현재 문항의 보기와 정답에 맞춰 해설을 구분했습니다. 다른 문항은 각각 풀어볼 수 있습니다.'),
@@ -1337,9 +1337,10 @@
           href:'?' + new URLSearchParams({subject:other.sid,question:other.no})
         }, `따로 풀기 · ${Groups.number(other)}번 · ${other.source}`)));
       }
-      const sourceSection = editedSolution ? el('details', {class:'related-source-explanation'}, el('summary',{},'정정 전 해설·원문 확인')) : expWrap;
+      const sourceSection = editedExplanation ? el('details', {class:'related-source-explanation'}, el('summary',{},'정정 전 해설·원문 확인')) : expWrap;
       if (item.sourceExplanationDisputed) sourceSection.append(el('p',{class:'review-caution'},'원문 해설에 오류가 보고되었습니다. 원문과 함께 확인하세요.'));
-      const sourceBody = item.sourceExplanationDisputed ? el('details', {class:'related-source-explanation disputed-explanation'}, [el('summary',{},'원문 해설 확인')]) : sourceSection;
+      const sourceBody = item.sourceExplanationDisputed && (!editedAnswer || editedExplanation)
+        ? el('details', {class:'related-source-explanation disputed-explanation'}, [el('summary',{},'원문 해설 확인')]) : sourceSection;
       sourceBody.append(el('p', {class:'source-label'}, item.explanationOrigin || (item.recoveredExplanation ? 'PDF에서 복구한 원문 해설' : '원문 해설')));
       if (sourceText) sourceBody.append(el('div', {class:'source-explanation', 'data-hl-zone':readingZone(item,zone)},
         renderTableText(sourceText, SCHMath.layouts(item,'explanation',sourceText,answerTables))));
@@ -1415,7 +1416,7 @@
       const fullSource = renderFullSource(item);
       if (fullSource) {
         expWrap.append(fullSource);
-        if(!editedSolution && isSingle() && (continuedAnswer(item) ||
+        if(!editedExplanation && isSingle() && (continuedAnswer(item) ||
           (minimalText && defaultArt && !answerImages.length && !answerFigures.length && item.sourceAnswerPages?.length)))
           fullSource.open=true;
       }
