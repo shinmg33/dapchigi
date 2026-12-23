@@ -78,5 +78,5 @@ test('Every split is accessible, year-filtered and offline, with matching worker
   }
   assert.equal(seen.size,149);
   assert.deepEqual(allowed,[...seen].sort());
-  assert.equal(worker.size,9717);
+  assert.equal(worker.size,9662);
 });
