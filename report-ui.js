@@ -695,6 +695,7 @@
       if(!list.childElementCount||missing.checked)ungraded.checked=true;
       ungraded.disabled=!list.childElementCount||missing.checked;
       stem.disabled=missing.checked;
+      SCHMath.attach(stem).refresh();
       rows().forEach((row,i)=>{
         const label=(i+1)+'번';
         row.querySelector('span').textContent=label;
@@ -702,7 +703,7 @@
         check.disabled=ungraded.checked;
         check.setAttribute('aria-label',label+' 정답');
         row.querySelector('textarea').setAttribute('aria-label',label+' 보기');
-        row.querySelector('button').setAttribute('aria-label',label+' 보기 삭제');
+        row.querySelector(':scope > button').setAttribute('aria-label',label+' 보기 삭제');
       });
     }
     function addChoice(value='',correct=false,appended=false){

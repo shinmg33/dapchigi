@@ -51,6 +51,7 @@ test('token boundaries, safety and plain-text correction round trip',()=>{
   assert.equal(M.tokens('비용 $50, 약 $75 · 10/20 · 15%').length,0);
   for(const bad of ['\\[','$$\\frac{a}$$','$\\href{https://example.org}{x}$','\\(\\includegraphics{x}\\)','\\(\\def\\x{1}\\x\\)'])
     assert.ok(M.validate(bad),bad);
+  assert.ok(M.validate('$x^2'));
   assert.equal(M.validate(tex),'');
   const d=C.normalize({explanation:tex,stem:tex,choices:['$x_1$','$x_2$'],answers:[2],answerMode:'replace',reason:'수식 편집',references:[]},2);
   assert.equal(d.stem,tex);assert.equal(d.explanation,tex);assert.deepEqual(d.choices,['$x_1$','$x_2$']);
@@ -64,6 +65,12 @@ test('annotated crops match a specific original instance and stay on a public so
     assert.equal(global.DAPCHIGI.sourceDocuments[q.sourceDocument].pages[r.page-1],r.src,id);
     const [x,y,b,d]=r.rect;
     assert.ok(x>=0&&y>=0&&b>x&&d>y&&b<=r.size[0]&&d<=r.size[1],id);
+    const pages=side==='a'?q.sourceAnswerPages:q.sourcePages;
+    const page=pages?.find(v=>v.src===r.src);
+    if(page?.rect)assert.ok(r.rect.every((v,i)=>{
+      const delta=v*page.size[i%2]/r.size[i%2]-page.rect[i];
+      return i<2?delta>=-1:delta<=1;
+    }),id+' outside source');
   }
   const pair=SCHPageArtwork.filter(v=>v.src==='assets/img/pm/p0879_1.jpeg');
   assert.ok(pair.some(v=>v.key==='pm~879'&&v.region.page===8));

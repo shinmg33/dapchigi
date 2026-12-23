@@ -79,10 +79,21 @@ const base=process.env.DAPCHIGI_BASE_URL;
     if(!await target.locator('.answer-line').count())await target.getByRole('button',{name:'해설 보기',exact:true}).click();
     return target.locator('.explain');
   };
+  await openItem('subject=pm&question=123&year=');
+  assert.equal(await page.locator('#q123 .stem-zone .katex').count(),2);
+  await openItem('subject=pm&question=32&year=');
+  assert.equal(await page.locator('#q32 .choice-content:has(.katex)').count(),5);
+  assert.equal(await page.locator('#q32 .choice-content .katex').count(),10);
   const fractions=await reveal(871);
   assert.equal(await fractions.locator('.source-explanation .mfrac').count(),4);
   assert.equal(await fractions.locator('.sch-invalid').count(),0);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  assert.equal(await fractions.locator('.source-explanation').first().evaluate(host=>{
+    const walker=SCHMath.walker(host),q=SCHContent.originals.get('pm~871');
+    let s='',n;
+    while((n=walker.nextNode()))s+=n.nodeValue;
+    return s.trim()===SCHContentCore.explanationOf(q);
+  }),true);
   for(const [no,num,idx] of [[879,8,0],[880,9,1]]){
     const solution=await reveal(no),img=solution.locator('.annotated-artwork img').nth(idx);
     await img.scrollIntoViewIfNeeded();
@@ -94,6 +105,14 @@ const base=process.env.DAPCHIGI_BASE_URL;
     }));
   }
   console.log('Verified PM 871 Korean fractions and distinct marked page crops for 879 and 880.');
+  await openItem('subject=an&question=pdf-0053&year=');
+  const svri=page.locator('#list .card').first();
+  if(!await svri.locator('.answer-line').count())await svri.getByRole('button',{name:'해설 보기',exact:true}).click();
+  assert.ok(await svri.locator('.source-explanation .mfrac').count()>=2);
+  assert.equal(await page.evaluate(()=>{
+    const q=SCHContent.originals.get('derm~261');
+    return SCHFigure.distinct(q,true,q.images_a).length===q.images_a.length-1;
+  }),true);
   await openItem('subject=su&question=416&year=');
   const surgery416=page.locator('#list .card[data-sid="su"][data-no="416"]');
   assert.match((await surgery416.locator('.stem-zone').innerText()).trim(),/무엇인가\?$/);

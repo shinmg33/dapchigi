@@ -11,7 +11,7 @@
   const hint=/\\[([]|\$/;
   const marks={'\\(':'\\)','\\[':'\\]','$$':'$$','$':'$'};
   function tokens(text){
-    if(!hint.test(text))return [];
+    if(!text||!hint.test(text))return [];
     const found=[],start=/\\[([]|\${1,2}/g;
     let m;
     while((m=start.exec(text))){
@@ -19,7 +19,12 @@
       if(text[i-1]==='\\'||(open==='$'&&/\s/.test(text[from])))continue;
       let j=text.indexOf(end,from);
       while(j>=0&&text[j-1]==='\\')j=text.indexOf(end,j+end.length);
-      if(open==='$'&&(j<0||/\s/.test(text[j-1])||/[\r\n]/.test(text.slice(from,j))||/\d/.test(text[j+1])))continue;
+      if(open==='$'&&(j<0||/\s/.test(text[j-1])||/[\r\n]/.test(text.slice(from,j))||/\d/.test(text[j+1]))){
+        if(j<0&&/^(?:\\[a-zA-Z]+|[a-zA-Z0-9]+[_^])/.test(text.slice(from))){
+          found.push({start:i,end:text.length,problem:'수식 끝에 $를 붙여 주세요.'});break;
+        }
+        continue;
+      }
       if(j<0){found.push({start:i,end:text.length,problem:'수식 끝에 '+end+'를 붙여 주세요.'});break;}
       const tex=text.slice(from,j).trim();
       start.lastIndex=j+end.length;

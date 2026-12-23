@@ -1357,6 +1357,12 @@
         if (source?.textContent === d.explanation) source.dataset.hlAlias = `admin-explain-${d.revision}`;
       }
       if (sourceBody !== sourceSection) sourceSection.append(sourceBody);
+      const sourceNote={
+        'pm~28':'변수 사이의 등식','pm~31':'음성예측도의 분자',
+        'pm~55':'조사망률에 곱하는 배수','su~205':'나눗셈 결과'
+      }[window.SCHContentCore.key(item.sid,item.no)];
+      if(sourceNote)sourceBody.append(el('small',{class:'review-caution'},
+        '원문 표기를 그대로 옮겼어요. '+sourceNote+' 부분은 재확인이 필요해요.'));
       if (item.sourceExcerpt) {
         const part = item.sourceExcerpt;
         sourceSection.append(el('section',{class:'source-excerpt'},[
@@ -1371,7 +1377,12 @@
       if(answerCrop)expWrap.append(el('div',{class:'answer-figure corrected-answer-figure'},
         renderSourceFigure(answerCrop,item.no+'번 해설 그림')));
       if (answerImages.length) {
-        const art=el('div',{class:'images'},answerImages.map(src=>renderArtwork(item,true,src)));
+        const art=el('div',{class:'images'},SCHFigure.distinct(item,true,answerImages).map(src=>renderArtwork(item,true,src)));
+        const layers=answerImages.filter(src=>SCHFigure.annotated(item,true,src));
+        if(layers.length)art.append(el('details',{class:'related-source-explanation'},[
+          el('summary',{},'표시 전 그림 보기'),
+          ...layers.map((src,i)=>zoomImage(src,'표시 전 해설 그림 '+(i+1))),
+        ]));
         const formulaOnly=['an~pdf-0053','lm2~pdf-0008','lm3~pdf-0016'].includes(window.SCHContentCore.key(item.sid,item.no));
         sourceSection.append(formulaOnly&&SCHMath.changes(item,'explanation',window.SCHContentCore.explanationOf(item)).length
           ? el('details',{class:'related-source-explanation'},[el('summary',{},'수식 원본 그림 보기'),art]) : art);
