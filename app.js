@@ -603,7 +603,7 @@
       let offset = 0;
       // Older stems used " / " as paragraph separators. Preserve their old
       // rendered offsets, including in paragraphs before or after a table.
-      for (const part of stem.split(' / ')) {
+      for (const part of SCHMath.split(stem,' / ')) {
         const length = Array.from(part).length;
         const local = layouts.filter(t=>t.start >= offset && t.end <= offset+length)
           .map(t=>({...t,start:t.start-offset,end:t.end-offset}));
@@ -612,7 +612,7 @@
       }
       return fragment;
     }
-    const parts = stem.split(" / ");
+    const parts = SCHMath.split(stem," / ");
     if (parts.length === 1 && !stem.includes(" | ")) return el("p", { class: "stem" }, renderReadableText(stem));
     const frag = document.createDocumentFragment();
     let textBuf = [];
@@ -639,9 +639,10 @@
       rows = [];
     };
     for (const p of parts) {
-      if (p.includes(" | ")) {
+      const cells=SCHMath.split(p," | ");
+      if (cells.length>1) {
         flushText();
-        rows.push(p.split(" | ").map((c) => c.trim()));
+        rows.push(cells.map((c) => c.trim()));
       } else {
         flushTable();
         textBuf.push(p);
@@ -653,7 +654,7 @@
   }
 
   function getTextOffsets(root, range) {
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const walker = SCHMath.walker(root);
     let pos = 0, start = null, end = null, node;
     while ((node = walker.nextNode())) {
       const len = node.nodeValue.length;
@@ -677,7 +678,7 @@
       if(end>at)end=Math.max(at,end-size);
     }
     if(start>=end)return;
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const walker = SCHMath.walker(root);
     const segs = [];
     let pos = 0, node;
     while ((node = walker.nextNode())) {
@@ -691,9 +692,12 @@
     }
     for (const seg of segs) {
       let target = seg.node;
-      if (seg.e < target.nodeValue.length) target.splitText(seg.e);
-      if (seg.s > 0) target = target.splitText(seg.s);
-      if (!target.nodeValue) continue;
+      if (target.parentElement.matches('.sch-raw')) target=target.parentElement.parentElement;
+      else {
+        if (seg.e < target.nodeValue.length) target.splitText(seg.e);
+        if (seg.s > 0) target = target.splitText(seg.s);
+        if (!target.nodeValue) continue;
+      }
       const mark = document.createElement("mark");
       mark.className = `hl hl-${color}`;
       mark.dataset.hlIdx = String(idx);
@@ -857,6 +861,15 @@
     });
     return clip;
   }
+  function renderArtwork(item,answer,src){
+    const region=SCHFigure.annotated(item,answer,src);
+    const label=item.no+'번 '+(answer?'해설':'문제')+' 이미지';
+    if(!region)return zoomImage(src,label);
+    const clip=renderSourceFigure(region,label);
+    clip.classList.add('annotated-artwork');
+    clip.querySelector('img').addEventListener('error',()=>clip.replaceWith(zoomImage(src,label)),{once:true});
+    return clip;
+  }
   function renderFullSource(item) {
     const doc = window.DAPCHIGI.sourceDocuments?.[item.sourceDocument];
     if (!doc?.pages?.length) return null;
@@ -941,7 +954,7 @@
   }
 
   function renderOx(item,rec,showAnswer) {
-    const [prompt,...lines]=item.stem.split(' / ');
+    const [prompt,...lines]=SCHMath.split(item.stem,' / ');
     const block=el('div',{class:'ox-question'},el('div',{class:'stem','data-hl-zone':'ox-prompt'},prompt));
     const key=itemKey(item);
     // Keep one pick per statement in the existing self-review record.
@@ -986,9 +999,10 @@
     const editedStem = original && original.stem !== item.stem;
     const editedChoices = original && JSON.stringify(original.choices) !== JSON.stringify(item.choices);
     const displayStem = !editedStem && isSingle() && reading ? reading.trim(item,'stem') : item.stem;
+    const movedFormula=SCHMath.changes(item,'stem',displayStem).some(e=>e.before.includes(' / '));
     const stemTables = visibleTables(item.sourceTables?.question,displayStem,item.stem);
     const ox=item.oxAnswers && !item.choices.length && !item.stemMissing &&
-      item.stem.split(' / ').length===item.oxAnswers.length+1;
+      SCHMath.split(item.stem,' / ').length===item.oxAnswers.length+1;
     // A revised solution may override the imported key. Keep the input rows
     // and defer to the published explanation when that happens.
     const keepOxKey=!editedStem && (!item.adminCorrection ||
@@ -1041,6 +1055,7 @@
       renderSharedCase(item.sharedCase),
       // Table offsets and statement locations refer to the original text only.
       ox ? renderOx(item,rec,showAnswer && keepOxKey) : el("div", { class: editedStem ? "stem-zone structured-stem" : "stem-zone", "data-hl-zone": editedStem ? 'admin-stem-'+window.SCHContentCore.readingId(item.stem) : stemZone(item) },
+        movedFormula ? el('p',{class:'stem structured-stem'},displayStem) :
         editedStem ? renderStem(item.stem) : renderStem(displayStem, stemTables, itemKey(item))),
     );
 
@@ -1066,7 +1081,7 @@
     } else if (!figureHidden && item.images?.length && !item.hideQuestionFigures) {
       card.append(
         el("div", { class: "images" }, item.images.filter(src=>!item.sourceTableImages?.question?.includes(src)).map((src) =>
-          zoomImage(src, `${item.no}번 문제 이미지`),
+          renderArtwork(item,false,src),
         )),
       );
     }
@@ -1092,6 +1107,7 @@
       const zone = editedChoices && original.choices[i] !== text
         ? `admin-ch-${i}-${window.SCHContentCore.readingId(text)}` : choiceZone(item,i);
       const body=el('span',{class:'choice-content'},el("span", { "data-hl-zone": zone, ...(editedChoices ? {class:'structured-stem'} : {}) }, text));
+      SCHMath.render(body,item,'choice:'+i);
       if(media)body.append(renderChoiceMedia(media,`${n}번 선택지 그림`));
       if(missing)body.append(el('span',{class:'choice-missing'},'원문 사진 미복원'));
       const btn = el("button", { class: classes.join(" "), type: "button", onclick: () => { if (!tool) pick(item, n); } }, [
@@ -1325,12 +1341,12 @@
       const sourceBody = item.sourceExplanationDisputed ? el('details', {class:'related-source-explanation disputed-explanation'}, [el('summary',{},'원문 해설 확인')]) : sourceSection;
       sourceBody.append(el('p', {class:'source-label'}, item.explanationOrigin || (item.recoveredExplanation ? 'PDF에서 복구한 원문 해설' : '원문 해설')));
       if (sourceText) sourceBody.append(el('div', {class:'source-explanation', 'data-hl-zone':readingZone(item,zone)},
-        renderTableText(sourceText, answerTables)));
+        renderTableText(sourceText, SCHMath.layouts(item,'explanation',sourceText,answerTables))));
       else if (item.imported && item.bodyHtml) {
         const original = el('div', {'data-hl-zone':'explain', html:item.bodyHtml});
         const text = original.querySelector('.source-explanation');
         if (text && (item.sourceTables?.explanation?.length || !text.childElementCount)) {
-          text.replaceChildren(renderTableText(text.textContent,item.sourceTables?.explanation));
+          text.replaceChildren(renderTableText(text.textContent,SCHMath.layouts(item,'explanation',text.textContent,item.sourceTables?.explanation)));
         }
         sourceBody.append(original);
       }
@@ -1354,8 +1370,12 @@
       // Answer artwork never goes in the question, even when the answer is revised.
       if(answerCrop)expWrap.append(el('div',{class:'answer-figure corrected-answer-figure'},
         renderSourceFigure(answerCrop,item.no+'번 해설 그림')));
-      if (answerImages.length) sourceSection.append(el('div', {class:'images'}, answerImages.map(src=>
-        zoomImage(src, `${item.no}번 해설 이미지`))));
+      if (answerImages.length) {
+        const art=el('div',{class:'images'},answerImages.map(src=>renderArtwork(item,true,src)));
+        const formulaOnly=['an~pdf-0053','lm2~pdf-0008','lm3~pdf-0016'].includes(window.SCHContentCore.key(item.sid,item.no));
+        sourceSection.append(formulaOnly&&SCHMath.changes(item,'explanation',window.SCHContentCore.explanationOf(item)).length
+          ? el('details',{class:'related-source-explanation'},[el('summary',{},'수식 원본 그림 보기'),art]) : art);
+      }
       const answerSource = renderSourcePanel(item, true);
       if (answerSource) {
         sourceSection.append(answerSource);
@@ -1379,7 +1399,7 @@
         sourceSection.append(el('details', {class:'related-source-explanation'}, [
           el('summary', {}, `관련 원문 해설 · ${part.no}번`),
           el('p', {class:'source-label'}, part.source),
-          el('div', {class:'source-explanation'}, renderReadableText(part.text)),
+          el('div', {class:'source-explanation'}, renderReadableText(SCHMath.restore({sid:item.sid,no:part.no},'explanation',part.text))),
         ]));
       }
       if (item.priorReading) {
@@ -1487,6 +1507,9 @@
       const zone=card.querySelector('[data-hl-zone="'+stemZone(item)+'"]');
       if(zone)zone.stemGaps=item.stemGaps;
     }
+    SCHMath.render(card.querySelector('.stem-zone'),item,'stem');
+    for(const field of card.querySelectorAll('.source-explanation'))SCHMath.render(field,item,'explanation');
+    for(const field of card.querySelectorAll('.ox-question,[data-hl-zone="shared-case"],.previous-question'))SCHMath.render(field);
     applyCardHighlights(card, item.no);
     floatingAnswers?.register(card,item);
     return card;
@@ -1559,6 +1582,7 @@
       card.regions?.length?el('small',{class:'reading-source'},'원문 '+[...new Set(card.regions.map(r=>r.page))].join(' · ')+'쪽'):null,
       card.text?el('div',{class:'reading-text'},renderReadableText(card.text)):null
     ]);
+    SCHMath.render(view.querySelector('.reading-text'));
     if(card.regions?.length)view.append(el('div',{class:'reading-figures'},card.regions.map((region,i)=>
       renderSourceFigure(region,card.title+' 원문 그림 '+(i+1)))));
     const buttons=el('div',{class:'reading-actions',role:'group','aria-label':'개념 학습 기록'});

@@ -1,6 +1,11 @@
 (() => {
   'use strict';
   const C=window.SCHContentCore;
+  // A JPEG can be reused with different PDF drawing layers on different pages.
+  const artwork=new Map((window.SCHPageArtwork||[]).map(row=>[row.key+'|'+row.side+'|'+row.src,row.region]));
+  function annotated(q,answer,src){
+    return artwork.get(C.key(q.sid,q.no)+'|'+(answer?'a':'q')+'|'+src);
+  }
   const element=(name,text,cls)=>{
     const n=document.createElement(name);
     if(text)n.textContent=text;
@@ -23,7 +28,8 @@
     if(!page){
       const media=defaults(q,answer);
       if(!media.length)box.textContent='등록된 '+label+' 그림 없음';
-      for(const mediaItem of media){
+      for(const raw of media){
+        const mediaItem=typeof raw==='string'?(annotated(q,answer,raw)||raw):raw;
         if(mediaItem.rect){box.append(clip(mediaItem));continue;}
         const img=element('img');img.alt='기본 '+label+' 그림';img.src=SCHAssets.path(mediaItem);box.append(img);
       }
@@ -146,14 +152,15 @@
     if(!stem?.includes(' | '))return;
     const frag=document.createDocumentFragment();
     let table;
-    for(const part of stem.split(' / ')){
-      if(!part.includes(' | ')){table=null;frag.append(element('div',part));continue;}
+    for(const part of SCHMath.split(stem,' / ')){
+      const cells=SCHMath.split(part,' | ');
+      if(cells.length===1){table=null;frag.append(element('div',part));continue;}
       if(!table){
         const wrap=element('div',null,'stem-table-wrap');
         table=element('table',null,'stem-table');wrap.append(table);frag.append(wrap);
       }
       const row=element('tr'),tag=table.rows.length?'td':'th';
-      for(const cell of part.split(' | '))row.append(element(tag,cell.trim()));
+      for(const cell of cells)row.append(element(tag,cell.trim()));
       table.append(row);
     }
     host.replaceChildren(frag);
@@ -265,5 +272,5 @@
     };
     if(reopen)toggle.onclick();
   }
-  window.SCHFigure={mount,preview,previewStem,sourceReader};
+  window.SCHFigure={mount,preview,previewStem,sourceReader,annotated};
 })();

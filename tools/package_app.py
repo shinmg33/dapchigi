@@ -13,7 +13,7 @@ FILES = ['index.html', 'style.css', 'data.js', 'filters.js', 'study-core.js', 'a
          'discussion.js', 'activity.js', 'discussion.css', 'talk-media.js', 'ink-store.js', 'handwriting.js', 'handwriting.css', 'study-tools.js', 'vendor/katex.min.js', 'vendor/mhchem.min.js', 'vendor/katex.min.css', 'vendor/katex-LICENSE.txt', 'content-core.js', 'figure-editor.js', 'concept-notebook.js', 'reading-data.js', 'reading-cards.js', 'content-client.js', 'report-ui.js', 'content.css', 'admin.html', 'admin.js', 'subject-groups.js']
 
 
-FILES.extend(['study-assets.js','sync-pages.js','usage.js'])
+FILES.extend(['study-assets.js','sync-pages.js','usage.js','formula-data.js','formula.js'])
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

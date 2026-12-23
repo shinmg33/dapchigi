@@ -1,4 +1,30 @@
 .admin-page [hidden],.content-dialog [hidden],a[href="admin.html"][hidden]{display:none!important}
+.card .images .source-clip.annotated-artwork img{max-width:none;max-height:none;height:auto;margin:0;border-radius:0}
+.card .images .source-clip.annotated-artwork{margin-block:8px;border:0}
+/* Local KaTeX. Wide equations scroll inside their own line on mobile. */
+.sch-raw[hidden],.sch-tools [hidden],.sch-tools[hidden]{display:none!important}
+.sch-formula,.sch-typeset,.sch-tools,.sch-sample,.rf-option>span{min-width:0;max-width:100%}
+.sch-formula:not(.sch-restored){display:inline-block;vertical-align:middle;max-width:100%;overflow-x:auto;overflow-y:hidden;line-height:1.5;white-space:normal;padding-block:.08em}
+.sch-formula.sch-display,.sch-sample .sch-display{display:block;margin:.6em 0;padding:.18em .05em;overflow-x:auto}
+.sch-typeset .katex,.sch-sample .katex{color:inherit;font-size:1.1em;letter-spacing:normal;word-break:normal;text-align:initial}
+.sch-typeset .katex-display,.sch-sample .katex-display{margin:0 auto;width:max-content}
+.sch-typeset .katex .hangul_fallback,.sch-sample .katex .hangul_fallback{font-family:inherit}
+.sch-typeset .katex,.sch-raw{user-select:none}
+.sch-warning,.sch-invalid{color:var(--danger,#c3612d);font-size:.9em}
+.sch-tools{margin:4px 0 8px;font-weight:400;line-height:1.5;text-align:left}
+.rf-choice>.sch-tools{grid-column:2/-1;margin:-6px 0 0}
+.sch-tools .sch-toggle,.sch-tools .sch-buttons button{display:inline-flex;width:auto;min-height:32px;padding:4px 9px;border:1px solid var(--control-line);border-radius:8px;background:transparent;color:var(--accent);font-size:.84rem;font-weight:600}
+.sch-tools .sch-toggle{border-color:transparent;padding-inline:3px}
+.sch-tools .sch-toggle::before{content:"∑";margin-right:6px}
+.sch-tools .sch-toggle[aria-expanded=true],.sch-tools button:hover{background:var(--accent-soft)}
+.sch-panel,.sch-sample{border-radius:10px;padding:10px;background:var(--accent-soft);margin-top:6px}
+.sch-buttons{display:flex;flex-wrap:wrap;gap:5px}
+.sch-help{margin-top:6px;font-size:.83rem;color:var(--muted);overflow-wrap:anywhere}
+.sch-sample{display:flex;align-items:center;gap:1em;flex-wrap:wrap;max-height:15rem;overflow:auto}
+.sch-sample>span{max-width:100%;overflow:auto;padding:.25em 0}
+.sch-sample>.sch-display{width:100%}
+.sch-sample::before{content:"수식 미리보기";font-size:.8rem;color:var(--muted)}
+#explanationField[hidden]+.sch-tools{display:none}
 #reportDialog[open]{position:fixed;inset:auto;top:calc(var(--available-top,0px) + var(--available-h,100dvh) / 2);left:50%;transform:translate(-50%,-50%);margin:0;padding:0;overflow:hidden;max-height:none;width:min(40rem,calc(100% - 18px))}
 #reportDialog::backdrop{background:#0c172857;backdrop-filter:blur(2px)}
 #reportForm{display:flex;flex-direction:column;max-height:calc(var(--available-h,100dvh) - 24px - env(safe-area-inset-bottom));--pad:clamp(12px,3vw,22px)}

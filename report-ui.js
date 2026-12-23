@@ -464,12 +464,14 @@
         if(changed)row.classList.add('rf-changed');
         card.append(row);
       };
-      line((after?p.stem:p.beforeStem)||'발문 없음',p.beforeStem!==p.stem);
-      if(!p.stemMissing||!after)window.SCHFigure?.previewStem?.(card.lastElementChild,after?p.stem:p.beforeStem);
+      const prompt=SCHMath.restore(q,'stem',after?p.stem:p.beforeStem);
+      line(prompt||'발문 없음',p.beforeStem!==p.stem);
+      if(!p.stemMissing||!after)window.SCHFigure?.previewStem?.(card.lastElementChild,prompt);
       if(p.figure)card.append(SCHFigure.preview(q,after?p.figure:p.beforeFigure));
-      choices.forEach((s,i)=>line((i+1)+'. '+s,p.beforeChoices[i]!==p.choices[i]));
+      choices.forEach((s,i)=>line((i+1)+'. '+SCHMath.restore(q,'choice:'+i,s),p.beforeChoices[i]!==p.choices[i]));
       line(answerText(correct,after?p.answerMode:p.beforeAnswerMode),answerText(p.answers,p.answerMode)!==answerText(p.beforeAnswers,p.beforeAnswerMode));
-      if(p.before!==p.explanation)line((after?p.explanation:p.before)||'해설 없음',true);
+      if(p.before!==p.explanation)line(SCHMath.restore(q,'explanation',after?p.explanation:p.before)||'해설 없음',true);
+      SCHMath.render(card);
       if(p.answerFigure)card.append(node('strong','해설 그림'),SCHFigure.preview(q,after?p.answerFigure:p.beforeAnswerFigure,true));
       box.append(card);
     }
@@ -718,6 +720,7 @@
       label.append(check,node('span'));
       row.append(label,field,remove);
       list.append(row);
+      if(!locked)SCHMath.fill(field,value,SCHMath.restore(q,'choice:'+(list.childElementCount-1),value));
       return field;
     }
     const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -729,9 +732,9 @@
     // validates and freezes the exact patch before anything can be published.
     function readDraft(){
       const items=rows();
-      const choices=locked?q.choices:items.map(row=>row.querySelector('textarea').value.trim());
+      const choices=locked?q.choices:items.map(row=>SCHMath.read(row.querySelector('textarea')).trim());
       const answers=items.flatMap((row,i)=>row.querySelector('input').checked?[i+1]:[]);
-      const prompt=missing.checked?C.MISSING_STEM:stem.value.trim();
+      const prompt=missing.checked?C.MISSING_STEM:SCHMath.read(stem).trim();
       return {choices,answers,prompt};
     }
     function refreshDraft(){
@@ -745,7 +748,7 @@
       if(tablePrompt!==prompt){
         table.hidden=missing.checked||!prompt.includes(' | ');
         table.replaceChildren();
-        if(!table.hidden)SCHFigure.previewStem(table,prompt);
+        if(!table.hidden){SCHFigure.previewStem(table,stem.value);SCHMath.render(table);}
         tablePrompt=prompt;
       }
       const hold=ungraded.checked&&(missing.checked||currentMode==='ungraded'||!!currentAnswers.length||!!ungraded.dataset.chosen||!same(choices,q.choices));
@@ -759,7 +762,7 @@
         items[i]?.classList.toggle('rf-edited',changed);
         currentChoices.children[i]?.classList.toggle('rf-edited',changed);
       }
-      mark(explanation,explanation.value.trim()!==original);
+      mark(explanation,SCHMath.read(explanation).trim()!==original);
       for(const [picker,host,answer] of [[crop,find('#rfFigure'),false],[answerCrop,find('#rfAnswerFigure'),true]]){
         const value=picker.read()||[],before=q.adminCorrection?.[answer?'answerFigure':'figure']||[];
         mark(host,!same(value,before));
@@ -785,15 +788,18 @@
         if(pair)fields.scrollTop+=pair.getBoundingClientRect().top-top;
       };
       const currentStem=find('#rfCurrentStem');
-      currentStem.textContent=q.stem||'발문 없음';
-      SCHFigure.previewStem(currentStem,q.stem);
+      currentStem.textContent=SCHMath.restore(q,'stem',q.stem)||'발문 없음';
+      SCHFigure.previewStem(currentStem,currentStem.textContent);
+      SCHMath.render(currentStem);
       find('#rfCurrentExplanation').textContent=original||'해설 없음';
+      SCHMath.render(find('#rfCurrentExplanation'),q,'explanation');
       find('#rfCurrentFigure').append(SCHFigure.preview(base,q.adminCorrection?.figure));
       find('#rfCurrentAnswerFigure').append(SCHFigure.preview(base,q.adminCorrection?.answerFigure,true));
       find('#rfCurrentKey').textContent=answerText(currentAnswers,currentMode);
       q.choices.forEach((choice,i)=>{
         const line=node('div',null,'rf-option');
         line.append(node('b',(i+1)+'번'),node('span',choice));
+        SCHMath.render(line.lastElementChild,q,'choice:'+i);
         if(currentAnswers.includes(i+1))line.classList.add('rf-correct');
         currentChoices.append(line);
       });
@@ -805,11 +811,13 @@
       if(locked)find('#rfChoiceHelp').textContent='그림에 연결된 보기는 그대로 두고 정답만 선택할 수 있어요.';
       find('#rfDetected').hidden=!detected;
       missing.checked=!!initial.stemMissing;
-      stem.value=initial.stemMissing?'':initial.stem||'';
+      const prompt=initial.stemMissing?'':initial.stem||'';
+      SCHMath.fill(stem,prompt,SCHMath.restore(q,'stem',prompt));
       ungraded.checked=missing.checked||!initial.answer.length||proposal?.answerMode==='ungraded';
       if(proposal?.answerMode==='ungraded')ungraded.dataset.chosen='true';
       candidates.forEach((s,i)=>addChoice(s,!ungraded.checked&&initial.answer.includes(i+1)));
-      explanation.value=proposal?.explanation??original;
+      const solution=proposal?.explanation??original;
+      SCHMath.fill(explanation,solution,SCHMath.restore(q,'explanation',solution));
       if(proposal)find('#rfReason').value=proposal.reason||'';
       missing.onchange=()=>{
         clearKeys();numberRows();
@@ -826,6 +834,7 @@
       editor.addEventListener('change',refreshDraft);
     }
     function suggestion(){
+      SCHMath.check(stem,...list.querySelectorAll('textarea'),explanation);
       const {choices,answers,prompt}=readDraft();
       if(!locked&&choices.some(s=>!s))throw Error('빈 보기를 채우거나 삭제해 주세요.');
       if(!prompt&&q.stem)throw Error('발문을 적거나 발문 미복원을 선택해 주세요.');
@@ -834,12 +843,12 @@
         throw Error('질문이 확인되지 않아요. 발문을 복원하거나 채점을 보류해 주세요.');
       if(!ungraded.checked&&!answers.length)throw Error('정답이나 채점 보류를 선택해 주세요.');
       const changed=prompt!==(q.stem||'').trim()||missing.checked!==!!q.stemMissing||!same(q.choices,choices)||
-        !same(currentAnswers,ungraded.checked?[]:answers)||explanation.value.trim()!==original||
+        !same(currentAnswers,ungraded.checked?[]:answers)||SCHMath.read(explanation).trim()!==original||
         (!q.answer.length&&!q.stemMissing&&q.adminCorrection?.answerMode!=='ungraded'&&ungraded.checked&&ungraded.dataset.chosen);
       const figure=crop.read(),figureChanged=!same(figure||[],q.adminCorrection?.figure||[]);
       const answerFigure=answerCrop.read(),answerChanged=!same(answerFigure||[],q.adminCorrection?.answerFigure||[]);
       if(!changed&&!figureChanged&&!answerChanged)throw Error('발문, 그림, 보기, 정답 또는 해설에서 바꿀 내용을 입력해 주세요.');
-      const d={explanation:explanation.value||(!original?'별도로 작성된 해설이 없습니다.':''),reason:find('#rfReason').value.trim()||
+      const d={explanation:SCHMath.read(explanation)||(!original?'별도로 작성된 해설이 없습니다.':''),reason:find('#rfReason').value.trim()||
         (answerChanged?(C.hiddenFigure(answerFigure)?'해설 그림 삭제':answerFigure.length?'원문 '+answerFigure[0]+'쪽 해설 그림 복원':'기본 해설 그림으로 복원'):
          figureChanged?(C.hiddenFigure(figure)?'문제 그림 없음으로 변경':figure.length?'원문 '+figure[0]+'쪽 문제 그림 복원':'기본 문제 그림으로 복원'):missing.checked?'발문 미복원으로 채점 보류':direct?'커뮤니티 직접 수정':'제보자가 작성한 수정안'),
         answerMode:ungraded.checked?'ungraded':'replace',answers:ungraded.checked?[]:answers,
@@ -1131,20 +1140,24 @@
         get('.rp-before p').textContent=p.before||'등록된 해설이 없어요.';
         get('.rp-after span').textContent=answerText(p.answers,p.answerMode);
         get('.rp-after p').textContent=p.explanation;
-        const before=questionText(p.beforeStem,p.beforeChoices,p.beforeStemMissing);
-        const after=questionText(p.stem??p.beforeStem,p.choices??p.beforeChoices,p.stemMissing??p.beforeStemMissing);
+        const prettyStem=s=>SCHMath.restore(key(r),'stem',s);
+        const prettyChoices=values=>values?.map((v,i)=>SCHMath.restore(key(r),'choice:'+i,v));
+        const before=questionText(prettyStem(p.beforeStem),prettyChoices(p.beforeChoices),p.beforeStemMissing);
+        const after=questionText(prettyStem(p.stem??p.beforeStem),prettyChoices(p.choices??p.beforeChoices),p.stemMissing??p.beforeStemMissing);
         for(const [selector,text] of [['.rp-before',before],['.rp-after',after]]){
           const field=get(selector+' .rp-question-text');
           field.hidden=!text;
           field.textContent=text;
           const beforeSide=selector==='.rp-before';
-          const stem=beforeSide?p.beforeStem:p.stem??p.beforeStem;
+          const stem=prettyStem(beforeSide?p.beforeStem:p.stem??p.beforeStem);
           if(stem?.includes(' | ')&&window.SCHFigure?.previewStem){
             SCHFigure.previewStem(field,stem);
-            const choices=beforeSide?p.beforeChoices:p.choices??p.beforeChoices;
+            const choices=prettyChoices(beforeSide?p.beforeChoices:p.choices??p.beforeChoices);
             if(choices?.length)field.append(node('div',questionText('',choices,false)));
           }
           const explanation=get(selector+' p');
+          SCHMath.render(field);
+          SCHMath.render(explanation,key(r),'explanation');
           if(p.answerFigure){
             explanation.hidden=false;
             explanation.append(node('strong','해설 그림'),SCHFigure.preview(api.originals.get(key(r)),beforeSide?p.beforeAnswerFigure:p.answerFigure,true));

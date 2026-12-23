@@ -73,6 +73,27 @@ const base=process.env.DAPCHIGI_BASE_URL;
     await page.goto(base+'?view=single&filter=all&section=&query=&grade=&scopeAll=false&'+params);
     await page.locator('#list .card').first().waitFor();
   };
+  const reveal=async no=>{
+    await openItem('subject=pm&question='+no+'&year=');
+    const target=page.locator('#q'+no);
+    if(!await target.locator('.answer-line').count())await target.getByRole('button',{name:'해설 보기',exact:true}).click();
+    return target.locator('.explain');
+  };
+  const fractions=await reveal(871);
+  assert.equal(await fractions.locator('.source-explanation .mfrac').count(),4);
+  assert.equal(await fractions.locator('.sch-invalid').count(),0);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  for(const [no,num,idx] of [[879,8,0],[880,9,1]]){
+    const solution=await reveal(no),img=solution.locator('.annotated-artwork img').nth(idx);
+    await img.scrollIntoViewIfNeeded();
+    assert.match(await img.getAttribute('src'),new RegExp('pm-11/p000'+num+'[.]webp'));
+    assert.ok(await img.evaluate(async el=>{
+      await el.decode();
+      const outer=el.parentElement.getBoundingClientRect(),full=el.getBoundingClientRect();
+      return outer.width>160&&full.width>outer.width&&full.height>outer.height;
+    }));
+  }
+  console.log('Verified PM 871 Korean fractions and distinct marked page crops for 879 and 880.');
   await openItem('subject=su&question=416&year=');
   const surgery416=page.locator('#list .card[data-sid="su"][data-no="416"]');
   assert.match((await surgery416.locator('.stem-zone').innerText()).trim(),/무엇인가\?$/);
