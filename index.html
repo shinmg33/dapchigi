@@ -273,7 +273,14 @@
   <aside id="chatPane" class="chat-pane" hidden aria-label="AI 튜터">
     <div id="chatResizer" class="chat-resizer" title="드래그하여 창 너비 조절"></div>
     <div class="chat-head">
-      <select id="tutorProvider" aria-label="AI 튜터 고르기"><option value="gemini">Gemini 튜터</option><option value="sch">무료 순천향 AI 튜터</option></select>
+      <select id="tutorProvider" aria-label="AI 튜터 고르기">
+        <option value="gemini">Gemini 튜터</option>
+        <option value="sch">무료 순천향 AI 튜터</option>
+        <option value="openai">OpenAI</option>
+        <option value="anthropic">Claude · Anthropic</option>
+        <option value="openrouter">OpenRouter</option>
+        <option value="custom">OpenAI 호환 API</option>
+      </select>
       <div class="chat-head-btns">
         <button type="button" id="chatSettingsBtn" class="ghost" title="API 키 및 모델 설정" aria-label="AI 설정" data-icon="settings"></button>
         <button type="button" id="chatClearBtn" class="ghost" title="대화 내역 지우기" aria-label="대화 내역 지우기" data-icon="trash"></button>
@@ -302,6 +309,10 @@
       <div id="geminiSettings">
       <input type="password" id="geminiKey" name="geminiKey" autocomplete="off" spellcheck="false" aria-label="Gemini API 키 (이 기기에만 저장)" placeholder="Gemini API 키…">
       <div class="chat-settings-row">
+        <label class="tutor-remember"><input type="checkbox" id="geminiRemember"> 이 기기에서 키 기억하기</label>
+        <button type="button" id="geminiForget">키 삭제</button>
+      </div>
+      <div class="chat-settings-row">
         <select id="geminiModel" aria-label="Gemini 모델">
           <option value="gemini-4-neon">gemini-4-neon (빠름 · 고성능)</option>
           <option value="gemini-4-argon">gemini-4-argon (추론)</option>
@@ -312,22 +323,68 @@
         <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">API 키 발급 ↗</a>
       </div>
       </div>
+      <div id="externalSettings" hidden>
+        <label id="tutorUrlLabel" hidden>API 기본 주소
+          <input type="url" id="tutorUrl" spellcheck="false" autocomplete="off" placeholder="https://api.example.com/v1">
+        </label>
+        <div class="chat-settings-row">
+          <label for="tutorKey" id="tutorKeyLabel">API 키</label>
+          <a id="tutorKeyLink" target="_blank" rel="noopener noreferrer">API 키 발급 ↗</a>
+        </div>
+        <input type="password" id="tutorKey" autocomplete="off" spellcheck="false" placeholder="선택한 제공사의 키 붙여넣기">
+        <div class="chat-settings-row">
+          <label class="tutor-remember"><input type="checkbox" id="tutorRemember"> 이 기기에서 키 기억하기</label>
+          <button type="button" id="tutorForget">키 삭제</button>
+        </div>
+        <div class="chat-settings-row">
+          <label for="tutorModel">모델 ID</label>
+          <button type="button" id="tutorLoad">모델 불러오기</button>
+        </div>
+        <input type="text" id="tutorModel" list="tutorModels" autocomplete="off" spellcheck="false" placeholder="직접 입력하거나 목록에서 선택">
+        <datalist id="tutorModels"></datalist>
+        <select id="tutorModelList" aria-label="불러온 모델 선택" hidden></select>
+        <small>그림을 보낼 때는 이미지 입력을 지원하는 모델을 선택하세요. 브라우저 직접 연결을 허용하는 API만 쓸 수 있어요.</small>
+      </div>
+      <p class="tutor-help">선택한 제공사에 질문과 첨부 그림을 보냅니다. 현재 문제를 포함하면 정답·해설·메모도 전송돼요. API 사용료가 발생할 수 있어요. 공용 기기에서는 키를 기억하지 마세요.</p>
+      <p id="tutorStatus" role="status" hidden></p>
+      <button type="button" id="tutorDone">설정 완료</button>
     </div>
     <div class="chat-context">
       <label class="toggle"><input type="checkbox" id="chatIncludeQ" checked> 현재 문제 포함</label>
       <span id="chatCtxLabel" class="chat-ctx-label"></span>
     </div>
+    <div id="tutorScope" hidden>
+      <span>독립 풀이 중 · 정답과 해설 제외</span>
+      <button type="button" id="tutorNormal">일반 모드로</button>
+    </div>
     <div class="chat-quick" id="chatQuick">
+      <button type="button" id="tutorFresh" title="정답·해설·메모·이전 대화와 직접 첨부한 파일을 빼고 새로 풀어요">원문 해설 보지 않고 다시 작성하기</button>
       <button type="button" data-q="이 문제의 핵심 개념과 정답 근거를 간결하게 정리해줘.">핵심 정리</button>
       <button type="button" data-q="각 오답 선지가 왜 틀렸는지 하나씩 짚어줘.">오답 분석</button>
       <button type="button" data-q="이 내용을 오래 기억할 수 있는 두문자나 암기법을 만들어줘.">암기법 추천</button>
     </div>
     <div id="chatMessages" class="chat-messages" role="log" aria-label="AI 튜터 대화"></div>
+    <div id="tutorMedia">
+      <button type="button" id="tutorInspect" aria-haspopup="dialog">보낼 그림 0장</button>
+      <span id="tutorTo"></span>
+      <button type="button" id="tutorAdd">그림 추가</button>
+      <input type="file" id="tutorFiles" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>
+    </div>
+    <div id="tutorHint" role="status" hidden></div>
     <div class="chat-input-row">
       <textarea id="chatInput" name="chatQuestion" aria-label="AI 튜터에게 질문" autocomplete="off" rows="2" placeholder="질문을 입력하세요… (Enter 전송, Shift+Enter 줄바꿈)"></textarea>
       <button type="button" id="chatSend">전송</button>
     </div>
   </aside>
+  <dialog id="tutorGallery" aria-labelledby="tutorGalleryTitle">
+    <header><strong id="tutorGalleryTitle">전송할 그림</strong><button type="button" id="tutorGalleryDone">완료</button></header>
+    <div class="tutor-scroll">
+      <p id="tutorGalleryNote"></p>
+      <p>개인정보나 환자 식별 정보가 있는 그림은 제외하세요. 사진은 전송에 맞춰 축소됩니다.</p>
+      <div id="tutorThumbs"></div>
+    </div>
+    <footer><button type="button" id="tutorSelectNone">모두 제외</button><button type="button" id="tutorPick">그림 추가</button></footer>
+  </dialog>
 
   <div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="원문과 사진 확대">
     <div class="lightbox-tools">
@@ -387,6 +444,9 @@
   <script src="reading-data.js"></script>
   <script src="concept-notebook.js"></script>
   <script src="reading-cards.js"></script>
+  <script src="tutor-api.js"></script>
+  <script src="tutor-images.js"></script>
+  <script src="tutor.js"></script>
   <script src="app.js"></script>
   <script src="offline-data.js"></script>
   <script src="pwa.js"></script>

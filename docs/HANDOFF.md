@@ -2,7 +2,14 @@
 
 [GitHub 기준 브랜치](https://github.com/shinmg33/dapchigi/tree/main) · [사용 중인 앱](https://shinmg33.github.io/dapchigi/) · [설치용 배포본](https://github.com/shinmg33/dapchigi/releases/latest) · [배포 내역](https://github.com/shinmg33/dapchigi/actions)
 
-**현재 코드 기준은 v2.5.0입니다.** 원본 ID를 유지한 문항 9,662개, 원본 과목 ID 23개, 화면상 20과목, 학습용 이미지 12,651개, 국시 이론 20과목 711단원입니다. 최신 코드는 현재 브랜치의 `package.json`, `version.json`, Git 이력을 우선합니다.
+**현재 코드 기준은 v2.5.1입니다.** 원본 ID를 유지한 문항 9,662개, 원본 과목 ID 23개, 화면상 20과목, 학습용 이미지 12,651개, 국시 이론 20과목 711단원입니다. 최신 코드는 현재 브랜치의 `package.json`, `version.json`, Git 이력을 우선합니다.
+
+## 멀티모달 튜터와 독립 풀이 · v2.5.1
+
+- 2026-12-23 사용자가 모의 API로 검증 후 운영 배포를 승인했다. [동작 사양](../specs/028-multimodal-tutor/spec.md) 참고. 문항 ID, 채점, 진도, Firestore, 제보 검토기는 그대로다.
+- `tutor-api.js`는 Gemini·학교 팩트챗·OpenAI·Anthropic·OpenRouter·HTTPS 호환 API를 처리한다. `tutor-images.js`는 공개 자산의 영역 추출, `tutor.js`는 전송할 문구와 그림 선택 및 제공사별 설정을 맡는다. 정답과 해설 없이 다시 풀 때는 별도 대화를 시작한다.
+- 원문에 표시된 그림을 기본으로 보여 주고, 표시 전 그림 및 별도의 해설 원문 접기는 없앴다. 문제 원문과 전체 페이지 이동은 유지한다. PM 879, 880의 표시와 OB 207의 그림으로 확인할 수 있다.
+- 로컬 부분 사본에서 148개 테스트 통과. 전체 저장소 검사는 GitHub Actions의 Question edits 및 Pages 실행 기록 참조. 브라우저 테스트는 가짜 키와 모의 응답만 쓴다. 실제 업체별 CORS, 모델의 이미지 지원, 요금제별 접근 권한은 검증하지 않았다. 후속 확인은 허가된 테스트 키로만 진행한다.
 
 ## LaTeX 편집과 PDF 그림 위 표시 · v2.5.0
 

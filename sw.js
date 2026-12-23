@@ -23,6 +23,7 @@ const files = ['index.html', 'style.css', 'data.js', 'filters.js', 'study-core.j
   'theory.html', 'theory.css', 'theory.js', 'theory-index.js', 'kmle-links.js', 'ui.js', 'preferences.js', 'image-sizes.js', 'assets/fonts/PretendardVariable.woff2', 'assets/fonts/OFL.txt', 'icons/library.svg'];
 const theoryBase = new URL(self.DAPCHIGI_THEORY_INDEX.base, base);
 files.push('study-assets.js','sync-pages.js','usage.js','formula-data.js','formula.js');
+files.push('tutor-api.js','tutor-images.js','tutor.js');
 const shellURLs = new Set(files.map(path => new URL(path, base).href));
 let assetIndex;
 async function cachedImage(cache, key, hash) {

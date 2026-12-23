@@ -96,6 +96,7 @@
   let readingCard=null,pinnedReading=null,stepIndex=0,route=null,preferIntro=false;
   let openChatForItem = null;
   let toggleChatPane = () => {};
+  let refreshTutor=()=>{},resetTutor=()=>{};
 
   const subject = () => subjectById.get(Groups.viewId(scopeAll && queue[pos] ? queue[pos].sid : prefs.subject)) ?? subjects[0];
   const scopeItems = () => scopeAll ? allItems : subject().items;
@@ -896,14 +897,14 @@
     });
     return details;
   }
-  function renderSourcePanel(item, answer = false) {
-    const label = answer ? (continuedAnswer(item) ? "나뉘어 있던 해설 전체 보기" : "해설 원문 펼치기") : "문제 원문 펼치기";
-    const images = item[answer ? "sourceAnswerImages" : "sourceImages"] || [];
-    const pages = item[answer ? "sourceAnswerPages" : "sourcePages"] || [];
-    const text = item[answer ? "originalAnswerText" : "originalQuestionText"];
+  function renderSourcePanel(item) {
+    const label = "문제 원문 펼치기";
+    const images = item.sourceImages || [];
+    const pages = item.sourcePages || [];
+    const text = item.originalQuestionText;
     if (!images.length && !pages.length && !text) return null;
-    const key = `${item.sid}:${item.no}:${answer ? "a" : "q"}`;
-    const details = el("details", { class: "source-pages", "data-source-kind": answer ? "answer" : "question" },
+    const key = `${item.sid}:${item.no}:q`;
+    const details = el("details", { class: "source-pages", "data-source-kind": "question" },
       el("summary", {}, label));
     let loaded = false;
     const populate = () => {
@@ -914,7 +915,7 @@
           ? "원문 페이지 전체입니다. 다른 문제나 정답이 함께 보일 수 있습니다."
           : "원문에서 문제와 해설을 함께 확인할 수 있습니다."));
       }
-      for (const src of images) details.append(zoomImage(src, answer ? "해설 원문" : "문제 원문"));
+      for (const src of images) details.append(zoomImage(src, "문제 원문"));
       for (const page of pages) {
         const [x0, y0, x1, y1] = page.rect;
         const width = x1 - x0, height = y1 - y0;
@@ -1378,21 +1379,9 @@
         renderSourceFigure(answerCrop,item.no+'번 해설 그림')));
       if (answerImages.length) {
         const art=el('div',{class:'images'},SCHFigure.distinct(item,true,answerImages).map(src=>renderArtwork(item,true,src)));
-        const layers=answerImages.filter(src=>SCHFigure.annotated(item,true,src));
-        if(layers.length)art.append(el('details',{class:'related-source-explanation'},[
-          el('summary',{},'표시 전 그림 보기'),
-          ...layers.map((src,i)=>zoomImage(src,'표시 전 해설 그림 '+(i+1))),
-        ]));
         const formulaOnly=['an~pdf-0053','lm2~pdf-0008','lm3~pdf-0016'].includes(window.SCHContentCore.key(item.sid,item.no));
         sourceSection.append(formulaOnly&&SCHMath.changes(item,'explanation',window.SCHContentCore.explanationOf(item)).length
           ? el('details',{class:'related-source-explanation'},[el('summary',{},'수식 원본 그림 보기'),art]) : art);
-      }
-      const answerSource = renderSourcePanel(item, true);
-      if (answerSource) {
-        sourceSection.append(answerSource);
-        if(!editedSolution && isSingle() && (continuedAnswer(item) ||
-          (minimalText && defaultArt && !answerImages.length && !answerFigures.length && item.sourceAnswerPages?.length)))
-          answerSource.open=true;
       }
       for (const [i,figure] of answerFigures.entries()) {
         sourceSection.append(renderSourceFigure(figure, `${item.no}번 해설 그림 ${i+1}`));
@@ -1403,7 +1392,7 @@
         sourceSection.append(el('details',{class:'related-source-explanation other-paper'},[
           el('summary',{},'추가 원문 · '+paper.source),
           el('p',{class:'source-label'},'원문에 따라 보기 순서나 표현이 다를 수 있습니다.'+label),
-          renderSourcePanel(ref),renderSourcePanel(ref,true)
+          renderSourcePanel(ref),renderFullSource(ref)
         ]));
       }
       for (const part of item.relatedSourceExplanations || []) {
@@ -1424,7 +1413,12 @@
       }
       if (sourceSection !== expWrap) expWrap.append(sourceSection);
       const fullSource = renderFullSource(item);
-      if (fullSource) expWrap.append(fullSource);
+      if (fullSource) {
+        expWrap.append(fullSource);
+        if(!editedSolution && isSingle() && (continuedAnswer(item) ||
+          (minimalText && defaultArt && !answerImages.length && !answerFigures.length && item.sourceAnswerPages?.length)))
+          fullSource.open=true;
+      }
       const {editorName,reporterName}=item.adminCorrection||{};
       const name=editorName||reporterName;
       if (typeof name === 'string' && /^[가-힣a-zA-Z0-9_]{2,16}$/.test(name)) {
@@ -1624,6 +1618,7 @@
   }
 
   function renderSingle() {
+    refreshTutor();
     paintReading=null;
     const main = $("#list");
     main.replaceChildren();
@@ -2892,42 +2887,44 @@
     })();
     if (!cfg.model || cfg.model.startsWith("gemini-2.")) cfg.model = "gemini-4-neon";
     if (cfg.width) document.documentElement.style.setProperty("--chat-w", `${cfg.width}px`);
-    if (keyInput) keyInput.value = cfg.key || "";
-    if (modelSel) modelSel.value = cfg.model;
+    const rememberGemini=$('#geminiRemember');
+    const geminiSession='dapchigi.gemini.session';
+    rememberGemini.checked=!!cfg.key;
+    if(!cfg.key)cfg.key=sessionStorage.getItem(geminiSession)||'';
+    keyInput.value=cfg.key;
+    if(modelSel)modelSel.value=cfg.model;
 
-    const refreshModels = async () => {
-      if (!cfg.key || !modelSel) return;
-      try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(cfg.key)}`);
-        if (!res.ok) return;
-        const data = await res.json();
-        const list = (data.models || [])
-          .filter((m) => m.supportedGenerationMethods?.includes("generateContent"))
-          .map((m) => m.name.replace(/^models\//, ""))
-          .filter((id) => /^gemini-/.test(id) && !/(embedding|tts|image|live|aqa)/.test(id))
-          .reverse();
-        if (!list.length) return;
-        modelSel.replaceChildren(...list.map((id) => el("option", { value: id }, id)));
-        if (!list.includes(cfg.model)) cfg.model = list[0];
-        modelSel.value = cfg.model;
-        saveCfg();
-      } catch {}
+    let targetNo=null,targetSid=null,history=[],busy=false,independent=false,contextId=null,controller=null;
+    const tutor=window.SCHTutor,api=window.SCHTutorAPI,media=tutor.media();
+    const provider=$('#tutorProvider'),factKey=$('#factKey'),factModel=$('#factModel');
+    const school=()=>provider.value==='sch',gemini=()=>provider.value==='gemini';
+    const ext=tutor.providers(()=>resetConnection());
+    const saveCfg=()=>{
+      try{
+        const copy={...cfg};
+        if(!rememberGemini.checked)delete copy.key;
+        localStorage.setItem(GEMINI_STORE,JSON.stringify(copy));
+        if(!rememberGemini.checked&&cfg.key)sessionStorage.setItem(geminiSession,cfg.key);
+        else sessionStorage.removeItem(geminiSession);
+      }catch{}
     };
-
-    let targetNo = null, targetSid = null;
-    let history = [];
-    let busy = false;
-
-    const saveCfg = () => {
-      try { localStorage.setItem(GEMINI_STORE, JSON.stringify(cfg)); } catch {}
+    const refreshModels=async()=>{
+      const key=cfg.key;
+      if(!key||!modelSel)return;
+      try{
+        const all=await api.models({provider:'gemini',key,signal:AbortSignal.timeout(18000)});
+        if(cfg.key!==key)return;
+        const list=all.filter(id=>/^gemini-/.test(id)&&!/(embedding|tts|image|live|aqa)/.test(id)).reverse();
+        if(!list.length)return;
+        modelSel.replaceChildren(...list.map(id=>new Option(id,id)));
+        if(!list.includes(cfg.model))cfg.model=list[0];
+        modelSel.value=cfg.model;saveCfg();
+      }catch(e){if(gemini()&&cfg.key===key)tutor.status(e.message);}
     };
-
-    const provider=$('#tutorProvider'), factKey=$('#factKey'), factModel=$('#factModel');
-    const school=()=>provider.value==='sch';
-    const gateway='https://factchat-cloud.mindlogic.ai/v1/gateway/';
-    const factToken='sch.factchat.key', remember=$('#factRemember'), factStatus=$('#factStatus');
+    const factToken='sch.factchat.key',remember=$('#factRemember'),factStatus=$('#factStatus');
     let generation=0;
-    provider.value=cfg.provider==='sch'?'sch':'gemini';
+    provider.value=cfg.provider||'gemini';
+    if(!provider.value)provider.value='gemini';
     factKey.value=localStorage.getItem(factToken)||sessionStorage.getItem(factToken)||'';
     remember.checked=!!localStorage.getItem(factToken);
     function resetModels(){
@@ -2955,12 +2952,9 @@
       const attempt=generation;
       $('#factLoad').disabled=true;factStatus.textContent='학교 계정에서 사용 가능한 모델 확인 중…';
       try{
-        const r=await fetch(gateway+'models/',{headers:{Authorization:'Bearer '+key},redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(18000)});
-        if(!r.ok)throw {status:r.status};
-        const data=await r.json();if(attempt!==generation)return;
-        const entries=Array.isArray(data)?data:data.data?.models||data.data||data.models||[];
-        const list=[...new Set(entries.map(v=>typeof v==='string'?v:v?.id||v?.model_id||v?.model)
-          .filter(id=>typeof id==='string'&&id.trim()&&id.length<180&&!/(?:embed|whisper|tts|dall-e|imagen|veo-|image|sora-|audio|moderation|transcri|rerank|realtime)/i.test(id)))].sort();
+        const entries=await api.models({provider:'sch',key,signal:AbortSignal.timeout(18000)});
+        if(attempt!==generation)return;
+        const list=entries.filter(id=>!/(?:embed|whisper|tts|dall-e|imagen|veo-|image|sora-|audio|moderation|transcri|rerank|realtime)/i.test(id));
         if(!list.length){factStatus.textContent='대화 모델이 없습니다. 학교 계정의 API 이용 권한을 확인하세요.';return;}
         factModel.replaceChildren(...list.map(id=>new Option(id,id)));
         factModel.value=list.includes(cfg.schoolModel)?cfg.schoolModel:list[0];
@@ -2971,75 +2965,115 @@
       finally{if(attempt===generation)$('#factLoad').disabled=false;}
     }
     function showProvider(){
-      $('#geminiSettings').hidden=school();$('#factSettings').hidden=!school();settingsEl.scrollTop=0;
+      tutor.status('');
+      $('#geminiSettings').hidden=!gemini();$('#factSettings').hidden=!school();
+      ext.show(provider.value);
+      settingsEl.scrollTop=0;
+      $('#tutorTo').textContent=provider.selectedOptions[0].textContent;
+      $('#tutorTo').title=provider.selectedOptions[0].textContent+'에 전송';
       if(school()&&factKey.value&&factModel.disabled&&!$('#factLoad').disabled)loadFact();
     }
-    factKey.oninput=()=>{resetModels();forget();};
+    function ready(){
+      return school()?!factModel.disabled&&!!factKey.value.trim():gemini()?!!cfg.key:ext.ready();
+    }
+    function options(){
+      if(school()){
+        if(!ready())throw Error('팩트챗 키를 입력한 뒤 모델 불러오기를 누르세요.');
+        return {provider:'sch',key:factKey.value.trim(),model:factModel.value};
+      }
+      if(!gemini())return ext.config();
+      if(!cfg.key)throw Error('Gemini API 키를 입력하세요.');
+      return {provider:'gemini',key:cfg.key,model:cfg.model};
+    }
+    factKey.oninput=()=>{resetModels();forget();resetConnection();};
     remember.onchange=rememberKey;
-    $('#factForget').onclick=()=>{forget();factKey.value='';remember.checked=false;resetModels();$('#factGuide').open=true;factStatus.textContent='이 기기에서 키를 삭제했습니다.';};
+    $('#factForget').onclick=()=>{forget();factKey.value='';remember.checked=false;resetModels();resetConnection();$('#factGuide').open=true;factStatus.textContent='이 기기에서 키를 삭제했습니다.';};
     factModel.onchange=()=>{cfg.schoolModel=factModel.value;saveCfg();};
     $('#factLoad').onclick=loadFact;
     factKey.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();loadFact();}});
     factKey.addEventListener('focus',()=>{if($('#factGuide').open)$('#factGuide').open=false;});
     provider.onchange=()=>{
       if(busy||(history.length&&!confirm('튜터를 바꾸면 현재 대화가 지워집니다. 바꿀까요?'))){provider.value=cfg.provider||'gemini';return;}
-      history=[];msgList.replaceChildren();cfg.provider=provider.value;saveCfg();
+      resetConnection();input.value='';cfg.provider=provider.value;saveCfg();
       settingsEl.hidden=false;showProvider();
     };
-
-    const currentItem = () => {
-      if (isSingle() && !readingCard && queue[pos]) return queue[pos];
-      const s = subject();
-      if (targetNo != null) {
-        const found = s.items.find((it) => it.sid === targetSid && String(it.no) === String(targetNo));
-        if (found) return found;
-      }
-      return null;
-    };
-
-    const refreshCtx = () => {
-      const it = currentItem();
-      ctxLabel.textContent = it ? `${it.no}번 · ${subject().title}` : subject().title;
-    };
-
-    toggleChatPane = (force) => {
-      const show = force !== undefined ? force : pane.hidden;
-      pane.hidden = !show;
-      document.body.classList.toggle("chat-open", show);
-      $("#toggleChat")?.classList.toggle("active", show);
-      if (show) {
-        if (school()?factModel.disabled:!cfg.key) settingsEl.hidden = false;
-        showProvider();
-        refreshCtx();
-      }
-    };
-
-    openChatForItem = (no,sid) => {
-      targetNo = no;targetSid=sid;
-      toggleChatPane(true);
-      refreshCtx();
-      if (settingsEl.hidden) input.focus();
-    };
-
-    $("#toggleChat")?.addEventListener("click", () => toggleChatPane());
-    $("#chatCloseBtn")?.addEventListener("click", () => toggleChatPane(false));
-    $("#chatSettingsBtn")?.addEventListener("click", () => { settingsEl.hidden = !settingsEl.hidden; });
-    $("#chatClearBtn")?.addEventListener("click", () => {
-      if(history.length&&!confirm('AI 튜터의 대화 내역을 지울까요?'))return;
-      history = [];
+    function currentItem(){
+      if(isSingle())return readingCard?null:queue[pos]||null;
+      if(targetNo==null)return null;
+      return subject().items.find(it=>it.sid===targetSid&&String(it.no)===String(targetNo))||null;
+    }
+    function changeMode(blind,retain=false){
+      history=[];independent=blind;
+      $('#tutorScope').hidden=!blind;
+      media.set(includeQ.checked?currentItem():null,blind,retain);
+    }
+    function resetConnection(){
       msgList.replaceChildren();
-    });
-
-    keyInput?.addEventListener("input", () => {
-      cfg.key = keyInput.value.trim();
-      saveCfg();
-    });
-    keyInput?.addEventListener("change", refreshModels);
-    if (cfg.key&&!school()) refreshModels();
-    modelSel?.addEventListener("change", () => {
-      cfg.model = modelSel.value;
-      saveCfg();
-    });
+      changeMode(independent,true);
+    }
+    function clearThread(remove){
+      if(remove){msgList.replaceChildren();input.value='';}
+      changeMode(false);
+    }
+    function refreshCtx(){
+      const it=currentItem();
+      const id=it?itemKey(it)+'@'+(it.adminCorrection?.revision||0):'empty:'+subject().id;
+      if(contextId!==id){
+        if(contextId!==null)controller?.abort();
+        contextId=id;
+        clearThread(true);
+      }
+      ctxLabel.textContent=it?Groups.number(it)+'번 · '+subject().title:subject().title;
+      $('#tutorFresh').disabled=busy||!it||!includeQ.checked;
+      $('#tutorFresh').title=it&&includeQ.checked?'정답과 해설, 메모, 이전 대화, 직접 첨부한 그림을 제외합니다.':'문항을 열고 현재 문제 포함을 켜 주세요.';
+    }
+    refreshTutor=()=>{if(!pane.hidden||busy)refreshCtx();};
+    resetTutor=()=>{
+      controller?.abort();contextId=null;clearThread(true);
+      ext.endSession();
+      sessionStorage.removeItem(geminiSession);sessionStorage.removeItem(factToken);
+      if(!rememberGemini.checked)keyInput.value=cfg.key='';
+      if(!remember.checked){factKey.value='';resetModels();}
+      if(!ready())settingsEl.hidden=false;
+    };
+    toggleChatPane=(force)=>{
+      const show=force!==undefined?force:pane.hidden;
+      pane.hidden=!show;
+      document.body.classList.toggle('chat-open',show);
+      $('#toggleChat')?.classList.toggle('active',show);
+      if(show){showProvider();refreshCtx();if(!ready())settingsEl.hidden=false;}
+    };
+    openChatForItem=(no,sid)=>{
+      targetNo=no;targetSid=sid;
+      toggleChatPane(true);
+      if(settingsEl.hidden)input.focus();
+    };
+    $('#toggleChat')?.addEventListener('click',()=>toggleChatPane());
+    $('#chatCloseBtn').onclick=()=>toggleChatPane(false);
+    $('#chatSettingsBtn').onclick=()=>{settingsEl.hidden=!settingsEl.hidden;};
+    $('#tutorDone').onclick=()=>{
+      if(!ready()){
+        tutor.status(school()?'먼저 모델을 불러와 주세요.':'API 키와 모델을 확인해 주세요. 호환 API는 기본 주소도 필요해요.');
+        return;
+      }
+      if(!gemini()&&!school())ext.persist();
+      settingsEl.hidden=true;input.focus();
+    };
+    $('#chatClearBtn').onclick=()=>{
+      if(history.length&&!confirm('AI 튜터의 대화 내역을 지울까요?'))return;
+      clearThread(true);
+    };
+    includeQ.onchange=()=>{changeMode(false);refreshCtx();};
+    $('#tutorNormal').onclick=()=>changeMode(false,true);
+    keyInput.oninput=()=>{cfg.key=keyInput.value.trim();resetConnection();saveCfg();};
+    rememberGemini.onchange=saveCfg;
+    $('#geminiForget').onclick=()=>{
+      keyInput.value=cfg.key='';rememberGemini.checked=false;saveCfg();resetConnection();
+      tutor.status('Gemini 키를 삭제했어요.');
+    };
+    keyInput.addEventListener('change',refreshModels);
+    if(cfg.key&&gemini())refreshModels();
+    modelSel.onchange=()=>{cfg.model=modelSel.value;saveCfg();};
 
     const attachCanvasBtn = (box, text, itemNo, itemSid = subject().id) => {
       const footBtns = [];
@@ -3081,170 +3115,97 @@
       return box;
     };
 
-    const buildContextBlock = () => {
-      const s = subject();
-      const it = includeQ.checked ? currentItem() : null;
-      if (!it) return `[현재 과목] ${s.title}`;
-      const choices = (it.choices || []).map((c, i) => `${CIRCLED[i] ?? (i + 1) + "."} ${c}`).join("\n");
-      const ans = (it.answer || []).map((n) => CIRCLED[n - 1] ?? n).join(", ");
-      const tmp = document.createElement("div");
-      const original = it.adminCorrection && window.SCHContent.originals.get(window.SCHContentCore.key(it.sid,it.no));
-      const edit = hasEditedExplanation(it,original) ? it.adminCorrection : null;
-      tmp.textContent = edit?.explanation || (it.sourceExplanationDisputed ? it.answerResolution?.note : '') || it.learnerExplanation || it.questionExplanation || it.recoveredExplanation || it.originalAnswerText || "";
-      if (!tmp.textContent && it.imported) tmp.innerHTML = it.bodyHtml || "";
-      const exp = tmp.textContent.trim();
-      const memo = getNote(it.no,it.sid);
-      return [
-        `[과목] ${s.title}`,
-        `[문항] ${it.no}번 (${it.source || ""}) · 단원: ${it.section || ""}`,
-        `[문제]\n${it.sharedCase?.text ? it.sharedCase.text+'\n' : ''}${it.stem}`,
-        choices ? `[선지]\n${choices}` : "",
-        ans ? `[정답] ${ans}` : "",
-        exp ? `[${edit?.editorName?'커뮤니티 수정 해설':edit || it.sourceExplanationDisputed ? '검토된 해설' : '원문 해설'}]\n${exp}` : "",
-        memo ? `[학생 메모]\n${memo}` : "",
-      ].filter(Boolean).join("\n\n");
-    };
-
-    const sendMessage = async (promptText) => {
-      const q = (promptText ?? input.value).trim();
-      if (!q || busy) return;
-      const useSchool=school();
-      if (useSchool && (factModel.disabled||!factKey.value.trim())) {
-        settingsEl.hidden=false;factStatus.textContent='팩트챗 키를 입력한 뒤 모델 불러오기를 누르세요.';factKey.focus();return;
+    function solution(it){
+      const original=it.adminCorrection&&window.SCHContent.originals.get(window.SCHContentCore.key(it.sid,it.no));
+      const edit=hasEditedExplanation(it,original)?it.adminCorrection:null;
+      return (edit?.explanation||(it.sourceExplanationDisputed?it.answerResolution?.note:'')||
+        window.SCHContentCore.explanationOf(original||it)||'').trim();
+    }
+    function lock(value){
+      busy=value;
+      for(const selector of ['#tutorProvider','#chatClearBtn','#chatIncludeQ','#tutorNormal','#tutorInspect','#tutorAdd','#chatSend','#chatSettingsBtn']){
+        $(selector).disabled=value;
       }
-      if (!useSchool && !cfg.key) {
-        settingsEl.hidden = false;
-        addMsg("bot", "먼저 ⚙️ 설정에 Gemini API Key를 입력해 주세요.", true);
-        keyInput.focus();
-        return;
+      settingsEl.inert=value;$('#chatQuick').inert=value;
+      refreshCtx();
+    }
+    async function sendMessage(promptText,fresh=false){
+      if(busy)return;
+      refreshCtx();
+      const it=includeQ.checked?currentItem():null;
+      if(fresh&&!it)return;
+      const q=fresh?tutor.freshPrompt:(promptText??input.value).trim();
+      if(!q)return;
+      let config;
+      try{config=options();}
+      catch(e){
+        settingsEl.hidden=false;tutor.status(e.message);
+        $('#tutorStatus').scrollIntoView({block:'nearest'});return;
       }
-      if (promptText == null) input.value = "";
-      const activeNo = currentItem()?.no ?? null;
-      const activeSid = currentItem()?.sid ?? subject().id;
-      addMsg("user", q);
-      const pendingEl = addMsg("bot", "생각 중…", false, false, activeNo);
-      busy = true;
-      provider.disabled=true;
-      if(useSchool){settingsEl.hidden=true;$('#factSettings').inert=true;}
-      sendBtn.disabled = true;
-      const ac = new AbortController();
-      const timer = setTimeout(() => ac.abort(new Error("응답 시간 초과 (45초)")), 45000);
-
-      const callModel = async (modelId, contents) => {
-        if(useSchool){
-          const messages=[{role:'system',content:'의학 기출문제 학습을 돕는 한국어 튜터입니다. 근거와 감별 포인트를 명확히 설명하고 불확실한 내용은 단정하지 마세요. 수식은 $...$ 또는 $$...$$로 구분하세요.'},
-            ...contents.map(c=>({role:c.role==='model'?'assistant':'user',content:c.parts.map(p=>p.text).join('\n')}))];
-          const res=await fetch(gateway+'chat/completions',{method:'POST',signal:ac.signal,redirect:'error',referrerPolicy:'no-referrer',cache:'no-store',
-            headers:{Authorization:'Bearer '+factKey.value.trim(),'Content-Type':'application/json'},
-            body:JSON.stringify({model:modelId,messages,stream:false})});
-          if(!res.ok)throw {status:res.status};
-          const data=await res.json(),content=data.choices?.[0]?.message?.content;
-          if(typeof content==='string'&&content.trim())return content;
-          if(Array.isArray(content))return content.map(p=>p.text||'').join('\n');
-          throw {status:400};
-        }
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelId)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(cfg.key)}`;
-        const res = await fetch(url, {
-          method: "POST",
-          signal: ac.signal,
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            systemInstruction: {
-              parts: [{ text: "당신은 대한민국 의과대학 내신 및 의사국가시험(KMLE) 전문 의학 교육 튜터입니다. 한국어로 명확하고 구조적으로 설명하고, 요청 시 핵심 감별 포인트와 두문자 암기법을 제시하세요. 수식은 인라인 $...$ 또는 별도 줄 $$...$$로 구분하고, 화학식에는 LaTeX의 \\ce{...}를 사용하세요." }],
-            },
-            contents,
-          }),
-        });
-        if (!res.ok) {
-          const errData = await res.json().catch(() => null);
-          const msg = errData?.error?.message || `HTTP ${res.status}`;
-          const err = new Error(msg);
-          err.status = res.status;
-          throw err;
-        }
-        let text = "";
-        const reader = res.body?.getReader();
-        if (reader) {
-          const dec = new TextDecoder();
-          let buf = "";
-          while (true) {
-            const { value, done } = await reader.read();
-            if (done) break;
-            buf += dec.decode(value, { stream: true });
-            const lines = buf.split("\n");
-            buf = lines.pop() ?? "";
-            for (const line of lines) {
-              if (!line.startsWith("data:")) continue;
-              const rawJson = line.slice(5).trim();
-              if (!rawJson || rawJson === "[DONE]") continue;
-              try {
-                const chunk = JSON.parse(rawJson);
-                const partTxt = chunk?.candidates?.[0]?.content?.parts
-                  ?.filter((p) => !p.thought && p.text)
-                  .map((p) => p.text)
-                  .join("") || "";
-                if (partTxt) {
-                  text += partTxt;
-                  pendingEl.innerHTML = renderChatMd(text);
-                  msgList.scrollTop = msgList.scrollHeight;
-                }
-              } catch {}
-            }
+      if(fresh)changeMode(true,true);
+      settingsEl.hidden=true;
+      let selection;
+      try{selection=media.snapshot();}catch(e){media.notify(e.message);return;}
+      const blind=independent;
+      const context=tutor.prompt({
+        item:it,subject:subject().title,independent:blind,question:q,explanation:solution,
+        memo:row=>getNote(row.no,row.sid),attached:selection.count,omitted:selection.omitted
+      });
+      const activeNo=it?.no??null,activeSid=it?.sid??subject().id;
+      const ac=controller=new AbortController();
+      const timer=setTimeout(()=>ac.abort(),100000);
+      const token=contextId;
+      const prior=history.slice(-8);
+      const user=addMsg('user',fresh?'원문 해설 보지 않고 다시 작성하기':q);
+      const stamp=el('small',{class:'tutor-receipt'},(blind?'독립 풀이 · ':'')+config.model+' · 그림 '+selection.count+'장');
+      user.append(stamp);
+      const pendingEl=addMsg('bot',selection.count?'그림을 준비하고 있어요…':'답변을 작성하고 있어요…',false,false);
+      lock(true);
+      try{
+        const images=await selection.encode(ac.signal);
+        ac.signal.throwIfAborted();
+        pendingEl.textContent='답변을 작성하고 있어요…';
+        const onText=text=>{
+          if(!ac.signal.aborted){pendingEl.innerHTML=renderChatMd(text);msgList.scrollTop=msgList.scrollHeight;}
+        };
+        // Never send image requests to a different model, or silently retry
+        // them as text. Preserve the existing Gemini text fallback on overload.
+        const models=[config.model];
+        if(config.provider==='gemini'&&!images.length){
+          for(const m of ['gemini-3.8-flash','gemini-3.5-flash-lite',...Array.from(modelSel.options,o=>o.value)]){
+            if(m&&!models.includes(m))models.push(m);
           }
-        } else {
-          const data = await res.json();
-          text = data?.candidates?.[0]?.content?.parts?.filter((p) => !p.thought && p.text).map((p) => p.text).join("\n") || "";
         }
-        return text;
-      };
-
-      try {
-        const ctx = buildContextBlock();
-        const contents = [
-          ...history.slice(-8),
-          { role: "user", parts: [{ text: `${ctx}\n\n[질문]\n${q}` }] },
-        ];
-        const optionModels = [...(modelSel?.options || [])].map((o) => o.value);
-        const chosen=useSchool?factModel.value:cfg.model;
-        const candidates = [chosen];
-        if(!useSchool) for (const m of ["gemini-3.8-flash", "gemini-3.5-flash-lite", ...optionModels]) {
-          if (m && !candidates.includes(m)) candidates.push(m);
-        }
-
-        let reply = "";
-        let usedModel = chosen;
-        let lastErr = null;
-        for (const m of candidates.slice(0, 3)) {
-          try {
-            if (m !== chosen) pendingEl.textContent = chosen+' 혼잡 → '+m+'로 전환 중…';
-            reply = await callModel(m, contents);
-            usedModel = m;
-            lastErr = null;
+        let reply,used;
+        for(const model of models.slice(0,3)){
+          used=model;
+          try{
+            reply=await api.send({...config,model,...context,history:prior,images,signal:ac.signal,onText});
             break;
-          } catch (e) {
-            lastErr = e;
-            const retryable = e.status === 503 || e.status === 429 || e.status === 404 || /high demand|overloaded|quota|not found/i.test(e.message || "");
-            if (!retryable || ac.signal.aborted) break;
+          }catch(e){
+            if(ac.signal.aborted||![404,429,503].includes(e.status)||model===models.slice(0,3).at(-1))throw e;
           }
         }
-        if (lastErr) throw lastErr;
-
-        reply = reply.trim() || "(응답 없음)";
-        const prefix = usedModel !== chosen ? `> *${usedModel}로 자동 전환됨*\n\n` : "";
-        pendingEl.innerHTML = renderChatMd(prefix + reply);
-        attachCanvasBtn(pendingEl, reply, activeNo, activeSid);
-        history.push({ role: "user", parts: [{ text: q }] });
-        history.push({ role: "model", parts: [{ text: reply }] });
-      } catch (err) {
+        if(token!==contextId||!pendingEl.isConnected)return;
+        ac.signal.throwIfAborted();
+        pendingEl.innerHTML=renderChatMd((used===config.model?'':'> *'+used+'로 자동 전환됨*\n\n')+reply);
+        attachCanvasBtn(pendingEl,reply,activeNo,activeSid);
+        history=prior.concat({role:'user',text:q},{role:'model',text:reply});
+        if(!fresh&&promptText==null&&input.value.trim()===q)input.value='';
+        selection.finish();
+        msgList.scrollTop=msgList.scrollHeight;
+      }catch(err){
         pendingEl.remove();
-        addMsg("bot", useSchool?factError(err.status):`오류: ${err?.message || err}`, true);
-      } finally {
-        clearTimeout(timer);
-        busy = false;
-        provider.disabled=false;$('#factSettings').inert=false;
-        sendBtn.disabled = false;
+        if(token===contextId&&user.isConnected){
+          user.remove();
+          const note=ac.signal.aborted?'요청 시간이 초과됐어요.':err.message||'응답을 가져오지 못했어요.';
+          addMsg('bot',note+(selection.count?' 그림을 변경하려면 아래 그림 목록을 누르세요.':''),true);
+        }
+      }finally{
+        clearTimeout(timer);controller=null;lock(false);
       }
-    };
+    }
+    $('#tutorFresh').onclick=()=>sendMessage(null,true);
 
     sendBtn?.addEventListener("click", () => sendMessage());
     input?.addEventListener("keydown", (e) => {
@@ -3338,6 +3299,7 @@
       }
     }
     refreshCorrectedCards();
+    refreshTutor();
   });
   document.addEventListener('focusout',()=>setTimeout(()=>{if(contentUpdates.size)refreshCorrectedCards();},0));
   const adminLink = el('a',{href:'admin.html',class:'theory-nav',hidden:''},'문항 관리');
@@ -3354,7 +3316,7 @@
       conceptList.replaceChildren();conceptResults=[];conceptLimit=40;
       shelf='wrong';bookScroll=0;limitRows=40;results=[];notebookList.replaceChildren();
     }
-    if(ownerChanged){studyOwner=nextOwner;clearDrafts();peeked.clear();attemptedHere.clear();retrying.clear();openMemos.clear();openAiEdits.clear();aiDrafts.clear();openSourcePanels.clear();deferredPreferences=null;deferredRemote=false;}
+    if(ownerChanged){resetTutor();studyOwner=nextOwner;clearDrafts();peeked.clear();attemptedHere.clear();retrying.clear();openMemos.clear();openAiEdits.clear();aiDrafts.clear();openSourcePanels.clear();deferredPreferences=null;deferredRemote=false;}
     for(const [kind,target]of Object.entries({progress,notes,ainotes:aiNotes,highlights,bookmarks})){
       for(const key of Object.keys(target))delete target[key];Object.assign(target,event.detail[kind]||{});
     }
