@@ -48,6 +48,50 @@ def colour(img):
     # Opponent colours tolerate JPEG and WebP chroma subsampling.
     b,g,r = cv.split(img)
     return cv.merge([cv.subtract(r,cv.max(b,g)),cv.subtract(b,r),cv.subtract(g,cv.max(b,r)),cv.subtract(cv.min(g,r),b)])
+def locate_by_template(fig,page):
+    # A fallback for low-texture diagrams and loss of features in small crops.
+    h,w=fig.shape[:2]
+    scale=min(1,270/max(page.shape[:2]))
+    src=cv.resize(cv.cvtColor(page,cv.COLOR_BGR2GRAY),None,fx=scale,fy=scale,interpolation=cv.INTER_AREA)
+    src=cv.GaussianBlur(src,(3,3),.7)
+    target=cv.cvtColor(fig,cv.COLOR_BGR2GRAY)
+    H,W=src.shape
+    top=min(H/h,W/w)
+    best=.58
+    answer=None
+    for ratio in (top*np.geomspace(1,.21,38)):
+        x,y=min(W,round(w*ratio)),min(H,round(h*ratio))
+        if min(x,y)<20:break
+        small=cv.resize(target,(x,y),interpolation=cv.INTER_AREA)
+        if small.std()<12:break
+        small=cv.GaussianBlur(small,(3,3),.7)
+        _,v,_,(l,t)=cv.minMaxLoc(cv.matchTemplate(src,small,cv.TM_CCOEFF_NORMED))
+        if v>best:
+            best=v
+            answer=[round(k/scale) for k in (l,l+x,t,t+y)]
+    return answer
+
+def match_sift(fig,page,a,ad):
+    h,w=fig.shape[:2]
+    if len(a)<8:return None
+    b,bd=features(page,630)
+    if len(b)<8:return None
+    good=[u for u,v in cv.BFMatcher().knnMatch(ad,bd,k=2) if u.distance<.79*v.distance]
+    if len(good)<7:return None
+    srcPts=np.array([a[m.queryIdx] for m in good])
+    dstPts=np.array([b[m.trainIdx] for m in good])
+    mat,inliers=cv.estimateAffine2D(srcPts,dstPts,ransacReprojThreshold=3,maxIters=700)
+    if mat is None or inliers.sum()<7:return None
+    pts=srcPts[inliers.ravel()==1]
+    if np.ptp(pts[:,0])<w*.13 or np.ptp(pts[:,1])<h*.13:return None
+    if min(mat[0,0],mat[1,1])<.04 or max(abs(mat[0,1])*h,abs(mat[1,0])*w)>9:return None
+    box=[]
+    tgt=dstPts[inliers.ravel()==1]
+    for axis,n in enumerate([w,h]):
+        m,c=np.polyfit(pts[:,axis],tgt[:,axis],1)
+        box.extend([round(c),round(c+n*m)])
+    return box
+
 def inspect(row):
     key,side,index,src,regions = row
     if time.monotonic()-start>deadline:return "timeout",None
@@ -64,7 +108,6 @@ def inspect(row):
         page=p[y0:y1,x0:x1]
         if page.size<100:continue
         col=colour(page)
-        if cv.countNonZero(cv.inRange(col,(0,0,0,0),(52,52,52,52)))>page.size//3-45:continue
         colored=True
         if fig is None:
             fig=load(src)
@@ -72,24 +115,12 @@ def inspect(row):
             h,w=fig.shape[:2]
             if min(h,w)<26:return "tiny",None
             a,ad=features(fig)
-            if len(a)<8:return "feature-poor",None
-        b,bd=features(page,630)
-        if len(b)<8:continue
-        good=[u for u,v in cv.BFMatcher().knnMatch(ad,bd,k=2) if u.distance<.79*v.distance]
-        if len(good)<7:continue
-        srcPts=np.array([a[m.queryIdx] for m in good])
-        dstPts=np.array([b[m.trainIdx] for m in good])
-        mat,inliers=cv.estimateAffine2D(srcPts,dstPts,ransacReprojThreshold=3,maxIters=700)
-        if mat is None or inliers.sum()<7:continue
-        pts=srcPts[inliers.ravel()==1]
-        if np.ptp(pts[:,0])<w*.13 or np.ptp(pts[:,1])<h*.13:continue
-        if min(mat[0,0],mat[1,1])<.04 or max(abs(mat[0,1])*h,abs(mat[1,0])*w)>9:continue
-        # PDF artwork is normally axis-aligned. Fit the two axes independently.
-        box=[]
-        tgt=dstPts[inliers.ravel()==1]
-        for axis,n in enumerate([w,h]):
-            m,c=np.polyfit(pts[:,axis],tgt[:,axis],1)
-            box.extend([round(c),round(c+n*m)])
+        box=match_sift(fig,page,a,ad)
+        fallback=False
+        if not box:
+            fallback=True
+            box=locate_by_template(fig,page)
+        if not box: continue
         l,r,t,d=box
         if l< -5 or t< -5 or r>page.shape[1]+5 or d>page.shape[0]+5 or min(r-l,d-t)<36:continue
         l,r,t,d=max(0,l),min(page.shape[1],r),max(0,t),min(page.shape[0],d)
@@ -99,7 +130,12 @@ def inspect(row):
         if sim<.58:continue
         matched=True
         diff=cv.subtract(col[t:d,l:r],cv.dilate(colour(ref),np.ones((9,9),np.uint8)))
-        mask=(diff.max(axis=2)>52).astype(np.uint8)
+        # Include monochrome pen strokes on previously clear paper.
+        gray=cv.cvtColor(region,cv.COLOR_BGR2GRAY)
+        old=cv.cvtColor(ref,cv.COLOR_BGR2GRAY)
+        added=(gray<115)&(cv.erode(old,np.ones((9,9),np.uint8))>200)
+        mask=((diff.max(axis=2)>52)|added).astype(np.uint8)
+        if cv.countNonZero(added.astype(np.uint8))>gray.size*.08:continue
         n=cv.countNonZero(mask)
         if n<36:continue
         spot=cv.dilate(mask,np.ones((4,4),np.uint8))
@@ -108,7 +144,7 @@ def inspect(row):
         span=int(max(stats[:,2].max(),stats[:,3].max()))
         if span<17:continue
         absbox=[max(x0,l+x0-4),max(y0,t+y0-4),min(x1,r+x0+4,W),min(y1,d+y0+4,H)]
-        candidates.append([key,side,index,num,list(map(int,absbox)),[W,H],n,span,round(sim,3),int(inliers.sum())])
+        candidates.append([key,side,index,num,list(map(int,absbox)),[W,H],n,span,round(sim,3),int(fallback)])
     if candidates:return 'candidate',max(candidates,key=lambda c:c[-2])
     return ('matched' if matched else 'unmatched' if colored else 'no-colour'),None
 
