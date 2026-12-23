@@ -52,12 +52,13 @@ function stubInbox(){
       window.dispatchEvent(new Event('sch:content-state'));
     },
     emit(rows,metadata={},index=feeds.length-1){
-      const docs=rows.map(({sid='ob',no='115',phase,rechecking,status='reviewing',at=3000,submitted=0,
+      const docs=rows.map(({sid='ob',no='115',phase,rechecking,retryAt,delay,status='reviewing',at=3000,submitted=0,
         note='',message='.',uid=feeds[index].uid,id,proposal,vote,voteId,category='해설',reporterName='공부중'})=>{
         const data={sid,no,uid,status,category,message,reporterName,moderatorNote:note,
           updatedAt:stamp(at),lastSubmittedAt:stamp(submitted)};
         if(phase){
           data.automation={phase,reviewAt:stamp(submitted+1000)};
+          if(retryAt!=null)Object.assign(data.automation,{retryAt:stamp(retryAt),delay});
           if(rechecking)data.automation.recheckAt=stamp(at);
           if(['write','applied','approval'].includes(phase))data.automation.writeAt=stamp(submitted+2000);
         }
@@ -182,6 +183,12 @@ async function test(browser,url){
     const badge=document.getElementById('updateBadge');badge.hidden=true;delete badge.dataset.kind;badge.textContent='';
   });
   await emit([{phase:'retry',at:6000},other]);await stage('검토 대기');
+  await emit([{phase:'retry',at:6100,delay:'connection',retryAt:900000},other]);await stage('재시도 예정');
+  assert.match(await detail.locator('h2').textContent(),/자동 검토가 일시적으로 중단/);
+  assert.match(await detail.locator('.rp-description').textContent(),/자동으로 다시 시도해요.*다시 보내지 않아도/);
+  await check([320,390]);
+  await emit([{phase:'retry',at:6200,delay:'quota',retryAt:900000},other]);await stage('한도 대기');
+  await emit([{phase:'retry',at:6300,delay:'timeout',retryAt:6400},other]);await stage('재시도 대기');
   await emit([applied,other],{fromCache:true});await stage('연결 확인 중');
   assert.equal(await detail.locator('.rp-answer').isVisible(),false);
   await emit([applied,other]);await stage('문항 반영 완료');
@@ -500,6 +507,17 @@ async function test(browser,url){
   await page.keyboard.press('Escape');
   assert.deepEqual(await votes(),[]);
   console.log('Verified waiting hides the chosen alert across reloads, preserves history and allows future replies.');
+  await login('boundary-reader');
+  const split={...proposal,before:'원래 해설\n21. 다음 문항',explanation:'원래 해설',beforeAnswers:[],answers:[],
+    stem:'주관식',beforeStem:'주관식',choices:[],beforeChoices:[],references:[]};
+  await emit([{phase:'approval',proposal:split,at:28000,submitted:27000}]);
+  await stage('수정안 도착');
+  await chip.click();
+  assert.match(await detail.locator('.rp-summary').innerText(),/21번부터 분리/);
+  assert.equal(await detail.locator('.rp-before p').innerText(),split.before);
+  assert.equal(await detail.locator('.rp-after p').innerText(),split.explanation);
+  assert.ok(await agree.isVisible());
+  await check([320,390,1280]);
   assert.deepEqual(errors,[]);
 }
 

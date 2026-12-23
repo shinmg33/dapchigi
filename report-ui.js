@@ -372,7 +372,7 @@
     held:['보류 전달 중','보류 요청을 받았어요','문항을 바꾸지 않고 관리자 확인을 기다려요.','user'],
     reviewing:['검토 중','제보를 검토하고 있어요','검토가 끝나면 답변을 알려드릴게요.','search'],
     decision:['관리자 확인 대기','관리자가 확인할 예정이에요','AI가 확정할 수 있는 수정안이 없어 관리자에게 전달했어요. 다시 제보할 필요는 없어요. 원하면 직접 고칠 수 있어요.','user'],
-    retry:['검토 대기','잠시 검토를 기다리고 있어요','제보는 접수돼 있어요. 다시 보낼 필요가 없어요.','refresh'],
+    retry:['검토 대기','자동으로 다시 검토할게요','제보는 저장돼 있어요. 다시 보내지 않아도 돼요.','refresh'],
     applied:['문항 반영 완료','문항에 반영했어요','해당 문제에서 바뀐 내용을 확인할 수 있어요.','check'],
     adminApplied:['관리자 반영 완료','관리자가 문항에 직접 반영했어요','해당 문제에서 바뀐 내용을 확인할 수 있어요.','check'],
     resolved:['답변 도착','답변이 도착했어요','내 계정의 내 제보에서도 확인할 수 있어요.','chat'],
@@ -387,11 +387,13 @@
       return ['AI 재검토 중','원문과 다시 대조하고 있어요','첫 검토에서 확인이 필요한 부분을 다시 살펴보고 있어요. 공부를 계속하셔도 돼요.','search'];
     if(stage==='retry'&&millis(r.automation.retryAt)){
       const cause={quota:'오늘 검토 한도에 도달했어요.',timeout:'검토 시간이 길어져 중단됐어요.',
-        auth:'검토기 로그인을 확인하고 있어요.',connection:'검토 서비스 연결을 확인하고 있어요.',
-        changed:'검토 중 문항이 바뀌었어요.'}[r.automation.delay]||'제보는 접수돼 있어요.';
-      const t=millis(r.automation.retryAt);
-      return ['검토 대기','자동 재시도를 기다리고 있어요',cause+' '+
-        (t>Date.now()?new Date(t).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+'부터 다시 시도해요.':'다시 검토할 순서를 기다리고 있어요.'),'refresh'];
+        auth:'검토기 로그인을 확인해야 해요.',connection:'자동 검토가 일시적으로 중단됐어요.',
+        changed:'검토 중에 문항이 바뀌었어요.'}[r.automation.delay]||'제보를 다시 검토할게요.';
+      const t=millis(r.automation.retryAt),future=t>Date.now();
+      const when=future?new Date(t).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'})+'부터 자동으로 다시 시도해요.':
+        '다시 검토할 순서를 기다리고 있어요.';
+      return [future?(r.automation.delay==='quota'?'한도 대기':'재시도 예정'):'재시도 대기',
+        cause,when+' 제보는 저장돼 있어요. 다시 보내지 않아도 돼요.','refresh'];
     }
     if(stage==='decision'&&reviewDraft(r))return ['수정안 확인','수정 전후를 확인해 주세요','초안을 승인하거나 직접 고칠 수 있어요.','review'];
     return steps[stage==='applied'&&r.adminReviewed===true?'adminApplied':stage];
@@ -1119,7 +1121,9 @@
       if(displayed!==id){
         if(popup.contains(document.activeElement))get('header button').focus({preventScroll:true});
         displayed=id;panel.scrollTop=0;
-        const changes=spacingSummary(p);
+        const removed=p.explanation&&p.before?.startsWith(p.explanation+'\n')&&changedFields(p)==='해설'
+          ?p.before.slice(p.explanation.length).trim().match(/^(\d{1,3})[.)]\s*\S/):null;
+        const changes=removed?node('strong','해설 끝의 '+removed[1]+'번부터 분리 · 발문과 채점은 그대로예요.'):spacingSummary(p);
         summary.replaceChildren();summary.hidden=!changes;
         if(changes)summary.append(changes);
         for(const selector of ['.rp-before p','.rp-after p'])get(selector).hidden=!!changes&&p.before===p.explanation;
