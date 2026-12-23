@@ -65,7 +65,7 @@ function setup(options={}){
   const questions=new Map([[key,question]]);
   const args={db,stamp,time,questions,now:()=>clock,decide:approve,checkRelease:async()=>{},...options};
   function submit(uid='reader',fields={}){
-    const target=uid+'~'+key;
+    const target=uid+'~'+(fields.sid&&fields.no?fields.sid+'~'+fields.no:key);
     db.data.set('reports/'+target,{uid,sid:'ob',no:'115',lastSubmittedAt:stamp(),updatedAt:stamp(),
       status:'open',category:'해설',message:'.',moderatorNote:'',...fields});
     return target;
@@ -352,7 +352,7 @@ test('a resubmission or manual resolution during editing wins over late AI compl
 });
 
 test('abandoned write is recoverable after 90s and its old owner cannot publish',async()=>{
-  const f=setup({decide:async(_,writing)=>{
+  const f=setup({daily:1,perUser:1,decide:async(_,writing)=>{
     assert.equal(await writing(),true);
     const initial=f.get(job).lease;
     const other=f.restart({decide:approve});
@@ -366,6 +366,7 @@ test('abandoned write is recoverable after 90s and its old owner cannot publish'
   const since=await f.worker.start();f.submit();
   await f.worker.processReport(id,since);
   assert.equal(f.get(report).automation.phase,'approval');
+  assert.equal(f.get(usage).count,1);assert.equal(f.get(personal).count,1);
   assert.equal(f.get(review),undefined);
   assert.equal(f.get(correction),undefined);
 });
@@ -415,7 +416,7 @@ test('expired lease cannot write the outcome owned by a replacement worker',asyn
 
 test('a concurrent correction is preserved and reviewed against the new base on retry',async()=>{
   const other={...patch,explanation:'다른 창에서 수정한 해설',sid:'ob',no:'115',revision:2,enabled:true,basis:await C.basis(question)};
-  const f=setup({decide:async(input,writing)=>{
+  const f=setup({daily:1,perUser:1,decide:async(input,writing)=>{
     await writing();f.db.data.set(correction,other);return fixed;
   }});
   const since=await f.worker.start();f.submit();
@@ -429,6 +430,7 @@ test('a concurrent correction is preserved and reviewed against the new base on 
   f.advance(1);await retry.processReport(id,since);
   await respond(f);
   assert.equal(f.get(correction).revision,3);
+  assert.equal(f.get(usage).count,1);assert.equal(f.get(personal).count,1);
   assert.deepEqual(f.get(history+'3').correction,f.get(correction));
 });
 
@@ -492,6 +494,115 @@ test('daily and per-user quotas defer work until the next Korean day without dou
 
 const usage='reviewUsage/all-2026-12-18',personal=usage+'-reader';
 const resetAt=Date.parse('2026-12-19T00:00:10+09:00');
+test('retries at the quota boundary back off for at most five minutes and debit once',async()=>{
+  const f=setup({daily:1,perUser:1,decide:async()=>{throw Error('codex-timeout');}});
+  const since=await f.worker.start();f.submit();
+  for(const minutes of [1,2,4,5,5,5]){
+    await assert.rejects(f.worker.processReport(id,since),/codex-timeout/);
+    const at=f.stamp().toMillis()+minutes*60_000;
+    assert.equal(f.worker.retryAt(f.get(report),f.get(job)),at);
+    assert.equal(f.get(report).automation.delay,'timeout');
+    assert.equal(f.get(job).failure,'timeout');
+    f.advance(minutes*60_000-1);
+    const retry=f.get(job);
+    await f.restart({decide:approve}).processReport(id,since);
+    assert.equal(f.get(job),retry);
+    f.advance(1);
+  }
+  await f.restart({decide:approve}).processReport(id,since);
+  assert.equal(f.get(report).automation.phase,'approval');
+  assert.equal(f.get(job).failure,undefined);
+  assert.equal(f.get(usage).count,1);assert.equal(f.get(personal).count,1);
+  assert.equal(f.get(correction),undefined);
+});
+
+test('only the private job stores an allowlisted failure code, never raw exception details',async()=>{
+  for(const [message,failure] of [
+    ['codex-login','auth'],['codex-auth','auth'],['codex-limit','limit'],
+    ['image-integrity','image'],['image-download','image'],['codex-image','image'],
+    ['codex-output','schema'],['codex-model','model'],['codex-failed','model'],
+    ['codex-unavailable','unavailable'],['question-release','release'],['unexpected-tool','model'],
+    ['secret@example.invalid','unexpected']
+  ]){
+    const f=setup({decide:async()=>{throw Error(message);}}),since=await f.worker.start();
+    await assert.rejects(f.worker.processReport(f.submit(),since));
+    assert.equal(f.get(job).failure,failure,message);
+    const a=f.get(report).automation;
+    assert.equal(a.delay,failure==='auth'?'auth':'connection');
+    assert.ok(!('failure' in a));
+    assert.ok(!JSON.stringify([f.get(job),f.get(report)]).includes(message));
+    assert.equal(f.get(review),undefined);
+  }
+  const f=setup({checkRelease:async()=>{throw Error('upstream unavailable');}});
+  const since=await f.worker.start();
+  await assert.rejects(f.worker.processReport(f.submit(),since));
+  assert.equal(f.get(job).failure,'release');
+});
+
+test('only a matching legacy outage gets one early retry, even with two workers',async()=>{
+  const f=setup({daily:1,perUser:1,decide:async()=>{throw Error('codex-failed');}});
+  const since=await f.worker.start();
+  await assert.rejects(f.worker.processReport(f.submit(),since));
+  const {chargedDay,failure,...prior}=f.get(job);
+  const until=time(f.stamp().toMillis()+32*60_000);
+  const legacy={...prior,attempts:6,until};
+  const automation={...f.get(report).automation,retryAt:until};
+  f.change(report,{automation});f.db.data.set(job,legacy);
+  assert.equal(f.worker.retryAt(f.get(report),legacy),0);
+  for(const partial of [{phase:'write'},{attempts:2},{submission:time(1)},{quota:{daily:1,perUser:1}},
+    {delay:'changed'},{delay:'quota'},{chargedDay},{failure}])
+    assert.equal(f.worker.retryAt(f.get(report),{...legacy,...partial}),until.toMillis());
+  for(const other of [{delay:'quota'},{phase:'review'},{retryAt:time(1)}])
+    assert.equal(f.worker.retryAt({...f.get(report),automation:{...automation,...other}},legacy),until.toMillis());
+  const results=await Promise.allSettled([f.worker.processReport(id,since),f.restart({}).processReport(id,since)]);
+  assert.equal(results.filter(r=>r.status==='rejected').length,1);
+  assert.equal(f.get(job).attempts,7);
+  assert.equal(f.get(job).chargedDay,chargedDay);
+  assert.equal(f.worker.retryAt(f.get(report),f.get(job)),f.stamp().toMillis()+300_000);
+  assert.equal(f.get(usage).count,1);assert.equal(f.get(personal).count,1);
+});
+
+test('a retry crossing Korean midnight still checks the new daily quota',async()=>{
+  const tomorrow='reviewUsage/all-2026-12-19';
+  for(const busy of [true,false]){
+    const f=setup({daily:1,perUser:1,decide:async()=>{throw Error('image-integrity');}});
+    const since=await f.worker.start();f.advance(29*60_000+30_000);
+    await assert.rejects(f.worker.processReport(f.submit(),since));
+    if(busy)f.change(tomorrow,{count:1});
+    f.advance(60_000);
+    await f.restart({decide:approve}).processReport(id,since);
+    assert.equal(f.get(usage).count,1);
+    assert.equal(f.get(tomorrow).count,1);
+    if(busy){
+      assert.equal(f.get(report).automation.delay,'quota');
+      assert.equal(f.worker.retryAt(f.get(report),f.get(job)),resetAt+86_400_000);
+      assert.equal(f.get(tomorrow+'-reader'),undefined);
+    }else{
+      assert.equal(f.get(report).automation.phase,'approval');
+      assert.equal(f.get(tomorrow+'-reader').count,1);
+    }
+  }
+});
+
+test('an explicit administrator review starts a new budgeted round and keeps its private guidance',async()=>{
+  const f=await pending(),instruction='다시 확인할 부분';
+  f.db.data.set('admins/editor',{active:true});
+  f.request('retry',instruction);await f.worker.action(id);
+  const worker=f.restart({perUser:1,decide:async(input,writing)=>{
+    assert.equal(input.instruction,instruction);
+    return approve(input,writing);
+  }});
+  await worker.processReport(id,f.since);
+  assert.equal(f.get(report).automation.delay,'quota');
+  assert.equal(f.get(job).instruction,instruction);
+  assert.equal(f.get(personal).count,1);
+  f.advance(resetAt-f.stamp().toMillis());
+  await worker.processReport(id,f.since);
+  assert.equal(f.get(report).automation.phase,'approval');
+  assert.equal(f.get('reviewUsage/all-2026-12-19-reader').count,1);
+  assert.ok(!JSON.stringify(f.get(report)).includes(instruction));
+});
+
 test('defaults allow the 100th personal and 1000th total attempt, then defer without charging',async()=>{
   for(const [total,spent] of [[250,99],[999,2]]){
     const f=setup(),since=await f.worker.start();
@@ -659,6 +770,30 @@ test('unchanged content and explanation-only edits for missing choices go back f
   }
 });
 
+test('an explanation-only source split must match at both preview and approval',async t=>{
+  const model=require('../tools/review-worker/codex.cjs');
+  const prior=model.isSourceSplit;
+  t.after(()=>{if(prior)model.isSourceSplit=prior;else delete model.isSourceSplit;});
+  const message='원문에서 다음 문항이 붙은 해설 분리';
+  let allowed=true;
+  model.isSourceSplit=(base,current,edit,category,text)=>allowed&&base===question&&
+    current.stem===question.stem&&edit.explanation===patch.explanation&&category==='문제·선지'&&text===message;
+  for(const recheck of [false,true]){
+    const f=setup(),since=await f.worker.start();
+    allowed=true;
+    await f.worker.processReport(f.submit('reader',{category:'문제·선지',message}),since);
+    assert.equal(f.get(report).automation.phase,'approval');
+    assert.equal(f.get(correction),undefined);
+    allowed=recheck;
+    await respond(f);
+    if(recheck)assert.equal(f.get(correction).explanation,patch.explanation);
+    else{
+      assert.equal(f.get(report).automation.phase,'decision');
+      assert.equal(f.get(correction),undefined);
+    }
+  }
+});
+
 test('an approval cannot publish content different from the preview or consume an in-app manual proposal',async()=>{
   for(const manual of [true,false]){
     const f=setup(),since=await f.worker.start();
@@ -806,4 +941,65 @@ test('a free-form missing option reaches approval, not a decision or publication
   await respond(f);
   assert.deepEqual(f.get(correction).choices,['A','B','C']);
   assert.equal(f.get(report).automation.phase,'applied');
+});
+
+test('numbered source bleed on non-MCQ pages becomes a verified, approvable draft with the original grading preserved',async t=>{
+  const prior=globalThis.DAPCHIGI;
+  t.after(()=>{globalThis.DAPCHIGI=prior;});
+  const model=require('../tools/review-worker/codex.cjs');
+  const bank=require('../tools/review-worker/start.cjs').load();
+  for(const [n,nextNumber,text] of [[776,3,'여러 문항이 하나로 합쳐졌어요.'],[790,21,'해설에 뒷 문항 문제까지 붙어 있어요. 제거해 주세요.']]){
+    const q=bank.get('pm~'+n),files=[...new Set([...q.sourcePages,...q.sourceAnswerPages].map(p=>p.src))];
+    const message='[원문 대조] 원문과 비교해서 잘못 옮긴 부분을 수정해 주세요.\n'+text;
+    const original=q.originalAnswerText.trim();
+    const itemKey='pm~'+n, saved='corrections/'+itemKey, id='reader~'+itemKey,report='reports/'+id;
+    let calls=0;
+    const decide=model.decideWith(async(prompt,schema,search,images)=>{
+      calls++;assert.equal(search,false);assert.deepEqual(images,files);
+      const input=JSON.parse(prompt.split('\n').at(-1));
+      assert.equal(input.proposed.explanation,original);
+      assert.equal(input.following.page,n===776?8:15);
+      if(!schema.properties.agree)return {decision:'fix',nextNumber};
+      assert.ok(!('report' in input));assert.ok(!('guidance' in input));
+      return {agree:true,sourceVerified:true,nextNumber};
+    },()=>assert.fail(),()=>files);
+    const f=setup({questions:new Map([[itemKey,q]]),decide});
+    const since=await f.worker.start();f.advance(1000);f.submit('reader',{sid:'pm',no:String(n),category:'문제·선지',message});
+    await f.worker.processReport(id,since);
+    assert.equal(calls,2);
+    const preview=f.get(report).proposal;
+    assert.equal(f.get(report).automation.phase,'approval');
+    assert.equal(f.get(saved),undefined);
+    assert.equal(preview.before,q.recoveredExplanation.trim());assert.equal(preview.explanation,original);
+    assert.deepEqual(preview.beforeAnswers,preview.answers);
+    assert.equal(preview.answerMode,'keep');
+    const edited={...preview.patch,explanation:original.slice(0,-3)};
+    assert.ok(!model.isSourceSplit(q,q,edited,'문제·선지',message));
+    assert.ok(!model.isSourceSplit(q,q,preview.patch,'문제·선지',message+' 정답도 확인'));
+    assert.ok(!model.isSourceSplit(q,{...q,adminCorrection:{enabled:true}},preview.patch,'문제·선지',message));
+    await respond(f,'O',id);
+    assert.equal(f.get(report).automation.phase,'applied');
+    assert.equal(f.get(saved).explanation,original);
+  }
+});
+
+test('only anonymous committed counters survive a retry, and a local stats failure never rewrites the report',async()=>{
+  let stats,calls=0;
+  const observe=require('../tools/review-worker/start.cjs').observeReviews(json=>{
+    stats=JSON.parse(json);throw Error('unavailable disk');
+  });
+  const f=setup({onOutcome:observe,decide:async(_,writing)=>{
+    if(!calls++)throw Error('codex-image');
+    await writing();
+    return fixed;
+  }});
+  const since=await f.worker.start();f.advance(1000);
+  f.submit('reader',{message:'private message never logged'});
+  await assert.rejects(f.worker.processReport(id,since),/codex-image/);
+  assert.equal(stats.retry,1);assert.equal(stats.errors.image,1);
+  f.advance(61000);await f.worker.processReport(id,since);
+  assert.equal(stats.approval,1);assert.equal(stats.decision,0);
+  assert.equal(f.get(report).automation.phase,'approval');
+  assert.equal(f.get(correction),undefined);
+  assert.doesNotMatch(JSON.stringify(stats),/private|reader|ob~115|codex-image/);
 });

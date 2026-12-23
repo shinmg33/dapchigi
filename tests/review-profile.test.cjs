@@ -23,6 +23,9 @@ test('the installation probe exercises a synthetic edit and blind check with the
   t.mock.method(cp,'spawn',(_,args,opts)=>{
     count++;
     assert.equal(args[args.indexOf('--model')+1],listed.slug);
+    assert.deepEqual(args.slice(-2),['--json','-']);
+    assert.equal(args.at(-4),'-i');
+    assert.match(args.at(-3),/p0006\.webp$/);
     for(const a of ['model_reasoning_effort="max"','forced_login_method="chatgpt"','read-only','--ephemeral','multi_agent'])
       assert.ok(args.includes(a));
     assert.ok(!opts.env.OPENAI_API_KEY);
@@ -32,11 +35,13 @@ test('the installation probe exercises a synthetic edit and blind check with the
     child.stdin.on('data',buf=>{
       const input=JSON.parse(buf.toString().split('\n').at(-1));
       assert.equal(input.category,'기타');assert.equal('report' in input,!second);
+      assert.equal(input.pages[0].image,1);
+      if(!second)assert.ok(!buf.toString().includes('PSQI'));
       assert.equal(second,count===2);
     });
-    const value=second?{agree:true,answers:[1],medical:false,evidence:[],sourceVerified:true,reason:'확인'}:
-      {decision:'fix',targets:['choices'],choices:['ㄱ','ㄴ','ㄷ'],stem:'',stemMissing:false,
-        before:'',after:'',answers:[1],reason:'마지막 보기 복원',medical:false,ungraded:false,question:'',
+    const value=second?{agree:true,answers:[2],medical:false,evidence:[],sourceVerified:true,reason:'확인'}:
+      {decision:'fix',targets:['choices'],choices:['ADL','SF-36','MMPI','CES-D-K','PSQI'],stem:'',stemMissing:false,
+        before:'',after:'',answers:[2],reason:'마지막 보기 복원',medical:false,ungraded:false,question:'',
         figureAction:'keep',figure:[],answerFigure:[],shortAnswer:false,printedExplanation:false};
     assert.deepEqual(Object.keys(value).sort(),schema.required.sort());
     setImmediate(()=>{

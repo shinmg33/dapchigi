@@ -65,8 +65,19 @@ async function invoke(prompt,schema,search=false,images=[],signal){
       '--sandbox','read-only','-c','forced_login_method="chatgpt"','-c','model_provider="openai"',
       '--model',model,'-c','model_reasoning_effort='+JSON.stringify(effort),
       ...['apps','plugins','shell_tool','unified_exec','multi_agent'].flatMap(f=>['--disable',f]),
-      ...(!search?['-c','web_search="disabled"']:[]),'--output-schema',file,'--json',...images.flatMap(f=>['-i',f]),'-'];
-    const proc=spawn(...command(args),{cwd,env:environment(),windowsHide:true,stdio:['pipe','pipe','ignore']});
+      ...(!search?['-c','web_search="disabled"']:[]),'--output-schema',file,...images.flatMap(f=>['-i',f]),'--json','-'];
+    // --image accepts multiple filenames. Keep a flag between the last
+    // attachment and the stdin marker. Never record stderr or CLI payloads.
+    const proc=spawn(...command(args),{cwd,env:environment(),windowsHide:true,stdio:['pipe','pipe','pipe']});
+    let issue;
+    function classify(message){
+      if(typeof message!=='string')return;
+      if(/rate.limit|quota exceeded|usage limit|too many requests|status 429/i.test(message))issue='codex-limit';
+      else if(/unauthorized|not logged in|authentication failed|status 401/i.test(message))issue='codex-auth';
+      else if(/(?:failed|unable|cannot|invalid|unsupported|error).{0,48}image/i.test(message))issue='codex-image';
+      else if(/(?:unsupported|unknown|invalid) (?:value|model|variant)|model .{0,60}not supported/i.test(message))issue='codex-model';
+    }
+    proc.stderr?.on('data',chunk=>classify(chunk.toString()));
     const exited=new Promise(resolve=>{
       proc.on('error',()=>resolve(1));proc.on('close',n=>resolve(n??1));
     });
@@ -78,16 +89,18 @@ async function invoke(prompt,schema,search=false,images=[],signal){
     let result,finished=false;
     try{
       for await(const line of readline.createInterface({input:proc.stdout})){
-        const e=JSON.parse(line);
+        let e;
+        try{e=JSON.parse(line);}catch{throw Error('codex-output');}
+        if(e.type==='error'||e.type==='turn.failed')classify(e.error?.message||e.message);
         if(e.type==='turn.completed')finished=true;
-        if(e.type==='turn.failed')throw Error('codex-failed');
+        if(e.type==='turn.failed')throw Error(issue||'codex-failed');
         if(e.type==='item.completed'&&e.item?.type==='agent_message')result=e.item.text;
         if(['command_execution','file_change','mcp_tool_call'].includes(e.item?.type))throw Error('unexpected-tool');
       }
       const code=await exited;
       if(timedOut)throw Error('codex-timeout');
-      if(code || !result || !finished)throw Error('codex-unavailable');
-      return JSON.parse(result);
+      if(code || !result || !finished)throw Error(issue||'codex-unavailable');
+      try{return JSON.parse(result);}catch{throw Error('codex-output');}
     }finally{clearTimeout(timer);signal?.removeEventListener('abort',stop);if(proc.exitCode===null)proc.kill();await exited;}
   }finally{fs.rmSync(cwd,{recursive:true,force:true});}
 }
@@ -302,8 +315,72 @@ function shortTable(q,state,text){
 const secondLook=' 앞선 시도에서 수정안이 확정되지 않았다. retry는 실패 이유를 담은 자료다. 제보자가 원한 결과를 다시 파악하고 실패 원인을 해결해 새 초안을 작성하라. '+
   '문장 끝과 다음 행, 페이지 경계, 다른 칸으로 넘어간 선택지·답·그림을 직접 비교하라. 위치가 모호하면 before를 앞뒤 문맥이 포함된 현재 해설의 고유한 구절로 정하고 after에도 유지할 문맥을 넣어라. '+
   '확인되는 부분은 완전한 수정안으로 작성한다. 이전 제안을 합리화하거나 근거가 없는 내용을 채우지 마라. 여전히 불확실하면 question에 사람이 확인할 정확한 위치와 쟁점만 적어라.';
-// Only suggest dropping a recovered suffix if the unedited answer is
-// preserved verbatim and a numbered next question with choices follows.
+// Do not require a question mark or circled options. Match a complete
+// following heading against another item in this exam, on the same page.
+// Keep this index private to the reader and out of the immutable bank.
+const boundaries=new WeakMap();
+function indexBoundaries(questions){
+  const index=new Map();
+  const key=(q,exam,n)=>JSON.stringify([q.sid,q.sourceDocument,exam,+n]);
+  const parse=q=>q.source?.match(/^(.+?)\s*\/\s*(\d{1,3})\s*번$/);
+  for(const q of questions.values()){
+    boundaries.delete(q);
+    const m=parse(q);
+    if(!m||!q.sourceDocument)continue;
+    const k=key(q,m[1],m[2]);
+    index.set(k,index.has(k)?null:q);
+  }
+  for(const q of questions.values()){
+    const raw=q.originalAnswerText?.trim(),full=q.recoveredExplanation?.trim(),m=parse(q);
+    if(!raw||!full?.startsWith(raw+'\n')||!m||q.sourceCombined||q.sourcePageFallback||q.sourceExplanationDisputed)continue;
+    const part=full.slice(raw.length),start=part.match(/^\s*(\d{1,3})[.)]\s*([^\r\n]+)/);
+    if(!start||+start[1]!==+m[2]+1)continue;
+    const next=index.get(key(q,m[1],start[1]));
+    if(!next||next===q)continue;
+    const heading=next.originalQuestionText?.trim().split(/\r?\n/)[0]?.trim();
+    if(!heading||heading.length<6||heading.replace(/\s/g,'')!==start[2].replace(/\s/g,''))continue;
+    const page=next.sourcePages?.[0];
+    if(!page?.rect||!q.sourceAnswerPages?.some(p=>p.src===page.src&&p.page===page.page&&p.rect&&
+       p.rect[1]<=page.rect[1]&&page.rect[1]<p.rect[3]))continue;
+    boundaries.set(q,{before:part,after:'',explanation:raw,nextNumber:+start[1],page:page.page,heading});
+  }
+}
+function splitRequest(message){
+  const request=detailsOnly(message).replace(/\s/g,'');
+  return /(?:문항|문제).{0,12}(?:붙|합쳐|합친|섞|같이|연결|분리|들어|이어|딸려|겹|포함|묶|섞|혼재)|(?:다음|뒷|뒤|다른)(?:문항|문제)/.test(request)&&
+    !/(정답|채점|선지|보기|발문|지문|그림|사진|계산|바꿔|오타|띄어쓰기|미복원)/.test(request);
+}
+function isSourceSplit(q,state,patch,category,message){
+  const proof=boundaries.get(q);
+  return !!proof&&category==='문제·선지'&&splitRequest(message)&&!state.adminCorrection&&
+    C.explanationOf(state)===proof.explanation+proof.before&&patch.explanation===proof.explanation&&
+    patch.answerMode==='keep'&&!patch.answers?.length&&
+    !['stem','stemMissing','choices','figure','answerFigure'].some(k=>Object.hasOwn(patch,k));
+}
+const splitDraft=format({decision:{type:'string',enum:['fix','other','unclear']},nextNumber:{type:'integer'}});
+const splitCheck=format({agree:{type:'boolean'},sourceVerified:{type:'boolean'},nextNumber:{type:'integer'}});
+async function separateSource(q,state,data,fields,images,run,writing,uncertain,blocked){
+  const proof=boundaries.get(q);
+  const {heading,nextNumber,page,explanation}=proof;
+  const context={...data,following:{heading,page},proposed:{explanation}};
+  const task=' 화면 해설의 끝에 다른 문항이 붙었는지 원문 사진과 대조하라. proposed.explanation은 해당 문항의 원래 해설 전체다. 원문에서 이 해설 다음에 인쇄된 별도 문항의 번호를 nextNumber에 숫자로 적어라. 확인할 수 없으면 0이다. 다른 문항은 별도로 보존된다. 문항 내용과 정답은 변경하지 않는다.';
+  const d=await run(rules+editRequest+task+' 요청이 다음 문항을 분리하는 것뿐이고 원래 해설이 전부 보존될 때만 fix. 다른 수정도 필요하면 other, 확인 불가하면 unclear.\n'+
+    JSON.stringify({...context,...fields}),splitDraft,false,images);
+  if(d.decision==='other')return;
+  if(d.decision!=='fix'||d.nextNumber!==nextNumber)return uncertain('원문 해설 바로 다음에 인쇄된 별도 문항 번호를 확인하지 못했습니다.');
+  if(!await writing())return null;
+  const patch={answerMode:'keep',answers:[],explanation,reason:'AI 검토 · 원문 해설 뒤에 붙은 다음 문항을 분리했습니다.'};
+  if(blocked.has(proof))return uncertain('앞서 원문과 일치하지 않은 해설 경계입니다.');
+  const v=await run(rules+task+' 제안된 해설이 원본 답란의 처음부터 끝까지 빠짐없이 들어 있고 제거되는 부분이 다른 문항에만 속할 때만 agree와 sourceVerified를 true로 하라.\n'+
+    JSON.stringify(context),splitCheck,false,images);
+  if(!v.agree||v.sourceVerified!==true||v.nextNumber!==nextNumber){
+    blocked.add(proof);
+    return uncertain('독립 검수에서 원문 해설이 끝나는 지점과 다음 문항 번호가 일치하지 않았습니다.');
+  }
+  const value=C.comparePatch(q,state,patch,'해설').patch;
+  return {patch:value,reply:'확인하신 대로 해설에 붙어 있던 다음 문항을 분리했습니다.'};
+}
+// Fallback for older sources without a separately indexed following item.
 function foreignSuffix(q,state,text){
   const raw=q.originalAnswerText?.trim();
   if(!raw||state.adminCorrection||text!==q.recoveredExplanation?.trim()||!text.startsWith(raw+'\n'))return;
@@ -382,6 +459,14 @@ function decideWith(execute=invoke,verify=evidence,media=()=>[]){
     const tail=!spacing&&visual.pages.length&&lastChoice(q,state,text);
     const extra=!spacing&&answerCropPages.length&&foreignSuffix(q,state,text);
     if(!spacing)Object.assign(data,visual,{answerCropPages,displayTables:tableContext(q,old)});
+    const proof=boundaries.get(q);
+    if(proof&&!state.adminCorrection&&!state.stemMissing&&text===proof.explanation+proof.before&&
+       ['문제·선지','기타','해설'].includes(category)&&splitRequest(message)&&
+       (!followUp||splitRequest(followUp))&&(!instruction||splitRequest(instruction))&&
+       answerCropPages.some(p=>p.page===proof.page)&&!blocked.has(proof)){
+      const split=await separateSource(q,state,data,fields,images,run,writing,uncertain,blocked);
+      if(split!==undefined)return split;
+    }
     const d=await run(rules+editRequest+(spacing?spacingPrompt:proposalPrompt+restorePrompt+transcribe+answerScope+focus)+'\n'+JSON.stringify({...data,
       candidate:table||tail||extra||undefined,...fields}),spacing?draftSchema:sourceSchema,false,images);
     if(!feedback&&!spacing&&d.decision==='duplicate'&&old && !instruction && !focus && !followUp && /[가-힣a-z0-9]/i.test(message))return {duplicate:true};
@@ -461,7 +546,9 @@ function decideWith(execute=invoke,verify=evidence,media=()=>[]){
       return uncertain('발문을 확인할 수 없어 정답을 지정할 수 없습니다.');
     // A source transcription needs two readings of the source, not a new
     // medical opinion. Changes to the answer OR its text still require evidence.
-    const mappedText=editText&&!d.medical&&!change&&!old&&!q.sourceExplanationDisputed&&answerCropPages.length>0;
+    const unchangedText=!old||text===C.explanationOf(q)&&old.answerMode==='keep'&&!old.stem&&!old.choices&&
+      !old.stemMissing&&same(current,q.answer)&&!!(old.figure||old.answerFigure);
+    const mappedText=editText&&!d.medical&&!change&&unchangedText&&!q.sourceExplanationDisputed&&answerCropPages.length>0;
     const continuation=mappedText&&
       !!text&&explanation.startsWith(text)&&explanation.length>text.length&&
       !/(?:정?답|정답은)\s*[:：]?\s*[①-⑳0-9]/.test(explanation.slice(text.length));
@@ -504,7 +591,7 @@ function decideWith(execute=invoke,verify=evidence,media=()=>[]){
       patch.reason='한글 띄어쓰기를 바로잡았습니다.';
       const next=C.effective(q,{...patch,enabled:true});
       if(next.stem!==stem||!same(next.choices,choices)||patch.explanation!==explanation||
-         next.manualReview!==state.manualReview||next.flag!==state.flag)
+         !!next.manualReview!==!!state.manualReview||!!next.flag!==!!state.flag)
         return uncertain('기존 문항과 채점 상태를 유지할 수 없습니다.');
     }
     const proposed={stem,choices,stemMissing:missing,ungraded,answers,explanation,reason:patch.reason,
@@ -541,14 +628,24 @@ function decideWith(execute=invoke,verify=evidence,media=()=>[]){
 }
 // Run on the installer's normal user account, never on a real submission.
 // Confirm an actual edit AND a separate verification, not just login status.
-async function smokeTest(){
+async function smokeTest(sourceImage){
   const profile=reviewProfile();
-  const q={sid:'example',no:'1',source:'가상 문항',stem:'첫 번째 한글 자음은?',choices:['ㄱ','ㄴ'],answer:[1],
-    originalQuestionText:'첫 번째 한글 자음은?\n① ㄱ\n② ㄴ\n③ ㄷ',originalAnswerText:'답 1\n첫 번째 자음은 ㄱ이다.'};
-  const result=await decideWith()({q,category:'기타',message:'원문 맨 끝 보기가 빠졌어. 보기를 복원해 줘. 정답은 유지해 줘.'},
-    async()=>true,async()=>true,AbortSignal.timeout(360000));
-  if(!same(result?.patch?.choices,['ㄱ','ㄴ','ㄷ'])||!same(result.patch.answers,[1])||
-     result.patch.explanation!==q.originalAnswerText||result.metrics.modelCalls<2)throw Error('codex-probe');
-  return profile;
+  const src='assets/sources/pm-06/p0006.webp',file=sourceImage||path.join(__dirname,'../..',src);
+  // Synthetic omission on a published page. The missing word occurs only
+  // in the photograph, never in either the request or the input text.
+  const region={src,page:6,rect:[0,477,595.32,628],size:[595.32,841.92]};
+  const q={sid:'example',no:'17',source:'연습 / 17번',stem:'삶의 질 측정 도구에 해당하는 것은?',
+    choices:['ADL','SF-36','MMPI','CES-D-K'],answer:[2],originalAnswerText:'답 : 2',
+    sourceDocument:'example',sourcePages:[region],sourceAnswerPages:[{...region,rect:[0,635,595.32,741]}]};
+  const previous=globalThis.DAPCHIGI;
+  try{
+    globalThis.DAPCHIGI={sourceDocuments:{example:{pages:[null,null,null,null,null,src]}}};
+    const result=await decideWith(invoke,evidence,()=>[file])({q,category:'기타',
+      message:'원문 6쪽의 17번 문항에서 마지막 보기가 빠졌어요. 그림을 읽고 보기만 복원해 주세요.'},
+      async()=>true,async()=>true,AbortSignal.timeout(360000));
+    if(!same(result?.patch?.choices,[...q.choices,'PSQI'])||!same(result.patch.answers,[2])||
+       result.patch.explanation!==q.originalAnswerText||result.metrics.modelCalls<2)throw Error('codex-probe');
+    return profile;
+  }finally{if(previous===undefined)delete globalThis.DAPCHIGI;else globalThis.DAPCHIGI=previous;}
 }
-module.exports={decideWith,login,environment,evidence,invoke,selectProfile,reviewProfile,smokeTest};
+module.exports={decideWith,login,environment,evidence,invoke,selectProfile,reviewProfile,smokeTest,indexBoundaries,isSourceSplit};

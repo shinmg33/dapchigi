@@ -14,6 +14,23 @@ const live=(r,j)=>r && j && same(j.submission,r.lastSubmittedAt) && r.status==='
 // submission through two entire model timeouts. Fence every late callback.
 const duration=90_000;
 const automated=['review','write','retry'];
+const maxBackoff=5*60_000;
+const outageDelays=['auth','timeout','connection'];
+// These are the only diagnostics persisted on the private job. In particular,
+// never copy a CLI response, service error, path or submission into Firestore.
+function failureKind(error,checkingRelease){
+  const message=error?.message;
+  if(message==='codex-login'||message==='codex-auth')return 'auth';
+  if(message==='codex-limit')return 'limit';
+  if(message==='codex-timeout'||message==='review-timeout'||error?.name==='TimeoutError'||error?.code==='ETIMEDOUT')return 'timeout';
+  if(checkingRelease||message==='question-release')return 'release';
+  if(['image-integrity','image-download','codex-image','file too big'].includes(message)||/^download failed \d{3}$/.test(message))return 'image';
+  if(error instanceof SyntaxError||['codex-schema','codex-json','codex-output'].includes(message))return 'schema';
+  if(['codex-failed','codex-model','unexpected-tool'].includes(message))return 'model';
+  if(['codex-unavailable','fetch failed','network'].includes(message)||
+    ['ENOTFOUND','EAI_AGAIN','ECONNRESET','ECONNREFUSED',14].includes(error?.code))return 'unavailable';
+  return 'unexpected';
+}
 const fresh=r=>r.status==='open'&&!r.automation&&!r.proposal&&!r.vote;
 function earlier(submitted,since){
   if(Number.isInteger(submitted.seconds)&&Number.isInteger(since.seconds))
@@ -31,7 +48,12 @@ function legacyReply(r,since){
     Object.keys(r).every(key=>legacyFields.has(key));
 }
 function compare(q,old,draft,report){
-  return C.comparePatch(q,{...q,...C.effective(q,old)},draft,C.reportCategory(report.category,report.message));
+  const current={...q,...C.effective(q,old)},category=C.reportCategory(report.category,report.message);
+  try{return C.comparePatch(q,current,draft,category);}
+  catch(error){
+    if(category!=='문제·선지'||require('./codex.cjs').isSourceSplit?.(q,current,draft,report.category,report.message)!==true)throw error;
+    return C.comparePatch(q,current,draft,'해설');
+  }
 }
 // Older proposals included only answers and explanation. Never publish a
 // change that was not visible to the person who approved the proposal.
@@ -45,7 +67,7 @@ function matches(q,old,draft,report){
       equal(shown,{before:before||'원문 해설 없음',beforeAnswers,answers,explanation,reason,references});
   }catch{return false;}
 }
-function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now,
+function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, onOutcome,
   heartbeatMs=25000, deadlineMs=690000,
   daily=defaultLimits.daily, perUser=defaultLimits.perUser, includeBacklog=false}) {
   const ref=(name,id)=>db.doc(name+'/'+id);
@@ -53,9 +75,15 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now,
   function retryAt(r,j){
     const until=ms(j?.until);
     if(j?.phase!=='retry'||r.automation?.phase!=='retry')return until;
+    // Older versions could defer one failed job for six hours. Wake just
+    // those matching outages once. A new claim always replaces the job.
+    const t=now();
+    if(!j.quota&&!j.failure&&j.chargedDay===undefined&&j.attempts>=4&&
+       outageDelays.includes(j.delay)&&r.automation.delay===j.delay&&
+       until>t+maxBackoff&&same(j.until,r.automation.retryAt)&&live(r,j))return 0;
     // The previous worker marked quota waits only by a 00:00:10 KST
     // deadline and no review start. Never shorten an active review lease.
-    const legacy=until===resetAt(now())&&!r.automation.reviewAt&&!r.automation.writeAt;
+    const legacy=until===resetAt(t)&&!r.automation.reviewAt&&!r.automation.writeAt;
     const prior=j.quota||(legacy?{daily:30,perUser:6}:null);
     return prior&&(daily>prior.daily||perUser>prior.perUser)?0:until;
   }
@@ -89,14 +117,20 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now,
       if(isNew && current)return;
       const key=C.key(r.sid,r.no);
       const old=await read(tx,'corrections',key);
-      const counter='all-'+day(t), user=counter+'-'+r.uid;
-      const used=(await read(tx,'reviewUsage',counter))?.count||0;
-      const spent=(await read(tx,'reviewUsage',user))?.count||0;
-      const blocked=used>=daily || spent>=perUser;
+      // Claim and debit atomically, once per review and Korean day. Older
+      // workers set reviewAt in the same transaction as the debit. A quota
+      // deferral and an explicit admin re-review both clear that timestamp.
+      const today=day(t),counter='all-'+today, user=counter+'-'+r.uid;
+      const started=ms(r.automation?.reviewAt);
+      const paid=current&&!isNew&&!j.quota&&r.automation.delay!=='quota'&&
+        (j.chargedDay===today||(j.chargedDay===undefined&&started>0&&day(started)===today));
+      const used=paid?0:(await read(tx,'reviewUsage',counter))?.count||0;
+      const spent=paid?0:(await read(tx,'reviewUsage',user))?.count||0;
+      const blocked=!paid&&(used>=daily||spent>=perUser);
       const phase=blocked?'retry':'review';
       const expiry=blocked?resetAt(t):t+duration;
       const job={submission:r.lastSubmittedAt,phase,until:time(expiry),lease,...(backlog?{backlog:true}:{}),
-        ...(blocked?{quota:{daily,perUser}}:{}),
+        ...(blocked?{quota:{daily,perUser}}:{chargedDay:today}),
         instruction:current?j.instruction||'':'',attempts:current?j.attempts||0:0,revision:old?.revision||0};
       if(isNew&&!replyOnly)tx.delete(ref('reportReviews',id));
       tx.set(ref('reviewJobs',id),job);
@@ -104,8 +138,10 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now,
         ...(replyOnly?{previousNote:r.moderatorNote,moderatorNote:''}:{}),
         automation:blocked?{phase,retryAt:job.until,delay:'quota'}:{phase,reviewAt:stamp()}});
       if(blocked)return;
-      tx.set(ref('reviewUsage',counter),{count:used+1});
-      tx.set(ref('reviewUsage',user),{count:spent+1});
+      if(!paid){
+        tx.set(ref('reviewUsage',counter),{count:used+1});
+        tx.set(ref('reviewUsage',user),{count:spent+1});
+      }
       return {job,id,key,r,old};
     });
   }
@@ -211,6 +247,11 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now,
     const task=await claim(id,since);
     if(!task)return;
     const {job,key,r,old}=task, q=questions.get(key);
+    const observe=(phase,code)=>{
+      // Post-commit observations only. A disk error must never retry a
+      // committed draft or change a moderation decision.
+      try{onOutcome?.(phase,code);}catch{}
+    };
     const controller=new AbortController();
     const active=secondLook=>!expired&&guarded(task,({tx,r})=>{
       if(expired)return false;
@@ -235,8 +276,10 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now,
       }catch{/* A subsequent heartbeat or the expiry timer recovers ownership. */}
       finally{busy=false;}
     },heartbeatMs);
+    let checkingRelease=true;
     try {
       await checkRelease();
+      checkingRelease=false;
       const basis=q?await C.basis(q):null;
       const problem=!q||old&&!C.valid(old,q,basis);
       const result=problem?{reason:'현재 문항이나 이전 정정의 기준이 변경됐습니다.'}:
@@ -250,11 +293,18 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now,
           },deadlineMs);})
         ]);
       if(!result)return; // lost ownership
-      if(result.patch)await checkRelease();
-      return await guarded(task,async({tx,change,j,r:latest})=>{
+      if(result.patch){
+        checkingRelease=true;
+        await checkRelease();
+        checkingRelease=false;
+      }
+      let outcome;
+      const committed=await guarded(task,async({tx,change,j,r:latest})=>{
+        outcome='decision';
         let answer=result;
         const current=await read(tx,'corrections',key);
         if((current?.revision||0)!==j.revision){
+          outcome='changed';
           return change('retry',{}, {until:time(now()+5000)});
         }
         if(answer.patch){
@@ -262,21 +312,30 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now,
           let comparison;
           try{comparison=compare(q,current,answer.patch,latest);}
           catch(e){answer={reason:e.message};}
-          if(comparison)return propose(tx,id,latest,{...j,...answer.metrics},comparison,basis,'sch-codex',answer.reply);
+          if(comparison){
+            outcome='approval';
+            return propose(tx,id,latest,{...j,...answer.metrics},comparison,basis,'sch-codex',answer.reply);
+          }
         }
-        if(answer.duplicate && current?.enabled && !problem)
+        if(answer.duplicate && current?.enabled && !problem){
+          outcome='duplicate';
           return change('duplicate',{status:'resolved',moderatorNote:'기존 정정과 같은 내용입니다. 이번 제보로 새로 바뀐 부분은 없습니다.'},{instruction:''});
+        }
         tx.set(ref('reportReviews',id),{state:'pending',sid:r.sid,no:r.no,
           reason:answer.reason||'정정 근거가 불분명합니다.',proposal:answer.proposal||'',
           question:answer.question||'그대로 안내할까요? 다시 검토할 부분을 지정할 수도 있습니다.',
           lastSubmittedAt:r.lastSubmittedAt,updatedAt:stamp(),notify:'pending'});
         return change('decision',{}, {instruction:'',...result.metrics});
       });
+      if(committed)observe(outcome);
+      return committed;
     } catch (error) {
       // Outages are not editorial decisions. Never send a bogus completion or fall back to paid API auth.
-      const delay=/timeout/.test(error.message)?'timeout':error.message==='codex-login'?'auth':'connection';
-      await guarded(task,({change,j})=>change('retry',{},
-        {attempts:j.attempts+1,delay,until:time(now()+Math.min(6*3600_000,60000*(2**Math.min(9,j.attempts))))}));
+      const failure=failureKind(error,checkingRelease);
+      const delay=failure==='auth'||failure==='timeout'?failure:'connection';
+      const recorded=await guarded(task,({change,j})=>change('retry',{},
+        {attempts:j.attempts+1,delay,failure,until:time(now()+Math.min(maxBackoff,60000*(2**Math.min(3,j.attempts))))}));
+      if(recorded)observe('retry',failure);
       throw error;
     }finally{expired=true;controller.abort();clearInterval(pulse);clearTimeout(deadline);}
   }
@@ -296,7 +355,7 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now,
       const close=a.action==='dismiss',phase=close?'dismissed':'retry';
       tx.update(ref('reports',id),{status:close?'dismissed':'reviewing',automation:{phase},
         moderatorNote:close?a.instruction.trim():'',updatedAt:stamp()});
-      tx.update(ref('reviewJobs',id),{phase,instruction:close?'':a.instruction.trim(),attempts:0,until:time(0)});
+      tx.update(ref('reviewJobs',id),{phase,instruction:close?'':a.instruction.trim(),attempts:0,chargedDay:null,until:time(0)});
       done('handled');
     });
   }

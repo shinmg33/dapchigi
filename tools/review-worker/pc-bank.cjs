@@ -58,7 +58,9 @@ async function prepare(q){
     if(!manifest[f])throw Error('image-integrity');
     const dest=path.join(root,f);
     if(fs.existsSync(dest)&&hash(fs.readFileSync(dest))===manifest[f])return;
-    const b=await bytes(site+f,16000000);
+    let b;
+    try{b=await bytes(site+f,16000000);}
+    catch{throw Error('image-download');}
     if(hash(b)!==manifest[f])throw Error('image-integrity');
     save(dest,b);
   }));

@@ -23,6 +23,7 @@ function load(){
     }
     questions.set(C.key(s.id,q.no),q);
   }
+  require('./codex.cjs').indexBoundaries(questions);
   return questions;
 }
 function media(q){
@@ -133,6 +134,22 @@ function watch(db,worker,since,send,ready=()=>{}){
   });
   return ()=>{stopped=true;stops.forEach(stop=>stop());for(const timer of waits.values())clearTimeout(timer);};
 }
+// Aggregate counts for this run only. No submission text, question number,
+// account, process output or Firestore identifiers are persisted here.
+function observeReviews(save){
+  const totals={started:Date.now(),approval:0,decision:0,duplicate:0,changed:0,retry:0,errors:{}};
+  const codes=['auth','limit','timeout','release','image','schema','model','unavailable','unexpected'];
+  return (phase,code)=>{
+    if(!['approval','decision','duplicate','changed','retry'].includes(phase))return;
+    totals[phase]++;
+    if(phase==='retry'){
+      const cause=codes.includes(code)?code:'unexpected';
+      totals.errors[cause]=(totals.errors[cause]||0)+1;
+      totals.lastFailure={at:Date.now(),cause};
+    }
+    save(JSON.stringify({...totals,lastOutcome:phase,updated:Date.now()}));
+  };
+}
 async function start(){
   login();
   reviewProfile();
@@ -151,9 +168,14 @@ async function start(){
   const perUser=limit('SCH_REVIEW_PER_USER',defaultLimits.perUser);
   const decide=decideWith(undefined,undefined,media);
   const prepare=process.env.SCH_PC_CACHE==='1'?require('./pc-bank.cjs').prepare:null;
+  const onOutcome=prepare&&process.send?observeReviews(data=>{
+    const file=path.resolve(root,'../review-outcomes.json');
+    fs.writeFileSync(file+'.tmp',data);
+    fs.renameSync(file+'.tmp',file);
+  }):undefined;
   const worker=queue({db,questions,stamp:()=>FieldValue.serverTimestamp(),time:t=>Timestamp.fromMillis(t),includeBacklog,
     decide:prepare?async(input,...args)=>{await prepare(input.q);return decide(input,...args);}:decide,checkRelease,
-    daily,perUser});
+    daily,perUser,onOutcome});
   const send=await require('./alerts.cjs').setup(db);
   const since=await worker.start();
   const stop=watch(db,worker,since,send,()=>{
@@ -169,4 +191,4 @@ if(require.main===module)start().catch(e=>{
   console.error('Startup failed:',known.includes(e.message)?e.message:(e.code||'check Firestore credentials or network'));
   process.exit(1);
 });
-module.exports={watch,media,load,releaseGuard};
+module.exports={watch,media,load,releaseGuard,observeReviews};
