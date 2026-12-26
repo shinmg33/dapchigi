@@ -406,14 +406,14 @@
   }
 
   function updateLetterSelection(card,item) {
-    const count=pending[itemKey(item)]?.length||0, needed=item.answer.length;
+    const count=pending[itemKey(item)]?.length||0;
     const meter=card.querySelector('.letter-count'), submit=card.querySelector('.letter-submit');
-    if(meter)meter.textContent=count+' / '+needed+'개 선택';
-    if(submit)submit.disabled=count!==needed;
+    if(meter)meter.textContent=count+'개 선택';
+    if(submit)submit.disabled=count<2;
   }
 
   function submitMulti(item) {
-    if(item.choiceLabels && pending[itemKey(item)]?.length!==item.answer.length)return;
+    if(item.choiceLabels && item.answer.length>1 && (pending[itemKey(item)]?.length||0)<2)return;
     if (item.answer.length && !visibleRecord(item) && pending[itemKey(item)]?.length) grade(item, pending[itemKey(item)]);
   }
 
@@ -1111,7 +1111,7 @@
 
     const list = el("ol", { class: "choices" });
     if(item.choiceLabels && multi && !graded)card.append(el('div',{class:'letter-guide'},[
-      el('strong',{},'복수 선택 · '+item.answer.length+'개 고르기'),
+      el('strong',{},'복수 선택 · 2개 이상 고르기'),
       el('span',{class:'letter-count',role:'status'},'')
     ]));
     if (ox) card.append(el('p',{class:'no-choices'},'각 문장의 O 또는 X를 선택하고 해설에서 답을 확인하세요.'));
@@ -1174,7 +1174,7 @@
     }
     if (!graded && multi) {
       actions.append(el("button", { type: "button", class:item.choiceLabels?'letter-submit':'', onclick: () => submitMulti(item) },
-        `채점 (${item.answer.length}개 고르기)`));
+        item.choiceLabels?'선택한 답 채점하기':`채점 (${item.answer.length}개 고르기)`));
     }
     if (!graded && (!prefs.reveal || blindReview() || retrying.has(itemKey(item)))) {
       actions.append(el("button", { type: "button", class: "ghost", onclick: () => togglePeek(item) },

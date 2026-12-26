@@ -155,12 +155,14 @@
         }
         const count=value.selected.length, needed=item.answer.length;
         let message=needed>1?`${count}/${needed}개 선택`:count?`${window.SCHReviewedBank.names(item,value.selected)} 선택`:'선지를 고른 뒤 제출';
+        const letters=item.choiceLabels && needed>1;
+        if(letters)message=`${count}개 선택 · 2개 이상 고르기`;
         if(!needed)message=count?`${window.SCHReviewedBank.names(item,value.selected)} 선택 · 원문 확인`:'원문 해설로 답 확인';
         if(review)message=`${needed?'정답 '+window.SCHReviewedBank.names(item,item.answer):'원문 해설로 답 확인'} · ${count?'내 선택 '+window.SCHReviewedBank.names(item,value.selected):'선택 기록 없음'}`;
         if(summary.textContent!==message)summary.textContent=message;
         action.hidden=review;
         action.textContent=needed?'답안 제출':'해설 확인';
-        action.disabled=Boolean(needed&&(needed>1?count!==needed:!count));
+        action.disabled=letters?count<2:Boolean(needed&&(needed>1?count!==needed:!count));
         dock.hidden=false;
         // Keep the largest reserved space during this page visit, avoiding a
         // scroll/show/hide feedback loop at the document's bottom.
