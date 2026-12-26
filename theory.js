@@ -3,6 +3,7 @@
  const index=globalThis.DAPCHIGI_THEORY_INDEX, $=id=>document.getElementById(id);
  const base=new URL(location.protocol==='file:'?'./kmle/':index.base,location.href);
  const books=new Map(index.books.map(b=>[b.id,b])), entries=Object.entries(index.entries);
+ $('theoryCounts').textContent = books.size + '과목 · ' + entries.length.toLocaleString('ko-KR') + '개 이론';
  const CACHE='dapchigi-kmle-v1';let current=null,generation=0,controller=null;
  const from=new URL(location.href).searchParams.get('from');
  if(from&&/^[a-z0-9_]+:[a-z0-9-]+$/i.test(from)){

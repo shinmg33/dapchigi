@@ -1,6 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
 const C=require('../content-core.js'),F=require('../filters.js');
+const {historical}=require('./bank-cohort.cjs');
 const s=fs.readFileSync(require.resolve('../data.js'),'utf8');
 const bank=JSON.parse(s.slice(s.indexOf('{'),s.lastIndexOf('}')+1));
 function original(id){
@@ -12,7 +13,7 @@ const load=id=>C.sourceQuestion(original(id));
 
 
 C.restoreExams(bank.subjects);
-const pm=bank.subjects.find(s=>s.id==='pm').items.map(q=>C.sourceQuestion({...q,sid:'pm'}));
+const pm=bank.subjects.find(s=>s.id==='pm').items.map(q=>C.sourceQuestion({...q,sid:'pm'})).filter(historical);
 const exams=pm.filter(q=>q.source.includes('직업환경의학'));
 const byNo=n=>pm.find(q=>q.no===String(n));
 const groups=C.occupationalIndex(pm);

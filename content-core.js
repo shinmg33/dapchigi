@@ -2736,7 +2736,7 @@
     if(patch.learnerExplanation&&!Object.hasOwn(patch,'originalAnswerText'))patch.originalAnswerText=patch.learnerExplanation;
     return {...q,...patch,importBasis:q.importBasis||[q.stem,q.choices,q.answer],pageReviewed:true};
   }
-  function insertReviewedExams(subjects){
+  function insertReviewedExams(subjects, groupSource){
     for(const subject of subjects){
       const seen=new Set(subject.items.map(q=>String(q.no)));
       for(let i=subject.items.length-1;i>=0;i--){
@@ -2755,19 +2755,23 @@
           return item;
         });
         subject.items.splice(i+1,0,...extra);
-        globalThis.SCHSubjects?.insertSplit?.(subjects,parent,extra);
+        globalThis.SCHSubjects?.insertSplit?.(groupSource,parent,extra);
       }
     }
   }
 
   function restoreExams(subjects){
+    // Views retain the original array as their lookup key. Restore only raw
+    // subjects, while inserting their newly split rows in those same views.
+    const groupSource = subjects;
+    subjects = subjects.filter(subject => subject.compiledBankSchema !== 1);
     restoreBoxedExams(subjects);
     restoreEyeExams(subjects);
     restoreSurgeryExams(subjects);
     restoreExtraSurgery(subjects);
     restoreOccupationalImports(subjects);
     restoreAnesthesiaExams(subjects);
-    insertReviewedExams(subjects);
+    insertReviewedExams(subjects, groupSource);
     const items=subjects.find(s=>s.id==='pm')?.items;
     const index=items?.findIndex(q=>String(q.no)==='424');
     if(index==null||index<0||items.some(q=>q.no==='424-1'))return;

@@ -4,6 +4,7 @@ global.window={};
 require('../data.js');
 const groups=require('../subject-groups.js');
 const filters=require('../filters.js');
+const {historical}=require('./bank-cohort.cjs');
 const views=groups.group(window.DAPCHIGI.subjects);
 const all=groups.unique(views);
 const view=id=>views.find(s=>s.id===id);
@@ -36,9 +37,9 @@ test('course term, record identity and original paper grade stay independent',()
     assert.ok(view(q.alsoIn).items.includes(q));
     assert.equal(groups.find(views,q.alsoIn,groups.cursor(q,q.alsoIn)),q);
   }
-  assert.equal(all.length,9497);
-  assert.equal(view('neuro').items.length,55);
-  assert.equal(view('ns').items.length,524);
+  assert.equal(all.filter(historical).length,9497);
+  assert.equal(view('neuro').items.filter(historical).length,55);
+  assert.equal(view('ns').items.filter(historical).length,524);
   const history={ns:{26:{ok:true}}};
   for(const sid of ['neuro','ns'])assert.equal(groups.completion(view(sid),history).solved,1);
   assert.equal(groups.completion({items:all},history).solved,1);

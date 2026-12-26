@@ -28,6 +28,7 @@ from tools.neuro_supplement import apply_neuro_supplement
 from tools.exam_repairs import apply_exam_repairs
 from tools.exam_tags import apply_exam_tags
 from tools.exam_variants import apply_exam_variants
+from tools.pdf_intake_registry import integrate
 
 ROOT = Path(__file__).parent
 CONTENT = ROOT / "content"
@@ -258,7 +259,8 @@ def main() -> None:
     apply_exam_repairs(subjects)
     apply_exam_tags(subjects)
     apply_exam_variants(subjects, catalog)
-    js = "window.DAPCHIGI = " + json.dumps({"subjects": subjects, 'sourceDocuments': catalog}, ensure_ascii=False) + ";\n"
+    data = integrate(ROOT, {"subjects": subjects, 'sourceDocuments': catalog})
+    js = "window.DAPCHIGI = " + json.dumps(data, ensure_ascii=False) + ";\n"
     (ROOT / "data.js").write_text(js, encoding="utf-8", newline="\n")
 
 

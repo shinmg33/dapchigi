@@ -1,5 +1,23 @@
 # KMLE 이론 통합 (1.4.0, 1.4.1 연결 재검토)
 
+## 내용정리 원본이 갱신됐을 때
+
+SCH에서 읽는 자료는 KMLE Library의 필기 이론이다. `shinmg33/KMLE-dictionary`에는 앱 코드가 있고, 실제 데이터는 설치본의 `data/dataset` 또는 `app/public/_data`에 있다. SCH의 목차와 연결 정보는 이 저장소에, 공개 본문과 미디어는 옆의 `shinmg33/dapchigi-kmle`에 보관한다. 새 자료를 반영할 때 두 저장소의 작업 복사본을 함께 준비한다.
+
+업데이트된 설치 ZIP 하나로 갱신하려면 SCH 폴더에서 다음 명령을 실행한다.
+
+```powershell
+python tools/update_kmle.py --source "D:\Downloads\KMLE-Library-Setup.zip" --library "..\dapchigi-kmle"
+```
+
+압축이 풀린 설치 폴더나 정규화된 데이터 폴더도 같은 `--source` 자리에 넣을 수 있다. ZIP에서는 필기 이론 목차가 가리키는 본문과 그 본문에서 쓰는 미디어만 임시로 꺼낸다. 참고할 국시내용 링크, 개념노트 즐겨찾기와 이론 주소는 기존 단원 ID를 유지한다. 새로 생긴 단원은 목차·검색에 반영되고, 기존 문항의 검토된 연결은 보존한다.
+
+작업은 변경된 단원과 미디어를 비교하고, 출처·내부 링크·파일 해시와 기존 문항 연결 대상을 검사한 뒤 SCH의 목차·출처·오프라인 버전을 갱신한다. 변경된 본문은 새 파일 경로를 사용하므로 이전에 설치한 앱에서도 당시 판을 읽을 수 있다. 실제 공개 반영은 **이론 저장소의 파일을 먼저 배포하고, 해당 판을 확인한 뒤 SCH 변경을 배포**한다.
+
+이론 자료가 새로 배포되면 이론 저장소의 **Prepare SCH patch from published theory** 작업이 새 판을 확인하고, SCH에 변경이 필요하면 패치를 첨부한다. 패치를 적용할 때는 SCH 최신 main에서 `git apply --check kmle-theory-update.patch`로 확인한 후 `git apply kmle-theory-update.patch`를 실행한다.
+
+다른 기기에서 이미 준비한 이론 저장소를 받았다면 `--source`를 생략한다. 변경 내용을 먼저 확인하려면 `python tools/refresh_kmle_theory.py check --library ../dapchigi-kmle`를 사용한다. SCH 저장소의 **Prepare KMLE theory update** 작업으로 특정 공개 브랜치·태그·커밋을 다시 검사할 수도 있다. 내용정리 원본이 로컬에서만 바뀌었다면 먼저 위의 `--source` 명령으로 이론 파일을 준비한다.
+
 ## 자료 범위
 
 사용자가 제공한 KMLE-dictionary의 README에 수록된 필기 20과목, 711개 이론을 통합했다. 로컬 자료의 이론 JSON과 실제 본문이 참조하는 이미지·표만 읽었다. `problems/`와 기출 해설 데이터는 가져오지 않으며, 별도 CPX/OSCE 실기 78개 항목도 이번 필기 이론 범위에 포함하지 않는다.

@@ -8,7 +8,7 @@ class ReleaseParts(unittest.TestCase):
     def test_separate_application_questions_and_images(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
-            names = ['index.html', 'data.js', 'kmle-links.js', 'image-sizes.js', 'sw.js']
+            names = ['index.html', 'data.js', 'kmle-links.js', 'image-sizes.js', 'proofreading.js', 'sw.js']
             for name in names:
                 (root / name).write_bytes(b'original\n')
 

@@ -68,7 +68,7 @@
           const label=document.createElement('span');label.textContent=`그림 ${index+1} 확대`;button.append(label);
           button.addEventListener('click',()=>zoom(media));figures.append(button);
         });
-        item.choices.forEach((text,index)=>{
+        SCHProofreading.display(item).choices.forEach((text,index)=>{
           const n=index+1;
           const media=item.choiceMedia?.[n],missing=item.choiceMediaMissing?.includes(n);
           for(const [container,full] of [[numbers,false],[choices,true]]) {

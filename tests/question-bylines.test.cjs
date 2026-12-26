@@ -1,6 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),test=require('node:test'),fs=require('node:fs');
 const C=require('../content-core.js');
+const {historical,assertActiveIds}=require('./bank-cohort.cjs');
 const text=fs.readFileSync(require.resolve('../data.js'),'utf8');
 const bank=JSON.parse(text.slice(text.indexOf('{'),text.lastIndexOf('}')+1));
 const questions=require('../tools/review-worker/start.cjs').load();
@@ -51,17 +52,17 @@ test('Audit all displayed stems, source titles and searchable question copies fo
     for(const field of ['stem','source','originalQuestionText','header','headerHtml']){
       const s=q[field]||'';
       assert.doesNotMatch(s,/\(\s*(?:해\s*설\s*자\s*:|출제교수|작성자\s*:?\s*\d{2}\s|검토자?\s*:)/,key);
-      if(['su','an'].includes(q.sid)&&['stem','originalQuestionText'].includes(field)){
+      if(historical(key)&&['su','an'].includes(q.sid)&&['stem','originalQuestionText'].includes(field)){
         for(const token of s.matchAll(/\(([가-힣]{3})\)/g))
           assert.ok(['원위부','동영상','게실염','미복원','미수록'].includes(token[1]),key+' unreviewed annotation');
       }
     }
-    if(q.stemGaps)gaps++;
+    if(q.stemGaps&&historical(key))gaps++;
     if(q.stemGaps||q.sid==='su'||q.sid==='an'){
       assert.equal(C.questionText(q,q.searchText),q.searchText,key);
       assert.equal(C.questionText(q,q.stem),q.stem,key);
     }
   }
   assert.equal(gaps,15);
-  assert.equal(questions.size,9662);
+  assertActiveIds(questions.keys());
 });

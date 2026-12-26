@@ -93,10 +93,9 @@ class TheoryHTML(HTMLParser):
         return ''.join(self.output)
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--dataset',type=Path,required=True); p.add_argument('--library',type=Path,required=True)
-    args = p.parse_args(); src = args.dataset.resolve(); dest = args.library.resolve()
+def import_dataset(src, dest):
+    """Render the authorized theory dataset into dest; return catalog and provenance."""
+    src, dest = src.resolve(), dest.resolve()
     dest.mkdir(parents=True,exist_ok=True)
     indexes = {slug:json.loads((src/slug/'index.json').read_text(encoding='utf8')) for slug in BOOKS}
     # Preserve original book ordering. Never copy problemIds or problem counts.
@@ -104,7 +103,11 @@ def main():
     ids = {}
     for slug in slugs:
         for c in indexes[slug]['chapters']:
-            for tid in c['theoryIds']: ids.setdefault(str(tid),f'{slug}/{tid}')
+            for tid in c['theoryIds']:
+                if not re.fullmatch(r'[1-9][0-9]*', str(tid)):
+                    raise ValueError(f'{slug}: invalid theory ID {tid!r}')
+                if ids.setdefault(str(tid), f'{slug}/{tid}') != f'{slug}/{tid}':
+                    raise ValueError(f'{slug}: ambiguous cross-book theory ID {tid}')
     result = {'version':'','base':'../dapchigi-kmle/','books':[],'entries':{},'assets':{}}
     provenance = {'repository':'https://github.com/shinmg33/KMLE-dictionary','authorizedOn':'2026-12-03',
                   'scope':'KMLE written-exam theory only; no problems, solutions, or CPX/OSCE', 'sources':{}}
@@ -115,6 +118,8 @@ def main():
         result['books'].append(book)
         for tid in sorted({tid for c in idx['chapters'] for tid in c['theoryIds']}):
             source = src/slug/'theories'/f'{tid}.json'; raw = source.read_bytes(); data = json.loads(raw)
+            if 'id' in data and str(data['id']) != str(tid):
+                raise ValueError(f'{slug}/{tid}: source theory ID does not match the chapter')
             key = f'{slug}/{tid}'; assets = set()
             def copy_media(url):
                 if not url.startswith('/media/'): raise ValueError(f'{key}: non-local theory media {url}')
@@ -137,15 +142,25 @@ def main():
             result['entries'][key] = {'title':data['title'],'book':slug,'chapters':chapters,'file':script,'files':sorted(assets),
                                       'bytes':sum((dest/a).stat().st_size for a in assets),'headings':headings}
             provenance['sources'][key] = {'sha256':hashlib.sha256(raw).hexdigest(),'internalLinks':sorted(parser.links)}
-    assert len(result['entries']) == 711
+    if not ids or len(result['entries']) != len(ids):
+        raise ValueError('Missing or duplicated theory entries')
     result['version'] = hashlib.sha256(json.dumps(result,ensure_ascii=False,sort_keys=True).encode()).hexdigest()[:16]
-    (ROOT/'theory-index.js').write_text('globalThis.DAPCHIGI_THEORY_INDEX = '+json.dumps(result,ensure_ascii=False)+';\n',encoding='utf8')
-    (ROOT/'content/kmle-provenance.json').write_text(json.dumps(provenance,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
-    (dest/'library.json').write_text(json.dumps({'version':result['version'],'books':len(slugs),'theories':len(ids),'assets':result['assets']},ensure_ascii=False),encoding='utf8')
-    (dest/'.nojekyll').touch()
     total = sum((dest/a).stat().st_size for a in result['assets'])
-    assert total < 1_000_000_000
-    print(f"Imported {len(slugs)} books, {len(result['entries'])} theories, {len(result['assets'])} files, {total/1e6:.1f} MB; no question data.")
+    if total >= 1_000_000_000:
+        raise ValueError('KMLE theory library exceeds the Pages size budget')
+    return result, provenance
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--dataset',type=Path,required=True); p.add_argument('--library',type=Path,required=True)
+    args = p.parse_args(); dest = args.library.resolve()
+    if __package__:
+        from .refresh_kmle_theory import prepare, apply_release
+    else:
+        from refresh_kmle_theory import prepare, apply_release
+    prepare(ROOT,args.dataset,dest)
+    print(json.dumps(apply_release(ROOT,dest),ensure_ascii=False))
 
 
 if __name__ == '__main__': main()

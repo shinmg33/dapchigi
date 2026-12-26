@@ -11,9 +11,13 @@ function risks(q){
  const {stem:s,choices:c,answer:a}=q,raw=q.originalQuestionText||'',problems=[];
  if(q.answerFragment||fragments.has(C.key(q.sid,q.no)))return [];
  if(R.detectLetterChoices(q))problems.push('unparsed-letter-choices');
- if(q.choiceLabels&&(q.choiceLabels.length!==c.length||!a.length||
-    c.some((t,i)=>q.choiceLabels[i]!==R.label(q,i+1))||
-    String(R.letterKey(q.answerText,q.choiceLabels))!==String(a)))problems.push('invalid-letter-key');
+ if(q.choiceLabels){
+   const validLabels=q.choiceLabels.length===c.length&&c.every((_,i)=>q.choiceLabels[i]===R.label(q,i+1));
+   const validKey=q.intakeKind==='ungraded'
+     ? q.manualReview===true&&q.flag===true&&a.length===0&&!q.answerText
+     : a.length>0&&String(R.letterKey(q.answerText,q.choiceLabels))===String(a);
+   if(!validLabels||!validKey)problems.push('invalid-letter-key');
+ }
  if(c.length&&c.some(t=>/(?:정답|해설|답)\s*[:：]|(?:^|\n)-{20,}|복원된 보기|(?:정답|답)\s*[1-5]번.{0,4}\/\s*ref\./i.test(t)))problems.push('choice-boundary');
  if(c.length>1&&c.every(t=>/기술하시오[.]?$/.test(t)))problems.push('written-subparts');
  if(c.length&&s.includes(' / ')&&/(?:#17|부인과, 기타|\/ 풀이)$/.test(s))problems.push('suffix');
