@@ -5,6 +5,28 @@ on:
 permissions:
   contents: read
 jobs:
+  theory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: sch
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: shinmg33/dapchigi-kmle
+          path: dapchigi-kmle
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Verify the reader, updates, source ZIP and published theory files
+        working-directory: sch
+        run: |
+          python3 -m unittest discover -s tests -p 'test_kmle*.py'
+          python3 -m unittest discover -s tests -p 'test_refresh_kmle_theory.py'
+          python3 tools/refresh_kmle_theory.py check --library ../dapchigi-kmle
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 25

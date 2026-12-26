@@ -5,6 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 import sys
+import subprocess
 
 TOOLS = Path(__file__).resolve().parents[1] / "tools"
 sys.path.insert(0, str(TOOLS))
@@ -155,6 +156,30 @@ class IntakeTest(unittest.TestCase):
         intake.write_stage(self.pdf,meta,self.stage)
         with self.assertRaisesRegex(ValueError,"Unknown original subject"):
             intake.admit(self.stage,self.pdf,self.root)
+
+    def test_ingest_resumes_review_stage_and_rejects_changed_source_or_metadata(self):
+        meta = dict(self.meta,expectedNumbers=["1","2","3"])
+        metadata = self.work/"meta.json"
+        metadata.write_bytes(intake.canonical(meta))
+        command = [sys.executable,"-B",str(TOOLS/"pdf-intake.py"),"ingest",str(self.pdf),"--meta",str(metadata),
+                   "--out",str(self.stage),"--root",str(self.root)]
+        for _ in range(2):
+            result = subprocess.run(command,capture_output=True,text=True,check=False)
+            self.assertEqual(result.returncode,2,result.stderr)
+            self.assertEqual(json.loads(result.stdout)["status"],"needs-review")
+            self.assertFalse((self.root/"content/intake").exists())
+        original = (self.stage/"intake.json").read_bytes()
+        metadata.write_bytes(intake.canonical(self.meta))
+        result = subprocess.run(command,capture_output=True,text=True,check=False)
+        self.assertEqual(result.returncode,1)
+        self.assertIn("metadata differs",result.stderr)
+        metadata.write_bytes(intake.canonical(meta))
+        make_pdf(self.pdf,self.lines+["Q3. Short answer: describe the third label.","Answer: delta"])
+        result = subprocess.run(command,capture_output=True,text=True,check=False)
+        self.assertEqual(result.returncode,1)
+        self.assertIn("differs from PDF replay",result.stderr)
+        self.assertEqual((self.stage/"intake.json").read_bytes(),original)
+        self.assertFalse((self.root/"content/intake").exists())
 
 
 if __name__ == "__main__":

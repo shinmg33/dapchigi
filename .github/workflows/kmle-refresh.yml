@@ -1,0 +1,44 @@
+name: Prepare KMLE theory update
+on:
+  workflow_dispatch:
+    inputs:
+      library_ref:
+        description: 'Published dapchigi-kmle branch, tag or commit'
+        type: string
+        default: main
+        required: true
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: sch
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: shinmg33/dapchigi-kmle
+          ref: ${{ inputs.library_ref }}
+          path: dapchigi-kmle
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Verify the published theory data and prepare the SCH changes
+        working-directory: sch
+        run: |
+          python3 tools/update_kmle.py --library ../dapchigi-kmle
+          if ! git diff --quiet; then
+            git diff --binary -- theory-index.js content/kmle-provenance.json offline-data.js version.json > "$RUNNER_TEMP/kmle-theory-update.patch"
+            echo 'The verified SCH update is attached as a patch.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'SCH already matches the published theory library.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kmle-theory-update
+          path: ${{ runner.temp }}/kmle-theory-update.patch
+          if-no-files-found: ignore

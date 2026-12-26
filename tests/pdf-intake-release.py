@@ -76,9 +76,11 @@ def main():
         doc = "sch-intake-ci"
         meta.write_text(json.dumps(dict(documentId=doc,sid="pm",source="Temporary regression PDF",expectedCount=2)),encoding="utf-8")
         python = sys.executable
-        run(root,python,"-B","tools/pdf-intake.py","extract",pdf,"--meta",meta,"--out",stage)
-        run(root,python,"-B","tools/pdf-intake.py","admit",stage,"--pdf",pdf)
-        run(root,python,"-B","tools/prepare_bank.py","--write")
+        command = [python,"-B","tools/pdf-intake.py","ingest",pdf,"--meta",meta,"--out",stage]
+        run(root,*command)
+        first_release = (root/"version.json").read_bytes()
+        run(root,*command)
+        assert (root/"version.json").read_bytes() == first_release
         run(root,python,"-B","tools/prepare_bank.py")
         assert digest(baseline.read_bytes()) == before
         record = json.loads((root/"content/intake"/f"{doc}.json").read_bytes())

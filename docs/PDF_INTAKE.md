@@ -21,15 +21,14 @@
 
 ```sh
 python -m pip install -r requirements.txt
-python tools/pdf-intake.py extract /private/exam.pdf --meta /private/exam.json --out /private/exam-stage
-python tools/pdf-intake.py admit /private/exam-stage --pdf /private/exam.pdf --root .
-python tools/prepare_bank.py --write
-python tools/prepare_bank.py
+python tools/pdf-intake.py ingest /private/exam.pdf --meta /private/exam.json --out /private/exam-stage
 ```
 
-`extract`는 새 폴더에 문항 후보, 페이지별 WebP, 원문 해시, 검사 결과를 기록한다. 종료 코드 0은 모든 예정 번호가 분류됐다는 뜻이고, 2는 원문 대조가 필요하다는 뜻이다. 1은 입력이나 실행 오류다. 검수자는 단계 폴더의 `intake.json`에서 `diagnostics`와 원문 페이지를 대조할 수 있다.
+`ingest` 한 번으로 문항 후보를 추출하고, 원본 PDF로 재현한 결과와 대조해 등록한 뒤 `prepare_bank.py --write`로 학습 데이터·편집 허용 ID·오프라인 목록·예방의학 문항집을 생성하고 검사한다. 결과는 현재 개발 체크아웃에 반영된다. 다른 체크아웃이 대상이면 `--root 경로`를 지정한다. 앱 배포와 미니PC 반영은 기존 배포 절차에서 진행한다.
 
-`admit`은 같은 PDF를 다시 읽고 문항과 그림을 재생성해 단계 폴더와 대조한다. 추출·등록은 같은 Python 환경에서 진행한다. 통과한 문항의 등록표는 `content/intake/<documentId>.json`, 공개 가능한 페이지 그림은 `assets/sources/<documentId>/`에만 생긴다. 원본 PDF나 계정 정보는 추가하지 않는다. `prepare_bank.py --write`가 학습 데이터·편집 허용 ID·오프라인 목록·예방의학 문항집을 생성한다. 앱 배포와 미니PC 반영은 프로젝트의 기존 절차를 따른다.
+종료 코드 0은 등록과 빌드 검사가 끝났다는 뜻이다. 2이면 저장소에 등록하지 않고 단계 폴더의 `intake.json`에 `diagnostics`와 원문 페이지를 남긴다. 1은 입력이나 실행 오류다. 원본 PDF와 메타데이터가 같으면 같은 명령을 재실행할 수 있다. 이때 단계 자료를 원본에서 다시 계산해 대조한다. 입력이나 검토 좌표를 바꿨다면 새 단계 폴더를 지정한다. 등록 후 빌드가 실패한 경우 표시된 오류를 해결하고 같은 명령을 재실행하면 기존 등록표를 사용해 빌드를 다시 검사한다.
+
+통과한 문항의 등록표는 `content/intake/<documentId>.json`, 공개 가능한 페이지 그림은 `assets/sources/<documentId>/`에 생긴다. 원본 PDF와 단계 폴더는 저장소 밖에 보관한다. 검수용 후보만 만들 때는 `ingest` 자리에 `extract`를 쓴다. 추출과 등록은 같은 Python 환경에서 진행한다.
 
 ## 분류·채점 기준
 
@@ -62,6 +61,6 @@ python tools/prepare_bank.py
 3. 텍스트가 없는 스캔은 원문 대조 후 해당 영역에 `"transcript": ["인쇄된 발문", "① 첫 보기", "② 둘째 보기"]`처럼 줄 단위로 옮긴다. 기계 판독 텍스트가 있는 경우 줄바꿈만 재정렬할 수 있다. 아무 글자·그림도 없는 영역의 전사는 거부된다. 원문 누락·스캔의 OCR 정확성은 사람이 대조한다.
 4. 답이 불확실한 객관식은 `"ungradedNumbers": ["7"]`로 명시하면 선지를 보존하고 자동 채점에서 제외한다. 문제 이미지에 채점 표시가 인쇄됐다면 `"markedSourceNumbers": ["7"]`로 지정해 풀이 후에만 해당 문제 원문을 보여 준다. 공통 그림 중에 정답이 노출되는 경우 안전한 공통 영역을 다시 지정한다.
 5. 같은 과목의 별도 회차에서 같은 발문과 선지가 실제로 반복됐다면 `"repeatOf": {"7": {"no": "기존문항번호", "reason": "해당 회차의 독립 출제임을 대조한 근거"}}`를 지정한다. 같은 PDF를 두 이름으로 등록할 수 없다.
-6. 수정한 메타데이터로 새 단계 폴더에 `extract`를 다시 실행한다. 문제·해설 영역의 범위, 전체 인쇄 번호, 정답, 화면에서의 보기·이미지 위치를 대조한다. 원본 추출 파일이나 `intake.json`의 상태만 바꾸면 재생성 검사에서 등록이 거부된다.
+6. 수정한 메타데이터로 새 단계 폴더에 `ingest`를 다시 실행한다. 문제·해설 영역의 범위, 전체 인쇄 번호, 정답, 화면에서의 보기·이미지 위치를 대조한다. 원본 추출 파일이나 `intake.json`의 상태만 바꾸면 재생성 검사에서 등록이 거부된다.
 
 추가 회귀검사는 `python tests/pdf-intake.py`로 실행한다. 테스트가 만드는 시험지와 이미지는 임시 폴더 안에서 삭제된다.

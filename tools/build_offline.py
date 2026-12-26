@@ -41,6 +41,26 @@ def fingerprints(root, files, assets, app_version):
                 appHash=app.hexdigest()[:16], questionHash=questions.hexdigest()[:16])
 
 
+def refresh_fingerprints(root=ROOT):
+    """Refresh an app-only release against the already built question media list."""
+    path = root / 'offline-data.js'
+    prefix = 'globalThis.DAPCHIGI_OFFLINE = '
+    source = path.read_text(encoding='utf-8').strip()
+    if not source.startswith(prefix) or not source.endswith(';'):
+        raise ValueError('Unexpected offline inventory format')
+    inventory = json.loads(source[len(prefix):-1])
+    app_version = json.loads((root / 'package.json').read_text(encoding='utf-8'))['version']
+    release = fingerprints(root, FILES, inventory['assets'], app_version)
+    inventory.update(release)
+    for file, value in (
+        (path, prefix + json.dumps(inventory, ensure_ascii=False) + ';\n'),
+        (root / 'version.json', json.dumps(release) + '\n'),
+    ):
+        if file.read_text(encoding='utf-8') != value:
+            file.write_text(value, encoding='utf-8', newline='\n')
+    return release
+
+
 def main():
     data = json.loads((ROOT / 'data.js').read_text(encoding='utf-8').removeprefix('window.DAPCHIGI = ').rstrip(';\n'))
     assets, subjects = {}, {}

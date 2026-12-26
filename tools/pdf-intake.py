@@ -3,6 +3,7 @@ import argparse
 import json
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 from collections import defaultdict
@@ -340,8 +341,24 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
-def write_stage(pdf, meta, output):
-    require(not output.exists(), "Use a fresh staging directory")
+def verify_stage(stage, meta, report):
+    require(not stage.is_symlink() and not any(p.is_symlink() for p in stage.rglob("*")), "Staging links are not accepted")
+    require(canonical(read_json(stage/"meta.json")) == canonical(meta), "Stage metadata differs; choose a fresh directory")
+    require(canonical(read_json(stage/"intake.json")) == canonical(report), "Stage differs from PDF replay")
+    media = report["registration"]["mediaSha256"]
+    require({p.relative_to(stage).as_posix() for p in stage.rglob("*") if p.is_file()} ==
+            set(media) | {"intake.json", "meta.json"}, "Unexpected or missing staged file")
+    for name, expected in media.items():
+        require(digest(inside(stage,name).read_bytes()) == expected, f"{name}: source image mismatch")
+
+
+def write_stage(pdf, meta, output, *, resume=False):
+    if output.exists():
+        require(resume, "Use a fresh staging directory")
+        with tempfile.TemporaryDirectory() as temp:
+            report = extract(pdf,meta,Path(temp))
+            verify_stage(output,meta,report)
+            return report
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as temp:
         draft = Path(temp)/"draft"
@@ -359,13 +376,9 @@ def admit(stage, pdf, root):
         replay = Path(scratch)
         report = extract(pdf, meta, replay)
         require(report["status"] == "ready", f"Needs original-page review: {report['diagnostics']}")
-        require(canonical(read_json(stage/"intake.json")) == canonical(report), "Stage differs from PDF replay")
+        verify_stage(stage,meta,report)
         record = report["registration"]
         assets = set(record["mediaSha256"])
-        require(not any(p.is_symlink() for p in stage.rglob("*")), "Staging links are not accepted")
-        require({p.relative_to(stage).as_posix() for p in stage.rglob("*") if p.is_file()} ==
-                assets | {"intake.json", "meta.json"}, "Unexpected or missing staged file")
-        validate(record, stage)
         doc = record["documentId"]
         with admission_lock(root):
             text = (root/"data.js").read_text(encoding="utf-8").strip()
@@ -401,13 +414,29 @@ def admit(stage, pdf, root):
     return doc
 
 
+def ingest(pdf, meta, stage, root):
+    report = write_stage(pdf,meta,stage,resume=True)
+    if report["status"] == "ready":
+        # Admission is durable. If a build fails its derived files are rolled
+        # back by prepare_bank.py, and the same command resumes without duplicate IDs.
+        admit(stage,pdf,root)
+        try:
+            subprocess.run([sys.executable,"-B","tools/prepare_bank.py","--write"],cwd=root,check=True)
+        except (subprocess.CalledProcessError,OSError) as error:
+            raise ValueError("PDF registered; build verification failed. Fix the build and rerun ingest with the same stage.") from error
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action",required=True)
-    stage = sub.add_parser("extract")
-    stage.add_argument("pdf",type=Path)
-    stage.add_argument("--meta",type=Path,required=True)
-    stage.add_argument("--out",type=Path,required=True)
+    for name in ("ingest","extract"):
+        stage = sub.add_parser(name)
+        stage.add_argument("pdf",type=Path)
+        stage.add_argument("--meta",type=Path,required=True)
+        stage.add_argument("--out",type=Path,required=True)
+        if name == "ingest":
+            stage.add_argument("--root",type=Path,default=Path(__file__).resolve().parents[1])
     apply = sub.add_parser("admit")
     apply.add_argument("stage",type=Path)
     apply.add_argument("--pdf",type=Path,required=True)
@@ -417,7 +446,11 @@ def main():
         if args.action == "admit":
             print("Registered", admit(args.stage, args.pdf, args.root.resolve()))
         else:
-            report = write_stage(args.pdf, read_json(args.meta), args.out)
+            meta = read_json(args.meta)
+            if args.action == "ingest":
+                report = ingest(args.pdf,meta,args.out,args.root.resolve())
+            else:
+                report = write_stage(args.pdf,meta,args.out)
             print(json.dumps(dict(status=report["status"], pdfSha256=report["registration"]["sourceDocument"]["sha256"],
                                   questions=len(report["registration"]["items"]),diagnostics=report["diagnostics"]),ensure_ascii=False))
             return 0 if report["status"] == "ready" else 2

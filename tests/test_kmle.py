@@ -3,7 +3,7 @@ import hashlib
 from pathlib import Path
 import re
 import unittest
-from tools.import_kmle_theory import TheoryHTML, safe_style
+from tools.import_kmle_theory import BOOKS, TheoryHTML, safe_style
 
 ROOT=Path(__file__).resolve().parent.parent
 
@@ -21,8 +21,10 @@ class KMLETheory(unittest.TestCase):
 
     def test_only_theory_and_resolvable_navigation(self):
         index=self.index
-        self.assertEqual(len(index['books']),20)
-        self.assertEqual(len(index['entries']),711)
+        self.assertEqual({b['id'] for b in index['books']}, set(BOOKS))
+        catalog = {key for b in index['books'] for c in b['chapters'] for key in c['theories']}
+        self.assertEqual(catalog, set(index['entries']))
+        self.assertTrue(all(any(c['theories'] for c in b['chapters']) for b in index['books']))
         self.assertNotIn('book-226',{b['id'] for b in index['books']})
         for b in index['books']:
             self.assertNotIn('problemIds',str(b))
