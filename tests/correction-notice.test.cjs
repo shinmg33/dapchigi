@@ -18,7 +18,7 @@ async function fixture(cache) {
   })};
   const window = {
     DAPCHIGI:{subjects:[{id:'ob',items:[{no:115,stem:'Q',choices:['A','B'],answer:[1]}]}]},
-    DAPCHIGI_CLOUD:{projectId:'test'}, SCHContentCore:core, firebase,
+    DAPCHIGI_CLOUD:{projectId:'test'}, SCHContentCore:core, SCHReviewedBank:require('../reviewed-bank.js'), firebase,
     addEventListener(){},
     dispatchEvent(e) { if (e.type === 'sch:corrections-applied') notices++; }
   };

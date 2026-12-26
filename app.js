@@ -533,7 +533,8 @@
     return layouts.filter(layout=>layout.end<=end);
   }
   function readingZone(item, zone) {
-    return Object.hasOwn(item.priorReading || {}, zone) ? 'audit-' + zone : zone;
+    while (Object.hasOwn(item.priorReading || {}, zone)) zone = 'audit-' + zone;
+    return zone;
   }
   function stemZone(item) {
     return readingZone(item,item.learnerPreviousQuestion ? 'learner-stem' : item.questionRevision ? 'revised-stem' : 'stem');

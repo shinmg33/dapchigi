@@ -100,9 +100,11 @@ function inspectBank(root,postprocess=x=>x){
     if(!pages.length&&!q.sourceImages?.length)review('no-question-source');
     if(!answerPages.length&&!q.sourceAnswerImages?.length&&!q.sourceCombined)review('no-answer-source');
     if(!q.sourceCombined&&pages.length&&answerPages.length&&pages.at(-1).src===answerPages[0].src){
-      const p=pages.at(-1).rect,a=answerPages[0].rect;
+      // The same asset may have been clipped in PDF points and in bitmap pixels.
+      const p=pages.at(-1).rect, scale=pages.at(-1).size;
+      const a=answerPages[0].rect?.map((v,i)=>v*scale?.[i%2]/answerPages[0].size?.[i%2]);
       // Columns on the same page can share y coordinates without overlapping.
-      if(Math.min(p[2],a[2])-Math.max(p[0],a[0])>0){
+      if(p&&a&&Math.min(p[2],a[2])-Math.max(p[0],a[0])>0){
         if(Math.min(p[3],a[3])-Math.max(p[1],a[1])>15)review('overlapping-source-regions');
         if(a[1]-p[3]>50)review('uncovered-source-gap');
       }

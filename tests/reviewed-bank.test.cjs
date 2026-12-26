@@ -45,10 +45,24 @@ test('Source transcriptions, split keys and uncertain answers',()=>{
   assert.match(get('og~330').stem,/HSIL/);
   assert.equal(get('og~330').choices.length,5);
   assert.deepEqual(get('og~330').answer,[2]);
+  assert.ok(get('og~330').priorReading.stem);
+  assert.ok(q.priorReading['ch-2']&&q.priorReading['source-explain']);
+  assert.ok(get('pm~918').priorReading['recovered-explain']);
+  for(const [id,page] of [['pedi~823',430],['su~658',328]]){
+    const [region]=get(id).questionFigureRegions;
+    assert.equal(region.page,page);
+    assert.ok(region.rect[3]>region.rect[1]&&region.rect[2]>region.rect[0]);
+  }
   for(const id of ['su~350','og~34','ns~90','ns~321','em~417','em~525','em~547','pedi~1355','pedi~890'])
     assert.deepEqual(get(id).answer,[],id);
   for(const id of ['uro~359','pedi~197'])assert.ok(get(id).answerFragment,id);
   assert.ok(get('ob~154').answerFigures.length&&get('ns~457').answerFigures.length);
+  for(const id of ['rm~150','ps~21']){
+    assert.deepEqual(get(id).images,[]);
+    assert.ok(get(id).images_a.length);
+  }
+  for(const id of ['lm4~pdf-0129','ps~352-1'])assert.ok(get(id).answerFigures.length,id);
+  assert.ok(get('uro~267').images_a.includes('assets/img/uro/p0268_1.webp'));
   for(const id of ['pm~769','pm~773','pm~776','pm~783','pm~786','pm~790','pm~869','pm~918']){
     const a=get(id),b=get('pm~'+(Number(a.no)+1));
     assert.ok(!a.recoveredExplanation,id);
@@ -65,6 +79,8 @@ test('Reject regressions across every published import, including source text an
   assert.equal(audit.count,audit.distinct);
   assert.equal(audit.count,bank.size);
   assert.deepEqual(audit.items.filter(q=>q.errors.length),[]);
+  for(const id of ['ent~183-1','uro~305','uro~305-1','uro~320'])
+    assert.ok(!audit.items.find(q=>q.id===id).review.includes('overlapping-source-regions'),id);
   for(const code of ['answer-in-choice','answer-in-stem','table-as-options','source-grade','source-year','broken-glyph','merged-option','second-exam-in-question','printed-answer-disagrees'])
     assert.deepEqual(audit.items.filter(q=>q.review.includes(code)),[],code);
   const {counts,errors,flags}=rendered.inspect();

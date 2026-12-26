@@ -41,7 +41,7 @@ test('offline cache cannot reinstate the misread table, and later written edits 
   const old={sid:raw.sid,no:raw.no,basis,enabled:true,revision:1,answerMode:'replace',answers:[2],
     choices:raw.choices,reason:'종전 해석',explanation:'②',references:[]};
   const item=structuredClone(raw);
-  const window={DAPCHIGI:{subjects:[{id:'pm',items:[item]}]},SCHContentCore:C,dispatchEvent(){}};
+  const window={DAPCHIGI:{subjects:[{id:'pm',items:[item]}]},SCHContentCore:C,SCHReviewedBank:require('../reviewed-bank.js'),dispatchEvent(){}};
   vm.runInNewContext(fs.readFileSync(require.resolve('../content-client.js'),'utf8'),{
     window,localStorage:{getItem:()=>JSON.stringify([old])},CustomEvent:class {}
   });

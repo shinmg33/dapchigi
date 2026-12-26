@@ -30,6 +30,7 @@
     "em~525":["664-1x70ljf",{"answer":[],"answerText":"","answerResolution":{"note":"원문 258쪽은 ①과 ②를 모두 후보로 기록했습니다. 영상 없이 복원자의 기억만 남아 있습니다. 단일 정답을 확정하기 어려워 자동 채점을 보류합니다."},"stem":"85세 여자가 화장실에서 미끄러지는 낙상을 당해 응급실에 내원하였다. 골절 부위는?","questionNotice":"골반 X선 사진이 복원되지 않았습니다. 복원자가 기억한 소견은 해설에서 확인하세요.","edit":[151,151,"\n\n복원자 기억: 두덩결합이 어긋나고 우측 대퇴 전자간 골절이 있는 골반 X선, 원본 영상 미복원"]}],
     "em~547":["1742-p0613d",{"answer":[],"answerText":"","answerResolution":{"note":"원문 268쪽은 ③ 또는 ④로 기록했습니다. 해설에서도 복원된 조건에 따라 분류가 달라진다고 설명합니다. 단일 정답을 확정하기 어려워 자동 채점을 보류합니다."}}],
     "eye~pdf-0149":["215-1kvmd34",{"stem":"다음은 각막을 생체염색한 사진이다. (사진없음)\n1. 초록색으로 염색된 사진에서 1)사용된 시약과 2)염색된 조직을 기술하시오.\n2. 붉게 염색된 사진에서 1)사용된 시약과 2)염색된 조직을 기술하시오","choices":[],"shortAnswer":true,"manualReview":true,"flag":false}],
+    "lm4~pdf-0129":["743-1sicng",{"answerFigures":[{"src":"assets/sources/lm4/p0071.webp","page":71,"rect":[46,982,441,1052],"size":[744,1052]}]}],
     "ns~109":["1110-12x51bq",{"sourceTables":{}}],
     "ns~121":["736-1wllmtq",{"edit":[395,404,""]}],
     "ns~122":["1475-b2ofqz",{"edit":[96,106,""]}],
@@ -143,6 +144,7 @@
     "pedi~561":["666-1lw52wj",{"sourceAnswerPages":[{"src":"assets/sources/pedi/p0302.webp","page":302,"rect":[0,519.5,595.44,580],"size":[595.44,841.92]}],"edit":[169,180,""]}],
     "pedi~702":["899-c7vij2",{"edit":[201,207,""]}],
     "pedi~811":["946-gsbogt",{"edit":[8,21,""]}],
+    "pedi~823":["1487-5ibxyi",{"questionFigureRegions":[{"src":"assets/sources/pedi/p0430.webp","page":430,"rect":[34.63,61.99,167.84,192.65],"size":[595.44,841.92]}]}],
     "pedi~890":["2313-hgwtxb",{"stem":"[원문 예상 복원]\n14세 여자가 자주 피곤하여 병원에 왔다. 월경과다증이 있으며 자주 배가 아팠다고 하였다. 결막은 창백하였고, 목에 덩이, 간과 지라는 만져지지 않았으나 배꼽 아래 누름 통증이 있었다. 혈액검사에서 혈색소 8.0 g/dL, 적혈구용적률 24%, 백혈구와 혈소판은 정상이었고, 말초혈액펴바름검사에서 저염색성의 작은 적혈구, 다양한 크기와 모양의 적혈구, 정상 백혈구가 관찰되었다. 추가 검사 없이 경구 철분제를 투여하였고, 이후 증상이 호전되며 혈색소가 8.5 g/dL로 상승하였다. 다음으로 옳은 것은?","choices":["쿰즈 검사","골수 검사","혈색소 전기영동","삼투압 취약성 검사","(추가 검사 없이) 철결핍빈혈로 확진"],"manualReview":true,"sourcePages":[{"src":"assets/sources/pedi/p0460.webp","page":460,"rect":[0,47.18,595.44,379.82],"size":[595.44,841.92]},{"src":"assets/sources/pedi/p0461.webp","page":461,"rect":[0,86,595.44,240],"size":[595.44,841.92]}],"sourceAnswerPages":[{"src":"assets/sources/pedi/p0460.webp","page":460,"rect":[0,379.82,595.44,841.92],"size":[595.44,841.92]},{"src":"assets/sources/pedi/p0461.webp","page":461,"rect":[0,30,595.44,78],"size":[595.44,841.92]},{"src":"assets/sources/pedi/p0461.webp","page":461,"rect":[0,241,595.44,301],"size":[595.44,841.92]}],"edit":[1103,1460,"\n[예상 복원 풀이]"]}],
     "pedi~935":["535-f4ldoe",{"sourceAnswerPages":[{"src":"assets/sources/pedi/p0482.webp","page":482,"rect":[0,362.06,595.44,399],"size":[595.44,841.92]}],"edit":[59,74,""]}],
     "pm~122":["632-nxvkyf",{"sourceAnswerPages":[{"src":"assets/sources/pm/p0057.webp","page":57,"rect":[0,419,594.75,455],"size":[594.75,842.25]}],"originalQuestionText":"직접전파에 해당하는 것은?\n① 오염된 음식을 먹고 세균성 이질에 감염된 경우\n② 말라리아 모기에게 물려서 말라리아에 감염된 경우\n③ 인플루엔자 환자의 기침 시 비말에 의해 감염된 경우\n➃ HIV 감염자가 사용한 면도기를 사용하다 감염된 경우\n⑤ 분변에 오염된 지하수를 통해 노로 바이러스에 감염된 경우","sourcePages":[{"src":"assets/sources/pm/p0057.webp","page":57,"rect":[0,289.05,594.75,419],"size":[594.75,842.25]}],"edit":[0,18,"위 해설 참고.\n답: 3"]}],
@@ -161,12 +163,15 @@
     "pm~869":["2177-u85093",{"recoveredExplanation":"","sourceAnswerPages":[{"src":"assets/sources/pm-10/p0001.webp","page":1,"rect":[0,617,595.32,775],"size":[595.32,841.92]}],"sourceTables":{},"sourcePages":[{"src":"assets/sources/pm-10/p0001.webp","page":1,"rect":[0,603.35,595.32,617],"size":[595.32,841.92]}],"edit":[0,890,"1) 생태학적 연구\n장점 : 간편성, 신속성, 경제성 외 폭넓은 활용 가능성\n단점 : 자료자체의 불완전성, 생태학적 오류, 원인 요인과 질병 발생간의 선후관계 불명확\n2) 단면연구\n장점 : 비용, 노력, 시간적으로 경제적 연구설계, 지역사회 보건사업 기획 시 유용, 질병의 자연사나 규모를 모를 때 유용, 서서히 진행되어 발\n생시점 불분명하거나 진단까지 시간이 많이 걸리는 경우 적합\n단점 : 선택적 생존 바이어스 유발, 유병기간이 긴 환자가 짧은 환자에 비해 상대적으로 많이 포함, 질병 수준이나 위험요인의 노출 수준이\n드문 경우 단면연구 부적절\n3) 환자- 대조군 연구\n장점 : 비용과 시간의 효율성, 윤리적 문제 적음, 후향적 자료모아 연구할 수 있어 간편, 희귀 질환 연구, 긴 잠복기 질병 연구에 적합\n단점 : 선택 바이어스, 오분류 바이어스, 부정확한 정보 수집으로 인한 기억 소실 바이어스, 회상 바이어스"]}],
     "pm~915":["1747-1rkrvwx",{"sourceTables":{"question":[{"start":163,"end":307,"mode":"source","region":{"page":15,"rect":[70,675,525,769],"size":[595.32,841.92],"src":"assets/sources/pm-12/p0015.webp"}}]}}],
     "pm~918":["2129-k9ef5",{"recoveredExplanation":"","sourceTables":{},"sourceAnswerPages":[{"src":"assets/sources/pm-12/p0018.webp","page":18,"rect":[0,261.58,595.32,477],"size":[595.32,841.92]}],"edit":[370,633,""]}],
+    "ps~21":["672-npdq7i",{"images":[],"images_a":["assets/img/ps/p0021_1.webp","assets/img/ps/p0021_2.webp"]}],
     "ps~223":["771-pn1yj8",{"sourceAnswerPages":[{"src":"assets/sources/ps/p0082.webp","page":82,"rect":[0,384,595.28,417],"size":[595.28,841.89]}],"sourcePages":[{"src":"assets/sources/ps/p0082.webp","page":82,"rect":[0,277.68,595.28,384],"size":[595.28,841.89]}],"edit":[5,15,""]}],
     "ps~320":["602-1ow6hzt",{"stem":"수지의 재접합에 대한 내용이다. 틀린 내용은?","choices":["소아에서는 수지절단의 경우 반드시 재접합술을 고려해야 한다.","혈관을 문합할 때 긴장이 심한 경우 정맥이식을 해서 긴장되지 않도록 한다.","일반적으로 동맥 1개에 정맥 2개의 비율로 봉합해준다.","일반적으로 신전건보다 굴곡건을 먼저 봉합한다.","절단지는 생리식염수나 링거액으로 적셔서 싼 다음 플라스틱 백이나 용기에 넣어서 봉합한 다음 섭씨 4도의 물이나 얼음물로 그 주위를 채워서 보관한다."]}],
+    "ps~352-1":["815-18rl4ob",{"answerFigures":[{"src":"assets/sources/ps/p0126.webp","page":126,"rect":[34,661,460,784],"size":[595.28,841.89]}]}],
     "ps~409":["695-1cts8m4",{"edit":[5,70,""]}],
     "ps~454":["1209-1khxzlo",{"edit":[3,11,"1번 (22-20)\n같은 해설을 쓰는 앞 문항(23-17, 22-17)의 답은 2번입니다."]}],
     "ps~75":["897-btazg",{"stem":"20세 남성이 이태원에서 친구들과 술을 마시다가 다쳐서 응급실에 내원하였다. 성형외과 레지던트 1년차가 환자를 진찰하였을 때, 환자는 복시 및 왼쪽 안와 통증을 호소하였다. 다음은 환자가 내원 후 찍은 CT 소견이다. 레지던트 1년차가 다음으로 해야 하는 것은?","edit":[162,162,"\n\n(Lt. orbit 아래에 BOF 명확하게 보였음)"]}],
     "rm~111":["1474-86ac4b",{"source":"2025 3학년 재활의학 / 번호 미상","header":"**[2025 3학년 재활의학 / 번호 미상] (유사 기출: 23-05, 22-26, 21-26) 정답: ④ (요역동학검사)**"}],
+    "rm~150":["1265-134vi5u",{"images":[],"images_a":["assets/img/rm/p0150_1.webp"]}],
     "rm~169":["1606-s1zm23",{"source":"2025 3학년 재활의학 / 번호 미상","header":"**[2025 3학년 재활의학 / 번호 미상] (유사 기출: 23-19, 20-21, 19-05, 18-13, 17-30, 16-01, 15-11, 12-1-03) 정답: ④ (보툴리눔 독소 주사와 연속 석고고정)**"}],
     "rm~175":["1559-46goq0",{"source":"2025 3학년 재활의학 / 번호 미상","header":"**[2025 3학년 재활의학 / 번호 미상] (유사 기출: 23-03, 22-18, 21-17) 정답: ② (저탄력 붕대로 압박한다.)**"}],
     "rm~218":["974-1l9gfuk",{"source":"2025 3학년 재활의학 / 번호 미상","header":"**[2025 3학년 재활의학 / 번호 미상] (유사 기출: 23-22, 22-01, 21-14, 20-16, 18-04) 정답: 연하재활**"}],
@@ -184,6 +189,7 @@
     "su~487":["1746-11rerwe",{"choices":["가, 나, 다","가, 다","나, 라","라","가, 나, 다, 라"]}],
     "su~492":["4283-jt4wui",{"choices":["가, 나, 다","가, 다","나, 라","라","가, 나, 다, 라"]}],
     "su~57":["1421-n9yple",{"edit":[721,735,""]}],
+    "su~658":["1586-m31cs4",{"questionFigureRegions":[{"src":"assets/sources/su/p0328.webp","page":328,"rect":[71,97.8,481,208.5],"size":[595.32,841.92]}]}],
     "su~696":["1148-13923kr",{"edit":[10,24,""]}],
     "su~82":["1016-1tkaaej",{"edit":[208,217,""]}],
     "su~877":["1636-3sctqj",{"stem":"다음 중 팽대부(Ampulla of Vater) 주위암의 설명 중 옳은 것을 고르시오.","choices":["팽대부종양은 선종(adenoma)이라 하더라도 성장을 하면서 담도폐쇄, 췌장염 등을 일으킬 수 있지만, 임종으로 전환되거나 이미 감춰진 암종이 있을 가능성이 없으므로 팽대부종양은 암종이든 선종이든 치료가 필요하지 않다.","팽대부암의 예후는 다른 췌두부암이나 원위부담도암에 비하여 양호하여 stage I 의 5 년 생존률은 40-70% 정도로 보고되고 있다.","팽대부암의 경우 항암치료나 방사선에 잘 반응하여 림프절 전이가 있더라도 내시경유두절제술(endoscopic papillectomy) 또는 경십이지장팽대부절제술 (transduodenal ampullectomy) 등으로 최소한의 절제를 한 후, 항암치료나 방사선 치료를 하는 것이 표준 치료이다.","내시경 역행담췌관 조영술에서 담관의 모든 확장은 드물고, 담도 끝에서 총담관 쪽으로만 폐쇄성 충만 결손이 보인다면 팽대부암을 강력하게 의심할 수 있다.","2cm 이하의 작은 팽대부종양이나 팽대부암의 국소 침윤 정도를 평가하는 데 있어서는 MRI 가 내시경초음파검사와 관강내 세경초음파검사(intraductal ultrasonography)보다 효과적이다."]}],
@@ -191,6 +197,7 @@
     "su~902-2":["1193-cjo52x",{"edit":[11,25,""]}],
     "uro~143":["729-1e4iy2k",{"choices":["요역동학 검사 후 수술적 치료를 권유한다.","배뇨일지, 요실금 검사 후 생활 습관 개선과 약물적 치료를 권한다.","경과 관찰한다.","(원문 공란)","수술적 치료가 가장 효과적이다."]}],
     "uro~208":["777-1ob5hu",{"sourceAnswerPages":[{"src":"assets/sources/uro/p0080.webp","page":80,"rect":[0,214.94,595.2,841.92],"size":[595.2,841.92]}],"edit":[225,235,""]}],
+    "uro~267":["1995-1j595jr",{"images_a":["assets/img/uro/p0268_1.webp"]}],
     "uro~275":["625-1whsw9a",{"answerText":"4","edit":[3,3,"\n2학년 신장요로생식학 9-5 비뇨기계 손상 1032p. 해설 참고 – 문제가 똑같음.\n3학년 비뇨기과학 21-8 풀이 참고\n답: ④"]}],
     "uro~279":["546-1nuntur",{"answerText":"2","edit":[3,3,"\n3학년 비뇨기과학 본시 15-13 해설 참고\n답: ② 음경백막의 파열"]}],
     "uro~351":["1768-1y9tmw6",{"stem":"아래 각 문항에 대해서 가장 가능성 있는 진단명을 답가지 중에서 골라 답안지의 해당 칸에 표시하시오.\nR4. 2세 된 남아가 우측 음낭이 커지는 증상으로 내원하였다. 신체검사에서 우측 음낭 내 고환 위쪽에 3cm크기의 압통이 없고 단단하지 않은 종물이 만져녔다. 가장 가능성이 큰 질환 한 가지를 고르시오.","choices":["가. 물정삭증","나. 급성부고환염","다. 덩굴정맥류","라. 고환곁자취꼬임","마. 잠복고환","바. 고환암","사. 고환꼬임","아. 정액낭"],"answer":[1],"answerText":"1","manualReview":false,"flag":false,"edit":[591,617,"→ (2) 1cm 이내 + 나이 : 가, 마\n→"]}],
@@ -213,6 +220,12 @@
     if(!row||q.adminCorrection||q.sourceAudit||signature(q)!==row[0])return q;
     const {edit,...fields}=JSON.parse(JSON.stringify(row[1]));
     const next={...q,...fields,sourceAudit:row[0]};
+    // Retain the pre-edit text under the precise zone used by older clients.
+    function remember(zone,text){
+      if(!text)return;
+      while(Object.hasOwn(next.priorReading||{},zone))zone='audit-'+zone;
+      next.priorReading={...next.priorReading,[zone]:text};
+    }
     if(edit){
       const [from,to,insert]=edit, text=C.explanationOf(q);
       if(from<0||from>to||to>text.length)return q;
@@ -220,13 +233,22 @@
       next.originalAnswerText=next.learnerExplanation;
       delete next.questionExplanation;
       delete next.recoveredExplanation;
-      next.priorReading={...q.priorReading,'learner-explain':text};
+      remember(q.learnerExplanation?'learner-explain':q.questionExplanation?'question-explain':
+        q.recoveredExplanation?'recovered-explain':'source-explain',text);
     }
     if(fields.stem!==undefined||fields.choices||fields.answer){
       next.importBasis=q.importBasis||[q.stem,q.choices,q.answer];
       next.header=q.source;
       next.headerHtml='';
       if(fields.stem!==undefined||fields.choices){
+        const prefix=q.learnerPreviousQuestion?'learner-':q.questionRevision?'revised-':'';
+        const after=next.learnerPreviousQuestion?'learner-':'revised-';
+        if(q.stem!==next.stem||prefix!==after)remember(prefix+'stem',q.stem);
+        q.choices.forEach((choice,i)=>{
+          const old=q.questionRevision==='pm-424-mcq'?'':q.editorialPreviousChoices&&q.editorialPreviousChoices[i]!==choice?'editorial-':prefix;
+          const current=next.editorialPreviousChoices&&next.editorialPreviousChoices[i]!==next.choices[i]?'editorial-':after;
+          if(choice!==next.choices[i]||old!==current)remember(old+'ch-'+i,choice);
+        });
         next.originalQuestionText=fields.originalQuestionText||[next.stem,...next.choices].join('\n');
         next.questionRevision='review-'+row[0];
         next.searchText='';
