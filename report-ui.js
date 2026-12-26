@@ -1117,7 +1117,7 @@
     const popup=get('.rp-proposal');
     const localId=(r,p)=>key(r)+'~spacing~'+received(r)+'~'+updated(r)+'~'+p.revision;
     function showComparison(r){
-      const question=api.questions.get(key(r)),applied=appliedFor(r),raw=applied||proposalFor(r)||reviewDraft(r);
+      const applied=appliedFor(r),raw=applied||proposalFor(r)||reviewDraft(r);
       const p=raw&&{...raw,stem:C.questionText(r,raw.stem),beforeStem:C.questionText(r,raw.beforeStem)};
       const id=p?.localSpacing?localId(r,p):p?key(r)+'~'+(p.id||'recovery-'+(api.corrections.get(key(r))?.revision||0))+(applied?'~applied':''):'';
       const local=!!p?.localSpacing&&!p.id, canApprove=local||waitingForVote(r);
@@ -1129,6 +1129,7 @@
         return;
       }
       if(displayed!==id){
+        const question=api.questions.get(key(r));
         if(popup.contains(document.activeElement))get('header button').focus({preventScroll:true});
         displayed=id;panel.scrollTop=0;
         const removed=p.explanation&&p.before?.startsWith(p.explanation+'\n')&&changedFields(p)==='해설'
