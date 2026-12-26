@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "count": 9662,
+  "subjects": [
+    {
+      "id": "pedi",
+      "title": "소아청소년과 (2026 Renewal 21 서브노트)",
+      "count": 1393,
+      "sha256": "bf142e470c013df8d25585db0f9fc166e0b1401b71b1b199f6dfbf621b2c9cd6"
+    },
+    {
+      "id": "em",
+      "title": "응급의학과 (2026 Renewal 21 서브노트)",
+      "count": 607,
+      "sha256": "2886ab53c844cfe64f47d5837e7466c446e53f4028c61414de37f91cc41b9308"
+    },
+    {
+      "id": "og",
+      "title": "부인과 (2026 Renewal)",
+      "count": 783,
+      "sha256": "e4053e5adbaa34763905dd9170a72b6fecccad8714b05d1a385269fca642f5e0"
+    },
+    {
+      "id": "ob",
+      "title": "산과 (2026 Renewal)",
+      "count": 540,
+      "sha256": "c8414c2dd1d94ff58e39fd3ecaea58514d7353e08bac06e7df89bc468c43ccf2"
+    },
+    {
+      "id": "su",
+      "title": "외과 (2026 Renewal)",
+      "count": 1010,
+      "sha256": "dc00c312bbfd7261e319d0351cae4ed27d8532963d56220cb8d9d2c1b3774a26"
+    },
+    {
+      "id": "ps",
+      "title": "성형외과학 (2026 Renewal)",
+      "count": 517,
+      "sha256": "c19922b500dc8ff93671841190aba547483c4168135ccec6b06708bfd9fe403e"
+    },
+    {
+      "id": "pm",
+      "title": "예방·직업환경의학 (~2017 합본)",
+      "count": 1043,
+      "sha256": "384c488957d116d45542fb1502befd43a807eb3a8a9614f3878b66380ab541c5"
+    },
+    {
+      "id": "path",
+      "title": "부천 병리학 (2026 Renewal)",
+      "count": 102,
+      "sha256": "47f0dba7f07fa349c508eaf50c0a4e777e40179f597afc0bb0f7720265685dd5"
+    },
+    {
+      "id": "ent",
+      "title": "이비인후과학 (2026 Renewal)",
+      "count": 333,
+      "sha256": "58584963982cced4fe02c90f76a98214b5e4175ff97407f5cc2d7162984ea66d"
+    },
+    {
+      "id": "derm",
+      "title": "피부과학 (2026 Renewal)",
+      "count": 392,
+      "sha256": "47eaa2f3c27c53a4daa02672c9621a4630a60d50e76a421e87defbb208166169"
+    },
+    {
+      "id": "uro",
+      "title": "비뇨의학과 (2026 Renewal)",
+      "count": 393,
+      "sha256": "b6e65f092ce6660f760fabe4e97b0b72c593d177f7b2b4814883b131ea51e158"
+    },
+    {
+      "id": "ns",
+      "title": "신경외과 (2026 Renewal)",
+      "count": 528,
+      "sha256": "ac5540fa416183605d225fabc16e91721fa4674f5c265db2c0f7c61b77a1e23b"
+    },
+    {
+      "id": "rm",
+      "title": "재활의학과 (2026 Renewal)",
+      "count": 300,
+      "sha256": "99887c720d06b0a4ca4265454b3ffb38dd3d03d7b3d87c823c6d2d5142cdcdd2"
+    },
+    {
+      "id": "cs",
+      "title": "흉부외과 (2026 Renewal)",
+      "count": 111,
+      "sha256": "9f03ccf2db79c333852eff5e801024593e6cd6c865446bd5133df436ea374d05"
+    },
+    {
+      "id": "an",
+      "title": "마취통증의학 (2026 원문)",
+      "count": 348,
+      "sha256": "aee774f56265e257e5ce68ea63f4b354570ed5aea5f5eb76f91cde64796b980a"
+    },
+    {
+      "id": "eye",
+      "title": "안과학 (2026 원문)",
+      "count": 462,
+      "sha256": "52bc6eaf4f8e40b4cb648e92de9e5e9daa6d4de39540a01dead193a0f510a2da"
+    },
+    {
+      "id": "lm2",
+      "title": "진단검사의학 2학년 (2026 원문)",
+      "count": 123,
+      "sha256": "3fd7ba944d0b630753f175850a4e770fc568d1e244bb719053b1ba08bdd8ce3c"
+    },
+    {
+      "id": "lm3",
+      "title": "진단검사의학 3학년 (2026 원문)",
+      "count": 92,
+      "sha256": "1b7114e28d7727fbae6856021101cb88e0b67c76dcfe776144cc5e056efac142"
+    },
+    {
+      "id": "lm4",
+      "title": "진단검사의학 4학년 (2026 원문)",
+      "count": 133,
+      "sha256": "fc8ea19fc72ca665431f92f037dfdf3a7a7c7fb88ab6d48b5b0866c161ea65ec"
+    },
+    {
+      "id": "os",
+      "title": "정형외과학 (2026 원문)",
+      "count": 379,
+      "sha256": "0f1404fe86f40d8646d267d4f899b346c8f12d3e2fb8d94fb84384d9d666eac5"
+    },
+    {
+      "id": "path_cheonan1",
+      "title": "천안 병리학 (원문)",
+      "count": 26,
+      "sha256": "6664283ab94c1b239cda3c705601a640eea56cb5d5f549134076921cd6e8a406"
+    },
+    {
+      "id": "path_cheonan2",
+      "title": "천안 병리학 사진 (원문)",
+      "count": 17,
+      "sha256": "0665e5c0842370ce5e396d5671a06b5c0762c6197c6dc5c6b827ccf2ad214a8c"
+    },
+    {
+      "id": "neuro",
+      "title": "신경과",
+      "count": 30,
+      "sha256": "fb3788bace62e97bb4ce1e484d933c3dfd50c462c456ae8318eb3141cbd4e9c0"
+    }
+  ],
+  "sourcesSha256": "371370974634f3e0b009b51b573529c7d532a6df0dbad2b1e403929b12c0205f",
+  "revisions": {},
+  "bundleSha256": "e25202bd264bd02c54b387e41934edc8bbc145e34d974ea711090b488ea2ab95"
+}

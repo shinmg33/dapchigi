@@ -75,7 +75,7 @@ async function exercise(browser){
     const url=new URL(route.request().url()),file=url.pathname.slice(1);
     const script=body=>route.fulfill({contentType:'application/javascript',body});
     if(url.origin!=='https://demo.invalid'){network.push(url.origin);return route.abort();}
-    if(file==='data.js')return script('window.DAPCHIGI='+JSON.stringify({subjects:[{id:'ob',title:'산과',items:[
+    if(file==='question-bank.js')return script('window.DAPCHIGI='+JSON.stringify({subjects:[{id:'ob',title:'산과',items:[
       {no:115,source:'산과 본시험',stem:'가상 문항',answer:[1],choices:['가','나'],originalAnswerText:'첫 번째 보기'}]}]}));
     if(file==='vendor/firebase.js')return script('('+fixture.toString()+')();');
     if(['usage.js','cloud-config.js','study-assets.js'].includes(file))return script('');

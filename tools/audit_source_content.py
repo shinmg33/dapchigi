@@ -21,7 +21,9 @@ def main():
     parser.add_argument('--pdf', action='store_true')
     parser.add_argument('--supplement-dir', type=Path, help='Folder containing the three original neurology papers')
     args=parser.parse_args()
-    data=json.loads((ROOT/'data.js').read_text(encoding='utf-8').removeprefix('window.DAPCHIGI = ').rstrip(';\n'))
+    # PDF replay follows the original importer. The ordinary source audit covers the current bank.
+    file = 'data.js' if args.pdf else 'question-bank.js'
+    data=json.loads((ROOT/file).read_text(encoding='utf-8').removeprefix('window.DAPCHIGI = ').rstrip(';\n'))
     result={'scope':'source extraction and page coverage; not independent medical review','subjects':{},'documents':{}}
     for subject in data['subjects']:
         sid=subject['id']; items=subject['items']
@@ -30,7 +32,10 @@ def main():
             assert 'explanationRevision' not in q,(sid,q['no'],'retired AI revision leaked')
             if q.get('legacySource'):assert not q.get('bodyHtml'),(sid,q['no'],'legacy AI leaked')
             doc=data['sourceDocuments'][q['sourceDocument']]
-            assert 1<=q['sourceAnswerStartPage']<=len(doc['pages']), (sid,q['no'])
+            if 'sourceAnswerStartPage' in q:
+                assert 1<=q['sourceAnswerStartPage']<=len(doc['pages']), (sid,q['no'])
+            else:
+                assert q.get('intakeKind') and not q.get('answer') and not q.get('sourceAnswerPages'), (sid,q['no'])
             for field in ['sourcePages','sourceAnswerPages','questionFigureRegions']:
                 for p in q.get(field,[]):
                     assert p['src'] in doc['pages'],(sid,q['no'],p['src'])

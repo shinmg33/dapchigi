@@ -1,59 +1,46 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
 const path = require('node:path');
 const C = require('../content-core.js');
 const {load} = require('../tools/review-worker/start.cjs');
 const {readWebsite, fingerprintWebsite, digest} = require('../tools/bank-build.cjs');
-
+const baseline = require('../bank/baseline-v2.5.4.json');
+const manifest = require('../bank/manifest.json');
+const {assertActiveIds} = require('./bank-cohort.cjs');
 const root = path.resolve(__dirname, '..');
-const pm = JSON.parse(fs.readFileSync(path.join(root, 'bank/pm.json'), 'utf8'));
 
-test('web client consuming the compiled PM subject has identical records, correction bases and display order', async () => {
-  const legacy = readWebsite(root);
-  const pilot = readWebsite(root, {compiledPm: pm});
-  assert.equal(legacy.subjects.find(s => s.id === 'pm').compiledBankSchema, undefined);
-  assert.equal(pilot.subjects.find(s => s.id === 'pm').compiledBankSchema, 1);
-  const expected = await fingerprintWebsite(legacy);
-  const actual = await fingerprintWebsite(pilot);
-  assert.deepEqual(actual.records, expected.records);
-  assert.deepEqual(actual.views, expected.views);
-  assert.deepEqual(actual.sources, expected.sources);
-  assert.equal(actual.count, actual.records.length);
+test('the historical loader still reproduces the frozen website and source map', async () => {
+  const legacy = readWebsite(root,{legacy:true});
+  const frozen = await fingerprintWebsite(legacy);
+  assert.deepEqual(frozen.records, baseline.records);
+  assert.deepEqual(frozen.views, baseline.views);
+  assert.deepEqual(frozen.sources, baseline.sources);
 });
 
-test('headless worker and learner use the same PM IDs, grading, text and correction bases', async () => {
-  const website = readWebsite(root, {compiledPm: pm});
-  const rawWorker = load();
-  const compiledWorker = load(pm);
-  assert.deepEqual([...compiledWorker.keys()], [...rawWorker.keys()]);
-  const browserSectionUpdates = [];
-  for (const [id, current] of compiledWorker) {
-    const previous = rawWorker.get(id);
-    if (current.sid !== 'pm') {
-      assert.equal(digest(current), digest(previous), id);
-      continue;
+test('every compiled subject reaches the learner and worker without another repair pass', async () => {
+  const website = readWebsite(root), bank = load();
+  assert.equal(website.subjects.length, 23);
+  assert.equal(website.views.length, 20);
+  assert.ok(website.subjects.every(s => s.compiledBankSchema === 1));
+  assert.equal(manifest.count, bank.size);
+  assertActiveIds(bank.keys());
+  assert.deepEqual([...bank.keys()], [...website.content.originals.keys()]);
+  for (const [id, q] of bank) {
+    const original = website.content.originals.get(id);
+    assert.equal(await C.basis(q), await website.content.getHash(id), id);
+    const expected = {...original};
+    const src = website.sourceDocuments[original.sourceDocument]?.pages[original.pdfPage-1];
+    if (!expected.sourcePages?.length && src) expected.sourcePages = [{src, page:original.pdfPage}];
+    // Worker materializes HTML-only text. Native DOM parity is checked in Chrome.
+    if (original.bodyHtml && !C.explanationOf(original)) {
+      assert.ok(C.explanationOf(q), id);
+      expected.learnerExplanation = q.learnerExplanation;
     }
-    const displayed = website.content.originals.get(id);
-    assert.ok(displayed, id);
-    // Older headless loading did not run subject-groups.js, which corrects the
-    // final five headings of the preventive medicine export. The pilot does.
-    if (current.section !== previous.section) {
-      assert.equal(previous.section, '치료순응도', id);
-      assert.ok(Number(current.no) >= 498 && Number(current.no) <= 558, id);
-      assert.equal(current.section, displayed.section, id);
-      browserSectionUpdates.push(id);
-    }
-    assert.equal(digest(current), digest({...previous, section:current.section}), id);
-    assert.deepEqual(current.answer, Array.from(displayed.answer), id);
-    assert.deepEqual(current.choices, Array.from(displayed.choices), id);
-    assert.equal(current.gradingVersion, displayed.gradingVersion, id);
-    assert.equal(current.equivalentGradingVersion, displayed.equivalentGradingVersion, id);
-    assert.equal(await C.basis(current), await website.content.getHash(id), id);
+    assert.equal(digest(q), digest(expected), id);
   }
-  assert.equal(browserSectionUpdates.length, 54);
-  assert.equal(compiledWorker.get('pm~78').shortAnswer, true);
-  assert.deepEqual(compiledWorker.get('pm~928-1').choices, Array.from(website.content.originals.get('pm~928-1').choices));
-  assert.deepEqual(compiledWorker.get('ob~461').answer,[1,3]);
+  assert.notEqual(bank.get('pm~498').section, '치료순응도');
+  assert.equal(C.explanationOf(bank.get('an~pdf-0233')), C.explanationOf(website.content.originals.get('an~pdf-0233')));
+  assert.equal(bank.get('pm~78').shortAnswer,true);
+  assert.deepEqual(bank.get('ob~461').answer,[1,3]);
 });

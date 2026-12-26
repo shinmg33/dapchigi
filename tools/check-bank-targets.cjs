@@ -26,6 +26,10 @@ function verify(root) {
   const allowed = allowedQuestion(fs.readFileSync(path.join(root, 'firestore.rules'), 'utf8'));
   for (const key of bank.content.questions.keys()) {
     if (!allowed(key)) throw Error('Firestore rule omits ' + key);
+    for (const suffix of ['-0','-1','0','9','-unknown']) {
+      const other = key + suffix;
+      if (!bank.content.questions.has(other) && allowed(other)) throw Error('Unexpected question ID: ' + other);
+    }
   }
   const source = fs.readFileSync(path.join(root, 'offline-data.js'), 'utf8').trim();
   const offline = JSON.parse(source.slice('globalThis.DAPCHIGI_OFFLINE = '.length, -1));

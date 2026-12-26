@@ -1,95 +1,165 @@
-"""Apply or verify registered PDF inputs and every derived delivery file."""
+"""Build or verify all subjects, grading, report IDs, proofreading and offline assets."""
 import argparse
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
+import tempfile
 
-from build_offline import FILES, fingerprints
 import build_offline
 import discussion_keys
-from pdf_intake_registry import admission_lock, integrate
+from pdf_intake_registry import admission_lock, canonical, digest, inside, require
+from standard_bank import assemble, products, read, editable, revise, addition_form, ID, GRADING
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_PREFIX = 'window.DAPCHIGI = '
 RULE = re.compile(r'function realQuestion\(key\) \{ return (.*?); \}', re.S)
+
+
+def atomic(path, body):
+    if path.exists() and path.read_bytes() == body:
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+        tmp = Path(stream.name)
+        try:
+            stream.write(body)
+            stream.close()
+            os.replace(tmp, path)
+        finally:
+            tmp.unlink(missing_ok=True)
 
 
 def assigned(path, prefix):
     source = path.read_text(encoding='utf-8').strip()
-    if not source.startswith(prefix) or not source.endswith(';'):
-        raise ValueError(f'Unrecognized data format in {path.name}')
+    require(source.startswith(prefix) and source.endswith(';'), f'Unrecognized data format in {path.name}')
     return json.loads(source[len(prefix):-1])
 
 
-def input_order(data):
-    return (list(data['sourceDocuments']), [[q['no'] for q in s['items']] for s in data['subjects']])
+def generated():
+    data, _, revisions = assemble(ROOT)
+    files = products(data, revisions)
+    rules = (ROOT/'firestore.rules').read_text(encoding='utf-8')
+    expression = discussion_keys.pattern(data)
+    updated, n = RULE.subn(lambda m: 'function realQuestion(key) { return ' + expression + '; }', rules)
+    require(n == 1, 'Expected one question-ID rule')
+    files['firestore.rules'] = updated.encode('utf-8')
+    return {ROOT/name: body for name, body in files.items()}
 
 
-def check():
-    data = assigned(ROOT / 'data.js', DATA_PREFIX)
-    before = input_order(data)
-    integrate(ROOT, data)
-    if input_order(data) != before:
-        raise ValueError('Registered PDF inputs differ from data.js; run prepare_bank.py --write')
-    rule = RULE.search((ROOT / 'firestore.rules').read_text(encoding='utf-8'))
-    if not rule or rule[1] != discussion_keys.pattern():
-        raise ValueError('The Firestore question list differs from the question inputs')
-    offline = assigned(ROOT / 'offline-data.js', 'globalThis.DAPCHIGI_OFFLINE = ')
-    version = json.loads((ROOT / 'version.json').read_text(encoding='utf-8'))
-    for manifest in sorted((ROOT / 'content/intake').glob('*.json')):
-        record = json.loads(manifest.read_text(encoding='utf-8'))
-        files = set(offline['subjects'][record['sid']]['files'])
-        for path, sha in record['mediaSha256'].items():
-            if offline['assets'].get(path) != sha[:16] or path not in files:
-                raise ValueError(f'Missing or stale offline source image: {path}')
-    app_version = json.loads((ROOT / 'package.json').read_text(encoding='utf-8'))['version']
-    expected = fingerprints(ROOT, FILES, offline['assets'], app_version)
-    if expected != version or any(offline.get(k) != v for k, v in expected.items()):
-        raise ValueError(f'Stale runtime version; expected {json.dumps(expected)}')
-    subprocess.run(['node', 'tools/bank-build.cjs', 'check'], cwd=ROOT, check=True)
-    subprocess.run(['node', 'tools/build-proofreading.cjs'], cwd=ROOT, check=True)
-    subprocess.run(['node', 'tools/check-bank-targets.cjs'], cwd=ROOT, check=True)
+def check(files=None, inventory=None):
+    for path, body in (files or generated()).items():
+        require(path.is_file() and path.read_bytes().replace(b'\r\n', b'\n') == body,
+                f'Stale {path.name}, run python tools/prepare_bank.py --write')
+    offline = assigned(ROOT/'offline-data.js', 'globalThis.DAPCHIGI_OFFLINE = ')
+    require(offline == (inventory or build_offline.inventory()), 'Offline inventory or asset mismatch')
+    version = {k:v for k,v in offline.items() if k not in ('subjects','assets')}
+    require(read(ROOT/'version.json') == version, 'Version mismatch')
+    for script in (['bank-build.cjs','check'], ['build-proofreading.cjs'], ['check-bank-targets.cjs']):
+        subprocess.run(['node', 'tools/'+script[0], *script[1:]], cwd=ROOT, check=True)
 
 
 def apply():
-    # The registry is authoritative. Only derived files are rewritten. Restore
-    # their previous bytes on any failed step so a retry starts from one build.
-    paths = [ROOT / name for name in (
-        'data.js', 'firestore.rules', 'bank/pm.json', 'offline-data.js', 'version.json', 'proofreading.js')]
-    previous = {p: p.read_bytes() if p.exists() else None for p in paths}
-    data = assigned(paths[0], DATA_PREFIX)
-    old_order = input_order(data)
-    integrate(ROOT, data)
+    files = generated()
+    paths = [*files, ROOT/'proofreading.js', ROOT/'offline-data.js', ROOT/'version.json']
+    previous = {p: p.read_bytes() if p.is_file() else None for p in paths}
     try:
-        if input_order(data) != old_order:
-            body = DATA_PREFIX + json.dumps(data, ensure_ascii=False) + ';\n'
-            paths[0].write_text(body, encoding='utf-8', newline='\n')
-        rules = paths[1].read_text(encoding='utf-8')
-        updated, n = RULE.subn(lambda m: 'function realQuestion(key) { return ' + discussion_keys.pattern() + '; }', rules)
-        if n != 1:
-            raise ValueError('Expected one question-ID rule')
-        if updated != rules:
-            paths[1].write_text(updated, encoding='utf-8', newline='\n')
-        subprocess.run(['node', 'tools/bank-build.cjs', 'compile'], cwd=ROOT, check=True)
+        for path, body in files.items():
+            atomic(path, body)
         subprocess.run(['node', 'tools/build-proofreading.cjs', '--write'], cwd=ROOT, check=True)
-        build_offline.main()
-        check()
+        check(files, build_offline.main())
     except BaseException:
-        for path, old in previous.items():
-            if old is None:
+        for path, body in previous.items():
+            if body is None:
                 path.unlink(missing_ok=True)
-            elif not path.exists() or path.read_bytes() != old:
-                path.write_bytes(old)
+            else:
+                atomic(path, body)
         raise
+
+
+def pretty(value):
+    return (json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
+
+
+def draft(key):
+    _, questions, revisions = assemble(ROOT)
+    require(key in questions, 'Unknown original subject~question ID')
+    q = questions[key]
+    target = inside(ROOT, f'work/{key}.{revisions.get(key, 0)+1:04}.json')
+    require(not target.exists(), f'Draft already exists: {target}')
+    atomic(target, pretty(dict(id=key, baseSha256=digest(canonical(q)), reason='',
+                              gradingReviewed=False, set=editable(q))))
+    print(target)
+
+
+def new_form(key, reference):
+    _, questions, _ = assemble(ROOT)
+    require(reference in questions and key not in questions, 'Unknown reference or reused question ID')
+    form = addition_form(key, questions[reference])
+    target = inside(ROOT, f'work/{key}.add.json')
+    require(not target.exists(), f'Draft already exists: {target}')
+    atomic(target, pretty(form))
+    print(target)
+
+
+def submit(path):
+    data, questions, revisions = assemble(ROOT)
+    edit = read(path)
+    key = edit['id']
+    require(ID.fullmatch(key) and key in questions, 'Unknown question')
+    q = questions[key]
+    before = editable(q)
+    revise(q, edit, data['sourceDocuments'])
+    # Store only deliberately changed fields and the reconfirmed grading key.
+    patch = {k:v for k,v in edit['set'].items() if canonical(before[k]) != canonical(v)}
+    if GRADING & patch.keys():
+        patch['answer'] = edit['set']['answer']
+    edit['set'] = patch
+    target = inside(ROOT, f'content/revisions/{key}/{revisions.get(key, 0)+1:04}.json')
+    install(target, edit)
+
+
+def add(path):
+    item = read(path)
+    key = item['id']
+    require(ID.fullmatch(key), 'Invalid new ID')
+    target = inside(ROOT, f'content/additions/{key}.json')
+    install(target, item)
+
+
+def install(target, edit):
+    require(not target.exists(), 'Registration already exists')
+    atomic(target, pretty(edit))
+    try:
+        apply()
+    except BaseException:
+        target.unlink(missing_ok=True)
+        raise
+    print(f'Applied {target.relative_to(ROOT)}')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--write', action='store_true', help='Regenerate all delivery files in a development checkout')
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--write', action='store_true', help='Regenerate all derived files')
+    modes.add_argument('--draft', metavar='SID~NO', help='Create a local editable revision form')
+    modes.add_argument('--apply', type=Path, help='Verify a completed form, record its changes, and build')
+    modes.add_argument('--add', type=Path, help='Register a missing question from an existing source')
+    modes.add_argument('--new', metavar='SID~SOURCE-N', help='Prepare a new question form using --from')
+    parser.add_argument('--from', dest='reference', metavar='SID~NO', help='Existing question in the same exam')
     args = parser.parse_args()
+    if bool(args.new) != bool(args.reference):
+        parser.error('Use --new SID~SOURCE-N --from SID~NO together')
     with admission_lock(ROOT):
-        if args.write:
+        if args.new:
+            new_form(args.new, args.reference)
+        elif args.draft:
+            draft(args.draft)
+        elif args.apply:
+            submit(args.apply)
+        elif args.add:
+            add(args.add)
+        elif args.write:
             apply()
         else:
             check()

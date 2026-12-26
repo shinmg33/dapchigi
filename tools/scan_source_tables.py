@@ -37,7 +37,7 @@ if __name__=='__main__':
  parser=argparse.ArgumentParser(description='Cache PDF table geometry and cells; does not edit source files.')
  parser.add_argument('--cache',type=Path,default=OUT)
  OUT=parser.parse_args().cache
- data=json.loads((ROOT/'data.js').read_text(encoding='utf-8').removeprefix('window.DAPCHIGI = ').rstrip(';\n'))
+ data=json.loads((ROOT/'question-bank.js').read_text(encoding='utf-8').removeprefix('window.DAPCHIGI = ').rstrip(';\n'))
  files=[file for file in data['sourceDocuments'] if not (OUT/(file+'.json')).exists()]
  with concurrent.futures.ProcessPoolExecutor(max_workers=4) as pool:
   for result in pool.map(scan,[(file,str(OUT))for file in files]):print(result,flush=True)

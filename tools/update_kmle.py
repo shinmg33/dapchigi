@@ -35,7 +35,7 @@ def dataset_source(source):
     # The official installer also contains a question bank. Read only the
     # written-theory catalog, its referenced bodies, and their own media.
     with ZipFile(source) as archive, tempfile.TemporaryDirectory() as temp:
-        root = Path(temp)
+        root = Path(temp).resolve()  # Windows can give TEMP a short path alias.
         names = Counter(archive.namelist())
 
         def take(relative):

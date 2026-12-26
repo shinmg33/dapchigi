@@ -16,7 +16,7 @@ self.addEventListener('notificationclick', event => {
   event.notification.close();
   event.waitUntil(self.clients.openWindow(new URL('admin.html#reviewQueue',base).href));
 });
-const files = ['index.html', 'style.css', 'data.js', 'filters.js', 'study-core.js', 'app.js', 'pwa.js',
+const files = ['index.html', 'style.css', 'question-bank.js', 'filters.js', 'study-core.js', 'app.js', 'pwa.js',
   'offline-data.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
   'vendor/firebase.js', 'cloud-config.js', 'sync-core.js', 'cloud-sync.js', 'floating-answers.js',
   'discussion.js', 'activity.js', 'discussion.css', 'talk-media.js', 'ink-store.js', 'handwriting.js', 'handwriting.css', 'study-tools.js', 'vendor/katex.min.js', 'vendor/mhchem.min.js', 'vendor/katex.min.css', 'vendor/katex-LICENSE.txt', 'content-core.js', 'figure-editor.js', 'concept-notebook.js', 'reading-data.js', 'reading-cards.js', 'content-client.js', 'report-ui.js', 'content.css', 'admin.html', 'admin.js', 'subject-groups.js',

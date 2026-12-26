@@ -3,23 +3,17 @@ const path=require('node:path'),fs=require('node:fs');
 const {login,decideWith,reviewProfile}=require('./codex.cjs');
 const {queue,fresh,beforeActivation,legacyReply,defaultLimits}=require('./queue.cjs');
 const C=require('../../content-core.js');
-const reviewed=require('../../reviewed-bank.js');
 const root=path.resolve(__dirname,'../..');
-function load(compiledPm){
-  const raw=fs.readFileSync(path.join(root,'data.js'),'utf8');
+function load(){
+  const raw=fs.readFileSync(path.join(root,'question-bank.js'),'utf8').replace(/\r\n/g,'\n');
+  const hash=require('node:crypto').createHash('sha256').update(raw).digest('hex');
+  if(hash!==version.bankSha256)throw Error('question-release');
   const data=JSON.parse(raw.replace(/^window\.DAPCHIGI = /,'').replace(/;\s*$/,''));
-  if (compiledPm !== undefined) {
-    if (compiledPm?.schemaVersion !== 1 || compiledPm.subjectId !== 'pm' || !Array.isArray(compiledPm.items))
-      throw Error('Invalid preventive medicine pilot bank');
-    const subject = data.subjects.find(s => s.id === 'pm');
-    subject.items = structuredClone(compiledPm.items);
-    subject.compiledBankSchema = 1;
-  }
+  if(data.schemaVersion!==1 || !data.count || !Array.isArray(data.subjects))throw Error('question-release');
   globalThis.DAPCHIGI={sourceDocuments:data.sourceDocuments};
-  C.restoreExams(data.subjects);
   const questions=new Map();
-  for(const s of data.subjects)for(const item of s.items){
-    const q = s.compiledBankSchema === 1 ? item : reviewed.apply(C.sourceQuestion({...item,sid:s.id}));
+  for(const s of data.subjects)for(const q of s.items){
+    if(s.compiledBankSchema!==1||q.sid!==s.id||questions.has(C.key(s.id,q.no)))throw Error('question-release');
     const src=data.sourceDocuments?.[q.sourceDocument]?.pages?.[q.pdfPage-1];
     if(!q.sourcePages?.length&&src)q.sourcePages=[{src,page:q.pdfPage}];
     // The web client uses DOMParser on shipped markup. Preserve that text in
@@ -31,6 +25,7 @@ function load(compiledPm){
     }
     questions.set(C.key(s.id,q.no),q);
   }
+  if(questions.size!==data.count)throw Error('question-release');
   require('./codex.cjs').indexBoundaries(questions);
   return questions;
 }
@@ -55,7 +50,7 @@ function releaseGuard(read,localVersion,core,repairs,proofreading){
       return response;
     };
     const live=await (await get('version.json')).json();
-    if(!live.version||live.questionHash!==localVersion.questionHash)throw Error('question-release');
+    if(!live.version||live.questionHash!==localVersion.questionHash||live.bankSha256!==localVersion.bankSha256)throw Error('question-release');
     if(live.version===verified)return;
     const response=await get('content-core.js');
     if(!Buffer.from(await response.arrayBuffer()).equals(core))throw Error('question-release');

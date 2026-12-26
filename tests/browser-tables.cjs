@@ -9,7 +9,7 @@ const oldStemText=stem=>stem.split(' / ').map(p=>p.includes(' | ')?p.split(' | '
  const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
  try{
   const context=await browser.newContext({viewport:{width:390,height:844},colorScheme:'dark',serviceWorkers:'block'});
-  if(!process.env.SCH_LIVE_TABLE_TEST)await context.route('**/data.js',route=>route.fulfill({contentType:'application/javascript',body:'window.DAPCHIGI = '+JSON.stringify(fixture)+';'}));
+  if(!process.env.SCH_LIVE_TABLE_TEST)await context.route('**/question-bank.js',route=>route.fulfill({contentType:'application/javascript',body:'window.DAPCHIGI = '+JSON.stringify(fixture)+';'}));
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(()=>localStorage.setItem('dapchigi.prefs.v1',JSON.stringify({subject:'an',view:'single',year:'',filter:'all'})));
   async function open(sid,no){

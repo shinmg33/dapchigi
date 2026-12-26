@@ -42,13 +42,14 @@ class SourceDOMParser {
   }
 }
 
-function readWebsite(root, {compiledPm} = {}) {
+function readWebsite(root, {compiledPm, legacy = false} = {}) {
   const page = vm.createContext({
     structuredClone, TextEncoder, crypto: webcrypto, DOMParser: SourceDOMParser,
     localStorage: {getItem: () => null}, CustomEvent, dispatchEvent: () => true,
   });
   page.window = page;
-  for (const name of ['data.js', 'subject-groups.js', 'content-core.js', 'reviewed-bank.js', 'content-client.js']) {
+  const input = legacy || compiledPm ? 'data.js' : 'question-bank.js';
+  for (const name of [input, 'subject-groups.js', 'content-core.js', 'reviewed-bank.js', 'content-client.js']) {
     vm.runInContext(fs.readFileSync(path.join(root, name), 'utf8'), page, {filename: name});
     if (name === 'data.js' && compiledPm) {
       if (compiledPm.schemaVersion !== 1 || compiledPm.subjectId !== 'pm' || !Array.isArray(compiledPm.items)) {
@@ -109,7 +110,7 @@ function compileSubject(bank, sid) {
   return {schemaVersion: 1, subjectId: sid, items: subject.items};
 }
 
-function verifyHistorical(expected, current, views, admitted) {
+function verifyHistorical(expected, current, views, admitted, revised = new Set()) {
   const historical = new Set(expected.records.map(r => r[0]));
   const extras = new Set();
   let i = 0;
@@ -121,6 +122,10 @@ function verifyHistorical(expected, current, views, admitted) {
     }
     const old = expected.records[i++];
     if (old[0] !== row[0]) throw Error('Historical ID order changed or ID missing: ' + old[0] + ' / ' + row[0]);
+    if (revised.has(row[0])) {
+      if (old[2] !== row[2]) throw Error('Historical correction basis changed: ' + row[0]);
+      continue;
+    }
     const field = old.findIndex((value, index) => value !== row[index]);
     if (field >= 0) throw Error('Historical ' + expected.columns[field] + ' changed: ' + row[0]);
   }
@@ -146,8 +151,9 @@ function verifyHistorical(expected, current, views, admitted) {
 
 function admittedIds(root) {
   const dir = path.join(root, 'content', 'intake');
-  if (!fs.existsSync(dir)) return new Set();
-  const ids = new Set();
+  const extra = path.join(root, 'content', 'additions');
+  const ids = new Set(fs.existsSync(extra) ? fs.readdirSync(extra).filter(n=>n.endsWith('.json')).map(n=>n.slice(0,-5)) : []);
+  if (!fs.existsSync(dir)) return ids;
   for (const name of fs.readdirSync(dir).filter(name => name.endsWith('.json')).sort()) {
     const entry = JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
     if (typeof entry.sid !== 'string' || !Array.isArray(entry.items)) throw Error('Malformed intake manifest: ' + name);
@@ -197,11 +203,12 @@ function saveBaseline(file, snapshot) {
   }
 }
 async function run(action, source, output) {
-  if (!['freeze','check','compile','export'].includes(action)) {
-    throw Error('Usage: node tools/bank-build.cjs freeze|check|compile|export [--source DIR] [--output DIR]');
+  if (action === 'compile') throw Error('Use python tools/prepare_bank.py --write for the complete bank');
+  if (!['freeze','check','export'].includes(action)) {
+    throw Error('Usage: node tools/bank-build.cjs freeze|check|export [--source DIR] [--output DIR]');
   }
   if (action === 'freeze' || action === 'export') verifyOrigin(source);
-  const bank = readWebsite(source);
+  const bank = readWebsite(source, {legacy:action === 'freeze' || action === 'export'});
   const current = await fingerprintWebsite(bank);
   const pm = compileSubject(bank, 'pm');
   const dir = path.join(output, 'bank');
@@ -224,14 +231,29 @@ async function run(action, source, output) {
   } else {
     const expected = JSON.parse(fs.readFileSync(snapshotFile, 'utf8'));
     assertPin(expected);
-    additions = verifyHistorical(expected, current, bank.views, admittedIds(source));
-    if (action === 'compile') saveAtomic(pmFile, printSubject(pm));
-    else {
-      const packed = JSON.parse(fs.readFileSync(pmFile, 'utf8'));
-      if (JSON.stringify(packed) !== JSON.stringify(pm)) throw Error('Compiled preventive medicine differs; run compile after verifying the intake');
+    const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8'));
+    const revised = new Set(Object.keys(manifest.revisions));
+    for (const id of revised) {
+      if (!bank.content.originals.has(id) || !fs.existsSync(path.join(source, 'content/revisions', id, '0001.json')))
+        throw Error('Unknown revision ' + id);
+    }
+    additions = verifyHistorical(expected, current, bank.views, admittedIds(source), revised);
+    const load = file => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+    const sha = value => createHash('sha256').update(value).digest('hex');
+    const sources = load(path.join(dir, 'sources.json'));
+    if (manifest.schemaVersion !== 1 || manifest.count !== current.count ||
+        manifest.subjects.length !== bank.subjects.length ||
+        sha(load(path.join(source, 'question-bank.js'))) !== manifest.bundleSha256 ||
+        sha(sources) !== manifest.sourcesSha256 || digest(JSON.parse(sources)) !== digest(bank.sourceDocuments))
+      throw Error('Standard question bank manifest mismatch');
+    for (const [i, subject] of bank.subjects.entries()) {
+      const meta = manifest.subjects[i], file = load(path.join(dir, subject.id + '.json'));
+      if (subject.compiledBankSchema !== 1 || meta.id !== subject.id || meta.count !== subject.items.length ||
+          meta.sha256 !== sha(file) || digest(JSON.parse(file)) !== digest(compileSubject(bank, subject.id)))
+        throw Error('Compiled subject differs: ' + subject.id);
     }
   }
-  return {historical: baselineCount, additions, total: current.count, preventiveMedicine: pm.items.length};
+  return {historical: baselineCount, additions, total: current.count, subjects:bank.subjects.length, views:bank.views.length, preventiveMedicine: pm.items.length};
 }
 if (require.main === module) {
   const [action, ...args] = process.argv.slice(2);

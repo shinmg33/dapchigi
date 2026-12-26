@@ -15,6 +15,13 @@ for (const name of fs.existsSync(dir) ? fs.readdirSync(dir).filter(name => name.
   }
 }
 
+const extra = path.resolve(__dirname, '../content/additions');
+for (const name of fs.existsSync(extra) ? fs.readdirSync(extra).filter(n=>n.endsWith('.json')) : []) {
+  const id = name.slice(0,-5);
+  assert.ok(!old.has(id) && !admitted.has(id), 'Reused addition ID ' + id);
+  admitted.add(id);
+}
+
 function historical(question) {
   const id = typeof question === 'string' ? question : question.sid + '~' + question.no;
   if (old.has(id)) return true;

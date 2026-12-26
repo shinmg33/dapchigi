@@ -43,7 +43,7 @@ async function checkControls(card,selected){
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
     await page.route('**/cloud-config.js*',r=>r.fulfill({contentType:'application/javascript',body:'window.DAPCHIGI_CLOUD=null;'}));
-    await page.route('**/data.js*',r=>r.fulfill({contentType:'application/javascript',body:'window.DAPCHIGI='+JSON.stringify(bank)+';'}));
+    await page.route('**/question-bank.js*',r=>r.fulfill({contentType:'application/javascript',body:'window.DAPCHIGI='+JSON.stringify(bank)+';'}));
     await page.addInitScript(()=>{
       if(!localStorage.getItem('dapchigi.prefs.v1'))localStorage.setItem('dapchigi.prefs.v1',JSON.stringify({floatingAnswers:false}));
     });

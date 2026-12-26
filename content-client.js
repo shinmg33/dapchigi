@@ -2,8 +2,14 @@
   'use strict';
   const C = window.SCHContentCore;
   const questions = new Map(), originals = new Map(), hashes = new Map(), corrections = new Map();
-  C.restoreExams(window.DAPCHIGI.subjects);
+  const bank = window.DAPCHIGI;
+  if (bank.schemaVersion === undefined) {
+    C.restoreExams(bank.subjects); // Historical comparison preview only.
+  } else if (bank.schemaVersion !== 1 || !bank.count || !bank.subjects.every(s => s.compiledBankSchema === 1)) {
+    throw Error('Invalid question bank format');
+  }
   for (const subject of window.DAPCHIGI.subjects) for (const q of subject.items) {
+    if (bank.schemaVersion && q.sid !== subject.id) throw Error('Question subject mismatch');
     q.sid = subject.id;
     const source = subject.compiledBankSchema === 1 ? q : window.SCHReviewedBank.apply(C.sourceQuestion(q));
     // Keep object identity for subject lists, but discard fields deliberately
@@ -14,9 +20,11 @@
       Object.assign(q,source);
     }
     const id = C.key(q.sid, q.no);
+    if (bank.schemaVersion && questions.has(id)) throw Error('Duplicate question ID ' + id);
     questions.set(id, q);
     originals.set(id, {...q, answer:q.answer.slice(), choices:q.choices.slice()});
   }
+  if (bank.schemaVersion && questions.size !== bank.count) throw Error('Question bank count mismatch');
   const config = window.DAPCHIGI_CLOUD;
   const cacheKey = `sch.content.corrections.v1.${config?.projectId || 'local'}`;
   let hasBaseline = false;

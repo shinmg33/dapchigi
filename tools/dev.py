@@ -80,7 +80,7 @@ class Preview(BaseHTTPRequestHandler):
         body = None
         if root == ROOT and name == 'cloud-config.js':
             body = b'window.DAPCHIGI_CLOUD = null;\n'
-        elif root == ROOT and name == 'data.js':
+        elif root == ROOT and name == 'question-bank.js':
             body = self.server.pilot
         elif root == ROOT and name == 'sw.js' and not self.server.pwa:
             body = DEV_WORKER
@@ -102,10 +102,14 @@ class Preview(BaseHTTPRequestHandler):
             pass  # Browser navigated away.
 
 
-def preview(port=8783, pwa=False, *, handler=Preview, compiled_pm=None):
-    if pwa and compiled_pm:
-        raise ValueError('Use separate preview ports for the compiled pilot and the release service worker')
-    pilot = pilot_data(compiled_pm) if compiled_pm is not None else None
+def preview(port=8783, pwa=False, *, handler=Preview, compiled_pm=None, legacy_bank=False):
+    if legacy_bank and compiled_pm:
+        raise ValueError('Choose one comparison bank')
+    if pwa and (compiled_pm or legacy_bank):
+        raise ValueError('Use a separate preview port for the release service worker')
+    pilot = (ROOT / 'data.js').read_bytes() if legacy_bank else None
+    if compiled_pm is not None:
+        pilot = pilot_data(compiled_pm)
     app_files = set(FILES) | assets('offline-data.js')
     theory_files = assets('theory-index.js')
     server = ThreadingHTTPServer(('127.0.0.1', port), handler)
@@ -119,8 +123,9 @@ if __name__ == '__main__':
     parser.add_argument('--port', type=int, default=8783)
     parser.add_argument('--pwa', action='store_true', help='Enable the release service worker and offline cache')
     parser.add_argument('--compiled-pm', type=Path, help='Preview the verified compiled preventive medicine JSON')
+    parser.add_argument('--legacy-bank', action='store_true', help='Compare the frozen v2.5.4 loader locally')
     options = parser.parse_args()
-    with preview(options.port, options.pwa, compiled_pm=options.compiled_pm) as httpd:
+    with preview(options.port, options.pwa, compiled_pm=options.compiled_pm, legacy_bank=options.legacy_bank) as httpd:
         print(f'SCH library  http://127.0.0.1:{httpd.server_port}{APP}  |  Firebase OFF  |  Ctrl+C to stop', flush=True)
         try:
             httpd.serve_forever()

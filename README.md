@@ -4,6 +4,10 @@
 
 [학습 시작](https://shinmg33.github.io/dapchigi/) · [설치용 ZIP](https://github.com/shinmg33/dapchigi/releases/latest) · **[개발 인수인계](docs/HANDOFF.md)** · [브라우저에서 개발](https://codespaces.new/shinmg33/dapchigi)
 
+## 전 과목 문항 추가와 수정
+
+[표준 문항집 관리](docs/QUESTION_BANK.md)에서 추가·수정 양식과 [과목별 문항 목록](bank/README.md)을 확인하세요. 새 시험지 한 회는 [PDF 등록 절차](docs/PDF_INTAKE.md)를 사용합니다. 문항을 변경하면 표준 문항집, 오프라인 목록과 편집 허용 ID가 함께 생성됩니다.
+
 ## 다른 컴퓨터에서 개발 이어가기
 
 Git과 Python 3.10 이상이 있으면 다음 세 줄로 미리보기를 시작할 수 있습니다. macOS와 Linux에서는 환경에 따라 `python3`를 사용하세요.
@@ -160,34 +164,22 @@ PC에서 파일로 실행하려면 Release의 ZIP을 모두 풀고 `index.html`�
 
 ## 개발
 
-처음에는 위의 미리보기만 실행하면 됩니다. 문항 데이터 재생성, 테스트 환경, GitHub 배포 절차는 [개발 인수인계](docs/HANDOFF.md)를 따르세요.
+처음에는 위의 미리보기만 실행하면 됩니다. 현재 체크아웃의 문항과 이미지를 검증할 때는 아래 명령을 사용하세요. 검증 환경과 배포 절차는 [개발 인수인계](docs/HANDOFF.md)를 따르세요.
 
 ```powershell
 python -m pip install -r requirements.txt
-python build.py
-python tools/build_offline.py
+npm ci
+python tools/prepare_bank.py
 python -m unittest discover -s tests -v
-node --test tests/*.test.cjs
+npm test
 ```
 
-PDF를 다시 가져오려면 개인 보관 원본을 `pdf/`에 넣어야 합니다. 원본 해시와 레이아웃 예외를 검사하므로 새 파일을 추가·교체할 때에는 가져오기 규칙을 검토하세요.
-
-```powershell
-python tools/import_pdfs.py
-python tools/clean_text.py
-python build.py --source-images
-python tools/prepare_images.py
-python build.py
-python tools/build_offline.py
-python tools/package_app.py --dist _site
-```
-
-기존 14개 과목의 원문 연결을 다시 만들 때에는 `python tools/prepare_legacy_sources.py`, `python tools/prepare_legacy_sources.py --render-existing`를 실행한 뒤 일반 빌드와 오프라인 매니페스트를 갱신합니다. PDF 해시가 바뀌면 연결 검토가 필요합니다. 기존 이미지를 준비한 경우 `python tools/dedupe_images.py`로 동일 이미지 재사용 정보를 갱신할 수 있습니다.
+등록한 문항 데이터나 앱 파일을 변경한 뒤에는 `python tools/prepare_bank.py --write`를 사용합니다. `build.py`와 `data.js`는 이전 버전 재현 및 비교에만 사용합니다. 이전 PDF 가져오기와 이미지 재생성 절차는 [기존 개발 기록](docs/HANDOFF.md)에서 확인하세요.
 
 GitHub Pages는 `.github/workflows/pages.yml`에서 실행에 필요한 파일만 `_site`로 묶어 배포합니다. 원본 PDF·개발용 원문 JSON은 실행 사이트와 ZIP에 포함하지 않습니다.
 
 이미지를 다시 준비하는 단계에는 기존 `img/` 원본도 필요합니다. 공개 런타임 이미지는 `assets/img/`에 있습니다. PNG를 무손실 WebP로 바꿀 때 디코딩 픽셀이 같은지 검사하고, `image-map.json`이 원본과 공개 경로를 연결합니다. 텍스트나 앱만 수정한다면 일반 빌드 명령으로 충분합니다.
 
-개발 서버는 `python tools/dev.py`로 시작하세요. 앱 변경 후 오프라인 매니페스트도 다시 생성하세요. 개인용 원본 PDF 링크는 `python build.py --include-pdf-links`로 활성화할 수 있으며 공개 배포에는 사용하지 않습니다.
+개발 서버는 `python tools/dev.py`로 시작하세요. 원본 PDF와 비공개 링크는 배포에서 제외합니다.
 
 Firebase 구성과 검증 범위는 `docs/cloud-sync.md`, `docs/validation.md`를 참조하세요.

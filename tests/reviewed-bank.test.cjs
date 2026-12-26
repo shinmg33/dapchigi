@@ -13,11 +13,14 @@ test('Reviewed baselines remain compatible with published revisions and original
   global.DAPCHIGI=data;
   C.restoreExams(data.subjects);
   const applied=[];
+  const revisions = require('../bank/manifest.json').revisions;
   for(const subject of data.subjects)for(const item of subject.items){
     const base=C.sourceQuestion({...item,sid:subject.id});
     const q=R.apply(base),id=C.key(q.sid,q.no),worker=get(id);
     assert.ok(worker,id);
-    assert.deepEqual([q.source,q.stem,q.choices,q.answer,q.sourceAudit],[worker.source,worker.stem,worker.choices,worker.answer,worker.sourceAudit],id);
+    assert.equal(await C.basis(q),await C.basis(worker),id);
+    if (!revisions[id])
+      assert.deepEqual([q.source,q.stem,q.choices,q.answer,q.sourceAudit],[worker.source,worker.stem,worker.choices,worker.answer,worker.sourceAudit],id);
     if(q===base)continue;
     applied.push(id);
     assert.equal(C.key(base.sid,base.no),id);

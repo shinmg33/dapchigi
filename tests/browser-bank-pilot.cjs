@@ -1,5 +1,5 @@
 'use strict';
-// Run two tools/dev.py previews: --port 8783 and --port 8784 --compiled-pm bank/pm.json.
+// Run two tools/dev.py previews: --port 8783 --legacy-bank and --port 8784.
 // DAPCHIGI_BASE_URL and DAPCHIGI_PILOT_URL override their loopback /dapchigi/ URLs.
 // Install the repo's Playwright dependency and Chrome. Each run uses fresh browser contexts.
 const {chromium} = require('playwright');
@@ -62,7 +62,7 @@ async function snapshotWebsite() {
   const views = await Promise.all(window.SCHSubjects.subjects.map(async s => ({
     id:s.id, count:s.items.length, orderSha256:await hash(s.items.map(q=>window.SCHContentCore.key(q.sid,q.no))),
   })));
-  return {records, views, compiled:window.DAPCHIGI.subjects.find(s=>s.id==='pm').compiledBankSchema === 1,
+  return {records, views, compiled:window.DAPCHIGI.subjects.every(s=>s.compiledBankSchema === 1),
     stats:window.__bankSourceCalls};
 }
 
@@ -72,7 +72,8 @@ async function checkPreview(browser, base, compiled, expected, pmCount) {
     const page = await context.newPage();
     const errors = [], forbidden = [];
     page.setDefaultTimeout(20000);
-    page.on('pageerror', e=>{errors.push(e.message);console.error('Preview page error:',e.message);});
+    page.on('pageerror', e=>{errors.push(e.message);console.error('Preview page error:',e.stack);});
+    page.on('requestfailed', r=>{ if(r.resourceType()==='script')console.error('Script load failed',r.url(),r.failure()); });
     page.on('request', request => {
       const route = decodeURIComponent(new URL(request.url()).pathname);
       if (/\.pdf$/i.test(route) || /\/(?:bank|content\/intake)\//.test(route)) forbidden.push(route);
@@ -120,7 +121,7 @@ async function checkPreview(browser, base, compiled, expected, pmCount) {
     assert.deepEqual(snapshot.views,expected.views);
     for (const method of ['sourceQuestion','apply']) {
       assert.equal(snapshot.stats[method].pm,compiled ? 0 : pmCount,method);
-      assert.equal(snapshot.stats[method].other,expected.count-pmCount,method);
+      assert.equal(snapshot.stats[method].other,compiled ? 0 : expected.count-pmCount,method);
     }
     assert.equal(await pm78.locator('.choices .choice').count(),0);
     assert.equal(await pm78.locator('.bookmark-btn').getAttribute('aria-pressed'),'true');
@@ -178,9 +179,11 @@ async function main() {
   const pmCount = JSON.parse(fs.readFileSync(path.join(root,'bank/pm.json'),'utf8')).items.length;
   const browser = await chromium.launch({channel:'chrome',headless:true});
   try {
-    await checkPreview(browser,legacyURL,false,expected,pmCount);
+    const frozen = readWebsite(root,{legacy:true});
+    await checkPreview(browser,legacyURL,false,await fingerprintWebsite(frozen),
+      frozen.subjects.find(s=>s.id==='pm').items.length);
     await checkPreview(browser,pilotURL,true,expected,pmCount);
-    console.log('Chrome verified both previews:',expected.count,'question records, correction bases, view order and seeded study data;',pmCount,'compiled PM rows.');
+    console.log('Chrome verified both previews:',expected.count,'question records, correction bases, view order and seeded study data;',pmCount,'PM rows. No legacy repair calls in the standard app.');
   } finally {
     await browser.close();
   }

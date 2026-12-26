@@ -59,7 +59,7 @@
       [554,'임상예방의학과 건강진단'],[558,'국제보건']];
     for(const s of source)for(const q of s.items){
       q.sid=s.id;
-      if(s.id==='pm' && q.section==='치료순응도' && q.no>=498 && q.no<=558){
+      if(!s.compiledBankSchema && s.id==='pm' && q.section==='치료순응도' && q.no>=498 && q.no<=558){
         q.section=sections.find(([end])=>q.no<=end)[1];
       }
     }

@@ -61,7 +61,7 @@ def scan(args):
 
 def main():
     shard,n=map(int,sys.argv[1:])
-    db=json.loads(Path('data.js').read_text(encoding='utf8').split(' = ',1)[1].rstrip(';\n'))
+    db=json.loads(Path('question-bank.js').read_text(encoding='utf8').split(' = ',1)[1].rstrip(';\n'))
     pages=[(name,i,p) for name,d in db['sourceDocuments'].items() for i,p in enumerate(d['pages'],1)]
     part=pages[shard::n]
     print('Scanning',len(part),'of',len(pages),'pages',flush=True)

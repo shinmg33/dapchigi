@@ -66,7 +66,7 @@ class ImportTests(unittest.TestCase):
             self.assertTrue(all(i["issue"] == "unrestored source placeholder" for i in record["issues"]))
 
     def test_public_data_and_offline_assets(self):
-        data = json.loads((ROOT / 'data.js').read_text(encoding='utf-8').removeprefix('window.DAPCHIGI = ').rstrip(';\n'))
+        data = json.loads((ROOT / 'question-bank.js').read_text(encoding='utf-8').removeprefix('window.DAPCHIGI = ').rstrip(';\n'))
         offline = json.loads((ROOT / 'offline-data.js').read_text(encoding='utf-8').removeprefix('globalThis.DAPCHIGI_OFFLINE = ').rstrip(';\n'))
         for subject in data['subjects']:
             self.assertFalse(subject['hasPdf'])
@@ -78,6 +78,7 @@ class ImportTests(unittest.TestCase):
             expected |= {path for item in subject['items'] for path in item.get('sharedCase',{}).get('images',[])}
             expected |= {path for item in subject['items'] for paper in item.get('otherPapers',[]) for path in data['sourceDocuments'][paper['sourceDocument']]['pages']}
             expected |= {image['src'] for item in subject['items'] for image in item.get('choiceMedia',{}).values()}
+            expected.update(json.loads((ROOT / 'bank/legacy-media.json').read_text(encoding='utf8')).get(subject['id'],[]))
             self.assertEqual(set(offline['subjects'][subject['id']]['files']), expected)
         for path, digest in offline['assets'].items():
             self.assertFalse(path.lower().endswith('.pdf'))

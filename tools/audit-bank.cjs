@@ -14,11 +14,9 @@ const answerKeys=/(?:^|\n)\s*(?:정답|답)[ \t]*(?:[:：)]\s*)?([1-5①-⑤])(?
 const exam=/(?:^|\n|\/ )\s*(?:[1-4]\s*학년[^\n/]{0,24}|(?:예방|산부인과|외과|내과)학[^\n/]{0,12})\b\d{2}\s*-\s*(?:주|R)?\d+/;
 function inspectBank(root,postprocess=x=>x){
   const C=require(path.join(root,'content-core.js'));
-  const {subjects,sourceDocuments}=readData(root,'data.js');
+  const {subjects,sourceDocuments}=readData(root,'question-bank.js');
   const {assets}=readData(root,'offline-data.js');
-  C.restoreExams(subjects);
-  const reviewed=require(path.join(root,'reviewed-bank.js'));
-  const all=subjects.flatMap(s=>s.items.map(q=>postprocess(reviewed.apply(C.sourceQuestion({...q,sid:s.id})))));
+  const all=subjects.flatMap(s=>s.items.map(q=>postprocess(q)));
   const key=q=>C.key(q.sid,q.no);
   const keys=new Set(all.map(key)), seen=new Set(), referencedAssets=new Set();
   const totals={}, bySubject={}, items=[];

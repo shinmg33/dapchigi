@@ -3,12 +3,10 @@ const {assertActiveIds}=require('./bank-cohort.cjs');
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
 const G=require('../subject-groups.js'),C=require('../content-core.js'),F=require('../filters.js');
 const read=name=>fs.readFileSync(require.resolve('../'+name),'utf8');
-const raw=read('data.js'),{subjects,sourceDocuments}=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1));
+const raw=read('question-bank.js'),{subjects,sourceDocuments}=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1));
 require('../offline-data.js');
 const offline=globalThis.DAPCHIGI_OFFLINE.subjects;
 const views=G.group(subjects);
-C.restoreExams(subjects);
-C.restoreExams(subjects);
 const worker=require('../tools/review-worker/start.cjs').load();
 
 test('Original explanation and art are separate from the next exam, with the printed key on page 407',async()=>{
@@ -38,12 +36,12 @@ test('Original explanation and art are separate from the next exam, with the pri
 
 test('Every split is accessible, year-filtered and offline, with matching worker and reader entries',()=>{
   const seen=new Set(),rules=read('firestore.rules');
-  const allowed=rules.split("function realQuestion(key) { return key.matches('^(")[1].split(")$')")[0].split('|');
+  const allowed=require('../tools/check-bank-targets.cjs').allowedQuestion(rules);
   for(const view of views){
     assert.equal(view.items.length,offline[view.id].count,view.id);
     const files=new Set(offline[view.id].files);
     for(const rawQuestion of view.items){
-      const imported=C.sourceQuestion(rawQuestion),q=require('../reviewed-bank.js').apply(imported);
+      const q=rawQuestion;
       const id=C.key(q.sid,q.no),w=worker.get(id);
       assert.ok(w,id);
       assert.equal(q.pageReviewed,w.pageReviewed,id);
@@ -56,10 +54,9 @@ test('Every split is accessible, year-filtered and offline, with matching worker
         assert.equal(w.bodyHtml,q.bodyHtml,id);
         assert.ok(C.explanationOf(w),id);
       }else assert.equal(C.explanationOf(q),C.explanationOf(w),id);
-      assert.deepEqual(C.sourceQuestion(imported),imported,id);
-      assert.deepEqual(require('../reviewed-bank.js').apply(q),q,id);
+      assert.equal(allowed(id),true,id);
       if(q.reviewSplit){
-        assert.ok(!seen.has(id)&&allowed.includes(id),id);
+        assert.ok(!seen.has(id)&&allowed(id),id);
         seen.add(id);
         assert.ok(worker.has(C.key(q.sid,q.splitFrom)),id);
         assert.equal(G.find(views,view.id,G.cursor(q,view.id)),rawQuestion,id);
@@ -80,6 +77,6 @@ test('Every split is accessible, year-filtered and offline, with matching worker
     }
   }
   assert.equal(seen.size,149);
-  assert.deepEqual(allowed,[...seen].sort());
+  for(const id of worker.keys())assert.ok(allowed(id),id);
   assertActiveIds(worker.keys());
 });

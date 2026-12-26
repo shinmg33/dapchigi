@@ -2450,7 +2450,7 @@
 
   function init() {
     if (!subjects.length) {
-      $("#list").textContent = "data.js가 없습니다. py build.py 를 먼저 실행하세요.";
+      $("#list").textContent = "문항집을 불러오지 못했습니다. 새로고침 후 다시 확인해 주세요.";
       return;
     }
     const urlParams=new URLSearchParams(location.search);

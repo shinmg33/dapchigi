@@ -8,7 +8,7 @@ const candidates=data.subjects.map(s=>({...s,items:s.items.filter(q=>/(?:^|\n)[ 
  const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
  try{
   const context=await browser.newContext({viewport:{width:390,height:844},colorScheme:'dark',serviceWorkers:'block'});
-  if(!process.env.SCH_LIVE_BULLET_TEST)await context.route('**/data.js',route=>route.fulfill({contentType:'application/javascript',body:'window.DAPCHIGI = '+JSON.stringify({...data,subjects:candidates})+';'}));
+  if(!process.env.SCH_LIVE_BULLET_TEST)await context.route('**/question-bank.js',route=>route.fulfill({contentType:'application/javascript',body:'window.DAPCHIGI = '+JSON.stringify({...data,subjects:candidates})+';'}));
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(()=>localStorage.setItem('dapchigi.prefs.v1',JSON.stringify({subject:'an',view:'single',year:'',filter:'all'})));
   async function open(sid,no){
@@ -53,8 +53,8 @@ const candidates=data.subjects.map(s=>({...s,items:s.items.filter(q=>/(?:^|\n)[ 
   if(!process.env.SCH_LIVE_BULLET_TEST){
    const text='제목\n•\n\n항목 하나\n이어지는 설명\n\n다음 문단\n● \r\n  항목 둘\n• 이미 붙은 항목\n○\nX\n①\n선지\n-\n구분선\n•';
    const q={...candidates.find(s=>s.id==='an').items.find(q=>q.no==='pdf-0215'),originalAnswerText:text,bodyHtml:'',sourceTables:null,sourceTableImages:null};
-   await context.unroute('**/data.js');
-   await context.route('**/data.js',route=>route.fulfill({contentType:'application/javascript',body:'window.DAPCHIGI = '+JSON.stringify({...data,subjects:[{...data.subjects.find(s=>s.id==='an'),items:[q]}]})+';'}));
+   await context.unroute('**/question-bank.js');
+   await context.route('**/question-bank.js',route=>route.fulfill({contentType:'application/javascript',body:'window.DAPCHIGI = '+JSON.stringify({...data,subjects:[{...data.subjects.find(s=>s.id==='an'),items:[q]}]})+';'}));
    await open('an',q.no);
    const zone=page.locator('[data-hl-zone="source-explain"]');
    assert.equal(await zone.textContent(),text);assert.equal(await zone.locator('.source-bullet-lead').count(),2);

@@ -56,6 +56,11 @@ def run(root,*cmd):
     subprocess.run(cmd,cwd=root,check=True)
 
 
+def read_item(root, key):
+    sid, no = key.split('~')
+    return next(q for q in json.loads((root/'bank'/f'{sid}.json').read_bytes())['items'] if q['no']==no)
+
+
 def main():
     base = assignment(PROJECT/"offline-data.js")
     make_pdf = runpy.run_path(str(PROJECT/"tests/pdf-intake.py"))["make_pdf"]
@@ -98,6 +103,40 @@ def main():
           assert.equal(allowed('pm~sch-intake-ci-3'),false);
         """
         run(root,"node","-e",script)
+        # Edit a new record through a data file, preserving the signed registration.
+        key = 'pm~sch-intake-ci-1'
+        run(root,python,'-B','tools/prepare_bank.py','--draft',key)
+        form = root/'work'/f'{key}.0001.json'
+        draft = json.loads(form.read_bytes())
+        draft['set']['explanation'] = 'Corrected synthetic explanation.'
+        draft['reason'] = 'Verify a source-only correction'
+        form.write_text(json.dumps(draft), encoding='utf-8')
+        run(root,python,'-B','tools/prepare_bank.py','--apply',form)
+        assert read_item(root,key)['learnerExplanation'] == draft['set']['explanation']
+        assert not read_item(root,key).get('gradingVersion')
+        assert json.loads((root/'content/intake'/f'{doc}.json').read_bytes()) == record
+        saved = (root/'version.json').read_bytes()
+        stale = subprocess.run([python,'-B','tools/prepare_bank.py','--apply',str(form)],cwd=root,
+                               capture_output=True,check=False)
+        assert stale.returncode != 0 and b'stale revision' in stale.stderr
+        assert (root/'version.json').read_bytes() == saved
+        run(root,'node','-e',script)
+        # Register one missed question from an existing source using only JSON.
+        sample = record['items'][0]
+        run(root,python,'-B','tools/prepare_bank.py','--new','pm~extra-ci-3','--from',key)
+        extra = root/'work/pm~extra-ci-3.add.json'
+        item = json.loads(extra.read_bytes())
+        assert item['sourceDocument'] == sample['sourceDocument'] and item['sourcePages'][0]['rect'] == []
+        item.update(source='Synthetic item 3', stem='Extra label?', choices=['One','Two'],
+                    sourcePages=sample['sourcePages'])
+        extra.write_text(json.dumps(item), encoding='utf-8')
+        run(root,python,'-B','tools/prepare_bank.py','--add',extra)
+        assert read_item(root,item['id'])['manualReview']
+        assert json.loads((root/'bank/manifest.json').read_bytes())['count'] == json.loads((PROJECT/'bank/manifest.json').read_bytes())['count'] + 3
+        run(root,'node','-e',script+'''
+          assert.equal(allowed('pm~extra-ci-3'),true);
+          assert.equal(bank.content.questions.get('pm~extra-ci-3').manualReview,true);
+        ''')
         assert not list(root.rglob("*.pdf"))
         # CI's source-region tests launch Chrome via Playwright. Resolve the
         # dependencies installed from this checkout's lockfile without copying
@@ -109,7 +148,7 @@ def main():
         env["NODE_PATH"] = os.pathsep.join(filter(None,[str(PROJECT/"node_modules"),env.get("NODE_PATH")]))
         print("Running npm test against the admitted questions and the preserved archive",flush=True)
         subprocess.run([npm,"test"],cwd=root,env=env,check=True)
-        print("Verified two additions, the 9,662-question baseline, grading, offline media, Firestore membership and the full unit suite.")
+        print("Verified three additions, a revision, the 9,662-question baseline, grading, offline media, Firestore membership and the full unit suite.")
 
 
 if __name__=="__main__":

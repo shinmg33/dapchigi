@@ -43,6 +43,7 @@ jobs:
       - name: Check historical questions, receipts, rule coverage and offline assets
         run: |
           test -z "$(git ls-files -- '*.pdf' '*.PDF')"
+          python -m unittest discover -s tests -p 'test_standard_bank.py'
           python tools/prepare_bank.py
           node --test tests/bank-archive.test.cjs tests/bank-build.test.cjs tests/bank-pilot.test.cjs tests/letter-choices.test.cjs
       - name: Exercise PDF intake and an entire temporary release
@@ -53,12 +54,13 @@ jobs:
           python tests/pdf-intake-release.py
       - name: Compare both study routes in Chrome
         run: |
-          python -u tools/dev.py --port 8783 &
+          python -u tools/dev.py --port 8783 --legacy-bank &
           old=$!
-          python -u tools/dev.py --port 8784 --compiled-pm bank/pm.json &
+          python -u tools/dev.py --port 8784 &
           pilot=$!
           trap 'kill "$old" "$pilot" 2>/dev/null || true' EXIT
           for port in 8783 8784; do
             curl -fsS --retry 15 --retry-connrefused --retry-delay 1 "http://127.0.0.1:$port/dapchigi/version.json" >/dev/null
           done
           node tests/browser-bank-pilot.cjs
+          node tools/audit-review-inputs.cjs --strict

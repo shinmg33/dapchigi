@@ -55,7 +55,7 @@ const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../data.js'),'utf8').
   // Retain the real groups but avoid repeatedly downloading the entire question bank.
   const fixture={...data,subjects:data.subjects.map(s=>({...s,items:s.items.filter(q=>q.sourceGroup?.length>1)})).filter(s=>s.items.length)};
   const payload='window.DAPCHIGI = '+JSON.stringify(fixture)+';';
-  await page.route('**/data.js',route=>route.fulfill({contentType:'application/javascript',body:payload}));
+  await page.route('**/question-bank.js',route=>route.fulfill({contentType:'application/javascript',body:payload}));
   let links=0;
   for(const s of data.subjects){
    const groups=new Map();
@@ -74,7 +74,7 @@ const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../data.js'),'utf8').
     assert.equal(await page.locator('.linked-question-notice').count(),1);links++;
    }
   }
-  await page.unroute('**/data.js');
+  await page.unroute('**/question-bank.js');
   await page.setViewportSize({width:1440,height:900});
   await open('an','pdf-0195',{year:'2023',filter:'all',scopeAll:'false',query:'',grade:''});
   await exact('an','pdf-0195');await page.screenshot({path:path.resolve('work/linked-question-desktop.png')});

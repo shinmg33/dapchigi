@@ -20,7 +20,7 @@ const views=new Set(subjects.filter(s=>s.items.length).map(s=>viewId(s.id)));
   page.on('pageerror',e=>errors.push(e.message));
   page.setDefaultTimeout(5500);
   await page.route('**/cloud-config.js*',r=>r.fulfill({contentType:'application/javascript',body:'window.DAPCHIGI_CLOUD=null;'}));
-  await page.route('**/data.js*',r=>r.fulfill({contentType:'application/javascript',body:'window.DAPCHIGI='+JSON.stringify({...bank,subjects})+';'}));
+  await page.route('**/question-bank.js*',r=>r.fulfill({contentType:'application/javascript',body:'window.DAPCHIGI='+JSON.stringify({...bank,subjects})+';'}));
   const q=qs.get('ob:115'),word='정맥 수액',start=q.stem.indexOf(word);
   assert.ok(start>0);
   const hl={zone:Object.hasOwn(q.priorReading||{},'stem')?'audit-stem':'stem',start,end:start+word.length,color:'green'};

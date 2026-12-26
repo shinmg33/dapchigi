@@ -27,7 +27,7 @@ SCHEMA = {'type': 'object', 'properties': {k: {'type': 'string'} for k in FIELDS
 
 
 def fixture():
-    source = (dev.ROOT / 'data.js').read_text(encoding='utf-8')
+    source = (dev.ROOT / 'question-bank.js').read_text(encoding='utf-8')
     subjects = json.loads(source.removeprefix('window.DAPCHIGI = ').rstrip(';\r\n'))['subjects']
     ob = next(s for s in subjects if s['id'] == 'ob')
     question = next(q for q in ob['items'] if str(q['no']) == '115')

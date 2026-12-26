@@ -46,10 +46,26 @@ test('deletion, reassignment, old grading drift, correction-basis drift and sour
   assert.throws(() => verifyHistorical(old,{...old, sources:{}},view(oldKeys),new Set()), /document/);
 });
 
-test('published historical manifest and compiled PM file match every restored question', async () => {
+test('a recorded revision allows only its own content to change and keeps the original correction basis', () => {
+  const revised = new Set(['pm~78']);
+  const changed = records.map(row => row.slice());
+  changed[0][1] = 'corrected';
+  changed[0][3] = 'v2';
+  const verify = () => verifyHistorical(old, {...old, records:changed}, view(oldKeys), new Set(), revised);
+  assert.equal(verify(), 0);
+  changed[1][1] = 'unrelated';
+  assert.throws(verify, /contentSha256/);
+  changed[1][1] = records[1][1];
+  changed[0][2] = 'overwritten';
+  assert.throws(verify, /correction basis/);
+});
+
+test('the manifest and compiled subjects match every active question', async () => {
   const root = path.resolve(__dirname, '..');
   const summary = await run('check',root,root);
   assert.equal(summary.historical, 9662);
+  assert.equal(summary.subjects, 23);
+  assert.equal(summary.views, 20);
   assert.ok(summary.preventiveMedicine >= 1043);
   assert.equal(summary.total,summary.historical + summary.additions);
 });

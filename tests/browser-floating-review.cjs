@@ -10,7 +10,7 @@ const fixture={...data,subjects:data.subjects.filter(s=>chosen[s.id]).map(s=>({.
  try{
   for(const scheme of ['light','dark']){
    const context=await browser.newContext({viewport:{width:1440,height:900},colorScheme:scheme,reducedMotion:'reduce',serviceWorkers:'block'});
-   await context.route('**/data.js',route=>route.fulfill({contentType:'application/javascript',body:'window.DAPCHIGI = '+JSON.stringify(fixture)+';'}));
+   await context.route('**/question-bank.js',route=>route.fulfill({contentType:'application/javascript',body:'window.DAPCHIGI = '+JSON.stringify(fixture)+';'}));
    const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
    const dock=page.locator('#floatingAnswers'),full=page.locator('#floatingChoices');
    const progress=()=>page.evaluate(()=>localStorage.getItem('dapchigi.progress.v1'));

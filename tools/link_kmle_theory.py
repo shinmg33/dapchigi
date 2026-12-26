@@ -250,7 +250,7 @@ def main():
         aliases = [(norm(a),a,False) for a in raw_aliases if a and len(norm(a))>=2]
         aliases += [(norm(h),h,True) for h in headings]
         candidates[key] = aliases
-    data = json.loads((ROOT/'data.js').read_text(encoding='utf8')[18:-2]); links={}; report={}; counter=collections.Counter()
+    data = json.loads((ROOT/'question-bank.js').read_text(encoding='utf8')[18:-2]); links={}; report={}; counter=collections.Counter()
     for subject in data['subjects']:
         sid=subject['id']
         for q in subject['items']:

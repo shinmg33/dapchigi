@@ -1,5 +1,16 @@
 # SCH library 개발 인수인계
 
+## 2026-12-27 · v2.5.6 개발본 · 전 과목 표준 문항집
+
+- 작업 브랜치는 `feature/standard-question-bank`이며 [PR #1](https://github.com/shinmg33/dapchigi/pull/1)의 `381a963c`에서 시작했다. 확인한 원격 main은 `cedbdc69`다. 이번 작업은 로컬에서만 진행했다. 아래 v2.5.5 이하의 파일 재생성 안내는 이전 판 기록이다.
+- [과목별 목록](../bank/README.md) · [문항 추가·수정 방법](QUESTION_BANK.md) · [새 시험지 등록](PDF_INTAKE.md) · [통과 조건](../specs/032-standard-bank/spec.md)
+- 원본 23과목, 화면 20과목, 고유 9,662문항과 45개 출처를 표준 문항집으로 만들었다. `tools/prepare_bank.py`가 한 번의 빌드에서 과목 JSON, 앱과 검토기의 공통 파일, 검증값, 교정 자료, 편집 허용 ID와 오프라인 목록을 생성한다. 배포용 파일에는 예전 `data.js`를 넣지 않는다. 설치 주소, 원래 ID, 저장 키와 정정 기준을 유지했다.
+- 전체 빌드 재검사에서 이미지 12,651개와 기존 338문항의 오탈자 교정 391곳을 확인했다. Chrome과 검토기의 39개 비교 항목에서 차이가 없었다. 앱 로딩 중 문항 추가·삭제가 없었다. 모바일 진도·북마크·형광펜, 관리자 화면, 이전 개발 버전에서의 PWA 전환 및 문항 단독 갱신과 오프라인 재실행을 로컬에서 확인했다.
+- 임시 복사본에서 23개 과목의 문항을 각 한 개씩 변경했다. 지문과 답을 변경한 한 문항만 채점 버전이 바뀌었고 나머지 22개 해설 수정은 채점 버전을 유지했다. 별도 시험에서 합성 시험지 두 문항과 누락 한 문항을 추가해 9,665문항으로 빌드하고 재등록·오래된 수정 양식 거절을 확인했다. 시험용 문항은 실제 문항집에 넣지 않았다.
+- Node 검사 227개가 모두 통과했다. Python 전체 검사 84개 통과, 별도 KMLE 이론 저장소가 필요한 한 건은 미실행이다. PDF 접수 검사 9개와 Firestore 로컬 에뮬레이터의 문항·사용자 권한 검사가 통과했다. Windows의 짧은 임시 경로에서도 KMLE 설치 ZIP 입력 검사에 같은 실제 경로를 사용하도록 맞췄다. 웹 폴더와 이론 별도 설치용 ZIP에서 문항집 해시 일치와 원본 PDF 제외를 확인했다.
+- 구조 오류는 0건이다. 자동 점검상 원문 검토 후보 780문항은 남아 있다. Chrome이 4,595페이지의 21,370개 영역을 검사해 누락 이미지가 없음을 확인했다. 기존 1,480문항은 문제·답안의 개별 영역 좌표가 없어 페이지 참조 방식을 유지한다. 원본 PDF 대조, 신규 학교 시험지 검수, 의학적 타당성 검증은 수행하지 않았다.
+- 다음 작업은 실제 신규 시험지로 입력 절차를 확인하고 활성 정정과의 호환성을 점검하는 것이다. GitHub Actions와 운영 계정, 실제 미니PC 수신은 미검증이다. 공개 반영 승인을 받은 뒤 앱과 검토기를 같은 커밋으로 맞추고 Firestore 규칙, `bankSha256`, 운영 수신을 대조한다. 롤백할 때는 직전 정상 버전의 앱·검토기를 함께 사용한다. 운영 서비스, 계정, 원본 PDF 및 설치본은 변경하지 않았다.
+
 ## v2.5.5 개발 브랜치 · 문항 기준본 및 예방의학 검증
 
 - 전 과목의 지문·보기·해설을 검사해 338문항의 오탈자 391곳을 교정했다(지문 44, 보기 104, 해설 243). 수정 위치와 문구는 `content/proofreading.json`에 있다. 문맥이 불확실한 경우 원래 문구를 쓰고, 학생 화면에는 교정한 문장만 표시한다.
@@ -11,7 +22,7 @@
 
 [GitHub 기준 브랜치](https://github.com/shinmg33/dapchigi/tree/main) · [사용 중인 앱](https://shinmg33.github.io/dapchigi/) · [설치용 배포본](https://github.com/shinmg33/dapchigi/releases/latest) · [배포 내역](https://github.com/shinmg33/dapchigi/actions)
 
-**현재 코드 기준은 v2.5.4입니다.** 원본 ID를 유지한 문항 9,662개, 원본 과목 ID 23개, 화면상 20과목, 학습용 이미지 12,651개, 국시 이론 20과목 711단원입니다. 최신 코드는 현재 브랜치의 `package.json`, `version.json`, Git 이력을 우선합니다.
+**기존 운영 기준은 v2.5.4입니다.** 원본 ID를 유지한 문항 9,662개, 원본 과목 ID 23개, 화면상 20과목, 학습용 이미지 12,651개, 국시 이론 20과목 711단원입니다. 최신 코드는 현재 브랜치의 `package.json`, `version.json`, Git 이력을 우선합니다.
 
 ## 한글 보기와 해설 도식 · v2.5.4
 
@@ -272,7 +283,7 @@ git clone https://github.com/shinmg33/dapchigi-media.git ../dapchigi-media
 |---|---|---|
 | 문제 화면·채점·소거 | `app.js`, `study-core.js`, `study-tools.js`, `floating-answers.js`, `style.css`, `ui.js` | 단답·복수정답·이미지·플로팅·키보드를 함께 검사합니다. 소거는 현재 시도에만 적용합니다. ㄱ·ㄴ·ㄷ 지문은 읽기 전용입니다. |
 | 과목·학년·시험·진도 | `subject-groups.js`, `filters.js`, `preferences.js`, `tools/exam_tags.py` | 화면 표시 번호와 저장 ID는 다릅니다. 동일 문항의 여러 출제 연도를 유지하고 어느 연도에서 풀어도 한 번만 집계합니다. |
-| 원문·정답·해설 | `build.py`, `content/`, `tools/exam_variants.py`, [검토 기준](../tools/WORKER_GUIDE.md) | 원문 범위, 정답과 선지 순서, 공통 자료와 다음 쪽을 대조합니다. 원문과 AI 보충 설명을 구분합니다. |
+| 원문·정답·해설 | [표준 문항집](QUESTION_BANK.md), `tools/prepare_bank.py`, `tools/standard_bank.py`, [검토 기준](../tools/WORKER_GUIDE.md) | 원문 범위, 정답과 선지 순서, 공통 자료와 다음 쪽을 대조합니다. 원문과 AI 보충 설명을 구분합니다. |
 | 이론 링크 | `theory.js`, `theory-index.js`, `tools/link_kmle_theory.py`, [이론 문서](kmle-theory.md) | 직접 연관된 단원을 연결합니다. 변경 후 `kmle-links.js`와 `content/kmle-link-review.json`을 함께 봅니다. |
 | 메모·형광펜·손필기 | `app.js`, `handwriting.js`, `ink-store.js` | 원래 텍스트 위치, 필기 좌표, 기존 브라우저 저장소를 보존합니다. 기록 내보내기 JSON만으로 손필기를 복구할 수 없습니다. |
 | 계정·진도 동기화 | `cloud-sync.js`, `sync-core.js`, `sync-pages.js`, [동기화 설계](../specs/021-scale/spec.md) | 문항별 records가 원장입니다. studyCache는 초기 읽기용이며 손상 시 원장을 읽습니다. 미전송 기록, 삭제 표시와 계정 분리를 보존합니다. |
@@ -282,9 +293,9 @@ git clone https://github.com/shinmg33/dapchigi-media.git ../dapchigi-media
 ### 데이터 변경 순서
 
 - 문항은 `sid`와 원래 `no`가 저장 키입니다. `lm2/lm3/lm4`와 `path/path_cheonan1/path_cheonan2`는 화면에서만 통합합니다. 시험 대비 학기는 과목 기준입니다. 신경과는 3학년 1학기, 신경외과는 2학기입니다.
-- 먼저 과목별 `content/<sid>/`와 해당 문항의 변경 내역을 찾습니다. `build.py`에서 적용 순서를 확인하세요. 원문 보정은 `source-repairs.json`, 보기·정답은 `question-revisions.json`, `answer-resolutions.json`, 해설은 `explanation-revisions.json`, 보충 설명은 `ai-explanations.json` 등을 확인합니다. 마지막 단계의 `exam-repairs.json`, `exam-tags.json`, `exam-variants.json`이 앞선 자료에 영향을 줄 수 있습니다.
+- 일반 문항 변경은 [표준 문항집 관리](QUESTION_BANK.md)를 따른다. 새 시험의 등록표와 페이지 그림은 `tools/pdf-intake.py`로 생성한다. 기존 문항은 `tools/prepare_bank.py --draft`로 수정 양식을 발급하고 `--apply`로 반영한다. 등록된 시험의 누락 문항은 `--new`와 `--from`으로 양식을 발급하고 `--add`로 추가한다.
 - 지문이 같아도 선지·채점 기준이 다르면 각각 분리합니다. 예를 들어 [산과 4학년](https://shinmg33.github.io/dapchigi/?subject=ob&question=83-1)과 [2학년](https://shinmg33.github.io/dapchigi/?subject=ob&question=83)은 서로 다른 문제입니다. 기존 기록이 남아야 하는 쪽의 키를 유지합니다. 같은 문제의 재출제는 태그로 처리합니다. 원문이 불완전한 경우 임의로 답을 만들지 않습니다.
-- `data.js`는 빌드 결과입니다. 수정 원본과 생성 결과를 함께 커밋합니다. 이미지·표·손표시 및 공유 지문은 [문항 검토](question-review.md), [표](source-tables.md), [묶음 문항](grouped-review.md)을 참조하세요. 신규 PDF 준비는 [README 개발 절차](../README.md#개발)를 따릅니다.
+- `data.js`는 과거 버전 비교용이다. 현재는 입력 JSON과 `question-bank.js` 등 자동 생성 결과를 함께 커밋한다. 이미지·표·손표시 및 공유 지문은 [문항 검토](question-review.md), [표](source-tables.md), [묶음 문항](grouped-review.md)을 참조하세요. 신규 PDF 준비는 [시험지 등록 절차](PDF_INTAKE.md)를 따른다.
 
 ## 테스트와 재생성
 
@@ -300,8 +311,8 @@ npx playwright install chromium
 |---|---|
 | 빠른 기본 검사 | `npm test` 및 `python -m unittest discover -s tests -v` |
 | 브라우저 | `python tools/dev.py`를 켠 채 다른 터미널에서 `npm run test:preview` |
-| 문제·해설 | `python build.py`를 먼저 실행하고 최종 문항과 정답을 확인합니다. 이론 연결 변경 시 `python tools/link_kmle_theory.py`도 실행합니다. |
-| 앱·데이터 배포 전 | `python tools/build_offline.py` 후 `git diff --stat` 및 `python tools/package_app.py --dist _site` |
+| 문제·해설 | `python tools/prepare_bank.py --write`를 실행하고 최종 문항과 정답을 확인합니다. 이론 연결 변경 시 `python tools/link_kmle_theory.py`도 실행합니다. |
+| 앱·데이터 배포 전 | `python tools/prepare_bank.py` 후 `git diff --stat` 및 `python tools/package_app.py --dist _site` |
 | Firestore 권한 | Java와 로컬 도구 설치 후 `npx firebase emulators:exec --only firestore --project demo-dapchigi "npm run test:rules"` |
 
 로컬 v2.1.3의 기본 검사는 Node 38개, Python 69개입니다. 옆에 이론 저장소가 없으면 로컬 이론 해시 검사 1개가 건너뛰어집니다. 화면 검사는 선지가 분리된 문항, 작은 화면의 보기 상자·기존 형광펜, 소거·복원·단축키·플로팅·그림 확대를 확인합니다. 예전 개별 브라우저 테스트 일부는 Windows Chrome 경로 또는 별도 에뮬레이터를 전제로 합니다. [과거 검증 기록](validation.md)의 버전별 결과와 이번 변경에서 실행한 검사를 구별하세요.

@@ -6,8 +6,8 @@ function read(name){
   const s=fs.readFileSync(require.resolve('../'+name),'utf8');
   return JSON.parse(s.slice(s.indexOf('{'),s.lastIndexOf('}')+1));
 }
-const {subjects}=read('data.js'),views=G.group(subjects);
-const original=structuredClone(G.find(views,'pm','424'));
+const {subjects}=read('question-bank.js'),views=G.group(subjects);
+const original=G.find(G.group(read('data.js').subjects),'pm','424');
 C.restoreExams(subjects);
 test('Two pages produce independent 2013 and 2014 exams without invalidating the public repair',async()=>{
   C.restoreExams(subjects);

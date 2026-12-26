@@ -24,7 +24,7 @@ const server=http.createServer((req,res)=>{
  if(name==='cloud-config.js')body=Buffer.from('window.DAPCHIGI_CLOUD=null;');
  else if(phase==='questions'&&name==='offline-data.js')body=Buffer.from('globalThis.DAPCHIGI_OFFLINE = '+JSON.stringify({...offline,...changed})+';\n');
  else if(phase==='questions'&&name==='version.json')body=Buffer.from(JSON.stringify(changed));
- else if(phase==='questions'&&name==='data.js')body=Buffer.concat([fs.readFileSync(path.join(root,name)),Buffer.from('\n// Simulated question update.\n')]);
+ else if(phase==='questions'&&name==='question-bank.js')body=Buffer.concat([fs.readFileSync(path.join(root,name)),Buffer.from('\n// Simulated question update.\n')]);
  else if(phase==='same'&&name==='sw.js')body=Buffer.concat([fs.readFileSync(path.join(root,name)),Buffer.from('\n// Reinstalled worker, identical application release.\n')]);
  else if(phase==='stale'&&name==='sw.js')body=Buffer.concat([fs.readFileSync(path.join(root,name)),Buffer.from('\n// CDN returned an older application release.\n')]);
  else if(phase==='stale'&&name==='offline-data.js')body=Buffer.from('globalThis.DAPCHIGI_OFFLINE = '+JSON.stringify({...offline,version:'cccccccccccccccc',appVersion:'0.9.0'})+';\n');
@@ -92,6 +92,7 @@ const server=http.createServer((req,res)=>{
    assert.ok((await page.locator('#topbar').boundingBox()).height<70);
   }
   await page.setViewportSize({width:390,height:844});
+  await page.waitForFunction(()=>!document.getElementById('updateBadge').disabled);
   await page.screenshot({path:path.join(root,'work/questions-mobile.png')});
   await Promise.all([page.waitForEvent('load'),page.locator('#updateBadge').click()]);
   await page.waitForFunction(hash=>DAPCHIGI_OFFLINE.version===hash,changed.version);
@@ -119,8 +120,11 @@ const server=http.createServer((req,res)=>{
   assert.equal(await page.locator('#updateBadge').isVisible(),false);
   for(const [k,v]of Object.entries(saved))assert.equal(await page.evaluate(k=>localStorage.getItem(k),k),v);
   await menu(true);await page.locator('#openOffline').click();await page.selectOption('#offlineSubject','path_cheonan');
-  assert.match(await page.locator('#offlineSubject option[value=path_cheonan]').innerText(),/43/);
-  assert.match(await page.locator('#offlineSubject option[value=path_bucheon]').innerText(),/69/);
+  for(const id of ['path_cheonan','path_bucheon']){
+    const count=await page.evaluate(id=>SCHSubjects.subjects.find(s=>s.id===id).items.length,id);
+    assert.equal(await page.locator('#offlineSubject option[value='+id+']').innerText(),
+      offline.subjects[id].title+' ('+count+'문제)');
+  }
   await page.locator('#downloadSubject').click();await page.waitForFunction(()=>document.getElementById('downloadStatus').textContent.includes('다운로드 완료'));
   await page.locator('#closeOffline').click();
   await context.setOffline(true);
@@ -132,7 +136,7 @@ const server=http.createServer((req,res)=>{
   const floatingOffline=await page.evaluate(async()=>{
    const response=await fetch('floating-answers.js');return response.ok&&(await response.text()).includes('SCHFloatingAnswers');
   });assert.equal(floatingOffline,true,'floating controls are available in the offline app shell');
-  for(const file of ['admin.html','admin.js','content-core.js','content-client.js','report-ui.js','content.css']){
+  for(const file of ['question-bank.js','admin.html','admin.js','content-core.js','content-client.js','report-ui.js','content.css']){
     assert(await page.evaluate(async file=>(await fetch(file)).ok,file),`${file} is available in the offline app shell`);
   }
   await context.setOffline(false);

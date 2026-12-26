@@ -69,7 +69,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--out',type=Path)
     args=parser.parse_args()
-    data=json.loads((ROOT/'data.js').read_text(encoding='utf8').removeprefix('window.DAPCHIGI = ').rstrip(';\n'))
+    data=json.loads((ROOT/'question-bank.js').read_text(encoding='utf8').removeprefix('window.DAPCHIGI = ').rstrip(';\n'))
     checks=audit(data)
     print(len(checks),Counter(i for v in checks.values() for flags in v.values() for i in flags))
     if args.out:args.out.write_text(json.dumps(checks,ensure_ascii=False,indent=2)+'\n',encoding='utf8')

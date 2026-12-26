@@ -385,9 +385,15 @@ def admit(stage, pdf, root):
         assets = set(record["mediaSha256"])
         doc = record["documentId"]
         with admission_lock(root):
-            text = (root/"data.js").read_text(encoding="utf-8").strip()
-            require(text.startswith("window.DAPCHIGI = ") and text.endswith(";"), "Unrecognized data.js")
-            data = integrate(root, json.loads(text.removeprefix("window.DAPCHIGI = ")[:-1]))
+            if (root/"bank/restored-v2.5.4.full.json.gz").is_file():
+                # Compare against signed intake rows, before any subsequent revisions.
+                from standard_bank import base, add_questions
+                data = base(root)
+                add_questions(root, data)
+            else:
+                text = (root/"data.js").read_text(encoding="utf-8").strip()
+                require(text.startswith("window.DAPCHIGI = ") and text.endswith(";"), "Unrecognized data.js")
+                data = integrate(root, json.loads(text.removeprefix("window.DAPCHIGI = ")[:-1]))
             baseline_path = root/"bank/baseline-v2.5.4.json"
             historical = {r[0] for r in read_json(baseline_path)["records"]}
             require(not any(f"{record['sid']}~{q['no']}" in historical for q in record["items"]),
