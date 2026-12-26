@@ -15,6 +15,7 @@ FILES = ['index.html', 'style.css', 'data.js', 'filters.js', 'study-core.js', 'a
 
 FILES.extend(['study-assets.js','sync-pages.js','usage.js','formula-data.js','formula.js'])
 FILES.extend(['tutor-api.js','tutor-images.js','tutor.js'])
+FILES.append('reviewed-bank.js')
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

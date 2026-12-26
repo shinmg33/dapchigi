@@ -5,11 +5,12 @@ const fs=require('node:fs'), path=require('node:path');
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..');
 const C=require('../content-core.js');
+const reviewed=require('../reviewed-bank.js');
 const data=globalThis.DAPCHIGI=JSON.parse(fs.readFileSync(path.join(root,'data.js'),'utf8').replace(/^window\.DAPCHIGI = /,'').replace(/;\s*$/,''));
 C.restoreExams(data.subjects);
 const pages=new Map(), audit={}, counts={items:0,regions:0,noBounds:0,missing:0};
 for(const s of data.subjects)for(const row of s.items){
-  const q=C.sourceQuestion({...row,sid:s.id}),k=C.key(s.id,q.no);
+  const q=reviewed.apply(C.sourceQuestion({...row,sid:s.id})),k=C.key(s.id,q.no);
   if(audit[k])throw Error('Duplicate '+k);
   const warnings=audit[k]=[];
   counts.items++;

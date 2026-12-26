@@ -3,6 +3,7 @@ const path=require('node:path'),fs=require('node:fs');
 const {login,decideWith,reviewProfile}=require('./codex.cjs');
 const {queue,fresh,beforeActivation,legacyReply,defaultLimits}=require('./queue.cjs');
 const C=require('../../content-core.js');
+const reviewed=require('../../reviewed-bank.js');
 const root=path.resolve(__dirname,'../..');
 function load(){
   const raw=fs.readFileSync(path.join(root,'data.js'),'utf8');
@@ -11,7 +12,7 @@ function load(){
   C.restoreExams(data.subjects);
   const questions=new Map();
   for(const s of data.subjects)for(const item of s.items){
-    const q=C.sourceQuestion({...item,sid:s.id});
+    const q=reviewed.apply(C.sourceQuestion({...item,sid:s.id}));
     const src=data.sourceDocuments?.[q.sourceDocument]?.pages?.[q.pdfPage-1];
     if(!q.sourcePages?.length&&src)q.sourcePages=[{src,page:q.pdfPage}];
     // The web client uses DOMParser on shipped markup. Preserve that text in
@@ -37,7 +38,7 @@ function limit(name,value){
 const version=JSON.parse(fs.readFileSync(path.join(root,'version.json'),'utf8'));
 // questionHash covers the imported files but not the repairs in content-core.
 // Compare that module once per deployed version before using local questions.
-function releaseGuard(read,localVersion,core){
+function releaseGuard(read,localVersion,core,repairs){
   let verified;
   return async()=>{
     const get=async name=>{
@@ -51,10 +52,15 @@ function releaseGuard(read,localVersion,core){
     if(live.version===verified)return;
     const response=await get('content-core.js');
     if(!Buffer.from(await response.arrayBuffer()).equals(core))throw Error('question-release');
+    if(repairs){
+      const data=await get('reviewed-bank.js');
+      if(!Buffer.from(await data.arrayBuffer()).equals(repairs))throw Error('question-release');
+    }
     verified=live.version;
   };
 }
-const checkRelease=releaseGuard(fetch,version,fs.readFileSync(path.join(root,'content-core.js')));
+const checkRelease=releaseGuard(fetch,version,fs.readFileSync(path.join(root,'content-core.js')),
+  fs.readFileSync(path.join(root,'reviewed-bank.js')));
 function watch(db,worker,since,send,ready=()=>{}){
   // Two reports may progress at once. Claims are acquired after a slot opens
   // so a slow evidence check cannot exhaust the next report's lease.

@@ -42,7 +42,8 @@ test('Every split is accessible, year-filtered and offline, with matching worker
     assert.equal(view.items.length,offline[view.id].count,view.id);
     const files=new Set(offline[view.id].files);
     for(const rawQuestion of view.items){
-      const q=C.sourceQuestion(rawQuestion),id=C.key(q.sid,q.no),w=worker.get(id);
+      const imported=C.sourceQuestion(rawQuestion),q=require('../reviewed-bank.js').apply(imported);
+      const id=C.key(q.sid,q.no),w=worker.get(id);
       assert.ok(w,id);
       assert.equal(q.pageReviewed,w.pageReviewed,id);
       if(!q.pageReviewed&&!q.reviewSplit)continue;
@@ -54,7 +55,8 @@ test('Every split is accessible, year-filtered and offline, with matching worker
         assert.equal(w.bodyHtml,q.bodyHtml,id);
         assert.ok(C.explanationOf(w),id);
       }else assert.equal(C.explanationOf(q),C.explanationOf(w),id);
-      assert.deepEqual(C.sourceQuestion(q),q,id);
+      assert.deepEqual(C.sourceQuestion(imported),imported,id);
+      assert.deepEqual(require('../reviewed-bank.js').apply(q),q,id);
       if(q.reviewSplit){
         assert.ok(!seen.has(id)&&allowed.includes(id),id);
         seen.add(id);

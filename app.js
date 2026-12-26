@@ -1297,7 +1297,9 @@
       const rawText = item.learnerExplanation || item.questionExplanation || item.recoveredExplanation || originalText || '';
       const placeholder = /추출된 원문에는 추가 텍스트 설명이 없습니다\./;
       const minimalText = !rawText || placeholder.test(rawText) || /^\s*(?:정?답\s*[:.)]?\s*)?[①-⑳\d, ]+\s*번?\s*[.)]?\s*(?:해설\s*[:)]?)?\s*$/.test(rawText);
-      const sourceText = answerCrop && placeholder.test(rawText) ? rawText.split(placeholder)[0].trim() : rawText;
+      // Older imports point to a removed expander. Keep any real answer and
+      // let the full-page fallback below show the source.
+      const sourceText = rawText.replace(/(?:\s*)추출된 원문에는 추가 텍스트 설명이 없습니다\.(?: 해설 원문을 펼쳐 그림·표와 이어지는 페이지를 확인할 수 있습니다\.)?\s*$/, '');
       const answerTables = sourceText === originalText
         ? visibleTables(item.sourceTables?.explanation,sourceText,item.originalAnswerText) : item.sourceTables?.explanation;
       const zone = item.learnerExplanation ? 'learner-explain' : item.questionExplanation ? 'question-explain' : item.recoveredExplanation ? 'recovered-explain' : 'source-explain';

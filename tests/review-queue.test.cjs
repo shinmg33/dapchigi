@@ -948,6 +948,16 @@ test('numbered source bleed on non-MCQ pages becomes a verified, approvable draf
   t.after(()=>{globalThis.DAPCHIGI=prior;});
   const model=require('../tools/review-worker/codex.cjs');
   const bank=require('../tools/review-worker/start.cjs').load();
+  // Replay the actual pre-repair fault. The shipped copies no longer contain
+  // a second question, so using them as the faulty input tests the wrong path.
+  const raw=require('node:fs').readFileSync(require.resolve('../data.js'),'utf8');
+  const pm=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1)).subjects.find(s=>s.id==='pm');
+  for(const no of [776,790]){
+    const key='pm~'+no,old=C.sourceQuestion({...pm.items.find(x=>Number(x.no)===no),sid:'pm'});
+    assert.ok(!bank.get(key).recoveredExplanation && old.recoveredExplanation);
+    bank.set(key,old);
+  }
+  model.indexBoundaries(bank);
   for(const [n,nextNumber,text] of [[776,3,'여러 문항이 하나로 합쳐졌어요.'],[790,21,'해설에 뒷 문항 문제까지 붙어 있어요. 제거해 주세요.']]){
     const q=bank.get('pm~'+n),files=[...new Set([...q.sourcePages,...q.sourceAnswerPages].map(p=>p.src))];
     const message='[원문 대조] 원문과 비교해서 잘못 옮긴 부분을 수정해 주세요.\n'+text;

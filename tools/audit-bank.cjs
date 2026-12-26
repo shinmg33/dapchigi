@@ -17,7 +17,8 @@ function inspectBank(root,postprocess=x=>x){
   const {subjects,sourceDocuments}=readData(root,'data.js');
   const {assets}=readData(root,'offline-data.js');
   C.restoreExams(subjects);
-  const all=subjects.flatMap(s=>s.items.map(q=>postprocess(C.sourceQuestion({...q,sid:s.id}))));
+  const reviewed=require(path.join(root,'reviewed-bank.js'));
+  const all=subjects.flatMap(s=>s.items.map(q=>postprocess(reviewed.apply(C.sourceQuestion({...q,sid:s.id})))));
   const key=q=>C.key(q.sid,q.no);
   const keys=new Set(all.map(key)), seen=new Set(), referencedAssets=new Set();
   const totals={}, bySubject={}, items=[];
@@ -52,7 +53,8 @@ function inspectBank(root,postprocess=x=>x){
         &&!q.sharedCase&&!q.sourceGroup?.length)review('extra-source-row');
     }
     if(!choices.length&&!q.shortAnswer&&!q.oxAnswers&&/①.*②.*③.*[④➃].*⑤/s.test(raw))review('original-options');
-    if(new Set(choices.map(compact)).size!==choices.length&&!q.choiceMedia)review('duplicate-option');
+    const nonBlank=choices.map(compact).filter(t=>t!=='(원문공란)');
+    if(new Set(nonBlank).size!==nonBlank.length&&!q.choiceMedia)review('duplicate-option');
     if(/(?:^|\n| \/ )(?:정답|답)\s*[:：)]\s*[1-5①-⑤]|(?:정답|답)[:：]\s*[①-⑤]/.test(stem))review('answer-in-stem');
     if(choices.some(s=>/(?:정답|해설|출처)\s*[:：]|(?:^|\s)정?답\s*(?:[:：)]|[①-⑩1-9]|[OX]\b)|(?:\s|\/)Ref\.\s|참고문헌/i.test(s)))review('answer-in-choice');
     const first=explanation.split('\n')[0].trim();
@@ -67,9 +69,13 @@ function inspectBank(root,postprocess=x=>x){
     if(!q.sharedCase&&!q.sourceGroup?.length&&exam.test(raw))review('other-exam-in-source');
     if((stem.length>680&&/(?:요약|정리|단원|국시|제\s*\d+\s*장|[0-9]-[0-9]+\.)/.test(stem))||stem.length>1450)review('concept-or-mixed-stem');
     if(/♘|�|[\ue000-\uf8ff]/u.test([stem,...choices].join('\n')))review('broken-glyph');
-    const grade=q.source.match(/([1-4])\s*학년/)?.[1], year=Number(q.source.match(/\b(19\d\d|20\d\d)\b/)?.[1]);
-    if(year&&year!==q.year&&!(q.years||[]).includes(year))review('source-year');
-    if(grade&&q.examTags?.some(p=>p.year===q.year)&&!q.examTags.some(p=>p.year===q.year&&p.grade===grade))review('source-grade');
+    // Compare each printed pair, not the first grade against the newest year.
+    for(const match of q.source.matchAll(/\b(19\d\d|20\d\d)\b(?:\s+([1-4])\s*학년)?/g)){
+      const year=Number(match[1]),grade=match[2];
+      const tags=(q.examTags||[]).filter(t=>t.year===year);
+      if(!tags.length&&year!==q.year&&!(q.years||[]).includes(year))review('source-year');
+      if(grade&&tags.length&&!tags.some(t=>String(t.grade)===grade))review('source-grade');
+    }
     if(/주\d+번/.test(q.source)&&choices.length)review('written-label-on-mcq');
     if(!q.section?.trim())review('section-empty');
     if(q.sharedCase?.peer&&!keys.has(C.key(q.sid,q.sharedCase.peer)))fail('missing-case-peer');

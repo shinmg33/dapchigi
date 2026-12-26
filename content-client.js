@@ -5,7 +5,7 @@
   C.restoreExams(window.DAPCHIGI.subjects);
   for (const subject of window.DAPCHIGI.subjects) for (const q of subject.items) {
     q.sid = subject.id;
-    const source=C.sourceQuestion(q);
+    const source=window.SCHReviewedBank.apply(C.sourceQuestion(q));
     // Keep object identity for subject lists, but discard fields deliberately
     // removed by sourceQuestion. An old table can otherwise split restored
     // paragraphs using offsets from an unrelated page (e.g. pm 718).
