@@ -9,11 +9,12 @@ import threading
 import webbrowser
 
 if __package__:
-    from . import dev, prepare_bank as build, standard_bank as bank
+    from . import dev, prepare_bank as build, standard_bank as bank, exam_editor
 else:
     import dev
     import prepare_bank as build
     import standard_bank as bank
+    import exam_editor
 
 PREFIX = dev.APP + '_bank/'
 MAX_BYTES = 512 * 1024
@@ -129,26 +130,39 @@ class Editor(dev.Preview):
 
     def do_POST(self):
         action = self.path.removeprefix(PREFIX)
-        if self.path != PREFIX+action or action not in ('session','verify','save','audit'):
+        exam = action in exam_editor.ACTIONS
+        if self.path != PREFIX+action or not (exam or action in ('session','verify','save','audit')):
             return self.send_error(404)
         if not (self.valid_host() and self.headers.get('Origin') == 'http://'+self.server.bank_host
                 and secrets.compare_digest(self.headers.get('X-SCH-Editor','').encode(), self.server.token.encode())):
             return self.reply(403, dict(error='관리자 실행 창에서 편집기를 다시 열어 주세요.'))
         size = self.headers.get('Content-Length','')
-        if (self.headers.get_content_type() != 'application/json' or not size.isdigit() or
-                len(size)>7 or not 0 < int(size) <= MAX_BYTES or 'Transfer-Encoding' in self.headers):
+        upload = action == 'exam-upload'
+        limit = exam_editor.MAX_UPLOAD if upload else exam_editor.MAX_REQUEST if exam else MAX_BYTES
+        if (self.headers.get_content_type() != ('application/pdf' if upload else 'application/json') or
+                not size.isdigit() or len(size)>8 or not 0 < int(size) <= limit or 'Transfer-Encoding' in self.headers):
             return self.reply(400, dict(error='편집안 형식이나 용량을 확인하세요.'))
         try:
             self.connection.settimeout(30)
-            body = json.loads(self.rfile.read(int(size)), object_pairs_hook=bank.unique_pairs)
-            require(isinstance(body, dict), '편집안 형식이 올바르지 않습니다.')
+            raw = self.rfile.read(int(size))
+            require(len(raw)==int(size), '파일 전송이 중단됐습니다.')
+            body = raw if upload else json.loads(raw, object_pairs_hook=bank.unique_pairs)
+            require(upload or isinstance(body, dict), '편집안 형식이 올바르지 않습니다.')
             if action == 'session':
                 return self.reply(200, dict(ready=True))
             if not self.server.busy.acquire(blocking=False):
                 return self.reply(409, dict(error='다른 검증이나 저장이 진행 중입니다. 잠시 후 다시 시도하세요.'))
             try:
-                with build.admission_lock(build.ROOT):
-                    result = self.process(action, body)
+                if exam and action not in ('exam-verify','exam-save'):
+                    result = self.server.exam.process(build,action,body)
+                else:
+                    with build.admission_lock(build.ROOT):
+                        if exam:
+                            result = self.server.exam.process(build,action,body)
+                            if result.get('saved'):
+                                self.server.app_files.update(dev.assets('offline-data.js'))
+                        else:
+                            result = self.process(action, body)
             finally:
                 self.server.busy.release()
         except (ValueError, TypeError, KeyError, IndexError, AttributeError, RecursionError) as error:
@@ -183,6 +197,8 @@ def editor(port=0):
     server.token = secrets.token_urlsafe(32)
     server.busy = threading.Lock()
     server.tickets = {}
+    server.exam = exam_editor.Exam()
+    server.app_files.update({'tools/exam-editor.js','tools/exam-editor.css','tools/exam-editor.html'})
     return server
 
 

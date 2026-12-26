@@ -8,7 +8,7 @@
 |---|---|
 | 기존 문항의 지문·보기·정답·해설·단원·출처·연도·이미지 범위 수정 | `python tools/prepare_bank.py --draft "pm~78"` |
 | 기존 시험지에서 누락된 문항 한 개 추가 | `python tools/prepare_bank.py --new "pm~extra-79" --from "pm~78"` |
-| 새 시험지 한 회 추가 | [PDF 등록 절차](PDF_INTAKE.md) |
+| 새 시험지 한 회 추가 | 로컬 편집기 → [시험지 PDF 등록](PDF_INTAKE.md) |
 | 저장된 자료로 전체 문항집 다시 만들기 | `python tools/prepare_bank.py --write` |
 | 변경 없이 전체 검사 | `python tools/prepare_bank.py` |
 

@@ -52,6 +52,7 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           python -m pip install -r requirements.txt
           python tests/pdf-intake.py
+          python -m unittest discover -s tests -p 'test_exam_editor.py'
           python tests/pdf-intake-release.py
       - name: Exercise the editor on a disposable copy with a real build
         run: python tests/bank-editor-release.py

@@ -5,6 +5,7 @@
   const count=n=>n.toLocaleString('ko-KR'), modeName=m=>F.modes[m];
   const title=s=>s.title.split(' (')[0], subject=sid=>subjects.find(s=>s.id===sid);
   const iconPaths={
+    paper:'M14 2H5v20h14V7l-5-5ZM14 2v6h5M9 12h6m-6 4h6',
     search:'M16 16l5 5 M18 10.5a7.5 7.5 0 1 1-15 0a7.5 7.5 0 1 1 15 0',
     plus:'M12 5v14 M5 12h14', reset:'M3 11a9 9 0 1 1 2 7 M3 4v7h7',
     next:'M9 5l7 7-7 7',back:'M15 5l-7 7 7 7',remove:'M6 6l12 12 M6 18L18 6',
@@ -78,8 +79,9 @@
   }
   $('flagged').onclick=()=>{flagged=!flagged;press('flagged',flagged);page=1;render();};
   async function post(action,body={}){
+    const upload=action==='exam-upload';
     const res=await fetch('_bank/'+action,{method:'POST',cache:'no-store',redirect:'error',credentials:'omit',
-      headers:{'Content-Type':'application/json','X-SCH-Editor':token},body:JSON.stringify(body)});
+      headers:{'Content-Type':upload?'application/pdf':'application/json','X-SCH-Editor':token},body:upload?body:JSON.stringify(body)});
     if(!res.headers.get('content-type')?.includes('application/json'))throw Error('로컬 편집기 실행 창을 다시 열어 주세요.');
     const result=await res.json();
     if(!res.ok)throw Error(result.error||'문항집에 연결하지 못했습니다.');
@@ -111,6 +113,13 @@
       $('home').href='bank-editor.html';
     }
     if(!rows.length)buildIndex();
+    const exam=local&&sessionStorage.getItem('sch.exam.saved');
+    if(exam){
+      sessionStorage.removeItem('sch.exam.saved');
+      const {documentId,count}=JSON.parse(exam);
+      $('search').value=documentId;
+      notice('banner','시험지 '+count+'문항을 표준 문항집에 등록했습니다. 전체 빌드와 검증을 통과했습니다. 운영에는 게시되지 않았습니다.','ok');
+    }
     const saved=local&&sessionStorage.getItem('sch.bank.saved');
     if(saved){
       sessionStorage.removeItem('sch.bank.saved');$('search').value=saved;
@@ -635,6 +644,20 @@
     }catch(e){if(run===generation)list.replaceChildren(el('p',errorText(e),'empty'));}
   }
   $('draftTab').onclick=()=>drafts();
+  let examScreen;
+  $('exam').onclick=async()=>{
+    if(!local)return notice('banner','원본 PDF는 이 PC에서만 처리합니다. SCH-Bank-Editor.cmd를 열고 로컬 편집 화면에서 시험지 PDF 등록을 선택하세요.');
+    try{
+      permission();
+      $('exam').disabled=true;
+      if(!examScreen){
+        const {setup}=await import('./tools/exam-editor.js');
+        examScreen=await setup({$,post,notice,el,btn,icon,options,subjects,title});
+      }
+      examScreen();
+    }catch(e){notice('banner',e.message,'bad');}
+    finally{$('exam').disabled=false;}
+  };
   if(local){
     post('session').then(()=>authorize('local')).catch(()=>block('로컬 문항 관리 실행 파일을 다시 열어 주세요.'));
   }else{

@@ -64,7 +64,7 @@ def check(files=None, inventory=None):
         subprocess.run(['node', 'tools/'+script[0], *script[1:]], cwd=ROOT, check=True)
 
 
-def apply():
+def apply(*, audit=False):
     files = generated()
     paths = [*files, ROOT/'proofreading.js', ROOT/'offline-data.js', ROOT/'version.json']
     previous = {p: p.read_bytes() if p.is_file() else None for p in paths}
@@ -73,6 +73,8 @@ def apply():
             atomic(path, body)
         subprocess.run(['node', 'tools/build-proofreading.cjs', '--write'], cwd=ROOT, check=True)
         check(files, build_offline.main())
+        if audit:
+            subprocess.run(['node','tools/audit-bank.cjs'],cwd=ROOT,stdout=subprocess.DEVNULL,check=True)
     except BaseException:
         for path, body in previous.items():
             if body is None:

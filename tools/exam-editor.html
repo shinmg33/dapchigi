@@ -1,0 +1,86 @@
+<section id="intake" hidden>
+  <div class="edithead">
+    <button id="exBack" class="icon" aria-label="이전 단계"></button>
+    <div><h1>시험지 PDF 등록</h1><p class="sub" id="exSummary"></p></div>
+    <div class="tools"><button id="exClose" hidden>작업 취소</button><button class="primary" id="exNext">자동 추출</button></div>
+  </div>
+  <ol id="exSteps"><li>시험 정보</li><li>원문 영역</li><li>문항 검토</li></ol>
+  <p id="exStatus" class="notice" tabindex="-1" role="status" hidden></p>
+  <div id="exUpload" class="split">
+    <form id="exMeta" class="pane block" autocomplete="off">
+      <h2>새 시험지</h2>
+      <input id="exFile" type="file" accept="application/pdf,.pdf" hidden>
+      <button type="button" id="exDrop"><span id="exFilename">PDF를 끌어 놓거나 파일 선택</span><small id="exLength">시험지 한 회 · 최대 64 MB, 300쪽</small></button>
+      <div class="fields">
+        <label>과목<select id="exSubject" required></select></label>
+        <label>단원<input id="exSection" maxlength="200" placeholder="생략하면 시험명 사용"></label>
+        <label class="wide">시험명<input id="exSource" required maxlength="200" placeholder="예방의학 2027년 기말고사"></label>
+        <label>출제 연도<input id="exYear" type="number" min="1900" max="2199" placeholder="연도 미상"></label>
+        <label>학년<select id="exGrade"></select></label>
+        <label class="wide">시험지의 총 문항 수<input id="exCount" required type="number" min="1" max="1000" placeholder="예를 들어 40"></label>
+      </div>
+      <label class="check"><input type="checkbox" id="exCustom">번호가 1번부터 연속되지 않습니다.</label>
+      <label id="exNumbersBox" hidden>실제 인쇄 번호<input id="exNumbers" maxlength="7000" placeholder="2, 4, 7"></label>
+    </form>
+    <aside class="pane block" id="exGuide">
+      <h2>등록 전에 확인해 주세요</h2>
+      <div><h3>빠진 문항 찾기</h3><p>원문에서 확인한 문항 수나 번호 목록을 입력하세요. 추출한 번호와 대조해 누락과 중복을 찾습니다.</p></div>
+      <div><h3>페이지와 함께 검토</h3><p>문제와 정답·해설을 자동으로 나눕니다. 스캔은 이 PC의 Windows 문자 인식으로 초안을 만듭니다. 인식할 수 없는 영역은 직접 나누고 글자를 옮겨 적으세요.</p></div>
+      <div><h3>이 PC에서만 처리</h3><p>PDF는 외부로 보내지 않습니다. 등록 후에는 문항과 제외 영역을 가린 페이지 이미지가 배포 대상이 됩니다. 개인정보가 없는 시험지를 사용하세요.</p></div>
+      <p class="hint">검토 중에는 편집기와 이 탭을 열어 두세요. 창을 닫거나 새로고침하면 검토 중인 내용은 사라집니다.</p>
+    </aside>
+  </div>
+  <div id="exLayout" class="split" hidden>
+    <section class="pane block inspect" id="exPagePanel">
+      <div class="section"><div class="tools"><button class="icon" id="exPrevPage" aria-label="이전 쪽"></button>
+        <select id="exPage" aria-label="시험지 쪽"></select><button class="icon" id="exNextPage" aria-label="다음 쪽"></button></div>
+        <button class="small" id="exZoom">확대</button></div>
+      <div id="exScroll"><div id="exSheet"><img id="exImage" alt="시험지 원문" draggable="false"><div id="exBoxes"></div></div></div>
+    </section>
+    <section class="pane block">
+      <div class="section"><h2>영역별 문항 번호</h2><span id="exCaution" class="chip hold"></span></div>
+      <p class="hint">문제와 정답·해설에 같은 문항 번호를 지정하세요. 여러 쪽의 영역도 번호가 같으면 순서대로 이어집니다.</p>
+      <div id="exParts"></div>
+      <div class="tools" id="exCut"><button class="small" data-axis="1">가로로 나누기</button><button class="small" data-axis="0">세로로 나누기</button>
+        <button id="exUndo" class="small">실행 취소</button><button id="exReset" class="small">한 영역으로</button></div>
+      <p id="exTip" class="hint">나누기 방향을 선택하고 원문에서 글자 사이의 여백을 누르세요. 처음부터 다시 나누려면 한 영역으로 합치세요.</p>
+      <p class="hint">공통 지문은 연결할 번호를 쉼표로 구분하세요. 제목·쪽 번호 등 제외한 영역은 등록 이미지에서 가려집니다.</p>
+    </section>
+  </div>
+  <div id="exReview" hidden>
+    <div class="pane" id="exNav">
+      <div class="section"><strong id="exProgress"></strong><div class="tools"><button id="exPending" class="small">미검토로 이동</button><button id="exModify" class="small">영역 조정</button></div></div>
+      <nav aria-label="시험지 문항 번호" id="exList"></nav>
+    </div>
+    <div class="split">
+      <aside id="exEvidence" class="pane block inspect">
+        <div class="section"><h2>원문 대조</h2><button class="small" id="exMagnify">확대</button></div>
+        <div id="exCrops"></div>
+        <details id="exOriginal"><summary>자동으로 읽은 텍스트</summary><p id="exRaw"></p></details>
+      </aside>
+      <form id="exForm" class="pane block" autocomplete="off">
+        <div class="section"><h2 id="exHeading"></h2><select id="exKind" aria-label="유형"><option value="choice">선택형</option><option value="written">주관식</option></select></div>
+        <p class="hint" id="exWarning"></p>
+        <label>지문<textarea rows="4" id="exStem" maxlength="40000"></textarea></label>
+        <div id="exChoiceBox">
+          <div class="section"><h3>보기</h3><small>왼쪽 번호로 정답 선택 · 복수 가능</small></div>
+          <div id="exChoices"></div><button id="exAdd" class="small" type="button">＋ 보기 추가</button>
+        </div>
+        <div class="grade"><strong id="exAnswer"></strong><button id="exHold" type="button" class="small">채점 보류</button></div>
+        <label>정답·해설<textarea rows="4" id="exExplanation" maxlength="40000" placeholder="원문에 적힌 정답과 해설을 입력하세요."></textarea></label>
+        <p class="hint">스캔은 원문 정답을 ‘정답: 2’처럼 한 줄로 전사하세요. 답이 불확실하면 채점을 보류하세요.</p>
+        <label class="check"><input type="checkbox" id="exHide">문제 원문에 정답 표시가 있어 풀이 후에만 공개</label>
+        <details id="exRepeatBox"><summary>재출제 문항 연결</summary>
+          <label>같은 과목의 기존 문항 번호<input id="exRepeat" maxlength="60" placeholder="과목 ID를 제외한 문항 번호"></label>
+          <label>재출제 근거<input id="exReason" maxlength="500" placeholder="서로 다른 시험에 출제된 근거"></label></details>
+        <div class="section"><button class="small" id="exRestore" type="button">추출 내용 복원</button><button id="exDone" type="button" class="primary">검토 완료 · 다음</button></div>
+      </form>
+    </div>
+  </div>
+  <dialog id="exConfirm" aria-labelledby="exTitle">
+    <h2 id="exTitle">표준 문항집에 등록할까요?</h2>
+    <p id="exReport"></p><p class="hint">등록하면 이 PC의 문항집과 오프라인 자료를 다시 만듭니다. 원본 PDF는 포함되지 않으며 운영에 자동 게시되지 않습니다.</p>
+    <label class="check"><input type="checkbox" id="exConsent">모든 문항과 정답 근거를 대조했고 페이지 이미지에 개인정보가 없음을 확인했습니다.</label>
+    <div class="tools"><button id="exCancel">돌아가기</button><button class="primary" id="exCommit" disabled>표준 문항집에 등록</button></div>
+  </dialog>
+</section>
