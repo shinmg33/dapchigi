@@ -326,6 +326,12 @@ main { max-width: 900px; margin: 16px auto 80px; padding: 0 16px; }
 .table-source-open::after { content: attr(aria-label); }
 .source-table-image::after { content: '표를 누르면 확대할 수 있습니다'; display: block; margin-top: 6px; color: var(--muted); font-size: .8125rem; }
 .source-table-image .source-clip { border-radius: 6px; }
+.source-table-image.source-diagram::after { content: '도식을 누르면 확대할 수 있습니다'; }
+.source-diagram .source-clip { margin-inline: auto; }
+.letter-guide { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem; margin:1rem 0 .5rem; font-size:.9375rem; }
+.letter-count { color:var(--accent); background:var(--accent-soft); padding:.3rem .7rem; border-radius:1rem; font-variant-numeric:tabular-nums; }
+.letter-guide + .choices .choice.selected .num { color:var(--accent); }
+.actions .letter-submit:disabled { opacity:.55; cursor:default; }
 .source-region figcaption { margin-top: 4px; font-size: 12px; }
 .source-pages summary, .study-explanation summary { min-height: 36px; padding: 5px 0; cursor: pointer; }
 .study-explanation { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 8px; }

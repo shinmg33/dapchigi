@@ -4,11 +4,16 @@
 const path=require('node:path');
 const load=file=>require(path.resolve(__dirname,'..',file));
 const C=load('content-core.js');
+const R=load('reviewed-bank.js');
 const compact=x=>x.replace(/[\s\u00ad\u200b]/g,'');
 const fragments=new Set(['uro~235','uro~266','uro~285','uro~301','uro~327','uro~329','uro~352']);
 function risks(q){
  const {stem:s,choices:c,answer:a}=q,raw=q.originalQuestionText||'',problems=[];
  if(q.answerFragment||fragments.has(C.key(q.sid,q.no)))return [];
+ if(R.detectLetterChoices(q))problems.push('unparsed-letter-choices');
+ if(q.choiceLabels&&(q.choiceLabels.length!==c.length||!a.length||
+    c.some((t,i)=>q.choiceLabels[i]!==R.label(q,i+1))||
+    String(R.letterKey(q.answerText,q.choiceLabels))!==String(a)))problems.push('invalid-letter-key');
  if(c.length&&c.some(t=>/(?:정답|해설|답)\s*[:：]|(?:^|\n)-{20,}|복원된 보기|(?:정답|답)\s*[1-5]번.{0,4}\/\s*ref\./i.test(t)))problems.push('choice-boundary');
  if(c.length>1&&c.every(t=>/기술하시오[.]?$/.test(t)))problems.push('written-subparts');
  if(c.length&&s.includes(' / ')&&/(?:#17|부인과, 기타|\/ 풀이)$/.test(s))problems.push('suffix');
@@ -54,6 +59,13 @@ function overlap(r,b) {
 for(const [id,q] of bank){
   for(const code of risks(q))report(code,id);
   inc('questions');
+  if(q.choiceLabels)inc('letterChoices');
+  const diagrams=q.answerFigures?.filter(f=>f.diagramText)||[];
+  if(!diagrams.length&&R.diagramCandidate(C.explanationOf(q)||''))report('diagramCue',id);
+  for(const figure of diagrams){
+    inc('inlineDiagrams');
+    if((C.explanationOf(q)||'').split(figure.diagramText).length!==2||!figure.diagramAlt)report('staleDiagram',id);
+  }
   const doc=DAPCHIGI.sourceDocuments[q.sourceDocument];
   const pages=q.sourcePages||[], replies=q.sourceAnswerPages||[];
   const aText=C.explanationOf(q)||'';
@@ -126,7 +138,7 @@ for(const e of SCHFormulaData)if(!seenFormulas.has(e.key+'|'+e.field+'|'+e.befor
 for(const e of SCHPageArtwork)if(!seenArt.has(e.key+'|'+e.side+'|'+e.src))report('staleArt',e.key);
 counts.formulaReplacements=seenFormulas.size;
 
- const warnings=new Set(['promptImageCue','explanationImageCue','sameImageBothSides','promptInExplanation',
+ const warnings=new Set(['diagramCue','promptImageCue','explanationImageCue','sameImageBothSides','promptInExplanation',
    'explanationInPrompt','unrepresentedAnswer','formulaOverTable','nextStemInExplanation','nextAnswerInRecovery']);
  const errors=Object.fromEntries(Object.entries(flags).filter(([k])=>!warnings.has(k)));
  return {counts,errors,flags};

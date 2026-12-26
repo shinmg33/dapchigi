@@ -1,5 +1,6 @@
 (() => {
   const CIRCLED = "①②③④⑤⑥⑦⑧⑨⑩";
+  const Reviewed = window.SCHReviewedBank;
   const STORE_KEY = "dapchigi.progress.v1";
   const PREF_KEY = "dapchigi.prefs.v1";
   const NOTES_KEY = "dapchigi.notes.v1";
@@ -341,7 +342,8 @@
     choice.disabled=off;
     if(off)choice.classList.remove('selected');
     control.title=off?'소거 취소':'오답으로 보고 소거';
-    control.setAttribute('aria-label',n+'번 선지 '+(off?'소거 취소':'소거'));
+    control.setAttribute('aria-label',Reviewed.names(item,[n])+' 선지 '+(off?'소거 취소':'소거'));
+    if(off && choice.hasAttribute('aria-pressed'))choice.setAttribute('aria-pressed','false');
     control.setAttribute('aria-pressed',String(off));
     control.replaceChildren(window.SCHUI.icon(off?'restore':'eliminate'));
   }
@@ -361,6 +363,7 @@
       const original=card?.querySelector('.choices [data-eliminate="'+n+'"]');
       if(original)paintElimination(original.parentElement,item,n);
       paintElimination(row,item,n);
+      if(item.choiceLabels && card)updateLetterSelection(card,item);
       floatingAnswers?.refresh();
     }});
     row.classList.add('can-eliminate');
@@ -402,7 +405,15 @@
     rerenderCard(item);
   }
 
+  function updateLetterSelection(card,item) {
+    const count=pending[itemKey(item)]?.length||0, needed=item.answer.length;
+    const meter=card.querySelector('.letter-count'), submit=card.querySelector('.letter-submit');
+    if(meter)meter.textContent=count+' / '+needed+'개 선택';
+    if(submit)submit.disabled=count!==needed;
+  }
+
   function submitMulti(item) {
+    if(item.choiceLabels && pending[itemKey(item)]?.length!==item.answer.length)return;
     if (item.answer.length && !visibleRecord(item) && pending[itemKey(item)]?.length) grade(item, pending[itemKey(item)]);
   }
 
@@ -494,8 +505,18 @@
       const raw = chars.slice(layout.start, layout.end);
       const block = el('div', {class:'source-table-block'});
       if (layout.mode === 'source') {
-        block.append(el('span', {class:'table-retained-text', 'aria-hidden':'true'}, raw.join('')),
-          renderSourceFigure(layout.region, '원문 표'));
+        const retained=el('span', {class:'table-retained-text', 'aria-hidden':'true'}, raw.join(''));
+        const figure=renderSourceFigure(layout.region, layout.diagram?'원문 도식 · '+layout.region.diagramAlt:'원문 표');
+        if(layout.diagram){
+          block.classList.add('source-diagram');
+          figure.querySelector('img').addEventListener('error',()=>{
+            figure.remove();
+            retained.classList.remove('table-retained-text');
+            retained.removeAttribute('aria-hidden');
+            block.classList.remove('source-table-image','source-diagram');
+          },{once:true});
+        }
+        block.append(retained,figure);
         block.classList.add('source-table-image');
       } else {
         const table = el('table', {class:'source-table', 'aria-label':'원문에서 복원한 표'});
@@ -1089,6 +1110,10 @@
     }
 
     const list = el("ol", { class: "choices" });
+    if(item.choiceLabels && multi && !graded)card.append(el('div',{class:'letter-guide'},[
+      el('strong',{},'복수 선택 · '+item.answer.length+'개 고르기'),
+      el('span',{class:'letter-count',role:'status'},'')
+    ]));
     if (ox) card.append(el('p',{class:'no-choices'},'각 문장의 O 또는 X를 선택하고 해설에서 답을 확인하세요.'));
     else if (!item.choices.length && !ungraded) {
       card.append(el("p", { class: "no-choices" }, item.legacySource
@@ -1113,9 +1138,10 @@
       if(media)body.append(renderChoiceMedia(media,`${n}번 선택지 그림`));
       if(missing)body.append(el('span',{class:'choice-missing'},'원문 사진 미복원'));
       const btn = el("button", { class: classes.join(" "), type: "button", onclick: () => { if (!tool) pick(item, n); } }, [
-        el("span", { class: "num" }, CIRCLED[i] ?? `${n}.`),
+        el("span", { class: "num" }, item.choiceLabels?Reviewed.label(item,n):CIRCLED[i] ?? `${n}.`),
         body,
       ]);
+      if(multi)btn.setAttribute('aria-pressed',String((rec?.picked||selection).includes(n)));
       if (graded) btn.disabled = true;
       const row=el('li',{class:media?'choice-with-media':''},btn);
       if(!showAnswer)addElimination(row,item,n);
@@ -1147,7 +1173,7 @@
       actions.append(group);
     }
     if (!graded && multi) {
-      actions.append(el("button", { type: "button", onclick: () => submitMulti(item) },
+      actions.append(el("button", { type: "button", class:item.choiceLabels?'letter-submit':'', onclick: () => submitMulti(item) },
         `채점 (${item.answer.length}개 고르기)`));
     }
     if (!graded && (!prefs.reveal || blindReview() || retrying.has(itemKey(item)))) {
@@ -1203,6 +1229,7 @@
       actions.append(el("span", { class: "result " + (rec.ok ? "ok" : "bad"), role: "status" }, rec.ok ? "정답" : "오답"));
     }
     card.append(actions);
+    if(item.choiceLabels && multi && !graded)updateLetterSelection(card,item);
 
     if (openMemos.has(itemKey(item)) || hasNote) {
       if (openMemos.has(itemKey(item))) {
@@ -1306,7 +1333,7 @@
       const zone = item.learnerExplanation ? 'learner-explain' : item.questionExplanation ? 'question-explain' : item.recoveredExplanation ? 'recovered-explain' : 'source-explain';
       const expWrap = el('div', {class:'explain' + (item.learnerExplanation ? ' learner-explanation' : '')}, [
         el('p', {class:'answer-line'}, item.answer.length
-          ? `정답: ${item.answer.map(n=>CIRCLED[n-1] || n).join(', ')}` : ungraded ? '채점 제외 · 정답 미확정' : '원문 해설에서 답을 확인하세요.'),
+          ? `정답: ${item.choiceLabels?Reviewed.names(item,item.answer):item.answer.map(n=>CIRCLED[n-1] || n).join(', ')}` : ungraded ? '채점 제외 · 정답 미확정' : '원문 해설에서 답을 확인하세요.'),
       ]);
       if (editedExplanation) {
         const title = d.editorName ? '커뮤니티 직접 수정' : '정정 해설';
@@ -1345,8 +1372,9 @@
       const sourceBody = item.sourceExplanationDisputed && (!editedAnswer || editedExplanation)
         ? el('details', {class:'related-source-explanation disputed-explanation'}, [el('summary',{},'원문 해설 확인')]) : sourceSection;
       sourceBody.append(el('p', {class:'source-label'}, item.explanationOrigin || (item.recoveredExplanation ? 'PDF에서 복구한 원문 해설' : '원문 해설')));
+      const placed=Reviewed.placeDiagrams(sourceText,SCHMath.layouts(item,'explanation',sourceText,answerTables),answerFigures);
       if (sourceText) sourceBody.append(el('div', {class:'source-explanation', 'data-hl-zone':readingZone(item,zone)},
-        renderTableText(sourceText, SCHMath.layouts(item,'explanation',sourceText,answerTables))));
+        renderTableText(sourceText, placed.layouts)));
       else if (item.imported && item.bodyHtml) {
         const original = el('div', {'data-hl-zone':'explain', html:item.bodyHtml});
         const text = original.querySelector('.source-explanation');
@@ -1387,7 +1415,7 @@
         sourceSection.append(formulaOnly&&SCHMath.changes(item,'explanation',window.SCHContentCore.explanationOf(item)).length
           ? el('details',{class:'related-source-explanation'},[el('summary',{},'수식 원본 그림 보기'),art]) : art);
       }
-      for (const [i,figure] of answerFigures.entries()) {
+      for (const [i,figure] of placed.remaining.entries()) {
         sourceSection.append(renderSourceFigure(figure, `${item.no}번 해설 그림 ${i+1}`));
       }
       for (const paper of item.otherPapers || []) {

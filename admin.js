@@ -68,7 +68,7 @@
     $('editAnswers').hidden=selectedMode()!=='replace';
     $('editGradingHelp').textContent=missing?'발문을 복원하기 전에는 자동으로 채점하지 않습니다.':
       modified?'보기를 바꾸면 기존 정답 번호를 적용하지 않습니다. 새 정답을 선택하거나 채점을 보류하세요.':
-      '기본 정답 '+(q?.answer?.join(', ')||'미지정')+' · 정답을 여러 개 선택할 수 있습니다.';
+      '기본 정답 '+(q?.answer?.map(n=>window.SCHReviewedBank.label(q,n)).join(', ')||'미지정')+' · 정답을 여러 개 선택할 수 있습니다.';
     $('adminLogout').disabled=busy;
   }
   function authState(){
@@ -118,7 +118,7 @@
     $('editAnswers').replaceChildren(...choices.slice(0,20).map((text,i)=>{
       const label=node('label'),input=node('input');
       input.type='checkbox';input.value=String(i+1);input.checked=answers.includes(i+1);
-      label.append(input,node('span',(i+1)+'. '+text));
+      label.append(input,node('span',window.SCHReviewedBank.label(q,i+1)+'. '+text));
       SCHMath.render(label,q,'choice:'+i);return label;
     }));
     $('editChoiceHelp').textContent=lockedMedia()?'그림과 보기 번호가 연결된 문항입니다. 보기 순서와 내용은 원문에서만 바꿀 수 있습니다.':
@@ -137,8 +137,8 @@
   function showBaseline(){
     baseline=currentFields();
     const [stem,choices,answer,explanation]=baseline;
-    $('beforeQuestion').replaceChildren(...[SCHMath.restore(q,'stem',stem)||'발문 없음',prettyChoices(choices).map((s,i)=>(i+1)+'. '+s).join('\n')||'보기 없음',
-      answer===null?'채점 보류':answer.join(', ')||'미지정',SCHMath.restore(q,'explanation',explanation)||'해설 없음'].map((value,i)=>{
+    $('beforeQuestion').replaceChildren(...[SCHMath.restore(q,'stem',stem)||'발문 없음',prettyChoices(choices).map((s,i)=>window.SCHReviewedBank.label(q,i+1)+'. '+s).join('\n')||'보기 없음',
+      answer===null?'채점 보류':answer.map(n=>window.SCHReviewedBank.label(q,n)).join(', ')||'미지정',SCHMath.restore(q,'explanation',explanation)||'해설 없음'].map((value,i)=>{
       const block=node('div');block.append(node('h4',headings[i]),node('p',value));return block;
     }));
     SCHMath.render($('beforeQuestion'));
@@ -307,7 +307,7 @@
     $('editor').hidden=false;$('editorTitle').textContent=questionLabel(q);$('editorStatus').textContent='현재 게시본 확인 중…';$('correctionHistory').replaceChildren();$('withdrawCorrection').hidden=true;
     $('questionLink').href='index.html?'+new URLSearchParams({subject:q.sid,question:q.no});
     for(const b of $('adminResults').children)b.setAttribute('aria-current',String($('adminSubject').value===window.SCHSubjects.viewId(q.sid)&&b.dataset.question===String(q.no)));
-    $('adminOriginal').textContent=`${q.sharedCase?.text ? q.sharedCase.text+'\n\n' : ''}${q.stem}\n\n${q.choices.map((c,i)=>`${i+1}. ${c}`).join('\n')}\n\n앱 기본 정답: ${q.answer.join(', ')||'미지정'}\n\n원문 해설\n${sourceText(q)}`;
+    $('adminOriginal').textContent=`${q.sharedCase?.text ? q.sharedCase.text+'\n\n' : ''}${q.stem}\n\n${q.choices.map((c,i)=>`${window.SCHReviewedBank.label(q,i+1)}. ${c}`).join('\n')}\n\n앱 기본 정답: ${q.answer.map(n=>window.SCHReviewedBank.label(q,n)).join(', ')||'미지정'}\n\n원문 해설\n${sourceText(q)}`;
     sourceImages(q);
     SCHFigure.sourceReader($('adminSourceToggle'),$('adminSource'),q);
     active=null;originalHash='';
@@ -379,10 +379,10 @@
     function view(label,patch){
       const section=node('section'),variants=patch?.choices||q.choices;
       const answer=patch?.answerMode==='replace'?patch.answers:q.answer;
-      const grading=patch?.answerMode==='ungraded'?'채점 보류':answer.join(', ')||'미지정';
+      const grading=patch?.answerMode==='ungraded'?'채점 보류':answer.map(n=>window.SCHReviewedBank.label(q,n)).join(', ')||'미지정';
       const prompt=SCHMath.restore(q,'stem',patch?.stem??q.stem);
       section.append(node('strong',label),node('p',prompt),
-        node('p',prettyChoices(variants).map((v,i)=>(i+1)+'. '+v).join('\n')||'보기 없음'),node('p','정답: '+grading),
+        node('p',prettyChoices(variants).map((v,i)=>window.SCHReviewedBank.label(q,i+1)+'. '+v).join('\n')||'보기 없음'),node('p','정답: '+grading),
         node('p',SCHMath.restore(q,'explanation',patch?.explanation||sourceText(q))||'해설 없음','compare-explanation'));
       SCHFigure.previewStem(section.children[1],prompt);
       SCHMath.render(section);

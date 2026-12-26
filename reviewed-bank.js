@@ -11,8 +11,17 @@
   const records={
     "an~pdf-0099":["1327-13rue6s",{"sourceTables":{},"sourceTableImages":{}}],
     "an~pdf-0119":["1788-fyxljf",{"sourceTables":{},"sourceTableImages":{}}],
+    "an~pdf-0233":["577-16fa37v",{"edit":[0,0,"답: 4번\n해설: pulseless VT입니다. 제세동을 이미 실시하였기 때문에 흉부압박을 다시 시행하여야 합니다\n17) 일단 흉부압박 1세트 하고 안 돌아오면 같은 충격량으로 제세동 다시 합니다.\n18) 밑 문제 해설 알고리즘을 참고하면, 제세동 후 바로 심폐소생술!!!\n그림 4. 성인 심정지 알고리즘. 충격 필요 리듬 여부에 따라 나뉘는 심폐소생술 순서도와 오른쪽 참고란"],"answerFigures":[{"src":"assets/sources/an/p0100.webp","page":100,"size":[744,1052],"rect":[48,150,570,829],"diagramText":"그림 4. 성인 심정지 알고리즘. 충격 필요 리듬 여부에 따라 나뉘는 심폐소생술 순서도와 오른쪽 참고란","diagramAlt":"그림 4. 성인 심정지 알고리즘. 충격 필요 리듬 여부에 따라 나뉘는 심폐소생술 순서도와 오른쪽 참고란"}]}],
     "cs~108":["1715-myh8vx",{"stem":"그림 2가 나타내는 수술에 대한 설명 중 옳은 것을 고르시오.","edit":[887,887,"\n\n출처: 서울아산병원, 분당서울대병원, 의학신문… (밖에 없었어요…)"]}],
     "cs~109":["1510-1vi5nft",{"stem":"51세 여자 환자가 3개월 전부터 하루 1-2회 정도의 39도의 고열과 전신 쇠약감이 있었고, 5일전부터 호흡곤란 (NYHA III)이 악화되어 내원하였다. 호흡곤란의 감별을 위해 BNP 시행하였고 281로 증가된 소견 보였다. 흉부 영상과 심초음파 소견은 그림 15와 같았다. 상기 질환에 대한 가장 적절한 지문을 고르시오.","edit":[635,635,"\n\n감염성 심내막염 (Infective Endocarditis)"]}],
+    "cs~18":["848-hoa7q8",{"stem":"19세 남자가 2일 전 축구 경기 후 발생한 흉부 불편감과 점차 심해지는 호흡곤란을 주소로 응급실 내원하였다. 응급실에서 시행한 흉부 영상은 그림2와 같다. 상기 질환에 대한 설명이다. 맞는 조합은?","choices":["폐쇄식 흉관 삽관이 필요하다.","결핵이 원인인 경우 대부분 수술적치료(폐절제술)가 필요하다.","재발 시 수술이 필요할 수 있다.","외상성으로 발생한 경우 흉관 삽관은 필요없다."],"choiceLabels":"가나다라","answer":[1,3],"answerText":"가, 다","originalQuestionText":"19세 남자가 2일 전 축구 경기 후 발생한 흉부 불편감과 점차 심해지는 호흡곤란을 주소로 응급실 내원하였다. 응급실에서 시행한 흉부 영상은 그림2와 같다. 상기 질환에 대한 설명이다. 맞는 조합은?\n가. 폐쇄식 흉관 삽관이 필요하다.\n나. 결핵이 원인인 경우 대부분 수술적치료(폐절제술)가 필요하다.\n다. 재발 시 수술이 필요할 수 있다.\n라. 외상성으로 발생한 경우 흉관 삽관은 필요없다."}],
+    "cs~19":["741-12s99r4",{"stem":"19세 남자가 2일 전 축구 경기 후 발생한 흉부 불편감과 점차 심해지는 호흡곤란을 주소로 응급실 내원하였다. 응급실에서 시행한 흉부 영상은 그림2와 같다. 상기 질환에 대한 설명이다. 맞는 조합은?","choices":["폐쇄식 흉관 삽관이 필요하다.","재발시 수술적 치료가 필요할 수 있다.","폐허탈이 50% 정도면 저산소증이 나타난다.","양측성 기흉의 경우 임상 증상은 종격동 편위가 일어나지 않아 일측성 기흉보다 약하게 나타난다."],"choiceLabels":"가나다라","answer":[1,2,3],"answerText":"가, 나, 다","originalQuestionText":"19세 남자가 2일 전 축구 경기 후 발생한 흉부 불편감과 점차 심해지는 호흡곤란을 주소로 응급실 내원하였다. 응급실에서 시행한 흉부 영상은 그림2와 같다. 상기 질환에 대한 설명이다. 맞는 조합은?\n가. 폐쇄식 흉관 삽관이 필요하다.\n나. 재발시 수술적 치료가 필요할 수 있다.\n다. 폐허탈이 50% 정도면 저산소증이 나타난다.\n라. 양측성 기흉의 경우 임상 증상은 종격동 편위가 일어나지 않아 일측성 기흉보다 약하게 나타난다."}],
+    "cs~20":["608-7jybq2",{"stem":"자연성 기흉의 수술 적응증에 관한 사항이다. 옳은 것은?","choices":["재발성 기흉","결핵성 기흉","1주일 이상 지속되는 공기 누출","만성 폐쇄성 폐 질환에서 발생한 기흉"],"choiceLabels":"가나다라","answer":[1,3],"answerText":"가, 다","originalQuestionText":"자연성 기흉의 수술 적응증에 관한 사항이다. 옳은 것은?\n가. 재발성 기흉\n나. 결핵성 기흉\n다. 1주일 이상 지속되는 공기 누출\n라. 만성 폐쇄성 폐 질환에서 발생한 기흉"}],
+    "cs~24":["704-182v0f9",{"stem":"그림 4에 대한 설명이다. 옳은 설명을 하나 고르시오.","choices":["대부분에서 심한 통증을 동반한다.","심부정맥과 관통정맥 사이의 역류가 있는 경우 수술 금기다.","임신 후 발생한 경우는 즉시 수술해야 한다.","지방피부 경화증이 생길 수 있다."],"choiceLabels":"가나다라","answer":[4],"answerText":"라","originalQuestionText":"그림 4에 대한 설명이다. 옳은 설명을 하나 고르시오.\n가. 대부분에서 심한 통증을 동반한다.\n나. 심부정맥과 관통정맥 사이의 역류가 있는 경우 수술 금기다.\n다. 임신 후 발생한 경우는 즉시 수술해야 한다.\n라. 지방피부 경화증이 생길 수 있다."}],
+    "cs~25":["770-1m31q5y",{"stem":"하지정맥류에 대한 설명이다. 옳은 설명을 모두 고르시오.","choices":["말초 동맥 질환이 동반된 경우가 많다.","정맥 판막 기능 부전이 보이는 경우가 많다.","대퇴정맥에 심부정맥 혈전증이 있는 경우 수술의 적응증이 된다.","피부색 변화, 피부 궤양 등의 합병증이 발생할 수 있다."],"choiceLabels":"가나다라","answer":[2,4],"answerText":"나, 라","originalQuestionText":"하지정맥류에 대한 설명이다. 옳은 설명을 모두 고르시오.\n가. 말초 동맥 질환이 동반된 경우가 많다.\n나. 정맥 판막 기능 부전이 보이는 경우가 많다.\n다. 대퇴정맥에 심부정맥 혈전증이 있는 경우 수술의 적응증이 된다.\n라. 피부색 변화, 피부 궤양 등의 합병증이 발생할 수 있다."}],
+    "cs~33":["1410-132igbc",{"stem":"42세 여자가 건강 검진 후 흉부영상에서 이상소견이 그림 5와 같이 발견되어 내원하였다. 가장 적절한 설명의 조합은?","choices":["진단을 위해선 경식도 초음파를 시행하여야 한다.","가장 가능성이 높은 질환은 흉선종, 기형종 등이다.","조직 검사와 종양표지자 검사는 임상적으로 필요 없는 경우가 많다.","흉부 컴퓨터 전산 촬영이 진단에 도움이 된다."],"choiceLabels":"가나다라","answer":[2,4],"answerText":"나, 라","originalQuestionText":"42세 여자가 건강 검진 후 흉부영상에서 이상소견이 그림 5와 같이 발견되어 내원하였다. 가장 적절한 설명의 조합은?\n가. 진단을 위해선 경식도 초음파를 시행하여야 한다.\n나. 가장 가능성이 높은 질환은 흉선종, 기형종 등이다.\n다. 조직 검사와 종양표지자 검사는 임상적으로 필요 없는 경우가 많다.\n라. 흉부 컴퓨터 전산 촬영이 진단에 도움이 된다."}],
+    "cs~50":["729-zxdvsj",{"stem":"다음 중 전폐 절제술이 불가능한 조합은?","choices":["FEV1 : 2.1 liter","Predictive postoperative FEV1 27%","Predictive postoperative DLCO 51%","aBGA 상 pCO2>65mmHg"],"choiceLabels":"가나다라","answer":[2,4],"answerText":"나, 라","originalQuestionText":"다음 중 전폐 절제술이 불가능한 조합은?\n가. FEV1 : 2.1 liter\n나. Predictive postoperative FEV1 27%\n다. Predictive postoperative DLCO 51%\n라. aBGA 상 pCO2>65mmHg"}],
+    "cs~88":["882-evf1h4",{"stem":"32주 1.7kg으로 태어난 환아가 지속적인 수축기 심잡음과 악화되는 폐부종을 주소로 수술을 시행하였다. 수술 소견은 그림 12-A였고 수술은 그림 12-B를 시행하였다. 상기 질환에 대한 설명으로 가장 적절한 것을 고르시오.\nA (왼쪽) · B (오른쪽)","choices":["동맥관 개존증","자궁내에서는 우->좌 션트를 보인다. (2015-19에선 좌우 션트)","지속적으로 션트가 남아 있을 경우 심내막염, 심부전 등의 합병증이 올 수 있다.","indomethacin을 투여하여 션트 폐쇄를 유도할 수 있다.(2015-19에선 프로스타글란딘)"],"choiceLabels":"가나다라","answer":[1,2,3,4],"answerText":"가, 나, 다, 라","originalQuestionText":"32주 1.7kg으로 태어난 환아가 지속적인 수축기 심잡음과 악화되는 폐부종을 주소로 수술을 시행하였다. 수술 소견은 그림 12-A였고 수술은 그림 12-B를 시행하였다. 상기 질환에 대한 설명으로 가장 적절한 것을 고르시오.\nA (왼쪽) · B (오른쪽)\n가. 동맥관 개존증\n나. 자궁내에서는 우->좌 션트를 보인다. (2015-19에선 좌우 션트)\n다. 지속적으로 션트가 남아 있을 경우 심내막염, 심부전 등의 합병증이 올 수 있다.\n라. indomethacin을 투여하여 션트 폐쇄를 유도할 수 있다.(2015-19에선 프로스타글란딘)","questionNotice":"괄호 안의 2015년 변형은 제외하고 본문 보기를 기준으로 선택하세요."}],
     "derm~166":["1460-17wjf7s",{"sourceAnswerPages":[{"src":"assets/sources/derm/p0085.webp","page":85,"rect":[0,430.64,595.32,760],"size":[595.32,841.92]}],"edit":[697,728,""]}],
     "derm~20":["1097-126u0v2",{"answerFigures":[{"src":"assets/sources/derm/p0009.webp","page":9,"rect":[43,655,297,790],"size":[595.32,841.92]}],"sourceAnswerPages":[{"src":"assets/sources/derm/p0009.webp","page":9,"rect":[0,588,595.32,810],"size":[595.32,841.92]}]}],
     "derm~20-2":["1077-16d7tks",{"answerFigures":[{"src":"assets/sources/derm/p0009.webp","page":9,"rect":[43,655,297,790],"size":[595.32,841.92]}],"sourceAnswerPages":[{"src":"assets/sources/derm/p0009.webp","page":9,"rect":[0,588,595.32,810],"size":[595.32,841.92]}]}],
@@ -29,6 +38,8 @@
     "em~51":["653-1wtjopg",{"sourceAnswerPages":[{"src":"assets/sources/em/p0021.webp","page":21,"rect":[0,479.9,595,842],"size":[595,842]}],"edit":[97,109,""]}],
     "em~525":["664-1x70ljf",{"answer":[],"answerText":"","answerResolution":{"note":"원문 258쪽은 ①과 ②를 모두 후보로 기록했습니다. 영상 없이 복원자의 기억만 남아 있습니다. 단일 정답을 확정하기 어려워 자동 채점을 보류합니다."},"stem":"85세 여자가 화장실에서 미끄러지는 낙상을 당해 응급실에 내원하였다. 골절 부위는?","questionNotice":"골반 X선 사진이 복원되지 않았습니다. 복원자가 기억한 소견은 해설에서 확인하세요.","edit":[151,151,"\n\n복원자 기억: 두덩결합이 어긋나고 우측 대퇴 전자간 골절이 있는 골반 X선, 원본 영상 미복원"]}],
     "em~547":["1742-p0613d",{"answer":[],"answerText":"","answerResolution":{"note":"원문 268쪽은 ③ 또는 ④로 기록했습니다. 해설에서도 복원된 조건에 따라 분류가 달라진다고 설명합니다. 단일 정답을 확정하기 어려워 자동 채점을 보류합니다."}}],
+    "em~569":["545-m8qgjp",{"stem":"응급의학과 의사의 근무형태로 올바른 것은?","choices":["낮만","저녁만 근무","당직 후 며칠 쉴 수 있다","입원환자 치료할 수 있다"],"choiceLabels":"가나다라","answer":[3],"answerText":"다","originalQuestionText":"응급의학과 의사의 근무형태로 올바른 것은?\n가. 낮만\n나. 저녁만 근무\n다. 당직 후 며칠 쉴 수 있다\n라. 입원환자 치료할 수 있다"}],
+    "ent~183-1":["2808-r2njas",{"answerFigures":[{"src":"assets/sources/ent/p0105.webp","page":105,"rect":[44,644,550,789.37],"size":[595.28,841.89],"diagramText":"T1 | Nonsedating H1-antihistamine (oral, intranasal, ocular) / Leukotriene receptor antagonists, or cromones (intranasal and ocular) | Step Down / ↕ / Step Up\nT2 | INCS |\nT3 | INCS + AZE |\nT4 | Oral corticosteroid as a short course and an add-on treatment / → 경구 스테로이드제는 보통 알레르기 비염 치료에 사용하지 않고, 다른 천식과 같이 생명에 지장이 가는 심한 질환에 사용됩니다. 알레르기 비염은 치료제에 반응이 좋기 때문에 보통 T1-T3로 충분하고, 그래도 치료가 안되면 T5를 고려합니다. |\nT5 | Consider referral to a specialist and allergen immunotherapy |","diagramAlt":"알레르기 비염 치료의 T1~T5와 단계별 약제. 오른쪽의 Step Down ↕ Step Up은 5행에 걸쳐 있는 하나의 칸이다."}]}],
     "eye~pdf-0149":["215-1kvmd34",{"stem":"다음은 각막을 생체염색한 사진이다. (사진없음)\n1. 초록색으로 염색된 사진에서 1)사용된 시약과 2)염색된 조직을 기술하시오.\n2. 붉게 염색된 사진에서 1)사용된 시약과 2)염색된 조직을 기술하시오","choices":[],"shortAnswer":true,"manualReview":true,"flag":false}],
     "lm4~pdf-0129":["743-1sicng",{"answerFigures":[{"src":"assets/sources/lm4/p0071.webp","page":71,"rect":[46,982,441,1052],"size":[744,1052]}]}],
     "ns~109":["1110-12x51bq",{"sourceTables":{}}],
@@ -65,6 +76,7 @@
     "ns~287":["820-l75rf0",{"edit":[225,234,""]}],
     "ns~3":["687-1f61r9l",{"edit":[110,120,""]}],
     "ns~312":["468-137odv2",{"sourceAnswerPages":[{"src":"assets/sources/ns/p0158.webp","page":158,"rect":[0,236.2,596,258],"size":[596,842]}],"choices":["양측 하지의 운동기능 장애","양측 하지의 감각기능 장애","대소변 장애","참을 수 없는 방사통","성기능 장애"],"questionNotice":"원문에 요추 MRI 사진이 남아 있지 않습니다.","edit":[5,12,""]}],
+    "ns~313":["491-fesgne",{"edit":[117,117,"\n경추부 신경근병증과 척수병증을 비교한 두 열의 표. 원문에서는 각각 Spurling 검사와 심부건반사 증가에 노란색으로 밑줄이 표시되어 있다."],"answerFigures":[{"src":"assets/sources/ns/p0159.webp","page":159,"size":[596,842],"rect":[35,40,546,304],"diagramText":"경추부 신경근병증과 척수병증을 비교한 두 열의 표. 원문에서는 각각 Spurling 검사와 심부건반사 증가에 노란색으로 밑줄이 표시되어 있다.","diagramAlt":"경추부 신경근병증과 척수병증을 비교한 두 열의 표. 원문에서는 각각 Spurling 검사와 심부건반사 증가에 노란색으로 밑줄이 표시되어 있다."}]}],
     "ns~321":["757-15a1zry",{"stem":"62세 남자가 수년간 지속된 허리 통증과 최근 1년간 악화되고 있는 좌측 하지 방사통을 주소로 내원하였다. 시행한 요추부 CT상 척추전방전위증이 진단되었다. (그림7). 척추전방전위증의 분류 중 어디에 해당되는가?","choices":["선천성","협부형","퇴행성","외상성","병적형"]}],
     "ns~323":["1232-6baubd",{"edit":[351,360,""]}],
     "ns~327":["1023-ytfnpn",{"edit":[212,221,""]}],
@@ -79,7 +91,7 @@
     "ns~383":["1274-1ucb268",{"edit":[294,304,""]}],
     "ns~4":["786-1dwyr05",{"edit":[270,280,""]}],
     "ns~402":["650-16e3pc4",{"images_a":[]}],
-    "ns~406":["1023-1dxpb8b",{"edit":[5,14,""]}],
+    "ns~406":["1023-1dxpb8b",{"edit":[5,14,""],"answerFigures":[{"src":"assets/sources/ns/p0207.webp","page":207,"rect":[23,225.5,486,372],"size":[596,842],"diagramText":"Eye opening (4점 만점) : / 자발적으로 눈 뜸 – 4점 / 소리, 명령에 반응하여 눈 뜸 – 3점 / 통증에 반응하여 눈 뜸 – 2점 / 어떠한 자극에도 눈 뜨지 X – 1점 | Verbal response (5점 만점) : / 사람, 장소, 시간에 대해 정확히 답을 함 – 5점 / 혼동되어 틀린 대답을 하나 괴상한 대답은 아님 – 4점 / 전혀 연관성이 없는 괴상한 대답을 함 – 3점 / 알 수 없는 말을 지껄임 – 2점 / 말을 하지 못함 – 1점 | Motor response (6점 만점) : / obey commands – 6점 / 통증에 localizing 가능 – 5점 / 통증에 withdrawal 가능 – 4점 / 비정상적이고 통증과 무관한 flexion 운동 – 3점 / 비정상적이고 통증과 무관한 extension 운동 – 2점 / 운동 없음 – 1점","diagramAlt":"글래스고 혼수 계수의 세 항목과 세부 점수. 눈뜨기 4점 만점, 언어 반응 5점 만점, 운동 반응 6점 만점. 원문에서 통증에 반응하여 눈 뜸 2점, 알 수 없는 말 2점, 통증을 국소화함 5점에 강조 표시가 있다."}]}],
     "ns~417":["641-11qacgc",{"edit":[130,140,""]}],
     "ns~418":["596-1dm18gf",{"edit":[85,94,""]}],
     "ns~419":["743-17ezqqo",{"edit":[150,159,""]}],
@@ -97,6 +109,7 @@
     "ns~453":["779-144qadg",{"edit":[320,330,""]}],
     "ns~454":["1178-15aw35i",{"edit":[449,458,""]}],
     "ns~457":["727-1ekz9qa",{"answerFigures":[{"src":"assets/sources/ns26g4/p0002.webp","page":2,"rect":[53,50,514,243],"size":[595,841]}]}],
+    "ns~458":["514-4fqw6p",{"edit":[32,33,"\n윌리스동맥륜과 인접 혈관의 영문 명칭, 위치를 표시한 원문 모식도\n"],"answerFigures":[{"src":"assets/sources/ns26g4/p0002.webp","page":2,"size":[595,841],"rect":[56,413,268,615],"diagramText":"윌리스동맥륜과 인접 혈관의 영문 명칭, 위치를 표시한 원문 모식도","diagramAlt":"윌리스동맥륜과 인접 혈관의 영문 명칭, 위치를 표시한 원문 모식도"}]}],
     "ns~5":["793-1aayxn2",{"edit":[263,272,""]}],
     "ns~57":["1301-1qw3yf9",{"stem":"전두부 방출 징후(frontal lobe releasing phenomenon)는 정상적으로는 나타나기 어려우나, 전두엽 또는 전두연합영역의 병변을 초래하는 미만성 피질환이나 기질성 치매, 다발성 뇌경색, 뇌종양, 수두증, 뇌손상 및 퇴행성 뇌병변에서 관찰된다. 다음 중 틀린 것은?","choices":["주둥이 반사(Snout reflex): 환자의 입술 주위를 해머로 가볍게 두드리면 쩝쩝거리며 입맛을 다시고 혀를 낼름거린다.","파악 반사(Grasp reflex): 손바닥을 자극하면 비정상적으로 빠르게 쥐려고 하며 손가락을 빼려고 하면 움켜쥐는 힘이 강해진다.","빨기 반사(Sucking reflex): 설입자를 입술 외측에서 내측으로 긁으면 입술을 오므리거나 연하 운동을 보이는 것을 말한다.","미간 반사(Glabellar reflex): 미간 사이를 손가락으로 가볍게 계속 두드리면 눈을 계속 깜빡거린다.","손바닥-턱 반사(Palmomental reflex): 손의 무지구부(thenar position)을 자극하면 동측의 턱끝근(mentalis)과 구륜근(orbicularis oris)이 수축하여 턱 주위에 주름이 생기거나 입의 가장자리가 움직인다."]}],
     "ns~6":["738-1577xp",{"edit":[0,10,""]}],
@@ -114,14 +127,28 @@
     "ob~149":["1313-hrbdx1",{"sourcePages":[{"src":"assets/sources/ob/p0074.webp","page":74,"rect":[0,30,595.32,317],"size":[595.32,841.92]}],"sourceAnswerPages":[{"src":"assets/sources/ob/p0074.webp","page":74,"rect":[0,317,595.32,404],"size":[595.32,841.92]}],"edit":[51,326,"를 확인할 수는 없지만 Late deceleration에 해당하는 그래프에 해당한다고 보는 것이 합당한 것 같습니다. 이는 hypoxia로 인해서 일어나는 것이며 처치는 우선 옥시토신 투여를 중단하고 left lateral decubitus 자세를 취하고 수액 공급, 산소 공급입니다. 본 케이스에서는 양수도 거의 보이지 않고, 자세 변경과 산소 공급에도 호전되지 않기 때문에 제왕 절개술로 분만하는 것이 적합합"]}],
     "ob~154":["814-1nq1frk",{"images_a":[],"answerFigures":[{"src":"assets/sources/ob/p0078.webp","page":78,"rect":[45,35,247,191],"size":[595.32,841.92]}],"sourceAnswerPages":[{"src":"assets/sources/ob/p0077.webp","page":77,"rect":[0,704.99,595.32,841.92],"size":[595.32,841.92]},{"src":"assets/sources/ob/p0078.webp","page":78,"rect":[0,32,595.32,197],"size":[595.32,841.92]}]}],
     "ob~161":["1056-fno00w",{"edit":[202,212,""]}],
+    "ob~280":["883-a6ezak",{"edit":[220,220,"임신반응검사 양성 환자의 복통 또는 질 출혈 시 혈역학적 상태, 초음파, 혈청 β-hCG 식별구역에 따른 분기\n"],"answerFigures":[{"src":"assets/sources/ob/p0143.webp","page":143,"size":[595.32,841.92],"rect":[46,34,389,422],"diagramText":"임신반응검사 양성 환자의 복통 또는 질 출혈 시 혈역학적 상태, 초음파, 혈청 β-hCG 식별구역에 따른 분기","diagramAlt":"임신반응검사 양성 환자의 복통 또는 질 출혈 시 혈역학적 상태, 초음파, 혈청 β-hCG 식별구역에 따른 분기"}]}],
+    "ob~289":["688-1my0hmv",{"stem":"27세 여성이 심한 좌측 하복부 통증과 소량의 질출혈로 내원하였다. 평소 월경이 규칙적이었으며 마지막 월경은 7주 전이라고 한다. 진단을 위한 검사를 모두 고르시오.","choices":["소변 hcg","확장 긁어냄술(D&C)","초음파","진단적 자궁경"],"choiceLabels":"가나다라","answer":[1,3],"answerText":"가, 다","originalQuestionText":"27세 여성이 심한 좌측 하복부 통증과 소량의 질출혈로 내원하였다. 평소 월경이 규칙적이었으며 마지막 월경은 7주 전이라고 한다. 진단을 위한 검사를 모두 고르시오.\n가. 소변 hcg\n나. 확장 긁어냄술(D&C)\n다. 초음파\n라. 진단적 자궁경","edit":[18,18,"임신반응검사 양성 환자의 복통 또는 질 출혈 시 임상 평가, 혈역학적 안정 여부, 초음파 소견에 따라 분기하는 원문 도식\n"],"answerFigures":[{"src":"assets/sources/ob/p0147.webp","page":147,"size":[595.32,841.92],"rect":[45,50,351,406],"diagramText":"임신반응검사 양성 환자의 복통 또는 질 출혈 시 임상 평가, 혈역학적 안정 여부, 초음파 소견에 따라 분기하는 원문 도식","diagramAlt":"임신반응검사 양성 환자의 복통 또는 질 출혈 시 임상 평가, 혈역학적 안정 여부, 초음파 소견에 따라 분기하는 원문 도식"}]}],
+    "ob~328":["638-ubeqbg",{"stem":"자간전증 산모에서 적절한 치료에도 불구하고 회복되지 않아 조기 분만을 고려해야 하는 경우는?","choices":["이완기 혈압이 110mmHg이상 지속될 때","신기능 악화","심한 단백뇨","자궁 내 태아 발육부전이 나타날 때"],"choiceLabels":"가나다라","answer":[1,2,3,4],"answerText":"가, 나, 다, 라","originalQuestionText":"자간전증 산모에서 적절한 치료에도 불구하고 회복되지 않아 조기 분만을 고려해야 하는 경우는?\n가. 이완기 혈압이 110mmHg이상 지속될 때\n나. 신기능 악화\n다. 심한 단백뇨\n라. 자궁 내 태아 발육부전이 나타날 때"}],
+    "ob~338":["648-1y6d2dj",{"stem":"33세 임신 34주인 경산부가 1시간 전에 시작된 경련을 주소로 응급실로 내원하였다. 혈압은 160/110, 소변 단백 3+, 혈소판 100,000이다. 이 산모에게 바로 시행해야 하는 적절한 조치는?","choices":["혈압 강하제","경련 상태라도 분만을 시도한다.","황산 마그네슘","알부민과 이뇨제를 사용한다."],"choiceLabels":"가나다라","answer":[1,3],"answerText":"가, 다","originalQuestionText":"33세 임신 34주인 경산부가 1시간 전에 시작된 경련을 주소로 응급실로 내원하였다. 혈압은 160/110, 소변 단백 3+, 혈소판 100,000이다. 이 산모에게 바로 시행해야 하는 적절한 조치는?\n가. 혈압 강하제\n나. 경련 상태라도 분만을 시도한다.\n다. 황산 마그네슘\n라. 알부민과 이뇨제를 사용한다."}],
+    "ob~340":["682-1rocevj",{"edit":[19,19,"중증 전자간증 관리 흐름도. 폐부종과 태반조기박리가 포함된 상자를 빨간색으로 강조하였다.\n"],"answerFigures":[{"src":"assets/sources/ob/p0175.webp","page":175,"size":[595.32,841.92],"rect":[268,34,515,332],"diagramText":"중증 전자간증 관리 흐름도. 폐부종과 태반조기박리가 포함된 상자를 빨간색으로 강조하였다.","diagramAlt":"중증 전자간증 관리 흐름도. 폐부종과 태반조기박리가 포함된 상자를 빨간색으로 강조하였다."}]}],
+    "ob~389":["863-hzzp4w",{"stem":"산욕기에 배란과 월경에 대한 설명이다. 맞는 내용을 바르게 조합한 것은?","choices":["모유 수유 중에도 배란이 일어나 임신이 될 수 있다.","분만 후 2주가 지나면 배란이 일어나므로 모유수유를 하더라도 피임을 해야 한다.","분만 후 모유 수유를 하지 않은 여성에게 월경은 보통 6-8주 이내에 다시 시작된다.","모유 수유를 하던 여성이 수유를 중단하면 즉시 배란과 월경이 다시 시작된다."],"choiceLabels":"가나다라","answer":[1,3],"answerText":"가, 다","originalQuestionText":"산욕기에 배란과 월경에 대한 설명이다. 맞는 내용을 바르게 조합한 것은?\n가. 모유 수유 중에도 배란이 일어나 임신이 될 수 있다.\n나. 분만 후 2주가 지나면 배란이 일어나므로 모유수유를 하더라도 피임을 해야 한다.\n다. 분만 후 모유 수유를 하지 않은 여성에게 월경은 보통 6-8주 이내에 다시 시작된다.\n라. 모유 수유를 하던 여성이 수유를 중단하면 즉시 배란과 월경이 다시 시작된다."}],
+    "ob~416":["742-1t88juu",{"edit":[14,14,"임신오조 관리 흐름도. 경증에서 중등도와 중증으로 분기하고 중증에서 난치성으로 이어진다.\n"],"answerFigures":[{"src":"assets/sources/ob/p0222.webp","page":222,"size":[595.32,841.92],"rect":[55,276,268,600],"diagramText":"임신오조 관리 흐름도. 경증에서 중등도와 중증으로 분기하고 중증에서 난치성으로 이어진다.","diagramAlt":"임신오조 관리 흐름도. 경증에서 중등도와 중증으로 분기하고 중증에서 난치성으로 이어진다."}]}],
     "ob~450":["1177-e1h22t",{"stem":"28세, G1P0 여성이 임신 18주 산전 진료 중 시행한 소변검사에서 이상소견이 발견되었다. 환자는 배뇨통, 빈뇨, 옆구리통증 등 증상이 전혀 없으며, 활력징후도 정상이다. 소변검사 결과는 다음과 같다. / RBC : 0-1/HPF / WBC : 4/HFP / Nitrite : 양성 / 이후 소변 배양을 시행하였다. 배양 결과가 나오기 전, 가장 적절한 경험적 치료제는 무엇인가?"}],
+    "ob~455":["1102-vka4zb",{"stem":"임신 30주인 27세 산모가 발열과 오한으로 내원하였다. 체온 38도, CVA 압통이 있었고 소변 검사에서 다량의 백혈구가 나왔을 때 이 산모에게 시행해야 할 조치는?","choices":["혈액 배양 검사","수액 요법","항생제 정맥 투여","항생제 치료 완료 1주 후 소변 배양 검사"],"choiceLabels":"가나다라","answer":[1,2,3,4],"answerText":"가, 나, 다, 라","originalQuestionText":"임신 30주인 27세 산모가 발열과 오한으로 내원하였다. 체온 38도, CVA 압통이 있었고 소변 검사에서 다량의 백혈구가 나왔을 때 이 산모에게 시행해야 할 조치는?\n가. 혈액 배양 검사\n나. 수액 요법\n다. 항생제 정맥 투여\n라. 항생제 치료 완료 1주 후 소변 배양 검사"}],
+    "ob~461":["882-15wb4cf",{"stem":"33세 임신 34주인 경산부가 1시간 전에 시작된 경련을 주소로 응급실로 내원하였다. 혈압은 160/110, 소변 단백 3+, 혈소판 100,000이다. 이 산모에게 바로 시행해야 하는 적절한 조치는?","choices":["혈압 강하제","경련 상태라도 분만을 시도한다.","황산 마그네슘","알부민과 이뇨제를 사용한다."],"choiceLabels":"가나다라","answer":[1,3],"answerText":"가, 다","originalQuestionText":"33세 임신 34주인 경산부가 1시간 전에 시작된 경련을 주소로 응급실로 내원하였다. 혈압은 160/110, 소변 단백 3+, 혈소판 100,000이다. 이 산모에게 바로 시행해야 하는 적절한 조치는?\n가. 혈압 강하제\n나. 경련 상태라도 분만을 시도한다.\n다. 황산 마그네슘\n라. 알부민과 이뇨제를 사용한다.","sourceCombined":false,"questionSourceAfterAnswer":false,"sourcePages":[{"src":"assets/sources/ob/p0250.webp","page":250,"rect":[0,201.99,595.32,299.3],"size":[595.32,841.92]}],"sourceAnswerPages":[{"src":"assets/sources/ob/p0250.webp","page":250,"rect":[0,299.4,595.32,481],"size":[595.32,841.92]}],"edit":[2,312,"\n혈압 160/110, 소변 단백 3+, 혈소판도 Thrombocytopenia의 경계에 있을만큼 적습니다. 전자간증에 적합한 검사결과이며, 현재 산모는 경련을 하고 있기에 자간증으로 진단할 수 있습니다.\n자간증 산모에서 가장 우선적으로 취할 조치는 경련을 조절하는 것입니다.\n따라서 황산 마그네슘을 투여하고, 혈압 강하제를 사용한 뒤 상태가 괜찮아지면 분만을 시도해야 됩니다.\n기도 확보 → 경련 조절(MgSO₄ IV) → 항고혈압제 투여 → (경련 조절 후) 분만\n오답풀이\n나. 경련 조절이 우선입니다.\n"],"answerFigures":[{"src":"assets/sources/ob/p0250.webp","page":250,"size":[595.32,841.92],"rect":[109,379,485,418],"diagramText":"기도 확보 → 경련 조절(MgSO₄ IV) → 항고혈압제 투여 → (경련 조절 후) 분만","diagramAlt":"기도 확보 → 경련 조절(MgSO₄ IV) → 항고혈압제 투여 → (경련 조절 후) 분만"}]}],
     "ob~86":["806-l77fw4",{"stem":"29세 여성이 임신을 준비 중이다. 환자는 수년간 매일 술을 마셔왔으며, 현재도 음주를 중단하지 못하고 있다. 이 환자에게 상담 시 가장 올바른 내용은 무엇인가?","edit":[136,136,"\n\n임신 전·중 음주"]}],
     "og~160":["1427-jzoxdt",{"source":"2026 4학년 산부인과학 / 번호 미상 · 2022 2학년 여성생식의학 / 29번","header":"**[2026 4학년 산부인과학 / 번호 미상 · 2022 2학년 여성생식의학 / 29번] 정답: ⑤ (vulvar condyloma있는 여성에게서 정상분만한 태아에서 laryngeal papillomatosis의 발병률이 높다.)**"}],
     "og~191":["675-11eov19",{"stem":"26세 여성, 생리 전 발생하는 투명한 질 분비물로 내원함. pH 정상이며 냄새 없고 가려움증 없음. 끈적하고 늘어나는(spinnbarkeit) 양상임. 추정 진단은?","choices":["세균성 질염","칸디다 질염","자궁내막증","(원문 공란)","생리적 질분비물"],"answer":[5],"answerText":"5","manualReview":false,"flag":false}],
     "og~22":["900-1nyxexe",{"stem":"36세 여자 응급 파넨슈틸 절개법을 통한 제왕절개술 다음 날 심한 복통 호소 하며 응급실 내원 . 100/70 -90-20-37.5 절개부위부터 배꼽까지 반상출혈 있음. 골반초음파에서 복강, 자궁 내 액체, 덩이 (-) 복부초음파에서 절개부위부터 배꼽 사이에 10cm크기의 근막 밑 덩이가 확인됨\n손상된 혈관은?","choices":["uterine a.","umbilical a.","(원문 공란)","(원문 공란)","Inf. Epigastric a."],"answer":[5],"answerText":"5","manualReview":false,"flag":false}],
     "og~330":["458-o1zkg4",{"stem":"37세 여자가 pap smear에서 HSIL 결과가 나와 병원에 왔다. 다음 단계로 시행할 검사는 무엇인가?","choices":["골반초음파","질확대경하 조준생검","환상투열절제술","골반자기공명영상","3개월 후 추적 관찰"],"answer":[2],"answerText":"2","manualReview":false,"flag":false}],
+    "og~334":["624-dostu6",{"edit":[14,14,"※ 도식의 빨간 표시는 원문 25번 사례에 해당합니다.\n이전 25번에서 인용한 자궁경부 세포검사 결과별 관리 흐름도. 붉은 강조는 원문의 25번 사례에 해당한다.\n"],"answerFigures":[{"src":"assets/sources/og/p0172.webp","page":172,"size":[594.96,840.96],"rect":[40,602,406,762],"diagramText":"이전 25번에서 인용한 자궁경부 세포검사 결과별 관리 흐름도. 붉은 강조는 원문의 25번 사례에 해당한다.","diagramAlt":"이전 25번에서 인용한 자궁경부 세포검사 결과별 관리 흐름도. 붉은 강조는 원문의 25번 사례에 해당한다."}]}],
     "og~34":["668-1kwa8gn",{"stem":"11세 여아가 1주 전부터 질출혈 있어 내원 태너 1단계 초경 전 외음부 발적 질입구 압통, 처녀막은 관찰되지 않았다. 가장 가능성 높은 것은?\n(사진 복원 안됨)","choices":["질내이물","음순 유착","외음부?","초경 전 질분비물","폰빌레브란트병"]}],
+    "og~348":["611-1iogliu",{"stem":"자궁경부 세포검사(Pap smear)에 대한 설명이다. 옳은 것은?","choices":["생리기간은 부적절한 검체 가능성이 있어서 피하는 것이 좋다","검체 채취는 외경부(exocervix), 자궁경관(endocervix canal) 및 질원개 (vaginal fornix)에서 채취한다.","슬라이드에 도말 후 즉시 고정한다.","검사 전날 뒷물을 권한다."],"choiceLabels":"가나다라","answer":[1,3],"answerText":"가, 다","originalQuestionText":"자궁경부 세포검사(Pap smear)에 대한 설명이다. 옳은 것은?\n가. 생리기간은 부적절한 검체 가능성이 있어서 피하는 것이 좋다\n나. 검체 채취는 외경부(exocervix), 자궁경관(endocervix canal) 및 질원개 (vaginal fornix)에서 채취한다.\n다. 슬라이드에 도말 후 즉시 고정한다.\n라. 검사 전날 뒷물을 권한다."}],
+    "og~378":["800-1fuweyg",{"stem":"자궁경부암 치료에 대한 설명이다. 옳은 것은?","choices":["수술적치료는 젊은 여성에서 난소기능을 보존할 수 있다.","방사선 치료는 초기(early stage) 및 진행된 경우(advanced stage)에도 모두 가능하다.","자궁경부암 초기 치료 성적은 수술 요법이나 방사선 요법 비슷하다.","치료 후 성적 기능부조화는 방사선 치료보다 수술 치료시 더 심하다."],"choiceLabels":"가나다라","answer":[1,2,3],"answerText":"가, 나, 다","originalQuestionText":"자궁경부암 치료에 대한 설명이다. 옳은 것은?\n가. 수술적치료는 젊은 여성에서 난소기능을 보존할 수 있다.\n나. 방사선 치료는 초기(early stage) 및 진행된 경우(advanced stage)에도 모두 가능하다.\n다. 자궁경부암 초기 치료 성적은 수술 요법이나 방사선 요법 비슷하다.\n라. 치료 후 성적 기능부조화는 방사선 치료보다 수술 치료시 더 심하다."}],
     "og~431":["919-1v5p7xa",{"stem":"자궁내막암의 위험요인(들)을 모두 고르시오.\n가. 흡연    나. 고혈압     다. 갑상선 질환     라. 이른 초경","choices":["가, 나, 다","가, 다","나, 라","라","가, 나, 다, 라"],"answer":[4],"answerText":"4","manualReview":false,"flag":false}],
+    "og~452":["689-r0ps8o",{"stem":"외음부암 설명으로 맞는 것은?","choices":["편평세포암이 대부분이다.","림프전이의 여부가 예후에 중요하다.","microinvasive cancer의 치료는 wide local excision이다.","방사선 치료가 수술적 치료보다 효과가 좋다."],"choiceLabels":"가나다라","answer":[1,2,3],"answerText":"가, 나, 다","originalQuestionText":"외음부암 설명으로 맞는 것은?\n가. 편평세포암이 대부분이다.\n나. 림프전이의 여부가 예후에 중요하다.\n다. microinvasive cancer의 치료는 wide local excision이다.\n라. 방사선 치료가 수술적 치료보다 효과가 좋다."}],
+    "og~461":["597-xdral6",{"stem":"외음부암 설명으로 맞는 것은?","choices":["편평세포 microinvasive는 국소 절제","림프전이가 중요","수술보다 방사선 치료"],"choiceLabels":"가나다","answer":[1,2],"answerText":"가, 나","originalQuestionText":"외음부암 설명으로 맞는 것은?\n가. 편평세포 microinvasive는 국소 절제\n나. 림프전이가 중요\n다. 수술보다 방사선 치료"}],
     "og~484":["994-1b2za7r",{"choices":["복합 경구피임약","GnRH agonist","복강경 진찰 후 병변 제거","질폐쇄부위 절개와 배농","경과관찰"],"answer":[4],"answerText":"4","manualReview":false,"flag":false,"edit":[74,139,""]}],
     "og~531":["720-n1tk5s",{"source":"2026 4학년 산부인과학 / 번호 미상 (주제만 복원) · 2020 2학년 여성생식의학 본시 / 21번","header":"**[2026 4학년 산부인과학 / 번호 미상 (주제만 복원) · 2020 2학년 여성생식의학 본시 / 21번] 정답: ④ (처녀막막힘증)**"}],
     "og~554":["808-1mdxtqk",{"stem":"36세 미혼 여성이 난자동결(oocyte cryopreservation)을 원해 산부인과에 내원하였다. 환자는 아직 결혼하지 않았으나, 향후 임신 가능성을 위해 보존하고 싶다고 한다. 현재 월경은 규칙적이며, 호르몬 검사에서 AMH는 3.0ng/mL로 정상 범위이다. 이 환자에게 난자동결에 대해 설명할 때 가장 적절한 것은 무엇인가?","edit":[122,122,"\n\n미혼 여성, 난자동결 상담, AMH 정상"]}],
@@ -135,10 +162,16 @@
     "og~714":["867-1fefcr7",{"stem":"75세 산과력 5-0-1-5인 여자가 소변이 자주 마렵고 요의를 못참겠다고 병원에 왔다. 골반검사와 골반 초음파 검사에서 자궁과 부속기는 정상이다. Solifenacin succinate 5mg 매일 복용 후 증상이 호전되었다. 향후 환자의 치료에 대해 올바른 것은?"}],
     "og~736":["1232-s72lsi",{"stem":"F/54, vaginal bleeding 을 호소하는 환자의 혈액 검사 및 MRI 소견이다. 진단은? / SCC Ag : 7.43ng/ml, CA-125 pg/mL, WBC: 6.98/L, RBC 4.2 UL, Estradiol 9.2pg/mL"}],
     "os~pdf-0205":["803-1ox8a7d",{"sourceTables":{},"sourceTableImages":{}}],
+    "path~20":["747-16o2xnk",{"stem":"IHC에 대해 맞는 것을 모두 고르시오.","choices":["원발병소 모르는 암에서 대부분 조직특이항원이 있어서 도움된다","악성흑색종, 미분화암종, 육종 등 H&E로 구분 잘 안 되는 경우 많은데 이때 도움된다","유방암에서 치료방향 설정에 도움된다","치료 후 남은 암 있는지 판정하는 데 도움된다"],"choiceLabels":"ㄱㄴㄷㄹ","answer":[1,2,3,4],"answerText":"ㄱ, ㄴ, ㄷ, ㄹ","originalQuestionText":"IHC에 대해 맞는 것을 모두 고르시오.\nㄱ. 원발병소 모르는 암에서 대부분 조직특이항원이 있어서 도움된다\nㄴ. 악성흑색종, 미분화암종, 육종 등 H&E로 구분 잘 안 되는 경우 많은데 이때 도움된다\nㄷ. 유방암에서 치료방향 설정에 도움된다\nㄹ. 치료 후 남은 암 있는지 판정하는 데 도움된다"}],
+    "path~24":["1100-329r9x",{"stem":"Intermediate filament에 해당하는 것을 고르시오.","choices":["Cytokeratin","CD20","Desmin","TTF-1"],"choiceLabels":"ㄱㄴㄷㄹ","answer":[1,3],"answerText":"ㄱ, ㄷ","originalQuestionText":"Intermediate filament에 해당하는 것을 고르시오.\nㄱ. Cytokeratin\nㄴ. CD20\nㄷ. Desmin\nㄹ. TTF-1","edit":[494,586,""]}],
+    "path~51":["818-1nrajz5",{"stem":"다음 보기 중 유방암의 조직학적 등급을 선정하는 요소인 것을 모두 고르시오","choices":["내강을 가진 세관 (tubule) 및 샘 (gland) 형성 정도","침윤성 암의 크기","유사분열(mitosis)의 수","혈관 및 림프혈관의 침범 여부"],"choiceLabels":"가나다라","answer":[1,3],"answerText":"가, 다","originalQuestionText":"다음 보기 중 유방암의 조직학적 등급을 선정하는 요소인 것을 모두 고르시오\n가. 내강을 가진 세관 (tubule) 및 샘 (gland) 형성 정도\n나. 침윤성 암의 크기\n다. 유사분열(mitosis)의 수\n라. 혈관 및 림프혈관의 침범 여부"}],
     "path~60":["3324-153n4gw",{"stem":"Total colectomy를 시행 받은 26세 남자이다. 다음 중 어떤 gene의 mutation이 있을 확률이 가장 높은가? (사진-복원X)","choices":["KRAS","MLH1","APC","p53","NOD2"],"images_a":["assets/img/path/p0060_1.webp","assets/img/path/p0060_3.webp","assets/img/path/p0060_4.webp"],"sourceAnswerPages":[{"src":"assets/sources/path/p0060.webp","page":60,"rect":[0,610.2,595.32,841.92],"size":[595.32,841.92]},{"src":"assets/sources/path/p0061.webp","page":61,"rect":[0,0,595.32,414],"size":[595.32,841.92]}],"answer":[3],"answerText":"3","manualReview":false,"flag":false,"edit":[91,1500,""]}],
+    "path~64":["574-r9x6px",{"stem":"병리의사의 역할로 맞는 것은?","choices":["생검 결과 악성인지 양성인지 결정한다.","예후에 영향을 끼치는 모든 조직학적 소견에 대해 설명한다.","최종 병기를 결정한다.","맞춤 치료"],"choiceLabels":"ㄱㄴㄷㄹ","answer":[1,2],"answerText":"ㄱ, ㄴ","originalQuestionText":"병리의사의 역할로 맞는 것은?\nㄱ. 생검 결과 악성인지 양성인지 결정한다.\nㄴ. 예후에 영향을 끼치는 모든 조직학적 소견에 대해 설명한다.\nㄷ. 최종 병기를 결정한다.\nㄹ. 맞춤 치료"}],
+    "pedi~1185":["864-33vyw2",{"edit":[140,140,"소발작 뇌전증 해설의 뇌파 예시. 초 단위 시간축을 따라 네 줄의 파형이 나란히 표시된 그래프\n"],"answerFigures":[{"src":"assets/sources/pedi/p0593.webp","page":593,"size":[595.44,841.92],"rect":[50,232,345,380],"diagramText":"소발작 뇌전증 해설의 뇌파 예시. 초 단위 시간축을 따라 네 줄의 파형이 나란히 표시된 그래프","diagramAlt":"소발작 뇌전증 해설의 뇌파 예시. 초 단위 시간축을 따라 네 줄의 파형이 나란히 표시된 그래프"}]}],
     "pedi~1319":["674-1ffyc9t",{"sourceAnswerPages":[{"src":"assets/sources/pedi/p0665.webp","page":665,"rect":[0,142.22,595.44,357],"size":[595.44,841.92]}],"edit":[62,62,"\n3학년 소아청소년과학 본시 17-77, 18-95 사진을 가져왔습니다."]}],
     "pedi~1355":["1305-in3g12",{"answer":[],"answerText":"","answerResolution":{"note":"원문 685쪽은 ③ 또는 ④로 기록했습니다. 복원된 지문에는 구조자 수가 명시되지 않았습니다. 단일 정답을 확정하기 어려워 자동 채점을 보류합니다."}}],
     "pedi~197":["645-3q6d6y",{"answerFragment":true,"sourcePages":[{"src":"assets/sources/pedi/p0111.webp","page":111,"rect":[0,31.82,595.44,152.54],"size":[595.44,841.92]}],"sourceAnswerPages":[{"src":"assets/sources/pedi/p0111.webp","page":111,"rect":[0,152.54,595.44,243.26],"size":[595.44,841.92]}]}],
+    "pedi~248":["714-1yy2v12",{"edit":[65,65,"유전 대사 질환이 의심되는 신생아의 진단적 접근. 암모니아 농도 → 혈액 pH/CO₂ → 음이온차에 따라 분기하는 원문 도식\n"],"answerFigures":[{"src":"assets/sources/pedi/p0139.webp","page":139,"size":[595.44,841.92],"rect":[82.59,489.95,387.63,745.93],"diagramText":"유전 대사 질환이 의심되는 신생아의 진단적 접근. 암모니아 농도 → 혈액 pH/CO₂ → 음이온차에 따라 분기하는 원문 도식","diagramAlt":"유전 대사 질환이 의심되는 신생아의 진단적 접근. 암모니아 농도 → 혈액 pH/CO₂ → 음이온차에 따라 분기하는 원문 도식"}]}],
     "pedi~506":["1225-wyl6lk",{"choices":["감염홍반","홍역","수두","성홍열","수족구병","감염단핵구증","돌발진","가와사키병"],"answer":[4],"answerText":"4","edit":[4,14,""]}],
     "pedi~507":["673-vwsoz9",{"choices":["가와사끼병","성홍열","리스테리아증","감염 단핵구증","인두결막열","포도상구균성 열상 피부 증후군","홍역","돌발진"]}],
     "pedi~561":["666-1lw52wj",{"sourceAnswerPages":[{"src":"assets/sources/pedi/p0302.webp","page":302,"rect":[0,519.5,595.44,580],"size":[595.44,841.92]}],"edit":[169,180,""]}],
@@ -151,11 +184,13 @@
     "pm~300":["926-ce60b",{"sourceAnswerPages":[{"src":"assets/sources/pm/p0137.webp","page":137,"rect":[0,696.67,596.25,842.25],"size":[596.25,842.25]}],"edit":[224,236,""]}],
     "pm~411":["644-vsbcf6",{"sourceAnswerPages":[{"src":"assets/sources/pm/p0181.webp","page":181,"rect":[0,677.14,594.75,842.25],"size":[594.75,842.25]}],"edit":[46,66,""]}],
     "pm~442":["581-12m0wud",{"sourceAnswerPages":[{"src":"assets/sources/pm/p0191.webp","page":191,"rect":[0,571.3,594.75,607],"size":[594.75,842.25]}],"edit":[42,52,""]}],
+    "pm~456":["709-7nh2vk",{"stem":"다음 보기에서 우리나라 국민건강보험의 급여 중 현금급여의 성격인 것을 모두 골라 그 번호를 쓰시오.","choices":["요양비","요양급여","임의급여","건강검진","본인부담 상한제"],"choiceLabels":"가나다라마","answer":[1,3,5],"answerText":"가, 다, 마","originalQuestionText":"다음 보기에서 우리나라 국민건강보험의 급여 중 현금급여의 성격인 것을 모두 골라 그 번호를 쓰시오.\n가. 요양비\n나. 요양급여\n다. 임의급여\n라. 건강검진\n마. 본인부담 상한제"}],
     "pm~476":["632-1bsgwdz",{"sourceAnswerPages":[{"src":"assets/sources/pm/p0202.webp","page":202,"rect":[0,69.85,594.75,148],"size":[594.75,842.25]}],"edit":[139,151,""]}],
     "pm~554":["942-1angnoj",{"sourceAnswerPages":[{"src":"assets/sources/pm/p0227.webp","page":227,"rect":[0,572.05,594.75,842.25],"size":[594.75,842.25]}],"edit":[350,361,""]}],
     "pm~707":["752-iddnbp",{"sourceAnswerPages":[{"src":"assets/sources/pm-03/p0014.webp","page":14,"rect":[0,695.91,595.32,751],"size":[595.32,841.92]}],"edit":[84,132,""]}],
     "pm~769":["1107-18reagw",{"recoveredExplanation":"","sourceAnswerPages":[{"src":"assets/sources/pm-06/p0003.webp","page":3,"rect":[0,674.51,595.32,841.92],"size":[595.32,841.92]},{"src":"assets/sources/pm-06/p0004.webp","page":4,"rect":[0,0,595.32,328],"size":[595.32,841.92]}],"edit":[10,470,"X축은 1-특이도, Y축은 특이도 입니다.\nROC 곡선에서 AUC(area under the curve)가 클수록 유용한 검사법입니다."]}],
     "pm~773":["2806-tmtzbx",{"recoveredExplanation":"","sourceAnswerPages":[{"src":"assets/sources/pm-06/p0006.webp","page":6,"rect":[0,289.26,595.32,463],"size":[595.32,841.92]}],"edit":[503,1342,""]}],
+    "pm~775":["1131-7llmyl",{"stem":"코호트 연구를 통해 음주량과 대장암 발생간의 관련성을 평가한 결과, 일일 섭취량이 15-30g인 사람들과 30g 이상인 사람들은 술을 전혀 안 먹는 사람들에 비해 대장암의 발생위험도가 각각 1.53과 2.21배인것으로 나타났다. 이 결과는 인과성을 평가하기 위한 보기의 요소 중 어느 것을 만족하는 것인가?","choices":["양-반응관계","시간적 선후관계","연관성의 강도","연구결과의 일관성"],"choiceLabels":"ㄱㄴㄷㄹ","answer":[1,3],"answerText":"ㄱ, ㄷ","originalQuestionText":"코호트 연구를 통해 음주량과 대장암 발생간의 관련성을 평가한 결과, 일일 섭취량이 15-30g인 사람들과 30g 이상인 사람들은 술을 전혀 안 먹는 사람들에 비해 대장암의 발생위험도가 각각 1.53과 2.21배인것으로 나타났다. 이 결과는 인과성을 평가하기 위한 보기의 요소 중 어느 것을 만족하는 것인가?\nㄱ. 양-반응관계\nㄴ. 시간적 선후관계\nㄷ. 연관성의 강도\nㄹ. 연구결과의 일관성"}],
     "pm~776":["1410-1qs15z",{"recoveredExplanation":"","sourceAnswerPages":[{"src":"assets/sources/pm-06/p0008.webp","page":8,"rect":[0,483.08,595.32,547],"size":[595.32,841.92]}],"edit":[214,699,""]}],
     "pm~783":["1321-c7mk9y",{"recoveredExplanation":"","sourceAnswerPages":[{"src":"assets/sources/pm-06/p0011.webp","page":11,"rect":[0,323.94,595.32,415],"size":[595.32,841.92]}],"edit":[273,566,""]}],
     "pm~786":["1233-sr1hd3",{"recoveredExplanation":"","sourceAnswerPages":[{"src":"assets/sources/pm-06/p0012.webp","page":12,"rect":[0,488.12,595.32,841.92],"size":[595.32,841.92]},{"src":"assets/sources/pm-06/p0013.webp","page":13,"rect":[0,0,595.32,175],"size":[595.32,841.92]}],"edit":[128,341,"① 교통의 발달과 교역의 증대 -> 3에 해당\n② 처녀지의 벌목과 개발 -> 6에 해당\n③ 항생제의 오남용 -> 7에 해당\n④ 지구온난화 등 환경의 변화 -> 5에 해당\n사실 5번이 너무 말도 안 되는 이야기입니다."]}],
@@ -188,9 +223,13 @@
     "su~479":["1549-11x1vh",{"stem":"(지문 앞부분 복원 실패)\n위 점막 하층도 침범하는 소견을 보였다. 복강경 위 전절제술 후 4일째 복통과 발열이 있어 복부 컴퓨터촬영 (사진 7-1)을 하였고, 식도공장 문합부 주위로 공기를 포함한 액체가 저류되어 있었다. 위내시경 (사진 7-2)에서 문합 부위에 실이 노출되어 있었다. 환자는 식도 스텐트 삽입술 (사진 7-3)을 받았다. 이 환자에서 위전절제술 시행 후 발생한 합병증은 무엇인가?","choices":["역류성 식도염","위공장 문합부 누출","식도공장 문합부 누출","덤핑 증후군","Efferent loop syndrome"],"answer":[3],"answerText":"3","manualReview":false,"flag":false}],
     "su~487":["1746-11rerwe",{"choices":["가, 나, 다","가, 다","나, 라","라","가, 나, 다, 라"]}],
     "su~492":["4283-jt4wui",{"choices":["가, 나, 다","가, 다","나, 라","라","가, 나, 다, 라"]}],
+    "su~535-2":["1074-1xjzm9v",{"edit":[231,231,"GIST에서 절제 가능, 절제 불가, 전이 여부에 따라 나뉘는 의사결정 흐름도\n"],"answerFigures":[{"src":"assets/sources/su/p0259.webp","page":259,"size":[595.32,841.92],"rect":[68,490,357,680],"diagramText":"GIST에서 절제 가능, 절제 불가, 전이 여부에 따라 나뉘는 의사결정 흐름도","diagramAlt":"GIST에서 절제 가능, 절제 불가, 전이 여부에 따라 나뉘는 의사결정 흐름도"}]}],
     "su~57":["1421-n9yple",{"edit":[721,735,""]}],
     "su~658":["1586-m31cs4",{"questionFigureRegions":[{"src":"assets/sources/su/p0328.webp","page":328,"rect":[71,97.8,481,208.5],"size":[595.32,841.92]}]}],
     "su~696":["1148-13923kr",{"edit":[10,24,""]}],
+    "su~763":["633-1uwjf1k",{"edit":[6,6,"간세포암(HCC) 병기와 종양 수, 크기 등에 따라 나뉘는 치료 흐름도\n"],"answerFigures":[{"src":"assets/sources/su/p0377.webp","page":377,"size":[595.32,841.92],"rect":[69,328,297,495],"diagramText":"간세포암(HCC) 병기와 종양 수, 크기 등에 따라 나뉘는 치료 흐름도","diagramAlt":"간세포암(HCC) 병기와 종양 수, 크기 등에 따라 나뉘는 치료 흐름도"}]}],
+    "su~764":["755-1ki080",{"edit":[6,6,"간세포암(HCC) 병기와 종양 수, 크기 등에 따라 나뉘는 치료 흐름도\n"],"answerFigures":[{"src":"assets/sources/su/p0377.webp","page":377,"size":[595.32,841.92],"rect":[69,328,297,495],"diagramText":"간세포암(HCC) 병기와 종양 수, 크기 등에 따라 나뉘는 치료 흐름도","diagramAlt":"간세포암(HCC) 병기와 종양 수, 크기 등에 따라 나뉘는 치료 흐름도"}]}],
+    "su~765":["700-w5idw1",{"edit":[6,6,"간세포암(HCC) 병기와 종양 수, 크기 등에 따라 나뉘는 치료 흐름도\n"],"answerFigures":[{"src":"assets/sources/su/p0377.webp","page":377,"size":[595.32,841.92],"rect":[69,328,297,495],"diagramText":"간세포암(HCC) 병기와 종양 수, 크기 등에 따라 나뉘는 치료 흐름도","diagramAlt":"간세포암(HCC) 병기와 종양 수, 크기 등에 따라 나뉘는 치료 흐름도"}]}],
     "su~82":["1016-1tkaaej",{"edit":[208,217,""]}],
     "su~877":["1636-3sctqj",{"stem":"다음 중 팽대부(Ampulla of Vater) 주위암의 설명 중 옳은 것을 고르시오.","choices":["팽대부종양은 선종(adenoma)이라 하더라도 성장을 하면서 담도폐쇄, 췌장염 등을 일으킬 수 있지만, 임종으로 전환되거나 이미 감춰진 암종이 있을 가능성이 없으므로 팽대부종양은 암종이든 선종이든 치료가 필요하지 않다.","팽대부암의 예후는 다른 췌두부암이나 원위부담도암에 비하여 양호하여 stage I 의 5 년 생존률은 40-70% 정도로 보고되고 있다.","팽대부암의 경우 항암치료나 방사선에 잘 반응하여 림프절 전이가 있더라도 내시경유두절제술(endoscopic papillectomy) 또는 경십이지장팽대부절제술 (transduodenal ampullectomy) 등으로 최소한의 절제를 한 후, 항암치료나 방사선 치료를 하는 것이 표준 치료이다.","내시경 역행담췌관 조영술에서 담관의 모든 확장은 드물고, 담도 끝에서 총담관 쪽으로만 폐쇄성 충만 결손이 보인다면 팽대부암을 강력하게 의심할 수 있다.","2cm 이하의 작은 팽대부종양이나 팽대부암의 국소 침윤 정도를 평가하는 데 있어서는 MRI 가 내시경초음파검사와 관강내 세경초음파검사(intraductal ultrasonography)보다 효과적이다."]}],
     "su~892":["1041-zdia1j",{"choices":["경과 관찰","항생제 치료","경피적 배액","비장 절제술","원위부 췌장절제술"],"answer":[4],"answerText":"4","manualReview":false,"flag":false}],
@@ -200,13 +239,73 @@
     "uro~267":["1995-1j595jr",{"images_a":["assets/img/uro/p0268_1.webp"]}],
     "uro~275":["625-1whsw9a",{"answerText":"4","edit":[3,3,"\n2학년 신장요로생식학 9-5 비뇨기계 손상 1032p. 해설 참고 – 문제가 똑같음.\n3학년 비뇨기과학 21-8 풀이 참고\n답: ④"]}],
     "uro~279":["546-1nuntur",{"answerText":"2","edit":[3,3,"\n3학년 비뇨기과학 본시 15-13 해설 참고\n답: ② 음경백막의 파열"]}],
-    "uro~351":["1768-1y9tmw6",{"stem":"아래 각 문항에 대해서 가장 가능성 있는 진단명을 답가지 중에서 골라 답안지의 해당 칸에 표시하시오.\nR4. 2세 된 남아가 우측 음낭이 커지는 증상으로 내원하였다. 신체검사에서 우측 음낭 내 고환 위쪽에 3cm크기의 압통이 없고 단단하지 않은 종물이 만져녔다. 가장 가능성이 큰 질환 한 가지를 고르시오.","choices":["가. 물정삭증","나. 급성부고환염","다. 덩굴정맥류","라. 고환곁자취꼬임","마. 잠복고환","바. 고환암","사. 고환꼬임","아. 정액낭"],"answer":[1],"answerText":"1","manualReview":false,"flag":false,"edit":[591,617,"→ (2) 1cm 이내 + 나이 : 가, 마\n→"]}],
+    "uro~351":["1768-1y9tmw6",{"stem":"아래 각 문항에 대해서 가장 가능성 있는 진단명을 답가지 중에서 골라 답안지의 해당 칸에 표시하시오.\nR4. 2세 된 남아가 우측 음낭이 커지는 증상으로 내원하였다. 신체검사에서 우측 음낭 내 고환 위쪽에 3cm크기의 압통이 없고 단단하지 않은 종물이 만져졌다. 가장 가능성이 큰 질환 한 가지를 고르시오.","choices":["물정삭증","급성부고환염","덩굴정맥류","고환곁자취꼬임","잠복고환","고환암","고환꼬임","정액낭"],"answer":[1],"answerText":"가","manualReview":false,"flag":false,"edit":[591,617,"→ (2) 1cm 이내 + 나이 : 가, 마\n→"],"choiceLabels":"가나다라마바사아","originalQuestionText":"아래 각 문항에 대해서 가장 가능성 있는 진단명을 답가지 중에서 골라 답안지의 해당 칸에 표시하시오.\nR4. 2세 된 남아가 우측 음낭이 커지는 증상으로 내원하였다. 신체검사에서 우측 음낭 내 고환 위쪽에 3cm크기의 압통이 없고 단단하지 않은 종물이 만져졌다. 가장 가능성이 큰 질환 한 가지를 고르시오.\n가. 물정삭증\n나. 급성부고환염\n다. 덩굴정맥류\n라. 고환곁자취꼬임\n마. 잠복고환\n바. 고환암\n사. 고환꼬임\n아. 정액낭"}],
     "uro~358":["1327-5weqtc",{"sourceAnswerPages":[{"src":"assets/sources/uro/p0143.webp","page":143,"rect":[0,512.78,595.2,701],"size":[595.2,841.92]}]}],
     "uro~359":["781-1qnt9ek",{"answerFragment":true}],
     "uro~37":["571-1hrzw0g",{"sourceAnswerPages":[{"src":"assets/sources/uro/p0018.webp","page":18,"rect":[0,754.12,595.2,841.92],"size":[595.2,841.92]}],"edit":[85,99,""]}],
     "uro~82":["1055-1pc6bpt",{"stem":"아래 각 문항에 대해서 가장 가능성 있는 검사법을 답가지 중에서 골라 답안지의 해당 칸에 표시하시오.\n가. 콩팥요관방광단순촬영 (KUB)\n나. 배설성요로조영술 (IVP)\n다. 역방향요로조영술 (RGP)\n라. 배뇨방광요도조영술 (VCUG)\n마. 역방향요도조영술 (RGU)\n바. 초음파촬영술 (USG)\n사. 전산화단층촬영술 (CT)\n아. 자기공명영상술 (MRI)\n자. 99-DTPA 콩팥스캔\n차. DMSA 콩팥스캔\nR1. 콩팥손상이 의심되는 환자에서 시행할 가장 적절한 검사 한가지를 고르시오.\nR2. 양측콩팥의 상대적 기능을 알 수 있으며 요로막힘증에서 막힌 정도를 이뇨제 주사 전후의 차이로 감별할 수 있는 검사 한 가지를 고르시오.\nR3. 66세 남자환자에서 PSA 8.2ng/ml로 높아 시행한 전립선암으로 진단되었다. 다음으로 시행할 가장 적절한 검사 한 가지를 고르시오.","answerText":"R1. 사 / R2. 자 / R3. 아","manualReview":true,"sourcePages":[{"src":"assets/sources/uro/p0038.webp","page":38,"rect":[0,50.2,595.2,285.16],"size":[595.2,841.92]},{"src":"assets/sources/uro/p0038.webp","page":38,"rect":[0,333,595.2,366],"size":[595.2,841.92]},{"src":"assets/sources/uro/p0038.webp","page":38,"rect":[0,427,595.2,462],"size":[595.2,841.92]}],"sourceAnswerPages":[{"src":"assets/sources/uro/p0038.webp","page":38,"rect":[0,285.16,595.2,324],"size":[595.2,841.92]},{"src":"assets/sources/uro/p0038.webp","page":38,"rect":[0,376,595.2,418],"size":[595.2,841.92]},{"src":"assets/sources/uro/p0038.webp","page":38,"rect":[0,469,595.2,512],"size":[595.2,841.92]}],"edit":[0,343,"R1. 답: 사\nRenal injury는 CT 소견에 따라 grade1~5로 나눌 수 있습니다\n\nR2. 답: 자\n콩팥의 배설기능 저하가 의심되면 이뇨제를 정맥 주사한 후 다시 배설기 영상을 얻어 요로폐색을 진단할 수 있습니다\n\nR3. 답: 아\n전립선 암의 진단 및 평가에는 MRI가 주로 사용됩니다. CT에선 잘 보이지 않습니다"]}],
     "uro~94":["707-5qwznd",{"stem":"신세포암에 대한 설명으로 맞지 않은 것은?","choices":["투명세포 신세포암종이 가장 흔한 아형이다.","영상검사에서 신세포암이 의심될 경우 대부분 경우에서 신생검을 통한 조직병리 진단이 필요하다.","Bosniak classification categoty IIF 복합 낭성 신종물은 악성 종양일 가능성이 5-10%이므로 6~12개월 간격으로 주기적 영상검사가 필요하다.","폰히펠-린다우병에서 발생하는 유전성 투명세포 신세포암종의 경우 양측성 신세포암종이 발생하는 경우가 흔하다.","집합관 신세포암종의 경우 대부분에서 투명세포 신세포암보다 예후가 나쁘다."]}]
   };
+  // Markers in a stem followed by numbered combinations are statements,
+  // not the answer choices. Only return a candidate with an explicit key.
+  const alphabets=['가나다라마바사아자차카타파하','ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ'];
+  function letterKey(value,labels){
+    const raw=String(value||'').trim().replace(/^(?:정\s*답|답)\s*[:：.)]?\s*/,'')
+      .replace(/\s*\/\s*ref\b.*$/i,'').trim().replace(/[.]$/,'');
+    if(!/^[가나다라마바사아자차카타파하ㄱ-ㅎ]+(?:\s*[,，·ㆍ、/]\s*[가나다라마바사아자차카타파하ㄱ-ㅎ]+)*$/.test(raw))return null;
+    const tokens=[...raw.replace(/[\s,，·ㆍ、/]/g,'')];
+    const keys=tokens.map(t=>labels.indexOf(t)+1);
+    if(!keys.length||keys.includes(0)||new Set(keys).size!==keys.length)return null;
+    return keys.sort((a,b)=>a-b);
+  }
+  function detectLetterChoices(q){
+    if(q.choices?.length||q.answer?.length||q.oxAnswers||q.shortAnswer||q.stemMissing||q.answerFragment||q.adminCorrection||C.fixedChoices(q))return null;
+    const s=q.stem||'';
+    if(/[①-⑳]|(?:^|\n| \/ )\s*\(?[1-9][.)]\s*/.test(s))return null;
+    const parts=[...s.matchAll(/(?:^|\n| \/ )\s*(?:\(([가나다라마바사아자차카타파하ㄱ-ㅎ])\)|([가나다라마바사아자차카타파하ㄱ-ㅎ])[.)])\s*/g)];
+    const labels=parts.map(m=>m[1]||m[2]).join('');
+    if(labels.length<2||!alphabets.some(a=>a.startsWith(labels)))return null;
+    const stem=s.slice(0,parts[0].index).trim();
+    const choices=parts.map((m,i)=>s.slice(m.index+m[0].length,parts[i+1]?.index).trim());
+    if(!stem||choices.some(v=>!v||/(?:정답|풀이|해설)\s*[:：]|(?:^|\n| \/ )\s*(?:정답|풀이|해설)(?:\s|$)/u.test(v)))return null;
+    const evidence=[q.answerText,...[q.originalAnswerText,C.explanationOf(q)].flatMap(t=>
+      (t||'').split('\n').filter(line=>/^\s*(?:정\s*답|답|해설\s*[):：])/.test(line))
+        .map(line=>line.trim().replace(/^해설\s*[):：]\s*/,'')))];
+    const keys=evidence.map(v=>letterKey(v,labels)).filter(Boolean);
+    if(!keys.length||keys.some(k=>String(k)!==String(keys[0])))return null;
+    return {stem,choices,choiceLabels:labels,answer:keys[0]};
+  }
+  function label(q,n){
+    if(!q?.choiceLabels)return String(n);
+    const alphabet=alphabets.find(s=>s.startsWith(q.choiceLabels));
+    return alphabet?.[n-1]||String(n);
+  }
+  function names(q,answers){
+    if(!answers?.length)return '';
+    return q?.choiceLabels ? answers.map(n=>label(q,n)).join(', ') : answers.join(', ')+'번';
+  }
+  // A blank cell between consecutive blocks is often a PDF arrow.
+  // Do not infer direction or reconstruct a medical algorithm from plain text.
+  function diagramCandidate(text){
+    return (text.match(/\|[ \t]*\|/g)||[]).length>=2 ||
+      /(?:아래|위)(?:의)?\s*(?:알고리즘|순서도|흐름도)|(?:알고리즘|순서도|흐름도)(?:을|를)\s*(?:참고|따라)/.test(text);
+  }
+  // Match the verified paragraph exactly. Leave unplaced figures available
+  // below the text, never suppress content on a stale or ambiguous match.
+  function placeDiagrams(text,tables,figures){
+    const layouts=[...(tables||[])];
+    const remaining=figures.filter(figure=>{
+      const needle=figure.diagramText;
+      if(!needle)return true;
+      const at=text.indexOf(needle);
+      if(at<0||text.lastIndexOf(needle)!==at)return true;
+      const start=Array.from(text.slice(0,at)).length,end=start+Array.from(needle).length;
+      if(layouts.some(t=>t.start<end&&start<t.end))return true;
+      layouts.push({start,end,mode:'source',region:figure,diagram:true});
+      return false;
+    });
+    return {layouts:layouts.sort((a,b)=>a.start-b.start),remaining};
+  }
   function signature(q){
     const text=JSON.stringify([q.sourceDocument,q.pdfPage,q.source,q.year,q.examTags,q.stem,q.choices,q.answer,
       q.originalAnswerText,q.learnerExplanation,q.questionExplanation,q.recoveredExplanation,q.sourcePages,
@@ -264,5 +363,5 @@
     if(fields.sourceAnswerPages?.length)next.sourceAnswerStartPage=fields.sourceAnswerPages[0].page;
     return next;
   }
-  return Object.freeze({apply,signature,ids:Object.freeze(Object.keys(records))});
+  return Object.freeze({apply,signature,letterKey,detectLetterChoices,diagramCandidate,placeDiagrams,label,names,ids:Object.freeze(Object.keys(records))});
 });

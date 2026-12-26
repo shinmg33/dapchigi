@@ -75,11 +75,11 @@
             const row=document.createElement('div');row.className='floating-option'+(media?' has-media':'');
             const button=document.createElement('button');button.type='button';button.dataset.answer=String(n);
             button.className=full?'floating-choice':'floating-number';
-            button.setAttribute('aria-label',`${n}번: ${text}${missing?' · 원문 사진 미복원':''}`);button.setAttribute('aria-pressed','false');
-            const number=document.createElement('span');number.className='floating-num';number.textContent=String(n);button.append(number);
+            button.setAttribute('aria-label',`${window.SCHReviewedBank.names(item,[n])}: ${text}${missing?' · 원문 사진 미복원':''}`);button.setAttribute('aria-pressed','false');
+            const number=document.createElement('span');number.className='floating-num';number.textContent=window.SCHReviewedBank.label(item,n);button.append(number);
             const body=document.createElement('span');body.className='floating-copy';body.textContent=text;button.append(body);
             const status=document.createElement('span');status.className='floating-answer-status';status.hidden=true;button.append(status);
-            if(media)button.append(preview(media,`${n}번 선택지 그림`));
+            if(media)button.append(preview(media,`${window.SCHReviewedBank.names(item,[n])} 선택지 그림`));
             if(missing){const note=document.createElement('span');note.className='choice-missing';note.textContent='원문 사진 미복원';button.append(note);}
             button.addEventListener('click',()=>{
               // The displayed question is the only target, even in the full list.
@@ -90,7 +90,7 @@
             if(!review)addElimination(row,item,n);
             if(media){
               const enlarge=document.createElement('button');enlarge.type='button';enlarge.className='floating-zoom';enlarge.textContent='확대';
-              enlarge.setAttribute('aria-label',`${n}번 선택지 그림 확대`);enlarge.addEventListener('click',()=>zoom(media));row.append(enlarge);
+              enlarge.setAttribute('aria-label',`${window.SCHReviewedBank.names(item,[n])} 선택지 그림 확대`);enlarge.addEventListener('click',()=>zoom(media));row.append(enlarge);
             }
             container.append(row);
           }
@@ -151,12 +151,12 @@
           const text=review?[correct?'정답':'',selected?'내 선택':'',wrong?'오답':''].filter(Boolean).join(' · '):'';
           if(label.textContent!==text)label.textContent=text;
           label.hidden=!text;
-          button.setAttribute('aria-label',`${n}번: ${item.choices[n-1]}${item.choiceMediaMissing?.includes(n)?' · 원문 사진 미복원':''}${text?' · '+text:''}`);
+          button.setAttribute('aria-label',`${window.SCHReviewedBank.names(item,[n])}: ${item.choices[n-1]}${item.choiceMediaMissing?.includes(n)?' · 원문 사진 미복원':''}${text?' · '+text:''}`);
         }
         const count=value.selected.length, needed=item.answer.length;
-        let message=needed>1?`${count}/${needed}개 선택`:count?`${value.selected.join(', ')}번 선택`:'선지를 고른 뒤 제출';
-        if(!needed)message=count?`${value.selected.join(', ')}번 선택 · 원문 확인`:'원문 해설로 답 확인';
-        if(review)message=`${needed?'정답 '+item.answer.join(', ')+'번':'원문 해설로 답 확인'} · ${count?'내 선택 '+value.selected.join(', ')+'번':'선택 기록 없음'}`;
+        let message=needed>1?`${count}/${needed}개 선택`:count?`${window.SCHReviewedBank.names(item,value.selected)} 선택`:'선지를 고른 뒤 제출';
+        if(!needed)message=count?`${window.SCHReviewedBank.names(item,value.selected)} 선택 · 원문 확인`:'원문 해설로 답 확인';
+        if(review)message=`${needed?'정답 '+window.SCHReviewedBank.names(item,item.answer):'원문 해설로 답 확인'} · ${count?'내 선택 '+window.SCHReviewedBank.names(item,value.selected):'선택 기록 없음'}`;
         if(summary.textContent!==message)summary.textContent=message;
         action.hidden=review;
         action.textContent=needed?'답안 제출':'해설 확인';

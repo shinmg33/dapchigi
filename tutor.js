@@ -19,12 +19,12 @@
       if(!independent)parts.push('[과목] '+subject,'[문항] '+item.no+'번 · '+(item.source||'')+' · '+(item.section||''));
       if(item.sharedCase?.text)parts.push('[공통 지문]\n'+item.sharedCase.text);
       parts.push('[문제]\n'+math('stem',item.stem));
-      if(item.choices?.length)parts.push('[선지]\n'+item.choices.map((v,i)=>(i+1)+'. '+math('choice:'+i,v)).join('\n'));
+      if(item.choices?.length)parts.push('[선지]\n'+item.choices.map((v,i)=>(item.choiceLabels?.[i]||i+1)+'. '+math('choice:'+i,v)).join('\n'));
       // No lookups of a solution, answer key, source label, topic or notes in
       // independent mode. A new independent run also discards all prior turns.
       if(!independent){
-        const answer=item.answer?.join(', ');
-        if(answer)parts.push('[정답 번호] '+answer);
+        const answer=item.choiceLabels?window.SCHReviewedBank.names(item,item.answer):item.answer?.join(', ');
+        if(answer)parts.push((item.choiceLabels?'[정답] ':'[정답 번호] ')+answer);
         const text=explanation(item);
         if(text)parts.push('[해설]\n'+math('explanation',text));
         const note=memo(item);
