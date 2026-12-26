@@ -272,7 +272,7 @@ def describe(old, index):
             'structuralChanges':len(structure), 'structure':structure[:limit], 'detailLimitPerList':limit}
 
 
-def prepare(root, dataset, library):
+def prepare(root, dataset, library, previous_library=None):
     previous = catalog(root)
     root, dataset, library = root.resolve(), dataset.resolve(), library.resolve()
     require(all(not library.is_relative_to(p) and not p.is_relative_to(library) for p in (root,dataset)),
@@ -302,14 +302,22 @@ def prepare(root, dataset, library):
         ancestors = [previous['version']]
         history = {}
         manifest_file = library/'library.json'
-        if manifest_file.is_file():
-            existing = json.loads(manifest_file.read_bytes())
+        parent_file = (previous_library/'library.json') if previous_library else manifest_file
+        if previous_library and manifest_file.is_file() and parent_file.resolve() != manifest_file.resolve():
+            require(json.loads(parent_file.read_bytes()) == json.loads(manifest_file.read_bytes()),
+                    'Staging directory holds a different release; prepare from the mirror in a fresh directory')
+        if parent_file.is_file():
+            existing = json.loads(parent_file.read_bytes())
             require(existing['version'] in {previous['version'],version_id}, 'Mirror changed; synchronize SCH before preparing')
             expected_assets = previous['assets'] if existing['version'] == previous['version'] else index['assets']
             require(existing['assets'] == expected_assets, 'Existing mirror inventory differs from its catalog')
             history = existing.get('retainedAssets',{})
             validate_retained(history,existing['assets'],{})
             ancestors = sorted(set(ancestors + existing.get('ancestors',[])))
+        else:
+            require(not previous_library and all(entry['file'] == 'theories/' + key + '.js'
+                    for key,entry in previous['entries'].items()),
+                    'Provide --previous-library or prepare in the mirror checkout to carry forward retained URLs')
         retained = retained_map(previous['assets'],index['assets'],history)
         validate_retained(retained,index['assets'],previous['assets'])
         for name,value in retained.items():
@@ -405,11 +413,12 @@ def main():
         opts.add_argument('--library',type=Path,required=True)
         if cmd == 'prepare':
             opts.add_argument('--dataset',type=Path,required=True)
+            opts.add_argument('--previous-library',type=Path,help='Read previous library.json when preparing a fresh overlay directory')
         if cmd == 'check':
             opts.add_argument('--manifest-only',action='store_true')
     args = parser.parse_args()
     if args.action == 'prepare':
-        result = prepare(args.root,args.dataset,args.library)
+        result = prepare(args.root,args.dataset,args.library,args.previous_library)
     elif args.action == 'apply':
         result = apply_release(args.root,args.library)
     else:

@@ -14,7 +14,9 @@ python tools/update_kmle.py --source "D:\Downloads\KMLE-Library-Setup.zip" --lib
 
 작업은 변경된 단원과 미디어를 비교하고, 출처·내부 링크·파일 해시와 기존 문항 연결 대상을 검사한 뒤 SCH의 목차·출처·오프라인 버전을 갱신한다. 변경된 본문은 새 파일 경로를 사용하므로 이전에 설치한 앱에서도 당시 판을 읽을 수 있다. 실제 공개 반영은 **이론 저장소의 파일을 먼저 배포하고, 해당 판을 확인한 뒤 SCH 변경을 배포**한다.
 
-다른 기기에서 이미 준비한 이론 저장소를 받았다면 `--source`를 생략한다. 변경 내용을 먼저 확인하려면 `python tools/refresh_kmle_theory.py check --library ../dapchigi-kmle`를 사용한다. GitHub에서는 **Prepare KMLE theory update**를 실행해 공개된 이론 저장소의 브랜치·태그·커밋을 검증하고 SCH에 적용할 패치를 받을 수 있다. 내용정리 원본이 로컬에서만 바뀌었다면 먼저 위의 `--source` 명령으로 이론 파일을 준비한다.
+이론 자료가 새로 배포되면 이론 저장소의 **Prepare SCH patch from published theory** 작업이 새 판을 확인하고, SCH에 변경이 필요하면 패치를 첨부한다. 패치를 적용할 때는 SCH 최신 main에서 `git apply --check kmle-theory-update.patch`로 확인한 후 `git apply kmle-theory-update.patch`를 실행한다.
+
+다른 기기에서 이미 준비한 이론 저장소를 받았다면 `--source`를 생략한다. 변경 내용을 먼저 확인하려면 `python tools/refresh_kmle_theory.py check --library ../dapchigi-kmle`를 사용한다. SCH 저장소의 **Prepare KMLE theory update** 작업으로 특정 공개 브랜치·태그·커밋을 다시 검사할 수도 있다. 내용정리 원본이 로컬에서만 바뀌었다면 먼저 위의 `--source` 명령으로 이론 파일을 준비한다.
 
 ## 자료 범위
 

@@ -86,6 +86,7 @@ def main():
     if args.source:
         if not (library / 'library.json').is_file():
             parser.error('Use an existing dapchigi-kmle checkout to keep older installed editions accessible')
+        subprocess.run(tool + ['check', '--library', str(library), '--root', str(ROOT)], check=True)
         try:
             with dataset_source(args.source.resolve()) as dataset:
                 subprocess.run(tool + ['prepare', '--dataset', str(dataset), '--library', str(library)], check=True)
