@@ -45,7 +45,7 @@ function limit(name,value){
 const version=JSON.parse(fs.readFileSync(path.join(root,'version.json'),'utf8'));
 // questionHash covers the imported files but not the repairs in content-core.
 // Compare that module once per deployed version before using local questions.
-function releaseGuard(read,localVersion,core,repairs){
+function releaseGuard(read,localVersion,core,repairs,proofreading){
   let verified;
   return async()=>{
     const get=async name=>{
@@ -63,11 +63,15 @@ function releaseGuard(read,localVersion,core,repairs){
       const data=await get('reviewed-bank.js');
       if(!Buffer.from(await data.arrayBuffer()).equals(repairs))throw Error('question-release');
     }
+    if(proofreading){
+      const data=await get('proofreading.js');
+      if(!Buffer.from(await data.arrayBuffer()).equals(proofreading))throw Error('question-release');
+    }
     verified=live.version;
   };
 }
 const checkRelease=releaseGuard(fetch,version,fs.readFileSync(path.join(root,'content-core.js')),
-  fs.readFileSync(path.join(root,'reviewed-bank.js')));
+  fs.readFileSync(path.join(root,'reviewed-bank.js')),fs.readFileSync(path.join(root,'proofreading.js')));
 function watch(db,worker,since,send,ready=()=>{}){
   // Two reports may progress at once. Claims are acquired after a slot opens
   // so a slow evidence check cannot exhaust the next report's lease.

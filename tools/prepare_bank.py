@@ -48,6 +48,7 @@ def check():
     if expected != version or any(offline.get(k) != v for k, v in expected.items()):
         raise ValueError(f'Stale runtime version; expected {json.dumps(expected)}')
     subprocess.run(['node', 'tools/bank-build.cjs', 'check'], cwd=ROOT, check=True)
+    subprocess.run(['node', 'tools/build-proofreading.cjs'], cwd=ROOT, check=True)
     subprocess.run(['node', 'tools/check-bank-targets.cjs'], cwd=ROOT, check=True)
 
 
@@ -55,7 +56,7 @@ def apply():
     # The registry is authoritative. Only derived files are rewritten. Restore
     # their previous bytes on any failed step so a retry starts from one build.
     paths = [ROOT / name for name in (
-        'data.js', 'firestore.rules', 'bank/pm.json', 'offline-data.js', 'version.json')]
+        'data.js', 'firestore.rules', 'bank/pm.json', 'offline-data.js', 'version.json', 'proofreading.js')]
     previous = {p: p.read_bytes() if p.exists() else None for p in paths}
     data = assigned(paths[0], DATA_PREFIX)
     old_order = input_order(data)
@@ -71,6 +72,7 @@ def apply():
         if updated != rules:
             paths[1].write_text(updated, encoding='utf-8', newline='\n')
         subprocess.run(['node', 'tools/bank-build.cjs', 'compile'], cwd=ROOT, check=True)
+        subprocess.run(['node', 'tools/build-proofreading.cjs', '--write'], cwd=ROOT, check=True)
         build_offline.main()
         check()
     except BaseException:

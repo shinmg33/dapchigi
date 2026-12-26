@@ -3,6 +3,7 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const {spawn,spawnSync}=require('node:child_process');
 const readline=require('node:readline');
 const C=require('../../content-core.js');
+const proofreading=require('../../proofreading.js');
 const str={type:'string'}, arr=items=>({type:'array',items});
 const format=properties=>({type:'object',additionalProperties:false,properties,required:Object.keys(properties)});
 const draftSchema=format({decision:{type:'string',enum:['fix','unclear','duplicate']},
@@ -430,12 +431,13 @@ function decideWith(execute=invoke,verify=evidence,media=()=>[]){
     return finish({...result,reason:'재검토 후 보류 · '+(result.reason||feedback.reason)});
     async function attempt(){
     const images=media(q), state={...q,...C.effective(q,old)};
+    const shown=proofreading.display(state);
     const text=C.explanationOf(state), current=state.answer;
     const mode=state.stemMissing?'ungraded':state.adminCorrection?.answerMode||'keep';
-    const data={source:q.source,year:q.year,stem:state.stem,stemMissing:state.stemMissing,shared:q.sharedCase,
-      choices:state.choices,original:q.originalQuestionText,ungraded:mode==='ungraded',
+    const data={source:q.source,year:q.year,stem:shown.stem,stemMissing:state.stemMissing,shared:q.sharedCase,
+      choices:shown.choices,original:q.originalQuestionText,ungraded:mode==='ungraded',
       raw:q.originalAnswerText,disputed:q.sourceExplanationDisputed,previousReview:q.aiExplanation,flag:q.flag,manual:q.manualReview,
-      answer:current,explanation:text,priorReason:old?.reason,priorReferences:old?.references,category};
+      answer:current,explanation:C.explanationOf(shown),priorReason:old?.reason,priorReferences:old?.references,category};
     const uncertain=(reason,proposal='',question='어떤 부분을 다시 검토할까요?')=>({
       reason:scrub(reason),proposal:scrub(proposal),question:scrub(question)});
     if(q.bodyHtml&&!text)return uncertain('기존 해설을 안전하게 유지할 수 없어 원문 확인이 필요합니다.');

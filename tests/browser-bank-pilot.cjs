@@ -9,6 +9,7 @@ const path = require('node:path');
 const {readWebsite, fingerprintWebsite, run} = require('../tools/bank-build.cjs');
 
 const root = path.resolve(__dirname, '..');
+const reviewedText = JSON.parse(fs.readFileSync(path.join(root,'content/proofreading.json'),'utf8')).edits;
 const legacyURL = process.env.DAPCHIGI_BASE_URL || 'http://127.0.0.1:8783/dapchigi/';
 const pilotURL = process.env.DAPCHIGI_PILOT_URL || 'http://127.0.0.1:8784/dapchigi/';
 const practice = {picked:[], ok:true, self:true, excludeWrong:true, wrongCount:1, attempts:3,
@@ -16,7 +17,8 @@ const practice = {picked:[], ok:true, self:true, excludeWrong:true, wrongCount:1
 const seeded = {
   'dapchigi.progress.v1': {pm:{78:practice}},
   'dapchigi.bookmarks.v1': {pm:{78:true}},
-  'dapchigi.highlights.v1': {pm:{78:[{zone:'revised-stem',start:0,end:2,color:'yellow'}]}},
+  'dapchigi.highlights.v1': {pm:{78:[{zone:'revised-stem',start:0,end:2,color:'yellow'}],
+    118:[{zone:'learner-stem',start:167,end:178,color:'yellow'}]}},
   'dapchigi.notes.v1': {pm:{78:'seeded study note'}},
   'dapchigi.ainotes.v1': {pm:{78:'seeded tutor note'}},
 };
@@ -81,6 +83,22 @@ async function checkPreview(browser, base, compiled, expected, pmCount) {
       assert.equal(response.status(),200);
       await route.fulfill({contentType:'text/javascript', body:'('+observeSourceCalls.toString()+')();\n'+await response.text()});
     });
+    // Exercise every approved edit through the real card/reading/math renderers
+    // without navigating to hundreds of documents or changing study data.
+    await page.route('**/app.js', async route => {
+      const response = await route.fetch();
+      const source = await response.text();
+      const anchor = '  function rerenderCard(item) {';
+      assert.equal(source.split(anchor).length,2);
+      await route.fulfill({contentType:'text/javascript',body:source.replace(anchor,`
+      window.__proofreadCard = item => {
+        const view = prefs.view;
+        prefs.view = 'all';
+        peeked.add(itemKey(item));
+        try { return renderCard(item); } finally { peeked.delete(itemKey(item)); prefs.view = view; }
+      };
+`+anchor)});
+    });
     await context.addInitScript(seed => {
       if (sessionStorage.getItem('sch-pilot-test-seeded')) return;
       for (const [key,value] of Object.entries(seed)) localStorage.setItem(key, JSON.stringify(value));
@@ -108,6 +126,26 @@ async function checkPreview(browser, base, compiled, expected, pmCount) {
     assert.equal(await pm78.locator('.bookmark-btn').getAttribute('aria-pressed'),'true');
     assert.equal(await pm78.locator('[data-hl-zone="revised-stem"] mark').first().textContent(),'흡연');
     assert.equal(await pm78.locator('[data-notebook="exclude"]').getAttribute('aria-pressed'),'true');
+    const pm118 = await open('pm','118');
+    assert.match(await pm118.locator('.stem-zone').textContent(), /secondary attack rate/);
+    assert.equal(await pm118.locator('.stem-zone mark').textContent(),'attack rate');
+    assert.equal(await pm118.locator('.stem-zone').getAttribute('data-hl-zone'),'learner-stem');
+    assert.equal(await page.evaluate(()=>SCHContent.originals.get('pm~118').stem.includes('seconary')),true);
+    const unapplied = await page.evaluate(edits=>{
+      const counts = new Map();
+      for (const e of edits) counts.set(e.id,(counts.get(e.id) || 0)+1);
+      const missing = [];
+      for (const [id, expected] of counts) {
+        const card = window.__proofreadCard(SCHContent.questions.get(id));
+        const total = [...card.querySelectorAll('[data-hl-zone]')].reduce((n,z)=>n+(z.proofreadRanges?.length || 0),0);
+        if (total !== expected) missing.push(id+' '+total+'/'+expected);
+      }
+      return missing;
+    },reviewedText);
+    assert.deepEqual(unapplied,[]);
+    const ns10 = await open('ns','10');
+    assert.match(await ns10.locator('.stem-zone').textContent(), /감소됐고/);
+    assert.doesNotMatch(await ns10.locator('.stem-zone').textContent(), /감소됬고/);
     const split = await open('pm','928-1');
     assert.equal(await split.locator('.choices .choice').count(),5);
     const beforeGrading = await page.evaluate(keys=>Object.fromEntries(keys.map(k=>[k,JSON.parse(localStorage.getItem(k))])),Object.keys(seeded));

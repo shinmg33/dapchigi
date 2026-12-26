@@ -33,7 +33,7 @@ def fingerprints(root, files, assets, app_version):
     """Keep the cache key sensitive to both parts, regardless of version numbering."""
     app, questions = hashlib.sha256(), hashlib.sha256()
     for name in sorted(set(files) - {'offline-data.js', 'version.json', '.nojekyll'}):
-        target = questions if name in {'data.js', 'image-sizes.js', 'kmle-links.js'} else app
+        target = questions if name in {'data.js', 'image-sizes.js', 'kmle-links.js', 'proofreading.js'} else app
         target.update(name.encode() + b'\0' + hashlib.sha256(release_bytes(root / name)).digest())
     questions.update(json.dumps(assets, sort_keys=True).encode())
     digest = hashlib.sha256(app_version.encode() + app.digest() + questions.digest())

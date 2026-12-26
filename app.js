@@ -688,6 +688,9 @@
     if (start != null && end != null && start > end) [start, end] = [end, start];
     if(start==null||end==null||end<=start)return null;
     // Offsets remain in the original text on disk and on other devices.
+    start = SCHProofreading.offset(root.proofreadRanges, start, true);
+    end = SCHProofreading.offset(root.proofreadRanges, end, true);
+    if (end <= start) return null;
     for(const [at,size] of (root.stemGaps||[]).slice().reverse()){
       if(start>=at)start+=size;
       if(end>at)end+=size;
@@ -700,6 +703,8 @@
       if(start>at)start=Math.max(at,start-size);
       if(end>at)end=Math.max(at,end-size);
     }
+    start = SCHProofreading.offset(root.proofreadRanges, start, false);
+    end = SCHProofreading.offset(root.proofreadRanges, end, false);
     if(start>=end)return;
     const walker = SCHMath.walker(root);
     const segs = [];
@@ -1548,6 +1553,7 @@
     SCHMath.render(card.querySelector('.stem-zone'),item,'stem');
     for(const field of card.querySelectorAll('.source-explanation'))SCHMath.render(field,item,'explanation');
     for(const field of card.querySelectorAll('.ox-question,[data-hl-zone="shared-case"],.previous-question'))SCHMath.render(field);
+    SCHProofreading.paint(card, item, SCHMath.walker);
     applyCardHighlights(card, item.no);
     floatingAnswers?.register(card,item);
     return card;
