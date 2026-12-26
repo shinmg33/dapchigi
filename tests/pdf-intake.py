@@ -78,6 +78,10 @@ class IntakeTest(unittest.TestCase):
                 intake.classify(lines,ans)
         result = intake.classify(["옳은 것은?", "가. 하나", "나. 둘", "다. 셋"],["정답: 다, 가"])
         self.assertEqual((result["answer"],result["choiceLabels"],result["intakeKind"]),([1,3],"가나다","multiple"))
+        self.assertEqual(result["answerText"], "가, 다")
+        pending = intake.classify(["O/X를 판단하시오.","첫 문장","둘째 문장"],[],True)
+        self.assertEqual(pending["intakeKind"],"ungraded")
+        self.assertNotIn("oxAnswers",pending)
         result = intake.classify(["O/X를 판단하시오.","첫 문장","둘째 문장"],["답: O, X"])
         self.assertEqual(result["oxAnswers"],["O","X"])
         self.assertEqual(intake.classify(["질문?", "① 하나", "② 둘"],[],True)["answer"],[])
@@ -180,6 +184,22 @@ class IntakeTest(unittest.TestCase):
         self.assertIn("differs from PDF replay",result.stderr)
         self.assertEqual((self.stage/"intake.json").read_bytes(),original)
         self.assertFalse((self.root/"content/intake").exists())
+
+
+    def test_clean_and_incremental_builds_have_the_same_exam_and_catalog_order(self):
+        clean = json.dumps(self.data)
+        current = json.loads(clean)
+        for doc in ['zulu-exam','alpha-exam']:
+            pdf = self.work/(doc+'.pdf')
+            make_pdf(pdf, ['Q1. Which choice appears on the '+doc+' paper?', '(1) One','(2) Two','Answer: 2'])
+            stage = self.work/(doc+'-stage')
+            intake.write_stage(pdf,dict(documentId=doc,sid='pm',source=doc,expectedCount=1),stage)
+            intake.admit(stage,pdf,self.root)
+            current = intake.integrate(self.root,current)
+            (self.root/'data.js').write_text('window.DAPCHIGI = '+json.dumps(current)+';\n',encoding='utf-8')
+        rebuilt = intake.integrate(self.root,json.loads(clean))
+        self.assertEqual(json.dumps(current),json.dumps(rebuilt))
+        self.assertEqual([q['no'] for q in rebuilt['subjects'][0]['items']],['old','alpha-exam-1','zulu-exam-1'])
 
 
 if __name__ == "__main__":

@@ -1360,7 +1360,8 @@
             : el('a', {href:'?' + new URLSearchParams({subject:item.sid,question:part.no})}, label));
         })),
       ]));
-      const pair=item.sourcePair || (item.questionRevision==='pm-424-mcq'?'424-1':item.oxAnswers?'424':null);
+      const pair=item.sourcePair || (item.questionRevision==='pm-424-mcq'?'424-1':
+        item.sid==='pm' && item.no==='424-1' && item.oxAnswers?'424':null);
       if (pair) {
         const other = window.SCHContent.questions.get(window.SCHContentCore.key(item.sid,pair));
         if (other) expWrap.append(el('p',{class:'source-pair'},el('a',{

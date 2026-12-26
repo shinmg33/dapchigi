@@ -69,9 +69,15 @@
       if(!group){result.push(s);continue;}
       if(result.some(r=>r.id===group.id))continue;
       const parts=group.parts.map(id=>source.find(p=>p.id===id)).filter(Boolean);
-      const merged={id:group.id,title:group.title,hasPdf:false,members:parts.map(p=>p.id),items:parts.flatMap(p=>p.items)};
+      const rows = parts.flatMap(p => p.items);
+      // New exams keep their printed numbers and source-specific cursors.
+      // Appending them to the grouped view preserves the older combined numbering.
+      const added = rows.filter(q => q.intakeKind);
+      const merged={id:group.id,title:group.title,hasPdf:false,members:parts.map(p=>p.id),
+        items:added.length ? rows.filter(q => !q.intakeKind).concat(added) : rows};
       let serial=0;
       for(const q of merged.items){
+        if(q.intakeKind)continue;
         if(q.reviewSplit){
           const parent=merged.items.find(p=>p.sid===q.sid&&String(p.no)===q.splitFrom);
           if(parent){numberSplit(parent,q);continue;}

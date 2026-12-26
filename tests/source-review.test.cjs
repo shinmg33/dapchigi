@@ -1,4 +1,5 @@
 'use strict';
+const {assertActiveIds}=require('./bank-cohort.cjs');
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
 const G=require('../subject-groups.js'),C=require('../content-core.js'),F=require('../filters.js');
 const read=name=>fs.readFileSync(require.resolve('../'+name),'utf8');
@@ -80,5 +81,5 @@ test('Every split is accessible, year-filtered and offline, with matching worker
   }
   assert.equal(seen.size,149);
   assert.deepEqual(allowed,[...seen].sort());
-  assert.equal(worker.size,9662);
+  assertActiveIds(worker.keys());
 });

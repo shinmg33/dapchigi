@@ -3,6 +3,7 @@ const test=require('node:test'),assert=require('node:assert/strict');
 const R=require('../reviewed-bank.js'),C=require('../content-core.js');
 const {risks}=require('../tools/audit-rendered.cjs');
 const {load}=require('../tools/review-worker/start.cjs');
+const {historical}=require('./bank-cohort.cjs');
 
 test('Korean answer keys and direct choices need explicit, unambiguous evidence',()=>{
   const base={sid:'example',no:1,stem:'해당하는 것은?\n가. 첫째\n나. 둘째\n다. 셋째\n라. 넷째',choices:[],answer:[],originalAnswerText:'풀이\n정답 가, 다'};
@@ -22,19 +23,26 @@ test('All reviewed letter keys are playable and placements have matching source 
   let letters=0,multi=0,figures=0;
   for(const [id,q] of bank){
     if(q.choiceLabels){
-      letters++;if(q.answer.length>1)multi++;
-      assert.equal(R.names(q,q.answer),q.answerText,id);
       assert.equal(q.choiceLabels.length,q.choices.length,id);
-      assert.equal(q.manualReview,false,id);
-      assert.ok(!q.shortAnswer&&!q.flag&&!q.stemMissing&&q.answer.length,id);
       assert.deepEqual(C.effective(q,null).answer,q.answer,id);
+      if(historical(id)){
+        letters++;if(q.answer.length>1)multi++;
+        assert.equal(R.names(q,q.answer),q.answerText,id);
+        assert.equal(q.manualReview,false,id);
+        assert.ok(!q.shortAnswer&&!q.flag&&!q.stemMissing&&q.answer.length,id);
+      }else{
+        assert.equal(q.manualReview,!q.answer.length,id);
+        assert.ok(q.answer.every(n=>Number.isInteger(n)&&n>=1&&n<=q.choices.length),id);
+        assert.equal(q.answerText||'',R.names(q,q.answer),id);
+      }
     }
     const photos=q.answerFigures||[], inline=photos.filter(f=>f.diagramText);
     if(!inline.length)continue;
     const text=C.explanationOf(q),{remaining,layouts}=R.placeDiagrams(text,q.sourceTables?.explanation,photos);
     assert.equal(remaining.length,photos.length-inline.length,id);
     for(const t of layouts.filter(t=>t.diagram)){
-      figures++;assert.equal(Array.from(text).slice(t.start,t.end).join(''),t.region.diagramText,id);
+      if(historical(id))figures++;
+      assert.equal(Array.from(text).slice(t.start,t.end).join(''),t.region.diagramText,id);
     }
   }
   assert.deepEqual([letters,multi,figures],[26,23,17]);
@@ -45,6 +53,18 @@ test('All reviewed letter keys are playable and placements have matching source 
   assert.doesNotMatch(C.explanationOf(q),/\|\s*\|/);
   assert.equal(R.names(bank.get('pm~775'),[1,3]),'ㄱ, ㄷ');
   assert.doesNotMatch(C.explanationOf(bank.get('path~24')),/Adenocarcinoma in situ/);
+});
+test('Admitted Korean choices can explicitly withhold grading while preserving label checks',()=>{
+  const q={sid:'pm',no:'paper-1',stem:'Which items?',choices:['one','two','three'],
+    choiceLabels:'가나다',answer:[1,3],answerText:'가, 다',intakeKind:'multiple'};
+  const wrong=row=>risks(row).includes('invalid-letter-key');
+  assert.equal(wrong(q),false);
+  assert.equal(wrong({...q,answerText:'가, 나'}),true);
+  assert.equal(wrong({...q,answerText:undefined}),true);
+  const held={...q,intakeKind:'ungraded',manualReview:true,flag:true,answer:[],answerText:undefined};
+  assert.equal(wrong(held),false);
+  for(const change of [{intakeKind:'multiple'},{choiceLabels:'가다나'},{flag:false},{manualReview:false},
+    {answerText:'다'},{answer:[3]}])assert.equal(wrong({...held,...change}),true);
 });
 test('Flow diagrams retain exact offsets and never overwrite unrelated tables or repeated text',()=>{
   const f={diagramText:'A → B'};

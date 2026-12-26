@@ -149,6 +149,10 @@ def integrate(root: Path, data: dict) -> dict:
         require(record["documentId"] == file.stem, f"{file.name}: document ID mismatch")
         validate(record, root)
         records.append(record)
+    if not records:
+        return data
+    ordered = {}
+    sources = {}
     # A repeated question may refer to a previously admitted document whose
     # filename sorts later. Resolve dependencies before checking duplicate text.
     pending = {(r["sid"],q["no"]):r["documentId"] for r in records for q in r["items"]}
@@ -158,7 +162,17 @@ def integrate(root: Path, data: dict) -> dict:
         require(ready,"Cyclic repeat references in PDF registrations")
         for r in ready:
             add_record(data,r)
+            ordered.setdefault(r["sid"], []).extend(r["items"])
+            sources[r["documentId"] + ".pdf"] = r["sourceDocument"]
             records.remove(r)
             for q in r["items"]:
                 pending.pop((r["sid"],q["no"]),None)
+    # An incremental build may already contain a later-sorting exam. Produce
+    # exactly the same order as a clean build without changing legacy rows.
+    for subject in data["subjects"]:
+        incoming = ordered.get(subject["id"])
+        if incoming:
+            numbers = {q["no"] for q in incoming}
+            subject["items"] = [q for q in subject["items"] if str(q["no"]) not in numbers] + incoming
+    data["sourceDocuments"] = {**{k: v for k, v in data["sourceDocuments"].items() if k not in sources}, **sources}
     return data

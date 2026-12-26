@@ -13,7 +13,6 @@ import tempfile
 
 PROJECT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(PROJECT/"tools"))
-from package_app import FILES
 from pdf_intake_registry import digest
 
 
@@ -23,45 +22,44 @@ def assignment(file):
 
 
 def stage_runtime(root, offline):
-    # Only image bytes are hard-linked. Every input the build might rewrite is
-    # a private copy, and raw PDFs, git metadata and accounts never enter it.
-    needed = set(FILES) | {
-        "data.js", "firestore.rules", "package.json", "offline-data.js", "version.json",
-        "bank/pm.json", "bank/baseline-v2.5.4.json",
-        "tools/bank-build.cjs", "tools/build_offline.py", "tools/check-bank-targets.cjs",
-        "tools/discussion_keys.py", "tools/package_app.py", "tools/pdf_intake_registry.py",
-        "tools/pdf-intake.py", "tools/prepare_bank.py",
-    }
-    needed.update(p.relative_to(PROJECT).as_posix() for p in (PROJECT/"content/intake").glob("*.json"))
-    for name in sorted(needed | set(offline["assets"])):
+    # The normal Node suite reads test helpers, content/, workflow settings and
+    # the historical archive. Use the actual checkout's tracked inventory so
+    # adding a test does not require maintaining a second release file list.
+    top = subprocess.run(["git","-C",str(PROJECT),"rev-parse","--show-toplevel"],check=True,
+                         capture_output=True,text=True).stdout.strip()
+    if Path(top).resolve() != PROJECT:
+        raise ValueError("Run the release test from a full SCH Git checkout")
+    inventory = subprocess.check_output(["git","-C",str(PROJECT),"ls-files","-z"])
+    tracked = {os.fsdecode(raw) for raw in inventory.split(b"\0") if raw}
+    for name in sorted(tracked | set(offline["assets"])):
         source, target = PROJECT/name,root/name
+        resolved = source.resolve()
+        if source.suffix.lower() == ".pdf" or resolved.suffix.lower() == ".pdf" or not resolved.is_relative_to(PROJECT):
+            raise ValueError(f"Unexpected private PDF or linked input in checkout: {name}")
         if not source.is_file():
             raise FileNotFoundError(f"Full release checkout required; missing {name}")
         target.parent.mkdir(parents=True, exist_ok=True)
+        # The only files with shared inodes are the released images. Manifests,
+        # data.js, rules, generated banks, test code and other inputs are private
+        # copies. Stage next to the checkout so image hard links share a device.
         if name in offline["assets"]:
-            # A shipped legacy image has a .tmp name. Follow the validated
-            # offline manifest using the same source-PDF exclusion as packaging.
-            if source.suffix.lower() == ".pdf":
-                raise ValueError(f"Raw PDF in offline data: {name}")
             try:
                 os.link(source,target)
                 continue
             except OSError:
                 pass
-        shutil.copyfile(source,target)
+        shutil.copy2(source,target)
 
 
 def run(root,*cmd):
     print(" ".join(str(arg) for arg in cmd),flush=True)
-    proc = subprocess.run(cmd,cwd=root,check=True,text=True,stdout=subprocess.PIPE)
-    print(proc.stdout,end="",flush=True)
-    return proc.stdout
+    subprocess.run(cmd,cwd=root,check=True)
 
 
 def main():
     base = assignment(PROJECT/"offline-data.js")
     make_pdf = runpy.run_path(str(PROJECT/"tests/pdf-intake.py"))["make_pdf"]
-    with tempfile.TemporaryDirectory() as temp:
+    with tempfile.TemporaryDirectory(dir=PROJECT.parent,prefix="sch-intake-") as temp:
         work = Path(temp)
         root = work/"web"
         stage_runtime(root,base)
@@ -101,7 +99,17 @@ def main():
         """
         run(root,"node","-e",script)
         assert not list(root.rglob("*.pdf"))
-        print("Verified two additions, the immutable 9,662-question baseline, grading, offline media and Firestore membership.")
+        # CI's source-region tests launch Chrome via Playwright. Resolve the
+        # dependencies installed from this checkout's lockfile without copying
+        # node_modules into the temporary release. All unit suites use CommonJS.
+        npm = shutil.which("npm")
+        if not npm or not (PROJECT/"node_modules/playwright/package.json").is_file():
+            raise RuntimeError("Install the checkout's Node dependencies with npm ci before the full release test")
+        env = dict(os.environ)
+        env["NODE_PATH"] = os.pathsep.join(filter(None,[str(PROJECT/"node_modules"),env.get("NODE_PATH")]))
+        print("Running npm test against the admitted questions and the preserved archive",flush=True)
+        subprocess.run([npm,"test"],cwd=root,env=env,check=True)
+        print("Verified two additions, the 9,662-question baseline, grading, offline media, Firestore membership and the full unit suite.")
 
 
 if __name__=="__main__":

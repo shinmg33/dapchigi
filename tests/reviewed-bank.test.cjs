@@ -4,6 +4,7 @@ const C=require('../content-core.js'),R=require('../reviewed-bank.js'),F=require
 const {load,releaseGuard}=require('../tools/review-worker/start.cjs');
 const {inspectBank}=require('../tools/audit-bank.cjs');
 const rendered=require('../tools/audit-rendered.cjs');
+const {assertActiveIds}=require('./bank-cohort.cjs');
 const root=path.resolve(__dirname,'..'),bank=load(),get=id=>bank.get(id);
 
 test('Reviewed baselines remain compatible with published revisions and original IDs',async()=>{
@@ -32,7 +33,7 @@ test('Reviewed baselines remain compatible with published revisions and original
       assert.notEqual(q.gradingVersion,base.gradingVersion,id);
   }
   assert.deepEqual(applied.sort(),[...R.ids].sort());
-  assert.equal(bank.size,9662);
+  assertActiveIds(bank.keys());
 });
 test('Source transcriptions, split keys and uncertain answers',()=>{
   const q=get('pedi~506');

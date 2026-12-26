@@ -6,6 +6,7 @@
 - 기존 저장 키와 실시간 정정의 기준값을 유지한다. 이 브랜치는 기본 학습 화면을 일괄 전환하지 않는다. 실제 계정 진도나 운영 제보를 수정하지 않는 비교 방법은 [검증 명세](../specs/031-verified-bank/spec.md)에 있다.
 - 새 시험 파일은 [PDF 등록 절차](PDF_INTAKE.md)를 사용한다. 승인된 시험만 등록표와 이미지로 보존하고, 데이터·편집 허용 ID·오프라인 목록을 한 번에 생성한다. GitHub의 **Verify question bank**에서 완전한 미디어 체크아웃과 Chrome 검증 결과를 확인한다. 실제 학교 신규 시험지에 대한 첫 검수와 운영 전환은 후속 단계다.
 - KMLE Library 설치본·정규화 폴더·설치 ZIP 갱신은 [이론 갱신 절차](kmle-theory.md)를 사용한다. 준비된 공개 이론판에서 SCH 쪽 패치만 만들 수도 있다. 사용자별 필기·진도나 비공개 KMLE 문제는 갱신 대상에 포함하지 않는다.
+- 이 브랜치를 운영에 올릴 때는 미니PC의 기존 릴리스 검사도 함께 확인한다. 검토기는 운영 `content-core.js`의 실제 파일을 대조하므로 같은 커밋의 검토기·공통 문항 코드를 함께 반영하고 수신 재개를 확인한다. 예방의학 컴파일 경로를 실제 기본값으로 켜는 작업은 별도다.
 
 [GitHub 기준 브랜치](https://github.com/shinmg33/dapchigi/tree/main) · [사용 중인 앱](https://shinmg33.github.io/dapchigi/) · [설치용 배포본](https://github.com/shinmg33/dapchigi/releases/latest) · [배포 내역](https://github.com/shinmg33/dapchigi/actions)
 

@@ -47,12 +47,12 @@ jobs:
           node --test tests/bank-archive.test.cjs tests/bank-build.test.cjs tests/bank-pilot.test.cjs tests/letter-choices.test.cjs
       - name: Exercise PDF intake and an entire temporary release
         run: |
+          npm ci --ignore-scripts --no-audit --no-fund
           python -m pip install -r requirements.txt
           python tests/pdf-intake.py
           python tests/pdf-intake-release.py
       - name: Compare both study routes in Chrome
         run: |
-          npm ci --ignore-scripts --no-audit --no-fund
           python -u tools/dev.py --port 8783 &
           old=$!
           python -u tools/dev.py --port 8784 --compiled-pm bank/pm.json &

@@ -133,6 +133,8 @@ def classify(lines, answer_lines, allow_ungraded=False):
     ox = bool(re.search(r"(?<![a-z])O\s*[/·]\s*X(?![a-z])|참\s*[/·]\s*거짓|true\s*/\s*false", raw, re.I))
     if ox:
         require(len(lines) >= 2 and " / " not in raw, "Check O/X prompt and individual statements")
+        if allow_ungraded:
+            return dict(stem=" / ".join(lines), choices=[], answer=[], manualReview=True, intakeKind="ungraded")
         answers = [a.upper() for a in re.split(r"[,，、\s]+", keys[0])] if keys else []
         require(len(answers) == len(lines)-1 and all(a in ("O", "X") for a in answers), "O/X statement and key counts differ")
         return dict(stem=" / ".join(lines), choices=[], answer=[], oxAnswers=answers, manualReview=True, intakeKind="ox")
@@ -152,7 +154,8 @@ def classify(lines, answer_lines, allow_ungraded=False):
             answer = []
         return dict(stem=stem, choices=choices, answer=answer, manualReview=not answer,
                     intakeKind=("ungraded" if not answer else "multiple" if len(answer)>1 else "single"),
-                    **({"choiceLabels": "".join(labels)} if family != "numeric" else {}))
+                    **({"choiceLabels": "".join(labels),
+                        "answerText": ", ".join(labels[a-1] for a in answer)} if family != "numeric" else {}))
     require(WRITTEN.search(stem), "No choices or explicit written-response prompt")
     require(answer_lines or allow_ungraded, "Written answer/explanation not located")
     return dict(stem=stem, choices=[], answer=[], manualReview=True, shortAnswer=True, intakeKind="written")
@@ -304,6 +307,7 @@ def extract(pdf, meta, out):
             fields = classify(entry["question"], entry["answer"], number in ungraded)
             if number in ungraded:
                 fields.update(answer=[],manualReview=True,intakeKind="ungraded")
+                fields.pop("answerText", None)
             question = dict(no=f"{doc}-{number}", printedNumber=number, displayNo=number,
                             source=f"{source} / {number}번", section=meta.get("section") or source,
                             year=year, mode="A" if year and year >= 2024 else "B", structured=True,

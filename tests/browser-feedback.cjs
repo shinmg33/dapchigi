@@ -43,7 +43,8 @@ const base=process.env.DAPCHIGI_BASE_URL || 'http://127.0.0.1:8770/dapchigi/';
     await p.locator('#toggleSettings').click();await p.locator('#openAccount').click();
     assert.equal(await p.locator('#accountSolved').innerText(),'4');
     assert.equal(await p.locator('#accountWrong').innerText(),'1');
-    assert.equal(await p.locator('#accountProgress').getAttribute('max'),'9497');
+    const available = await p.evaluate(() => window.SCHContent.questions.size);
+    assert.equal(await p.locator('#accountProgress').getAttribute('max'),String(available));
     assert.equal(await p.locator('#accountCredit').innerText(),'—');
     for(const width of [320,1360]){
       await p.setViewportSize({width,height:770});

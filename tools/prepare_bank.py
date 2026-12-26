@@ -22,12 +22,16 @@ def assigned(path, prefix):
     return json.loads(source[len(prefix):-1])
 
 
+def input_order(data):
+    return (list(data['sourceDocuments']), [[q['no'] for q in s['items']] for s in data['subjects']])
+
+
 def check():
     data = assigned(ROOT / 'data.js', DATA_PREFIX)
-    before = sum(len(s['items']) for s in data['subjects'])
+    before = input_order(data)
     integrate(ROOT, data)
-    if sum(len(s['items']) for s in data['subjects']) != before:
-        raise ValueError('A registered PDF is missing from data.js; run prepare_bank.py --write')
+    if input_order(data) != before:
+        raise ValueError('Registered PDF inputs differ from data.js; run prepare_bank.py --write')
     rule = RULE.search((ROOT / 'firestore.rules').read_text(encoding='utf-8'))
     if not rule or rule[1] != discussion_keys.pattern():
         raise ValueError('The Firestore question list differs from the question inputs')
@@ -54,10 +58,10 @@ def apply():
         'data.js', 'firestore.rules', 'bank/pm.json', 'offline-data.js', 'version.json')]
     previous = {p: p.read_bytes() if p.exists() else None for p in paths}
     data = assigned(paths[0], DATA_PREFIX)
-    old_count = sum(len(s['items']) for s in data['subjects'])
+    old_order = input_order(data)
     integrate(ROOT, data)
     try:
-        if sum(len(s['items']) for s in data['subjects']) != old_count:
+        if input_order(data) != old_order:
             body = DATA_PREFIX + json.dumps(data, ensure_ascii=False) + ';\n'
             paths[0].write_text(body, encoding='utf-8', newline='\n')
         rules = paths[1].read_text(encoding='utf-8')
