@@ -44,6 +44,7 @@ jobs:
         run: |
           test -z "$(git ls-files -- '*.pdf' '*.PDF')"
           python -m unittest discover -s tests -p 'test_standard_bank.py'
+          python -m unittest discover -s tests -p 'test_bank_editor.py'
           python tools/prepare_bank.py
           node --test tests/bank-archive.test.cjs tests/bank-build.test.cjs tests/bank-pilot.test.cjs tests/letter-choices.test.cjs
       - name: Exercise PDF intake and an entire temporary release
@@ -52,6 +53,8 @@ jobs:
           python -m pip install -r requirements.txt
           python tests/pdf-intake.py
           python tests/pdf-intake-release.py
+      - name: Exercise the editor on a disposable copy with a real build
+        run: python tests/bank-editor-release.py
       - name: Compare both study routes in Chrome
         run: |
           python -u tools/dev.py --port 8783 --legacy-bank &

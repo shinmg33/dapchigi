@@ -7,10 +7,15 @@ import re
 import subprocess
 import tempfile
 
-import build_offline
-import discussion_keys
-from pdf_intake_registry import admission_lock, canonical, digest, inside, require
-from standard_bank import assemble, products, read, editable, revise, addition_form, ID, GRADING
+if __package__:
+    from . import build_offline, discussion_keys
+    from .pdf_intake_registry import admission_lock, canonical, digest, inside, require
+    from .standard_bank import assemble, products, read, editable, revise, addition_form, ID, GRADING
+else:
+    import build_offline
+    import discussion_keys
+    from pdf_intake_registry import admission_lock, canonical, digest, inside, require
+    from standard_bank import assemble, products, read, editable, revise, addition_form, ID, GRADING
 
 ROOT = Path(__file__).resolve().parents[1]
 RULE = re.compile(r'function realQuestion\(key\) \{ return (.*?); \}', re.S)
@@ -104,7 +109,10 @@ def new_form(key, reference):
 
 def submit(path):
     data, questions, revisions = assemble(ROOT)
-    edit = read(path)
+    install(*revision_target(read(path), data, questions, revisions))
+
+
+def revision_target(edit, data, questions, revisions):
     key = edit['id']
     require(ID.fullmatch(key) and key in questions, 'Unknown question')
     q = questions[key]
@@ -116,23 +124,32 @@ def submit(path):
         patch['answer'] = edit['set']['answer']
     edit['set'] = patch
     target = inside(ROOT, f'content/revisions/{key}/{revisions.get(key, 0)+1:04}.json')
-    install(target, edit)
+    return target, edit
 
 
 def add(path):
-    item = read(path)
+    install(*addition_target(read(path)))
+
+
+def addition_target(item):
     key = item['id']
     require(ID.fullmatch(key), 'Invalid new ID')
     target = inside(ROOT, f'content/additions/{key}.json')
-    install(target, item)
+    return target, item
 
 
-def install(target, edit):
+def install(target, edit, *, proof=None):
     require(not target.exists(), 'Registration already exists')
+    proof_file = ROOT/'content/proofreading.json'
+    old = proof_file.read_bytes() if proof is not None else None
     atomic(target, pretty(edit))
     try:
+        if proof is not None:
+            atomic(proof_file, proof)
         apply()
     except BaseException:
+        if old is not None:
+            atomic(proof_file, old)
         target.unlink(missing_ok=True)
         raise
     print(f'Applied {target.relative_to(ROOT)}')

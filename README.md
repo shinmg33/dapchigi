@@ -6,6 +6,8 @@
 
 ## 전 과목 문항 추가와 수정
 
+Windows에서는 [문항 관리 실행 파일](SCH-Bank-Editor.cmd)을 더블클릭하세요. 다른 운영체제에서는 `python tools/bank_editor.py`로 열 수 있습니다. [관리자 화면 사용법](docs/BANK_EDITOR.md)에서 검색, 원문 범위 지정, 변경 검증과 저장 방법을 확인하세요. 웹 관리자의 비공개 편집안을 미니PC로 가져올 수도 있습니다.
+
 [표준 문항집 관리](docs/QUESTION_BANK.md)에서 추가·수정 양식과 [과목별 문항 목록](bank/README.md)을 확인하세요. 새 시험지 한 회는 [PDF 등록 절차](docs/PDF_INTAKE.md)를 사용합니다. 문항을 변경하면 표준 문항집, 오프라인 목록과 편집 허용 ID가 함께 생성됩니다.
 
 ## 다른 컴퓨터에서 개발 이어가기

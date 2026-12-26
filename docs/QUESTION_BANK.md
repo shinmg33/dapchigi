@@ -1,6 +1,8 @@
 # 전 과목 표준 문항집 관리
 
-문항을 추가하거나 수정할 때는 JSON 양식이나 시험지 등록표를 사용한다. 학생 화면, 관리자 화면, 미니PC 검토기는 모두 같은 `question-bank.js`를 사용한다. 문항 하나를 수정할 때 자바스크립트에 문항 번호를 추가할 필요가 없다.
+일반적인 문항 추가와 수정은 [관리자 문항 편집기](BANK_EDITOR.md)를 사용한다. Windows에서는 [편집기 실행 파일](../SCH-Bank-Editor.cmd)을 더블클릭하면 된다. 아래에는 같은 등록표를 사용하는 명령줄 절차를 정리했다.
+
+명령줄에서 문항을 추가하거나 수정할 때는 JSON 양식이나 시험지 등록표를 사용한다. 학생 화면, 관리자 화면, 미니PC 검토기는 모두 같은 `question-bank.js`를 사용한다. 문항 하나를 수정할 때 자바스크립트에 문항 번호를 추가할 필요가 없다.
 
 | 할 일 | 시작할 곳 |
 |---|---|
@@ -83,7 +85,7 @@ python tools/prepare_bank.py --add "work/pm~extra-79.add.json"
 
 - 첫 기준은 `bank/restored-v2.5.4.full.json.gz`에 보관한 복원 완료 문항과 `bank/baseline-v2.5.4.json`의 검증값이다. 원래 9,662개 ID와 순서는 고정된다. `bank/legacy-media.json`은 기존 오프라인 이미지 호환 목록이다.
 - 새 시험지는 `content/intake/`와 `assets/sources/`, 누락 문항은 `content/additions/`, 수정 이력은 `content/revisions/`에서 읽는다. 원본 PDF, 임시 검수 폴더, 개인 기록은 저장소에 넣지 않는다.
-- `bank/<과목>.json`, `bank/sources.json`, `bank/manifest.json`, `question-bank.js`, `proofreading.js`, `offline-data.js`, `version.json`과 `firestore.rules`의 문항 ID 목록은 자동 생성된다. 생성 파일을 직접 수정하면 재생성 때 사라진다. 변경된 원본 데이터와 생성 결과를 함께 검토하고 저장한다.
+- `bank/<과목>.json`, `bank/sources.json`, `bank/manifest.json`, `question-bank.js`, `bank-anchors.js`, `proofreading.js`, `offline-data.js`, `version.json`과 `firestore.rules`의 문항 ID 목록은 자동 생성된다. 생성 파일을 직접 수정하면 재생성 때 사라진다. 변경된 원본 데이터와 생성 결과를 함께 검토하고 저장한다.
 - `data.js`와 이전 복원 코드는 과거 버전 대조용이다. 일반 문항 변경에는 `build.py`를 실행하지 않는다. 문항집은 `sourceDocument`를 문서 키로 사용한다. 구형 문항에 `pdfFile`이 없으면 이 키를, `pdfPage`가 없으면 첫 문제 영역의 페이지를 참조한다.
 
 ## 검증과 배포

@@ -3,7 +3,7 @@ on:
   push:
     branches: [feature/community-question-edits]
   pull_request:
-    paths: [content-core.js, content-client.js, report-ui.js, firestore.rules, 'tools/review-worker/**']
+    paths: [admin.html, admin.js, 'bank-editor.*', bank-form.js, bank-audit.js, content-core.js, content-client.js, report-ui.js, firestore.rules, 'tools/review-worker/**']
 permissions:
   contents: read
 jobs:
@@ -41,7 +41,8 @@ jobs:
         if: always()
         run: |
           python3 -u tools/dev.py --port 8770 &
-          npx firebase emulators:exec --only auth,firestore --project demo-dapchigi 'node tests/browser-content.cjs'
+          export DAPCHIGI_BASE_URL=http://127.0.0.1:8770/dapchigi/
+          npx firebase emulators:exec --only auth,firestore --project demo-dapchigi 'node tests/browser-content.cjs && node tests/browser-bank-admin.cjs'
       - name: Check review permissions
         if: always()
         run: |

@@ -25,6 +25,7 @@ const theoryBase = new URL(self.DAPCHIGI_THEORY_INDEX.base, base);
 files.push('study-assets.js','sync-pages.js','usage.js','formula-data.js','formula.js');
 files.push('tutor-api.js','tutor-images.js','tutor.js');
 files.push('reviewed-bank.js', 'proofreading.js');
+files.push('bank-editor.html', 'bank-editor.css', 'bank-form.js', 'bank-audit.js', 'bank-editor.js', 'bank-anchors.js');
 const shellURLs = new Set(files.map(path => new URL(path, base).href));
 let assetIndex;
 async function cachedImage(cache, key, hash) {

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>표준 문항집 · SCH library</title>
+<link rel="icon" href="icons/library.svg" type="image/svg+xml">
+<link rel="stylesheet" href="bank-editor.css">
+</head>
+<body>
+<header class="mast"><div class="wrap mastin">
+  <a id="home" class="brand" href="admin.html"><img width="31" height="31" src="icons/library.svg" alt="">SCH library</a>
+  <span class="divider"></span><span class="context">문항 관리</span>
+  <span class="spacer"></span><span class="environment" id="env">권한 확인 중</span>
+  <a class="link" id="exit" href="admin.html">관리자 홈 <i data-icon="out"></i></a>
+</div></header>
+<main class="wrap">
+<section id="gate" class="empty pane"><h1>표준 문항집</h1><p id="gateText" role="status">관리자 권한을 확인하고 있습니다.</p>
+<button id="login" class="primary" hidden>Google 로그인</button></section>
+<div id="workspace" hidden>
+<section id="catalog">
+  <div class="head">
+    <div><h1>표준 문항집</h1><p class="sub" id="summary"></p></div>
+    <div class="tools">
+      <button id="audit" hidden><i data-icon="check"></i>전체 검증</button>
+      <button id="readFile"><i data-icon="upload"></i>편집안 열기</button>
+      <input id="proposal" type="file" hidden accept=".schq">
+      <button id="new" class="primary"><i data-icon="plus"></i>문항 추가</button>
+    </div>
+  </div>
+  <p id="banner" class="notice" role="status" hidden></p>
+  <div class="tabs" id="tabs" hidden>
+    <button id="listTab" aria-pressed="true">전체 문항</button>
+    <button id="draftTab" aria-pressed="false">비공개 편집안</button>
+  </div>
+  <div id="list">
+    <div class="pane catalogPane">
+      <div class="filters">
+        <label class="search"><i data-icon="search"></i><input id="search" type="search" placeholder="문항 번호, 지문, 보기, 해설, 출처 검색" aria-label="문항 검색" autocomplete="off"></label>
+        <select id="subject" aria-label="과목 필터"></select>
+        <select id="year" aria-label="연도 필터"></select>
+        <select id="mode" aria-label="채점 필터"><option value="">모든 채점 방식</option><option value="single">단일 정답</option><option value="multi">복수 정답</option><option value="written">주관식</option><option value="hold">채점 보류</option></select>
+        <button class="icon" id="reset" aria-label="검색 조건 초기화" title="검색 조건 초기화"><i data-icon="reset"></i></button>
+      </div>
+      <div class="info"><strong id="found" aria-live="polite"></strong><button type="button" id="flagged" aria-pressed="false"></button><span id="range"></span></div>
+      <div class="gridhead row"><span>과목 · ID</span><span>지문 · 출처</span><span>연도</span><span>채점 방식</span><span></span></div>
+      <div id="results"></div>
+      <nav aria-label="검색 결과 페이지" class="pages" id="pages"></nav>
+    </div>
+  </div>
+  <div id="draftList" hidden class="pane"></div>
+</section>
+<section id="edit" hidden>
+  <div class="edithead">
+    <button id="back" class="icon" aria-label="목록으로" title="목록으로"><i data-icon="back"></i></button>
+    <div><h1 id="editing"></h1><p class="sub" id="meta"></p></div>
+    <div class="tools"><button id="verify"><i data-icon="check"></i>검증하기</button><button id="save" class="primary" disabled>문항집에 저장</button></div>
+  </div>
+  <p id="status" class="notice" tabindex="-1" role="status"></p>
+  <p id="warning" class="notice warn" hidden></p>
+  <div class="split" id="split">
+    <form id="form" autocomplete="off" novalidate>
+      <section class="pane block">
+        <div class="section"><h2>기본 정보</h2><strong id="key"></strong></div>
+        <div class="fields">
+          <label>과목<select id="sid"></select></label>
+          <label>단원<input id="section" maxlength="300" placeholder="예방의학"></label>
+          <label class="wide">출처<input id="source" maxlength="500" placeholder="시험명과 문항 번호"></label>
+          <label>출제 연도<input type="number" id="examYear" min="1900" max="2199" placeholder="연도 미상"></label>
+          <label id="numberBox">인쇄 번호<input id="printed" inputmode="numeric" maxlength="6" placeholder="원문 문항 번호"></label>
+          <label id="fileBox" class="wide">원문 문서<select id="document"></select></label>
+          <label id="codeBox" class="wide">저장 ID<input id="newKey" maxlength="60" autocomplete="off" spellcheck="false"><small>자동으로 생성됩니다. 등록 후에는 변경할 수 없습니다.</small></label>
+        </div>
+        <details id="tagBox"><summary>출제 이력 <span id="tagCount"></span></summary>
+          <p class="hint">가장 최근 출제 연도와 위의 연도가 같아야 합니다.</p><div id="tags"></div>
+          <button type="button" id="addTag" class="small"><i data-icon="plus"></i>출제 이력 추가</button>
+        </details>
+      </section>
+      <section class="pane block">
+        <div class="section"><h2>문제와 보기</h2><select id="kind" aria-label="문항 유형"><option value="choice">선택형</option><option value="written">주관식</option></select></div>
+        <label>지문<textarea id="stem" rows="5" maxlength="40000" placeholder="문제 지문과 발문을 입력하세요."></textarea></label>
+        <div id="choiceBox">
+          <div class="section"><h3>보기</h3><span class="hint">왼쪽 번호를 눌러 정답 선택 · 복수 가능</span></div>
+          <div id="choices"></div>
+          <button type="button" id="addChoice" class="small"><i data-icon="plus"></i>보기 추가</button>
+        </div>
+        <div class="grade"><strong id="answerLabel"></strong><button type="button" id="hold" class="small">채점 보류</button></div>
+        <p id="fixedNote" class="hint" hidden>원문 그림이나 특수 유형에 연결된 보기는 재배치할 수 없습니다.</p>
+        <label class="check" id="reviewBox"><input type="checkbox" id="reviewed">원문에서 지문, 보기와 정답 또는 채점 보류를 확인했습니다.</label>
+      </section>
+      <section class="pane block">
+        <h2>해설과 검토 근거</h2>
+        <label>해설<textarea rows="7" id="explanation" maxlength="40000" placeholder="원문에 수록된 해설을 입력하세요."></textarea></label>
+        <label id="reasonBox">수정 이유<textarea rows="2" id="reason" maxlength="1000" placeholder="바꾼 내용과 근거를 적어 주세요."></textarea></label>
+        <p class="hint" id="reasonHint">수정 이유는 변경 이력에 남습니다. 개인정보를 입력하지 마세요.</p>
+      </section>
+    </form>
+    <aside class="pane inspect">
+      <div class="tabs"><button id="previewTab" aria-pressed="true">문항 미리보기</button><button id="areaTab" aria-pressed="false">원문 영역 <span id="areaCount"></span></button></div>
+      <section id="preview" class="block"></section>
+      <section id="regions" class="block" hidden>
+        <div class="section"><strong id="docName"></strong><div class="tools">
+          <button id="prevPage" class="icon" aria-label="이전 원문 페이지"><i data-icon="back"></i></button>
+          <input id="page" aria-label="원문 페이지" type="number" min="1"><small id="pageCount"></small>
+          <button id="nextPage" class="icon" aria-label="다음 원문 페이지"><i data-icon="next"></i></button>
+        </div></div>
+        <div class="tools pick"><button id="pickQ" aria-pressed="true">문제 영역</button><button id="pickA" aria-pressed="false">정답·해설 영역</button></div>
+        <p class="hint">영역 종류를 선택한 뒤 원문 위에서 대각선으로 드래그하세요. 여러 페이지를 지정할 수 있습니다.</p>
+        <div id="areaList"></div>
+        <p id="imageStatus" class="hint" role="status"></p>
+        <div id="sheet"><img id="image" draggable="false" alt="편집할 시험지 원문"><div id="boxes"></div></div>
+      </section>
+    </aside>
+  </div>
+</section>
+</div>
+</main>
+<dialog id="confirm" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle"></h2>
+  <p id="confirmInfo"></p><div id="diff"></div>
+  <p id="impact" class="hint"></p>
+  <div class="tools"><button id="cancel">취소</button><button class="primary" id="commit">저장</button></div>
+</dialog>
+<script src="question-bank.js"></script>
+<script src="bank-anchors.js"></script>
+<script src="offline-data.js"></script>
+<script src="subject-groups.js"></script>
+<script src="vendor/firebase.js"></script>
+<script src="cloud-config.js"></script>
+<script src="content-core.js"></script>
+<script src="reviewed-bank.js"></script>
+<script src="content-client.js"></script>
+<script src="proofreading.js"></script>
+<script src="bank-audit.js"></script>
+<script src="bank-form.js"></script>
+<script src="bank-editor.js"></script>
+</body>
+</html>

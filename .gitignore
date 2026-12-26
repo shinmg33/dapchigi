@@ -13,6 +13,7 @@ pdf/
 dist/
 _site/
 *.zip
+*.schq
 /img/
 cloud-config.generated.json
 .firebase/

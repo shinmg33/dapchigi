@@ -15,6 +15,22 @@ setLogLevel('silent');
  const admin=env.authenticatedContext('editor',google).firestore(),a=env.authenticatedContext('reporter',google).firestore(),b=env.authenticatedContext('stranger',google).firestore(),unverified=env.authenticatedContext('unverified',{...google,email_verified:false}).firestore(),guest=env.unauthenticatedContext().firestore();
  const nonGoogle=env.authenticatedContext('reporter',{email_verified:true,firebase:{sign_in_provider:'password'}}).firestore();
  await env.withSecurityRulesDisabled(async c=>{await setDoc(doc(c.firestore(),'admins/editor'),{active:true});});
+ const bankDraft='bankDrafts/'+('b'.repeat(20));
+ const bankProposal={key:'pm~extra-1',kind:'add',payload:'{"schemaVersion":1}',author:'editor',createdAt:serverTimestamp()};
+ for(const client of [guest,a,unverified]){
+   await assertFails(getDoc(doc(client,bankDraft)));
+   await assertFails(getDocs(collection(client,'bankDrafts')));
+   await assertFails(setDoc(doc(client,bankDraft),bankProposal));
+ }
+ await assertFails(setDoc(doc(admin,bankDraft),{...bankProposal,author:'stranger'}));
+ await assertFails(setDoc(doc(admin,bankDraft),{...bankProposal,kind:'publish'}));
+ await assertFails(setDoc(doc(admin,bankDraft),{...bankProposal,key:'bad id'}));
+ await assertFails(setDoc(doc(admin,bankDraft),{...bankProposal,payload:'x'.repeat(180001)}));
+ await assertSucceeds(setDoc(doc(admin,bankDraft),bankProposal),'administrator creates a private question proposal');
+ await assertSucceeds(getDocs(collection(admin,'bankDrafts')));
+ await assertFails(updateDoc(doc(admin,bankDraft),{payload:'overwritten'}));
+ await assertFails(deleteDoc(doc(admin,bankDraft)));
+ await assertFails(getDoc(doc(guest,bankDraft)));
  const key='an~test-review',p=`corrections/${key}`;
  const value={sid:'an',no:'test-review',basis:'a'.repeat(64),explanation:'Reviewed source',reason:'Source contradiction',references:['https://example.com/evidence'],answerMode:'replace',answers:[2],enabled:true,revision:1,updatedAt:serverTimestamp()};
  function publish(db,data=value,actor='editor',history=true,path=p){

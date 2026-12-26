@@ -120,42 +120,48 @@ def addition_form(key, reference):
 
 def add_questions(root, data):
     """Allow adding a missing item from an existing source without reimporting the PDF."""
-    subjects = {s['id']: s for s in data['subjects']}
     for file in sorted((root/'content/additions').glob('*.json')):
         obj = read(inside(root, file.relative_to(root)))
         key = file.stem
-        require(ID.fullmatch(key) and obj.get('id') == key, f'Invalid addition ID {key}')
-        sid, no = key.split('~')
-        require(sid in subjects and re.fullmatch(r'[a-z][a-z0-9-]*-[1-9]\d*', no), f'Invalid new ID {key}')
-        fields = EDITABLE | {'id','source','year','sourceDocument','printedNumber','gradingReviewed'}
-        require(set(obj) == fields, f'{key}: expected fields {sorted(fields)}')
-        rows = subjects[sid]['items']
-        require(not any(str(q['no']) == no for q in rows), f'Duplicate question: {key}')
-        doc = obj['sourceDocument']
-        require(doc in data['sourceDocuments'] and any(q['sourceDocument'] == doc for q in rows),
-                f'{key}: choose a registered source from the same subject')
-        for field in ('source', 'section', 'stem'):
-            text(obj[field], field)
-        require(isinstance(obj['printedNumber'], str) and re.fullmatch(r'[1-9]\d{0,5}', obj['printedNumber']),
-                f'{key}: invalid printed number')
-        require(obj['year'] is None or type(obj['year']) is int and 1900 <= obj['year'] <= 2100, 'Invalid year')
-        require(type(obj['gradingReviewed']) is bool, 'Specify gradingReviewed')
-        q = {k: obj[k] for k in sorted(fields - {'id','gradingReviewed','explanation'})}
-        q.update(no=no, sid=sid, displayNo=q['printedNumber'], pdfFile=doc, structured=True, imported=True,
-                 mode='A' if q['year'] and q['year'] >= 2024 else 'B', header='', headerHtml='', bodyHtml='',
-                 intakeKind='ungraded' if q['choices'] else 'written', shortAnswer=not q['choices'],
-                 originalQuestionText=q['stem'],
-                 sourceCombined=False, examTags=[dict(year=q['year'], grade=None, number=q['printedNumber'])])
-        validate_regions(q, data['sourceDocuments'])
-        validate_key(q, obj['gradingReviewed'])
-        require(not q['answer'] or q['sourceAnswerPages'], f'{key}: no answer evidence')
-        if obj['explanation'] != '':
-            text(obj['explanation'], 'explanation')
-            require(q['sourceAnswerPages'], f'{key}: no explanation evidence')
-        q['originalAnswerText'] = obj['explanation']
-        require(not any(q['stem'].strip() == p['stem'].strip() and q['choices'] == p['choices']
-                        for p in rows), f'{key}: possible repeated question, use PDF intake for repeat verification')
-        rows.append(q)
+        append_question(data, obj, key)
+
+
+def append_question(data, obj, key):
+    """Same admission rules for a dry run, a registration file, and a rebuild."""
+    subjects = {s['id']: s for s in data['subjects']}
+    require(ID.fullmatch(key) and obj.get('id') == key, f'Invalid addition ID {key}')
+    sid, no = key.split('~')
+    require(sid in subjects and re.fullmatch(r'[a-z][a-z0-9-]*-[1-9]\d*', no), f'Invalid new ID {key}')
+    fields = EDITABLE | {'id','source','year','sourceDocument','printedNumber','gradingReviewed'}
+    require(set(obj) == fields, f'{key}: expected fields {sorted(fields)}')
+    rows = subjects[sid]['items']
+    require(not any(str(q['no']) == no for q in rows), f'Duplicate question: {key}')
+    doc = obj['sourceDocument']
+    require(doc in data['sourceDocuments'] and any(q['sourceDocument'] == doc for q in rows),
+            f'{key}: choose a registered source from the same subject')
+    for field in ('source', 'section', 'stem'):
+        text(obj[field], field)
+    require(isinstance(obj['printedNumber'], str) and re.fullmatch(r'[1-9]\d{0,5}', obj['printedNumber']),
+            f'{key}: invalid printed number')
+    require(obj['year'] is None or type(obj['year']) is int and 1900 <= obj['year'] <= 2100, 'Invalid year')
+    require(type(obj['gradingReviewed']) is bool, 'Specify gradingReviewed')
+    q = {k: obj[k] for k in sorted(fields - {'id','gradingReviewed','explanation'})}
+    q.update(no=no, sid=sid, displayNo=q['printedNumber'], pdfFile=doc, structured=True, imported=True,
+             mode='A' if q['year'] and q['year'] >= 2024 else 'B', header='', headerHtml='', bodyHtml='',
+             intakeKind='ungraded' if q['choices'] else 'written', shortAnswer=not q['choices'],
+             originalQuestionText=q['stem'],
+             sourceCombined=False, examTags=[dict(year=q['year'], grade=None, number=q['printedNumber'])])
+    validate_regions(q, data['sourceDocuments'])
+    validate_key(q, obj['gradingReviewed'])
+    require(not q['answer'] or q['sourceAnswerPages'], f'{key}: no answer evidence')
+    if obj['explanation'] != '':
+        text(obj['explanation'], 'explanation')
+        require(q['sourceAnswerPages'], f'{key}: no explanation evidence')
+    q['originalAnswerText'] = obj['explanation']
+    require(not any(q['stem'].strip() == p['stem'].strip() and q['choices'] == p['choices']
+                    for p in rows), f'{key}: possible repeated question, use PDF intake for repeat verification')
+    rows.append(q)
+    return q
 
 
 def editable(q):
@@ -308,6 +314,10 @@ def products(data, revisions):
     # A single offline script also works when index.html is opened directly from the ZIP.
     files[BUNDLE] = PREFIX + encode(dict(schemaVersion=1, count=info['count'], **data)) + b';\n'
     info['bundleSha256'] = digest(files[BUNDLE])
+    # Only the editing screen needs the immutable per-question revision anchors.
+    anchors = {s['id']+'~'+str(q['no']): digest(canonical(q)) for s in data['subjects'] for q in s['items']}
+    files['bank-anchors.js'] = b'window.SCHBankAnchors = ' + encode(dict(
+        bank=info['bundleSha256'], items=anchors, revisions=revisions)) + b';\n'
     files['bank/manifest.json'] = (json.dumps(info, ensure_ascii=False, indent=2) + '\n').encode()
     lines = ['# SCH library 전 과목 표준 문항집', '',
              f"원본 과목 {len(subjects)}개 · 고유 문항 {info['count']:,}개 · 출처 문서 {len(data['sourceDocuments'])}개", '',

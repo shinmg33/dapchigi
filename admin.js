@@ -75,6 +75,7 @@
     const {user,admin,status}=api.state;
     $('adminAccount').textContent=user?`로그인: ${user.email || user.displayName || 'Google 계정'}`:'Google 계정으로 로그인해 주세요.';
     $('adminLogin').hidden=!!user;$('adminLogout').hidden=!user;$('adminWorkspace').hidden=!admin;
+    $('bankNav').hidden=!admin;
     $('adminAccess').textContent=user&&!admin?'관리자 전용 화면입니다. 문항 직접 수정과 오류 제보는 문제풀이 화면에서 할 수 있습니다.':'관리자는 제보를 검토하고 문항 이력을 복원할 수 있습니다. 제보 내용은 공개되지 않습니다.';
     $('adminNetwork').textContent=status;
     const next=admin?user.uid:'';
