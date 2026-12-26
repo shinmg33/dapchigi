@@ -30,6 +30,17 @@ def assets(filename):
     return set(json.loads(source.split(' = ', 1)[1].rstrip(';\n'))['assets'])
 
 
+def pilot_data(compiled_pm):
+    raw = (ROOT / 'data.js').read_text(encoding='utf-8')
+    data = json.loads(raw.removeprefix('window.DAPCHIGI = ').rstrip(';\n'))
+    bank = json.loads(compiled_pm.read_text(encoding='utf-8'))
+    if bank.get('schemaVersion') != 1 or bank.get('subjectId') != 'pm' or not bank.get('items'):
+        raise ValueError('Expected a compiled preventive medicine bank')
+    pm = next(s for s in data['subjects'] if s['id'] == 'pm')
+    pm.update(items=bank['items'], compiledBankSchema=1)
+    return ('window.DAPCHIGI = ' + json.dumps(data, ensure_ascii=False) + ';\n').encode('utf-8')
+
+
 class Preview(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
         if args[1:2] != ('200',):
@@ -69,6 +80,8 @@ class Preview(BaseHTTPRequestHandler):
         body = None
         if root == ROOT and name == 'cloud-config.js':
             body = b'window.DAPCHIGI_CLOUD = null;\n'
+        elif root == ROOT and name == 'data.js':
+            body = self.server.pilot
         elif root == ROOT and name == 'sw.js' and not self.server.pwa:
             body = DEV_WORKER
         mime = {'.js': 'text/javascript', '.webmanifest': 'application/manifest+json'}.get(file.suffix)
@@ -89,11 +102,15 @@ class Preview(BaseHTTPRequestHandler):
             pass  # Browser navigated away.
 
 
-def preview(port=8783, pwa=False, *, handler=Preview):
+def preview(port=8783, pwa=False, *, handler=Preview, compiled_pm=None):
+    if pwa and compiled_pm:
+        raise ValueError('Use separate preview ports for the compiled pilot and the release service worker')
+    pilot = pilot_data(compiled_pm) if compiled_pm is not None else None
     app_files = set(FILES) | assets('offline-data.js')
     theory_files = assets('theory-index.js')
     server = ThreadingHTTPServer(('127.0.0.1', port), handler)
     server.app_files, server.theory_files, server.pwa = app_files, theory_files, pwa
+    server.pilot = pilot
     return server
 
 
@@ -101,8 +118,9 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port', type=int, default=8783)
     parser.add_argument('--pwa', action='store_true', help='Enable the release service worker and offline cache')
+    parser.add_argument('--compiled-pm', type=Path, help='Preview the verified compiled preventive medicine JSON')
     options = parser.parse_args()
-    with preview(options.port, options.pwa) as httpd:
+    with preview(options.port, options.pwa, compiled_pm=options.compiled_pm) as httpd:
         print(f'SCH library  http://127.0.0.1:{httpd.server_port}{APP}  |  Firebase OFF  |  Ctrl+C to stop', flush=True)
         try:
             httpd.serve_forever()

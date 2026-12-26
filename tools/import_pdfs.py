@@ -2,7 +2,8 @@
 
 Structured stems and choices are shown first; figures and collapsed source
 snapshots preserve the original layout for reference.
-Run: python tools/import_pdfs.py [--inspect] [--subject an ...]
+Historical fixed-layout sources: python tools/import_pdfs.py [--inspect] [--subject an ...]
+For new exams use python tools/pdf-intake.py extract (docs/PDF_INTAKE.md).
 """
 import argparse
 import hashlib

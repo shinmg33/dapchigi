@@ -1,8 +1,10 @@
 {
   "name": "dapchigi",
-  "version": "2.5.4",
+  "version": "2.5.5",
   "private": true,
   "scripts": {
+    "bank:check": "node tools/bank-build.cjs check && node tools/check-bank-targets.cjs",
+    "bank:pm": "node tools/bank-build.cjs compile",
     "test": "node --test tests/*.test.cjs",
     "audit:sources": "node tools/audit-source-regions.cjs",
     "audit:bank": "node tools/audit-bank.cjs",

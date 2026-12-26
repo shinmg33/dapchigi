@@ -5,14 +5,21 @@ const {queue,fresh,beforeActivation,legacyReply,defaultLimits}=require('./queue.
 const C=require('../../content-core.js');
 const reviewed=require('../../reviewed-bank.js');
 const root=path.resolve(__dirname,'../..');
-function load(){
+function load(compiledPm){
   const raw=fs.readFileSync(path.join(root,'data.js'),'utf8');
   const data=JSON.parse(raw.replace(/^window\.DAPCHIGI = /,'').replace(/;\s*$/,''));
+  if (compiledPm !== undefined) {
+    if (compiledPm?.schemaVersion !== 1 || compiledPm.subjectId !== 'pm' || !Array.isArray(compiledPm.items))
+      throw Error('Invalid preventive medicine pilot bank');
+    const subject = data.subjects.find(s => s.id === 'pm');
+    subject.items = structuredClone(compiledPm.items);
+    subject.compiledBankSchema = 1;
+  }
   globalThis.DAPCHIGI={sourceDocuments:data.sourceDocuments};
   C.restoreExams(data.subjects);
   const questions=new Map();
   for(const s of data.subjects)for(const item of s.items){
-    const q=reviewed.apply(C.sourceQuestion({...item,sid:s.id}));
+    const q = s.compiledBankSchema === 1 ? item : reviewed.apply(C.sourceQuestion({...item,sid:s.id}));
     const src=data.sourceDocuments?.[q.sourceDocument]?.pages?.[q.pdfPage-1];
     if(!q.sourcePages?.length&&src)q.sourcePages=[{src,page:q.pdfPage}];
     // The web client uses DOMParser on shipped markup. Preserve that text in

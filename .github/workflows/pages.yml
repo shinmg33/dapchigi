@@ -13,6 +13,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Verify the question bank and registered PDF inputs
+        run: python3 tools/prepare_bank.py
       - uses: actions/configure-pages@v5
       - name: Package runtime files only
         run: python3 tools/package_app.py --dist _site
