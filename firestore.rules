@@ -110,6 +110,61 @@ service cloud.firestore {
       allow get: if request.auth != null && request.auth.uid==uid;
       allow list, write: if false;
     }
+    // Account reviews are private even between administrators. No student data or PDF files.
+    match /examReviews/{uid}/papers/{paper} {
+      function mine() {
+        return request.auth != null && request.auth.uid==uid && admin()
+          && request.auth.token.firebase.sign_in_provider=='google.com';
+      }
+      function header(d) {
+        return paper.matches('^[0-9a-f]{32}$')
+          && d.keys().hasOnly(['v','sid','source','year','count','done','pos','number','status','rev','updated'])
+          && d.v==1 && d.updated==request.time && d.rev is int
+          && d.sid is string && d.sid.matches('^[a-z0-9_]{1,60}$')
+          && d.source is string && d.source.size()>0 && d.source.size()<=200
+          && (d.year==null || (d.year is int && d.year>=1900 && d.year<=2199))
+          && d.count is int && d.count>0 && d.count<=1000
+          && d.done is int && d.done>=0 && d.done<=d.count
+          && d.pos is int && d.pos>=0 && d.pos<d.count
+          && d.number is string && d.number.matches('^[1-9][0-9]{0,5}$');
+      }
+      function transition(a,b) {
+        return b.rev==a.rev+1 && b.diff(a).affectedKeys().hasOnly(['rev','updated','done','pos','number','status'])
+          && ((a.status=='uploading' && b.status=='ready')
+           || (a.status=='ready' && b.status in ['ready','frozen'])
+           || (a.status=='frozen' && b.status=='ready')
+           || (a.status!='deleting' && b.status=='deleting'));
+      }
+      function parentPath() { return /databases/$(database)/documents/examReviews/$(uid)/papers/$(paper); }
+      function phase(s) { return get(parentPath()).data.status==s && getAfter(parentPath()).data.status==s; }
+      allow read: if mine();
+      allow create: if mine() && header(request.resource.data) && request.resource.data.rev==1
+        && request.resource.data.status=='uploading';
+      allow update: if mine() && header(request.resource.data) && transition(resource.data,request.resource.data);
+      allow delete: if mine() && resource.data.status=='deleting';
+      match /items/{index} {
+        function item(d) {
+          return index.matches('^[0-9]{4}$') && d.keys().hasOnly(['base','edit','rev'])
+            && d.base is string && d.base.size()>0 && d.base.size()<=600000
+            && d.edit is string && d.edit.size()>0 && d.edit.size()<=300000 && d.rev is int;
+        }
+        allow read: if mine() && exists(parentPath());
+        allow create: if mine() && phase('uploading') && item(request.resource.data) && request.resource.data.rev==1;
+        allow update: if mine() && item(request.resource.data)
+          && ((phase('uploading') && request.resource.data.rev==1)
+           || (phase('ready') && request.resource.data.base==resource.data.base
+            && getAfter(parentPath()).data.rev==get(parentPath()).data.rev+1
+            && request.resource.data.rev==getAfter(parentPath()).data.rev));
+        allow delete: if mine() && phase('deleting');
+      }
+      match /crops/{index} {
+        allow read: if mine() && exists(parentPath());
+        allow create, update: if mine() && phase('uploading') && index.matches('^[0-9]{6}$')
+          && request.resource.data.keys().hasOnly(['webp']) && request.resource.data.webp is bytes
+          && request.resource.data.webp.size()>12 && request.resource.data.webp.size()<=510000;
+        allow delete: if mine() && phase('deleting');
+      }
+    }
     // These private proposals never grant a write to a question, correction or study record.
     match /bankDrafts/{draftId} {
       allow read: if admin();

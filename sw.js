@@ -26,6 +26,7 @@ files.push('study-assets.js','sync-pages.js','usage.js','formula-data.js','formu
 files.push('tutor-api.js','tutor-images.js','tutor.js');
 files.push('reviewed-bank.js', 'proofreading.js');
 files.push('bank-editor.html', 'bank-editor.css', 'bank-form.js', 'bank-audit.js', 'bank-editor.js', 'bank-anchors.js');
+files.push('exam-editor.html','exam-editor.css','exam-editor.js','exam-autosave.js','exam-cloud.js');
 const shellURLs = new Set(files.map(path => new URL(path, base).href));
 let assetIndex;
 async function cachedImage(cache, key, hash) {

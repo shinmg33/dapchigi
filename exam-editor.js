@@ -1,10 +1,10 @@
-// Loaded only by the authenticated loopback editor. No private data in browser storage.
+// Account sessions reuse only the review step. PDF and registration calls stay on loopback.
 import {autosave} from './exam-autosave.js';
 export async function setup({$,post,notice,el,btn,icon,options,subjects,title,refreshShelf}){
-  const res=await fetch('./tools/exam-editor.html',{cache:'no-store',credentials:'omit',redirect:'error'});
-  if(!res.ok)throw Error('로컬 편집기를 다시 실행해 주세요.');
+  const res=await fetch('./exam-editor.html',{cache:'no-store',credentials:'omit',redirect:'error'});
+  if(!res.ok)throw Error('문항 검토 화면을 불러오지 못했습니다. 새로고침해 주세요.');
   const css=el('link');
-  css.rel='stylesheet';css.href='./tools/exam-editor.css';document.head.append(css);
+  css.rel='stylesheet';css.href='./exam-editor.css';document.head.append(css);
   const screen=new DOMParser().parseFromString(await res.text(),'text/html').getElementById('intake');
   $('workspace').append(screen);
   for(const [id,name] of [['exBack','back'],['exPrevPage','back'],['exNextPage','next']])$(id).append(icon(name));
@@ -17,7 +17,7 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title,re
   let step=0,file,session,layout,items=[],meta,pos=0,pg=0,axis,history=[],busy=false,ticket,view=0;
   const pages=new Map();
   const call=(key,value={})=>post('exam-'+key,{job:session.job,...value});
-  let saves;
+  let saves,remote;
   const formNames=['Subject','Section','Source','Year','Grade','Count','Numbers','Custom'];
   const prop=name=>name==='Custom'?'checked':'value';
   const form=()=>Object.fromEntries(formNames.map(name=>[name,$('ex'+name)[prop(name)]]));
@@ -35,7 +35,7 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title,re
   function indicator(state,detail){
     const out=$('exSaved');
     out.hidden=false;out.dataset.state=state;$('exRetry').hidden=state!=='error';
-    out.textContent=state==='ok'?'✓ 자동 저장됨 · '+new Date(detail).toLocaleTimeString('ko-KR'):
+    out.textContent=state==='ok'?(remote?'✓ 계정에 저장됨 · ':'✓ 자동 저장됨 · ')+new Date(detail).toLocaleTimeString('ko-KR'):
       state==='saving'?'저장 중…':'저장 실패';
     if(state==='error')status(detail,'bad');
   }
@@ -54,6 +54,14 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title,re
   window.addEventListener('pagehide',()=>saves?.leaving());
   document.addEventListener('visibilitychange',()=>{if(document.hidden)saves?.leaving();});
   function refresh(){
+    $('exSteps').hidden=$('exModify').hidden=!!remote;
+    screen.querySelector('h1').textContent=remote?'계정 문항 검토':'시험지 PDF 등록';
+    $('exBack').setAttribute('aria-label',remote?'검토함으로 돌아가기':'이전 단계');
+    if(remote){
+      $('exSummary').textContent=remote.head.source+' · 원문 영역 조정과 최종 등록은 원본 PC에서 진행하세요.';
+      $('exNext').textContent='저장 후 닫기';$('exNext').disabled=false;$('exClose').hidden=true;
+      return;
+    }
     $('exSummary').textContent=!step?'원문 대조 후 로컬 문항집에 반영':
       $('exSource').value+'  ·  '+session.pages.length+'쪽  ·  '+meta.numbers.length+'문항';
     $('exNext').textContent=['자동 추출','문항 검토','전체 검증'][step];
@@ -72,9 +80,11 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title,re
   }
   async function run(msg,action){
     if(busy)return;
+    const current=remote;
     busy=true;screen.inert=true;status(msg);
     try{await saves?.flush();await action();}
     catch(error){
+      if(current&&current!==remote)return;
       const m=error.message.match(/^(\d+)(번|쪽)/);
       if(m&&step===2&&m[2]==='번'){
         const i=items.findIndex(r=>r.draft.number===m[1]);
@@ -91,7 +101,8 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title,re
     session=null;layout=null;items=[];meta=null;ticket=null;pages.clear();history=[];step=pos=pg=0;++view;
     $('exImage').removeAttribute('src');
     for(const id of ['exCrops','exParts','exBoxes','exRaw','exChoices','exList','exReport'])$(id).replaceChildren();
-    $('exForm').reset();
+    remote=null;$('exForm').reset();
+    for(const id of ['exSummary','exHeading','exWarning','exProgress','exAnswer','exStatus','exSaved'])$(id).textContent='';
   }
   function choose(f){
     if(session)return;
@@ -116,7 +127,14 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title,re
     if(saves?.warn()||busy){e.preventDefault();e.returnValue='';}
   });
   $('exClose').onclick=close;
-  $('exBack').onclick=()=>step?show(step-1):close();
+  $('exBack').onclick=()=>{
+    if(!remote)return step?show(step-1):close();
+    if(!$('exRetry').hidden&&saves.warn()){
+      if(!confirm('계정에 저장되지 않은 입력이 있습니다. 이 입력을 버리고 검토함으로 돌아갈까요?'))return;
+      saves.stop();saves=null;
+    }
+    close();
+  };
   $('exModify').onclick=()=>{pg=items[pos].regions.find(r=>r.role==='question').page-1;show(1);};
   $('exDrop').onclick=()=>$('exFile').click();
   $('exFile').onchange=()=>{
@@ -332,6 +350,14 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title,re
     $('exRaw').textContent=[item.shared,item.raw,item.rawAnswer].filter(Boolean).join('\n\n')||'이미지 전용 원문';
     try{
       for(const region of item.regions){
+        if(remote){
+          const img=await remote.picture(region);
+          if(view!==key)return;
+          const block=el('div');
+          img.alt=roles[region.role]+' · '+region.page+'쪽';
+          block.append(el('small',img.alt),img);$('exCrops').append(block);
+          continue;
+        }
         const {role,page,rect:[x,y,r,b],size:[w,h]}=region;
         const source=await image(page);
         if(view!==key)return;
@@ -381,7 +407,8 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title,re
       return status('정답 또는 해설이 있으면 영역 조정에서 정답·해설 영역을 지정하세요.','bad');
     d.reviewed=true;saves.mark('edits:'+pos);nav();
     if(items.every(r=>r.draft.reviewed)){
-      status('모든 문항을 검토했습니다. 전체 검증을 눌러 원문과 문항집 중복 여부를 확인하세요.','ok');
+      status(remote?'모든 문항을 검토했습니다. 저장 후 닫고 원본 PC에서 PC로 가져오기를 선택하세요.':
+        '모든 문항을 검토했습니다. 전체 검증을 눌러 원문과 문항집 중복 여부를 확인하세요.','ok');
       window.scrollTo(0,0);
     }else pending();
   };
@@ -411,10 +438,15 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title,re
       clearJob();busy=false;location.reload();
     });
   };
-  $('exNext').onclick=()=>[upload,extract,verify][step]();
-  return async id=>{
+  $('exNext').onclick=()=>remote?close():[upload,extract,verify][step]();
+  const start=async(id,connection)=>{
     let dataStep=0;
-    if(id){
+    if(connection){
+      connection.check();remote=connection;
+      items=remote.items;pos=remote.head.pos;dataStep=2;
+      saves=remote.saver(indicator,()=>pos);
+      indicator('ok',remote.head.updated.toDate());
+    }else if(id){
       const data=await post('exam-resume',{id});
       dataStep=data.step;session={job:data.job,pages:data.pages};
       ({layout,items,meta,pg,pos}=data);
@@ -424,4 +456,9 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title,re
     $('catalog').hidden=true;screen.hidden=false;
     show(dataStep);
   };
+  start.revoke=()=>{
+    if(!remote)return;
+    clearJob();screen.hidden=true;$('catalog').hidden=false;
+  };
+  return start;
 }

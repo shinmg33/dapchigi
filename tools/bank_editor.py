@@ -139,7 +139,7 @@ class Editor(dev.Preview):
             return self.reply(403, dict(error='관리자 실행 창에서 편집기를 다시 열어 주세요.'))
         size = self.headers.get('Content-Length','')
         upload = action == 'exam-upload'
-        limit = (exam_editor.MAX_UPLOAD if upload else exam_drafts.MAX_STATE if action=='exam-update'
+        limit = (exam_editor.MAX_UPLOAD if upload else exam_drafts.MAX_STATE if action in ('exam-update','exam-take')
                  else exam_editor.MAX_REQUEST if exam else MAX_BYTES)
         if (self.headers.get_content_type() != ('application/pdf' if upload else 'application/json') or
                 not size.isdigit() or len(size)>8 or not 0 < int(size) <= limit or 'Transfer-Encoding' in self.headers):
@@ -158,7 +158,8 @@ class Editor(dev.Preview):
             if not self.server.busy.acquire(blocking=False):
                 return self.reply(409, dict(error='다른 검증이나 저장이 진행 중입니다. 잠시 후 다시 시도하세요.'))
             try:
-                if exam and action not in ('exam-verify','exam-save','exam-resume','exam-remove','exam-start'):
+                if exam and action not in ('exam-verify','exam-save','exam-resume','exam-remove','exam-start',
+                                           'exam-share','exam-take','exam-unlink'):
                     result = self.server.exam.process(build,action,body)
                 else:
                     with build.admission_lock(build.ROOT):
@@ -203,7 +204,6 @@ def editor(port=0, *, draft_dir=None):
     server.busy = threading.Lock()
     server.tickets = {}
     server.exam = exam_editor.Exam(exam_drafts.Drafts(draft_dir or exam_drafts.directory(build.ROOT)))
-    server.app_files.update({'tools/exam-editor.js','tools/exam-autosave.js','tools/exam-editor.css','tools/exam-editor.html'})
     return server
 
 

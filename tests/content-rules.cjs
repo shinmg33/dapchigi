@@ -15,6 +15,60 @@ setLogLevel('silent');
  const admin=env.authenticatedContext('editor',google).firestore(),a=env.authenticatedContext('reporter',google).firestore(),b=env.authenticatedContext('stranger',google).firestore(),unverified=env.authenticatedContext('unverified',{...google,email_verified:false}).firestore(),guest=env.unauthenticatedContext().firestore();
  const nonGoogle=env.authenticatedContext('reporter',{email_verified:true,firebase:{sign_in_provider:'password'}}).firestore();
  await env.withSecurityRulesDisabled(async c=>{await setDoc(doc(c.firestore(),'admins/editor'),{active:true});});
+ {
+   const papers='examReviews/editor/papers',review=papers+'/'+'a'.repeat(32),question=review+'/items/0000',picture=review+'/crops/000001';
+   const head={v:1,sid:'pm',source:'Private paper',year:null,count:51,done:0,pos:0,number:'1',status:'uploading',rev:1,updated:serverTimestamp()};
+   const part={base:'{}',edit:'{}',rev:1},crop={webp:require('firebase/firestore').Bytes.fromUint8Array(new Uint8Array(32))};
+   const otherAdmin=env.authenticatedContext('otherAdmin',google).firestore();
+   const password=env.authenticatedContext('editor',{email_verified:true,firebase:{sign_in_provider:'password'}}).firestore();
+   await env.withSecurityRulesDisabled(async c=>setDoc(doc(c.firestore(),'admins/otherAdmin'),{active:true}));
+   for(const client of [guest,a,password,otherAdmin]){
+     await assertFails(getDocs(collection(client,papers)));
+     await assertFails(setDoc(doc(client,review),head));
+   }
+   await assertFails(setDoc(doc(a,review.replace('editor','reporter')),head));
+   await assertFails(setDoc(doc(admin,review),{...head,pdf:'raw'}));
+   await assertFails(setDoc(doc(admin,question),part));
+   await assertSucceeds(setDoc(doc(admin,review),head));
+   await assertSucceeds(setDoc(doc(admin,question),part));
+   const cleanup=writeBatch(admin);
+   for(let first=1;first<=50;first+=25){
+     const upload=writeBatch(admin);
+     for(let i=first;i<first+25;i++){
+       const ref=doc(admin,review+'/items/'+String(i).padStart(4,'0'));
+       upload.set(ref,part);
+       cleanup.delete(ref);
+     }
+     await assertSucceeds(upload.commit(),'upload a full batch of review items');
+   }
+   await assertFails(setDoc(doc(admin,picture),{...crop,file:'pdf'}));
+   await assertSucceeds(setDoc(doc(admin,picture),crop));
+   for(const client of [guest,a,password,otherAdmin]){
+     for(const key of [review,question,picture]){
+       await assertFails(getDoc(doc(client,key)));
+       await assertFails(deleteDoc(doc(client,key)));
+     }
+   }
+   const phase=(status,rev)=>({status,rev,updated:serverTimestamp()});
+   await assertSucceeds(updateDoc(doc(admin,review),phase('ready',2)));
+   await assertFails(setDoc(doc(admin,picture),crop));
+   await assertFails(updateDoc(doc(admin,review),phase('ready',2)));
+   await assertFails(updateDoc(doc(admin,question),{edit:'changed',rev:3}));
+   const patch=(rev,change={})=>{
+     const batch=writeBatch(admin);
+     batch.update(doc(admin,review),phase('ready',rev));
+     batch.update(doc(admin,question),{edit:'changed',rev,...change});
+     return batch.commit();
+   };
+   await assertFails(patch(3,{base:'tampered'}));
+   await assertSucceeds(patch(3));
+   await assertFails(deleteDoc(doc(admin,review)));
+   await assertSucceeds(updateDoc(doc(admin,review),phase('frozen',4)));
+   await assertFails(patch(5));
+   await assertSucceeds(updateDoc(doc(admin,review),phase('deleting',5)));
+   await assertSucceeds(cleanup.commit(),'delete a full batch of review items');
+   for(const key of [picture,question,review])await assertSucceeds(deleteDoc(doc(admin,key)));
+ }
  const bankDraft='bankDrafts/'+('b'.repeat(20));
  const bankProposal={key:'pm~extra-1',kind:'add',payload:'{"schemaVersion":1}',author:'editor',createdAt:serverTimestamp()};
  for(const client of [guest,a,unverified]){
@@ -566,6 +620,6 @@ setLogLevel('silent');
  await env.withSecurityRulesDisabled(async c=>{await setDoc(doc(c.firestore(),'admins/editor'),{active:false});});
  await assertFails(publish(admin,{...value,revision:3}));
  await assertFails(revoked.commit());
- console.log('Content rules passed: direct edits, follow-ups, reporter approvals, final edits and handoffs, administrator publication, immutable history, validation and revocation.');
+ console.log('Content rules passed: account review isolation and revisions, direct edits, follow-ups, reporter approvals, final edits and handoffs, administrator publication, immutable history, validation and revocation.');
  }finally{await env.cleanup();}
 })().catch(e=>{console.error(e);process.exit(1);});

@@ -92,6 +92,7 @@
       throw Error('관리자 계정을 다시 확인하세요.');
   }
   function block(msg){
+    account?.reset();
     ++generation; user='';form=null;base=original=ticket=null;started='';
     $('workspace').hidden=true;$('gate').hidden=false;$('gateText').textContent=msg;
     $('env').textContent='관리자 전용';$('login').hidden=!!api.state.user||!window.DAPCHIGI_CLOUD;
@@ -105,6 +106,7 @@
     if(!anchors||anchors.bank!==window.DAPCHIGI_OFFLINE.bankSha256||Object.keys(anchors.items).length!==api.originals.size)
       return block('문항집과 검증 정보의 버전이 다릅니다. 앱을 업데이트한 후 다시 열어 주세요.');
     user=id;++generation;
+    initAccount(generation);
     $('gate').hidden=true;$('workspace').hidden=false;$('audit').hidden=false;$('tabs').hidden=local;
     $('env').textContent=local?'로컬 편집':'웹 관리자';
     $('save').textContent=local?'문항집에 저장':'편집안 저장';
@@ -646,7 +648,18 @@
     }catch(e){if(run===generation)list.replaceChildren(el('p',errorText(e),'empty'));}
   }
   $('draftTab').onclick=()=>drafts();
-  let examScreen,shelfRequest=0;
+  let examScreen,shelfRequest=0,account;
+  async function initAccount(run){
+    try{
+      const {setupAccount}=await import('./exam-cloud.js');
+      if(run!==generation)return;
+      account??=setupAccount({$,el,btn,notice,api,local,post,subject,title,refreshShelf,
+        open:remote=>openExam(null,remote),revoke:()=>examScreen?.revoke()});
+      account.start();
+    }catch{
+      if(run===generation)notice('banner','계정 검토함을 불러오지 못했습니다. 새로고침해 주세요.','bad');
+    }
+  }
   async function refreshShelf(){
     if(!local||!user)return;
     const request=++shelfRequest;
@@ -655,12 +668,12 @@
       const {drafts}=await post('exam-drafts');
       if(request!==shelfRequest)return;
       box.hidden=!drafts.length;
-      hint.textContent='이 PC에 자동 저장됩니다. 등록을 마치면 검토 사본이 삭제됩니다.';
-      $('examShelfTitle').textContent='검토 중인 시험지 '+drafts.length+'건';
+      hint.textContent='문항 검토 단계에서 저장 후 닫으면 계정에 동기화할 수 있습니다. 등록을 마치면 이 PC의 검토 사본이 삭제됩니다.';
+      $('examShelfTitle').textContent='이 PC의 시험지 '+drafts.length+'건';
       list.replaceChildren(...drafts.map(d=>{
         const row=el('div',null,'draft'),info=el('div'),buttons=el('div',null,'tools');
         const when=new Date(d.updated).toLocaleString('ko-KR',{dateStyle:'medium',timeStyle:'short'});
-        const stage=['시험 정보','영역 조정 · '+d.page+'쪽','문항 검토 · '+d.number+'번'][d.step];
+        const stage=d.channel?'동기화 전 PC 사본':['시험 정보','영역 조정 · '+d.page+'쪽','문항 검토 · '+d.number+'번'][d.step];
         info.append(el('strong',d.source),el('small',[title(subject(d.sid)),d.year&&d.year+'년',stage,when+' 저장'].filter(Boolean).join('  ·  ')));
         const meter=el('div',null,'meter'),bar=el('progress');
         bar.max=d.total;bar.value=d.done;bar.setAttribute('aria-label','검토 완료');
@@ -670,7 +683,9 @@
           try{await post('exam-remove',{id:d.id,rev:d.rev});await refreshShelf();}
           catch(e){hint.textContent=e.message;}
         },'small',d.source+' 검토본 삭제');
-        buttons.append(remove,btn('이어서 검토',()=>openExam(d.id),'primary',d.source+' 이어서 검토'));
+        if(!d.channel)buttons.append(remove,btn('이어서 검토',()=>openExam(d.id),'primary',d.source+' 이어서 검토'));
+        else meter.replaceChildren(el('small','계정 연결됨'));
+        account?.localActions(d,buttons);
         row.append(info,meter,buttons);return row;
       }));
     }catch(e){
@@ -680,20 +695,21 @@
   }
   $('refreshShelf').onclick=refreshShelf;
   $('exam').onclick=()=>openExam();
-  async function openExam(id){
-    if(!local)return notice('banner','원본 PDF는 이 PC에서만 처리합니다. SCH-Bank-Editor.cmd를 열고 로컬 편집 화면에서 시험지 PDF 등록을 선택하세요.');
+  async function openExam(id,remote){
+    if(!local&&!remote)return notice('banner','원본 PDF는 이 PC에서만 처리합니다. SCH-Bank-Editor.cmd를 열고 로컬 편집 화면에서 시험지 PDF 등록을 선택하세요.');
     try{
       permission();
       $('exam').disabled=true;
       $('examShelf').inert=true;
       if(id)notice('banner','저장된 원문과 검토 내용을 열고 있습니다…');
       if(!examScreen){
-        const {setup}=await import('./tools/exam-editor.js');
+        const {setup}=await import('./exam-editor.js');
         examScreen=await setup({$,post,notice,el,btn,icon,options,subjects,title,refreshShelf});
       }
-      await examScreen(id);
+      permission();
+      await examScreen(id,remote);
       notice('banner','');
-    }catch(e){notice('banner',e.message,'bad');}
+    }catch(e){if(remote)throw e;notice('banner',e.message,'bad');}
     finally{$('exam').disabled=false;$('examShelf').inert=false;}
   }
   if(local){

@@ -17,6 +17,7 @@ FILES.extend(['study-assets.js','sync-pages.js','usage.js','formula-data.js','fo
 FILES.extend(['tutor-api.js','tutor-images.js','tutor.js'])
 FILES.extend(['reviewed-bank.js', 'proofreading.js'])
 FILES.extend(['bank-editor.html', 'bank-editor.css', 'bank-form.js', 'bank-audit.js', 'bank-editor.js', 'bank-anchors.js'])
+FILES.extend(['exam-editor.html','exam-editor.css','exam-editor.js','exam-autosave.js','exam-cloud.js'])
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

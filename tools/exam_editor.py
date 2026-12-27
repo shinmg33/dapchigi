@@ -23,6 +23,7 @@ MAX_UPLOAD = 64 * 1024 * 1024
 MAX_REQUEST = 8 * 1024 * 1024
 ACTIONS = {'exam-upload', 'exam-page', 'exam-extract', 'exam-verify', 'exam-save', 'exam-discard'}
 ACTIONS.update({'exam-start','exam-drafts','exam-resume','exam-update','exam-remove'})
+ACTIONS.update({'exam-config','exam-share','exam-slice','exam-take','exam-unlink'})
 # Extra conventions are suggestions only. The CLI's unattended classifier stays conservative.
 PLAIN = re.compile(r'^(?:\[?(?:문항|문제|문|Q)\s*)?([1-9]\d{0,5})\s*(?:번[.):]?|[.)\]])\s*(?!\d)(.+)$')
 KEY = re.compile(r'^(정\s*답|답안?|answer|key)\s*(?:[):：.]|\s+(?=[①-⑩\d]))\s*(.*)$', re.I)
@@ -395,14 +396,16 @@ class Exam:
         self.clear()
 
     def clear(self):
+        self.slices=[]
         self.raw = self.pages = self.job = self.ticket = self.sha = self.key = None
 
     def activate(self,raw,pages,job,key=None):
+        self.slices=[]
         self.raw,self.pages,self.sha=raw,pages,digest(raw)
         self.job,self.ticket,self.key=job,None,key
         return dict(job=job,pages=[{k:p[k] for k in ('size','parts','caution')} for p in pages])
 
-    def resume(self,build,key):
+    def resume(self,build,key,share=None):
         raw,state,rev,updated=self.drafts.read(key)
         sha=digest(raw)
         require(all(d.get('sha256')!=sha for d in bank.read(build.ROOT/'bank/sources.json').values()),
@@ -422,12 +425,42 @@ class Exam:
                 item['original'],item['draft']=item['draft'],edit
                 items.append(item)
         job=secrets.token_urlsafe(24)
+        if share:
+            require(state['step']==2 and items and share['rev']==rev,'문항 검토 단계의 최신 저장본을 선택하세요.')
+            channel=self.drafts.link(key,rev,share['uid'])
+            self.activate(raw,pages,job,key)
+            indexes={}
+            for item in items:
+                for region in item['regions']:
+                    # Multiple questions may refer to the same shared passage.
+                    area=(region['page'],region['role'],tuple(region['rect']))
+                    if area not in indexes:
+                        indexes[area]=len(self.slices)
+                        self.slices.append(region.copy())
+                    region.clear()
+                    region.update(index=indexes[area],role=area[1],page=area[0])
+            return dict(job=job,channel=channel,meta={k:state['meta'][k] for k in ('sid','source','year')},
+                        pos=state['pos'],items=items)
         self.drafts.claim(key,rev,job)
         session=self.activate(raw,pages,job,key)
         return dict(session,id=key,updated=updated,items=items,
                     **{k:state[k] for k in ('step','meta','form','layout','pg','pos')})
 
     def process(self,build,action,body):
+        if action=='exam-config':
+            source=(build.ROOT/'cloud-config.js').read_text(encoding='utf-8')
+            config=json.loads(source.split('window.DAPCHIGI_CLOUD = ',1)[1].strip().removesuffix(';'))
+            return {k:config[k] for k in ('projectId','appId','apiKey','authDomain')}
+        if action=='exam-share':
+            return self.resume(build,body['id'],body)
+        if action in ('exam-take','exam-unlink'):
+            result=body['result'] if action=='exam-take' else None
+            if action=='exam-take':
+                require(isinstance(result,dict) and set(result)=={'edits','pos'},'가져올 문항과 검토 위치를 확인하세요.')
+            self.drafts.take(body['id'],body['channel'],body['uid'],result)
+            if self.key==body['id']:
+                self.clear()
+            return dict(ok=True)
         if action=='exam-drafts':
             return dict(drafts=self.drafts.list())
         if action=='exam-resume':
@@ -449,6 +482,22 @@ class Exam:
                     '이미 검토 중인 PDF입니다. 문항 목록에서 이어서 검토해 주세요.')
             return self.activate(body,read_pages(body),secrets.token_urlsafe(24))
         require(self.job and body['job']==self.job, '시험지 세션이 바뀌었습니다. 목록에서 이어서 검토해 주세요.')
+        if action=='exam-slice':
+            # The browser cannot request arbitrary crop coordinates for the account copy.
+            from PIL import Image
+            idx=body['index']
+            require(type(idx) is int and 0<=idx<len(self.slices),'검토 이미지 번호를 확인하세요.')
+            region=self.slices[idx]
+            with Image.open(BytesIO(self.pages[region['page']-1]['webp'])) as page:
+                box=tuple(round(v*page.size[i%2]/region['size'][i%2]) for i,v in enumerate(region['rect']))
+                crop=page.crop(box).convert('RGB')
+                for limit in (2048,1500,1100,800,560):
+                    crop.thumbnail((limit,limit),Image.Resampling.LANCZOS)
+                    buf=BytesIO()
+                    crop.save(buf,'WEBP',quality=91)
+                    if buf.tell()<=510000:
+                        return dict(webp=base64.b64encode(buf.getvalue()).decode('ascii'))
+            raise ValueError('검토 이미지가 너무 큽니다. 원문 영역을 나눠 주세요.')
         if action=='exam-start':
             metadata(body['meta'],self.sha,build.ROOT)
             # The browser represents integral coordinates as integers, including in

@@ -2,7 +2,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),F=require('../bank-form.js');
 
 test('closing a review sends all unacknowledged edits even while a previous checkpoint is pending',async()=>{
-  const {autosave}=await import('../tools/exam-autosave.js');
+  const {autosave}=await import('../exam-autosave.js');
   const events=[],writes=[],pending=[];
   const save=autosave({job:'test',snapshot:dirty=>({fields:[...dirty.keys()]}),
     indicator:state=>events.push(state),

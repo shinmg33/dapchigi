@@ -61,6 +61,42 @@ class ReviewDrafts(unittest.TestCase):
         self.job=result['job']
         return result
 
+    def test_account_roundtrip_excludes_pdf_and_validates_original_basis(self):
+        record=self.store.list()[0]
+        args=dict(id=self.key,rev=record['rev'],uid='editor')
+        shared=self.call('share',args)
+        self.assertNotIn('pages',shared)
+        region=shared['items'][0]['regions'][0]
+        self.assertEqual(set(region),{'index','role','page'})
+        self.assertTrue(self.call('slice',dict(job=shared['job'],index=region['index']))['webp'].startswith('UklG'))
+        with self.assertRaises(ValueError):
+            self.call('slice',dict(job=shared['job'],index=-1))
+        with self.assertRaises(ValueError):
+            self.update(2)
+        self.restart()
+        for action in ('resume','remove'):
+            with self.assertRaises(ValueError):
+                self.call(action,self.store.list()[0])
+        with self.assertRaises(ValueError):
+            self.call('share',dict(args,uid='other'))
+        self.assertEqual(shared['channel'],self.call('share',self.store.list()[0]|dict(uid='editor'))['channel'])
+        self.edits[0]['stem']='태블릿 수정'
+        body=dict(id=self.key,uid='editor',channel=shared['channel'],result=dict(edits=self.edits,pos=0))
+        with self.assertRaises(ValueError):
+            self.call('take',dict(body,uid='other'))
+        wrong=deepcopy(body)
+        wrong['result']['edits'][0]['basis']='wrong'
+        with self.assertRaises(ValueError):
+            self.call('take',wrong)
+        self.assertEqual(self.store.list()[0]['channel'],shared['channel'])
+        self.call('take',body)
+        with self.assertRaises(ValueError):
+            self.call('take',body)
+        result=self.resume()
+        self.assertEqual(result['pos'],0)
+        self.assertEqual(result['items'][0]['draft']['stem'],'태블릿 수정')
+        self.assertEqual(self.store.read(self.key)[0],self.pdf.read_bytes())
+
     def test_restart_from_an_unfinished_item_without_original_file(self):
         self.edits[1].update(stem='미완성',explanation='',hide=True)
         self.update(2,edits={'1':self.edits[1]})

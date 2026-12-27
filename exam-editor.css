@@ -43,7 +43,7 @@
 #exList button{min-width:36px;font-variant-numeric:tabular-nums}
 #exList .done:not([aria-current]){color:var(--green);background:var(--mint);border-color:transparent}
 #exList .done:after{content:"✓"}
-#exCrops canvas{width:100%;display:block;box-shadow:0 0 0 1px var(--line)}
+#exCrops canvas,#exCrops img{width:100%;display:block;box-shadow:0 0 0 1px var(--line)}
 #exCrops small{display:block;background:var(--soft);padding:6px 10px}
 #exCrops>div{border:var(--rule);margin-bottom:16px;border-radius:6px;overflow:hidden}
 #exSheet.zoomed,#exCrops.zoomed>div{width:165%}

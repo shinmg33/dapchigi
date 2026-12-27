@@ -83,13 +83,16 @@ class Drafts:
                 db.execute('PRAGMA foreign_keys=ON')
                 db.execute('PRAGMA secure_delete=ON')
                 version = db.execute('PRAGMA user_version').fetchone()[0]
-                require(version in (0,1),'이 검토 보관함을 열려면 최신 문항 편집기가 필요합니다.')
+                require(version in (0,1,2),'이 검토 보관함을 열려면 최신 문항 편집기가 필요합니다.')
                 db.execute('CREATE TABLE IF NOT EXISTS sources (id TEXT PRIMARY KEY, sha TEXT UNIQUE, pdf BLOB NOT NULL)')
                 db.execute('''CREATE TABLE IF NOT EXISTS reviews (
                     id TEXT PRIMARY KEY REFERENCES sources ON DELETE CASCADE,
                     writer TEXT UNIQUE, seq INTEGER, rev INTEGER, updated TEXT, info BLOB, state BLOB)''')
-                if version == 0:
-                    db.execute('PRAGMA user_version=1')
+                db.execute('''CREATE TABLE IF NOT EXISTS links (
+                    id TEXT PRIMARY KEY REFERENCES sources ON DELETE CASCADE, owner TEXT NOT NULL,
+                    channel TEXT UNIQUE NOT NULL)''')
+                if version < 2:
+                    db.execute('PRAGMA user_version=2')
                 with db:
                     if write:
                         db.execute('BEGIN IMMEDIATE')
@@ -99,8 +102,42 @@ class Drafts:
 
     def list(self):
         with self.db() as db:
-            return [dict(json.loads(r['info']),id=r['id'],rev=r['rev'],updated=r['updated'])
-                    for r in db.execute('SELECT id,rev,updated,info FROM reviews ORDER BY updated DESC')]
+            return [dict(json.loads(r['info']),id=r['id'],rev=r['rev'],updated=r['updated'],
+                         channel=r['channel'],owner=r['owner'])
+                    for r in db.execute('SELECT id,rev,updated,info,channel,owner FROM reviews LEFT JOIN links USING(id) ORDER BY updated DESC')]
+
+    def link(self, key, rev, uid):
+        """Freeze local editing while this account owns the active review."""
+        require(isinstance(uid,str) and 0<len(uid)<=128,'관리자 계정을 확인하세요.')
+        owner=digest(uid.encode())
+        with self.db(write=True) as db:
+            prior=db.execute('SELECT owner,channel FROM links WHERE id=?',(key,)).fetchone()
+            if prior:
+                require(prior['owner']==owner,'연결한 관리자 계정으로 로그인하세요.')
+                return prior['channel']
+            changed=db.execute('UPDATE reviews SET writer=NULL,rev=rev+1 WHERE id=? AND rev=?',(key,rev))
+            require(changed.rowcount==1,CHANGED)
+            channel=secrets.token_hex(16)
+            db.execute('INSERT INTO links VALUES (?,?,?)',(key,owner,channel))
+            return channel
+
+    def take(self, key, channel, uid, result):
+        """Only take the editable fields and cursor. Source, metadata and positions stay local."""
+        with self.db(write=True) as db:
+            row=db.execute('SELECT state,owner,sha,pdf FROM reviews JOIN links USING(id) JOIN sources USING(id) WHERE id=? AND channel=?',
+                           (key,channel)).fetchone()
+            require(row is not None and row['owner']==digest(uid.encode()),'연결된 시험지와 계정을 확인하세요.')
+            require(digest(row['pdf'])==row['sha'],'보관한 원본 PDF가 변경되어 검토를 가져올 수 없습니다.')
+            state=json.loads(row['state'])
+            if result is not None:
+                edits=result['edits']
+                require(isinstance(edits,list) and len(edits)==len(state['edits']) and
+                        all(a['number']==b['number'] and a['basis']==b['basis'] for a,b in zip(edits,state['edits'])),
+                        '원문 번호 또는 근거가 달라졌습니다. 기존 검토본을 유지합니다.')
+                state.update(edits=edits,pos=result['pos'])
+            blob,info,updated=packed(state)
+            db.execute('UPDATE reviews SET state=?,info=?,updated=?,rev=rev+1 WHERE id=?',(blob,info,updated,key))
+            db.execute('DELETE FROM links WHERE id=?',(key,))
 
     def exists(self, sha):
         with self.db() as db:
@@ -128,6 +165,8 @@ class Drafts:
     def claim(self, key, rev, job):
         # Wait to transfer ownership until the PDF and original candidates have reopened.
         with self.db(write=True) as db:
+            require(not db.execute('SELECT 1 FROM links WHERE id=?',(key,)).fetchone(),
+                    '계정에서 검토 중입니다. 계정 검토함에서 이어서 검토하세요.')
             change = db.execute('UPDATE reviews SET writer=?,seq=0,rev=rev+1 WHERE id=? AND rev=?',
                                 (digest(job.encode()),key,rev))
             require(change.rowcount==1,CHANGED)
@@ -170,6 +209,7 @@ class Drafts:
 
     def remove(self, key, rev):
         with self.db(write=True) as db:
+            require(not db.execute('SELECT 1 FROM links WHERE id=?',(key,)).fetchone(),'계정 검토를 먼저 마쳐 주세요.')
             change = db.execute('DELETE FROM sources WHERE id=? AND EXISTS (SELECT 1 FROM reviews WHERE id=? AND rev=?)',
                                 (key,key,rev))
             require(change.rowcount==1,CHANGED)
