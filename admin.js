@@ -15,10 +15,10 @@
   const publishHelp=$('correctionHelp').textContent;
   const mode=value=>document.querySelector('[name=answerMode][value='+value+']');
   const selectedMode=()=>document.querySelector('[name=answerMode]:checked').value;
-  const pendingVote=r=>r?.status==='reviewing'&&!r.approvalRequested&&r.automation?.phase==='approval';
-  const delegated=r=>r?.status==='reviewing'&&r.automation?.phase==='admin';
-  const unresolved=r=>!!r&&['open','reviewing'].includes(r.status);
-  const canPropose=r=>unresolved(r)&&!pendingVote(r);
+  const pendingVote=r=>C.reportState(r).pending;
+  const delegated=r=>C.reportState(r).delegated;
+  const unresolved=r=>C.reportState(r).unresolved;
+  const canPropose=r=>C.reportState(r).canPropose;
   const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   const lockedMedia=()=>!!(Object.keys(q?.choiceMedia||{}).length||q?.choiceMediaMissing?.length);
   function contextText(r){
@@ -774,7 +774,7 @@
     const heading=node('p'),summary=node('div',null,'reply-summary');
     const compose=node('button',delegated(r)?'위임받은 수정안 검수':pendingVote(r)?'대기 중인 수정안 검수':r.approvalRequested?'반영 요청 확인':r.suggestion?'제보자 수정안 검토':'문항 직접 편집','edit-report');
     compose.type='button';compose.hidden=!item||!unresolved(r);compose.onclick=b.onclick;
-    const locked=pendingVote(r)||r.approvalRequested;
+    const locked=C.reportState(r).locked;
     const edit=node('button','답변 수정'),form=node('div',null,'reply-form'),status=node('select');
     edit.type='button';status.setAttribute('aria-label','제보 처리 상태');
     for(const [value,text] of Object.entries(C.statuses)){

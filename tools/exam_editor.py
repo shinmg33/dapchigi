@@ -306,6 +306,7 @@ def confirmed(meta, n, entry, edit):
         require(not entry['sharedPages'],'공통 지문에 답 표시가 있으면 공통 영역을 다시 나눠 주세요.')
         q['questionSourceAfterAnswer']=True
     if edit['repeat'] or edit['reason']:
+        require(edit['repeat'] and edit['reason'],'재출제 문항 번호와 근거를 모두 입력하세요.')
         bank.text(edit['repeat'],'repeat',60)
         bank.text(edit['reason'],'reason',500)
         q['intakeRepeatOf']=dict(no=edit['repeat'],reason=edit['reason'])
@@ -360,6 +361,13 @@ def plan(root, sha, pages, review):
             raise ValueError(f"{item.rsplit('-',1)[1]}번 · 재출제 근거를 확인하세요. 같은 과목의 기존 번호 {rest.split('numbers ')[-1] or '없음'}") from exc
         raise
     return record,media
+
+
+def report(record):
+    return dict(documentId=record['documentId'],count=len(record['items']),
+                graded=sum(bool(q['answer']) for q in record['items']),
+                written=sum(q['shortAnswer'] for q in record['items']),
+                ox=sum(bool(q.get('oxAnswers')) for q in record['items']))
 
 
 def install(build,record,media):
@@ -529,10 +537,7 @@ class Exam:
             record,_=plan(build.ROOT,self.sha,self.pages,review)
             ticket=secrets.token_hex(24)
             self.ticket=(ticket,stamp,record['receiptSha256'])
-            return dict(ticket=ticket,documentId=record['documentId'],count=len(record['items']),
-                        graded=sum(bool(q['answer']) for q in record['items']),
-                        written=sum(q['shortAnswer'] for q in record['items']),
-                        ox=sum(bool(q.get('oxAnswers')) for q in record['items']))
+            return dict(ticket=ticket,**report(record))
         previous,self.ticket=self.ticket,None
         require(action=='exam-save' and previous and previous[:2]==(body.get('ticket'),stamp),
                 '변경한 내용을 다시 검증하세요.')

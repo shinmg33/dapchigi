@@ -52,12 +52,14 @@
     }catch{return null;}
   }
   const collection=(db,uid)=>db.collection('users').doc(uid).collection('studyCache');
-  async function restore(db,uid){
+  async function restore(db,uid,received=()=>{}){
     const ref=collection(db,uid);
     const meta=await ref.doc('index').get({source:'server'});
+    received(Number(meta.exists));
     if(!meta.exists||meta.metadata.hasPendingWrites||!validIndex(meta.data()))return null;
     const index=meta.data();
     const pages=await ref.where('generation','==',index.digest).limit(index.pages).get({source:'server'});
+    received(pages.docs.length);
     if(pages.metadata.hasPendingWrites||pages.metadata.fromCache)return null;
     return unpack(index,pages.docs.map(d=>d.data()));
   }

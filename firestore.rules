@@ -110,15 +110,34 @@ service cloud.firestore {
       allow get: if request.auth != null && request.auth.uid==uid;
       allow list, write: if false;
     }
+    function reviewOwner(uid) {
+      return request.auth != null && request.auth.uid==uid && admin()
+        && request.auth.token.firebase.sign_in_provider=='google.com';
+    }
+    // Requests contain only a reference to a locked review. Only the worker can
+    // claim a request or write the verification result and registration receipt.
+    match /examAdmissions/{key} {
+      function queued(d) {
+        let p=/databases/$(database)/documents/examReviews/$(d.uid)/papers/$(d.paper);
+        return reviewOwner(d.uid) && key==d.uid+'~'+d.paper && d.paper.matches('^[a-f0-9]{32}$')
+          && d.keys().hasOnly(['uid','paper','action','rev','state','submitted','consent'])
+          && d.action in ['verifying','registering'] && d.consent==(d.action=='registering')
+          && d.state=='queued' && d.submitted==request.time
+          && get(p).data.status=='ready' && getAfter(p).data.status==d.action
+          && getAfter(p).data.rev==d.rev;
+      }
+      allow create: if queued(request.resource.data);
+      allow delete: if reviewOwner(resource.data.uid) && resource.data.state=='queued'
+        && getAfter(/databases/$(database)/documents/examReviews/$(resource.data.uid)/papers/$(resource.data.paper)).data.status=='ready';
+    }
     // Account reviews are private even between administrators. No student data or PDF files.
     match /examReviews/{uid}/papers/{paper} {
       function mine() {
-        return request.auth != null && request.auth.uid==uid && admin()
-          && request.auth.token.firebase.sign_in_provider=='google.com';
+        return reviewOwner(uid);
       }
       function header(d) {
         return paper.matches('^[0-9a-f]{32}$')
-          && d.keys().hasOnly(['v','sid','source','year','count','done','pos','number','status','rev','updated'])
+          && d.keys().hasOnly(['v','sid','source','year','count','done','pos','number','status','rev','updated','result'])
           && d.v==1 && d.updated==request.time && d.rev is int
           && d.sid is string && d.sid.matches('^[a-z0-9_]{1,60}$')
           && d.source is string && d.source.size()>0 && d.source.size()<=200
@@ -133,13 +152,23 @@ service cloud.firestore {
           && ((a.status=='uploading' && b.status=='ready')
            || (a.status=='ready' && b.status in ['ready','frozen'])
            || (a.status=='frozen' && b.status=='ready')
-           || (a.status!='deleting' && b.status=='deleting'));
+           || (a.status in ['uploading','ready','frozen','registered'] && b.status=='deleting')
+           || admission(a,b));
+      }
+      function admission(a,b) {
+        let job=/databases/$(database)/documents/examAdmissions/$(uid+'~'+paper);
+        return b.diff(a).affectedKeys().hasOnly(['rev','updated','status'])
+          && ((a.status=='ready' && a.done==a.count && b.status in ['verifying','registering']
+              && !exists(job) && getAfter(job).data.action==b.status
+              && (b.status=='verifying' || (a.result.ok==true && a.result.rev==a.rev)))
+           || (a.status in ['verifying','registering'] && b.status=='ready'
+              && get(job).data.state=='queued' && !existsAfter(job)));
       }
       function parentPath() { return /databases/$(database)/documents/examReviews/$(uid)/papers/$(paper); }
       function phase(s) { return get(parentPath()).data.status==s && getAfter(parentPath()).data.status==s; }
       allow read: if mine();
       allow create: if mine() && header(request.resource.data) && request.resource.data.rev==1
-        && request.resource.data.status=='uploading';
+        && !('result' in request.resource.data) && request.resource.data.status=='uploading';
       allow update: if mine() && header(request.resource.data) && transition(resource.data,request.resource.data);
       allow delete: if mine() && resource.data.status=='deleting';
       match /items/{index} {

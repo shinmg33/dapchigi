@@ -91,6 +91,9 @@ button.row:hover:not(:disabled){background:var(--soft);border-color:var(--line)}
 :is(#examRows,#accountRows) .meter{display:flex;align-items:center;gap:10px;font-weight:600;font-size:13px;color:var(--green)}
 #accountShelf .section{flex-wrap:wrap}
 #accountInfo{overflow-wrap:anywhere}
+#admitReport{white-space:pre-line;overflow-wrap:anywhere}
+.admitError{color:var(--red)}
+.admitSuccess{color:var(--green)}
 #accountShelf .notice{margin-bottom:0}
 #examShelfNotice:empty{display:none}
 :is(#examRows,#accountRows) .tools button.small{color:var(--sub)}

@@ -18,6 +18,13 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title,re
   const pages=new Map();
   const call=(key,value={})=>post('exam-'+key,{job:session.job,...value});
   let saves,remote;
+  const submit=btn('전체 검증',()=>run('미니PC에 전체 검증을 요청합니다…',async()=>{
+    await remote.verify();
+    clearJob();screen.hidden=true;$('catalog').hidden=false;
+    $('accountShelf').scrollIntoView({block:'start'});
+    await refreshShelf();
+  }),'primary');
+  $('exNext').after(submit);
   const formNames=['Subject','Section','Source','Year','Grade','Count','Numbers','Custom'];
   const prop=name=>name==='Custom'?'checked':'value';
   const form=()=>Object.fromEntries(formNames.map(name=>[name,$('ex'+name)[prop(name)]]));
@@ -54,14 +61,17 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title,re
   window.addEventListener('pagehide',()=>saves?.leaving());
   document.addEventListener('visibilitychange',()=>{if(document.hidden)saves?.leaving();});
   function refresh(){
+    submit.hidden=!remote||!items.every(i=>i.draft.reviewed);
     $('exSteps').hidden=$('exModify').hidden=!!remote;
     screen.querySelector('h1').textContent=remote?'계정 문항 검토':'시험지 PDF 등록';
     $('exBack').setAttribute('aria-label',remote?'검토함으로 돌아가기':'이전 단계');
     if(remote){
-      $('exSummary').textContent=remote.head.source+' · 원문 영역 조정과 최종 등록은 원본 PC에서 진행하세요.';
+      $('exSummary').textContent=remote.head.source+' · 검토를 마치면 미니PC에 전체 검증을 요청할 수 있습니다.';
+      $('exNext').classList.toggle('primary',submit.hidden);
       $('exNext').textContent='저장 후 닫기';$('exNext').disabled=false;$('exClose').hidden=true;
       return;
     }
+    $('exNext').classList.add('primary');
     $('exSummary').textContent=!step?'원문 대조 후 로컬 문항집에 반영':
       $('exSource').value+'  ·  '+session.pages.length+'쪽  ·  '+meta.numbers.length+'문항';
     $('exNext').textContent=['자동 추출','문항 검토','전체 검증'][step];
@@ -407,7 +417,7 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title,re
       return status('정답 또는 해설이 있으면 영역 조정에서 정답·해설 영역을 지정하세요.','bad');
     d.reviewed=true;saves.mark('edits:'+pos);nav();
     if(items.every(r=>r.draft.reviewed)){
-      status(remote?'모든 문항을 검토했습니다. 저장 후 닫고 원본 PC에서 PC로 가져오기를 선택하세요.':
+      status(remote?'모든 문항을 검토했습니다. 전체 검증을 누르고 계정 검토함에서 결과를 확인하세요.':
         '모든 문항을 검토했습니다. 전체 검증을 눌러 원문과 문항집 중복 여부를 확인하세요.','ok');
       window.scrollTo(0,0);
     }else pending();

@@ -313,50 +313,11 @@
     }
     return p;
   }
-  const proposalFor=r=>r?.status==='reviewing'&&!r.approvalRequested&&r.automation?.phase==='approval'&&r.moderatorNote===''
-    ?checkedProposal(r.proposal):null;
+  const proposalFor=r=>C.reportState(r).offer?checkedProposal(r.proposal):null;
   const appliedFor=r=>r?.status==='resolved'&&r.automation?.phase==='applied'&&Number.isSafeInteger(r.appliedRevision)
     ?checkedProposal(r.appliedProposal):null;
-  const waitingForVote=r=>proposalFor(r)&&!('vote' in r);
-  // Worker proposals use a separate vote. A manual proposal is committed
-  // directly by its reporter, and only a confirmed snapshot shows a receipt.
-  async function submitVote(r,vote){
-    const owner=uid, run=generation, proposal=proposalFor(r);
-    const signedIn=()=>owner&&owner===uid&&run===generation&&api.auth?.currentUser?.uid===owner&&api.state.user?.uid===owner;
-    if(!signedIn()||r.uid!==owner||!proposal||'vote' in r||!['O','X'].includes(vote))throw Error('제보를 다시 확인해 주세요.');
-    const ref=api.db.doc('reports/'+owner+'~'+key(r));
-    await api.db.runTransaction(async tx=>{
-      const doc=await tx.get(ref), latest=doc.data();
-      if(!signedIn()||!doc.exists||latest.uid!==owner||key(latest)!==key(r)||
-          !latest.lastSubmittedAt?.isEqual(r.lastSubmittedAt)||!waitingForVote(latest)||
-          latest.proposal.id!==proposal.id){
-        throw Error('이미 응답했거나 수정안이 바뀌었어요. 최신 상태를 확인해 주세요.');
-      }
-      const stamp=firebase.firestore.FieldValue.serverTimestamp();
-      tx.update(ref,{vote,voteId:proposal.id,votedAt:stamp,updatedAt:stamp});
-    });
-  }
-  // Restrict phase labels to compatible, server-authored states. A resubmitted
-  // or manually resolved report must never show an old or implied AI action.
-  function step(r) {
-    const phase=r.automation?.phase;
-    if(r.status==='resolved')return phase==='applied'?'applied':'resolved';
-    if(r.status==='dismissed')return 'dismissed';
-    if(r.approvalRequested)return 'requested';
-    if(r.status==='reviewing'){
-      if(phase==='admin')return 'admin';
-      if(phase==='clarify')return 'clarify';
-      if(r.moderatorNote)return 'answered';
-      if(phase==='changes')return 'changes';
-      if(proposalFor(r)){
-        if(!('vote' in r))return 'approval';
-        if(r.voteId===r.proposal.id&&r.vote==='O')return 'agreed';
-        if(r.voteId===r.proposal.id&&r.vote==='X')return 'held';
-      }
-      return ['review','write','decision','retry'].includes(phase)?phase:'reviewing';
-    }
-    return r.followUp?'followed':'open';
-  }
+  const waitingForVote=r=>C.reportState(r,!!proposalFor(r)).canRespond;
+  const step=r=>C.reportState(r,!!proposalFor(r)).stage;
   const steps={
     open:['접수 완료','제보를 받았어요','검토가 시작되면 여기서 알려드릴게요.','chat'],
     followed:['추가 접수','추가 설명을 받았어요','관리자에게 재검토를 요청했어요. 아직 문항에는 반영되지 않았어요.','chat'],
@@ -1226,7 +1187,7 @@
       try{
         if(vote==='X')await api.deferToAdmin(r);
         else if(manual)await api.respondToProposal(r,vote);
-        else await submitVote(r,vote);
+        else await api.submitVote(r,vote);
         attempt.message=vote==='X'?'관리자에게 검수를 맡겼어요.':manual?'반영된 문항을 불러오고 있어요.':'의견을 보냈어요. 서버 확인을 기다리고 있어요.';
       }catch(error){
         attempt.locked=false;attempt.message=api.errorMessage(error);

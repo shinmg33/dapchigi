@@ -206,11 +206,11 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, 
   }
   async function vote(id){
     const submitted=(await ref('reports',id).get()).data();
-    if(!['O','X'].includes(submitted?.vote)||submitted.proposal?.manual||submitted.approvalRequested)return;
+    if(!C.reportState(submitted).workerVote)return;
     if(submitted.vote==='O')await checkRelease();
-    return db.runTransaction(async tx=>{
+    const outcome=await db.runTransaction(async tx=>{
       const r=await read(tx,'reports',id), j=await read(tx,'reviewJobs',id);
-      if(!live(r,j)||j.phase!=='approval'||!r.proposal||r.proposal.manual||r.approvalRequested||j.proposalId!==r.voteId||
+      if(!live(r,j)||!C.reportState(r).workerVote||j.proposalId!==r.voteId||submitted.voteId!==r.voteId||
           r.proposal.id!==r.voteId||r.vote!==submitted.vote||!same(r.lastSubmittedAt,submitted.lastSubmittedAt))return;
       const key=C.key(r.sid,r.no), q=questions.get(key);
       const current=await read(tx,'corrections',key);
@@ -234,20 +234,17 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, 
         tx.set(ref('reports',id),{...rest,...(!stale?{proposal}:{}),
           automation:{...r.automation,phase:'decision'},updatedAt:stamp()});
         tx.set(ref('reviewJobs',id),{submission:j.submission,phase:'decision',instruction:'',...(j.backlog?{backlog:true}:{})});
-        return;
+        return r.vote==='O'?'conflict':undefined;
       }
-      const revision=j.revision+1;
-      const value={...C.normalize(j.patch,q.choices.length),sid:r.sid,no:r.no,revision,
-        ...(named?{reporterName:r.reporterName}:{}),
-        basis:j.basis,enabled:true,updatedAt:stamp()};
-      if(!C.valid(value,q,j.basis))throw Error('invalid correction');
+      const {value,history}=C.revisionPair(q,j,j.patch,true,named?{reporterName:r.reporterName}:{},j.actor,stamp());
+      const {revision}=value;
       tx.set(ref('corrections',key),value);
-      tx.create(db.doc('corrections/'+key+'/history/'+revision),
-        {correction:value,editorUid:j.actor,updatedAt:stamp()});
+      tx.create(db.doc('corrections/'+key+'/history/'+revision),history);
       tx.set(ref('reports',id),{...rest,status:'resolved',moderatorNote:j.reply,
         appliedProposal:proposal,appliedRevision:revision,automation:{...r.automation,phase:'applied'},updatedAt:stamp()});
       tx.set(ref('reviewJobs',id),{submission:j.submission,phase:'applied',instruction:'',proposalId:j.proposalId,votedAt});
     });
+    if(outcome)try{onOutcome?.(outcome);}catch{}
   }
   async function processReport(id,since){
     const task=await claim(id,since);

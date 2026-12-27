@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8767/dapchigi/';
 let debugPages=[];
 (async()=>{
- const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+ const browser=await chromium.launch({headless:true,channel:'chrome'});
  const contexts=[],pages=[],errors=[];
  const email=`sync-${Date.now()}@example.test`,password='Testing-only-123!';
  const r=await fetch('http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:signUp?key=fake-api-key',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,password,returnSecureToken:true})});
@@ -13,8 +13,8 @@ let debugPages=[];
  const code=fs.readFileSync(require('node:path').join(__dirname,'../cloud-sync.js'),'utf8').replace("auth.languageCode = 'ko';","auth.languageCode = 'ko'; auth.useEmulator('http://127.0.0.1:9099',{disableWarnings:true}); db.useEmulator('127.0.0.1',8080);");
  for(let i=0;i<2;i++){
    const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});contexts.push(context);
-   await context.route('**/cloud-config.js',route=>route.fulfill({contentType:'application/javascript',body:config}));
-   await context.route('**/cloud-sync.js',route=>route.fulfill({contentType:'application/javascript',body:code}));
+   await context.route('**/cloud-config.js*',route=>route.fulfill({contentType:'application/javascript',body:config}));
+   await context.route('**/cloud-sync.js*',route=>route.fulfill({contentType:'application/javascript',body:code}));
    const page=await context.newPage();pages.push(page);page.on('pageerror',e=>errors.push(e.message));
    await page.goto(base+'?subject=path_cheonan1&question=pdf-0001');
    await page.evaluate(async({email,password})=>firebase.auth().signInWithEmailAndPassword(email,password),{email,password});
@@ -67,11 +67,59 @@ let debugPages=[];
  await a.locator('#jump').fill(await number('pdf-0001'));await a.locator('#jump').press('Tab');
  await a.locator('.bookmark-btn').click();
  await b.waitForFunction(()=>JSON.parse(localStorage.getItem('dapchigi.bookmarks.v1')).path_cheonan1?.['pdf-0001']===true);
+ // Simulate an independent offline answer and note edit in each profile.
+ for(const p of pages)await p.waitForFunction(()=>document.querySelector('#syncStatus').textContent.includes('모든 변경'));
+ for(const context of contexts)await context.setOffline(true);
+ for(const [i,p] of pages.entries())await p.evaluate(i=>{
+   const set=(kind,value)=>{
+     const key='dapchigi.'+kind+'.v1',map=JSON.parse(localStorage.getItem(key)||'{}');
+     (map.path_cheonan1??={})['pdf-0001']=value;
+     localStorage.setItem(key,JSON.stringify(map));DAPCHIGI_SYNC.capture(kind,map);
+   };
+   set('progress',{picked:[i],attempts:1,wrongCount:i,ok:!i,lastAttemptAt:Date.now()});
+   set('notes','concurrent-'+i);
+ },i);
+ for(const context of contexts)await context.setOffline(false);
+ for(const p of pages){
+   await p.waitForFunction(()=>{
+     const v=JSON.parse(localStorage.getItem('dapchigi.progress.v1')).path_cheonan1?.['pdf-0001'];
+     return v?.attempts===2&&v.wrongCount===1;
+   });
+   await p.waitForFunction(()=>document.querySelector('#syncStatus').textContent.includes('모든 변경'));
+ }
+ assert((await Promise.all(pages.map(p=>p.evaluate(()=>!document.querySelector('#recoverNotes').hidden)))).some(Boolean));
+ console.log('Study synchronization',await a.evaluate(()=>DAPCHIGI_SYNC.metrics));
+ // Exercise both a warm device and a new local journal restored from studyCache.
+ await b.reload();
+ await b.waitForFunction(()=>DAPCHIGI_SYNC.metrics.sessions.some(s=>s.mode==='warm'));
+ console.log('Warm device',await b.evaluate(()=>DAPCHIGI_SYNC.metrics.sessions[0]));
+ await b.evaluate(async()=>{
+   const auth=firebase.auth(),db=firebase.firestore();
+   if(!auth.emulatorConfig||firebase.app().options.projectId!=='demo-dapchigi')throw Error('Requires emulator');
+   const uid=auth.currentUser.uid,records=db.collection('users').doc(uid).collection('records');
+   const batch=db.batch();
+   for(let i=1;i<=65;i++){
+     const no='pdf-'+String(i).padStart(4,'0');
+     batch.set(records.doc('bookmarks~an~'+no),{kind:'bookmarks',sid:'an',no,clock:Date.now(),op:'cache-test-'+i,
+       payload:'true',syncedAt:firebase.firestore.FieldValue.serverTimestamp()});
+   }
+   await batch.commit();
+   const docs=await records.get({source:'server'});
+   const since=Math.max(...docs.docs.map(d=>d.data().syncedAt.toMillis()));
+   await StudyPages.publish(db,uid,docs.docs.map(d=>{const {syncedAt,...entry}=d.data();return entry;}),Math.floor(since),()=>true);
+   localStorage.removeItem('dapchigi.sync.checkpoint.'+uid);
+   localStorage.removeItem('dapchigi.sync.journal.'+uid);
+   for(const k of DapchigiSyncCore.KINDS)localStorage.removeItem('dapchigi.'+k+'.v1');
+ });
+ await b.reload();
+ await b.waitForFunction(()=>DAPCHIGI_SYNC.metrics.sessions.length&&DAPCHIGI_SYNC.metrics.cacheHits===1);
+ console.log('Restored device',await b.evaluate(()=>DAPCHIGI_SYNC.metrics));
  await a.locator('#openAccount').click();await a.locator('#cloudLogout').click();await a.locator('#closeAccount').click();
  await a.waitForFunction(()=>!document.querySelector('#cloudLogin').hidden);
  const secondEmail=`other-${Date.now()}@example.test`;
  await a.evaluate(async({email,password})=>firebase.auth().createUserWithEmailAndPassword(email,password),{email:secondEmail,password});
  await a.waitForFunction(()=>document.querySelector('#cloudLogin').hidden);
+ assert(await a.locator('#recoverNotes').isHidden());
  if(await a.locator('#studyControls').isHidden())await a.locator('#toggleBar').click();
  await a.selectOption('#subject','lm');
  assert.equal(await a.locator('.result').count(),0,'other account has no previous answers');

@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const {Journal, KINDS, newer} = window.DapchigiSyncCore;
+  const {Journal, KINDS, newer, resolveProgress, note} = window.DapchigiSyncCore;
   const Preferences = window.DapchigiPreferences;
   const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
   const keys = Object.fromEntries(KINDS.map(k => [k, `dapchigi.${k}.v1`]));
@@ -26,7 +26,23 @@
   let pauseTimer,positionAt=0;
   const $ = id => document.getElementById(id);
   const status = text => { $('syncStatus').textContent = text; };
-  const persist = () => localStorage.setItem(journalKey(owner), JSON.stringify(journal.serialize()));
+  const metrics={cacheChecks:0,cacheHits:0,cacheDocuments:0,queries:0,transactionReads:0,writeAttempts:0,sessions:[]};
+  const persist = () => {
+    localStorage.setItem(journalKey(owner), JSON.stringify(journal.serialize()));
+    if($('recoverNotes'))$('recoverNotes').hidden=!journal.recovery.length;
+  };
+  $('recoverNotes')?.addEventListener('click',()=>{
+    const rows=journal.recovery;
+    const index=Number(prompt('이 기기에 보관된 메모 중 복구할 번호를 입력하세요.\n'+rows.map((r,i)=>
+      (i+1)+'. '+r.sid+' '+r.no+(r.kind==='ainotes'?' · AI':'')+' · '+String(JSON.parse(r.payload)).slice(0,45)).join('\n')))-1;
+    const row=rows[index];
+    if(!row||!confirm('지금 메모를 복구 목록에 남기고 이 내용으로 바꿀까요?\n'+String(JSON.parse(row.payload)).slice(0,500)))return;
+    const maps=journal.maps()[row.kind],previous=journal.entries[window.DapchigiSyncCore.key(row.kind,row.sid,row.no)];
+    (maps[row.sid]??={})[row.no]=JSON.parse(row.payload);
+    rows.splice(index,1);
+    if(previous&&previous.payload!=='null'&&previous.payload!==row.payload)rows.unshift(previous);
+    journal.capture(row.kind,maps);persist();apply();schedule();
+  });
   persist();
   function apply() {
     const maps = journal.maps();
@@ -37,7 +53,7 @@
     try { journal.capture(kind, map); persist(); schedule(); }
     catch (error) { status(`기기 저장 완료 · 동기화 보류: ${error.message}`); }
   }
-  window.DAPCHIGI_SYNC = {capture, capturePreferences(changes, positions) {
+  window.DAPCHIGI_SYNC = {capture,metrics, capturePreferences(changes, positions) {
     const next=Preferences.patch(journal.maps().preferences,changes,positions);
     localStorage.setItem(keys.preferences,JSON.stringify(next));
     capture('preferences',next);
@@ -122,28 +138,32 @@
   }
   // A checkpoint is saved only after a complete server snapshot has been
   // merged locally. Server time includes late uploads from offline devices.
-  async function listen(full=false){
+  async function listen(full=false,session=null){
     if(!user||!db)return;
     clearTimeout(retry);clearTimeout(monitor);
     stop?.();stop=null;
+    const reconnecting=!!(failures||reason);
     const seq=++revision;
     connected=false;checking=true;reason='';schedule();
     const uid=user.uid,records=db.collection('users').doc(uid).collection('records');
     let since=full?null:read(checkpoint(),null),base=null;
+    session??={start:Date.now(),mode:full?'full':reconnecting?'reconnect':since===null?'cold':'warm',documents:0,queries:0};
     if(!full&&(!Number.isSafeInteger(since)||since<0||!Object.keys(journal.entries).length)){
       since=null;
-      try { base=await StudyPages.restore(db,uid); }
+      metrics.cacheChecks++;
+      try { base=await StudyPages.restore(db,uid,n=>metrics.cacheDocuments+=n); }
       catch(e){
         if(seq!==revision)return;
         if(e.code==='resource-exhausted')return reconnect(e);
         // A missing or unreadable cache must never block normal synchronization.
       }
       if(seq!==revision||user?.uid!==uid)return;
-      if(base)since=base.since;
+      if(base){metrics.cacheHits++;since=base.since;}
     }
     const incremental=Number.isSafeInteger(since)&&since>=0;
     const query=incremental?records.where('syncedAt','>=',firebase.firestore.Timestamp.fromMillis(since)):records;
     let initial=true;
+    metrics.queries++;session.queries++;
     monitor=setTimeout(async()=>{
       if(seq!==revision||connected)return;
       // The realtime SDK may retry a throttled stream without forwarding 429.
@@ -163,6 +183,7 @@
       const first=initial;initial=false;
       let changed=false, high=first&&base?base.since:0;
       const docs=first?snapshot.docs:snapshot.docChanges().filter(c=>c.type!=='removed').map(c=>c.doc);
+      if(first)session.documents+=docs.length;
       // Apply deltas over a verified snapshot before merging with this device.
       // A locally pending change is never copied into the shared cache.
       const complete=first&&(!incremental||base)?new Map():null;
@@ -195,22 +216,43 @@
       // listener could otherwise download the entire history again.
       if((!incremental&&Object.keys(journal.entries).length)||
          (snapshot.size>=100&&high>since)){
-        listen();return;
+        listen(false,session);return;
       }
       connected=true;checking=false;reason='';quotaUntil=0;failures=0;
       clearTimeout(monitor);clearTimeout(retry);
-      if(first)window.dispatchEvent(new Event('sch:sync-ready'));
+      if(first){
+        metrics.sessions.push({mode:session.mode,ms:Date.now()-session.start,documents:session.documents,requeries:session.queries-1});
+        if(metrics.sessions.length>30)metrics.sessions.shift();
+        window.dispatchEvent(new Event('sch:sync-ready'));
+      }
       schedule();
     },error=>{if(seq===revision)reconnect(error);});
   }
   const serverRecord=entry=>({...entry,syncedAt:firebase.firestore.FieldValue.serverTimestamp()});
-  async function sendOne(ref,entry){
+  // Read counters and notes before the commit so even a later local clock
+  // cannot overwrite a concurrent attempt or a note we have never seen.
+  async function commitGroup(group,all,active){
     return db.runTransaction(async tx=>{
-      const snap=await tx.get(ref);
-      if(!snap.exists||(entry.clock!==0&&newer(entry,snap.data()))){
-        tx.set(ref,serverRecord(entry));return null;
-      }
-      const {syncedAt,...data}=snap.data();return data;
+      const reads=await Promise.all(group.map(({ref,entry})=>{
+        if(!all&&entry.clock&&entry.kind!=='progress'&&!note(entry.kind))return null;
+        metrics.transactionReads++;
+        return tx.get(ref);
+      }));
+      if(active!==journal)throw Error('account changed');
+      return reads.map((snap,i)=>{
+        const {ref,entry}=group[i];
+        let selected=entry;
+        if(snap?.exists){
+          const {syncedAt,...remote}=snap.data();
+          if(active.preserve(entry,remote))persist();
+          selected=!entry.clock?remote:entry.kind==='progress'?resolveProgress(entry,remote):
+            newer(entry,remote)?entry:remote;
+          if(selected===remote)return remote;
+        }
+        metrics.writeAttempts++;
+        tx.set(ref,serverRecord(selected));
+        return selected;
+      });
     },{maxAttempts:3});
   }
   async function flush() {
@@ -227,23 +269,17 @@
         const group=ids.slice(i,i+20).filter(id=>activeJournal.dirty.has(id))
           .map(id=>({id,entry:activeJournal.entries[id],ref:records.doc(id)}));
         if(!group.length)continue;
-        // Existing security rules reject older revisions. Only seeds and
-        // actual conflicts require reading the remote record before writing.
-        let resolve=group.some(g=>g.entry.clock===0);
-        if(!resolve){
-          try{
-            await db.runTransaction(async tx=>{
-              for(const {ref,entry} of group)tx.set(ref,serverRecord(entry));
-            },{maxAttempts:2});
-          }catch(e){if(e.code!=='permission-denied')throw e;resolve=true;}
+        let results;
+        try{results=await commitGroup(group,false,activeJournal);}
+        catch(e){if(e.code!=='permission-denied')throw e;results=await commitGroup(group,true,activeJournal);}
+        if(current!==generation||activeJournal!==journal)return;
+        let changed=false;
+        for(const [index,{id,entry}] of group.entries()){
+          const server=results[index];
+          if(server!==entry)changed=activeJournal.merge(server)||changed;
+          activeJournal.acknowledge(id,server.op);
         }
-        for(const {id,entry,ref} of group){
-          if(current!==generation||activeJournal!==journal)return;
-          const remote=resolve?await sendOne(ref,entry):null;
-          if(current!==generation||activeJournal!==journal)return;
-          if(remote&&activeJournal.merge(remote))apply();
-          activeJournal.acknowledge(id,entry.op);
-        }
+        if(changed)apply();
         persist();
       }
     } catch (error) {
@@ -281,7 +317,7 @@
     }
     listen();
   }
-  window.addEventListener('online', () => { db?.enableNetwork().then(()=>listen());schedule(); });
+  window.addEventListener('online', () => { db?.enableNetwork().then(()=>listen(false,{start:Date.now(),mode:'reconnect',documents:0,queries:0}));schedule(); });
   window.addEventListener('offline', () => {
     ++revision;stop?.();stop=null;connected=checking=false;
     clearTimeout(monitor);clearTimeout(retry);db?.disableNetwork();schedule();
@@ -311,7 +347,7 @@
       let changed = false;
       for (const entry of Object.values(other.entries || {})) changed = journal.merge(entry) || changed;
       for (const id of other.dirty || []) if (journal.entries[id]?.op === other.entries[id]?.op) journal.dirty.add(id);
-      if (changed) apply();
+      if (changed) {persist();apply();}
       schedule();
     }
   });

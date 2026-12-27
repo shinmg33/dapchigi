@@ -112,7 +112,29 @@ function remoteSession(ref,check,head,items){
     return {mark,flush,warn:()=>failed||!!dirty.size||!!pending,leaving:()=>flush().catch(()=>{}),
       stop(){active=false;clearTimeout(timer);dirty.clear();}};
   }
-  return {head,items,saver,picture,check:guard,id:ref.id};
+  return {head,items,saver,picture,check:guard,id:ref.id,
+    verify:()=>requestAdmission(ref,guard,version,'verifying')};
+}
+
+async function requestAdmission(ref,check,version,action){
+  const uid=ref.parent.parent.id,paper=ref.id;
+  const job=ref.firestore.collection('examAdmissions').doc(uid+'~'+paper);
+  await ref.firestore.runTransaction(async tx=>{
+    const d=(await tx.get(ref)).data();
+    check();assert(d?.rev===version,conflict);
+    const rev=d.rev+1;
+    if(action==='cancel'){
+      assert(['verifying','registering'].includes(d.status),conflict);
+      tx.delete(job);
+      tx.update(ref,{status:'ready',rev,updated:stamp()});
+      return;
+    }
+    assert(d.status==='ready'&&d.done===d.count,conflict);
+    const consent=action==='registering';
+    if(consent)assert(d.result?.ok&&d.result.rev===d.rev,conflict);
+    tx.set(job,{uid,paper,rev,action,consent,state:'queued',submitted:stamp()});
+    tx.update(ref,{status:action,rev,updated:stamp()});
+  });
 }
 
 async function transition(ref,check,from,to,revision){
@@ -176,6 +198,7 @@ export function setupAccount({$,el,btn,notice,api,local,post,subject,title,refre
   let auth,db,roleStop,stop,account,epoch=0,busy=false;
   window.addEventListener('beforeunload',e=>{if(busy){e.preventDefault();e.returnValue='';}});
   function reset(){
+    $('admitConfirm').close();$('admitReport').textContent='';$('admitCommit').onclick=null;
     epoch++;roleStop?.();stop?.();roleStop=stop=account=null;revoke();
     panel.hidden=true;rows.replaceChildren();info.textContent='';tell('');
     refreshShelf();
@@ -259,6 +282,7 @@ export function setupAccount({$,el,btn,notice,api,local,post,subject,title,refre
   function accountRow(session,ref,head){
     const row=el('div',null,'draft'),desc=el('div'),tools=el('div',null,'tools');
     const stage={ready:head.number+'번 문항',uploading:'전송 미완료 · 원본 PC에서 재시도',
+      verifying:'전체 검증 요청됨',registering:'문항집 등록 요청됨',registered:'표준 문항집 등록 완료',
       frozen:'원본 PC에서 가져오기 진행 중',deleting:'삭제 미완료'}[head.status];
     const when=head.updated.toDate().toLocaleString('ko-KR',{dateStyle:'medium',timeStyle:'short'});
     const s=subject(head.sid);
@@ -266,6 +290,27 @@ export function setupAccount({$,el,btn,notice,api,local,post,subject,title,refre
     const meter=el('div',null,'meter'),bar=el('progress');
     bar.max=head.count;bar.value=head.done;bar.setAttribute('aria-label','계정 검토 완료');
     meter.append(bar,el('span',head.done+' / '+head.count+'문항'));
+    const result=head.result?.rev===head.rev?head.result:null;
+    if(['verifying','registering'].includes(head.status)){
+      desc.append(el('small','완료되면 여기에 결과가 표시됩니다. 창을 닫아도 됩니다. 미니PC가 꺼져 있으면 켜질 때까지 기다립니다.'));
+      tools.append(btn('대기 취소',()=>act(session,async({check})=>{
+        try{await requestAdmission(ref,check,head.rev,'cancel');}
+        catch(e){if(e.code!=='permission-denied')throw e;tell('이미 처리를 시작했거나 권한이 변경됐습니다. 처리 결과를 확인하세요.','warn');}
+      })));
+      row.append(desc,meter,tools);return row;
+    }
+    if(head.status==='registered'){
+      desc.append(el('small',result.documentId+' · 미니PC에 등록했습니다. 공개 배포는 별도입니다.'));
+      tools.append(btn('완료 기록 지우기',()=>act(session,async({check})=>{
+        if(confirm('등록된 문항은 유지하고 검토함의 완료 기록만 지울까요?'))await purge(ref,check,head);
+      })));
+      row.append(desc,meter,tools);return row;
+    }
+    if(head.status==='ready'&&result?.error)desc.append(el('small',result.error,'admitError'));
+    if(head.status==='ready'&&result?.ok){
+      desc.append(el('small','전체 검증 통과 · '+result.pages+'쪽 · '+result.count+'문항','admitSuccess'));
+      tools.append(btn('등록 내용 확인',()=>confirmAdmission(session,ref,head),'primary'));
+    }
     tools.append(btn(head.status==='deleting'?'삭제 재시도':'계정 사본 삭제',()=>act(session,async({check})=>{
       if(!confirm('「'+head.source+'」의 계정 사본과 검토 이미지를 삭제할까요? 계정에서 수정한 내용은 복구할 수 없습니다. 원본 PC의 동기화 시작 전 사본은 유지됩니다.'))return;
       await purge(ref,check,head);
@@ -274,8 +319,23 @@ export function setupAccount({$,el,btn,notice,api,local,post,subject,title,refre
       tell('검토 내용을 불러오고 있습니다…');
       const data=await load(ref,check);
       check();tell('');await open(remoteSession(ref,check,data.head,data.items));
-    }),'primary'));
+    }),result?.ok?'':'primary'));
     row.append(desc,meter,tools);return row;
+  }
+  function confirmAdmission(session,ref,head){
+    const {documentId,count,graded,written,ox,pages}=head.result;
+    $('admitReport').textContent=head.source+' · '+documentId+' · '+pages+'쪽\n전체 '+count+
+      '문항 · 자동 채점 '+graded+' · 주관식 '+written+' · O/X '+ox+' · 채점 보류 '+(count-graded-written-ox);
+    const dialog=$('admitConfirm'),consent=$('admitConsent'),commit=$('admitCommit');
+    consent.checked=false;commit.disabled=true;
+    consent.onchange=()=>{commit.disabled=!consent.checked;};
+    $('admitCancel').onclick=()=>dialog.close();
+    commit.onclick=()=>{
+      if(!consent.checked)return;
+      dialog.close();
+      act(session,({check})=>requestAdmission(ref,check,head.rev,'registering'));
+    };
+    dialog.showModal();
   }
   async function share(session,d){
     const {check,papers,uid}=session;
@@ -327,7 +387,7 @@ export function setupAccount({$,el,btn,notice,api,local,post,subject,title,refre
         const result=await read(papers.doc(d.channel));check();assert(!result.exists,conflict);
         await post('exam-unlink',{id:d.id,channel:d.channel,uid});
       })));
-    }else buttons.append(el('small','계정 사본을 삭제 중입니다.'));
+    }else buttons.append(el('small',head.status==='deleting'?'계정 사본을 삭제 중입니다.':'계정 검토함에서 처리 중입니다.'));
   }
   return {start,reset,localActions};
 }

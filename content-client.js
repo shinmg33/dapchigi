@@ -28,7 +28,15 @@
   const config = window.DAPCHIGI_CLOUD;
   const cacheKey = `sch.content.corrections.v1.${config?.projectId || 'local'}`;
   let hasBaseline = false;
-  let db, auth, roleStop, serial = 0, roleSerial = 0;
+  let db, auth, roleStop, roleSerial = 0, cacheTimer;
+  const metrics={full:0,changes:0,checked:0,documents:0,firstMs:null,lastMs:0};
+  const started=Date.now();
+  function saveCache(){
+    if(cacheTimer)clearTimeout(cacheTimer);
+    cacheTimer=null;
+    try {localStorage.setItem(cacheKey,JSON.stringify([...corrections.values()]));} catch {}
+  }
+  window.addEventListener?.('pagehide',()=>{if(cacheTimer)saveCache();});
   const state = {user:null, admin:false, connected:false, status:'정정 내용 확인 중'};
   const notify = () => window.dispatchEvent(new CustomEvent('sch:content-state', {detail:{...state}}));
   const stamp = () => firebase.firestore.FieldValue.serverTimestamp();
@@ -46,26 +54,33 @@
   // A timestamp, a new revision number or an inactive draft doesn't change what the student reads.
   const visibleCorrection = d => d?.enabled
     ? JSON.stringify([d.stem,d.choices,d.stemMissing,d.explanation,d.reason,d.references,d.answerMode,d.answers,d.reporterName,d.editorName,d.figure,d.answerFigure]) : null;
-  async function apply(rows, persist = false) {
-    const run = ++serial, next = new Map();
-    await Promise.all(rows.map(async d => {
-      const id = C.key(d.sid, d.no), q = originals.get(id);
-      if (q && C.valid(d, q, await getHash(id))) next.set(id, d);
+  async function apply(rows, persist = false, delta=false) {
+    const next = new Map(), touched=new Set();
+    await Promise.all(rows.map(async row => {
+      const d=persist?row.value:row;
+      const id=persist?row.id:C.key(d.sid,d.no),q=originals.get(id);
+      if(!q)return;
+      touched.add(id);
+      if(!d||C.key(d.sid,d.no)!==id)return;
+      if(persist)metrics.checked++;
+      if (C.valid(d, q, await getHash(id))) next.set(id, d);
     }));
-    if (run !== serial) return;
     const changed = [];
     let visibleChange = false;
-    for (const id of new Set([...corrections.keys(), ...next.keys()])) {
+    for (const id of delta?touched:new Set([...corrections.keys(), ...next.keys()])) {
       const old = corrections.get(id), d = next.get(id);
       if (JSON.stringify(old) === JSON.stringify(d)) continue;
       if (visibleCorrection(old) !== visibleCorrection(d)) visibleChange = true;
       const q = questions.get(id);
       const previousGrading=q.gradingVersion;
       Object.assign(q, C.effective(originals.get(id), d));
+      if(d)corrections.set(id,d);else corrections.delete(id);
       changed.push({sid:q.sid,no:q.no,gradingChanged:previousGrading!==q.gradingVersion});
     }
-    corrections.clear(); for (const [id,d] of next) corrections.set(id,d);
-    if (persist) { try { localStorage.setItem(cacheKey, JSON.stringify(rows)); } catch {} }
+    if(persist&&(!delta||changed.length)){
+      if(!delta||corrections.size<100)saveCache();
+      else cacheTimer??=setTimeout(saveCache,250);
+    }
     if (changed.length) window.dispatchEvent(new CustomEvent('sch:content-changed', {detail:changed}));
     // Restoring the local cache or first-ever sync is not a new correction.
     if (persist && hasBaseline && visibleChange) window.dispatchEvent(new Event('sch:corrections-applied'));
@@ -93,7 +108,7 @@
       let extra={};
       if(previous){
         const old=await readCurrent(tx,ref,previous);
-        if(old.uid!==uid||old.approvalRequested||old.vote||!followUp?.trim()||followUp.length>4000)
+        if(old.uid!==uid||!C.reportState(old).canFollowUp||!followUp?.trim()||followUp.length>4000)
           throw Error('추가 설명을 확인하고 최신 제보를 다시 열어 주세요.');
         extra={followUp:followUp.trim(),previousNote:old.moderatorNote||old.previousNote||''};
         if(suggestion)extra.suggestion=C.normalize(suggestion,originals.get(C.key(q.sid,q.no)).choices.length);
@@ -132,13 +147,10 @@
   }
   function writeRevision(tx,uid,base,version,patch,enabled,credit={},report){
     checkOwner(uid);
-    const {ref,basis,revision}=version;
-    const value={...C.normalize(patch,base.choices.length),sid:base.sid,no:String(base.no),
-      basis,enabled,revision:revision+1,updatedAt:stamp(),...credit};
-    if(!C.valid(value,base,basis))throw Error('현재 문항과 맞지 않는 수정입니다. 보기와 정답을 다시 확인해 주세요.');
+    const {ref}=version;
+    const {value,history}=C.revisionPair(base,version,patch,enabled,credit,uid,stamp(),report&&reportId(report));
     tx.set(ref,value);
-    tx.set(ref.collection('history').doc(String(value.revision)),{
-      correction:value,editorUid:uid,updatedAt:stamp(),...(report?{reportId:reportId(report)}:{})});
+    tx.set(ref.collection('history').doc(String(value.revision)),history);
     return value.revision;
   }
   async function saveCorrection(q,draft,revision,enabled=true){
@@ -160,7 +172,7 @@
     const uid=signedIn(true),ref=db.doc('reports/'+id);
     await db.runTransaction(async tx=>{
       const old=await readCurrent(tx,ref,r);
-      if(old.approvalRequested||old.automation?.phase==='approval'||!note.trim()||note.length>1000)
+      if(C.reportState(old).locked||!note.trim()||note.length>1000)
         throw Error('제보 상태와 추가 질문을 확인해 주세요.');
       checkOwner(uid);
       tx.update(ref,{status:'reviewing',moderatorNote:note.trim(),automation:{phase:'clarify'},updatedAt:stamp()});
@@ -177,7 +189,7 @@
     if(q!==base)throw Error('제보와 문항이 일치하지 않습니다.');
     await db.runTransaction(async tx=>{
       const old=await readCurrent(tx,ref,r);
-      if(!['open','reviewing'].includes(old.status)||old.automation?.phase==='approval')
+      if(!C.reportState(old).canPropose)
         throw Error('현재 수정안을 보낼 수 없는 제보입니다.');
       const version=await readVersion(tx,base,revision);
       const proposal=manualProposal(base,version,draft,C.reportCategory(old.category,old.message));
@@ -187,13 +199,27 @@
         previousNote:old.moderatorNote||old.previousNote||'',moderatorNote:'',updatedAt:stamp()});
     });
   }
+  async function submitVote(r,vote){
+    const {auth,db,state}=this,uid=state.user?.uid;
+    const current=()=>uid&&uid===auth?.currentUser?.uid&&uid===state.user?.uid;
+    if(!current()||r.uid!==uid||!C.reportState(r).canRespond||r.proposal.manual||!['O','X'].includes(vote))
+      throw Error('제보를 다시 확인해 주세요.');
+    const ref=db.doc('reports/'+reportId(r));
+    await db.runTransaction(async tx=>{
+      const old=(await tx.get(ref)).data();
+      if(!current()||!old||reportId(old)!==reportId(r)||!C.reportState(old).canRespond||
+         !old.lastSubmittedAt?.isEqual(r.lastSubmittedAt)||!sameFields(old.proposal,r.proposal))
+        throw Error('이미 응답했거나 수정안이 바뀌었어요. 최신 상태를 확인해 주세요.');
+      const time=stamp();
+      tx.update(ref,{vote,voteId:old.proposal.id,votedAt:time,updatedAt:time});
+    });
+  }
   async function respondToProposal(r,vote){
     const uid=signedIn(),ref=db.doc('reports/'+reportId(r));
     if(r.uid!==uid||!['O','X'].includes(vote))throw Error('제보자 계정과 수정안을 다시 확인해 주세요.');
     return db.runTransaction(async tx=>{
       const old=await readCurrent(tx,ref,r),p=old.proposal;
-      if(old.uid!==uid||old.status!=='reviewing'||old.automation?.phase!=='approval'||old.approvalRequested!==false||
-          old.moderatorNote!==''||'vote' in old||p?.manual!==true||!sameFields(p,r.proposal)||
+      if(old.uid!==uid||!C.reportState(old).manualVote||old.approvalRequested!==false||!sameFields(p,r.proposal)||
           old.reporterName!==r.reporterName)throw Error('수정안을 다시 확인해 주세요.');
       checkOwner(uid);
       if(vote==='X'){
@@ -221,11 +247,8 @@
   }
   async function activeOffer(tx,uid,ref,r,publishing=false){
     const old=await readCurrent(tx,ref,r);
-    const phase=old.automation?.phase;
-    const pending=phase==='approval'||(publishing&&phase==='admin');
-    const fresh=publishing&&phase==='decision';
-    if(old.uid!==uid||old.status!=='reviewing'||old.moderatorNote!==''||old.approvalRequested||
-      (!fresh&&(!pending||!old.proposal?.id||'vote' in old||'voteId' in old||'votedAt' in old))||
+    const flow=C.reportState(old);
+    if(old.uid!==uid||!(publishing?flow.canEditOffer:flow.canHandoff)||
       ['category','message','reporterName','moderatorNote','followUp','suggestion','automation','proposal',
         'approvalRequested','vote','voteId','votedAt']
         .some(k=>!sameFields(old[k],r[k])))throw Error('제보 상태가 바뀌었어요. 최신 수정안을 다시 확인해 주세요.');
@@ -304,7 +327,7 @@
       const old=await readCurrent(tx,ref,r);
       const fields=['category','message','reporterName','moderatorNote','followUp','suggestion','automation',
         'proposal','approvalRequested','vote','voteId','votedAt'];
-      if(!['open','reviewing'].includes(old.status)||fields.some(k=>!sameFields(old[k],r[k])))
+      if(!C.reportState(old).canPublish||fields.some(k=>!sameFields(old[k],r[k])))
         throw Error('제보 상태가 바뀌었어요. 최신 내용을 다시 확인해 주세요.');
       const version=await readVersion(tx,base,revision);
       const proposal=manualProposal(base,version,draft,C.reportCategory(old.category,old.message));
@@ -318,7 +341,7 @@
     return db.runTransaction(async tx=>{
       const old=await readCurrent(tx,ref,r),p=old.proposal;
       const version=await readVersion(tx,base,revision);
-      if(q!==base||!old.approvalRequested||old.automation?.phase!=='requested'||!p?.manual||
+      if(q!==base||!C.reportState(old).legacy||
         p.basis!==version.basis||p.revision!==revision||
         JSON.stringify(C.normalize(draft,base.choices.length))!==JSON.stringify(C.normalize(p.patch,base.choices.length)))
         throw Error('승인 이후 문항이나 수정안이 바뀌었습니다. 최신 문항에서 다시 승인을 요청하세요.');
@@ -334,7 +357,7 @@
       if(!report.exists)throw new Error('제보를 찾을 수 없습니다.');
       const old=report.data(),note=moderatorNote.trim();
       checkOwner(uid);
-      if(old.approvalRequested||old.automation?.phase==='approval'||(status==='resolved'&&old.status!=='resolved'))
+      if(C.reportState(old).locked||(status==='resolved'&&old.status!=='resolved'))
         throw Error('수정안을 게시해야 문항 반영으로 표시됩니다.');
       if(previous&&(!previous.lastSubmittedAt.isEqual(old.lastSubmittedAt)||previous.status!==old.status||previous.moderatorNote!==old.moderatorNote))
         throw new Error('제보가 변경됐습니다. 작성한 답변을 복사하고 새로 불러와 확인해 주세요.');
@@ -344,9 +367,9 @@
     });
   }
   const api = window.SCHContent = {state, questions, originals, corrections, login, errorMessage, submitReport, saveCorrection, moderate,
-    followUp,editQuestion,requestDetails,sendProposal,respondToProposal,publishReviewed,publishAsAdmin,
+    followUp,editQuestion,requestDetails,sendProposal,submitVote,respondToProposal,publishReviewed,publishAsAdmin,
     publishReporterEdit,deferToAdmin,
-    get db(){return db;}, get auth(){return auth;}, getHash};
+    metrics,get db(){return db;}, get auth(){return auth;}, getHash};
   api.ready = (async () => {
     try {
       const cached = JSON.parse(localStorage.getItem(cacheKey));
@@ -364,12 +387,26 @@
           if (run === roleSerial) {state.admin=s.exists && s.data().active === true; notify();}
         },()=>{if(run===roleSerial){state.admin=false;notify();}});
       });
-      db.collection('corrections').onSnapshot({includeMetadataChanges:true}, async snapshot => {
-        if (snapshot.metadata.fromCache||snapshot.metadata.hasPendingWrites) return;
-        await apply(snapshot.docs.map(d=>d.data()), true);
-        state.connected=true; state.status='정정 내용 최신'; notify();
+      let reconcile=true, tail=Promise.resolve();
+      db.collection('corrections').onSnapshot({includeMetadataChanges:true}, snapshot => {
+        // Changes are relative to the preceding snapshot, even if it was
+        // pending or cache-only. Reconcile after any such gap, in order.
+        tail=tail.then(async()=>{
+          if(snapshot.metadata.fromCache||snapshot.metadata.hasPendingWrites){reconcile=true;return;}
+          const start=Date.now();
+          const rows=reconcile?snapshot.docs.map(d=>({id:d.id,value:d.data()})):
+            snapshot.docChanges().map(c=>({id:c.doc.id,value:c.type==='removed'?null:c.doc.data()}));
+          if(reconcile)metrics.full++;else metrics.changes+=rows.length;
+          metrics.documents+=rows.length;
+          await apply(rows,true,!reconcile);
+          reconcile=false;
+          metrics.firstMs??=Date.now()-started;
+          metrics.lastMs=Date.now()-start;
+          state.connected=true; state.status='정정 내용 최신'; notify();
+        }).catch(()=>{reconcile=true;state.connected=false;state.status='정정 자료 재확인 대기';notify();});
+        return tail;
       },()=>{state.connected=false;state.status='정정 서버 연결 대기 · 저장된 내용 사용 중';notify();});
-      window.addEventListener('offline',()=>{state.connected=false;state.status='오프라인 · 저장된 정정 내용 사용 중';notify();});
+      window.addEventListener('offline',()=>{reconcile=true;state.connected=false;state.status='오프라인 · 저장된 정정 내용 사용 중';notify();});
     } catch { state.status='정정 서버 연결 대기 · 저장된 내용 사용 중'; notify(); }
   })();
 })();

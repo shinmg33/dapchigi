@@ -17,7 +17,7 @@ with tempfile.TemporaryDirectory() as tmp:
         'Title','Q1. Which token?', '(1) Green','(2) Blue','Answer: 2',
         'Q2. Short answer: write this code.', 'Answer: code',
         'Q3. Which token is next?', '(1) Amber','(2) Red','Answer: 1 or 2'])
-    with bank_editor.editor(draft_dir=Path(tmp)/'private') as server:
+    with bank_editor.editor(draft_dir=Path(os.environ.get('SCH_TEST_DRAFTS',Path(tmp)/'private'))) as server:
         threading.Thread(target=server.serve_forever,daemon=True).start()
         try:
             env=dict(os.environ,SCH_TEST_URL=bank_editor.address(server),SCH_TEST_PDF=str(pdf))

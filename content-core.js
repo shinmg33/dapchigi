@@ -3091,6 +3091,42 @@
       flag:ungraded ? true : replace ? false : base.flag,
       adminCorrection:active?.stem&&active.stem!==stem&&!labelOnly?{...active,stem}:active};
   }
-  return {occupationalIndex,collapseOccupational,key, validId, reference, normalize, basis, valid, effective, categories, reportCategory, statuses,validFigure,hiddenFigure,figurePage,answerFigurePage,sourceQuestion,
+  // Pure policy shared by the inbox, administrator and background publisher.
+  // A new submission wins over any phase left on the old report.
+  function reportState(r,usable=!!r?.proposal?.id){
+    const phase=r?.automation?.phase, reviewing=r?.status==='reviewing';
+    const unresolved=reviewing||r?.status==='open';
+    const requested=reviewing&&!!r.approvalRequested;
+    const pending=reviewing&&!requested&&phase==='approval';
+    const offer=pending&&r.moderatorNote===''&&!!r.proposal?.id&&usable;
+    const voted=!!r&&['vote','voteId','votedAt'].some(k=>Object.hasOwn(r,k));
+    const validVote=offer&&r.voteId===r.proposal.id&&['O','X'].includes(r.vote);
+    const delegated=reviewing&&phase==='admin'&&!requested;
+    const manual=r?.proposal?.manual===true;
+    let stage='open';
+    if(r?.status==='resolved')stage=phase==='applied'?'applied':'resolved';
+    else if(r?.status==='dismissed')stage='dismissed';
+    else if(requested)stage='requested';
+    else if(reviewing){
+      if(delegated||phase==='clarify')stage=phase;
+      else if(r.moderatorNote)stage='answered';
+      else if(offer&&!voted)stage='approval';
+      else if(validVote)stage=r.vote==='O'?'agreed':'held';
+      else stage=['changes','review','write','decision','retry'].includes(phase)?phase:'reviewing';
+    }else if(r?.followUp)stage='followed';
+    return {stage,pending,requested,unresolved,delegated,offer,canRespond:offer&&!voted,
+      canHandoff:offer&&!voted,canFollowUp:!!r&&!requested&&!voted,
+      canPublish:unresolved,canPropose:unresolved&&phase!=='approval',locked:phase==='approval'||!!r?.approvalRequested,
+      canEditOffer:reviewing&&!requested&&r.moderatorNote===''&&(phase==='decision'||!voted&&(offer||delegated&&!!r.proposal?.id)),
+      legacy:requested&&phase==='requested'&&manual,
+      workerVote:validVote&&!manual,manualVote:offer&&!voted&&manual};
+  }
+  function revisionPair(base,version,patch,enabled,credit,editorUid,updatedAt,reportId){
+    const value={...normalize(patch,base.choices.length),sid:base.sid,no:String(base.no),
+      basis:version.basis,enabled,revision:version.revision+1,updatedAt,...credit};
+    if(!valid(value,base,version.basis))throw Error('현재 문항과 맞지 않는 수정입니다. 보기와 정답을 다시 확인해 주세요.');
+    return {value,history:{correction:value,editorUid,updatedAt,...(reportId?{reportId}:{})}};
+  }
+  return {reportState,revisionPair,occupationalIndex,collapseOccupational,key, validId, reference, normalize, basis, valid, effective, categories, reportCategory, statuses,validFigure,hiddenFigure,figurePage,answerFigurePage,sourceQuestion,
     restoreExams, alignExamLabel, MISSING_STEM, missingPrompt, splitStatements, readingId, fixedChoices, explanationOf, comparePatch, detachedChoice, spacingDraft, questionText};
 });

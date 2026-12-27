@@ -31,6 +31,7 @@ jobs:
           PY
       - run: npm ci --no-audit --no-fund
       - run: python3 -m pip install -r requirements.txt
+      - run: npm install --prefix tools/review-worker --ignore-scripts --no-audit --no-fund --no-package-lock
       - run: npm test
       - name: Check report dialog
         run: node tests/browser-report-progress.cjs
@@ -43,7 +44,7 @@ jobs:
         run: |
           python3 -u tools/dev.py --port 8770 &
           export DAPCHIGI_BASE_URL=http://127.0.0.1:8770/dapchigi/
-          npx firebase emulators:exec --only auth,firestore --project demo-dapchigi 'node tests/browser-content.cjs && node tests/browser-bank-admin.cjs && python3 tests/exam-sync.py'
+          npx firebase emulators:exec --only auth,firestore --project demo-dapchigi 'node tests/browser-content.cjs && node tests/browser-bank-admin.cjs && node tests/browser-sync.cjs && python3 tests/exam-sync.py && python3 tests/exam-admission.py'
       - name: Check review permissions
         if: always()
         run: |

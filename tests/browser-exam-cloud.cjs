@@ -118,6 +118,35 @@ const login=async id=>{
     await open(second);
     assert.equal(await second.innerText('#exHeading'),'3번 문항');
     assert.equal(await second.inputValue('#exReason'),'태블릿 검토 사유');
+    if(process.env.SCH_TEST_BANK){
+      await second.click('#exDone');
+      const send=()=>second.locator('#intake').getByRole('button',{name:'전체 검증'}).click();
+      const result=async ok=>{
+        await second.locator('#accountRows').getByText(ok?'전체 검증 통과':'재출제', {exact:false}).first().waitFor({timeout:40000});
+      };
+      await send();
+      await result(false);
+      await open(second);
+      await second.click('#exRepeatBox summary');
+      await second.fill('#exReason','');await second.click('#exDone');
+      await send();await result(true);
+      await pc.close();
+      await second.reload();
+      await second.getByRole('button',{name:'등록 내용 확인'}).click();
+      assert(await second.locator('#admitCommit').isDisabled());
+      await second.check('#admitConsent');await second.click('#admitCommit');
+      await second.locator('#accountRows',{hasText:'등록 요청됨'}).waitFor();
+      await second.close();
+      const resumed=await device();
+      await resumed.locator('#accountRows',{hasText:'표준 문항집 등록 완료'}).waitFor({timeout:170000});
+      await env.withSecurityRulesDisabled(async c=>{
+        const db=c.firestore();
+        for(const key of [paper+'/items',paper+'/crops','examAdmissions'])assert((await getDocs(collection(db,key))).empty);
+      });
+      assert.deepEqual(errors,[]);
+      console.log('Remote verification, correction, confirmation, detached registration and cleanup passed.');
+      return;
+    }
     await role(uid,false);
     await second.locator('#gate').waitFor();
     assert.equal(await second.inputValue('#exStem'),'');

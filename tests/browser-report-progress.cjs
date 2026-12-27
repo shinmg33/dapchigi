@@ -335,7 +335,10 @@ async function test(browser,url){
   assert.equal(await detail.locator('.rp-why a').count(),0);
   // A guest may start a draft before signing in. Both the choice and the
   // private text are restored only for the account that owns the draft.
-  const login=uid=>page.evaluate(id=>window.feed.login(id),uid);
+  const login=async uid=>{
+    await page.waitForFunction(()=>window.feed&&window.SCHDiscussion);
+    await page.evaluate(id=>window.feed.login(id),uid);
+  };
   const capture=async name=>{
     if(process.env.SCH_CAPTURE)await page.screenshot({path:path.resolve(process.env.SCH_CAPTURE,name+'.png')});
   };

@@ -67,7 +67,7 @@ function releaseGuard(read,localVersion,core,repairs,proofreading){
 }
 const checkRelease=releaseGuard(fetch,version,fs.readFileSync(path.join(root,'content-core.js')),
   fs.readFileSync(path.join(root,'reviewed-bank.js')),fs.readFileSync(path.join(root,'proofreading.js')));
-function watch(db,worker,since,send,ready=()=>{}){
+function watch(db,worker,since,send,ready=()=>{},observe){
   // Two reports may progress at once. Claims are acquired after a slot opens
   // so a slow evidence check cannot exhaust the next report's lease.
   const waits=new Map(),stops=[],pending=new Set();
@@ -87,6 +87,16 @@ function watch(db,worker,since,send,ready=()=>{}){
   function monitor(query,handler){
     let initial=true;
     const stop=query.onSnapshot(snap=>{
+      if(handler===report&&observe&&snap.docs){
+        const times=[];
+        for(const doc of snap.docs){
+          const r=doc.data(),state=C.reportState(r),time=r.lastSubmittedAt?.toMillis?.();
+          if(time==null||state.requested||r.proposal?.manual)continue;
+          if(state.workerVote||((worker.includeBacklog||!beforeActivation(r,since))&&
+            (fresh(r)||worker.includeBacklog&&legacyReply(r,since)||['retry','review','write'].includes(state.stage))))times.push(time);
+        }
+        try{observe('snapshot',times);}catch{}
+      }
       for(const change of snap.docChanges()){
         if(change.type!=='removed')handler(change.doc);
       }
@@ -120,9 +130,10 @@ function watch(db,worker,since,send,ready=()=>{}){
       !C.validId(r.sid)||!C.validId(r.no)||id!==r.uid+'~'+C.key(r.sid,r.no))return;
     const replyOnly=worker.includeBacklog&&legacyReply(r,since);
     if(r.moderatorNote&&!replyOnly)return;
-    if(r.approvalRequested||r.proposal?.manual)return;
-    if(r.automation?.phase==='approval'){
-      if(r.vote)schedule('vote:'+id,()=>worker.vote(id));
+    const state=C.reportState(r);
+    if(state.requested||r.proposal?.manual)return;
+    if(state.pending){
+      if(state.workerVote)schedule('vote:'+id,()=>worker.vote(id));
       return;
     }
     const backlog=beforeActivation(r,since);
@@ -146,20 +157,31 @@ function watch(db,worker,since,send,ready=()=>{}){
   });
   return ()=>{stopped=true;stops.forEach(stop=>stop());for(const timer of waits.values())clearTimeout(timer);};
 }
-// Aggregate counts for this run only. No submission text, question number,
-// account, process output or Firestore identifiers are persisted here.
-function observeReviews(save){
-  const totals={started:Date.now(),approval:0,decision:0,duplicate:0,changed:0,retry:0,errors:{}};
+// Restore only allowlisted counters, never report data or identifiers.
+function observeReviews(save,prior={}){
+  const count=x=>Number.isSafeInteger(x)&&x>0?x:0;
+  const phases=['approval','decision','duplicate','changed','retry','conflict'];
+  const totals={started:count(prior?.started)||Date.now(),errors:{}};
+  for(const k of phases)totals[k]=count(prior?.[k]);
   const codes=['auth','limit','timeout','release','image','schema','model','unavailable','unexpected'];
+  for(const k of codes)if(count(prior?.errors?.[k]))totals.errors[k]=prior.errors[k];
+  if(codes.includes(prior?.lastFailure?.cause))totals.lastFailure={at:count(prior.lastFailure.at),cause:prior.lastFailure.cause};
   return (phase,code)=>{
-    if(!['approval','decision','duplicate','changed','retry'].includes(phase))return;
-    totals[phase]++;
+    if(phase==='snapshot'){
+      totals.lastReceived=Date.now();
+      totals.pending=code.length;
+      totals.oldestPendingSince=code.length?code.reduce((a,b)=>Math.min(a,b)):0;
+    }else if(phases.includes(phase)){
+      totals[phase]++;
+      totals.lastOutcome=phase;
+    }else return;
     if(phase==='retry'){
       const cause=codes.includes(code)?code:'unexpected';
       totals.errors[cause]=(totals.errors[cause]||0)+1;
       totals.lastFailure={at:Date.now(),cause};
     }
-    save(JSON.stringify({...totals,lastOutcome:phase,updated:Date.now()}));
+    const updated=Date.now();
+    save(JSON.stringify({...totals,updated,oldestWaitMs:totals.oldestPendingSince?Math.max(0,updated-totals.oldestPendingSince):0}));
   };
 }
 async function start(){
@@ -180,11 +202,13 @@ async function start(){
   const perUser=limit('SCH_REVIEW_PER_USER',defaultLimits.perUser);
   const decide=decideWith(undefined,undefined,media);
   const prepare=process.env.SCH_PC_CACHE==='1'?require('./pc-bank.cjs').prepare:null;
+  const file=path.resolve(root,'../review-outcomes.json');
+  let prior;
+  if(prepare&&process.send)try{prior=JSON.parse(fs.readFileSync(file,'utf8'));}catch{}
   const onOutcome=prepare&&process.send?observeReviews(data=>{
-    const file=path.resolve(root,'../review-outcomes.json');
     fs.writeFileSync(file+'.tmp',data);
     fs.renameSync(file+'.tmp',file);
-  }):undefined;
+  },prior):undefined;
   const worker=queue({db,questions,stamp:()=>FieldValue.serverTimestamp(),time:t=>Timestamp.fromMillis(t),includeBacklog,
     decide:prepare?async(input,...args)=>{await prepare(input.q);return decide(input,...args);}:decide,checkRelease,
     daily,perUser,onOutcome});
@@ -194,7 +218,7 @@ async function start(){
     console.log('Listening for new SCH library reports since '+since.toDate().toISOString()+
       (includeBacklog?' and earlier open or reply-only reports.':'.'));
     if(process.send)process.send({state:'ready',daily,perUser});
-  });
+  },onOutcome);
   process.once('SIGINT',async()=>{stop();await db.terminate();process.exit(0);});
 }
 if(require.main===module&&process.send)process.once('disconnect',()=>process.exit(1));
