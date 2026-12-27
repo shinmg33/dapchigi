@@ -81,6 +81,18 @@ button.row:hover:not(:disabled){background:var(--soft);border-color:var(--line)}
 .tabs button[aria-pressed=true]{color:var(--blue);border-color:var(--blue)}
 .draft{justify-content:space-between;padding:17px 20px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
 .draft small{display:block}
+#examShelf{margin-bottom:20px;padding:17px 21px}
+#examShelf h2{font-size:17px}
+#examRows .draft{padding:15px 0;border:0;gap:12px}
+#examRows .draft+.draft{border-top:1px solid var(--line)}
+#examRows .draft>div:first-child{flex:1;min-width:min(260px,100%)}
+#examRows small{margin-top:3px}
+#examRows progress{accent-color:var(--green);width:110px;height:9px}
+#examRows .meter{display:flex;align-items:center;gap:10px;font-weight:600;font-size:13px;color:var(--green)}
+#examShelfNotice:empty{display:none}
+#examRows .tools button:first-child{color:var(--sub)}
+#examRows .tools button:first-child:hover{color:var(--red)}
+@media(max-width:650px){#examRows .draft{align-items:flex-start;flex-direction:column}#examShelf{padding:15px}}
 .notice{background:var(--pale);color:var(--blue);padding:12px 16px;border-radius:9px;font-size:14px;margin-bottom:18px;white-space:pre-line}
 .notice.ok{background:var(--mint);color:var(--green)}
 .notice.bad{background:var(--blush);color:var(--red)}

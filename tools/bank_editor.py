@@ -9,12 +9,13 @@ import threading
 import webbrowser
 
 if __package__:
-    from . import dev, prepare_bank as build, standard_bank as bank, exam_editor
+    from . import dev, prepare_bank as build, standard_bank as bank, exam_editor, exam_drafts
 else:
     import dev
     import prepare_bank as build
     import standard_bank as bank
     import exam_editor
+    import exam_drafts
 
 PREFIX = dev.APP + '_bank/'
 MAX_BYTES = 512 * 1024
@@ -138,7 +139,8 @@ class Editor(dev.Preview):
             return self.reply(403, dict(error='관리자 실행 창에서 편집기를 다시 열어 주세요.'))
         size = self.headers.get('Content-Length','')
         upload = action == 'exam-upload'
-        limit = exam_editor.MAX_UPLOAD if upload else exam_editor.MAX_REQUEST if exam else MAX_BYTES
+        limit = (exam_editor.MAX_UPLOAD if upload else exam_drafts.MAX_STATE if action=='exam-update'
+                 else exam_editor.MAX_REQUEST if exam else MAX_BYTES)
         if (self.headers.get_content_type() != ('application/pdf' if upload else 'application/json') or
                 not size.isdigit() or len(size)>8 or not 0 < int(size) <= limit or 'Transfer-Encoding' in self.headers):
             return self.reply(400, dict(error='편집안 형식이나 용량을 확인하세요.'))
@@ -150,10 +152,13 @@ class Editor(dev.Preview):
             require(upload or isinstance(body, dict), '편집안 형식이 올바르지 않습니다.')
             if action == 'session':
                 return self.reply(200, dict(ready=True))
+            if action in ('exam-update','exam-drafts'):
+                # SQLite serializes checkpoints independently of page rendering and builds.
+                return self.reply(200,self.server.exam.process(build,action,body))
             if not self.server.busy.acquire(blocking=False):
                 return self.reply(409, dict(error='다른 검증이나 저장이 진행 중입니다. 잠시 후 다시 시도하세요.'))
             try:
-                if exam and action not in ('exam-verify','exam-save'):
+                if exam and action not in ('exam-verify','exam-save','exam-resume','exam-remove','exam-start'):
                     result = self.server.exam.process(build,action,body)
                 else:
                     with build.admission_lock(build.ROOT):
@@ -191,14 +196,14 @@ class Editor(dev.Preview):
         return dict(result, saved=True)
 
 
-def editor(port=0):
+def editor(port=0, *, draft_dir=None):
     server = dev.preview(port, handler=Editor)
     server.bank_host = f'127.0.0.1:{server.server_port}'
     server.token = secrets.token_urlsafe(32)
     server.busy = threading.Lock()
     server.tickets = {}
-    server.exam = exam_editor.Exam()
-    server.app_files.update({'tools/exam-editor.js','tools/exam-editor.css','tools/exam-editor.html'})
+    server.exam = exam_editor.Exam(exam_drafts.Drafts(draft_dir or exam_drafts.directory(build.ROOT)))
+    server.app_files.update({'tools/exam-editor.js','tools/exam-autosave.js','tools/exam-editor.css','tools/exam-editor.html'})
     return server
 
 

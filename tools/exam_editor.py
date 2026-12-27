@@ -1,4 +1,4 @@
-"""Session-only exam staging. Reproduce the source before changing the local bank."""
+"""Stage exam PDFs and reproduce the source before changing the local bank."""
 import base64
 from collections import defaultdict
 from io import BytesIO
@@ -22,6 +22,7 @@ require, digest, canonical = registry.require, registry.digest, registry.canonic
 MAX_UPLOAD = 64 * 1024 * 1024
 MAX_REQUEST = 8 * 1024 * 1024
 ACTIONS = {'exam-upload', 'exam-page', 'exam-extract', 'exam-verify', 'exam-save', 'exam-discard'}
+ACTIONS.update({'exam-start','exam-drafts','exam-resume','exam-update','exam-remove'})
 # Extra conventions are suggestions only. The CLI's unattended classifier stays conservative.
 PLAIN = re.compile(r'^(?:\[?(?:문항|문제|문|Q)\s*)?([1-9]\d{0,5})\s*(?:번[.):]?|[.)\]])\s*(?!\d)(.+)$')
 KEY = re.compile(r'^(정\s*답|답안?|answer|key)\s*(?:[):：.]|\s+(?=[①-⑩\d]))\s*(.*)$', re.I)
@@ -388,22 +389,78 @@ def install(build,record,media):
 
 
 class Exam:
-    """One private, in-memory upload per launched local editor."""
-    def __init__(self):
-        self.raw = self.pages = self.job = self.ticket = None
+    """One active renderer. Saved reviews outlive the renderer and the launch secret."""
+    def __init__(self,drafts=None):
+        self.drafts=drafts
+        self.clear()
+
+    def clear(self):
+        self.raw = self.pages = self.job = self.ticket = self.sha = self.key = None
+
+    def activate(self,raw,pages,job,key=None):
+        self.raw,self.pages,self.sha=raw,pages,digest(raw)
+        self.job,self.ticket,self.key=job,None,key
+        return dict(job=job,pages=[{k:p[k] for k in ('size','parts','caution')} for p in pages])
+
+    def resume(self,build,key):
+        raw,state,rev,updated=self.drafts.read(key)
+        sha=digest(raw)
+        require(all(d.get('sha256')!=sha for d in bank.read(build.ROOT/'bank/sources.json').values()),
+                '이미 등록된 PDF입니다. 문항집을 확인하고 검토 사본은 삭제하세요.')
+        pages=read_pages(raw)
+        require([p['size'] for p in pages]==state['sizes'],'저장 당시와 원문 크기가 다릅니다. PDF 판독 환경을 확인하세요.')
+        items=[]
+        if state['basis']:
+            base=state['basis']
+            meta=metadata(base['meta'],sha,build.ROOT)
+            groups=group_pages(pages,base['layout'],meta)
+            for edit in state['edits']:
+                n=edit['number']
+                item=candidate(n,groups[n])
+                require(item['draft']['basis']==edit['basis'],
+                        f'{n}번 원문 판독 결과가 바뀌었습니다. 기존 검토본을 보존했습니다. PDF 판독 환경을 확인하세요.')
+                item['original'],item['draft']=item['draft'],edit
+                items.append(item)
+        job=secrets.token_urlsafe(24)
+        self.drafts.claim(key,rev,job)
+        session=self.activate(raw,pages,job,key)
+        return dict(session,id=key,updated=updated,items=items,
+                    **{k:state[k] for k in ('step','meta','form','layout','pg','pos')})
 
     def process(self,build,action,body):
+        if action=='exam-drafts':
+            return dict(drafts=self.drafts.list())
+        if action=='exam-resume':
+            return self.resume(build,body['id'])
+        if action=='exam-remove':
+            self.drafts.remove(body['id'],body['rev'])
+            if self.key==body['id']:
+                self.clear()
+            return dict(removed=True)
+        if action=='exam-update':
+            if 'meta' in body:
+                metadata(body['meta'],'',build.ROOT)
+            return self.drafts.update(body)
         if action=='exam-upload':
             sha = digest(body)
             require(all(d.get('sha256')!=sha for d in bank.read(build.ROOT/'bank/sources.json').values()),
                     '이미 등록한 시험지입니다. 문항집에서 기존 시험을 검색하세요.')
-            pages = read_pages(body)
-            self.raw,self.pages,self.sha = body,pages,sha
-            self.job,self.ticket = secrets.token_urlsafe(24),None
-            return dict(job=self.job,pages=[{k:p[k] for k in ('size','parts','caution')} for p in pages])
-        require(self.job and body['job']==self.job, '시험지 세션이 바뀌었습니다. PDF를 다시 올려 주세요.')
+            require(not self.drafts or not self.drafts.exists(sha),
+                    '이미 검토 중인 PDF입니다. 문항 목록에서 이어서 검토해 주세요.')
+            return self.activate(body,read_pages(body),secrets.token_urlsafe(24))
+        require(self.job and body['job']==self.job, '시험지 세션이 바뀌었습니다. 목록에서 이어서 검토해 주세요.')
+        if action=='exam-start':
+            metadata(body['meta'],self.sha,build.ROOT)
+            # The browser represents integral coordinates as integers, including in
+            # the evidence digest calculated at extraction. Preserve that encoding.
+            require(body['layout']==[p['parts'] for p in self.pages],'처음 추출한 영역을 확인하세요.')
+            state=dict(step=1,pg=0,pos=0,meta=body['meta'],form=body['form'],basis=None,edits=[],
+                       layout=body['layout'],sizes=[p['size'] for p in self.pages])
+            result=self.drafts.create(self.job,self.raw,state)
+            self.key=result['id']
+            return result
         if action=='exam-discard':
-            self.__init__()
+            self.clear()
             return dict(discarded=True)
         if action=='exam-page':
             idx = body['page']
@@ -415,6 +472,8 @@ class Exam:
             groups=group_pages(self.pages,body['layout'],meta)
             return dict(documentId=meta['documentId'],items=[candidate(n,groups[n]) for n in meta['numbers']])
         review=body['review']
+        if self.drafts:
+            self.drafts.check(self.key,self.job,review)
         stamp=digest(canonical(review))
         if action=='exam-verify':
             self.ticket=None
@@ -431,5 +490,11 @@ class Exam:
         record,media=plan(build.ROOT,self.sha,read_pages(self.raw,replay=self.pages),review)
         require(record['receiptSha256']==previous[2],'원문 재검사 결과가 다릅니다. 다시 추출하세요.')
         install(build,record,media)
-        self.__init__()
-        return dict(saved=True,documentId=record['documentId'],count=len(record['items']))
+        result=dict(saved=True,documentId=record['documentId'],count=len(record['items']))
+        if self.key:
+            try:
+                self.drafts.finish(self.key)
+            except ValueError:
+                result['cleanupPending']=True
+        self.clear()
+        return result

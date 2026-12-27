@@ -1,5 +1,26 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),F=require('../bank-form.js');
+
+test('closing a review sends all unacknowledged edits even while a previous checkpoint is pending',async()=>{
+  const {autosave}=await import('../tools/exam-autosave.js');
+  const events=[],writes=[],pending=[];
+  const save=autosave({job:'test',snapshot:dirty=>({fields:[...dirty.keys()]}),
+    indicator:state=>events.push(state),
+    post:(action,body,keep)=>new Promise(resolve=>{writes.push({body,keep});pending.push(resolve);})});
+  save.mark('edits:0');
+  await Promise.resolve();
+  save.mark('edits:1');
+  save.mark('edits:1');
+  save.mark('layout:0');
+  save.leaving();save.leaving();
+  assert.equal(writes.length,2);
+  assert.equal(writes[1].keep,true);
+  assert.equal(writes[1].body.seq,4);
+  assert.deepEqual(writes[1].body.fields,['edits:0','edits:1','layout:0']);
+  pending[1]({seq:4});pending[0]({seq:4});
+  await save.flush();assert.equal(events.at(-1),'ok');
+  save.stop();
+});
 const region={page:1,src:'p1.webp',size:[200,300],rect:[0,10,200,100]};
 const doc='fixture.pdf',docs={[doc]:{pages:[region.src]}};
 const fields={section:'예방의학',source:'연습 시험',year:2025,stem:'Choose a letter.',choices:['A','B','C'],

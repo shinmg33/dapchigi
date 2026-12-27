@@ -2,6 +2,8 @@
 import json
 import os
 import hashlib
+import sqlite3
+from contextlib import closing
 from pathlib import Path
 import runpy
 import subprocess
@@ -13,11 +15,12 @@ release = runpy.run_path(str(PROJECT/'tests/pdf-intake-release.py'))
 serve = """
 from tools import bank_editor
 import os,threading,subprocess
-with bank_editor.editor() as server:
+with bank_editor.editor(draft_dir=os.environ['SCH_TEST_DRAFTS']) as server:
     threading.Thread(target=server.serve_forever,daemon=True).start()
     try:
         env=dict(os.environ,SCH_TEST_URL=bank_editor.address(server))
-        subprocess.run(['node','tests/browser-bank-editor.cjs'],check=True,env=env)
+        if env['SCH_TEST_PHASE']=='start':
+            subprocess.run(['node','tests/browser-bank-editor.cjs'],check=True,env=env)
         subprocess.run(['node','tests/browser-exam-editor.cjs'],check=True,env=env)
     finally:
         server.shutdown()
@@ -36,7 +39,14 @@ def main():
             'Q2. Short answer: write the fixture token.', 'Answer: alpha',
             'Q3. Which other color?', '(1) White', '(2) Black', 'Answer: 1 or 2'])
         env['SCH_EXAM_PDF'] = str(pdf)
-        subprocess.run([sys.executable,'-B','-c',serve], cwd=root, env=env, check=True)
+        env['SCH_TEST_DRAFTS'] = str(Path(temp)/'private-drafts')
+        for phase in ('start','resume'):
+            subprocess.run([sys.executable,'-B','-c',serve], cwd=root,
+                           env=dict(env,SCH_TEST_PHASE=phase), check=True)
+            with closing(sqlite3.connect(Path(env['SCH_TEST_DRAFTS'])/'reviews.sqlite3')) as db:
+                for table in ('sources','reviews'):
+                    assert db.execute(f'SELECT count(*) FROM {table}').fetchone()[0] == int(phase=='start')
+        assert not list(root.rglob('reviews.sqlite3*'))
         before = json.loads((PROJECT/'bank/manifest.json').read_bytes())
         after = json.loads((root/'bank/manifest.json').read_bytes())
         assert after['count'] == before['count']+4

@@ -78,9 +78,9 @@
     $('flagged').textContent='원문 확인 '+count(inspection.review);
   }
   $('flagged').onclick=()=>{flagged=!flagged;press('flagged',flagged);page=1;render();};
-  async function post(action,body={}){
+  async function post(action,body={},keepalive=false){
     const upload=action==='exam-upload';
-    const res=await fetch('_bank/'+action,{method:'POST',cache:'no-store',redirect:'error',credentials:'omit',
+    const res=await fetch('_bank/'+action,{method:'POST',cache:'no-store',redirect:'error',credentials:'omit',keepalive,
       headers:{'Content-Type':upload?'application/pdf':'application/json','X-SCH-Editor':token},body:upload?body:JSON.stringify(body)});
     if(!res.headers.get('content-type')?.includes('application/json'))throw Error('로컬 편집기 실행 창을 다시 열어 주세요.');
     const result=await res.json();
@@ -111,14 +111,16 @@
     if(local){
       $('exit').href='index.html';$('exit').textContent='문제풀이 ↗';$('exit').target='_blank';
       $('home').href='bank-editor.html';
+      refreshShelf();
     }
     if(!rows.length)buildIndex();
     const exam=local&&sessionStorage.getItem('sch.exam.saved');
     if(exam){
       sessionStorage.removeItem('sch.exam.saved');
-      const {documentId,count}=JSON.parse(exam);
+      const {documentId,count,cleanupPending}=JSON.parse(exam);
       $('search').value=documentId;
       notice('banner','시험지 '+count+'문항을 표준 문항집에 등록했습니다. 전체 빌드와 검증을 통과했습니다. 운영에는 게시되지 않았습니다.','ok');
+      if(cleanupPending)notice('banner','시험지를 등록했습니다. 검토 사본 정리에 실패했습니다. 목록에서 해당 사본을 삭제해 주세요.','warn');
     }
     const saved=local&&sessionStorage.getItem('sch.bank.saved');
     if(saved){
@@ -644,20 +646,56 @@
     }catch(e){if(run===generation)list.replaceChildren(el('p',errorText(e),'empty'));}
   }
   $('draftTab').onclick=()=>drafts();
-  let examScreen;
-  $('exam').onclick=async()=>{
+  let examScreen,shelfRequest=0;
+  async function refreshShelf(){
+    if(!local||!user)return;
+    const request=++shelfRequest;
+    const box=$('examShelf'),list=$('examRows'),hint=$('examShelfNotice');
+    try{
+      const {drafts}=await post('exam-drafts');
+      if(request!==shelfRequest)return;
+      box.hidden=!drafts.length;
+      hint.textContent='이 PC에 자동 저장됩니다. 등록을 마치면 검토 사본이 삭제됩니다.';
+      $('examShelfTitle').textContent='검토 중인 시험지 '+drafts.length+'건';
+      list.replaceChildren(...drafts.map(d=>{
+        const row=el('div',null,'draft'),info=el('div'),buttons=el('div',null,'tools');
+        const when=new Date(d.updated).toLocaleString('ko-KR',{dateStyle:'medium',timeStyle:'short'});
+        const stage=['시험 정보','영역 조정 · '+d.page+'쪽','문항 검토 · '+d.number+'번'][d.step];
+        info.append(el('strong',d.source),el('small',[title(subject(d.sid)),d.year&&d.year+'년',stage,when+' 저장'].filter(Boolean).join('  ·  ')));
+        const meter=el('div',null,'meter'),bar=el('progress');
+        bar.max=d.total;bar.value=d.done;bar.setAttribute('aria-label','검토 완료');
+        meter.append(bar,el('span',d.done+' / '+d.total+'문항'));
+        const remove=btn('삭제',async()=>{
+          if(!confirm('「'+d.source+'」의 검토 기록과 이 PC에 보관한 PDF 사본을 삭제할까요? 원본 파일은 유지됩니다.'))return;
+          try{await post('exam-remove',{id:d.id,rev:d.rev});await refreshShelf();}
+          catch(e){hint.textContent=e.message;}
+        },'small',d.source+' 검토본 삭제');
+        buttons.append(remove,btn('이어서 검토',()=>openExam(d.id),'primary',d.source+' 이어서 검토'));
+        row.append(info,meter,buttons);return row;
+      }));
+    }catch(e){
+      if(request!==shelfRequest)return;
+      box.hidden=false;list.replaceChildren();hint.textContent=e.message;
+    }
+  }
+  $('refreshShelf').onclick=refreshShelf;
+  $('exam').onclick=()=>openExam();
+  async function openExam(id){
     if(!local)return notice('banner','원본 PDF는 이 PC에서만 처리합니다. SCH-Bank-Editor.cmd를 열고 로컬 편집 화면에서 시험지 PDF 등록을 선택하세요.');
     try{
       permission();
       $('exam').disabled=true;
+      $('examShelf').inert=true;
+      if(id)notice('banner','저장된 원문과 검토 내용을 열고 있습니다…');
       if(!examScreen){
         const {setup}=await import('./tools/exam-editor.js');
-        examScreen=await setup({$,post,notice,el,btn,icon,options,subjects,title});
+        examScreen=await setup({$,post,notice,el,btn,icon,options,subjects,title,refreshShelf});
       }
-      examScreen();
+      await examScreen(id);
+      notice('banner','');
     }catch(e){notice('banner',e.message,'bad');}
-    finally{$('exam').disabled=false;}
-  };
+    finally{$('exam').disabled=false;$('examShelf').inert=false;}
+  }
   if(local){
     post('session').then(()=>authorize('local')).catch(()=>block('로컬 문항 관리 실행 파일을 다시 열어 주세요.'));
   }else{

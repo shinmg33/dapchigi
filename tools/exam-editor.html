@@ -2,7 +2,7 @@
   <div class="edithead">
     <button id="exBack" class="icon" aria-label="이전 단계"></button>
     <div><h1>시험지 PDF 등록</h1><p class="sub" id="exSummary"></p></div>
-    <div class="tools"><button id="exClose" hidden>작업 취소</button><button class="primary" id="exNext">자동 추출</button></div>
+    <div class="tools"><span id="exSaved" role="status" hidden></span><button id="exRetry" class="small" hidden>다시 저장</button><button id="exClose" hidden>저장 후 닫기</button><button class="primary" id="exNext">자동 추출</button></div>
   </div>
   <ol id="exSteps"><li>시험 정보</li><li>원문 영역</li><li>문항 검토</li></ol>
   <p id="exStatus" class="notice" tabindex="-1" role="status" hidden></p>
@@ -27,7 +27,7 @@
       <div><h3>빠진 문항 찾기</h3><p>원문에서 확인한 문항 수나 번호 목록을 입력하세요. 추출한 번호와 대조해 누락과 중복을 찾습니다.</p></div>
       <div><h3>페이지와 함께 검토</h3><p>문제와 정답·해설을 자동으로 나눕니다. 스캔은 이 PC의 Windows 문자 인식으로 초안을 만듭니다. 인식할 수 없는 영역은 직접 나누고 글자를 옮겨 적으세요.</p></div>
       <div><h3>이 PC에서만 처리</h3><p>PDF는 외부로 보내지 않습니다. 등록 후에는 문항과 제외 영역을 가린 페이지 이미지가 배포 대상이 됩니다. 개인정보가 없는 시험지를 사용하세요.</p></div>
-      <p class="hint">검토 중에는 편집기와 이 탭을 열어 두세요. 창을 닫거나 새로고침하면 검토 중인 내용은 사라집니다.</p>
+      <p class="hint">자동 추출 후에는 PDF 사본과 검토 내용을 이 PC에 자동 저장합니다. 다음에 문항 관리의 ‘검토 중인 시험지’에서 이어서 검토하세요. 등록하거나 검토본을 삭제하면 사본도 지워집니다.</p>
     </aside>
   </div>
   <div id="exLayout" class="split" hidden>

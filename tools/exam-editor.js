@@ -1,5 +1,6 @@
-// Loaded only by the authenticated loopback editor. No PDF, image or draft in storage.
-export async function setup({$,post,notice,el,btn,icon,options,subjects,title}){
+// Loaded only by the authenticated loopback editor. No private data in browser storage.
+import {autosave} from './exam-autosave.js';
+export async function setup({$,post,notice,el,btn,icon,options,subjects,title,refreshShelf}){
   const res=await fetch('./tools/exam-editor.html',{cache:'no-store',credentials:'omit',redirect:'error'});
   if(!res.ok)throw Error('로컬 편집기를 다시 실행해 주세요.');
   const css=el('link');
@@ -16,6 +17,42 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title}){
   let step=0,file,session,layout,items=[],meta,pos=0,pg=0,axis,history=[],busy=false,ticket,view=0;
   const pages=new Map();
   const call=(key,value={})=>post('exam-'+key,{job:session.job,...value});
+  let saves;
+  const formNames=['Subject','Section','Source','Year','Grade','Count','Numbers','Custom'];
+  const prop=name=>name==='Custom'?'checked':'value';
+  const form=()=>Object.fromEntries(formNames.map(name=>[name,$('ex'+name)[prop(name)]]));
+  function snapshot(dirty){
+    const patch={step,pg,pos,form:form()};
+    if(dirty.has('meta'))patch.meta=meta;
+    if(dirty.has('extraction'))patch.extraction=items.map(r=>r.draft);
+    for(const key of dirty.keys()){
+      const [field,i]=key.split(':');
+      if(field==='layout')(patch.layout??={})[i]=layout[i];
+      if(field==='edits'&&!patch.extraction)(patch.edits??={})[i]=items[i].draft;
+    }
+    return patch;
+  }
+  function indicator(state,detail){
+    const out=$('exSaved');
+    out.hidden=false;out.dataset.state=state;$('exRetry').hidden=state!=='error';
+    out.textContent=state==='ok'?'✓ 자동 저장됨 · '+new Date(detail).toLocaleTimeString('ko-KR'):
+      state==='saving'?'저장 중…':'저장 실패';
+    if(state==='error')status(detail,'bad');
+  }
+  function attach(updated){
+    saves=autosave({job:session.job,post,snapshot,indicator});
+    indicator('ok',updated);
+    options($('exPage'),session.pages.map((p,i)=>[i,(i+1)+' / '+session.pages.length+'쪽'+(p.caution?' · 확인':'')]));
+    $('exDrop').disabled=true;
+    $('exFilename').textContent='검토 중인 시험지 · '+session.pages.length+'쪽';
+    $('exLength').textContent='다른 시험지는 저장 후 닫고 새로 등록하세요.';
+  }
+  $('exRetry').onclick=async()=>{
+    try{await saves.flush();status('검토 내용이 저장되었습니다.','ok');}catch{}
+  };
+  $('exMeta').addEventListener('input',()=>saves?.mark());
+  window.addEventListener('pagehide',()=>saves?.leaving());
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)saves?.leaving();});
   function refresh(){
     $('exSummary').textContent=!step?'원문 대조 후 로컬 문항집에 반영':
       $('exSource').value+'  ·  '+session.pages.length+'쪽  ·  '+meta.numbers.length+'문항';
@@ -25,6 +62,7 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title}){
   }
   function show(n){
     step=n;status();refresh();window.scrollTo(0,0);
+    saves?.mark();
     ['exUpload','exLayout','exReview'].forEach((id,i)=>{
       $(id).hidden=n!==i;
       $('exSteps').children[i].className=i<n?'passed':i===n?'active':'';
@@ -35,12 +73,12 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title}){
   async function run(msg,action){
     if(busy)return;
     busy=true;screen.inert=true;status(msg);
-    try{await action();}
+    try{await saves?.flush();await action();}
     catch(error){
       const m=error.message.match(/^(\d+)(번|쪽)/);
       if(m&&step===2&&m[2]==='번'){
         const i=items.findIndex(r=>r.draft.number===m[1]);
-        if(i>=0){pos=i;items[i].draft.reviewed=false;reviewItem();}
+        if(i>=0){pos=i;items[i].draft.reviewed=false;saves?.mark('edits:'+i);reviewItem();}
       }else if(m&&step===1&&m[2]==='쪽'&&session.pages[Number(m[1])-1]){
         pg=Number(m[1])-1;showPage();
       }
@@ -49,17 +87,17 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title}){
     }finally{busy=false;screen.inert=false;refresh();}
   }
   function clearJob(){
+    saves?.stop();saves=null;$('exSaved').hidden=$('exRetry').hidden=true;$('exDrop').disabled=false;
     session=null;layout=null;items=[];meta=null;ticket=null;pages.clear();history=[];step=pos=pg=0;++view;
     $('exImage').removeAttribute('src');
     for(const id of ['exCrops','exParts','exBoxes','exRaw','exChoices','exList','exReport'])$(id).replaceChildren();
     $('exForm').reset();
   }
   function choose(f){
+    if(session)return;
     status();
     if(f&&(!/\.pdf$/i.test(f.name)||!f.size||f.size>64*1024*1024))
       return status('64 MB 이하의 PDF 한 개를 선택하세요.','bad');
-    if(session&&!confirm('다른 PDF를 열면 현재 검토 내용이 사라집니다. 계속할까요?'))return;
-    if(session)call('discard').catch(()=>{});
     clearJob();
     file=f;refresh();
     $('exFilename').textContent=f?f.name:'PDF를 끌어 놓거나 파일 선택';
@@ -67,15 +105,15 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title}){
     $('exDrop').classList.toggle('picked',!!f);
   }
   function close(){
-    if(session&&!confirm('검토한 내용을 버리고 문항 목록으로 돌아갈까요?'))return;
-    run('임시 자료를 정리하고 있습니다…',async()=>{
+    run('검토 내용을 저장하고 있습니다…',async()=>{
       if(session)await call('discard');
       clearJob();choose(null);$('exMeta').reset();custom();screen.hidden=true;
       $('catalog').hidden=false;$('exam').focus();
+      await refreshShelf();
     });
   }
   window.addEventListener('beforeunload',e=>{
-    if(session||busy){e.preventDefault();e.returnValue='';}
+    if(saves?.warn()||busy){e.preventDefault();e.returnValue='';}
   });
   $('exClose').onclick=close;
   $('exBack').onclick=()=>step?show(step-1):close();
@@ -100,7 +138,7 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title}){
   $('exMeta').onsubmit=e=>e.preventDefault();
   $('exForm').onsubmit=e=>e.preventDefault();
   function upload(){
-    if(!file)return status('시험지 PDF를 선택하세요.','bad');
+    if(!file&&!session)return status('시험지 PDF를 선택하세요.','bad');
     if(!$('exMeta').reportValidity())return;
     const numbers=$('exCustom').checked?$('exNumbers').value.trim().split(/[,\s]+/):
       Array.from({length:Number($('exCount').value)},(_,i)=>String(i+1));
@@ -111,11 +149,13 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title}){
     if(!info.source)return status('원문에 기재된 시험명을 입력하세요.','bad');
     run('이 PC에서 PDF를 읽고 문항과 정답 영역을 나누고 있습니다…',async()=>{
       if(!session){
-        session=await post('exam-upload',file);
+        const upload=await post('exam-upload',file);
+        const saved=await post('exam-start',{job:upload.job,meta:info,form:form(),layout:upload.pages.map(p=>p.parts)});
+        session=upload;
         layout=session.pages.map(p=>clone(p.parts));
-        options($('exPage'),session.pages.map((p,i)=>[i,(i+1)+' / '+session.pages.length+'쪽'+(p.caution?' · 확인':'')]));
+        attach(saved.updated);file=null;
       }
-      meta=info;show(1);
+      meta=info;saves.mark('meta');show(1);
       const found=new Set(layout.flat().filter(p=>p.role==='question'&&p.number).map(p=>p.number));
       const missing=numbers.filter(n=>!found.has(n)),extra=[...found].filter(n=>!numbers.includes(n));
       const text='문항 번호 '+found.size+'개 감지 · 예상 '+numbers.length+'개';
@@ -126,16 +166,19 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title}){
   }
   async function image(page){
     if(!pages.has(page)){
+      const job=session.job;
       const data=await call('page',{page});
       const img=new Image();
       img.src='data:image/webp;base64,'+data.image;
       await img.decode();
+      if(job!==session?.job)return img;
       if(pages.size>=4)pages.delete(pages.keys().next().value);
       pages.set(page,img);
     }
     return pages.get(page);
   }
   async function showPage(){
+    saves?.mark();
     const key=++view;
     $('exPage').value=pg;$('exPrevPage').disabled=!pg;$('exNextPage').disabled=pg===layout.length-1;
     $('exCaution').textContent=session.pages[pg].caution;$('exCaution').hidden=!session.pages[pg].caution;
@@ -161,11 +204,12 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title}){
   }
   for(const b of $('exCut').querySelectorAll('[data-axis]'))b.onclick=()=>setAxis(axis===Number(b.dataset.axis)?null:Number(b.dataset.axis));
   function checkpoint(){
+    saves?.mark('layout:'+pg);
     history.push([pg,clone(layout[pg])]);
     if(history.length>80)history.shift();
     $('exUndo').disabled=false;status();
   }
-  $('exUndo').onclick=()=>{const [i,before]=history.pop();layout[i]=before;pg=i;showPage();};
+  $('exUndo').onclick=()=>{const [i,before]=history.pop();layout[i]=before;pg=i;saves.mark('layout:'+pg);showPage();};
   $('exReset').onclick=()=>{
     checkpoint();layout[pg]=[{role:'question',number:'',rect:[0,0,...session.pages[pg].size]}];setAxis();draw();
   };
@@ -208,10 +252,12 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title}){
     run('문항 번호와 원문을 대조하고 보기를 분석하고 있습니다…',async()=>{
       const data=await call('extract',{layout,meta});
       const prev=new Map(items.map(r=>[r.draft.number,r]));
-      const changed=data.items.filter(r=>prev.has(r.draft.number)&&prev.get(r.draft.number).draft.basis!==r.draft.basis);
-      if(changed.length&&!confirm('원문 영역이 달라진 '+changed.length+'문항을 다시 추출하고 해당 문항의 수정을 초기화할까요?'))return status();
+      const nextBasis=new Map(data.items.map(r=>[r.draft.number,r.draft.basis]));
+      const changed=items.filter(r=>nextBasis.get(r.draft.number)!==r.draft.basis);
+      if(changed.length&&!confirm('번호나 원문 영역이 바뀐 '+changed.length+'문항의 검토 내용이 초기화됩니다. 다시 추출할까요?'))return status();
       items=data.items.map(r=>prev.get(r.draft.number)?.draft.basis===r.draft.basis?prev.get(r.draft.number):r);
       pos=Math.min(pos,items.length-1);
+      saves.mark('extraction');
       show(2);
     });
   }
@@ -234,6 +280,7 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title}){
     refresh();
   }
   function changed(){
+    saves.mark('edits:'+pos);
     if(draft().reviewed){draft().reviewed=false;nav();}
     ticket=null;status();
   }
@@ -298,6 +345,7 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title}){
     }catch(e){if(view===key)status('원문을 확인하지 못했습니다. '+e.message,'bad');}
   }
   function reviewItem(){
+    saves.mark();
     const item=items[pos],d=draft();
     item.original??=clone(d);
     $('exHeading').textContent=d.number+'번 문항';
@@ -315,7 +363,7 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title}){
   }
   $('exRestore').onclick=()=>{
     if(confirm('이 문항을 처음 추출한 상태로 되돌릴까요?')){
-      items[pos].draft=clone(items[pos].original);reviewItem();
+      items[pos].draft=clone(items[pos].original);changed();reviewItem();
     }
   };
   function pending(){
@@ -331,7 +379,7 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title}){
       return status('선택형은 빈칸 없이 보기를 2개 이상 입력하세요.','bad');
     if((d.answer.length||d.explanation.trim())&&!items[pos].regions.some(r=>r.role==='answer'))
       return status('정답 또는 해설이 있으면 영역 조정에서 정답·해설 영역을 지정하세요.','bad');
-    d.reviewed=true;nav();
+    d.reviewed=true;saves.mark('edits:'+pos);nav();
     if(items.every(r=>r.draft.reviewed)){
       status('모든 문항을 검토했습니다. 전체 검증을 눌러 원문과 문항집 중복 여부를 확인하세요.','ok');
       window.scrollTo(0,0);
@@ -364,8 +412,16 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title}){
     });
   };
   $('exNext').onclick=()=>[upload,extract,verify][step]();
-  return ()=>{
+  return async id=>{
+    let dataStep=0;
+    if(id){
+      const data=await post('exam-resume',{id});
+      dataStep=data.step;session={job:data.job,pages:data.pages};
+      ({layout,items,meta,pg,pos}=data);
+      for(const name of formNames)$('ex'+name)[prop(name)]=data.form[name];
+      custom();attach(data.updated);
+    }else $('exSubject').value=$('subject').value;
     $('catalog').hidden=true;screen.hidden=false;
-    $('exSubject').value=$('subject').value;show(0);
+    show(dataStep);
   };
 }

@@ -178,7 +178,7 @@ class ExamEditor(unittest.TestCase):
             self.verify()
 
     def test_upload_requires_private_local_origin_and_never_serves_pdf(self):
-        with bank_editor.editor() as server:
+        with bank_editor.editor(draft_dir=self.root/'private') as server:
             threading.Thread(target=server.serve_forever,daemon=True).start()
             def request(mime='application/pdf',**extra):
                 headers={'Origin':'http://'+server.bank_host,'X-SCH-Editor':server.token,'Content-Type':mime}
