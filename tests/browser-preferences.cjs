@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8770/dapchigi/';
 (async()=>{
- const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+ const browser=await chromium.launch({headless:true,channel:'chrome'});
  try{
   const email=`prefs-${Date.now()}@example.test`,password='Testing-only-123!';
   const signup=await fetch('http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:signUp?key=fake-api-key',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,password,returnSecureToken:true})});assert.equal(signup.status,200);
@@ -54,14 +54,17 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8770/dapchigi/';
   await a.selectOption('#year','');await a.selectOption('#grade','');await a.selectOption('#yearMode','since');
   await field(b,'year','');await field(b,'grade','');
   await a.selectOption('#sort','default');await field(b,'sort','default');
-  await a.selectOption('#subject','pathology');await field(b,'subject','pathology');
+  await a.selectOption('#subject','path_cheonan');await field(b,'subject','path_cheonan');
   const target=await a.evaluate(()=>SCHSubjects.find(SCHSubjects.subjects,'path_cheonan1','pdf-0004').displayNo);
   await a.locator('#jump').fill(target);await a.locator('#jump').press('Tab');await field(b,'jump',target);
   await b.locator('.memo-btn').click();await b.locator('.memo-box textarea').fill('진행 중인 메모 유지');
   await a.selectOption('#subject','lm');
   await b.waitForFunction(()=>JSON.parse(localStorage.getItem('dapchigi.preferences.v1')).app.subject==='lm');
   assert.equal(await b.locator('.memo-box textarea').inputValue(),'진행 중인 메모 유지');
-  await b.locator('#toggleBar').focus();await field(b,'subject','lm');
+  await b.locator('#toggleBar').focus();
+  assert.equal(await b.locator('#subject').inputValue(),'path_cheonan');
+  assert.equal(await b.locator('.card').getAttribute('data-no'),'pdf-0004');
+  await b.locator('#openAccount').click();await b.locator('#resumeRemote').click();await field(b,'subject','lm');
   assert.equal(await b.evaluate(()=>JSON.parse(localStorage.getItem('dapchigi.notes.v1')).path_cheonan1['pdf-0004']),'진행 중인 메모 유지');
   // A second account starts with defaults rather than the first account's selection.
   await b.evaluate(()=>firebase.auth().signOut());

@@ -27,7 +27,7 @@ let browser,a,b,env;
    if(!firebase.auth().emulatorConfig)throw Error('Requires local Google sign-in emulator');
    await firebase.auth().signInWithCredential(firebase.auth.GoogleAuthProvider.credential(JSON.stringify({sub:name,email:name+'@example.test',email_verified:true,name})));
   },name+run);
-  await p.waitForFunction(()=>window.SCHContent.state.user && document.querySelector('#talkName').textContent!=='확인 중');
+  await p.waitForFunction(()=>window.SCHContent.state.user && document.querySelector('#talkName') && document.querySelector('#talkName').textContent!=='확인 중');
  }
  async function register(p,handle){
   await p.locator('#handle').fill(handle+run);await p.locator('#handleCheck').check();
@@ -57,7 +57,7 @@ let browser,a,b,env;
  await countIs(a,0);assert.equal(await a.locator('.explain').count(),0);
  await a.getByRole('button',{name:'해설 보기',exact:true}).click();await a.locator('.discuss-question').waitFor();
  await a.getByRole('button',{name:'해설 닫기',exact:true}).click();
- await openComments(a);assert(await a.locator('#talkLogin').isVisible());assert.equal(await a.locator('.explain').count(),0);
+ await openComments(a);await a.locator('#talkLogin').waitFor();assert(await a.locator('#talkLogin').isVisible());assert.equal(await a.locator('.explain').count(),0);
  await login(a,'studentA');
  await a.locator('#talkBody').click();
  await a.locator('#handle').fill('관리자');await a.locator('#handleCheck').check();
@@ -76,8 +76,9 @@ let browser,a,b,env;
  await a.locator('#reportDialog').waitFor({state:'hidden'});await a.locator('#openAccount').click();
  await shot(a,'activity-account');
  await a.locator('#progressDetails summary').click();assert.equal(await a.locator('#subjectMeters li').count(),20);
- assert.match(await a.locator('#subjectMeters').innerText(),/부천 병리학\s+0 \/ 69/);
- assert.match(await a.locator('#subjectMeters').innerText(),/천안 병리학\s+0 \/ 43/);
+ const counts=Object.fromEntries(require('../bank/manifest.json').subjects.map(s=>[s.id,s.count]));
+ for(const [name,total]of [['부천 병리학',counts.path],['천안 병리학',counts.path_cheonan1+counts.path_cheonan2]])
+   assert.match(await a.locator('#subjectMeters').innerText(),new RegExp(name+'\\s+0 / '+total+'\\b'));
  await shot(a,'account-v2');
  await a.locator('#openShop').click();assert.equal(await a.locator('#memeGrid button').count(),72);
  assert.equal(await a.locator('#memeGrid button:disabled').count(),10);
@@ -213,7 +214,7 @@ let browser,a,b,env;
  assert.equal(await a.locator('#talkName').textContent(),'관리자');
  await a.locator('#talkBody').fill('등록 확인');await a.locator('#talkSend').click();
  await a.locator('.talk-row').filter({hasText:'등록 확인'}).waitFor();
- await a.reload();await a.waitForFunction(()=>document.querySelector('#talkName').textContent==='관리자');
+ await a.reload();await a.waitForFunction(()=>document.querySelector('#talkName')?.textContent==='관리자');
  await a.locator('#toggleSettings').click();await a.locator('#openAccount').click();
  assert.match(await a.locator('#communityProfile').innerText(),/관리자/);
  await env.withSecurityRulesDisabled(async c=>{

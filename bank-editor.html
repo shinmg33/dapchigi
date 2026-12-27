@@ -6,6 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <title>표준 문항집 · SCH library</title>
 <link rel="icon" href="icons/library.svg" type="image/svg+xml">
+<link rel="stylesheet" href="ui-common.css">
 <link rel="stylesheet" href="bank-editor.css">
 </head>
 <body>
@@ -20,10 +21,11 @@
 <button id="login" class="primary" hidden>Google 로그인</button></section>
 <div id="workspace" hidden>
 <section id="catalog">
+  <nav id="bankNav" aria-label="관리자 업무"></nav>
   <div class="head">
     <div><h1>표준 문항집</h1><p class="sub" id="summary"></p></div>
     <div class="tools">
-      <button id="audit" hidden><i data-icon="check"></i>전체 검증</button>
+      <button id="audit" hidden><i data-icon="check"></i>문항집 전체 검사</button>
       <button id="exam"><i data-icon="paper"></i>시험지 PDF 등록</button>
       <button id="readFile"><i data-icon="upload"></i>편집안 열기</button>
       <input id="proposal" type="file" hidden accept=".schq">
@@ -154,5 +156,6 @@
 <script src="bank-audit.js"></script>
 <script src="bank-form.js"></script>
 <script src="bank-editor.js"></script>
+<script src="admin-nav.js"></script>
 </body>
 </html>

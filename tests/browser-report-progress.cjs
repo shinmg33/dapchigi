@@ -92,7 +92,7 @@ async function test(browser,url){
   });
   await page.goto(url.href+'?subject=ob&question=115');
   assert.ok(!await page.evaluate(()=>window.DAPCHIGI_CLOUD));
-  await page.evaluate(()=>{window.feed.login('learner');return document.fonts.ready;});
+  await page.evaluate(async()=>{await SCHFeatures.community();window.feed.login('learner');return document.fonts.ready;});
   const chip=page.locator('#reportProgress'), detail=page.locator('#reportProgressDetail');
   const emit=(rows,metadata)=>page.evaluate(([r,m])=>window.feed.emit(r,m),[rows,metadata]);
   const stage=async label=>{
@@ -336,6 +336,7 @@ async function test(browser,url){
   // A guest may start a draft before signing in. Both the choice and the
   // private text are restored only for the account that owns the draft.
   const login=async uid=>{
+    await page.evaluate(()=>SCHFeatures.community());
     await page.waitForFunction(()=>window.feed&&window.SCHDiscussion);
     await page.evaluate(id=>window.feed.login(id),uid);
   };

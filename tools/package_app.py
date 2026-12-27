@@ -6,18 +6,12 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FILES = ['index.html', 'style.css', 'question-bank.js', 'filters.js', 'study-core.js', 'app.js', 'pwa.js',
-         'offline-data.js', 'version.json', 'sw.js', 'floating-answers.js', 'manifest.webmanifest', 'icons/icon-192.png',
-         'icons/icon-512.png', '.nojekyll', 'vendor/firebase.js', 'cloud-config.js',
-         'sync-core.js', 'cloud-sync.js', 'theory.html', 'theory.css', 'theory.js', 'theory-index.js', 'kmle-links.js', 'ui.js', 'preferences.js', 'image-sizes.js', 'assets/fonts/PretendardVariable.woff2', 'assets/fonts/OFL.txt', 'icons/library.svg',
-         'discussion.js', 'activity.js', 'discussion.css', 'talk-media.js', 'ink-store.js', 'handwriting.js', 'handwriting.css', 'study-tools.js', 'vendor/katex.min.js', 'vendor/mhchem.min.js', 'vendor/katex.min.css', 'vendor/katex-LICENSE.txt', 'content-core.js', 'figure-editor.js', 'concept-notebook.js', 'reading-data.js', 'reading-cards.js', 'content-client.js', 'report-ui.js', 'content.css', 'admin.html', 'admin.js', 'subject-groups.js']
-
-
-FILES.extend(['study-assets.js','sync-pages.js','usage.js','formula-data.js','formula.js'])
-FILES.extend(['tutor-api.js','tutor-images.js','tutor.js'])
-FILES.extend(['reviewed-bank.js', 'proofreading.js'])
-FILES.extend(['bank-editor.html', 'bank-editor.css', 'bank-form.js', 'bank-audit.js', 'bank-editor.js', 'bank-anchors.js'])
-FILES.extend(['exam-editor.html','exam-editor.css','exam-editor.js','exam-autosave.js','exam-cloud.js'])
+# Web, ZIP and the service worker share the same offline shell inventory.
+manifest = (ROOT/'runtime-files.js').read_text(encoding='utf-8')
+SHELL = json.loads(manifest.removeprefix('self.SCH_RUNTIME = ').rstrip(';\n'))
+if len(set(SHELL)) != len(SHELL) or any('..' in s or ':' in s or s.startswith(('/', '\\')) or s.lower().endswith('.pdf') for s in SHELL):
+    raise ValueError('Unexpected runtime file')
+FILES = [*SHELL, 'version.json', 'sw.js', '.nojekyll']
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

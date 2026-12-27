@@ -44,10 +44,10 @@
     journal.capture(row.kind,maps);persist();apply();schedule();
   });
   persist();
-  function apply() {
+  function apply(changes,restore=false) {
     const maps = journal.maps();
     for (const kind of KINDS) localStorage.setItem(keys[kind], JSON.stringify(maps[kind]));
-    window.dispatchEvent(new CustomEvent('dapchigi:remote', {detail: maps}));
+    window.dispatchEvent(new CustomEvent('dapchigi:remote', {detail: {...maps,changes,restore}}));
   }
   function capture(kind, map) {
     try { journal.capture(kind, map); persist(); schedule(); }
@@ -102,7 +102,7 @@
       const candidate = new Journal(JSON.parse(JSON.stringify(journal.serialize())), device);
       for (const kind of KINDS) candidate.capture(kind, maps[kind]);
       localStorage.setItem(journalKey(owner) + '.before-import', JSON.stringify(journal.serialize()));
-      journal = candidate; persist(); apply(); schedule();
+      journal = candidate; persist(); apply(undefined,true); schedule();
     } catch (error) { status(`가져오기 실패 · ${error.message}`); }
     finally { event.target.value = ''; }
   });
@@ -181,6 +181,7 @@
     stop=query.onSnapshot({includeMetadataChanges:true},snapshot=>{
       if(seq!==revision||snapshot.metadata.fromCache||snapshot.metadata.hasPendingWrites)return;
       const first=initial;initial=false;
+      const changes=[];
       let changed=false, high=first&&base?base.since:0;
       const docs=first?snapshot.docs:snapshot.docChanges().filter(c=>c.type!=='removed').map(c=>c.doc);
       if(first)session.documents+=docs.length;
@@ -196,13 +197,13 @@
       }
       if(complete)for(const [id,entry] of complete)mergeEntry(id,entry);
       function mergeEntry(id,entry){
-        changed=journal.merge(entry)||changed;
+        if(journal.merge(entry)){changed=true;changes.push({kind:entry.kind,sid:entry.sid,no:entry.no});}
         if(journal.dirty.has(id)&&journal.entries[id]?.op===entry.op){
           journal.acknowledge(id,entry.op);changed=true;
         }
       }
       try{
-        if(changed){persist();apply();}
+        if(changed){persist();apply(changes);}
         if(first||high>0)localStorage.setItem(checkpoint(),JSON.stringify(Math.max(high,read(checkpoint(),0))));
       }catch(e){reconnect(e);return;}
       if(complete&&complete.size>=60&&(!base||docs.length>=100)){
@@ -273,13 +274,13 @@
         try{results=await commitGroup(group,false,activeJournal);}
         catch(e){if(e.code!=='permission-denied')throw e;results=await commitGroup(group,true,activeJournal);}
         if(current!==generation||activeJournal!==journal)return;
-        let changed=false;
+        const changes=[];
         for(const [index,{id,entry}] of group.entries()){
           const server=results[index];
-          if(server!==entry)changed=activeJournal.merge(server)||changed;
+          if(server!==entry&&activeJournal.merge(server))changes.push({kind:server.kind,sid:server.sid,no:server.no});
           activeJournal.acknowledge(id,server.op);
         }
-        if(changed)apply();
+        if(changes.length)apply(changes);
         persist();
       }
     } catch (error) {
@@ -344,10 +345,10 @@
   window.addEventListener('storage', event => {
     if (event.key === journalKey(owner) && event.newValue) {
       const other = JSON.parse(event.newValue);
-      let changed = false;
-      for (const entry of Object.values(other.entries || {})) changed = journal.merge(entry) || changed;
+      const changes=[];
+      for (const entry of Object.values(other.entries || {})) if(journal.merge(entry))changes.push({kind:entry.kind,sid:entry.sid,no:entry.no});
       for (const id of other.dirty || []) if (journal.entries[id]?.op === other.entries[id]?.op) journal.dirty.add(id);
-      if (changed) {persist();apply();}
+      if (changes.length) {persist();apply(changes);}
       schedule();
     }
   });

@@ -490,7 +490,7 @@
         await api.saveCorrection(item,d,revision);
         if(run!==editorRun||!api.state.admin)return;
         dirty=false;busy=false;await selectQuestion(item,true);
-        if(q===item&&!editReport)$('editorStatus').textContent='정정 내용을 게시했습니다. 연결된 기기에 자동으로 반영됩니다.';
+        if(q===item&&!editReport)$('editorStatus').textContent='정정 내용을 게시했습니다. 정정 '+revision+'판이 학생 화면에 반영됩니다. 정정 이력에서 이전 판을 확인할 수 있습니다.';
       }
     }catch(error){if(run===editorRun)editorWarning(error);}
     finally{busy=false;controls();}
@@ -567,7 +567,7 @@
       await api.publishReviewed(context,item,d,revision);
       if(run!==editorRun||!api.state.admin)return;
       dirty=false;loaded=false;previewed=null;
-      $('editorStatus').textContent='승인된 내용을 게시했습니다. 제보 처리도 완료했습니다.';
+      $('editorStatus').textContent='승인된 내용을 게시했습니다. 정정 '+(revision+1)+'판이 학생 화면에 반영됩니다. 제보 처리도 완료했습니다.';
       refreshListIfIdle();
     }catch(e){if(run===editorRun)$('editorStatus').textContent=api.errorMessage(e);}
     finally{busy=false;controls();}

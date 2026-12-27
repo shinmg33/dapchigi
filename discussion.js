@@ -122,7 +122,7 @@
   const posts=()=>api.db.collection('talkPosts');
   let caret,unwatch,creditKeys=null,commentCredits=null,inventory=null,buying=false;
   let uid='',ready=false,handle='',stopProfile,question,reply='',imageData='',order='desc';
-  const params=new URLSearchParams(location.search);
+  const params=window.SCHFeatures?.params||new URLSearchParams(location.search);
   let target=params.get('comment'), targetThread=params.get('subject')+'~'+params.get('question');
   let targetId=/^[a-zA-Z0-9]{20}$/.test(target||'')?target:'';
   let wide=false;
@@ -270,6 +270,9 @@
     }
     scheduleCounts();
   }).observe(cards,{childList:true});
+  for(const card of cards.querySelectorAll(':scope > .card')){
+    if(observer)observer.observe(card);else nearby.add(card);
+  }
   document.addEventListener('visibilitychange',scheduleCounts);
   window.addEventListener('online',scheduleCounts);
   let profileFailed=false;

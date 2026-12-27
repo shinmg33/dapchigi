@@ -48,7 +48,7 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8770/dapchigi/';
  await p.locator('#keyFields select').nth(0).selectOption('A');
  await p.locator('#keySave').click();await p.reload();await p.locator('#q49').waitFor();
  await p.keyboard.press('c');assert(await p.locator('#chatPane').isHidden());
- await p.keyboard.press('v');assert(await p.locator('#chatPane').isVisible());
+ await p.keyboard.press('v');await p.locator('#chatPane').waitFor();assert(await p.locator('#chatPane').isVisible());
  await p.keyboard.type('v21');assert.equal(await p.locator('#chatInput').inputValue(),'v21');await p.keyboard.press('Escape');
  await p.locator('body').evaluate(e=>document.activeElement.blur());
  await p.keyboard.press('a');await p.locator('#q49').waitFor({state:'detached'});

@@ -120,13 +120,16 @@ const login=async id=>{
     assert.equal(await second.inputValue('#exReason'),'태블릿 검토 사유');
     if(process.env.SCH_TEST_BANK){
       await second.click('#exDone');
-      const send=()=>second.locator('#intake').getByRole('button',{name:'전체 검증'}).click();
+      const send=()=>second.locator('#intake').getByRole('button',{name:'이 시험지 검증'}).click();
       const result=async ok=>{
-        await second.locator('#accountRows').getByText(ok?'전체 검증 통과':'재출제', {exact:false}).first().waitFor({timeout:40000});
+        await second.locator('#accountRows').getByText(ok?'시험지 검증 통과':'재출제', {exact:false}).first().waitFor({timeout:40000});
       };
       await send();
       await result(false);
-      await open(second);
+      await second.getByRole('button',{name:'3번 문항 확인',exact:true}).click();
+      await second.locator('#exHeading').waitFor();
+      assert.equal(await second.innerText('#exHeading'),'3번 문항');
+      assert.match(await second.innerText('#exStatus'),/재출제/);
       await second.click('#exRepeatBox summary');
       await second.fill('#exReason','');await second.click('#exDone');
       await send();await result(true);

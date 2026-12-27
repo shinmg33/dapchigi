@@ -5,7 +5,7 @@
   const api=window.SCHContent, records=new Map();
   const identifier=q=>q.sid+'~'+q.no;
   const account=()=>api.state.user?.uid||'guest';
-  const changed=(id='',status='')=>window.dispatchEvent(new CustomEvent('sch:ink',{detail:{id,status}}));
+  const changed=(id='',status='',local=false)=>window.dispatchEvent(new CustomEvent('sch:ink',{detail:{id,status,local}}));
   let owner,ready,stop,waiting,session=0,online=false,cursor=null,watchId=0,retry;
   const database=new Promise((resolve,reject)=>{
     const req=indexedDB.open('sch-notebooks',1);
@@ -144,7 +144,7 @@
       const refresh=!!old?.body!==!!body;
       try{await put(row);}catch{row.failed=true;}
       if(records.get(id)!==row)return;
-      changed(id,status(row));if(refresh)changed();schedule();
+      changed(id,status(row));if(refresh)changed('','',true);schedule();
     },
     async sync(full){const run=session;await ready;if(run===session)watch(full);},
     flush,

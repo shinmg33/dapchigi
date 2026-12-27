@@ -39,8 +39,23 @@ assert.equal(new URL(base).hostname,'127.0.0.1');
     accountId=await p.evaluate(()=>SCHContent.state.user.uid);
     await auth(true);
     await p.waitForFunction(()=>SCHContent.state.admin);
-    await p.locator('#bankNav a').click();
+    const checkNav=async()=>{
+      const nav=p.locator('#bankNav');await nav.waitFor();
+      for(const width of [320,390,820,1440]){
+        await p.setViewportSize({width,height:860});
+        assert.equal(await nav.locator('a').count(),3);
+        assert(await nav.evaluate(n=>n.scrollWidth<=n.clientWidth+1&&n.getBoundingClientRect().right<=innerWidth+1));
+      }
+    };
+    await checkNav();
+    await p.locator('#bankNav a[data-task=bank]').click();
     await p.locator('#results button').first().waitFor();
+    await checkNav();
+    await p.locator('#bankNav a[data-task=exams]').click();
+    assert(await p.locator('#list').isHidden());
+    assert.equal(await p.locator('#bankNav [aria-current]').innerText(),'시험지 검토·등록');
+    await p.locator('#bankNav a[data-task=bank]').click();
+    assert.equal(await p.locator('#audit').innerText(),'문항집 전체 검사');
     await p.locator('#audit').click();
     await p.locator('#banner.ok').waitFor();
     await p.locator('#search').fill('pm~78');

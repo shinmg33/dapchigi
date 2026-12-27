@@ -27,6 +27,7 @@ module.exports=async function checkTutor(browser,base){
   const open=async(sid,no)=>{
     await page.goto(base+'?view=single&filter=all&section=&query=&grade=&scopeAll=false&subject='+sid+'&question='+no+'&year=');
     await page.click('#q'+no+' .ai-ask-btn');
+    await page.locator('#chatPane').waitFor();
   };
   const ask=async(text,n)=>{
     if(text)await page.fill('#chatInput',text);

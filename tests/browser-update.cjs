@@ -6,8 +6,8 @@ const path=require('node:path');
 const http=require('node:http');
 const {execFileSync}=require('node:child_process');
 const root=path.resolve(__dirname,'..');
-const oldNames=['index.html','app.js','floating-answers.js','pwa.js','sw.js','offline-data.js','version.json','style.css','data.js','cloud-sync.js','sync-core.js','manifest.webmanifest'];
-const baseline=process.env.DAPCHIGI_OLD_REF||'17ab4d5f22a073712c761f3610feab05c2a07952';
+const oldNames=['index.html','app.js','floating-answers.js','pwa.js','sw.js','offline-data.js','version.json','style.css','discussion.js','admin.html','admin.js','bank-editor.html','bank-editor.js','exam-editor.js','exam-cloud.js','cloud-sync.js','sync-core.js','manifest.webmanifest'];
+const baseline=process.env.DAPCHIGI_OLD_REF||'725b6387abe2c9c9bfd11108649a63d2dfaa8da0';
 const old=Object.fromEntries(oldNames.map(n=>[n,execFileSync('git',['show',baseline+':'+n],{cwd:root,maxBuffer:60*1024*1024})]));
 const offline=JSON.parse(fs.readFileSync(path.join(root,'offline-data.js'),'utf8').replace(/^globalThis.DAPCHIGI_OFFLINE = /,'').replace(/;\s*$/,''));
 const currentVersion=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8')).version;
@@ -54,7 +54,45 @@ const server=http.createServer((req,res)=>{
     if(open&&await page.locator('#appSettings').count()&&!(await page.locator('#appSettings').getAttribute('open')!==null))await page.locator('#appSettings > summary').click();
    }
   }
-  await page.goto(base+'?subject=path');
+  // Measure in a fresh profile, separate from the upgrade tests below.
+  const studyURL=base+'?subject=an&question=pdf-0001&view=single';
+  const timeChoice=async (p,name)=>{
+    const m=await p.evaluate(()=>{
+      const first=document.querySelector('#list .choice');
+      if(!first||first.disabled)throw Error('No usable first choice');
+      const requests=[...performance.getEntriesByType('navigation'),...performance.getEntriesByType('resource')]
+        .filter(e=>e.responseEnd<=window.firstChoiceAt);
+      return {readyMs:Math.round(window.firstChoiceAt),bytes:requests.reduce((sum,e)=>sum+e.transferSize,0),
+        lazy:requests.filter(r=>/\/(?:tutor|discussion|report-ui|activity)[^/]*\.js$/.test(r.name)).length};
+    });
+    assert(m.readyMs>0);assert.equal(m.lazy,0);
+    console.log(name,m);
+  };
+  function observe(){
+    const observer=new MutationObserver(()=>{
+      if(document.querySelector('#list .choice:not(:disabled)')){
+        window.firstChoiceAt=performance.now();observer.disconnect();
+      }
+    });
+    observer.observe(document,{childList:true,subtree:true});
+  }
+  phase='new';
+  const probe=await browser.newContext({viewport:{width:390,height:844}});
+  await probe.addInitScript(observe);
+  const sample=await probe.newPage();
+  await sample.goto(studyURL);await timeChoice(sample,'fresh');
+  await sample.evaluate(()=>navigator.serviceWorker.ready);
+  await sample.waitForFunction(()=>navigator.serviceWorker.controller);
+  await sample.reload();await timeChoice(sample,'warm');
+  await probe.setOffline(true);await sample.reload();await timeChoice(sample,'offline');
+  await sample.locator('.choice').first().click();
+  await sample.locator('.result').waitFor();
+  await sample.locator('.ai-ask-btn').first().click();await sample.locator('#chatPane').waitFor();
+  await sample.locator('#chatCloseBtn').click();
+  await sample.locator('.report-question').click();await sample.locator('#reportDialog').waitFor();
+  await probe.close();phase='old';
+  await page.addInitScript(observe);
+  await page.goto(studyURL);
   await page.evaluate(()=>navigator.serviceWorker.ready);await page.waitForFunction(()=>navigator.serviceWorker.controller);
   const saved=await page.evaluate(()=>{
    const values={'dapchigi.progress.v1':JSON.stringify({path:{2:{picked:[1],ok:false,wrongCount:2,attempts:3}}}),'dapchigi.notes.v1':JSON.stringify({path:{2:'업데이트 후 유지'}}),'dapchigi.bookmarks.v1':JSON.stringify({path:{2:true}})};
@@ -65,6 +103,7 @@ const server=http.createServer((req,res)=>{
   await menu(true);
   await Promise.all([page.waitForEvent('load'),page.locator('#applyUpdate').click()]);
   await page.waitForFunction(version=>DAPCHIGI_OFFLINE.appVersion===version,currentVersion);
+  await timeChoice(page,'upgrade');
   for(const [k,v]of Object.entries(saved))assert.equal(await page.evaluate(k=>localStorage.getItem(k),k),v);
   await page.waitForFunction(()=>document.getElementById('updateStatus').textContent.includes('최신 버전입니다'));
   assert.equal(await page.locator('#updateBadge').isVisible(),false);
@@ -136,7 +175,7 @@ const server=http.createServer((req,res)=>{
   const floatingOffline=await page.evaluate(async()=>{
    const response=await fetch('floating-answers.js');return response.ok&&(await response.text()).includes('SCHFloatingAnswers');
   });assert.equal(floatingOffline,true,'floating controls are available in the offline app shell');
-  for(const file of ['question-bank.js','admin.html','admin.js','content-core.js','content-client.js','report-ui.js','content.css']){
+  for(const file of ['question-bank.js','admin.html','admin.js','content-core.js','content-client.js','report-ui.js','content.css','study-features.js','study-view.js','runtime-files.js','tutor-api.js','tutor.js','discussion.js','admin-nav.js']){
     assert(await page.evaluate(async file=>(await fetch(file)).ok,file),`${file} is available in the offline app shell`);
   }
   await context.setOffline(false);

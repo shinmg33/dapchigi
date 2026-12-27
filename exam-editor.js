@@ -18,7 +18,7 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title,re
   const pages=new Map();
   const call=(key,value={})=>post('exam-'+key,{job:session.job,...value});
   let saves,remote;
-  const submit=btn('전체 검증',()=>run('미니PC에 전체 검증을 요청합니다…',async()=>{
+  const submit=btn('이 시험지 검증',()=>run('미니PC에 이 시험지의 검증을 요청합니다…',async()=>{
     await remote.verify();
     clearJob();screen.hidden=true;$('catalog').hidden=false;
     $('accountShelf').scrollIntoView({block:'start'});
@@ -42,7 +42,7 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title,re
   function indicator(state,detail){
     const out=$('exSaved');
     out.hidden=false;out.dataset.state=state;$('exRetry').hidden=state!=='error';
-    out.textContent=state==='ok'?(remote?'✓ 계정에 저장됨 · ':'✓ 자동 저장됨 · ')+new Date(detail).toLocaleTimeString('ko-KR'):
+    out.textContent=state==='ok'?(remote?'✓ 계정에 저장됨 · ':'✓ 이 PC에 자동 저장됨 · ')+new Date(detail).toLocaleTimeString('ko-KR'):
       state==='saving'?'저장 중…':'저장 실패';
     if(state==='error')status(detail,'bad');
   }
@@ -66,7 +66,7 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title,re
     screen.querySelector('h1').textContent=remote?'계정 문항 검토':'시험지 PDF 등록';
     $('exBack').setAttribute('aria-label',remote?'검토함으로 돌아가기':'이전 단계');
     if(remote){
-      $('exSummary').textContent=remote.head.source+' · 검토를 마치면 미니PC에 전체 검증을 요청할 수 있습니다.';
+      $('exSummary').textContent=remote.head.source+' · 검토를 마치면 미니PC에 이 시험지의 검증을 요청할 수 있습니다.';
       $('exNext').classList.toggle('primary',submit.hidden);
       $('exNext').textContent='저장 후 닫기';$('exNext').disabled=false;$('exClose').hidden=true;
       return;
@@ -74,7 +74,7 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title,re
     $('exNext').classList.add('primary');
     $('exSummary').textContent=!step?'원문 대조 후 로컬 문항집에 반영':
       $('exSource').value+'  ·  '+session.pages.length+'쪽  ·  '+meta.numbers.length+'문항';
-    $('exNext').textContent=['자동 추출','문항 검토','전체 검증'][step];
+    $('exNext').textContent=['자동 추출','문항 검토','이 시험지 검증'][step];
     $('exNext').disabled=step===2&&!items.every(r=>r.draft.reviewed);
     $('exClose').hidden=!session;
   }
@@ -418,7 +418,7 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title,re
     d.reviewed=true;saves.mark('edits:'+pos);nav();
     if(items.every(r=>r.draft.reviewed)){
       status(remote?'모든 문항을 검토했습니다. 전체 검증을 누르고 계정 검토함에서 결과를 확인하세요.':
-        '모든 문항을 검토했습니다. 전체 검증을 눌러 원문과 문항집 중복 여부를 확인하세요.','ok');
+        '모든 문항을 검토했습니다. ‘이 시험지 검증’을 눌러 원문과 문항집 중복 여부를 확인하세요.','ok');
       window.scrollTo(0,0);
     }else pending();
   };
@@ -453,7 +453,7 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title,re
     let dataStep=0;
     if(connection){
       connection.check();remote=connection;
-      items=remote.items;pos=remote.head.pos;dataStep=2;
+      items=remote.items;pos=remote.issueIndex??remote.head.pos;dataStep=2;
       saves=remote.saver(indicator,()=>pos);
       indicator('ok',remote.head.updated.toDate());
     }else if(id){
@@ -465,6 +465,7 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title,re
     }else $('exSubject').value=$('subject').value;
     $('catalog').hidden=true;screen.hidden=false;
     show(dataStep);
+    if(remote?.issueIndex!=null)status(remote.head.result.error,'bad');
   };
   start.revoke=()=>{
     if(!remote)return;

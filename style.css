@@ -1326,3 +1326,17 @@ dialog, .canvas-body, .chat-messages { overscroll-behavior: contain; }
   #chatPane .chat-input-row{padding:5px 9px}
   #chatPane #tutorHint{max-height:3rem;overflow:auto}
 }
+
+/* A single-line scope stays visible when the study controls are folded. */
+.topbar.collapsed { padding-block: 1px; }
+.study-scope {max-width:1120px; margin:0 auto; font-size:.75rem; font-weight:550; line-height:16px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.topbar:not(.collapsed) .study-scope {display:none}
+#resumeRemote:not([hidden]) {display:block; margin-top:var(--control-gap); min-height:var(--control-height); white-space:normal; text-align:left}
+#list .result:focus-visible {outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+@media (min-width:1120px) {
+  body.single:not(.has-answer-reference) #list:has(.memo-box textarea) {max-width:1152px}
+  body.single:not(.has-answer-reference) #list>.card:has(.memo-box textarea) {display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,30%);column-gap:28px}
+  body.single:not(.has-answer-reference) #list>.card:has(.memo-box textarea)>* {grid-column:1;min-width:0}
+  body.single:not(.has-answer-reference) #list>.card:has(.memo-box textarea)>.memo-box {grid-column:2;grid-row:1/span 12;position:sticky;top:88px;align-self:start;margin:0}
+  body.single:not(.has-answer-reference) .memo-box textarea {min-height:220px}
+}

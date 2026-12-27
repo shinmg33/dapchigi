@@ -109,7 +109,7 @@
     initAccount(generation);
     $('gate').hidden=true;$('workspace').hidden=false;$('audit').hidden=false;$('tabs').hidden=local;
     $('env').textContent=local?'로컬 편집':'웹 관리자';
-    $('save').textContent=local?'문항집에 저장':'편집안 저장';
+    $('save').textContent=local?'미니PC 문항집에 저장':'비공개 편집안 저장';
     if(local){
       $('exit').href='index.html';$('exit').textContent='문제풀이 ↗';$('exit').target='_blank';
       $('home').href='bank-editor.html';
@@ -591,7 +591,7 @@
       permission();
       auditRows();
       const result=local?await post('audit'):inspection;
-      notice('banner',(local?'전체 빌드 검증':'전체 구조 검증')+' 완료  ·  '+count(result.count)+'문항  ·  구조 오류 '+result.errors+'건  ·  원문 확인 후보 '+count(result.review)+'문항',result.errors?'bad':'ok');
+      notice('banner',(local?'문항집 전체 검사 · 전체 빌드 검증':'문항집 전체 검사 · 전체 구조 검증')+' 완료  ·  '+count(result.count)+'문항  ·  구조 오류 '+result.errors+'건  ·  원문 확인 후보 '+count(result.review)+'문항',result.errors?'bad':'ok');
     }catch(e){notice('banner',errorText(e),'bad');}
     finally{lock(false);}
   };

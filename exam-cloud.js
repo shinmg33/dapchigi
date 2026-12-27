@@ -282,7 +282,7 @@ export function setupAccount({$,el,btn,notice,api,local,post,subject,title,refre
   function accountRow(session,ref,head){
     const row=el('div',null,'draft'),desc=el('div'),tools=el('div',null,'tools');
     const stage={ready:head.number+'번 문항',uploading:'전송 미완료 · 원본 PC에서 재시도',
-      verifying:'전체 검증 요청됨',registering:'문항집 등록 요청됨',registered:'표준 문항집 등록 완료',
+      verifying:'시험지 검증 요청됨',registering:'문항집 등록 요청됨',registered:'표준 문항집 등록 완료',
       frozen:'원본 PC에서 가져오기 진행 중',deleting:'삭제 미완료'}[head.status];
     const when=head.updated.toDate().toLocaleString('ko-KR',{dateStyle:'medium',timeStyle:'short'});
     const s=subject(head.sid);
@@ -292,7 +292,7 @@ export function setupAccount({$,el,btn,notice,api,local,post,subject,title,refre
     meter.append(bar,el('span',head.done+' / '+head.count+'문항'));
     const result=head.result?.rev===head.rev?head.result:null;
     if(['verifying','registering'].includes(head.status)){
-      desc.append(el('small','완료되면 여기에 결과가 표시됩니다. 창을 닫아도 됩니다. 미니PC가 꺼져 있으면 켜질 때까지 기다립니다.'));
+      desc.append(el('small','미니PC가 처리를 시작하기 전까지 대기를 취소할 수 있습니다. 창을 닫아도 됩니다. 미니PC가 연결되면 처리 후 여기에 결과를 표시합니다.'));
       tools.append(btn('대기 취소',()=>act(session,async({check})=>{
         try{await requestAdmission(ref,check,head.rev,'cancel');}
         catch(e){if(e.code!=='permission-denied')throw e;tell('이미 처리를 시작했거나 권한이 변경됐습니다. 처리 결과를 확인하세요.','warn');}
@@ -306,9 +306,19 @@ export function setupAccount({$,el,btn,notice,api,local,post,subject,title,refre
       })));
       row.append(desc,meter,tools);return row;
     }
-    if(head.status==='ready'&&result?.error)desc.append(el('small',result.error,'admitError'));
+    const issue=result?.error?.match(/(?:^|\s)(\d+)번/);
+    if(head.status==='ready'&&result?.error){
+      desc.append(el('small','처리 실패 · '+result.error,'admitError'));
+      if(issue)tools.append(btn(issue[1]+'번 문항 확인',()=>act(session,async({check})=>{
+        const data=await load(ref,check);
+        check();
+        const index=data.items.findIndex(r=>String(r.draft.number)===issue[1]);
+        if(index<0||head.rev!==data.head.rev)throw Error('검토 내용이 바뀌었습니다. 목록을 새로고침해 주세요.');
+        await open({...remoteSession(ref,check,data.head,data.items),issueIndex:index});
+      }),'primary'));
+    }
     if(head.status==='ready'&&result?.ok){
-      desc.append(el('small','전체 검증 통과 · '+result.pages+'쪽 · '+result.count+'문항','admitSuccess'));
+      desc.append(el('small','시험지 검증 통과 · '+result.pages+'쪽 · '+result.count+'문항','admitSuccess'));
       tools.append(btn('등록 내용 확인',()=>confirmAdmission(session,ref,head),'primary'));
     }
     tools.append(btn(head.status==='deleting'?'삭제 재시도':'계정 사본 삭제',()=>act(session,async({check})=>{
@@ -362,7 +372,7 @@ export function setupAccount({$,el,btn,notice,api,local,post,subject,title,refre
     await post('exam-take',{id:d.id,uid,channel:d.channel,result:{edits:items.map(i=>i.draft),pos:head.pos}});
     try{
       await purge(ref,check,head);
-      check();tell('이 PC에 저장했습니다. 이어서 검토를 눌러 전체 검증과 등록을 진행하세요.','ok');
+      check();tell('이 PC에 저장했습니다. 이어서 검토를 눌러 시험지 검증과 등록을 진행하세요.','ok');
     }catch{
       if(session===account)tell('이 PC에 저장했습니다. 계정 사본 삭제를 다시 시도하세요.','warn');
     }

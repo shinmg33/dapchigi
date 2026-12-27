@@ -16,17 +16,9 @@ self.addEventListener('notificationclick', event => {
   event.notification.close();
   event.waitUntil(self.clients.openWindow(new URL('admin.html#reviewQueue',base).href));
 });
-const files = ['index.html', 'style.css', 'question-bank.js', 'filters.js', 'study-core.js', 'app.js', 'pwa.js',
-  'offline-data.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
-  'vendor/firebase.js', 'cloud-config.js', 'sync-core.js', 'cloud-sync.js', 'floating-answers.js',
-  'discussion.js', 'activity.js', 'discussion.css', 'talk-media.js', 'ink-store.js', 'handwriting.js', 'handwriting.css', 'study-tools.js', 'vendor/katex.min.js', 'vendor/mhchem.min.js', 'vendor/katex.min.css', 'vendor/katex-LICENSE.txt', 'content-core.js', 'figure-editor.js', 'concept-notebook.js', 'reading-data.js', 'reading-cards.js', 'content-client.js', 'report-ui.js', 'content.css', 'admin.html', 'admin.js', 'subject-groups.js',
-  'theory.html', 'theory.css', 'theory.js', 'theory-index.js', 'kmle-links.js', 'ui.js', 'preferences.js', 'image-sizes.js', 'assets/fonts/PretendardVariable.woff2', 'assets/fonts/OFL.txt', 'icons/library.svg'];
+importScripts('./runtime-files.js');
+const files = self.SCH_RUNTIME;
 const theoryBase = new URL(self.DAPCHIGI_THEORY_INDEX.base, base);
-files.push('study-assets.js','sync-pages.js','usage.js','formula-data.js','formula.js');
-files.push('tutor-api.js','tutor-images.js','tutor.js');
-files.push('reviewed-bank.js', 'proofreading.js');
-files.push('bank-editor.html', 'bank-editor.css', 'bank-form.js', 'bank-audit.js', 'bank-editor.js', 'bank-anchors.js');
-files.push('exam-editor.html','exam-editor.css','exam-editor.js','exam-autosave.js','exam-cloud.js');
 const shellURLs = new Set(files.map(path => new URL(path, base).href));
 let assetIndex;
 async function cachedImage(cache, key, hash) {
