@@ -4,7 +4,7 @@
 
 ## 구현과 검증 결과
 
-1순위 문항 식별은 [v2.5.12 배포](https://github.com/shinmg33/dapchigi/actions/runs/52073583584)와 운영 확인을 마쳤다. 2~6순위는 로컬 v2.6.0에서 묶어 검증했다. 아래의 최초 진단은 v2.5.11 기준이며 최신 배포 상태는 [인수인계](HANDOFF.md)에 기록한다.
+1순위 문항 식별은 [v2.5.12 배포](https://github.com/shinmg33/dapchigi/actions/runs/52073583584)와 운영 확인을 마쳤다. 2~6순위는 [v2.6.0 운영 배포와 학습 검사](https://github.com/shinmg33/dapchigi/actions/runs/52078719027)를 마쳤다. v2.5.12 설치판을 갱신한 뒤 기록 보존과 두 브라우저 간 동기화를 확인했다. 아래의 최초 진단은 v2.5.11 기준이며 최신 배포 상태는 [인수인계](HANDOFF.md)에 기록한다.
 
 ### 두 기기의 학습 위치
 
