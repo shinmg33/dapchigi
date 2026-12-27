@@ -60,6 +60,13 @@ assert.equal(new URL(base).hostname,'127.0.0.1');
     await p.locator('#banner.ok').waitFor();
     await p.locator('#search').fill('pm~78');
     await p.locator('[data-key="pm~78"]').click();
+    for(const width of [320,820,1440]){
+      await p.setViewportSize({width,height:840});
+      for(const id of ['editQuestion','previewTab','editInfo','editAnswer']){
+        await p.locator('#editJump').selectOption(id);
+        assert(await p.evaluate(id=>document.activeElement.id===id&&document.documentElement.scrollWidth<=innerWidth+1,id),width+' '+id);
+      }
+    }
     await p.locator('#reason').fill('Web review only');
     await p.locator('#explanation').fill('Staged text '+uid);
     await p.locator('#verify').click();await p.locator('#save').click();

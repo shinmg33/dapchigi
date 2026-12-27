@@ -56,21 +56,13 @@
     .edit-panes .before {position:static;max-height:36vh}
   }
 </style></head>
-<body><main class="admin-page"><header class="admin-top"><h1>SCH library · 문항 관리</h1><a href="index.html" target="schLibraryQuestion">문제풀이 열기 ↗</a></header>
+<body><main class="admin-page"><header class="admin-top"><h1><img width="30" height="30" src="icons/library.svg" alt="">SCH library <span>문항 관리</span></h1><a href="index.html" target="schLibraryQuestion">문제풀이 열기 ↗</a></header>
 <section class="admin-auth" aria-label="관리자 계정"><p id="adminAccount" role="status">계정 확인 중…</p><div class="content-buttons"><button id="adminLogin" type="button">Google로 로그인</button><button id="adminLogout" type="button" hidden>로그아웃</button></div><p id="adminAccess" class="section-help">등록된 관리자만 제보와 수정 이력을 검토할 수 있습니다.</p><p id="adminNetwork" class="content-status" role="status"></p></section>
 <nav id="bankNav" class="admin-box" aria-label="관리자 업무" hidden>
   <div class="usage-head"><strong>표준 문항집</strong><a href="bank-editor.html">문항 관리 · PDF 검토 ↗</a></div>
   <p class="section-help">동기화한 시험지는 계정 검토함에서 이어서 검토하세요. 전 과목을 검색하고 추가·수정한 내용은 비공개 편집안으로 저장할 수 있습니다.</p>
 </nav>
-<section id="adminUsage" class="admin-box" hidden aria-labelledby="usageTitle">
-<div class="usage-head"><h2 id="usageTitle">서비스 이용 현황</h2><button id="usageRefresh" type="button">사용량 새로고침</button></div>
-<p id="usageTime" class="section-help" role="status"></p>
-<div id="usageMeters"></div>
-<p class="section-help" id="usageStatus"></p>
-<details><summary>집계 기준과 권한</summary><p class="section-help">오늘 접속은 한국 시간 자정부터 로그인한 채 문제 화면을 연 계정 수입니다. 2.1.0부터 기기가 달라도 계정당 한 번으로 셉니다. 비로그인은 집계하지 않습니다.</p>
-<p class="section-help">읽기·쓰기·삭제는 미국 태평양 시간 자정부터의 Firestore 모니터링 수치입니다. 지연과 과금 기준 차이가 있을 수 있습니다. 최신 통계 조회에는 Google 모니터링 읽기 권한이 필요합니다. 인증 정보는 저장하지 않습니다.</p>
-<a href="https://console.firebase.google.com/project/dapchigi-shinmg33/firestore/usage" rel="noopener noreferrer" target="_blank">Firebase 사용량 열기 ↗</a></details>
-</section>
+
 <dialog class="content-dialog" id="reviewConfirm" aria-labelledby="reviewConfirmTitle" aria-describedby="reviewTarget reviewImpact">
   <form method="dialog">
     <h2 id="reviewConfirmTitle">검수한 내용을 게시할까요?</h2>
@@ -85,7 +77,13 @@
   </form>
 </dialog>
 <div id="adminWorkspace" class="admin-columns" hidden>
-<section id="reviewQueue" class="admin-box" aria-labelledby="reviewTitle">
+<nav class="admin-shortcuts" aria-label="검수 화면 바로가기">
+  <a href="#reviewQueue">판단 필요</a>
+  <a href="#incomingReports">오류 제보</a>
+  <a href="#questionSearch">문항 찾기</a>
+  <a href="#adminUsage">이용 현황</a>
+</nav>
+<section id="reviewQueue" tabindex="-1" class="admin-box" aria-labelledby="reviewTitle">
   <div class="review-heading">
     <h2 id="reviewTitle">판단 필요 <span id="reviewCount" hidden></span></h2>
     <p id="reviewStatus" role="status"></p>
@@ -95,7 +93,7 @@
   <p id="reviewResult" role="status"></p>
   <div class="content-buttons"><button type="button" id="reviewAlerts">판단이 필요할 때만 알림 받기</button><span id="reviewAlertStatus" role="status" class="section-help"></span></div>
 </section>
-<section class="admin-box admin-reports">
+<section id="incomingReports" tabindex="-1" class="admin-box admin-reports" aria-label="오류 제보 검토">
 <div class="usage-head"><h2>문제 오류 제보</h2><button type="button" id="refreshReports">새로 불러오기</button></div>
 <div class="report-filter" role="group" aria-label="제보 목록">
   <button type="button" id="pendingReports" aria-controls="reportsList" aria-pressed="true">처리할 제보</button>
@@ -103,7 +101,7 @@
 </div>
 <p class="section-help">제보를 열어 직접 수정하고 게시할 수 있습니다. 일반 답변은 제보자에게만 보이며 문항과 채점은 그대로 유지됩니다.</p>
 <p id="reportsStatus" role="status"></p><div id="reportsList"></div><button type="button" id="moreReports" hidden>이전 제보 더 보기</button></section>
-<section class="admin-box admin-editor"><h2>문항 찾기</h2><label>과목<select id="adminSubject"></select></label><label>번호·출처·문제 내용<input id="adminSearch" type="search" placeholder="예: 342 또는 22-8" autocomplete="off"></label><div id="adminResults" class="admin-results"></div><p id="searchStatus" class="section-help"></p>
+<section id="questionSearch" tabindex="-1" class="admin-box admin-editor" aria-label="문항 찾기와 편집"><h2>문항 찾기</h2><label>과목<select id="adminSubject"></select></label><label>번호·출처·문제 내용<input id="adminSearch" type="search" placeholder="예: 342 또는 22-8" autocomplete="off"></label><div id="adminResults" class="admin-results"></div><p id="searchStatus" class="section-help"></p>
 <div id="editor" hidden><h2 id="editorTitle"></h2><a id="questionLink" target="schLibraryQuestion">문제풀이 화면에서 확인 ↗</a><p id="editorVersion" class="section-help"></p><details class="admin-source"><summary>문제·보기와 원문 해설 확인</summary><div id="adminOriginal" class="admin-original-text"></div><div id="adminSourceImages"></div></details>
 <section id="reportEditContext" class="admin-preview" hidden>
   <strong id="reportEditLabel">제보 검수</strong><p id="reportEditMessage"></p>
@@ -170,6 +168,15 @@
 </form>
 </div>
 <div class="content-buttons"><button type="button" id="reloadCorrection" class="ghost">현재 게시본 다시 불러오기</button><button type="button" id="loadHistory" class="ghost">정정 이력 보기</button></div><div id="correctionHistory" class="admin-history"></div></div></section></div>
+<section id="adminUsage" tabindex="-1" class="admin-box" hidden aria-labelledby="usageTitle">
+<div class="usage-head"><h2 id="usageTitle">서비스 이용 현황</h2><button id="usageRefresh" type="button">사용량 새로고침</button></div>
+<p id="usageTime" class="section-help" role="status"></p>
+<div id="usageMeters"></div>
+<p class="section-help" id="usageStatus"></p>
+<details><summary>집계 기준과 권한</summary><p class="section-help">오늘 접속은 한국 시간 자정부터 로그인한 채 문제 화면을 연 계정 수입니다. 2.1.0부터 기기가 달라도 계정당 한 번으로 셉니다. 비로그인은 집계하지 않습니다.</p>
+<p class="section-help">읽기·쓰기·삭제는 미국 태평양 시간 자정부터의 Firestore 모니터링 수치입니다. 지연과 과금 기준 차이가 있을 수 있습니다. 최신 통계 조회에는 Google 모니터링 읽기 권한이 필요합니다. 인증 정보는 저장하지 않습니다.</p>
+<a href="https://console.firebase.google.com/project/dapchigi-shinmg33/firestore/usage" rel="noopener noreferrer" target="_blank">Firebase 사용량 열기 ↗</a></details>
+</section>
 </main><script src="vendor/katex.min.js"></script><script src="vendor/mhchem.min.js"></script>
 <script src="formula-data.js"></script><script src="formula.js"></script>
 <script src="study-assets.js"></script><script src="question-bank.js"></script><script src="subject-groups.js"></script><script src="vendor/firebase.js"></script><script src="cloud-config.js"></script><script src="content-core.js"></script><script src="reviewed-bank.js"></script><script src="figure-editor.js"></script><script src="content-client.js"></script><script src="usage.js"></script><script src="admin-nav.js"></script><script src="admin.js"></script></body></html>

@@ -3,9 +3,11 @@
 #intake .edithead>div:first-of-type{flex:1;min-width:0}
 #exSummary{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 #exSteps{display:grid;grid-template-columns:repeat(3,1fr);list-style:none;gap:8px;padding:0;margin:0 0 22px;counter-reset:step}
-#exSteps li{border-top:3px solid var(--line);padding-top:9px;font-size:14px;font-weight:600;color:var(--sub)}
-#exSteps li:before{counter-increment:step;content:"0"counter(step);margin-right:8px;font-size:12px}
-#exSteps .active{border-color:var(--blue);color:var(--blue)}
+#exSteps li{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 6px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:15px;font-weight:600;color:var(--sub);text-align:center;word-break:keep-all}
+#exSteps li:before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--soft);font-size:13px}
+#exSteps .active{border-color:var(--blue);color:var(--blue);background:var(--pale);font-weight:700}
+#exSteps .active:before{background:var(--blue);color:var(--paper)}
+#exSteps .passed:before{content:"✓";background:var(--mint)}
 #exSteps .passed{border-color:var(--green);color:var(--green)}
 #exStatus{scroll-margin-top:115px}
 #exSaved{font-size:13px;color:var(--sub);font-weight:550}
@@ -57,7 +59,7 @@
  #exScroll{max-height:55dvh}
  #exCrops{max-height:42dvh}
  #exSteps li{font-size:13px}
- #exSteps li:before{margin-right:5px}
+ #exSteps li{flex-direction:column;gap:4px;padding:7px 2px}
  #exNav{padding:12px}
  #exProgress{font-size:14px}
  #exStatus{scroll-margin-top:135px}

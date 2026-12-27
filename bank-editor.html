@@ -76,13 +76,21 @@
   <div class="edithead">
     <button id="back" class="icon" aria-label="목록으로" title="목록으로"><i data-icon="back"></i></button>
     <div><h1 id="editing"></h1><p class="sub" id="meta"></p></div>
+    <select id="editJump" aria-label="문항 편집 항목으로 이동">
+      <option value="">항목 이동</option>
+      <option value="editInfo">기본 정보</option>
+      <option value="editQuestion">문제와 보기</option>
+      <option value="editAnswer">해설과 검토 근거</option>
+      <option value="previewTab">문항 미리보기</option>
+      <option value="areaTab">원문 영역</option>
+    </select>
     <div class="tools"><button id="verify"><i data-icon="check"></i>검증하기</button><button id="save" class="primary" disabled>문항집에 저장</button></div>
   </div>
   <p id="status" class="notice" tabindex="-1" role="status"></p>
   <p id="warning" class="notice warn" hidden></p>
   <div class="split" id="split">
     <form id="form" autocomplete="off" novalidate>
-      <section class="pane block">
+      <section class="pane block" id="editInfo" tabindex="-1">
         <div class="section"><h2>기본 정보</h2><strong id="key"></strong></div>
         <div class="fields">
           <label>과목<select id="sid"></select></label>
@@ -98,7 +106,7 @@
           <button type="button" id="addTag" class="small"><i data-icon="plus"></i>출제 이력 추가</button>
         </details>
       </section>
-      <section class="pane block">
+      <section class="pane block" id="editQuestion" tabindex="-1">
         <div class="section"><h2>문제와 보기</h2><select id="kind" aria-label="문항 유형"><option value="choice">선택형</option><option value="written">주관식</option></select></div>
         <label>지문<textarea id="stem" rows="5" maxlength="40000" placeholder="문제 지문과 발문을 입력하세요."></textarea></label>
         <div id="choiceBox">
@@ -110,7 +118,7 @@
         <p id="fixedNote" class="hint" hidden>원문 그림이나 특수 유형에 연결된 보기는 재배치할 수 없습니다.</p>
         <label class="check" id="reviewBox"><input type="checkbox" id="reviewed">원문에서 지문, 보기와 정답 또는 채점 보류를 확인했습니다.</label>
       </section>
-      <section class="pane block">
+      <section class="pane block" id="editAnswer" tabindex="-1">
         <h2>해설과 검토 근거</h2>
         <label>해설<textarea rows="7" id="explanation" maxlength="40000" placeholder="원문에 수록된 해설을 입력하세요."></textarea></label>
         <label id="reasonBox">수정 이유<textarea rows="2" id="reason" maxlength="1000" placeholder="바꾼 내용과 근거를 적어 주세요."></textarea></label>

@@ -168,6 +168,28 @@ const errors=[],pages=[];let browser,env;
  assert.equal(await panel.locator('#rfStemTable tr').count(),2);
  assert.equal(await currentStem.textContent(),savedStem);
  assert.equal(await panel.locator('#rfChanges').textContent(),'1개 항목 변경');
+ // Jump without replacing the draft or the current comparison.
+ const jump=async part=>{
+   const picker=panel.locator('#rfJump');
+   if(await picker.isVisible())await picker.selectOption(part);
+   else await panel.locator('[data-rf-section="'+part+'"]').click();
+   const section=panel.locator('#rf-part-'+part);
+   assert(await section.evaluate(n=>n===document.activeElement));
+   assert(await section.evaluate(n=>{
+     const bar=document.querySelector('#rfEditor .rf-columns').getBoundingClientRect();
+     const fields=n.closest('.rf-fields').getBoundingClientRect();
+     const rect=n.getBoundingClientRect();
+     return rect.top>=bar.bottom-1&&rect.top<fields.bottom-1;
+   }),'selected section starts below the toolbar');
+   assert.equal(await draftStem.inputValue(),'검사 | 결과 / A | 100');
+ };
+ assert.match(await panel.locator('[data-rf-section=stem]').getAttribute('aria-label'),/변경됨/);
+ await jump('choices');
+ if(await learner.evaluate(()=>CSS.supports('grid-template-rows','subgrid'))){
+   const options=panel.locator('#rfCurrentChoices .rf-option');
+   for(let i=0;i<await options.count();i++)await sameRow(options.nth(i),panel.locator('#rfChoices textarea').nth(i));
+ }
+ await jump('stem');
  // The editor's reference pane shows the full source, including continuation
  // pages, independently of the cropped question and answer images.
  const source=panel.locator('#rfSource'),toggleSource=panel.locator('#rfSourceToggle');
@@ -210,6 +232,7 @@ const errors=[],pages=[];let browser,env;
  assert.equal(await toggleSource.getAttribute('aria-expanded'),'false');
  assert.ok(await source.isHidden());
  assert.equal(await draftStem.inputValue(),'검사 | 결과 / A | 100');
+ await jump('explanation');await jump('stem');
  assert.ok((await currentStem.boundingBox()).y<(await draftStem.boundingBox()).y);
  await panel.locator('#rfShowCurrent').click();
  assert.ok(await currentStem.isHidden());

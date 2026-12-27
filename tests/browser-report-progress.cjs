@@ -397,6 +397,7 @@ async function test(browser,url){
   await copy.check();
   for(const value of ['missing','table','choices','grouped','custom'])await issues.locator('[value="'+value+'"]').check();
   assert.ok(await field.isVisible()&&await submit.isDisabled());
+  assert.equal(await page.locator('#reportCount').textContent(),'5개 선택');
   await field.fill('두 문제의 공통 자료를 원문대로 연결해 주세요.');
   await page.locator('#reportClose').click();await page.locator('.report-question').first().click();
   assert.equal(await issues.locator('input:checked').count(),5);

@@ -1260,7 +1260,7 @@
         if (filter === 'saved' && !isSaved(item)) transition();
       } }, bookmarks[item.sid]?.[item.no] ? "보관 중" : "별도 보관");
     actions.append(bookmarkBtn);
-    const reportBtn = el('button', {type:'button', class:'ghost report-question', onclick:()=>window.SCHReport?window.SCHReport.open(item,reportBtn):SCHFeatures.run(()=>{if(reportBtn.isConnected)window.SCHReport.open(item,reportBtn);})}, '문제 오류 제보');
+    const reportBtn = el('button', {type:'button', class:'ghost report-question', 'data-icon':'flag', 'aria-haspopup':'dialog', onclick:()=>window.SCHReport?window.SCHReport.open(item,reportBtn):SCHFeatures.run(()=>{if(reportBtn.isConnected)window.SCHReport.open(item,reportBtn);})}, '문제 오류 제보');
     actions.append(el('button',{type:'button',class:'ghost discuss-question','data-icon':'chat',
       'aria-haspopup':'dialog',onclick:openComments},['댓글',el('span',{class:'comment-tally',hidden:''})]));
     actions.append(reportBtn);
@@ -1926,11 +1926,17 @@
     $('#studyScope').textContent=scope; $('#studyScope').title=scope;
     updateAccountStats();
     const items = scopeItems();
-    const recs = (groupedStudy()?uniqueExams(items):items).map((it) => record(it)).filter(Boolean);
+    const scopeQuestions = groupedStudy() ? uniqueExams(items) : items;
+    const recs = scopeQuestions.map(it => record(it)).filter(Boolean);
+    const progress = $('#scopeProgress');
+    progress.max = scopeQuestions.length || 1;
+    progress.value = recs.length;
+    progress.setAttribute('aria-valuetext', scopeQuestions.length
+      ? scopeQuestions.length + '문제 중 ' + recs.length + '문제 풀이' : '현재 범위에 문항 없음');
     const ok = recs.filter((r) => r.ok).length;
     const pct = recs.length ? Math.round((ok / recs.length) * 100) : 0;
     $("#stats").innerHTML =
-      `푼 문제 <b>${recs.length}</b>/${groupedStudy()?uniqueExams(items).length:items.length} · 정답 <b>${ok}</b> (${pct}%)`;
+      `푼 문제 <b>${recs.length}</b>/${scopeQuestions.length} · 정답 <b>${ok}</b> (${pct}%)`;
     const count = studyList(items,queue[pos]).length;
     const range = year ? `${year}년${yearMode === "since" ? " 이후 (선택 연도 포함)" : "만"}` : "전체 연도";
     $("#yearHint").textContent = `${range} · 현재 조건 ${count}문제 · 대표 출제 연도 기준${year ? " · 연도 미상 제외" : ""}`;

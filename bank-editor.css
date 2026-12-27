@@ -6,7 +6,7 @@
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 SCH,"Malgun Gothic",sans-serif;letter-spacing:-.018em;word-break:keep-all;overflow-wrap:anywhere}
 button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit;border-radius:8px;border:1px solid var(--stroke);background:var(--paper);min-width:0;max-width:100%}
-button,select,input{min-height:40px;padding:7px 12px}
+button,select,input{min-height:var(--control-height);padding:7px 12px}
 button,select,summary{cursor:pointer}
 button,a,.environment{display:inline-flex;gap:7px;align-items:center;justify-content:center;text-decoration:none;font-size:14px;font-weight:600}
 button{white-space:nowrap;line-height:1.35}
@@ -106,6 +106,27 @@ button.row:hover:not(:disabled){background:var(--soft);border-color:var(--line)}
 .edithead h1{font-size:22px}
 .edithead .sub{font-size:13px;margin-top:3px}
 .edithead .tools{margin-left:auto}
+#editJump{width:8rem;color:var(--blue);font-weight:600;background:var(--pale);border-color:transparent}
+#edit .edithead>div:first-of-type{min-width:0;overflow-wrap:anywhere}
+#edit .pane:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#edit .block[id]:focus-visible h2{color:var(--blue)}
+@media(max-width:940px){
+  #edit .edithead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px}
+  #edit .edithead .tools{grid-column:1/-1;display:grid;width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #edit .edithead button{padding-inline:6px;white-space:normal}
+  #edit #meta{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  #editJump{width:6.6rem;font-size:1rem;padding-inline:6px}
+  #edit .inspect{top:154px;max-height:calc(100dvh - 180px)}
+}
+@media(max-width:800px){
+  #edit .inspect{order:0;top:0;max-height:none}
+  #edit .inspect #preview{max-height:none}
+  #edit .section select,.filters :is(input[type=search],select){min-height:44px;font-size:1rem}
+  #edit .fields{grid-template-columns:minmax(0,1fr)}
+  #edit .fields .wide{grid-column:1}
+  #edit .edithead #verify,#edit .edithead #save{min-height:44px}
+  #edit #form :is(textarea,input,select,button,summary){scroll-margin-top:155px}
+}
 .split{display:grid;grid-template-columns:1.07fr 1fr;gap:20px;align-items:start}
 #form,.block,#choices,#tags{display:grid;gap:17px;min-width:0}
 .block{padding:22px 24px}
@@ -124,9 +145,14 @@ details[open]>*+*{margin-top:10px}
 .tag{display:grid;grid-template-columns:1fr 1fr 1fr auto}
 #choiceBox .section{margin-bottom:12px}
 .choice textarea{width:100%;min-height:44px}
-.choice .number{width:36px;height:36px;min-height:36px;flex:none;border-radius:50%;padding:0}
+.choice:has(.number[aria-pressed=true]) textarea {border-color:var(--green);background:var(--mint)}
+.choice:focus-within textarea {border-color:var(--blue)}
+#form :is(input,select,textarea,button,summary),#intake :is(input,select,textarea,button,summary){scroll-margin-block:116px 20px}
+@media(pointer:coarse){input:not([type=checkbox]),select,textarea{font-size:16px}}
+
+.choice .number{width:44px;height:44px;min-height:44px;flex:none;border-radius:50%;padding:0}
 .choice .number[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--paper)}
-.choice .icon,.tag .icon,.areaLine .icon{min-height:34px;width:29px;color:var(--sub);border:0;background:none}
+.choice .icon,.tag .icon,.areaLine .icon{min-height:44px;width:44px;color:var(--sub);border:0;background:none}
 #addChoice{margin-top:10px}
 .grade{padding:10px 14px;border-radius:9px;background:var(--soft);font-size:14px}
 .inspect{position:sticky;top:98px;max-height:calc(100dvh - 119px);overflow:auto;scrollbar-gutter:stable}
@@ -197,16 +223,16 @@ h1{font-size:25px}
 .tools{gap:6px}
 .head .tools button{padding:8px 10px;font-size:13px;gap:4px}
 .head .tools svg{width:15px}
-.filters{grid-template-columns:1fr 1fr 37px;gap:8px;padding:13px 12px 0}
+.filters{grid-template-columns:1fr 1fr 44px;gap:8px;padding:13px 12px 0}
 .filters input,.filters select{font-size:14px;padding-inline:8px}
 .filters input{padding-left:37px}
 #subject{grid-column:1/3;grid-row:2}
-#reset{grid-column:3;grid-row:2;width:37px}
+#reset{grid-column:3;grid-row:2;width:44px}
 #mode{grid-column:2/4}
 .edithead{flex-wrap:wrap;padding:10px 0;gap:8px}
 .edithead h1{font-size:19px}
 .edithead .tools{margin:0;width:100%}
-.edithead .tools button{flex:1;min-height:37px}
+.edithead .tools button{flex:1;min-height:44px}
 .block{padding:16px 13px}
 #form :is(textarea,input,select),#status,#edit,#regions{scroll-margin-top:130px}
 .section{gap:7px}
@@ -215,8 +241,13 @@ h1{font-size:25px}
 .tag input,.tag select{padding-inline:5px}
 form input,form textarea,form select{font-size:16px}
 .pages{gap:2px}
-.pages button{min-width:30px;padding:4px}
+.pages button{min-width:44px;padding:4px}
 .row{padding:14px}
 .row .qid{max-width:52%}
 }
 @media(max-width:370px){.head .tools button{font-size:12px;padding:7px 8px}.head .tools svg{display:none}.environment:before{display:none}.mastin{gap:5px}}
+
+@media(max-height:510px){
+  #edit .edithead,#intake .edithead{position:static}
+  #edit .inspect{position:static;max-height:none}
+}

@@ -14,17 +14,22 @@
 :where([role="status"]){overflow-wrap:anywhere}
 :where(button,a,summary){touch-action:manipulation}
 :where(button:disabled){cursor:default}
+:where(button,a,summary,select,input,textarea){transition:background-color .14s ease,border-color .14s ease,color .14s ease}
+:where(button,a,summary):not(:disabled):active{filter:brightness(.94)}
+:where(input,textarea,select){accent-color:var(--accent-fill,var(--blue,#2559b8))}
+:where(button,summary,a,input,select,textarea){scroll-margin-block:12px}
+@media(forced-colors:active){:where(button,a)[aria-current],:where(button)[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
 
 #bankNav {
-  --task-ink:var(--text,#142537);--task-muted:var(--muted,#435872);--task-bg:var(--card,#fff);
-  --task-line:var(--line,#d8e1e9);--task-accent:#135f85;
+  --task-ink:var(--text,#142537);--task-muted:var(--muted,#435872);--task-bg:var(--card,var(--paper,#fff));
+  --task-line:var(--line,#d8e1e9);--task-accent:var(--accent-fill,#2057b3);
   margin-block:16px 20px; padding:12px 16px; scroll-margin-block-start:84px;
   background:var(--task-bg);border:1px solid var(--task-line);border-radius:var(--panel-radius);
 }
-#bankNav .task-links{display:flex;gap:4px; flex-wrap:wrap;align-items:stretch}
+#bankNav .task-links{display:flex;gap:8px; flex-wrap:wrap;align-items:stretch}
 #bankNav .task-links a{
   display:inline-flex;align-items:center;justify-content:center;min-height:var(--control-height);
   font-size:.9rem;line-height:1.4;font-weight:650;letter-spacing:-.02em;border-radius:9px;
@@ -36,7 +41,7 @@
 #catalog[data-task="exams"] :is(#list,#draftList,#tabs,#audit,#new,#readFile,#summary){display:none}
 @media(max-width:560px){
   #bankNav{padding:10px}
-  #bankNav .task-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #bankNav .task-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
   #bankNav .task-links a{font-size:.8rem;padding:6px 3px;overflow-wrap:anywhere}
 }
 @media(prefers-color-scheme:dark){

@@ -34,12 +34,51 @@
  window.addEventListener('sch:concept-change',paintReview);
  function link(key,detail=false){const e=index.entries[key];const a=node('a',e.title);a.href=href(key);a.dataset.theory=key;if(current===key)a.setAttribute('aria-current','page');if(detail)a.append(node('small',trail(e)));return a;}
  function showLibrary(open){document.body.classList.toggle('library-open',open);$('libraryToggle').setAttribute('aria-expanded',String(open));$('libraryToggle').textContent=open?'본문 보기':'목차·검색';}
+ const totals=new Map();
+ for(const [,item] of entries)totals.set(item.book,(totals.get(item.book)||0)+1);
+ function setBook(id,focus){
+  $('theorySearch').value='';$('theoryBook').value=id;
+  renderList();
+  $(focus).focus({preventScroll:true});
+  $('libraryPanel').scrollTop=0;
+  if(!current)window.scrollTo(0,0);
+ }
+ $('libraryReset').onclick=()=>setBook('','theorySearch');
+ $('browseAll').onclick=()=>setBook('','browseTitle');
+
+ // The desktop reading column can open a book without expanding the entire outline.
+ function browse(book,query,matched){
+  const results=$('browseItems');
+  results.replaceChildren();
+  $('browseAll').hidden=!book&&!query;
+  $('browseTitle').textContent=query?'검색 결과':book?books.get(book).title:'과목별 이론';
+  $('browseHint').textContent=book||query
+    ?matched.length?matched.length+'개 이론에서 읽을 내용을 선택하세요.':'검색 결과가 없습니다. 과목이나 검색어를 바꿔 보세요.'
+    :'과목을 선택해 단원과 이론을 찾아보세요.';
+  results.className=book||query?'browse-topics':'browse-books';
+  if(!book&&!query){
+   for(const b of books.values()){
+    const button=node('button');button.type='button';button.dataset.book=b.id;
+    button.append(node('strong',b.title),node('span',(totals.get(b.id)||0)+'개'),SCHUI.icon('right'));
+    button.onclick=()=>setBook(b.id,'browseTitle');results.append(button);
+   }
+  }else if(query){
+   for(const [key] of matched)results.append(link(key,true));
+  }else{
+   for(const chapter of books.get(book).chapters){
+    results.append(node('h3',chapter.title));
+    for(const key of chapter.theories)results.append(link(key));
+   }
+  }
+ }
  function renderList(){
   const query=norm($('theorySearch').value),book=$('theoryBook').value,root=$('theoryList');root.replaceChildren();
   const matched=entries.filter(([key,e])=>(!book||e.book===book)&&(!query||norm(e.title+' '+trail(e)+' '+e.headings.join(' ')).includes(query)));
   $('searchCount').textContent=`${matched.length}개 이론`;
+  $('libraryReset').hidden=!query&&!book;
+  if(!current)browse(book,query,matched);
   if(query){for(const [key]of matched)root.append(link(key,true));if(!matched.length)root.append(node('p','검색 결과가 없습니다. 다른 질환명이나 단원명으로 검색해 보세요.'));return;}
-  for(const b of index.books){if(book&&b.id!==book)continue;const d=node('details'),summary=node('summary',b.title);d.open=!!book||index.entries[current]?.book===b.id;d.append(summary);
+  for(const b of index.books){if(book&&b.id!==book)continue;const d=node('details'),summary=node('summary',b.title);d.open=!!book||index.entries[current]?.book===b.id;summary.append(node('span',String(totals.get(b.id)||0),'book-total'));d.append(summary);
    for(const c of b.chapters){d.append(node('p',c.title,'chapter-title'));for(const key of c.theories)d.append(link(key));}root.append(d);
   }
  }
@@ -61,7 +100,14 @@
   paintReview();
   if(push)history.pushState({},'',href(key));
   $('theoryArticle').hidden=!current;$('theoryWelcome').hidden=!!current;renderList();
-  if(!current){showLibrary(true);if(key)$('theoryWelcome').querySelector('h2').textContent='해당 이론을 찾을 수 없습니다. 목차에서 선택해주세요.';return;}
+  if(!current){
+   showLibrary(true);document.title='국시 이론 정리 · SCH library';
+   if(key){
+    $('browseTitle').textContent='해당 이론을 찾을 수 없습니다. 목차에서 선택해주세요.';
+    $('searchCount').textContent='이론을 찾지 못했습니다. 목차에서 다시 선택하세요.';
+   }
+   return;
+  }
   const entry=index.entries[key];showLibrary(false);$('theoryBreadcrumb').textContent=trail(entry);$('theoryTitle').textContent=entry.title;document.title=entry.title+' · 국시 이론 · SCH library';
   $('theoryContent').replaceChildren();$('theoryStatus').textContent='이론을 불러오는 중…';$('theorySize').textContent=(entry.bytes/1024/1024).toFixed(1)+'\u00a0MB';$('saveTheory').disabled=false;$('cancelTheory').hidden=true;
   $('saveTheory').textContent='이 이론 오프라인 저장';window.scrollTo(0,0);

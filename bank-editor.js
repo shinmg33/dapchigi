@@ -381,6 +381,22 @@
     press('areaTab',areas);press('previewTab',!areas);$('regions').hidden=!areas;$('preview').hidden=areas;
     if(areas)loadPage();else preview();
   }
+  $('editJump').onchange=event=>{
+    const id=event.target.value;
+    if(!id||busy)return;
+    event.target.value='';
+    const target=$(id);
+    const pane=id==='areaTab'||id==='previewTab';
+    if(pane)inspect(id==='areaTab');
+    const section=pane?target.closest('.inspect'):target;
+    const head=document.querySelector('#edit .edithead');
+    const offset=getComputedStyle(head).position==='sticky'?head.offsetHeight:0;
+    // Keep the sticky preview alongside the current field on wide screens.
+    if(!pane||getComputedStyle(section).position!=='sticky')
+      window.scrollBy(0,section.getBoundingClientRect().top-offset-8);
+    if(pane)section.scrollTop=0;
+    target.focus({preventScroll:true});
+  };
   $('areaTab').onclick=()=>inspect(true);$('previewTab').onclick=()=>inspect(false);
   function setRegion(key){
     regionKey=key;press('pickQ',key==='sourcePages');press('pickA',key==='sourceAnswerPages');
@@ -484,7 +500,7 @@
   }
   function lock(on){
     busy=on;
-    for(const id of ['form','regions','back','verify','save','audit','new','readFile','results','draftList']){
+    for(const id of ['form','regions','back','editJump','verify','save','audit','new','readFile','results','draftList']){
       $(id).inert=on;
     }
     $('verify').disabled=on;$('save').disabled=on||!ticket;$('audit').disabled=on;

@@ -2,6 +2,8 @@
 (() => {
   'use strict';
   const paths = {
+    flag:'M5 21V4c5-4 9 4 15 0v11c-6 4-10-4-15 0',
+    copy:'M9 8h11v13H9zM15 5V3H4v13h2',
     user:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 7 0 0 1 16 0',
     menu:'M4 6h16M4 12h16M4 18h16', close:'m6 6 12 12M18 6 6 18',
     book:'M12 5v15M3 4c4-1 6 0 9 1 3-1 5-2 9-1v15c-4-1-6 0-9 1-3-1-5-2-9-1Z',
@@ -41,7 +43,7 @@
   }
   function decorate(node) {
     if(node.tagName==='IMG')dimensions(node);
-    if(!node.matches?.('button,a,label'))return;
+    if(!node.matches?.('button,a,label,h2'))return;
     const name=node.dataset.icon||(node.matches('.memo-btn')?'note':node.matches('.bookmark-btn')?'bookmark':node.matches('.ai-ask-btn')?'chat':null);
     if(name&&!node.querySelector(':scope > svg.ui-icon'))node.prepend(icon(name));
   }

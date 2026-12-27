@@ -841,12 +841,40 @@ button .ui-icon, a .ui-icon, label .ui-icon { margin-right: 7px; }
 .study-overview { max-width: var(--reading-width); margin: 28px auto 16px; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .active-subj-pill { padding: 6px 14px; max-width: 100%; border: 1px solid var(--line); border-radius: 8px; font-size: 1rem; font-weight: 650; color: var(--text); margin: 0; overflow-wrap: anywhere; }
 .stats { font-size: .8125rem; margin: 0; font-variant-numeric: tabular-nums; }
-.stats b { font-weight: 650; }
+.stats b { font-weight: 700; color:var(--accent); }
+#scopeProgress {
+  display:block;flex:1 0 100%;width:100%;height:5px;appearance:none;border:0;
+  background:var(--line);accent-color:var(--accent);border-radius:6px;overflow:hidden
+}
+#scopeProgress::-webkit-progress-bar {background:var(--line)}
+#scopeProgress::-webkit-progress-value {background:var(--accent);border-radius:6px}
+#scopeProgress::-moz-progress-bar {background:var(--accent);border-radius:6px}
 .study-controls { padding: 24px; background: var(--card); }
 .controls-inner { max-width: 1060px; margin: auto; }
 .control-section { min-width: 0; }
 .control-section + .control-section { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
-.control-section h2 { font-size: 1rem; font-weight: 650; margin: 0 0 12px; }
+.control-section h2 {display:flex;align-items:center;gap:8px;font-size:1.03rem;font-weight:700;margin:0 0 12px;letter-spacing:-.02em}
+.control-section h2 .ui-icon {margin:0;color:var(--accent);width:20px;height:20px}
+#studyControls .subject-section {display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+#studyControls .subject-field {max-width:none;margin-top:0}
+#studyControls .subject-progress {margin:0}
+#studyControls .subject-progress summary {display:list-item;cursor:pointer;min-height:44px;padding:10px 0;color:var(--accent);font-size:.9rem}
+@media(min-width:761px) {
+  #studyControls .subject-section {grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px}
+  #studyControls .subject-section h2 {grid-column:1/-1;margin-bottom:4px}
+  #studyControls .subject-progress:not([open]) {align-self:end}
+  #studyControls .subject-progress[open],#studyControls .subject-field:has(+details[open]) {grid-column:1/-1}
+}
+.study-controls :is(input,select) {font-size:1rem}
+#studyControls .segmented button {min-height:44px;font-weight:600}
+.study-controls .control-section+.control-section {padding-top:18px;margin-top:16px}
+#studyControls .controls-footer,#appSettings .controls-footer {
+  position:sticky;bottom:0;z-index:1;margin-top:16px;padding:10px 0 max(10px,env(safe-area-inset-bottom));
+  background:var(--card);border-top:1px solid var(--line)
+}
+.study-controls :is(input,button,select,summary,a) {scroll-margin-block:86px}
+@media(max-width:600px){.controls-footer button {width:100%}}
+@media(max-height:540px){#studyControls .controls-footer,#appSettings .controls-footer {position:static}}
 .subject-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
 .subject-tab { border-radius: 8px; font-size: .875rem; min-height: 44px; justify-content: space-between; padding: 10px 12px; border-color: var(--line); white-space: normal; text-align: left; }
 .subject-tab span:first-child { min-width: 0; overflow-wrap: anywhere; }
@@ -899,26 +927,32 @@ body:has(#canvasModal:not([hidden])) { overflow: hidden; }
 .pager { max-width: var(--reading-width); margin: 0 auto 16px; padding: 0 24px; }
 .pager button { border-color: var(--line); min-width: 88px; }
 .pager-pos { display: flex; align-items: center; gap: 8px; font-size: .875rem; font-variant-numeric: tabular-nums; }
-.pager-pos input { min-height: 44px; font-size: .9375rem; border-color: var(--line); }
+.pager-pos input { min-height: 44px; font-size: 1rem; border-color: var(--line); }
 main { max-width: var(--reading-width); margin: 0 auto 32px; padding: 0 24px; }
 .card { padding: 28px 32px; margin-bottom: 20px; border-radius: 16px; scroll-margin-top: 84px; overflow-wrap: anywhere; }
 .single .card { min-height: 0; }
 body:not(.single) #list > .card { content-visibility: auto; contain-intrinsic-size: auto 720px; }
 .meta { gap: 6px 10px; font-size: .8125rem; line-height: 1.6; }
-.meta .no { font-size: .9375rem; }
+.meta .no {font-size:.9375rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:7px;padding:3px 9px;font-variant-numeric:tabular-nums}
 .badge { border-radius: 5px; padding: 2px 7px; font-weight: 550; }
 .badge.a { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
 .stem { font-size: 1.125rem; line-height: 1.75; margin: 20px 0 22px; font-weight: 600; letter-spacing: -.015em; }
 .stem-zone { min-width: 0; }
 .choices { gap: 10px; margin: 20px 0; }
 .choice { padding: 13px 16px; align-items: baseline; gap: 10px; font-size: 1rem; line-height: 1.7; font-weight: 450; border-color: var(--line); border-radius: 8px; }
-.choice .num { font-size: .875rem; min-width: 1.5em; font-weight: 600; }
+.choice .num {font-size:.875rem;min-width:1.72em;line-height:1.72em;font-weight:650;text-align:center;background:var(--surface);color:var(--muted);border-radius:6px}
+.choice.selected .num {color:white;background:var(--accent-fill)}
+.choice.correct .num {color:var(--ok);background:var(--card)}
+.choice.wrong .num {color:var(--bad);background:var(--card)}
 .choice.selected { border-color: var(--accent); background: var(--accent-soft); box-shadow: none; }
 .choice.correct { background: var(--ok-bg); border-color: var(--ok); }
 .choice.wrong { background: var(--bad-bg); border-color: var(--bad); }
 .choice:disabled { opacity: 1; }
 .actions { align-items: center; gap: 8px; margin-top: 20px; }
-.actions button { font-size: .8125rem; border-color: var(--line); }
+.actions button {font-size:.875rem;border-color:var(--line)}
+.actions .report-question {color:var(--muted);background:transparent}
+.actions .report-question:is(:hover,:focus-visible) {background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.actions .report-question .ui-icon {color:inherit}
 .notebook-choice { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; flex-basis: 100%; }
 .notebook-choice button { white-space: normal; border-color: var(--control-line); }
 .notebook-choice button[aria-pressed="true"] { background: var(--accent-fill); border-color: var(--accent-fill); color: #fff; font-weight: 650; }

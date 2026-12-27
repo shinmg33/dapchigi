@@ -16,45 +16,61 @@
     ocr:'문자 인식(OCR) 오류가 있어요',
     custom:'기타 이유 직접 설명'
   };
+  // Compact labels are presentation only. Keep the full issue text in the review payload.
+  const issueNames={
+    missing:'발문 누락',choices:'보기 누락·순서',answer:'정답 불일치',stem:'지문 오류',
+    table:'표 누락·오류',figure:'그림 누락·오류',grouped:'공통 자료 연결',merged:'문항 합쳐짐',
+    explanation:'해설 누락',spacing:'띄어쓰기',ocr:'문자 인식 오류',custom:'직접 설명'
+  };
   // This static template never includes user-provided content.
   dialog.id='reportDialog';
   dialog.innerHTML=`<form id="reportForm">
-    <div class="content-dialog-head"><h2 id="reportTitle">문제 오류 제보</h2><button type="button" id="reportClose" class="ghost" aria-label="제보 창 닫기">닫기</button></div>
+    <div class="content-dialog-head"><div><h2 id="reportTitle">문제 오류 제보</h2><p id="reportQuestion"></p></div><button type="button" id="reportClose" class="ghost" aria-label="제보 창 닫기">닫기</button></div>
     <div class="report-fields">
-      <p id="reportQuestion"></p>
-      <p id="reportIdentity" role="status"></p>
       <div id="reportExisting" hidden>
         <p id="reportPrevious" class="report-previous"></p>
         <div class="rp-tools"></div>
       </div>
+      <button type="button" id="reportEdit" aria-haspopup="dialog" aria-labelledby="reportEditTitle" aria-describedby="reportEditHint"><span class="edit-label"><strong id="reportEditTitle">내가 직접 고치기</strong><span id="reportEditHint">수정 전후를 확인한 뒤 닉네임으로 공개해요.</span></span></button>
       <fieldset id="reportCategory">
         <legend>어떤 문제가 있나요?</legend>
         <label><input type="radio" name="reportKind" value="copy" required aria-labelledby="reportCopyTitle" aria-describedby="reportCopyHint" aria-controls="reportCopyOptions">
-          <span><strong id="reportCopyTitle">원문을 옮기는 과정에서 오류가 생겼어요</strong><small id="reportCopyHint">발문이나 표가 잘렸거나 선택지·정답이 원문과 달라요.</small></span>
+          <span><strong id="reportCopyTitle">원문을 옮기는 과정에서 오류가 생겼어요</strong><small id="reportCopyHint">지문, 보기, 그림 등이 원문과 달라요.</small></span>
         </label>
-        <fieldset id="reportCopyOptions" hidden disabled>
-          <legend>어디가 잘못됐나요? <span>여러 개 선택 가능</span></legend>
-          <div class="copy-issues">${Object.entries(copyIssues).map(([key,label])=>
-            `<label${key==='missing'?' id="reportMissingOption"':''}><input type="checkbox" name="copyIssue" value="${key}" id="report${key[0].toUpperCase()+key.slice(1)}"${key==='custom'?' aria-controls="reportDetails"':''}>${label}</label>`
-          ).join('')}</div>
-        </fieldset>
         <label><input type="radio" name="reportKind" value="source" aria-labelledby="reportSourceTitle" aria-describedby="reportSourceHint">
-          <span><strong id="reportSourceTitle">원문 자체에 문제가 있어요</strong><small id="reportSourceHint">원문 해설이 부실하거나 원래 정답이 잘못됐어요.</small></span>
+          <span><strong id="reportSourceTitle">원문 자체에 문제가 있어요</strong><small id="reportSourceHint">원래 정답이나 해설을 검토해 주세요.</small></span>
         </label>
         <label><input type="radio" name="reportKind" value="other" aria-labelledby="reportOtherTitle" aria-describedby="reportOtherHint" aria-controls="reportDetails">
-          <span><strong id="reportOtherTitle">기타</strong><small id="reportOtherHint">직접 적거나 마침표(.) 하나로 검토를 요청하세요.</small></span>
+          <span><strong id="reportOtherTitle">기타</strong><small id="reportOtherHint">직접 적거나 마침표(.)로 전체 검토를 요청해요.</small></span>
         </label>
+        <fieldset id="reportCopyOptions" hidden disabled>
+          <legend>어디가 잘못됐나요? <span>여러 개 선택 가능</span> <span id="reportCount"></span></legend>
+          <div class="copy-issues">${Object.entries(copyIssues).map(([key,label])=>
+            `<label${key==='missing'?' id="reportMissingOption"':''}><input type="checkbox" name="copyIssue" value="${key}" id="report${key[0].toUpperCase()+key.slice(1)}"${key==='custom'?' aria-controls="reportDetails"':''} aria-label="${issueNames[key]} · ${label}"><span>${issueNames[key]}</span></label>`
+          ).join('')}</div>
+        </fieldset>
       </fieldset>
       <button type="button" id="reportMore" class="ghost" hidden aria-controls="reportDetails" aria-expanded="false">세부 설명 추가 (선택)</button>
       <label id="reportDetails" hidden><span>제보 내용</span><textarea id="reportMessage" rows="4" maxlength="4000" disabled aria-describedby="reportHelp reportLength reportStatus"></textarea><small id="reportLength"></small></label>
-      <button type="button" id="reportEdit" aria-haspopup="dialog" aria-labelledby="reportEditTitle" aria-describedby="reportEditHint"><strong id="reportEditTitle">내가 직접 고치기</strong><span id="reportEditHint">그림만 고쳐도 돼요. 수정 전후를 확인한 뒤 닉네임으로 바로 공개해요.</span></button>
-      <p id="reportHelp">계정 식별 정보를 제외하고 AI가 제보와 문항을 검토할 수 있어요. 관리자는 검수 후 직접 반영할 수 있어요. 개인정보는 적지 마세요.</p>
-      <p class="report-credit-help">문항당 첫 제보에만 1크레딧이 쌓여요. 새로 제보하면 이전 제보와 답변이 대체돼요. 수정안이 도착하면 전후를 비교하고 승인할 수 있어요.</p>
+      <p id="reportIdentity" role="status"></p>
+      <p id="reportHelp">계정 정보를 제외한 제보와 문항은 AI와 관리자가 검토할 수 있어요. 개인정보는 적지 마세요.</p>
+      <details class="report-credit-help"><summary>크레딧과 수정안 처리 안내</summary>
+        문항당 첫 제보에만 1크레딧을 받아요. 다시 보내면 이전 제보와 답변이 대체돼요. 관리자가 바로 반영하거나 수정안 승인을 요청할 수 있어요.
+      </details>
     </div>
     <div class="content-buttons"><p id="reportStatus" role="status" aria-live="polite"></p><button type="button" id="reportLogin">Google로 로그인</button><button type="button" id="reportChooseName" hidden>닉네임 만들기</button><button type="submit" id="reportSend" aria-describedby="reportIdentity">제보 보내기</button></div>
   </form>`;
   document.body.append(dialog);
   const $=id=>dialog.querySelector('#'+id);
+  const icon=window.SCHUI?.icon;
+  if(icon){
+    $('reportTitle').prepend(icon('flag'));
+    $('reportEdit').prepend(icon('pen'));
+    $('reportEdit').append(icon('right'));
+    $('reportClose').replaceChildren(icon('close'));
+    for(const [i,label] of [...$('reportCategory').querySelectorAll(':scope > label')].entries())
+      label.prepend(icon(['copy','book','chat'][i]));
+  }
   const kinds={
     copy:{category:'문제·선지',message:'[원문 대조] 앱에 옮긴 내용이 원문과 달라요.'},
     source:{category:'해설',message:'[원문 검토] 원문 자체의 정답이나 해설을 검토해 주세요.'},
@@ -122,11 +138,13 @@
     if($('reportIdentity').textContent!==identity)$('reportIdentity').textContent=identity;
     $('reportChooseName').hidden=!member?.ready||!!name;
     $('reportChooseName').disabled=busy||!navigator.onLine;
-    $('reportSend').hidden=!$('reportChooseName').hidden;
+    $('reportSend').hidden=!api.state.user||!$('reportChooseName').hidden;
     const other=choices.value==='other',copy=choices.value==='copy',source=choices.value==='source';
     const options=$('reportCopyOptions'),details=$('reportDetails'),direct=copy&&$('reportCustom').checked;
     if(copy&&details.parentElement!==options)options.append(details);
     else if(!copy&&details.parentElement===options)$('reportMore').after(details);
+    const count=selectedIssues().length;
+    $('reportCount').textContent=copy&&count?count+'개 선택':'';
     options.hidden=!copy;
     options.disabled=!copy||busy;
     $('reportMore').disabled=busy;
@@ -175,7 +193,7 @@
     $('reportExisting').hidden=false;
     window.SCHReport.actions?.(report,tools);
     $('reportEdit').hidden=!!tools.querySelector('[data-direct-edit]');
-    $('reportPrevious').textContent=`이전 제보 · ${window.SCHReport.label(report)}${report.moderatorNote ? '\n답변 · '+report.moderatorNote : ''}`;
+    $('reportPrevious').textContent=`이전 제보 · ${window.SCHReport.label(report)}\n다시 보내면 이전 제보와 답변이 대체돼요.${report.moderatorNote ? '\n답변 · '+report.moderatorNote : ''}`;
   }
   window.addEventListener('sch:report-inbox',previous);
   window.addEventListener('sch:report-profile',buttons);
@@ -187,7 +205,8 @@
     $('reportStatus').textContent=!navigator.onLine?'오프라인입니다. 작성 내용은 이 기기에 임시 보관됩니다.':api.state.user?'':'제보를 보내려면 Google 계정으로 로그인해 주세요.';
     dialog.showModal();buttons();fit();previous();
     dialog.querySelector('.report-fields').scrollTop=0;
-    if(!matchMedia('(pointer: coarse)').matches)(dialog.querySelector('input[type=radio]:checked')||choices[0]).focus({preventScroll:true});
+    $('reportTitle').tabIndex=-1;
+    $('reportTitle').focus({preventScroll:true});
   }};
   $('reportClose').onclick=()=>{
     if(!busy&&current)window.SCHReport.closeProgress?.(current);
@@ -523,6 +542,54 @@
   }
   window.SCHReport.actions=actions;
   window.SCHReport.edit=q=>openFeedback({uid,sid:q.sid,no:q.no},true,true);
+
+  // Use one section list for the wide toolbar and the compact document picker.
+  // Moving inside the existing form keeps unsaved inputs and the PDF pane intact.
+  function sectionLinks(dialog,fields,editor){
+    const chooser=dialog.querySelector('#rfJump');
+    const group=dialog.querySelector('.rf-links');
+    const columns=editor.querySelector('.rf-columns');
+    const sections=[...editor.querySelectorAll('[data-rf-part]')];
+    const targets=new Map();
+    for(const section of sections){
+      const id=section.dataset.rfPart;
+      const label=section.querySelector('.rf-draft > :first-child').textContent;
+      const button=node('button',label);
+      button.type='button';button.dataset.rfSection=id;
+      button.setAttribute('aria-controls',section.id);
+      button.onclick=()=>go(id);
+      group.append(button);chooser.add(new Option(label,id));
+      targets.set(id,section);
+    }
+    function mark(id){
+      if(chooser.value!==id)chooser.value=id;
+      for(const button of group.children){
+        if(button.dataset.rfSection===id)button.setAttribute('aria-current','location');
+        else button.removeAttribute('aria-current');
+      }
+    }
+    function go(id){
+      const section=targets.get(id);
+      if(!section)return;
+      const sticky=getComputedStyle(columns).position==='sticky'?columns.offsetHeight:0;
+      fields.scrollTop+=section.getBoundingClientRect().top-fields.getBoundingClientRect().top-sticky-4;
+      mark(id);
+      section.focus({preventScroll:true});
+    }
+    chooser.onchange=()=>go(chooser.value);
+    let frame;
+    fields.addEventListener('scroll',()=>{
+      if(frame||editor.hidden)return;
+      frame=requestAnimationFrame(()=>{
+        frame=null;
+        if(!editor.isConnected||editor.hidden)return;
+        const edge=Math.max(fields.getBoundingClientRect().top,columns.getBoundingClientRect().bottom)+14;
+        const active=sections.find(section=>section.getBoundingClientRect().bottom>edge)||sections.at(-1);
+        if(fields.scrollTop+fields.clientHeight<fields.scrollHeight-2)mark(active.dataset.rfPart);
+      });
+    },{passive:true});
+    mark(sections[0].dataset.rfPart);
+  }
   function openFeedback(r,edit,direct=false,proposal=null,showPreview=false){
     if(feedback||!uid||((!direct||proposal)&&!sameReport(r)))return;
     // Live updates mutate the app's item in place. Keep this editor pinned to
@@ -541,6 +608,10 @@
         <button type="button" id="rfSourceToggle" class="rf-source-toggle" aria-controls="rfSource" aria-expanded="false" hidden>원문 PDF</button>
         <button type="button" class="ghost" id="rfClose">닫기</button>
       </div>
+      <nav class="rf-nav" aria-label="편집 항목">
+        <div class="rf-links"></div>
+        <select id="rfJump" aria-label="편집 항목으로 이동"></select>
+      </nav>
       <div class="rf-workspace">
       <aside id="rfSource" class="rf-source" aria-label="문항 원문" hidden></aside>
       <div class="rf-fields">
@@ -553,7 +624,7 @@
             <button type="button" id="rfShowCurrent" aria-pressed="true">수정 전 표시</button>
             <div><strong>수정 후 <small>편집 중</small></strong><span id="rfChanges" role="status"></span></div>
           </div>
-          <div class="rf-pair">
+          <div class="rf-pair" tabindex="-1" id="rf-part-stem" data-rf-part="stem">
             <div class="rf-current"><strong>지문·발문</strong><div id="rfCurrentStem" class="rf-reading"></div></div>
             <div class="rf-draft">
               <label for="rfStem">지문·발문</label>
@@ -563,11 +634,11 @@
               <label class="rf-toggle"><input type="checkbox" id="rfMissing">원문에 발문이 복원되지 않음</label>
             </div>
           </div>
-          <div class="rf-pair">
+          <div class="rf-pair" tabindex="-1" id="rf-part-figure" data-rf-part="figure">
             <div class="rf-current" id="rfCurrentFigure"><strong>문제 그림</strong></div>
             <div class="rf-draft"><strong>문제 그림</strong><div id="rfFigure"></div></div>
           </div>
-          <div class="rf-pair">
+          <div class="rf-pair" tabindex="-1" id="rf-part-choices" data-rf-part="choices">
             <div class="rf-current">
               <strong>보기와 정답</strong>
               <div id="rfCurrentKey" class="rf-key"></div>
@@ -581,11 +652,11 @@
               <p id="rfChoiceHelp">정답을 모두 체크하세요. 기존 보기를 고치거나 삭제하면 정답을 다시 선택해야 해요. 맨 뒤에 보기를 추가하면 기존 정답은 유지돼요.</p>
             </div>
           </div>
-          <div class="rf-pair">
+          <div class="rf-pair" tabindex="-1" id="rf-part-explanation" data-rf-part="explanation">
             <div class="rf-current"><strong>해설</strong><div id="rfCurrentExplanation" class="rf-reading"></div></div>
             <div class="rf-draft"><label for="rfExplanation">해설</label><textarea id="rfExplanation" rows="5" maxlength="40000"></textarea></div>
           </div>
-          <div class="rf-pair">
+          <div class="rf-pair" tabindex="-1" id="rf-part-answerFigure" data-rf-part="answerFigure">
             <div class="rf-current" id="rfCurrentAnswerFigure"><strong>해설 그림</strong></div>
             <div class="rf-draft"><strong>해설 그림</strong><div id="rfAnswerFigure"></div></div>
           </div>
@@ -625,9 +696,10 @@
     nickname.onclick=()=>window.SCHDiscussion?.askName();
     const title=proposal?(proposal.patch?'수정안 직접 다듬기':'내가 직접 고치기'):direct?'내가 직접 고치기':'추가 설명 보내기';
     find('#rfTitle').textContent=title;
+    if(window.SCHUI?.icon)find('#rfClose').prepend(SCHUI.icon('close'));
     find('#rfName').textContent=window.SCHSubjects.number(q)+'번 · '+q.source;
     find('#rfHelp').textContent=proposal?(step(r)==='decision'?(proposal.localSpacing?'잘못 끊긴 단어의 띄어쓰기를 고친 초안이에요.':proposal.patch?'해설 끝에서 분리한 보기 초안이에요. 원문과 대조해 주세요.':'현재 문항을 직접 고친 뒤 수정 전후를 확인해 주세요.'):'도착한 수정안을 불러왔어요. 마지막으로 고친 뒤 전후를 확인하세요.')+' 게시하면 모두에게 반영되고 제보가 완료돼요.'+(r.reporterName?' 해설 끝에 제보자 닉네임이 남아요.':''):
-      direct?(author||'회원')+'님이 수정한 내용은 저장 즉시 모두에게 공개돼요. 해설 끝에 닉네임이 남아요.':
+      direct?(author||'회원')+'님, 수정 전후를 확인한 뒤 게시하면 내용과 닉네임이 모두에게 공개돼요.':
       waitingForVote(r)?'보내면 현재 수정안 반영이 보류되고 다시 검토해요.':'이전 제보에 이어서 전달돼요. 추가 크레딧은 지급되지 않아요.';
     const note=r.moderatorNote||r.previousNote;
     find('#rfNote').hidden=!note;
@@ -719,7 +791,9 @@
       const keyChanged=draftKey.textContent!==find('#rfCurrentKey').textContent;
       mark(list,keyChanged||!same(choices,q.choices));
       const items=rows();
-      for(let i=0;i<Math.max(q.choices.length,items.length);i++){
+      const rowCount=Math.max(q.choices.length,items.length);
+      list.closest('.rf-pair').style.setProperty('--options',Math.max(1,rowCount));
+      for(let i=0;i<rowCount;i++){
         const changed=choices[i]!==q.choices[i]||answers.includes(i+1)!==currentAnswers.includes(i+1);
         items[i]?.classList.toggle('rf-edited',changed);
         currentChoices.children[i]?.classList.toggle('rf-edited',changed);
@@ -739,8 +813,15 @@
       }
       const changes=find('#rfChanges'),summary=count?count+'개 항목 변경':'변경 없음';
       if(changes.textContent!==summary)changes.textContent=summary;
+      for(const link of formDialog.querySelectorAll('[data-rf-section]')){
+        const modified=find('#'+link.getAttribute('aria-controls')).classList.contains('rf-edited');
+        if(link.classList.contains('modified')===modified)continue;
+        link.classList.toggle('modified',modified);
+        link.setAttribute('aria-label',link.textContent+(modified?' 변경됨':''));
+      }
     }
     if(edit){
+      sectionLinks(formDialog,fields,editor);
       SCHFigure.sourceReader(find('#rfSourceToggle'),find('#rfSource'),base);
       const toggle=find('#rfShowCurrent');
       toggle.onclick=()=>{

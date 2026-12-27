@@ -1,6 +1,20 @@
-# SCH library UI 검수 · 2026-12-03
+# SCH library UI 검수
 
-## 적용 기준
+## 2026-12-27 · v2.6.1 제보와 편집, 공통 화면
+
+[UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)의 [웹 인터랙션 지침](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/references/quick-reference.md)을 참고했다. [프로젝트 디자인 원칙](../DESIGN.md)의 한글 서체와 명암 체계는 유지했다.
+
+- 제보창은 닫기와 대상 문항, 실행할 작업을 고정하고 본문만 스크롤한다. 직접 편집 진입점과 오류 유형을 분리했다. 복수 선택 시 짧은 이름과 선택 개수를 표시하되 검토 처리기가 사용하는 제보 문구는 보존한다.
+- 직접 수정 화면은 동일한 편집 항목으로 PC 버튼과 모바일 선택 목록을 만든다. 해당 항목으로 이동해도 입력과 원문 패널을 유지한다. CSS subgrid 지원 환경에서는 긴 보기와 수식 도구가 있어도 수정 전후 번호가 같은 높이에 놓인다. 좁은 화면에서는 항목마다 수정 전과 후를 세로로 비교한다.
+- 학습 현황의 진도 막대는 바로 위의 풀이 수와 같은 문항 집합을 쓴다. 계정의 전체 진도와 구분한다. 메뉴의 복귀 버튼은 키보드가 열린 낮은 화면에서 본문과 함께 스크롤한다. 이론은 기존 색인에서 과목별 개수를 계산하고 과목이나 검색어를 초기화할 수 있다.
+- 관리자 홈은 검토할 제보와 문항을 먼저 보여 준다. 표준 문항집 편집 화면의 항목 이동은 검증 전 입력값을 유지하며, 휴대폰에서는 작성란이 미리보기보다 먼저 나온다. PDF 등록은 현재 단계와 완료 단계를 표시한다.
+
+### 확인한 항목
+
+- Chrome 밝은 화면과 어두운 화면에서 320·390·768·1,024·1,440px 화면, 대비, 입력 포커스, 모션 줄이기와 이론 탐색을 검사했다. 제보·편집 검사는 키보드가 열린 1,280×340과 좁은 화면의 선택 이동, 항목 이동 후 초안 보존, 데스크톱 보기 정렬을 포함한다.
+- [제보 진행](../tests/browser-report-progress.cjs), [직접 편집과 관리자 검수](../tests/browser-content.cjs), [문항집 권한과 편집](../tests/browser-bank-admin.cjs), [학습과 이론](../tests/browser-ui.cjs)에 회귀 검사를 보강했다. 실제 개인정보가 없는 Firebase 에뮬레이터 계정과 임시 사본을 사용했다.
+
+## 2026-12-03 · 적용 기준
 
 UI UX Pro Max → Impeccable → Vercel Web Interface Guidelines 순서로 진행했다. 구체적인 선택과 자동 추천의 적용 한계는 [DESIGN.md](../DESIGN.md), 제품 맥락은 [PRODUCT.md](../PRODUCT.md)에 기록했다. 앱 코드는 기존 HTML/CSS/JavaScript를 유지한다. 원문 및 문항 내용은 이번 변경에서 수정하지 않았다.
 

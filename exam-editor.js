@@ -83,7 +83,10 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title,re
     saves?.mark();
     ['exUpload','exLayout','exReview'].forEach((id,i)=>{
       $(id).hidden=n!==i;
-      $('exSteps').children[i].className=i<n?'passed':i===n?'active':'';
+      const marker=$('exSteps').children[i];
+      marker.className=i<n?'passed':i===n?'active':'';
+      if(i===n)marker.setAttribute('aria-current','step');
+      else marker.removeAttribute('aria-current');
     });
     if(n===1)showPage();
     if(n===2)reviewItem();
