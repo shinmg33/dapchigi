@@ -21,11 +21,18 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8770/dapchigi/';
   }
  });
  await p.goto(base+'?subject=path_cheonan1&question=pdf-0001');
- assert.equal(await p.locator('#subject').inputValue(),'pathology');
- assert.equal(await p.locator('#subject option').count(),19);
- assert.match(await p.locator('#subject option[value=pathology]').innerText(),/112/);
+ assert.equal(await p.locator('#subject').inputValue(),'path_cheonan');
+ assert.equal(await p.locator('#list .card').getAttribute('data-sid'),'path_cheonan1');
+ const counts=Object.fromEntries(require('../bank/manifest.json').subjects.map(s=>[s.id,s.count]));
+ const cheonan=counts.path_cheonan1+counts.path_cheonan2;
+ assert.equal(await p.locator('#subject option[value=path_cheonan]').innerText(),'천안 병리학 ('+cheonan+')');
+ assert.equal(await p.locator('#subject option[value=path_bucheon]').innerText(),'부천 병리학 ('+counts.path+')');
  await p.locator('#toggleSettings').click();await p.locator('#openAccount').click();await p.locator('#progressDetails summary').click();
- assert.match(await p.locator('#subjectMeters').innerText(),/병리학\s+3 \/ 112\s+2.7%/);
+ for(const [campus,solved,total] of [['천안',2,cheonan],['부천',1,counts.path]]){
+   const meter=p.locator('#subjectMeters li').filter({hasText:campus+' 병리학'});
+   assert.equal((await meter.innerText()).replace(/\s+/g,' '),
+     campus+' 병리학 '+solved+' / '+total+' '+(Math.floor(solved*1000/total)/10)+'%');
+ }
  await p.locator('#closeAccount').click();await p.locator('#closeSettings').click();
  await p.goto(base+'?subject=ob&question=49');
  await p.locator('#hint kbd').first().waitFor();

@@ -27,10 +27,16 @@ const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8770/dapchigi/';
  assert.equal(await text('#accountSolved'),'6');
  assert.equal(await p.inputValue('#year'),'2025');
  assert.equal(await p.inputValue('#yearMode'),'exact');
- const expected=await p.evaluate(()=>DAPCHIGI.subjects.flatMap(s=>s.items).filter(q=>[q,...q.otherPapers||[],...q.examTags||[]].some(t=>t.year>=2023)).length);
+ const expected=await p.evaluate(()=>{
+   const all=DAPCHIGI.subjects.flatMap(s=>s.items);
+   const rows=all.filter(q=>[q,...q.otherPapers||[],...q.examTags||[]].some(t=>t.year>=2023));
+   // The account meter counts a repeated occupational exam once.
+   const same=SCHContentCore.occupationalIndex(all);
+   return new Set(rows.map(q=>same.get(q)||q)).size;
+ });
  assert.equal(await p.locator('#accountProgress').evaluate(n=>n.max),expected);
  await p.locator('#progressDetails summary').click();
- assert.equal(await p.locator('#subjectMeters li').count(),19);
+ assert.equal(await p.locator('#subjectMeters li').count(),await p.locator('#subject option').count());
  assert.equal(await p.locator('#subjectMeters progress').evaluateAll(es=>es.reduce((a,e)=>a+e.value,0)),6);
  await capture('account-206');
  await p.locator('#accountWrong').tap();

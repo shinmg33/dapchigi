@@ -3,7 +3,7 @@ on:
   push:
     branches: [feature/community-question-edits]
   pull_request:
-    paths: [admin.html, admin.js, 'bank-editor.*', 'exam-*', 'tools/exam_*.py', tools/bank_editor.py, tests/browser-exam-cloud.cjs, tests/exam-sync.py, tests/content-rules.cjs, bank-form.js, bank-audit.js, content-core.js, content-client.js, report-ui.js, firestore.rules, 'tools/review-worker/**']
+    paths: [app.js, floating-answers.js, subject-groups.js, tests/question-identity.cjs, tests/browser-content.cjs, tests/browser-subject-groups.cjs, admin.html, admin.js, 'bank-editor.*', 'exam-*', 'tools/exam_*.py', tools/bank_editor.py, tests/browser-exam-cloud.cjs, tests/exam-sync.py, tests/content-rules.cjs, bank-form.js, bank-audit.js, content-core.js, content-client.js, report-ui.js, firestore.rules, 'tools/review-worker/**']
 permissions:
   contents: read
 jobs:
@@ -44,7 +44,7 @@ jobs:
         run: |
           python3 -u tools/dev.py --port 8770 &
           export DAPCHIGI_BASE_URL=http://127.0.0.1:8770/dapchigi/
-          npx firebase emulators:exec --only auth,firestore --project demo-dapchigi 'node tests/browser-content.cjs && node tests/browser-bank-admin.cjs && node tests/browser-sync.cjs && python3 tests/exam-sync.py && python3 tests/exam-admission.py'
+          npx firebase emulators:exec --only auth,firestore --project demo-dapchigi 'node tests/browser-content.cjs && node tests/browser-bank-admin.cjs && node tests/browser-sync.cjs && node tests/browser-subject-groups.cjs && python3 tests/exam-sync.py && python3 tests/exam-admission.py'
       - name: Check review permissions
         if: always()
         run: |

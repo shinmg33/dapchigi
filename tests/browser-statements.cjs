@@ -1,9 +1,10 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const {viewId}=require('../subject-groups.js');
+const {display}=require('../proofreading.js');
 const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8783/dapchigi/';
 global.window={};
-require('../data.js');
+require('../question-bank.js');
 require('../study-tools.js');
 const bank=window.DAPCHIGI;
 const {statementBlocks}=window.SCHStudyTools;
@@ -20,7 +21,7 @@ const views=new Set(subjects.filter(s=>s.items.length).map(s=>viewId(s.id)));
   page.on('pageerror',e=>errors.push(e.message));
   page.setDefaultTimeout(5500);
   await page.route('**/cloud-config.js*',r=>r.fulfill({contentType:'application/javascript',body:'window.DAPCHIGI_CLOUD=null;'}));
-  await page.route('**/question-bank.js*',r=>r.fulfill({contentType:'application/javascript',body:'window.DAPCHIGI='+JSON.stringify({...bank,subjects})+';'}));
+  await page.route('**/question-bank.js*',r=>r.fulfill({contentType:'application/javascript',body:'window.DAPCHIGI='+JSON.stringify({...bank,subjects,count:layouts.size})+';'}));
   const q=qs.get('ob:115'),word='정맥 수액',start=q.stem.indexOf(word);
   assert.ok(start>0);
   const hl={zone:Object.hasOwn(q.priorReading||{},'stem')?'audit-stem':'stem',start,end:start+word.length,color:'green'};
@@ -30,26 +31,42 @@ const views=new Set(subjects.filter(s=>s.items.length).map(s=>viewId(s.id)));
   await page.evaluate(()=>document.fonts.ready);
   assert.equal(await page.locator('.card[data-no="115"] .statement-text mark.hl').allTextContents().then(a=>a.join('')),word);
   const found=new Set();
-  for(const sid of views){
-   const cards=await page.evaluate(sid=>{
+  // Answer fragments are intentionally hidden in an ordinary list. Exercise
+  // their searchable cards too, keeping the same checks for every layout.
+  const cases=Array.from(views,sid=>({sid,query:''}));
+  for(const s of subjects)for(const q of s.items)if(q.answerFragment){
+    cases.push({sid:viewId(s.id),query:q.stem.slice(0,24)});
+  }
+  for(const target of cases){
+   const cards=await page.evaluate(({sid,query})=>{
     const select=document.querySelector('#subject');
     if(select.value!==sid){
      select.value=sid;
      select.dispatchEvent(new Event('change',{bubbles:true}));
     }
+    const search=document.querySelector('#search');
+    if(search.value!==query){
+      search.value=query;
+      search.dispatchEvent(new Event('input',{bubbles:true}));
+    }
     return Array.from(document.querySelectorAll('.card[data-sid]'),card=>{
       const area=card.querySelector('.stem-zone');
-      return {key:card.dataset.sid+':'+card.dataset.no,text:area.textContent,
+      // Use the original text offsets used by highlights, not the additional
+      // MathML and visual text produced by the formula renderer.
+      const walker=SCHMath.walker(area);
+      let text='';
+      for(let node=walker.nextNode();node;node=walker.nextNode())text+=node.data;
+      return {key:card.dataset.sid+':'+card.dataset.no,text,
         count:area.querySelectorAll('.statement-line').length,
         buttons:area.querySelectorAll('.eliminate-btn').length,
         overflow:[...area.querySelectorAll('.statement-box,.statement-text')].some(n=>n.scrollWidth>n.clientWidth+1)};
     });
-   },sid);
+   },target);
    for(const c of cards){
      found.add(c.key);
      assert.equal(c.count,layouts.get(c.key).flatMap(p=>p.rows||[]).length,c.key);
      assert.equal(c.buttons,0,c.key);
-     assert.equal(c.text,qs.get(c.key).stem.replaceAll(' / ',''),c.key);
+     assert.equal(c.text,display(qs.get(c.key)).stem.replaceAll(' / ',''),c.key);
      assert.equal(c.overflow,false,c.key);
    }
   }

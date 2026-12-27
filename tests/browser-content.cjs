@@ -31,6 +31,7 @@ const errors=[],pages=[];let browser,env;
   await p.addInitScript(()=>localStorage.setItem('dapchigi.prefs.v1',JSON.stringify({subject:'an',view:'single',filter:'all',year:'',grade:'',collapsed:true})));
   return p;
  }
+ await require('./question-identity.cjs')({page,env,base});
  const learner=await page(true),guest=await page(true),admin=await page();
  async function open(p,no='pdf-0340'){await p.goto(base+'?'+new URLSearchParams({subject:'an',question:no}));await p.locator('#q'+no+' .stem-zone').waitFor();await p.waitForFunction(()=>window.SCHContent?.db);}
  async function login(p,user){

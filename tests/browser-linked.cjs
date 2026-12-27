@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8770/dapchigi/';
-const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../data.js'),'utf8').replace(/^window\.DAPCHIGI = /,'').replace(/;\s*$/,''));
+const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../question-bank.js'),'utf8').replace(/^window\.DAPCHIGI = /,'').replace(/;\s*$/,''));
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
  try{
@@ -19,8 +19,9 @@ const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../data.js'),'utf8').
   const exact=async(sid,no)=>{
    assert.equal(await page.locator('.card').count(),1);
    assert.equal(await page.locator('.card').getAttribute('id'),'q'+no);
-   const combined=['lm2','lm3','lm4'].includes(sid);
-   assert.equal(new URL(page.url()).searchParams.get('subject'),combined?'lm':sid);
+   const views={lm2:'lm',lm3:'lm',lm4:'lm',path:'path_bucheon',path_cheonan1:'path_cheonan',path_cheonan2:'path_cheonan'};
+   const combined=!!views[sid];
+   assert.equal(new URL(page.url()).searchParams.get('subject'),views[sid]||sid);
    assert.equal(new URL(page.url()).searchParams.get('question'),combined?sid+'-'+no:no);
    assert.equal(await page.locator('.card').getAttribute('data-sid'),sid);
    const expected=data.subjects.find(s=>s.id===sid).items.find(q=>q.no===no);
@@ -54,6 +55,7 @@ const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../data.js'),'utf8').
   // Every published group link is exercised under filters excluding its target.
   // Retain the real groups but avoid repeatedly downloading the entire question bank.
   const fixture={...data,subjects:data.subjects.map(s=>({...s,items:s.items.filter(q=>q.sourceGroup?.length>1)})).filter(s=>s.items.length)};
+  fixture.count=fixture.subjects.reduce((count,s)=>count+s.items.length,0);
   const payload='window.DAPCHIGI = '+JSON.stringify(fixture)+';';
   await page.route('**/question-bank.js',route=>route.fulfill({contentType:'application/javascript',body:payload}));
   let links=0;
@@ -68,7 +70,7 @@ const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../data.js'),'utf8').
     await page.locator('.grouped-questions summary').click();
     const href='?'+new URLSearchParams({subject:s.id,question:target.no});
     await page.locator(`.grouped-questions a[href="${href}"]`).click();
-    await page.waitForURL(url=>url.searchParams.get('question')===(/^lm[234]$/.test(s.id)?s.id+'-'+target.no:target.no));await page.locator('.stem-zone').waitFor();
+    await page.waitForURL(url=>url.searchParams.get('question')===(/^(lm[234]|path|path_cheonan[12])$/.test(s.id)?s.id+'-'+target.no:target.no));await page.locator('.stem-zone').waitFor();
     await exact(s.id,target.no);
     assert.equal(await page.locator('#search').inputValue(),'no-matching-question-928473');
     assert.equal(await page.locator('.linked-question-notice').count(),1);links++;

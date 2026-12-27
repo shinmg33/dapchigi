@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const path=require('node:path');
-global.window={};require('../data.js');
+global.window={};require('../question-bank.js');
 const subjects=window.DAPCHIGI.subjects;
 const get=sid=>subjects.find(s=>s.id===sid);
 const a=get('pedi').items.find(i=>i.answer.length===1 && i.choices.length>1);

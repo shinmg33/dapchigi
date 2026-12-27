@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   window.SCHFloatingAnswers = {
-    create({enabled, state, select, submit, explain, preview, zoom, addElimination, paintElimination}) {
+    create({itemKey, cardFor, enabled, state, select, submit, explain, preview, zoom, addElimination, paintElimination}) {
       const dock=document.getElementById('floatingAnswers');
       const title=document.getElementById('floatingQuestion');
       const minimize=document.getElementById('floatingMinimize');
@@ -45,10 +45,12 @@
           || (window.visualViewport?.scale||1)>1.1;
       }
       function bind(card,item,review) {
-        const key=`${item.sid}:${item.no}`;
+        const key=itemKey(item);
         const mode=review?'review':'answer';
-        current={card,item};
-        if(key===currentKey&&mode===currentMode)return;
+        const revision=item.adminCorrection?.revision;
+        const unchanged=key===currentKey&&mode===currentMode&&revision===current?.revision;
+        current={card,item,revision};
+        if(unchanged)return;
         currentKey=key;currentMode=mode;dock.dataset.question=key;dock.dataset.mode=mode;
         setMinimized(false);setExpanded(review&&side);setFigures(false);
         numbers.tabIndex=choices.tabIndex=review?0:-1;
@@ -83,7 +85,7 @@
             if(missing){const note=document.createElement('span');note.className='choice-missing';note.textContent='원문 사진 미복원';button.append(note);}
             button.addEventListener('click',()=>{
               // The displayed question is the only target, even in the full list.
-              if(dock.hidden||blocked()||!current?.card.isConnected||currentKey!==key||state(item).answered||state(item).revealed)return;
+              if(dock.hidden||blocked()||currentKey!==key||cardFor(item)!==current?.card||state(item).answered||state(item).revealed)return;
               select(item,n);schedule();
             });
             row.append(button);
@@ -174,12 +176,12 @@
       figureToggle.addEventListener('click',()=>{setFigures(!figuresOpen);schedule();});
       dock.addEventListener('keydown',e=>{if(e.key==='Escape'&&(expanded||figuresOpen)){e.preventDefault();e.stopPropagation();setExpanded(false);setFigures(false);toggle.focus({preventScroll:true});schedule();}});
       action.addEventListener('click',()=>{
-        if(dock.hidden||blocked()||!current?.card.isConnected||action.disabled)return;
+        if(dock.hidden||blocked()||!current||cardFor(current.item)!==current.card||action.disabled)return;
         const item=current.item;
         if(state(item).answered||state(item).revealed)return;
         item.answer.length?submit(item):explain(item);
         setExpanded(false);hide();schedule();
-        const target=document.getElementById(`q${item.no}`)?.querySelector('.result,.explain');
+        const target=cardFor(item)?.querySelector('.result,.explain');
         if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:'instant'});}
       });
       addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});
@@ -194,7 +196,7 @@
       document.fonts?.ready.then(schedule);
       return {register(card,item){
         cards.set(card,item);
-        if(currentKey===`${item.sid}:${item.no}`&&visible.has(current?.card))visible.add(card);
+        if(currentKey===itemKey(item)&&visible.has(current?.card))visible.add(card);
         intersection.observe(card);dirty=true;schedule();
       },refresh:schedule};
     }
