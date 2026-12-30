@@ -288,8 +288,8 @@
   const groupedStudy=()=>!query&&!isCollection(filter);
   const studied=q=>!!record(q)?.studiedAt&&!staleGrading(q);
   const excludedFromStudy=q=>studied(q)||(groupedStudy()&&sameExams.get(q)?.some(studied));
-  function studyList(items,preferred) {
-    const list=sortItems(items.filter(matches));
+  function studyList(items,preferred,history) {
+    const list=sortItems(items.filter(item=>matches(item,history)));
     if(!groupedStudy())return list;
     return window.SCHContentCore.collapseOccupational(list,sameExams,hasAttempt,preferred,linkedQuestion);
   }
@@ -325,7 +325,8 @@
   const answerFragments=new Set(['uro:235','uro:266','uro:285','uro:301','uro:327','uro:329','uro:352']);
   const fragmentOf=item=>!item.adminCorrection&&(item.answerFragment||answerFragments.has(itemKey(item)));
   const continuedAnswer=item=>answerFragments.has(item.sid+':'+(Number(item.no)+1));
-  function matches(item) {
+  const readingState=(id,history)=>history?.concepts.has(id)?null:window.SCHConcepts?.state(id);
+  function matches(item,history) {
     if(excludedFromStudy(item))return false;
     if (fragmentOf(item) && !isCollection(filter) && !query && item!==linkedQuestion) return false;
     const rec = record(item);
@@ -333,11 +334,11 @@
     if (!window.DapchigiFilters.matchesYear(item, year, yearMode, gradeFilter, itemGrade(item))) return false;
     if (filter === "A" && item.mode !== "A") return false;
     if (filter === "flag" && !item.flag) return false;
-    if (filter === "unsolved" && (groupedStudy()?completedExam(item):rec && !staleGrading(item))) return false;
+    if (filter === "unsolved" && !history?.attempts.has(item) && (groupedStudy()?completedExam(item):rec && !staleGrading(item))) return false;
     if (isSingle() && (filter === "unsolved" || filter === "all" || filter === "A") && !item.adminCorrection) {
       const replacement=reading?.replacement(item);
       if (replacement && (!reading.matchesYear(replacement,year,yearMode,prefs.readingAllYears===true)
-        || (filter==='unsolved' && window.SCHConcepts?.state(replacement.id)))) return false;
+        || (filter==='unsolved' && readingState(replacement.id,history)))) return false;
     }
     if (isCollection(filter) && !inCollection(item,filter)) return false;
     return matchesSearch(item,query);
@@ -439,7 +440,7 @@
   }
 
   function pick(item, n) {
-    if (visibleRecord(item) || n < 1 || n > item.choices.length || crossedOut(item,n)) return;
+    if (visibleRecord(item) || n < 1 || n > item.choices.length || Study.blankChoice(item,n) || crossedOut(item,n)) return;
     if (!selfReview(item) && Study.answerCount(item) === 1) return grade(item, [n]);
     const cur = new Set(pending[itemKey(item)] ?? []);
     cur.has(n) ? cur.delete(n) : cur.add(n);
@@ -614,6 +615,31 @@
     const prefix = item.editorialPreviousChoices && item.editorialPreviousChoices[i] !== item.choices[i]
       ? 'editorial-' : item.learnerPreviousQuestion ? 'learner-' : item.questionRevision ? 'revised-' : '';
     return readingZone(item,`${prefix}ch-${i}`);
+  }
+  function caseNavigation(item,peers){
+    const links=el('nav',{class:'case-variants','aria-label':'공통 지문 문항'},el('strong',{},'공통 지문'));
+    for(const peer of peers){
+      const number=Groups.number(peer)+'번';
+      if(peer.no===item.no){
+        links.append(el('span',{'aria-current':'page'},number));
+        continue;
+      }
+      links.append(el('a',{title:peer.source,href:'?'+new URLSearchParams({subject:peer.sid,question:peer.no}),
+        onclick:event=>{
+          if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;
+          if(!isSingle()){
+            const target=cardFor(peer);
+            if(target){event.preventDefault();target.scrollIntoView({block:'start'});}
+            return;
+          }
+          const i=queue.findIndex(q=>itemKey(q)===itemKey(peer));
+          if(i<0||route.questions[i]==null)return;
+          event.preventDefault();
+          showPosition(route.questions[i]);
+          window.scrollTo({top:0});
+        }},number));
+    }
+    return links;
   }
   function renderSharedCase(shared) {
     if (!shared) return document.createDocumentFragment();
@@ -971,11 +997,11 @@
     });
     return details;
   }
-  function renderSourcePanel(item) {
-    const label = "문제 원문 펼치기";
-    const images = item.sourceImages || [];
-    const pages = item.sourcePages || [];
-    const text = item.originalQuestionText;
+  function renderSourcePanel(item, source = item) {
+    const label = source.includesSolution ? "원문 펼치기 (풀이 포함)" : "문제 원문 펼치기";
+    const images = source.sourceImages || [];
+    const pages = source.sourcePages || [];
+    const text = source.originalQuestionText;
     if (!images.length && !pages.length && !text) return null;
     const key = itemKey(item)+":q";
     const details = el("details", { class: "source-pages", "data-source-kind": "question" },
@@ -984,8 +1010,8 @@
     const populate = () => {
       if (loaded) return;
       loaded = true;
-      if (item.sourcePageFallback || item.sourceCombined) {
-        details.append(el("p", { class: "source-label" }, item.sourcePageFallback
+      if (source.sourcePageFallback || source.sourceCombined) {
+        details.append(el("p", { class: "source-label" }, source.sourcePageFallback
           ? "원문 페이지 전체입니다. 다른 문제나 정답이 함께 보일 수 있습니다."
           : "원문에서 문제와 해설을 함께 확인할 수 있습니다."));
       }
@@ -1004,14 +1030,16 @@
         details.append(el("figure", { class: "source-region" }, [clip, el("figcaption", {}, `PDF ${page.page}쪽 · 눌러서 확대`)]));
       }
       if (!images.length && !pages.length && text) {
-        details.append(el("p", { class: "source-label" }, "원문 페이지를 연결하지 못해 보관된 원문 텍스트를 표시합니다."),
-          el("div", { class: "source-explanation" }, renderReadableText(text)));
+        details.append(el("div", { class: "source-explanation" }, renderReadableText(text)));
       }
     };
-    details.open = openSourcePanels.has(key);
+    details.open = !source.includesSolution && openSourcePanels.has(key);
     if (details.open) populate();
     details.addEventListener("toggle", () => {
-      if (details.open) { openSourcePanels.add(key); populate(); }
+      if (details.open) {
+        if (!source.includesSolution) openSourcePanels.add(key);
+        populate();
+      }
       else openSourcePanels.delete(key);
     });
     return details;
@@ -1124,6 +1152,8 @@
 
   function appendPrompt(card,{item,original,editedStem,editedChoices,displayStem,movedFormula,
       stemTables,ox,keepOxKey,written,ungraded,rec,showAnswer,openComments}){
+    const group=!editedStem&&!ox&&!movedFormula&&!stemTables?.length&&displayStem===item.stem&&
+      Study.sharedPrompt(item,no=>window.SCHContent.questions.get(window.SCHContentCore.key(item.sid,no)));
     card.append(
       el("div", { class: "meta" }, [
         el("span", { class: "no" }, `${!scopeAll && item.alsoIn===subject().id ? shortTitle(subjectById.get(item.sid).title)+' ' : ''}${Groups.number(item)}번`),
@@ -1154,8 +1184,11 @@
           : null,
       ]),
       renderSharedCase(item.sharedCase),
+      ...(group ? [caseNavigation(item,group.peers)] : []),
       // Table offsets and statement locations refer to the original text only.
       ox ? renderOx(item,rec,showAnswer && keepOxKey) : el("div", { class: editedStem ? "stem-zone structured-stem" : "stem-zone", "data-hl-zone": editedStem ? 'admin-stem-'+window.SCHContentCore.readingId(item.stem) : stemZone(item) },
+        group ? [el('div',{class:'case-context'},group.common.replace(/\n/g,' ')),
+          renderStem(displayStem.slice(group.common.length))] :
         movedFormula ? el('p',{class:'stem structured-stem'},displayStem) :
         editedStem ? renderStem(item.stem) : renderStem(displayStem, stemTables, itemKey(item))),
     );
@@ -1193,23 +1226,24 @@
     return figureHidden;
   }
 
-  function appendChoices(card,{item,original,editedChoices,ox,ungraded,rec,multi,graded,showAnswer,selection}){
+  function appendChoices(card,{item,original,editedChoices,ox,ungraded,manual,rec,multi,graded,showAnswer,selection}){
     const list = el("ol", { class: "choices" });
     if(item.choiceLabels && multi && !graded)card.append(el('div',{class:'letter-guide'},[
       el('strong',{},'복수 선택 · 2개 이상 고르기'),
       el('span',{class:'letter-count',role:'status'},'')
     ]));
     if (ox) card.append(el('p',{class:'no-choices'},'각 문장의 O 또는 X를 선택하고 해설에서 답을 확인하세요.'));
-    else if (!item.choices.length && !ungraded) {
-      card.append(el("p", { class: "no-choices" }, item.legacySource
-        ? "보기를 선택하지 않는 문항입니다. 해설 확인 후 학습 결과를 기록하세요."
-        : item.imported
-        ? "원문으로 푼 뒤 해설에서 답을 확인하고 학습 결과를 기록하세요."
-        : "선지가 복원되지 않은 문제입니다. 해설에서 정답을 확인하세요."));
+    else if (!item.choices.length && !ungraded && !item.imported && !item.legacySource) {
+      card.append(el("p", { class: "no-choices" }, "선지가 복원되지 않은 문제입니다. 해설에서 정답을 확인하세요."));
     }
     item.choices.forEach((text, i) => {
       const n = i + 1;
       const classes = ["choice"];
+      if(Study.blankChoice(item,n)){
+        list.append(el('li',{},el('button',{type:'button',class:'choice blank-choice',disabled:'',
+          'aria-label':n+'번 원문 공란'},el('span',{class:'num'},CIRCLED[i]??n+'.'))));
+        return;
+      }
       if (showAnswer && item.answer.includes(n)) classes.push("correct");
       if (graded && !rec.self && rec.picked.includes(n) && !item.answer.includes(n)) classes.push("wrong");
       if (graded && rec.self && rec.picked.includes(n)) classes.push("selected");
@@ -1233,16 +1267,15 @@
       if(media)row.append(el('button',{type:'button',class:'choice-zoom', 'aria-label':`${n}번 선택지 그림 확대`,onclick:()=>openLightbox(media.src,media)},'확대'));
       list.append(row);
     });
-    card.append(list);
+    if (list.childElementCount) card.append(list);
     if(fragmentOf(item))card.append(el('div',{class:'linked-question-notice'},[
       '앞 문항의 해설에서 나뉜 부분입니다. ',
-      el('a',{href:'?subject=uro&question='+(Number(item.no)-1)},'원래 문항으로 이동')
+      el('a',{href:'?subject='+item.sid+'&question='+(Number(item.no)-1)},'원래 문항으로 이동')
     ]));
-    const questionSource = renderSourcePanel(item);
-    if (questionSource && !item.questionSourceAfterAnswer) card.append(questionSource);
-    if (!ungraded && (item.imported || item.legacySource) && item.choices.length && !item.answer.length) {
-      card.append(el("p", { class: "no-choices" }, "원문 답을 확인해야 하는 문항입니다. 해설 확인 후 직접 결과를 기록할 수 있습니다."));
-    }
+    const protectedSource = item.questionSourceAfterAnswer || item.sourceCombined || item.sourcePageFallback;
+    const preview = manual && !showAnswer && protectedSource;
+    const questionSource = renderSourcePanel(item, preview ? SCHStudyView.questionPreview(item) : item);
+    if (questionSource && (manual || !item.questionSourceAfterAnswer)) card.append(questionSource);
     return questionSource;
   }
 
@@ -1398,7 +1431,7 @@
       ]);
       card.append(previous);
     }
-    if (questionSource && item.questionSourceAfterAnswer) card.append(questionSource);
+    if (questionSource && !questionSource.parentNode) card.append(questionSource);
     if (!figureHidden && item.hideQuestionFigures && item.images?.length) card.append(el('details', {class:'previous-question'}, [
       el('summary', {}, '원문 참고 그림 보기'),
       el('div', {class:'images'}, item.images.map(src=>zoomImage(src, '원문 참고 그림'))),
@@ -1669,11 +1702,16 @@
     $('#empty').hidden=list.length>0;
   }
 
-  function rebuildQueue(hold=false) {
+  function rebuildQueue({hold=false,continuing=false}={}) {
     const previous=queue,active=queue[pos];
     const saved = Groups.find(subjects,prefs.subject,prefs.pos[prefs.subject]);
     const keepKey = queue[pos] ? itemKey(queue[pos]) : saved ? itemKey(saved) : '';
-    queue = studyList(scopeItems(),queue[pos]||saved);
+    // A live record update may skip work done on another device. Preserve
+    // the local attempts and concept steps already in this tab's route.
+    const history=continuing && route && filter==='unsolved' ? {
+      attempts:new Set(previous.filter(q=>attemptedHere.has(itemKey(q)))),concepts:route.concepts
+    } : null;
+    queue = studyList(scopeItems(),queue[pos]||saved,history);
     refreshOnMove=hold&&!!active&&!queue.includes(active);
     if(refreshOnMove)queue=Session.retain(queue,previous,active);
     if(linkedQuestion && (scopeAll || subject().items.includes(linkedQuestion)) && !queue.includes(linkedQuestion)){
@@ -1687,7 +1725,7 @@
       window.DapchigiFilters.matchesYear(q,'',yearMode,gradeFilter,itemGrade(q))));
     route=reading?.plan(queue,ordered,{
       year,yearMode,allYears:prefs.readingAllYears===true,filter,query,
-      state:id=>window.SCHConcepts?.state(id),pinned:pinnedReading?.id,linked:linkedQuestion
+      state:id=>readingState(id,history),pinned:pinnedReading?.id,linked:linkedQuestion
     })||{steps:queue.map((_,pos)=>({pos})),questions:queue.map((_,i)=>i),concepts:new Map()};
     const cardStep=route.concepts.get(pinnedReading?.id||readingCard?.id);
     let next=cardStep??route.questions[idx]??0;
@@ -1792,7 +1830,7 @@
     if(!isCollection(filter)||action==='restore'||action==='filter')collectionReturn=null;
     if(action==='navigate'){
       selectStep(options.step);
-      if(options.rebuild){pinnedReading=linkedQuestion=null;rebuildQueue();}
+      if(options.rebuild){pinnedReading=linkedQuestion=null;rebuildQueue({continuing:true});}
       rememberPosition();
       if(options.rebuild)renderScreen();else{renderSingle();renderStats();}
     }else{
@@ -1841,10 +1879,9 @@
   }
 
   function showPosition(next) {
-    // Leave the explanation and the editable choice on screen until the
-    // learner moves on. Then drop finished items from the filtered queue.
-    const rebuild = next !== stepIndex && (refreshOnMove || linkedQuestion || pinnedReading || finishedReview(queue[pos]) ||
-      (readingCard && filter==='unsolved' && window.SCHConcepts?.state(readingCard.id)));
+    // A local reading mark or self-grade does not start a new unsolved session.
+    const rebuild = next !== stepIndex && (refreshOnMove || linkedQuestion || pinnedReading ||
+      (blindReview() && finishedReview(queue[pos])));
     session.engage();
     transition('navigate',{step:next,rebuild,fields:[]});
   }
@@ -2075,7 +2112,7 @@
       // Save only navigation. Attempts made during review stay in the live journal.
       const anchor=panelAnchor||view.anchor();
       const adjacent=isSingle() && queue[pos] && !linkedQuestion && !readingCard &&
-        (queue.slice(pos+1).find(matches)||queue.slice(0,pos).findLast(matches));
+        (queue.slice(pos+1).find(q=>matches(q))||queue.slice(0,pos).findLast(q=>matches(q)));
       collectionReturn={
         owner:studyOwner,subject:subject().id,section,year,yearMode,grade:gradeFilter,
         filter,query,sort:prefs.sort,view:prefs.view,cursor:prefs.pos[subject().id],
@@ -2644,7 +2681,7 @@
       prefs.view='single';prefs.pos[prefs.subject]=Groups.cursor(targetQuestion,prefs.subject);
       // A shared question link may override filters. A saved app cursor
       // should not reinsert a just-finished item on refresh.
-      if(explicitQuestionLink || (!matches(targetQuestion) && !excludedFromStudy(targetQuestion) && !finishedReview(targetQuestion)))linkedQuestion=targetQuestion;
+      if(explicitQuestionLink || (filter!=='unsolved' && !matches(targetQuestion) && !excludedFromStudy(targetQuestion) && !finishedReview(targetQuestion)))linkedQuestion=targetQuestion;
     }
     $('#search').value=query;
     const sel = $("#subject");
@@ -2762,7 +2799,7 @@
     };
     const reveal = $("#reveal");
     reveal.checked = prefs.reveal;
-    reveal.addEventListener("change", () => { prefs.reveal = reveal.checked; savePrefs(); transition(); });
+    reveal.addEventListener("change", () => { prefs.reveal = reveal.checked; savePrefs(); renderScreen(); });
     $('#floatingEnabled').addEventListener('change',e=>{
       prefs.floatingAnswers=e.target.checked;commitPreferences(['floatingAnswers'],false);floatingAnswers?.refresh();
     });
@@ -3550,7 +3587,7 @@
         const current=queue[pos];
         if(readingCard)refreshOnMove=true;
         else{
-          rebuildQueue(Boolean(current));
+          rebuildQueue({hold:Boolean(current),continuing:true});
           if(current===queue[pos])renderPager();
           else renderSingle();
         }
@@ -3641,7 +3678,7 @@
         selected:rec?.picked||pending[itemKey(item)]||[]};
     },
     select:(item,n)=>{
-      if(visibleRecord(item)||crossedOut(item,n))return;
+      if(visibleRecord(item)||Study.blankChoice(item,n)||crossedOut(item,n))return;
       if(Study.answerCount(item)===1){pending[itemKey(item)]=[n];rerenderCard(item);}else pick(item,n);
     },
     submit:submitMulti,

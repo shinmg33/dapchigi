@@ -2,11 +2,30 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8770/dapchigi/';
 const reviews=JSON.parse(fs.readFileSync(path.join(__dirname,'../content/grouped-review.json'),'utf8'));
+// The grouped archive precedes subsequent reviewed corrections. Compare each
+// displayed solution with the approved entry in the compiled subject bank.
+const subjects=new Map();
+function expectedExplanation(sid,entry){
+ if(!subjects.has(sid)){
+   const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../bank',sid+'.json'),'utf8'));
+   subjects.set(sid,new Map(data.items.map(q=>[q.no,q])));
+ }
+ const q=require('../proofreading.js').display(subjects.get(sid).get(entry.no));
+ return q.learnerExplanation||q.questionExplanation||q.recoveredExplanation||q.originalAnswerText||entry.changes.originalAnswerText;
+}
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
  try{
   const page=await browser.newPage({viewport:{width:390,height:844},serviceWorkers:'block'}),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
+  // Only load grouped cases for the repeated deep links.
+  const bank=JSON.parse(fs.readFileSync(path.join(__dirname,'../question-bank.js'),'utf8')
+    .slice('window.DAPCHIGI = '.length).trim().slice(0,-1));
+  bank.subjects=bank.subjects.map(s=>({...s,items:s.items.filter(q=>q.groupedReview||q.sourceGroup)}))
+    .filter(s=>s.items.length);
+  bank.count=bank.subjects.reduce((n,s)=>n+s.items.length,0);
+  const payload='window.DAPCHIGI = '+JSON.stringify(bank)+';';
+  await page.route('**/question-bank.js',r=>r.fulfill({contentType:'application/javascript',body:payload}));
   await page.addInitScript(()=>{
    if(localStorage.getItem('group-seed'))return;localStorage.setItem('group-seed','1');
    localStorage.setItem('dapchigi.progress.v1',JSON.stringify({eye:{'pdf-0269':{picked:[5],ok:true,attempts:1,wrongCount:0}}}));
@@ -18,7 +37,16 @@ const reviews=JSON.parse(fs.readFileSync(path.join(__dirname,'../content/grouped
    await open(sid,entry.no);
    assert.equal(await page.locator('.explain').count(),0,`${sid}:${entry.no} blind`);
    await page.getByRole('button',{name:'해설 보기',exact:true}).click();
-   if(entry.changes.originalAnswerText)assert.equal((await page.locator('.explain > .source-explanation').textContent()).trim(),entry.changes.originalAnswerText.trim(),`${sid}:${entry.no}`);
+   const expected=expectedExplanation(sid,entry);
+   if(expected){
+    // KaTeX adds both visible and accessible copies next to the stored text.
+    const source=await page.locator('.explain .source-explanation[data-hl-zone]').first().evaluate(node=>{
+      const copy=node.cloneNode(true);
+      copy.querySelectorAll('.sch-typeset').forEach(x=>x.remove());
+      return copy.textContent.trim();
+    });
+    assert.equal(source,expected.trim(),`${sid}:${entry.no}`);
+   }
    assert.equal(await page.locator('.ai-generated-explanation[open]').count(),0);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${sid}:${entry.no} width`);count++;
   }

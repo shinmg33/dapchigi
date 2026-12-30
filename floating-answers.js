@@ -73,13 +73,14 @@
         SCHProofreading.display(item).choices.forEach((text,index)=>{
           const n=index+1;
           const media=item.choiceMedia?.[n],missing=item.choiceMediaMissing?.includes(n);
+          const blank=window.DapchigiStudy.blankChoice(item,n);
           for(const [container,full] of [[numbers,false],[choices,true]]) {
             const row=document.createElement('div');row.className='floating-option'+(media?' has-media':'');
             const button=document.createElement('button');button.type='button';button.dataset.answer=String(n);
             button.className=full?'floating-choice':'floating-number';
             button.setAttribute('aria-label',`${window.SCHReviewedBank.names(item,[n])}: ${text}${missing?' · 원문 사진 미복원':''}`);button.setAttribute('aria-pressed','false');
             const number=document.createElement('span');number.className='floating-num';number.textContent=window.SCHReviewedBank.label(item,n);button.append(number);
-            const body=document.createElement('span');body.className='floating-copy';body.textContent=text;button.append(body);
+            const body=document.createElement('span');body.className='floating-copy';body.textContent=blank?'':text;button.append(body);
             const status=document.createElement('span');status.className='floating-answer-status';status.hidden=true;button.append(status);
             if(media)button.append(preview(media,`${window.SCHReviewedBank.names(item,[n])} 선택지 그림`));
             if(missing){const note=document.createElement('span');note.className='choice-missing';note.textContent='원문 사진 미복원';button.append(note);}
@@ -89,7 +90,7 @@
               select(item,n);schedule();
             });
             row.append(button);
-            if(!review)addElimination(row,item,n);
+            if(!review&&!blank)addElimination(row,item,n);
             if(media){
               const enlarge=document.createElement('button');enlarge.type='button';enlarge.className='floating-zoom';enlarge.textContent='확대';
               enlarge.setAttribute('aria-label',`${window.SCHReviewedBank.names(item,[n])} 선택지 그림 확대`);enlarge.addEventListener('click',()=>zoom(media));row.append(enlarge);
@@ -147,7 +148,7 @@
           const pressed=String(selected);
           if(button.getAttribute('aria-pressed')!==pressed)button.setAttribute('aria-pressed',pressed);
           if(!review)paintElimination(button.parentElement,item,n);
-          button.disabled=review||button.parentElement.classList.contains('is-eliminated');
+          button.disabled=review||window.DapchigiStudy.blankChoice(item,n)||button.parentElement.classList.contains('is-eliminated');
           button.classList.toggle('is-correct',correct);button.classList.toggle('is-wrong',wrong);
           const label=button.querySelector('.floating-answer-status');
           const text=review?[correct?'정답':'',selected?'내 선택':'',wrong?'오답':''].filter(Boolean).join(' · '):'';

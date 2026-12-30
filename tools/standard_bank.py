@@ -96,6 +96,7 @@ def validate_key(q, reviewed):
     if answers:
         require(reviewed is True and not q.get('stemMissing') and not q.get('shortAnswer'),
                 'Automatic grading requires explicit review and a complete question')
+        require(all(choices[n-1] != '(원문 공란)' for n in answers), 'A blank option cannot be a grading key')
     q['manualReview'] = not bool(answers)
     q['flag'] = q['manualReview'] and not q.get('shortAnswer') and not q.get('oxAnswers')
     q['answerText'] = ', '.join(q['choiceLabels'][i-1] if q.get('choiceLabels') else str(i) for i in answers)
@@ -267,7 +268,8 @@ def revise(q, edit, documents):
             require(q['sourceAnswerPages'], 'Cannot discard answer evidence')
         # New, disjoint clips replace the legacy question and solution scans.
         # In particular, don't re-append a combined answer image before grading.
-        if {'sourcePages','sourceAnswerPages'} <= changed and q.get('sourceAnswerPages'):
+        if (q.get('sourceGroup') and q.get('questionSourceAfterAnswer') and
+                {'sourcePages','sourceAnswerPages'} <= changed and q.get('sourceAnswerPages')):
             for field in ('sourceImages','sourceAnswerImages','sourceCombined','sourcePageFallback','questionSourceAfterAnswer'):
                 q.pop(field, None)
     if 'answer' in changed and q['answer'] and not before['answer']:

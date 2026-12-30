@@ -1,32 +1,47 @@
-name: Verify grouped anesthesia question bundle
+name: Verify public anesthesia variants and source panels
 on:
   push:
     branches: [build/an198-5bd6a286]
 permissions:
-  contents: write
+  contents: read
 jobs:
-  bundle:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
+    env:
+      DAPCHIGI_BASE_URL: https://shinmg33.github.io/dapchigi/
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Build verified bundle from registered sources
+          sparse-checkout: tests
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify the public revision, worker inputs and source pages
         run: |
           python3 - <<'PY'
-          from pathlib import Path
-          from tools.standard_bank import assemble, products
-          import hashlib
-          data, _, revisions = assemble(Path.cwd())
-          bundle = products(data, revisions)["question-bank.js"]
-          assert hashlib.sha256(bundle).hexdigest()=="effe125f6df7bca04efb5e7f93306989d51bfffbf0f93db51b78b47b108053bb"
-          Path("question-bank.js").write_bytes(bundle)
+          import pathlib,hashlib,json,time,urllib.request
+          def get(name,i=0):
+              with urllib.request.urlopen('https://shinmg33.github.io/dapchigi/'+name+'?check=e6e7a86ae45ffb0a-'+str(i),timeout=60) as f: return f.read()
+          v=json.loads(pathlib.Path('version.json').read_bytes())
+          for i in range(60):
+              try:
+                  if json.loads(get('version.json',i))==v: break
+              except OSError: pass
+              time.sleep(6)
+          else: raise ValueError('Awaiting 2.6.8')
+          for name in ['question-bank.js','offline-data.js','app.js','study-view.js','study-core.js','style.css','content-core.js','reviewed-bank.js','proofreading.js','floating-answers.js']:
+              blob=get(name)
+              assert blob==pathlib.Path(name).read_bytes(),name
+          assert hashlib.sha256(get('question-bank.js')).hexdigest()==v['bankSha256']
+          assets=json.loads(pathlib.Path('offline-data.js').read_text().split(' = ',1)[1].rstrip(';\n'))['assets']
+          for page in ['assets/sources/an/p0084.webp','assets/sources/an/p0085.webp']:
+              assert hashlib.sha256(get(page)).hexdigest()[:16]==assets[page]
+          print(v)
           PY
-      - name: Store only the validated bundle blob without changing any branch
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -eo pipefail
-          test "$(git hash-object question-bank.js)" = "5bd6a286916401e2c537ec9f309c9fad104b7758"
-          python3 -c 'import base64,json; print(json.dumps(dict(encoding="base64",content=base64.b64encode(open("question-bank.js","rb").read()).decode())))' | gh api --method POST repos/shinmg33/dapchigi/git/blobs --input - --jq .sha | grep -Fx 5bd6a286916401e2c537ec9f309c9fad104b7758
+      - name: Exercise 195 through 198 without credentials
+        run: node tests/browser-an-transfusion.cjs
+      - name: Exercise source previews without credentials
+        run: node tests/browser-source-before-answer.cjs
