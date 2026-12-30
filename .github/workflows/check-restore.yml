@@ -1,0 +1,32 @@
+name: Verify restored multiple choice question bundle
+on:
+  push:
+    branches: [build/restore-81d6eb22]
+permissions:
+  contents: write
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build verified bundle from registered sources
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from tools.standard_bank import assemble, products
+          import hashlib
+          data, _, revisions = assemble(Path.cwd())
+          bundle = products(data, revisions)["question-bank.js"]
+          assert hashlib.sha256(bundle).hexdigest()=="f32616563a96b22031c317a49a1f8c26a8cd4ea522828dc660f09bb8dfdb5a33"
+          Path("question-bank.js").write_bytes(bundle)
+          PY
+      - name: Store only the validated bundle blob without changing any branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eo pipefail
+          test "$(git hash-object question-bank.js)" = "81d6eb22c1a62d1ceade467f409c1ed629dc4627"
+          python3 -c 'import base64,json; print(json.dumps(dict(encoding="base64",content=base64.b64encode(open("question-bank.js","rb").read()).decode())))' | gh api --method POST repos/shinmg33/dapchigi/git/blobs --input - --jq .sha | grep -Fx 81d6eb22c1a62d1ceade467f409c1ed629dc4627

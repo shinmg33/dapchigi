@@ -1,0 +1,61 @@
+{
+  "id": "eye~pdf-0417",
+  "baseSha256": "7e4a8958685df984e1e6a0b0cd162bf769e38eb0f55e03b9a2a385f24585bcc9",
+  "reason": "안과 170쪽 23-17 선지 ①~⑤를 171쪽 선지별 해설과 마지막 답 ③에 대조했다.",
+  "gradingReviewed": true,
+  "set": {
+    "answer": [
+      3
+    ],
+    "sourcePages": [
+      {
+        "src": "assets/sources/eye/p0170.webp",
+        "size": [
+          745,
+          1053
+        ],
+        "page": 170,
+        "rect": [
+          40,
+          783,
+          703,
+          971
+        ]
+      }
+    ],
+    "sourceAnswerPages": [
+      {
+        "src": "assets/sources/eye/p0170.webp",
+        "size": [
+          745,
+          1053
+        ],
+        "page": 170,
+        "rect": [
+          40,
+          978,
+          655,
+          1008
+        ]
+      },
+      {
+        "src": "assets/sources/eye/p0171.webp",
+        "size": [
+          745,
+          1053
+        ],
+        "page": 171,
+        "rect": [
+          40,
+          40,
+          655,
+          541
+        ]
+      }
+    ],
+    "retireCrops": [
+      "images",
+      "images_a"
+    ]
+  }
+}

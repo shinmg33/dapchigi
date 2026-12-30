@@ -1,0 +1,124 @@
+{
+  "id": "an~pdf-0072",
+  "baseSha256": "deb23324972118338af8313fe91ca5a55f876f2638e624fb394d9255a82e924e",
+  "reason": "마취통증의학 33~34쪽. 번호와 등급이 함께 인쇄된 그림 네 개와 답 1번을 대조했다.",
+  "gradingReviewed": true,
+  "set": {
+    "choices": [
+      "그림 ①",
+      "그림 ②",
+      "그림 ③",
+      "그림 ④"
+    ],
+    "answer": [
+      1
+    ],
+    "choiceMedia": {
+      "1": {
+        "src": "assets/sources/an/p0034.webp",
+        "page": 34,
+        "rect": [
+          46,
+          46,
+          144,
+          223
+        ],
+        "size": [
+          744,
+          1052
+        ]
+      },
+      "2": {
+        "src": "assets/sources/an/p0034.webp",
+        "page": 34,
+        "rect": [
+          144,
+          46,
+          249,
+          223
+        ],
+        "size": [
+          744,
+          1052
+        ]
+      },
+      "3": {
+        "src": "assets/sources/an/p0034.webp",
+        "page": 34,
+        "rect": [
+          249,
+          46,
+          349,
+          223
+        ],
+        "size": [
+          744,
+          1052
+        ]
+      },
+      "4": {
+        "src": "assets/sources/an/p0034.webp",
+        "page": 34,
+        "rect": [
+          349,
+          46,
+          455,
+          223
+        ],
+        "size": [
+          744,
+          1052
+        ]
+      }
+    },
+    "sourcePages": [
+      {
+        "src": "assets/sources/an/p0033.webp",
+        "page": 33,
+        "rect": [
+          38,
+          913,
+          701,
+          960
+        ],
+        "size": [
+          744,
+          1052
+        ]
+      },
+      {
+        "src": "assets/sources/an/p0034.webp",
+        "page": 34,
+        "rect": [
+          43,
+          40,
+          458,
+          232
+        ],
+        "size": [
+          744,
+          1052
+        ]
+      }
+    ],
+    "sourceAnswerPages": [
+      {
+        "src": "assets/sources/an/p0034.webp",
+        "page": 34,
+        "rect": [
+          37,
+          242,
+          706,
+          417
+        ],
+        "size": [
+          744,
+          1052
+        ]
+      }
+    ],
+    "retireCrops": [
+      "images"
+    ]
+  }
+}

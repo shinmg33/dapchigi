@@ -1,0 +1,48 @@
+{
+  "id": "an~pdf-0230",
+  "baseSha256": "4391beea56af3426e0b29c098e460ccb4092982a85749653d1e5548edc0328f3",
+  "reason": "마취통증의학 98쪽. 원문에 비교한 두 방법만 기재 순으로 제시하고 해설 마지막 문장의 등 두드리기에 연결했다.",
+  "gradingReviewed": true,
+  "set": {
+    "stem": "7개월 미만 영아의 기도 이물 폐쇄 시 두 방법 중 적절한 처치는?",
+    "choices": [
+      "하임리히법",
+      "등 두드리기"
+    ],
+    "answer": [
+      2
+    ],
+    "sourcePages": [
+      {
+        "src": "assets/sources/an/p0098.webp",
+        "page": 98,
+        "rect": [
+          39,
+          709,
+          700,
+          750
+        ],
+        "size": [
+          744,
+          1052
+        ]
+      }
+    ],
+    "sourceAnswerPages": [
+      {
+        "src": "assets/sources/an/p0098.webp",
+        "page": 98,
+        "rect": [
+          39,
+          754,
+          694,
+          801
+        ],
+        "size": [
+          744,
+          1052
+        ]
+      }
+    ]
+  }
+}

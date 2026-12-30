@@ -1,0 +1,139 @@
+{
+  "id": "os~pdf-0201",
+  "baseSha256": "f2137b76ae82555887735e904cabd359bbebaff68e342fe52b92d6bb1f62a54a",
+  "reason": "정형외과학 119~120쪽. 위쪽 세 그림과 아래쪽 두 그림을 인쇄된 번호 순으로 분리하고 답 ③을 확인했다.",
+  "gradingReviewed": true,
+  "set": {
+    "choices": [
+      "그림 ①",
+      "그림 ②",
+      "그림 ③",
+      "그림 ④",
+      "그림 ⑤"
+    ],
+    "answer": [
+      3
+    ],
+    "choiceMedia": {
+      "1": {
+        "src": "assets/sources/os/p0119.webp",
+        "page": 119,
+        "rect": [
+          39,
+          536,
+          109,
+          745
+        ],
+        "size": [
+          745,
+          1053
+        ]
+      },
+      "2": {
+        "src": "assets/sources/os/p0119.webp",
+        "page": 119,
+        "rect": [
+          109,
+          536,
+          179,
+          745
+        ],
+        "size": [
+          745,
+          1053
+        ]
+      },
+      "3": {
+        "src": "assets/sources/os/p0119.webp",
+        "page": 119,
+        "rect": [
+          179,
+          536,
+          257,
+          745
+        ],
+        "size": [
+          745,
+          1053
+        ]
+      },
+      "4": {
+        "src": "assets/sources/os/p0119.webp",
+        "page": 119,
+        "rect": [
+          39,
+          745,
+          111,
+          961
+        ],
+        "size": [
+          745,
+          1053
+        ]
+      },
+      "5": {
+        "src": "assets/sources/os/p0119.webp",
+        "page": 119,
+        "rect": [
+          111,
+          745,
+          183,
+          961
+        ],
+        "size": [
+          745,
+          1053
+        ]
+      }
+    },
+    "sourcePages": [
+      {
+        "src": "assets/sources/os/p0119.webp",
+        "page": 119,
+        "rect": [
+          30,
+          469,
+          713,
+          968
+        ],
+        "size": [
+          745,
+          1053
+        ]
+      }
+    ],
+    "sourceAnswerPages": [
+      {
+        "src": "assets/sources/os/p0119.webp",
+        "page": 119,
+        "rect": [
+          32,
+          972,
+          714,
+          1015
+        ],
+        "size": [
+          745,
+          1053
+        ]
+      },
+      {
+        "src": "assets/sources/os/p0120.webp",
+        "page": 120,
+        "rect": [
+          34,
+          32,
+          300,
+          109
+        ],
+        "size": [
+          745,
+          1053
+        ]
+      }
+    ],
+    "retireCrops": [
+      "images"
+    ]
+  }
+}
