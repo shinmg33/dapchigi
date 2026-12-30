@@ -125,6 +125,12 @@ def validate(record, root):
             require(type(page) is int and 1 <= page <= len(paths) and paths[page-1] == r["src"],
                     f"{q['no']}: invalid page reference")
             check_rect(r["rect"], r["size"])
+        for fig in q.get("questionFigureRegions",[]):
+            check_rect(fig["rect"],fig["size"])
+            require(not q.get("questionSourceAfterAnswer") and any(
+                all(fig[k]==p[k] for k in ("page","src","size")) and
+                all(p["rect"][i]<=fig["rect"][i]<fig["rect"][i+2]<=p["rect"][i+2] for i in (0,1))
+                for p in q["sourcePages"]), "Figure outside the visible question")
         for qr in q["sourcePages"] + q.get("sharedCase", {}).get("regions", []):
             for ar in q["sourceAnswerPages"]:
                 if qr["page"] == ar["page"]:
@@ -133,6 +139,9 @@ def validate(record, root):
                             f"{q['no']}: answer exposed in question region")
         validate_tables(q)
         answers = q["answer"]
+        if "acceptAny" in q:
+            require(q["acceptAny"] is True and len(answers)>1 and q["intakeKind"]=="multiple"
+                    and not q.get("choiceLabels"), "Invalid alternative keys")
         require(isinstance(answers, list) and all(type(a) is int and 1 <= a <= len(q["choices"]) for a in answers)
                 and len(answers) == len(set(answers)), f"{q['no']}: invalid answer")
         require(not answers or (q["sourceAnswerPages"] and not q["manualReview"]),

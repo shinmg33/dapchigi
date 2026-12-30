@@ -155,7 +155,7 @@
           label.hidden=!text;
           button.setAttribute('aria-label',`${window.SCHReviewedBank.names(item,[n])}: ${item.choices[n-1]}${item.choiceMediaMissing?.includes(n)?' · 원문 사진 미복원':''}${text?' · '+text:''}`);
         }
-        const count=value.selected.length, needed=item.answer.length;
+        const count=value.selected.length, needed=window.DapchigiStudy.answerCount(item);
         let message=needed>1?`${count}/${needed}개 선택`:count?`${window.SCHReviewedBank.names(item,value.selected)} 선택`:'선지를 고른 뒤 제출';
         const letters=item.choiceLabels && needed>1;
         if(letters)message=`${count}개 선택 · 2개 이상 고르기`;

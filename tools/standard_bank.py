@@ -230,6 +230,8 @@ def revise(q, edit, documents):
         remember(q, zone, before['explanation'])
         q['learnerExplanation'] = patch['explanation']
     if changed & GRADING:
+        if 'answer' in changed:
+            q.pop('acceptAny',None)
         require('answer' in patch and edit['gradingReviewed'] is True,
                 f'{key}: include answer and set gradingReviewed after checking the source, use [] for uncertain keys')
         q.setdefault('importBasis', [q['stem'], q['choices'], q['answer']])

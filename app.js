@@ -48,6 +48,18 @@
   const load = (key, fallback) => {
     try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
   };
+  const examNotice = $('#examNotice');
+  if (examNotice && allItems.some(q=>q.sourceDocument===examNotice.dataset.notice+'.pdf')) {
+    const key = 'dapchigi.notice.'+examNotice.dataset.notice;
+    const refresh = () => { examNotice.hidden = load(key,false) === true; };
+    refresh();
+    examNotice.querySelector('button').addEventListener('click',()=>{
+      examNotice.hidden=true;
+      try { localStorage.setItem(key,'true'); } catch { /* Dismiss for this visit. */ }
+    });
+    window.addEventListener('storage',event=>{if(event.key===key && event.newValue==='true')examNotice.hidden=true;});
+    window.addEventListener('pageshow',()=>{if(!examNotice.hidden)refresh();});
+  }
   const progress = load(STORE_KEY, {});
   const notes = load(NOTES_KEY, {});
   const aiNotes = load(AI_NOTES_KEY, {});
@@ -411,7 +423,9 @@
   function grade(item, picked) {
     if (!cardFor(item) || selfReview(item) || contentUpdates.has(itemKey(item))) return;
     const ans = [...item.answer].sort().join(",");
-    const ok = [...picked].sort().join(",") === ans;
+    const ok = Study.answerCount(item)===1
+      ? picked.length===1 && item.answer.includes(picked[0])
+      : [...picked].sort().join(",") === ans;
     finishAttempt(item, Study.afterAttempt(record(item), picked, ok));
   }
 
@@ -426,7 +440,7 @@
 
   function pick(item, n) {
     if (visibleRecord(item) || n < 1 || n > item.choices.length || crossedOut(item,n)) return;
-    if (!selfReview(item) && item.answer.length === 1) return grade(item, [n]);
+    if (!selfReview(item) && Study.answerCount(item) === 1) return grade(item, [n]);
     const cur = new Set(pending[itemKey(item)] ?? []);
     cur.has(n) ? cur.delete(n) : cur.add(n);
     pending[itemKey(item)] = [...cur];
@@ -1075,7 +1089,7 @@
     const ungraded = item.stemMissing || (!written && item.adminCorrection?.answerMode === 'ungraded');
     const manual = selfReview(item);
     const rec = visibleRecord(item);
-    const multi = !manual && item.answer.length > 1;
+    const multi = !manual && Study.answerCount(item) > 1;
     const graded = Boolean(rec);
     const showAnswer = graded || solutionVisible(item);
     const selection = pending[itemKey(item)] ?? [];
@@ -3628,7 +3642,7 @@
     },
     select:(item,n)=>{
       if(visibleRecord(item)||crossedOut(item,n))return;
-      if(item.answer.length===1){pending[itemKey(item)]=[n];rerenderCard(item);}else pick(item,n);
+      if(Study.answerCount(item)===1){pending[itemKey(item)]=[n];rerenderCard(item);}else pick(item,n);
     },
     submit:submitMulti,
     addElimination,paintElimination,

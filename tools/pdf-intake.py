@@ -9,7 +9,7 @@ import tempfile
 from collections import defaultdict
 from pathlib import Path
 
-from pdf_intake_registry import (add_record, admission_lock, canonical, digest, inside,
+from pdf_intake_registry import (add_record, admission_lock, canonical, check_rect, digest, inside,
                                  integrate, number_ok, require, validate)
 
 from pdf_extraction import (HEADER, auto_regions, classify, make_question, planned_regions, read_pdf)
@@ -44,6 +44,13 @@ def extract(pdf, meta, out):
     for spec in meta.get("regions", []):
         require(type(spec["page"]) is int and spec["page"] >= 1, "Invalid review page")
         planned[spec["page"]].append(spec)
+    figures = meta.get('questionFigures', {})
+    grids = meta.get('verifiedGrids', {})
+    alternatives = meta.get('acceptAnyNumbers', [])
+    continued = meta.get('continuedStems', [])
+    if figures or grids or alternatives or continued:
+        require(planned and (set(figures)|set(grids)|set(alternatives)|set(continued))<=set(expected),
+                "Bind reviewed figures, grids and grading to the marked PDF and printed numbers")
     grouped, seen, items, issues, paths, media = {}, set(), [], [], [], {}
     current = None
     for page,(size,words,graphics,image) in enumerate(read_pdf(pdf),1):
@@ -70,6 +77,13 @@ def extract(pdf, meta, out):
                         require((m[1] or m[2]) == n and n not in seen, f"Duplicate or conflicting question header {n}")
                         seen.add(n)
                         lines[0] = m[3]
+                    if role=="question" and n in continued and entry[role+"Pages"]:
+                        previous = entry[role+"Pages"][-1]
+                        require(len(entry[role+"Pages"])==1 and previous["page"]+1==page
+                                and lines and entry[role] and not re.match(r'^[①-⑳(]',lines[0])
+                                and not any(re.match(r'^[①-⑳(]',s) for s in entry[role]),
+                                "Check the continued stem")
+                        entry[role][-1] += ' '+lines.pop(0)
                     entry[role].extend(lines)
                     entry[role+"Pages"].append(dict(src=path, page=page, size=size, rect=r["rect"]))
                     pdf_tables.collect(entry,role,entry[role+"Pages"][-1],graphics,automatic="regions" not in meta)
@@ -83,6 +97,8 @@ def extract(pdf, meta, out):
         try:
             entry = grouped.get(number)
             require(entry and entry["question"], "Missing printed question or its source region")
+            if number in continued:
+                require(len(entry["questionPages"])==2, "Continued stem needs two pages")
             fields = classify(entry["question"], entry["answer"], number in ungraded)
             if number in ungraded:
                 fields.update(answer=[],manualReview=True,intakeKind="ungraded")
@@ -96,7 +112,32 @@ def extract(pdf, meta, out):
                 require(isinstance(ref,dict) and isinstance(ref.get("no"),str) and ref.get("reason","").strip(),
                         "A repeated exam question needs an existing subject question number and a reason")
                 question["intakeRepeatOf"] = dict(no=ref["no"],reason=ref["reason"])
+            if number in alternatives:
+                require(question["intakeKind"]=="multiple" and not question.get("choiceLabels"),
+                        "Alternative answers require multiple verified numeric keys")
+                question['acceptAny'] = True
+            if number in figures:
+                for crop in figures[number]:
+                    parent = next((p for p in question["sourcePages"] if p["page"]==crop["page"]
+                                   and pdf_tables.contains(p["rect"],crop["rect"])),None)
+                    require(parent and number not in hidden, "Figure outside the visible question")
+                    check_rect(crop["rect"],parent["size"])
+                    question.setdefault("questionFigureRegions",[]).append(dict(parent,rect=crop["rect"]))
+            if number in grids:
+                candidates = [t for role,_,t,_ in entry.get('pdfTables',[]) if role=='question']
+                require(len(candidates)==1 and number not in hidden, "Expected one visible table")
+                tab=candidates[0]
+                grid=tab.get("grid") or tab.get("candidateGrid")
+                require(grid and grid==[[pdf_tables.compact(s) for s in row] for row in grids[number]],
+                        "Check table grid against each PDF cell")
+                tab["grid"]=grid
+            if (question.get('answer') and entry['answer'][0]=='해설' and len(entry['answer'])>2
+                    and re.fullmatch(r'답:\s*[①-⑩](?:,\s*[①-⑩])*',entry['answer'][-1])):
+                question['learnerExplanation']='\n'.join(entry['answer'][1:-1])
             pdf_tables.attach(question,entry)
+            if number in grids:
+                require(any(t["mode"]=="table" for t in question.get("sourceTables",{}).get("question",[])),
+                        "Table text did not match the stem")
             items.append(question)
         except (ValueError, KeyError, TypeError) as error:
             issues.append(dict(number=number, reason=str(error)))

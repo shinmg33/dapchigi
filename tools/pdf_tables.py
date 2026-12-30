@@ -23,7 +23,15 @@ def vector_lines(page):
             fill = path.get('fill') or ()
             # Word processors often draw rules as thin filled strips.
             if path['type'] == 'f' and fill and max(fill)-min(fill)<=.02 and max(fill)<.9:
-                for item in path['items']:
+                items = path['items']
+                # Some word processors emit a closed four-segment fill instead of re.
+                if len(items)==4 and all(e[0]=='l' for e in items):
+                    x,y,r,b = path['rect']
+                    if (all(a[2]==c[1] and (a[1].x==a[2].x or a[1].y==a[2].y)
+                            for a,c in zip(items,items[1:]+items[:1])) and
+                            {tuple(e[1]) for e in items}=={(x,y),(x,b),(r,y),(r,b)}):
+                        items = [('re',path['rect'])]
+                for item in items:
                     if item[0] == 're':
                         x,y,r,b = item[1]
                         if 0<b-y<=1.5 and r-x>=4:
@@ -143,8 +151,10 @@ def inspect(page, words, extra_art, lines_from):
     for table in tables:
         if any(t is not table and contains(t['rect'],table['rect']) for t in tables):
             continue
-        if extra_art or any(t is not table and intersects(table['rect'],t['rect']) for t in tables):
+        if any(t is not table and intersects(table['rect'],t['rect']) for t in tables):
             table.pop('grid',None)
+        elif extra_art and 'grid' in table:
+            table['candidateGrid'] = table.pop('grid')
         keep.append(table)
     return dict(manual=bool(extra_art),tables=keep) if keep else bool(extra_art)
 

@@ -80,6 +80,23 @@ body {
 
 .topbar-row + .topbar-row { margin-top: 6px; }
 
+#examNotice:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 900px;
+  margin: 6px auto 0;
+  padding: 4px 6px 4px 12px;
+  color: var(--text);
+  background: var(--accent-soft);
+  border-radius: 8px;
+  font-size: 14px;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+#examNotice button { flex: none; min-height: 36px; color: var(--accent); background: var(--card); }
+
 .active-subj-pill {
   display: inline-block;
   font-size: 13px;

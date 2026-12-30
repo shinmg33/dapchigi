@@ -1,8 +1,10 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const {deploy,digest,before,after}=require('../tools/review-worker/deploy-photos.cjs');
+const {deploy,digest,before,photos,after}=require('../tools/review-worker/deploy-photos.cjs');
 const content=fs.readFileSync(path.resolve(__dirname,'../firestore.rules'),'utf8');
-test('photo rules upgrade rejects drift, accepts an exact retry and does not switch a racing release',async()=>{
-  const old=content.replace(",'hasPhoto'])","])").replace(/^        && \(!\('hasPhoto' in d\)[\s\S]*?(?=^        && namedMember)/m,'')
+for (const withPhotos of [true,false]) test('question rule upgrade, drift, retry and race, photos='+withPhotos,async()=>{
+  const previous=content.replace('an-2026-2-(1([0-9])?|2([0-5])?|[3-9])|','');
+  assert.equal(digest(previous),photos);
+  const old=previous.replace(",'hasPhoto'])","])").replace(/^        && \(!\('hasPhoto' in d\)[\s\S]*?(?=^        && namedMember)/m,'')
     .replace(/^    \/\/ This private JPEG[\s\S]*?(?=^    match \/reportReviews)/m,'');
   assert.equal(digest(old),before);assert.equal(digest(content),after);
   const project='projects/dapchigi-shinmg33',name=project+'/releases/cloud.firestore',base=project+'/rulesets/old',next=project+'/rulesets/new';
@@ -20,7 +22,7 @@ test('photo rules upgrade rejects drift, accepts an exact retry and does not swi
     active=next;live=content;writes++;
   }
   await assert.rejects(deploy(api,content),/differ/);
-  live=old;racing=true;
+  live=withPhotos?previous:old;racing=true;
   await assert.rejects(deploy(api,content),/changed/);
   assert.equal(writes,0);racing=false;active=base;
   assert.equal(await deploy(api,content),'published and verified');

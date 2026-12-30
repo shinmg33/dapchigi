@@ -43,7 +43,14 @@ def example(layout, *, after=False):
             page.draw_line((10,145),(290,160))
         else:
             y = 200 if after else 0
-            if layout == 'filled':
+            if layout == 'polygon':
+                def strip(l,t,r,b):
+                    page.draw_polyline([(l,t),(r,t),(r,b),(l,b),(l,t)],color=None,fill=(0,0,0))
+                for x in (10,130,289):
+                    strip(x-.5,35,x+.5,135)
+                for h in (35,75,135):
+                    strip(10,h-.5,289,h+.5)
+            elif layout == 'filled':
                 for x in (10,130,289):
                     page.draw_rect((x-.5,35,x+.5,135),color=None,fill=(0,0,0))
                 for h in (35,75,135):
@@ -102,6 +109,9 @@ class PdfTables(unittest.TestCase):
     def test_regular_cells_preserve_exact_text(self):
         q = self.review(example('regular'))
         self.assertEqual(q['sourceTables'],self.review(example('filled'))['sourceTables'])
+        polygon=example('polygon')
+        self.assertEqual(q['sourceTables'],self.review(polygon)['sourceTables'])
+        self.assertEqual(q['sourceTables'],self.cli(polygon)['registration']['items'][0]['sourceTables'])
         t, = q['sourceTables']['question']
         self.assertEqual(t['mode'],'table')
         raw = q['stem'][t['start']:t['end']]
