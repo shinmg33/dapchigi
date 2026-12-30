@@ -17,7 +17,9 @@ self.addEventListener('notificationclick', event => {
   event.waitUntil(self.clients.openWindow(new URL('admin.html#reviewQueue',base).href));
 });
 importScripts('./runtime-files.js');
-const files = self.SCH_RUNTIME;
+// Fetch the OCR engine and languages only when someone uses the source reader.
+const files = self.SCH_RUNTIME.filter(path=>!path.startsWith('vendor/ocr/'));
+const ocrFiles = new Set(self.SCH_RUNTIME.filter(path=>path.startsWith('vendor/ocr/')));
 const theoryBase = new URL(self.DAPCHIGI_THEORY_INDEX.base, base);
 const shellURLs = new Set(files.map(path => new URL(path, base).href));
 let assetIndex;
@@ -80,6 +82,17 @@ self.addEventListener('fetch', event => {
   if (event.request.mode === 'navigate' && (path === '' || path === 'index.html' || path === 'theory.html' || path === 'admin.html')) {
     const page = path === 'theory.html' || path === 'admin.html' ? path : 'index.html';
     event.respondWith(caches.open(SHELL).then(cache => cache.match(new URL(page, base))).then(cached => cached || fetch(event.request)));
+    return;
+  }
+  if (ocrFiles.has(path)) {
+    event.respondWith((async()=>{
+      const cache=await caches.open(SHELL);
+      const cached=await cache.match(event.request);
+      if(cached)return cached;
+      const response=await fetch(event.request);
+      if(response.ok)event.waitUntil(cache.put(event.request,response.clone()).catch(()=>{}));
+      return response;
+    })());
     return;
   }
   if (shellURLs.has(url.href)) {

@@ -30,61 +30,44 @@
 #reportForm{display:flex;flex-direction:column;max-height:calc(var(--available-h,100dvh) - 24px - env(safe-area-inset-bottom));--pad:clamp(12px,3vw,22px)}
 #reportForm :is(.content-dialog-head,.content-buttons){padding:8px var(--pad);flex:none;gap:8px;flex-wrap:nowrap}
 #reportForm .content-dialog-head{border-bottom:1px solid var(--line)}
-#reportForm .content-buttons{border-top:1px solid var(--line);justify-content:flex-end}
+#reportForm .content-buttons{border-top:1px solid var(--line);justify-content:flex-end;flex-wrap:wrap}
 #reportForm button{white-space:nowrap;min-height:44px}
-#reportStatus{flex:1;margin:0;font-size:.84rem;line-height:1.45;max-height:70px;overflow:auto;overflow-wrap:anywhere}
-#reportForm .report-fields{overflow:auto;overscroll-behavior:contain;min-height:0;padding:0 var(--pad)}
-#reportCategory{margin:0;padding:0;border:0;min-width:0}
-#reportCategory>legend{font-size:1.15rem;font-weight:720;letter-spacing:-.03em;margin:0 0 12px;padding:0}
-#reportCategory>label{display:flex;gap:11px;align-items:flex-start;margin:0;padding:14px;border:1px solid var(--line);border-radius:14px;cursor:pointer;line-height:1.45;word-break:keep-all}
-#reportCategory>label~label{margin-top:9px}
-#reportCategory>label:hover{border-color:var(--control-line)}
-#reportCategory>label:has(:checked){background:var(--accent-soft);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-#reportCategory label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
-#reportCategory input{width:19px;height:19px;flex:none;margin:2px 0 0;accent-color:var(--accent-fill);cursor:inherit}
-#reportCategory strong{display:block;font-size:1rem;font-weight:680;letter-spacing:-.025em}
-#reportCategory small{display:block;font-size:.855rem;font-weight:440;color:var(--muted);margin-top:4px;letter-spacing:-.01em}
-#reportForm #reportDetails{margin:14px 0;font-weight:600}
-#reportForm #reportMessage{font-size:1rem;font-weight:400;height:clamp(84px,calc(var(--available-h,100dvh) * .29),136px);min-height:60px}
-#reportQuestion{font-size:.875rem;color:var(--accent);font-weight:620;margin:18px 0 7px}
-#reportHelp,#reportForm .report-credit-help{font-size:.815rem;line-height:1.55;color:var(--muted);margin:14px 0 6px;word-break:keep-all;overflow-wrap:anywhere}
-#reportForm .report-credit-help{margin:0 0 16px}
-#reportIdentity,#reportProgressDetail .rp-decide .rp-credit{margin:10px 0 16px;padding:10px 12px;background:var(--accent-soft);color:var(--accent);border-radius:11px;font-size:.85rem;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
-#reportForm :is(#reportLogin,#reportChooseName,#reportSend){border-radius:12px;font-weight:650;padding-inline:18px}
-#reportForm :is(#reportChooseName,#reportSend){background:var(--accent-fill);color:white;border:0}
-#reportForm #reportSend:disabled{opacity:.65}
+#reportStatus{flex-basis:100%;margin:0;font-size:.84rem;line-height:1.45;max-height:55px;overflow:auto;overflow-wrap:anywhere}
+#reportStatus:empty{display:none}
+#reportForm .report-fields{overflow:auto;overscroll-behavior:contain;min-height:0;padding:16px var(--pad)}
+#reportForm #reportDetails{display:block;margin:0 0 8px;font-size:1.03rem;font-weight:650;word-break:keep-all;letter-spacing:-.02em}
+#reportForm #reportMessage{display:block;font-size:1rem;font-weight:400;line-height:1.6;height:clamp(86px,calc(var(--available-h,100dvh) * .27),158px);min-height:68px;resize:vertical}
+#reportMessage:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#reportQuestion{font-size:.875rem;color:var(--accent);font-weight:620;margin:0 0 12px;overflow-wrap:anywhere}
+#reportForm .report-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-block:6px}
+#reportForm :is(.report-meta,#reportIdentity,#reportHelp,.report-replace,#reportPhoto){font-size:.83rem;line-height:1.5;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}
+#reportIdentity,#reportHelp{margin:3px 0 0}
+#reportForm :is(#reportNextDraft,#reportPhotoPick,#reportPhotoRemove,#reportOcrUse){font-size:.875rem;color:var(--accent)}
+#reportForm #reportPhotoPick{background:transparent;border-color:transparent;padding-inline:2px 10px;font-weight:620}
+#reportPhotoPick::before{content:'＋';margin-right:4px}
+#reportPhoto{padding:9px;margin:0 0 9px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+#reportPhoto .report-photo-row{display:flex;align-items:center;gap:10px}
+#reportPhotoNote{flex:1;min-width:0}
+#reportPhotoRemove{flex:none;padding-inline:8px}
+#reportPhoto img{width:clamp(54px,17vw,96px);height:78px;object-fit:contain;background:var(--card);border-radius:6px}
+#reportOcr{text-align:right}
+#reportOcr textarea{display:block;margin:9px 0;font-size:1rem;color:var(--text);padding:9px;line-height:1.55}
+#reportForm .report-replace{margin:6px 0 15px}
+#reportForm #reportPrevious{margin:0;padding:0;border:none;font-size:.9rem;line-height:1.55;max-height:7em;overflow:auto}
+#reportExisting .rp-tools{margin:8px 0 0}
+#reportForm :is(#reportLogin,#reportChooseName,#reportSend,#reportEdit){border-radius:10px;font-weight:630;padding-inline:15px}
+#reportForm #reportEdit{margin-right:auto}
+#reportForm :is(#reportLogin,#reportChooseName,#reportSend){background:var(--accent-fill);color:white;border:0}
+#reportForm #reportSend:disabled{opacity:.6}
+#reportForm #reportLength{font-variant-numeric:tabular-nums}
+#reportMessage:invalid:not(:placeholder-shown)~.report-meta #reportLength{color:var(--bad)}
 @media(max-width:430px){
-  #reportCategory>label{gap:9px;padding:12px}
-  #reportCategory strong{font-size:.96rem}
-  #reportCategory small{font-size:.82rem}
-  #reportStatus:empty{display:none}
-  #reportStatus:empty~:is(#reportChooseName,#reportSend){flex:1}
+  #reportForm .content-buttons button{padding-inline:9px;font-size:.88rem;flex:1}
+  #reportForm .report-fields{padding-block:12px}
 }
-@media(max-width:490px){#reportForm .content-buttons:has(#reportLogin:not([hidden])) #reportSend{display:none}}
 body:has(#reportDialog[open]){overflow:hidden}
-#reportForm #reportEdit {
-  display:grid;gap:4px;white-space:normal;text-align:left;padding:13px 15px;width:100%;border-radius:14px;
-  margin:13px 0 0;color:var(--accent);background:var(--accent-soft);border:1px solid transparent;
-  word-break:keep-all;line-height:1.5
-}
-#reportEdit strong {font-size:1rem;letter-spacing:-.02em}
-#reportEdit span {font-size:.84rem;font-weight:450;color:var(--text)}
-#reportForm #reportEdit:hover {border-color:var(--accent)}
-#reportCopyOptions {margin:12px 0 14px 8px;padding:0 0 0 10px;min-width:0;border:0;border-left:2px solid var(--accent)}
-#reportCopyOptions legend {font-size:.91rem;font-weight:650;line-height:1.5;padding:0 4px;margin-bottom:6px}
-#reportCopyOptions legend span {font-size:.8rem;font-weight:450;color:var(--muted);white-space:nowrap}
-#reportCopyOptions .copy-issues {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:4px 6px}
-#reportCopyOptions label:not(#reportDetails) {
-  display:flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:7px 8px;cursor:pointer;border-radius:9px;
-  font-size:.875rem;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere
-}
-#reportCopyOptions label:has(:checked) {background:var(--accent-soft);color:var(--accent);font-weight:600}
-#reportCopyOptions label:has(#reportCustom) {grid-column:1/-1}
-#reportCategory .copy-issues input {margin:0}
-#reportForm #reportLength {text-align:right;font-size:.8rem;line-height:1.45;color:var(--muted);margin:0}
-#reportMessage:invalid:not(:placeholder-shown)+#reportLength {color:var(--bad)}
+#reportProgressDetail .rp-decide .rp-credit{margin:10px 0 16px;padding:10px 12px;background:var(--accent-soft);color:var(--accent);border-radius:11px;font-size:.85rem;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
 #reportFeedback input[type=checkbox] {width:19px;height:19px;accent-color:var(--accent-fill);flex:none;margin:0}
-#reportMore {margin-top:8px;color:var(--accent)}
 .rp-tools {display:flex;gap:7px;flex-wrap:wrap;margin-block:12px}
 .rp-tools button {flex:auto;min-height:44px;font-size:.9rem;white-space:normal}
 .rp-history,.rp-question-text {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}

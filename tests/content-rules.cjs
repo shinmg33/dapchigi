@@ -134,6 +134,45 @@ setLogLevel('silent');
    await assertFails(submit(nonGoogle));
  }
  await checkIdentity();
+ {
+   const uid='photouser',client=env.authenticatedContext(uid,google).firestore();
+   const control='reviewControl/reportPhotos',id=uid+'~an~pdf-0340',path='reportImages/'+id;
+   const bytes=n=>require('firebase/firestore').Bytes.fromUint8Array(new Uint8Array(n));
+   const image={uid,photo:bytes(100),at:serverTimestamp()};
+   const submitPhoto=(data,hasPhoto=true)=>{
+     const batch=writeBatch(client);
+     batch.set(doc(client,'reports/'+id),{...report,uid,...hasPhoto?{hasPhoto:true}:{}});
+     batch.set(doc(client,'reportLimits/'+uid),{lastSubmittedAt:serverTimestamp()});
+     if(data)batch.set(doc(client,path),data);
+     else if(!hasPhoto)batch.delete(doc(client,path));
+     return batch.commit();
+   };
+   await env.withSecurityRulesDisabled(c=>setDoc(doc(c.firestore(),'talkProfiles/'+uid),{name:report.reporterName}));
+   await assertFails(setDoc(doc(client,control),{enabled:true}));
+   await assertFails(submitPhoto(image));
+   await env.withSecurityRulesDisabled(c=>setDoc(doc(c.firestore(),control),{enabled:true,at:serverTimestamp()}));
+   await assertSucceeds(getDoc(doc(client,control)));
+   await assertFails(submitPhoto(null));
+   await assertFails(submitPhoto({...image,uid:'editor'}));
+   await assertFails(submitPhoto({...image,at:Timestamp.fromMillis(0)}));
+   await assertFails(submitPhoto({...image,photo:bytes(307201)}));
+   await assertFails(submitPhoto({...image,photo:'link'}));
+   await assertFails(submitPhoto(image,false));
+   await assertSucceeds(submitPhoto(image),'private photo in the same submission');
+   for(const db of [admin,client])await assertSucceeds(getDoc(doc(db,path)));
+   for(const db of [guest,b,a])await assertFails(getDoc(doc(db,path)));
+   await assertFails(getDocs(collection(client,'reportImages')));
+   await assertFails(deleteDoc(doc(client,path)));
+   await assertFails(setDoc(doc(client,path),image));
+   const reset=()=>env.withSecurityRulesDisabled(c=>setDoc(doc(c.firestore(),'reportLimits/'+uid),{lastSubmittedAt:Timestamp.fromMillis(0)}));
+   await reset();await assertFails(submitPhoto(null));
+   await assertSucceeds(submitPhoto(image));await reset();
+   await assertSucceeds(submitPhoto(null,false));
+   await assertFails(getDoc(doc(admin,path)));
+   await env.withSecurityRulesDisabled(async c=>{
+     for(const path of [control,'reports/'+id,'reportLimits/'+uid,'talkProfiles/'+uid])await deleteDoc(doc(c.firestore(),path));
+   });
+ }
  const splitReporter=env.authenticatedContext('splitreporter',google).firestore();
  await env.withSecurityRulesDisabled(async c=>{await setDoc(doc(c.firestore(),'talkProfiles/splitreporter'),{name:'문항체크'});});
  const reportSplit=no=>submit(splitReporter,{...report,uid:'splitreporter',reporterName:'문항체크',sid:'pm',no},

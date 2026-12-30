@@ -33,7 +33,12 @@ function stubInbox(){
     }
   });
   const auth={get currentUser(){return state.user;}};
-  window.SCHContent={...original,state,auth,db,submitReport:async(q,category,message)=>sent.push([q.sid,q.no,category,message])};
+  window.SCHContent={...original,state,auth,db,reportPhotoEnabled:false,
+    submitReport:async(q,category,message,previous,followUp,suggestion,photo)=>{
+      if(previous||followUp||suggestion)throw Error('new report unexpectedly carries follow-up fields');
+      if(window.feed.failNext){window.feed.failNext=false;throw Error('mock upload error');}
+      sent.push([q.sid,q.no,category,message,...(photo?[photo]:[])]);
+    }};
   window.SCHContent.deferToAdmin=async r=>{
     const path='reports/'+r.uid+'~'+r.sid+'~'+r.no,latest=store.get(path);
     if(!latest||!latest.lastSubmittedAt.isEqual(r.lastSubmittedAt)||latest.proposal.id!==r.proposal.id||latest.vote)
@@ -45,7 +50,7 @@ function stubInbox(){
   sessionStorage.setItem('mockReportStart',String(start));
   const stamp=t=>({toMillis:()=>start+t,toDate:()=>new Date(start+t),isEqual:other=>start+t===other?.toMillis()});
   window.feed={
-    original,feeds,sent,votes,store,
+    original,feeds,sent,votes,store,client:window.SCHContent,
     login(uid,name='공부중'){
       state.user=uid?{uid}:null;
       window.SCHDiscussion.reportProfile=id=>id&&id===uid?{ready:true,name}:null;
@@ -103,7 +108,7 @@ async function test(browser,url){
     for(const width of widths){
       await page.setViewportSize({width,height:width===320?568:844});
       const overflow=await page.evaluate(()=>[...document.querySelectorAll(
-        '#topbar,#topbar .compact-row,#reportProgress,#reportProgress strong,#reportProgressDetail[open],#reportDialog[open],#reportForm,.report-fields,#reportCategory'
+        '#topbar,#topbar .compact-row,#reportProgress,#reportProgress strong,#reportProgressDetail[open],#reportDialog[open],#reportForm,.report-fields,#reportForm .content-buttons'
       )].filter(e=>e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().right>innerWidth+1).map(e=>e.id||e.className||e.tagName));
       assert.deepEqual(overflow,[],'overflow at '+width+': '+overflow.join(', '));
     }
@@ -118,24 +123,19 @@ async function test(browser,url){
   assert.equal(await page.locator('.inbox-item').count(),1);
   await page.locator('.report-question').first().click();
   const field=page.locator('#reportMessage'),submit=page.locator('#reportSend');
-  const kind=name=>page.getByRole('radio',{name,exact:true});
-  const copy=kind('원문을 옮기는 과정에서 오류가 생겼어요'),source=kind('원문 자체에 문제가 있어요'),custom=kind('기타');
-  assert.equal(await page.getByRole('radio').count(),3);
-  assert.ok(await field.isHidden()&&await submit.isDisabled());
-  assert.match(await page.locator('#reportPrevious').innerText(),/답변 · old/);
-  await copy.check();
-  assert.ok(await field.isHidden()&&await submit.isEnabled());
-  await check([320,390,820,1280,390]);
-  await copy.press('ArrowDown');
-  assert.ok(await source.isChecked()&&await field.isHidden()&&await submit.isEnabled());
-  await custom.check();
+  assert.equal(await page.locator('#reportForm input:visible').count(),0);
+  assert.equal(await page.locator('#reportDialog textarea:visible').count(),1);
   assert.ok(await field.isVisible()&&await submit.isDisabled());
-  assert.match(await field.getAttribute('placeholder'),/마침표/);
+  assert.equal(await field.getAttribute('maxlength'),'4000');
+  assert.ok(await page.getByRole('textbox',{name:/AI에게/}).isVisible());
+  assert.match(await page.locator('#reportPrevious').innerText(),/답변 · old/);
+  await check([320,390,820,1280,390]);
+  await field.fill('장'.repeat(4000));
+  assert.ok(await page.locator('#reportLength').isVisible()&&await submit.isEnabled());
   await field.fill('   ');
   assert.ok(await submit.isDisabled());
   await field.fill('.');
   await page.locator('#reportClose').click();await page.locator('.report-question').first().click();
-  assert.ok(await custom.isChecked());
   assert.equal(await field.inputValue(),'.');
   await page.locator('#reportSend').click();
   await page.waitForFunction(()=>document.querySelector('#reportStatus').textContent.includes('접수했습니다'));
@@ -333,8 +333,7 @@ async function test(browser,url){
   await stage(null);await detail.waitFor({state:'hidden'});
   assert.doesNotMatch(await detail.textContent(),/기존 해설|수정 해설|원문과 대조|공부중/);
   assert.equal(await detail.locator('.rp-why a').count(),0);
-  // A guest may start a draft before signing in. Both the choice and the
-  // private text are restored only for the account that owns the draft.
+  // Guest drafts transfer on sign-in, with no cross-account leakage.
   const login=async uid=>{
     await page.evaluate(()=>SCHFeatures.community());
     await page.waitForFunction(()=>window.feed&&window.SCHDiscussion);
@@ -347,62 +346,70 @@ async function test(browser,url){
   await page.setViewportSize({width:390,height:844});
   await login(null);
   await page.locator('.report-question').first().click();
-  await custom.check();await field.fill('저장할 제보');
+  await field.fill('저장할 제보');
   assert.ok(await submit.isDisabled());
   await page.evaluate(()=>window.feed.login('first',''));
   assert.ok(await page.locator('#reportChooseName').isVisible()&&await submit.isDisabled());
   await page.evaluate(()=>document.querySelector('#reportForm').requestSubmit());
   assert.equal(await page.evaluate(()=>window.feed.sent.length),1);
   await page.evaluate(()=>window.feed.login('first','내별명'));
-  assert.ok(await custom.isChecked()&&await submit.isEnabled());
-  assert.match(await page.locator('#reportIdentity').textContent(),/내별명님의 제보/);
+  assert.ok(await submit.isEnabled());
+  assert.match(await page.locator('#reportIdentity').textContent(),/내별명.*공개/);
   assert.equal(await field.inputValue(),'저장할 제보');
   await login('second');
   assert.doesNotMatch(await page.locator('#reportIdentity').textContent(),/내별명/);
-  assert.ok(await field.isHidden()&&await submit.isDisabled());
+  assert.ok(await field.isVisible()&&await submit.isDisabled());
   assert.equal(await field.inputValue(),'');
-  await copy.check();
+  const prompt='해설 첫 줄의 ⑤를 보기로 옮겨 줘.\n정답 ③은 유지해 줘.';
+  await field.fill(prompt);
   await page.locator('#reportClose').click();await page.locator('.report-question').first().click();
-  assert.ok(await copy.isChecked()&&await field.isHidden()&&await submit.isEnabled());
+  assert.equal(await field.inputValue(),prompt);
+  assert.ok(await submit.isEnabled());
   await page.mouse.move(1,1);
   await capture('feedback-form');
   await submit.click();
-  assert.deepEqual(await page.evaluate(()=>window.feed.sent.at(-1).slice(2)),['문제·선지','[원문 대조] 앱에 옮긴 내용이 원문과 달라요.']);
+  assert.deepEqual(await page.evaluate(()=>window.feed.sent.at(-1).slice(2)),['기타',prompt]);
   await login('first');
   await page.locator('.report-question').first().click();
-  assert.ok(await custom.isChecked());
   assert.equal(await field.inputValue(),'저장할 제보');
-  await source.check();
-  assert.ok(await field.isHidden());
+  await field.fill('해설의 그림을 원문대로 복구해 줘.');
   await submit.click();
-  assert.deepEqual(await page.evaluate(()=>window.feed.sent.at(-1).slice(2)),['해설','[원문 검토] 원문 자체의 정답이나 해설을 검토해 주세요.']);
+  assert.deepEqual(await page.evaluate(()=>window.feed.sent.at(-1).slice(2)),['해설','해설의 그림을 원문대로 복구해 줘.']);
   await page.locator('.report-question').first().click();
-  assert.ok(await custom.isChecked());
-  assert.equal(await field.inputValue(),'저장할 제보');
+  assert.equal(await field.inputValue(),'');
+  await field.fill('전송 후 다시 제보');
+  assert.ok(await submit.isDisabled());
+  assert.match(await submit.innerText(),/초 후/);
   await page.evaluate(()=>{
     localStorage.setItem('sch.report.draft.legacy.ob~115',JSON.stringify({category:'해설',message:'이전 버전 제보'}));
     window.feed.login('legacy');
   });
-  assert.ok(await custom.isChecked());
   assert.equal(await field.inputValue(),'이전 버전 제보');
   await field.focus();
   await page.setViewportSize({width:1280,height:340});
   await page.waitForFunction(()=>document.querySelector('#reportSend').getBoundingClientRect().bottom<=visualViewport.height);
   await page.locator('#reportClose').click();
   await page.setViewportSize({width:390,height:844});
+  await page.evaluate(()=>{
+    localStorage.setItem('sch.report.draft.multiple.ob~115',JSON.stringify({kind:'copy',
+      issues:['missing','table','choices','grouped','custom'],message:'두 문제의 공통 자료를 원문대로 연결해 주세요.',
+      texts:{other:'미전송 메모',source:'원문 해설 오류'}}));
+  });
   await login('multiple');
   await page.locator('.report-question').first().click();
-  const issues=page.locator('#reportCopyOptions');
-  assert.ok(await issues.isHidden());
-  await copy.check();
-  for(const value of ['missing','table','choices','grouped','custom'])await issues.locator('[value="'+value+'"]').check();
-  assert.ok(await field.isVisible()&&await submit.isDisabled());
-  await field.fill('두 문제의 공통 자료를 원문대로 연결해 주세요.');
+  assert.ok(await field.isVisible()&&await submit.isEnabled());
+  const restored=await field.inputValue();
   await page.locator('#reportClose').click();await page.locator('.report-question').first().click();
-  assert.equal(await issues.locator('input:checked').count(),5);
+  assert.equal(await field.inputValue(),restored);
   await submit.click();
   const combined=await page.evaluate(()=>window.feed.sent.at(-1)[3]);
   for(const phrase of ['[원문 대조]','발문','표','보기','묶음','두 문제의 공통 자료'])assert.ok(combined.includes(phrase),phrase);
+  assert.doesNotMatch(combined,/미전송 메모|원문 해설 오류/);
+  await page.locator('.report-question').first().click();
+  assert.match(await field.inputValue(),/^\[원문 검토\].*\n원문 해설 오류/);
+  await page.locator('#reportNextDraft').click();
+  assert.equal(await field.inputValue(),'미전송 메모');
+  await page.locator('#reportClose').click();
   await login('demo');
   await emit([{...request,category:'문제·선지',message:'[원문 대조] 앱에 옮긴 내용이 원문과 달라요.',proposal:{...proposal,
     before:'정답은 2번입니다.',explanation:'복수 정답 문항입니다. 1번과 3번이 정답입니다.',
@@ -419,7 +426,7 @@ async function test(browser,url){
   const closeNotice=toast.getByRole('button',{name:'제보 알림 닫기'});
   await login('quick-close');
   await page.locator('.report-question').first().click();
-  await copy.check();await submit.click();await closeNotice.click();
+  await field.fill('발문과 보기를 원문과 비교해 줘.');await submit.click();await closeNotice.click();
   await emit([{status:'open',at:2000}]);await stage(null);
   await emit([active]);await stage(null);
   await emit([writing]);await stage(null);
@@ -522,6 +529,88 @@ async function test(browser,url){
   assert.equal(await detail.locator('.rp-after p').innerText(),split.explanation);
   assert.ok(await agree.isVisible());
   await check([320,390,1280]);
+  await page.keyboard.press('Escape');
+  await detail.waitFor({state:'hidden'});
+  // Synthetic pictures only. No file uploads, OCR network calls or real accounts.
+  const picker=page.locator('#reportPhotoPick'),preview=page.locator('#reportPreview');
+  const openForm=()=>page.locator('.report-question').first().click();
+  const closeForm=()=>page.locator('#reportClose').click();
+  const jpeg=Buffer.from(await page.evaluate(()=>{
+    const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+    canvas.width=1920;canvas.height=1200;
+    const pixels=ctx.createImageData(canvas.width,canvas.height);
+    let r=12345;
+    for(let i=0;i<pixels.data.length;i++){
+      r=(Math.imul(1664525,r)+1013904223)>>>0;
+      pixels.data[i]=i%4===3?255:r>>>24;
+    }
+    ctx.putImageData(pixels,0,0);
+    window.SCHSourceOCR={readPhoto:async()=> '인식된 글자'};
+    return canvas.toDataURL('image/jpeg',.92).split(',')[1];
+  }),'base64');
+  const tag=Buffer.from('Exif\0\0mock-private-tag');
+  const file={name:'patient-name.jpg',mimeType:'image/jpeg',buffer:Buffer.concat([
+    jpeg.subarray(0,2),Buffer.from([255,225,0,tag.length+2]),tag,jpeg.subarray(2)
+  ])};
+  const choose=()=>page.locator('#reportFile').setInputFiles(file);
+  await login('ocr');await openForm();
+  assert.equal(await picker.textContent(),'사진에서 글자 가져오기');
+  await field.fill('이 부분을 고쳐 줘.');
+  await choose();
+  const ocr=page.locator('#reportOcrText');
+  await ocr.waitFor();
+  assert.equal(await ocr.inputValue(),'인식된 글자');
+  assert.equal(await field.inputValue(),'이 부분을 고쳐 줘.');
+  assert.ok(await submit.isDisabled());
+  await ocr.fill('확인한 내용');
+  await page.locator('#reportOcrUse').click();
+  assert.ok(await preview.isHidden());
+  await submit.click();
+  assert.deepEqual(await page.evaluate(()=>feed.sent.at(-1).slice(2)),['기타','이 부분을 고쳐 줘.\n확인한 내용']);
+
+  await login('photos');await openForm();
+  await page.evaluate(()=>{feed.client.reportPhotoEnabled=true;dispatchEvent(new Event('sch:report-photos'));});
+  assert.equal(await picker.textContent(),'사진 첨부');
+  await field.fill('사진과 보기 순서를 맞춰 줘.');
+  await choose();await preview.waitFor();
+  const dimensions=await preview.evaluate(async img=>{await img.decode();return [img.naturalWidth,img.naturalHeight];});
+  assert.ok(Math.max(...dimensions)<=1280&&Math.min(...dimensions)>0);
+  await check([320,390,820,1280,390]);
+  await capture('report-photo-preview');
+  assert.ok(await page.evaluate(()=>!JSON.stringify(localStorage).includes('data:image/jpeg')));
+  await closeForm();
+  await page.evaluate(()=>SCHReport.open(SCHSubjects.subjects.find(s=>s.id==='ob').items.find(q=>String(q.no)==='114')));
+  assert.ok(await preview.isHidden());
+  await closeForm();await openForm();
+  assert.ok(await preview.isVisible());
+  await page.locator('#reportPhotoRemove').click();
+  assert.ok(await preview.isHidden());
+  await field.evaluate(async field=>{
+    const c=document.createElement('canvas');c.width=480;c.height=320;
+    const blob=await new Promise(resolve=>c.toBlob(resolve));
+    const data=new DataTransfer();data.items.add(new File([blob],'test.png',{type:'image/png'}));
+    field.dispatchEvent(new ClipboardEvent('paste',{bubbles:true,clipboardData:data}));
+  });
+  await preview.waitFor();
+  assert.equal(await preview.evaluate(async img=>{await img.decode();return img.naturalWidth;}),480);
+  await page.evaluate(()=>{feed.failNext=true;});
+  await submit.click();
+  await page.waitForFunction(()=>document.querySelector('#reportStatus').textContent.includes('유지'));
+  assert.ok(await preview.isVisible());
+  assert.equal(await field.inputValue(),'사진과 보기 순서를 맞춰 줘.');
+  await choose();
+  await page.waitForFunction(()=>document.querySelector('#reportPreview').naturalWidth>480&&!document.querySelector('#reportSend').disabled);
+  await submit.click();
+  const upload=await page.evaluate(()=>feed.sent.at(-1));
+  assert.equal(upload[3],'사진과 보기 순서를 맞춰 줘.');
+  assert.match(upload[4],/^data:image\/jpeg;base64,/);
+  assert.ok(upload[4].length<=300*1024);
+  assert.ok(!Buffer.from(upload[4].split(',')[1],'base64').includes(tag));
+  await openForm();assert.ok(await preview.isHidden());
+  await choose();await preview.waitFor();
+  await login('new-reader');assert.ok(await preview.isHidden());
+  await login('photos');assert.ok(await preview.isHidden());
+  await closeForm();
   assert.deepEqual(errors,[]);
 }
 

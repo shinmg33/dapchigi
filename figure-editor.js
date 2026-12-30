@@ -196,7 +196,7 @@
     const view=element('div',null,'rf-source-view'),sheet=element('div',null,'rf-source-sheet');
     const notice=element('div',null,'rf-source-notice'),mark=element('span');
     const input=element('input');
-    let page=0,scale=100,image,pendingY=null;
+    let page=0,scale=100,image,pendingY=null,ocr;
     function align(){
       if(pendingY===null||host.hidden||!image.clientHeight)return;
       view.scrollLeft=0;view.scrollTop=Math.max(0,pendingY*image.clientHeight-14);
@@ -240,6 +240,7 @@
     }
     function open(number,region,isAnswer=false){
       if(!valid(number))return;
+      ocr?.reset();
       page=number;input.value=String(page);
       prev.disabled=page===1;next.disabled=page===pages.length;
       const anchored=!!region?.rect&&region.size?.[1]>0;
@@ -252,6 +253,7 @@
       img.onload=()=>{
         if(img!==image)return;
         notice.hidden=true;
+        ocr?.ready(img,region,isAnswer);
         const y=anchored?region.rect[1]/region.size[1]:0;
         if(anchored){
           mark.style.top=y*100+'%';
@@ -273,9 +275,11 @@
     notice.setAttribute('role','status');
     view.tabIndex=0;view.setAttribute('role','region');view.setAttribute('aria-label','원문 PDF 전체 페이지');
     view.append(sheet,notice);host.append(controls,view);
+    if(id==='rfSource')ocr=window.SCHSourceOCR?.mount(host,jumps,view,sheet);
     out.disabled=true;
     toggle.onclick=()=>{
       host.hidden=!host.hidden;
+      if(host.hidden)ocr?.cancel();
       toggle.setAttribute('aria-expanded',String(!host.hidden));
       if(!host.hidden&&!page)open(first,question);
       else if(!host.hidden)align();

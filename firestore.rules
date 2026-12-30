@@ -256,7 +256,10 @@ service cloud.firestore {
     function report(d,key) {
       // Required fields are checked individually below, including binding the exact question ID.
       return d.status=='open' && d.keys().hasOnly(['uid','sid','no','category','message','reporterName','status','moderatorNote','updatedAt','lastSubmittedAt',
-             'followUp','previousNote','suggestion'])
+             'followUp','previousNote','suggestion','hasPhoto'])
+        && (!('hasPhoto' in d) || (d.hasPhoto==true
+          && getAfter(/databases/$(database)/documents/reportImages/$(key)).data.at==request.time
+          && get(/databases/$(database)/documents/reviewControl/reportPhotos).data.enabled==true))
         && namedMember(d.reporterName)
         && d.uid==request.auth.uid && key==d.uid+'~'+d.sid+'~'+d.no && realQuestion(d.sid+'~'+d.no)
         && d.category in ['정답','해설','문제·선지','그림·표','기타']
@@ -467,6 +470,25 @@ service cloud.firestore {
       allow create: if report(request.resource.data,key) && rate();
       allow update: if admin() && reply(request.resource.data,resource.data);
       allow delete: if false;
+    }
+    // This private JPEG has no public URL. Replace it only with its parent report.
+    match /reviewControl/reportPhotos {
+      allow get: if member();
+    }
+    match /reportImages/{id} {
+      function pairedImage(expected) {
+        let r=getAfter(/databases/$(database)/documents/reports/$(id)).data;
+        return r.uid==request.auth.uid && r.status=='open' && r.lastSubmittedAt==request.time
+          && r.get('hasPhoto',false)==expected;
+      }
+      function validImage(d) {
+        return d.keys().hasOnly(['uid','at','photo']) && d.uid==request.auth.uid && d.at==request.time
+          && d.photo is bytes && d.photo.size()>0 && d.photo.size()<=307200;
+      }
+      allow create, update: if member() && validImage(request.resource.data) && pairedImage(true);
+      allow delete: if member() && pairedImage(false);
+      allow get: if member() && (resource.data.uid==request.auth.uid || admin())
+        && get(/databases/$(database)/documents/reports/$(id)).data.lastSubmittedAt==resource.data.at;
     }
     match /reportReviews/{id} {
       allow read: if admin();

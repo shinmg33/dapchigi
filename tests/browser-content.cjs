@@ -54,7 +54,7 @@ const errors=[],pages=[];let browser,env;
  await guest.screenshot({path:path.join(out,'corrected-mobile.png'),fullPage:false});
  // Guest can start drafting; sign-in is required to submit.
  await open(learner);await learner.locator('.report-question').click();
- await learner.getByRole('radio',{name:'기타',exact:true}).check();
+ assert.equal(await learner.locator('#reportForm input[type=radio]').count(),0);
  await learner.locator('#reportMessage').fill('원문과 답이 달라요. <img src=x onerror=alert(1)>');
  assert(await learner.locator('#reportSend').isDisabled());await learner.locator('#reportClose').click();await learner.locator('.report-question').click();assert.match(await learner.locator('#reportMessage').inputValue(),/원문/);
  await login(learner,reporter);
@@ -63,7 +63,7 @@ const errors=[],pages=[];let browser,env;
  await learner.locator('#reportChooseName').click();
  await learner.locator('#handle').fill('문항검토자');await learner.locator('#handleCheck').check();
  await learner.locator('#registerHandle').click();await learner.locator('#handle').waitFor({state:'hidden'});
- assert.match(await learner.locator('#reportIdentity').innerText(),/문항검토자님의 제보로 수정된 페이지입니다/);
+ assert.match(await learner.locator('#reportIdentity').innerText(),/문항검토자.*공개/);
  assert.match(await learner.locator('#reportMessage').inputValue(),/원문/);
  await learner.locator('#reportSend').click();await learner.waitForFunction(()=>document.querySelector('#reportStatus').textContent.includes('접수했습니다'));
  assert.equal(await learner.evaluate(async()=> (await SCHContent.db.doc('reports/'+SCHContent.state.user.uid+'~an~pdf-0340').get({source:'server'})).data().reporterName),'문항검토자');
