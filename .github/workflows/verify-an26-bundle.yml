@@ -1,0 +1,32 @@
+name: Verify and store anesthesia question bundle
+on:
+  push:
+    branches: [build/an26-87e3abba]
+permissions:
+  contents: write
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build verified bundle from the registered sources
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from tools.standard_bank import assemble, products
+          import hashlib
+          data, _, revisions = assemble(Path.cwd())
+          bundle = products(data, revisions)["question-bank.js"]
+          assert hashlib.sha256(bundle).hexdigest()=="1b6d4c3ec260e6ae5a8005568de037768409bdec74c0f2fed48272fffa87f122"
+          Path("question-bank.js").write_bytes(bundle)
+          PY
+      - name: Store only the validated bundle blob without changing any branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eo pipefail
+          test "$(git hash-object question-bank.js)" = "87e3abba3bea067b19522f79fa8b8a8763f3a6d3"
+          python3 -c 'import base64,json; print(json.dumps(dict(encoding="base64",content=base64.b64encode(open("question-bank.js","rb").read()).decode())))' | gh api --method POST repos/shinmg33/dapchigi/git/blobs --input - --jq .sha | grep -Fx 87e3abba3bea067b19522f79fa8b8a8763f3a6d3
