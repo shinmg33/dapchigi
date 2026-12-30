@@ -6,6 +6,7 @@ param(
     [switch]$ScheduledRun,
     [string]$NodePath,
     [string]$CodexPath,
+    [string]$InstalledModules,
     [guid]$RunId
 )
 
@@ -76,11 +77,19 @@ if ($ScheduledRun) {
 }
 
 Test-SchDotSettings
+if ($InstalledModules -and $Activate) { throw 'InstalledModules is only for the read-only upgrade check.' }
+$oldModules = $env:NODE_PATH
 Push-Location -LiteralPath $PSScriptRoot
 try {
     # Local dependencies only. Do not write a lock file into the working tree.
+    $moduleRoot = 'node_modules'
+    if ($InstalledModules) {
+        $moduleRoot = (Get-Item -LiteralPath $InstalledModules).FullName
+        $env:NODE_PATH = $moduleRoot
+    }
     $modules = (Get-Content -LiteralPath '.\package.json' -Raw -Encoding UTF8 | ConvertFrom-Json).dependencies.PSObject.Properties.Name
-    $missing = $modules | Where-Object { -not (Test-Path -LiteralPath (Join-Path 'node_modules' "$_\package.json")) }
+    $missing = $modules | Where-Object { -not (Test-Path -LiteralPath (Join-Path $moduleRoot "$_\package.json")) }
+    if ($missing -and $InstalledModules) { throw 'Existing worker dependencies are incomplete.' }
     if ($missing) {
         & npm.cmd install --omit=dev --ignore-scripts --no-audit --no-fund --package-lock=false --logs-max=0
         if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed.' }
@@ -90,6 +99,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Read-only check failed. Verify both sign-ins and the deployed version.' }
 } finally {
     $env:SCH_CODEX_BIN = $oldCodex
+    $env:NODE_PATH = $oldModules
     Pop-Location
 }
 if (-not $Activate) { return }
