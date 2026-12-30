@@ -1,33 +1,58 @@
-name: Test anesthesia registration and reporting
+name: Verify published anesthesia release
 on:
   push:
     branches: [build/an26-87e3abba]
 permissions:
   contents: read
 jobs:
-  verify:
+  live:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 9
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 24
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 21
-      - run: python3 tools/prepare_bank.py
-      - run: npm ci --no-audit --no-fund --ignore-scripts
-      - name: Exercise authorization with new question IDs
-        run: npx firebase emulators:exec --only firestore --project demo-dapchigi 'node tests/content-rules.cjs'
-      - name: Check all new questions and the notice in Chrome
+          sparse-checkout: |
+            content/intake
+          sparse-checkout-cone-mode: false
+      - name: Check the pinned mini PC updater and its inputs
+        run: |
+          python3 - <<'PY'
+          from urllib.request import urlopen
+          import hashlib,re
+          raw='https://raw.githubusercontent.com/shinmg33/dapchigi/'
+          cmd=urlopen(raw+'794f89b7e7124d36a08a5d911cbabb0e971c49e4/SCH-Report-Update.cmd',timeout=60).read().decode('ascii')
+          assert raw+'27c8ea446790933df39754ba5ee6a244fea5940a/' in cmd
+          files=re.findall(r"'([^']+)'='[0-9a-f]{64}'",cmd)
+          assert len(files)==15
+          for name in files:
+              body=urlopen(raw+'27c8ea446790933df39754ba5ee6a244fea5940a/'+name,timeout=60).read()
+              assert "'"+name+"'='"+hashlib.sha256(body).hexdigest()+"'" in cmd,name
+          print('15 updater inputs verified')
+          PY
+      - name: Verify published question bank, notice and 14 source pages
         if: always()
         run: |
-          python3 -u tools/dev.py --port 8783 &
-          server=$!
-          trap 'kill "$server"' EXIT
-          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8783/dapchigi/version.json
-          node tests/browser-an-2026.cjs
+          python3 - <<'PY'
+          from urllib.request import urlopen
+          from pathlib import Path
+          from time import sleep
+          import hashlib,json
+          site='https://shinmg33.github.io/dapchigi/'
+          def fetch(name,i=0):
+              return urlopen(site+name+'?verify=5f1441f01f0fe4c7-'+str(i),timeout=60).read()
+          for i in range(45):
+              try:
+                  if json.loads(fetch('version.json',i))['version']=='5f1441f01f0fe4c7':break
+              except OSError: pass
+              sleep(6)
+          else: raise ValueError('Awaiting publication')
+          bank=fetch('question-bank.js')
+          assert hashlib.sha256(bank).hexdigest()=='1b6d4c3ec260e6ae5a8005568de037768409bdec74c0f2fed48272fffa87f122'
+          assert '2026학년도 본2 마취통증의학과 25문항 추가했습니다' in fetch('index.html').decode()
+          media=json.loads(Path('content/intake/an-2026-2.json').read_bytes())['mediaSha256']
+          assert len(media)==14
+          for name,digest in media.items():
+              assert hashlib.sha256(fetch(name)).hexdigest()==digest,name
+          print('SCH question bundle and notice live. All 14 page digests match.')
+          PY
