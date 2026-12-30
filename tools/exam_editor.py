@@ -315,7 +315,7 @@ def confirmed(meta, n, entry, edit):
             labels = fields.get('choiceLabels')
             try:
                 return pdf.choice_key(found[0],list(labels) if labels else [str(i+1) for i in range(len(choices))],
-                                      'letters' if labels else 'numeric')
+                                      'letters' if labels else 'numeric',choices)
             except ValueError as exc:
                 raise ValueError('정답 표기가 불확실합니다. 채점을 보류하세요.') from exc
         # For image-only evidence require an explicit, human-transcribed answer line.

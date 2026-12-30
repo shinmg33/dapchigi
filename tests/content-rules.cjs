@@ -134,6 +134,16 @@ setLogLevel('silent');
    await assertFails(submit(nonGoogle));
  }
  await checkIdentity();
+ for(const n of [18,19]){
+   const uid='csexam'+n,db=env.authenticatedContext(uid,google).firestore();
+   await env.withSecurityRulesDisabled(async c=>{await setDoc(doc(c.firestore(),'talkProfiles/'+uid),{name:'원문확인'});});
+   const send=i=>submit(db,{...report,uid,reporterName:'원문확인',sid:'cs',no:'cs-2025-3-'+i},true,'reports/'+uid+'~cs~cs-2025-3-'+i);
+   await assertFails(send(n===18?17:20));
+   await assertSucceeds(send(n),'thoracic surgery report '+n);
+   await env.withSecurityRulesDisabled(async c=>{
+     for(const p of ['reports/'+uid+'~cs~cs-2025-3-'+n,'reportLimits/'+uid,'talkProfiles/'+uid])await deleteDoc(doc(c.firestore(),p));
+   });
+ }
  for(const n of [1,10,16,19,25]){
    const uid='anexam'+n,db=env.authenticatedContext(uid,google).firestore();
    await env.withSecurityRulesDisabled(async c=>{await setDoc(doc(c.firestore(),'talkProfiles/'+uid),{name:'원문확인'});});

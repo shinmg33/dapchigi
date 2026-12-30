@@ -48,6 +48,9 @@ def extract(pdf, meta, out):
     grids = meta.get('verifiedGrids', {})
     alternatives = meta.get('acceptAnyNumbers', [])
     continued = meta.get('continuedStems', [])
+    sections = meta.get("sections", {})
+    require(isinstance(sections,dict) and set(sections)<=set(expected) and
+            all(isinstance(s,str) and s.strip() for s in sections.values()), "Check section per printed number")
     if figures or grids or alternatives or continued:
         require(planned and (set(figures)|set(grids)|set(alternatives)|set(continued))<=set(expected),
                 "Bind reviewed figures, grids and grading to the marked PDF and printed numbers")
@@ -104,6 +107,8 @@ def extract(pdf, meta, out):
                 fields.update(answer=[],manualReview=True,intakeKind="ungraded")
                 fields.pop("answerText", None)
             question = make_question(meta, number, entry, fields)
+            if number in sections:
+                question["section"]=sections[number]
             if number in hidden:
                 require(not entry["sharedPages"], "Check shared visual separately before hiding annotated source")
                 question["questionSourceAfterAnswer"] = True

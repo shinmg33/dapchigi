@@ -22,7 +22,8 @@ def check_page(width, height):
 CIRCLED = "①②③④⑤⑥⑦⑧⑨⑩"
 LETTERS = ("가나다라마바사아자차", "ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊ")
 HEADER = re.compile(r"^(?:(?:문항|문제|question|Q)\s*\.?\s*(\d+)\s*(?:[.):번]\s*)?|(\d+)\s*[.)]\s+)(.+)$", re.I)
-ANSWER = re.compile(r"^(?:정\s*답|답안?|answer|key)\s*[:：]\s*(.*)$", re.I)
+ANSWER = re.compile(r"^(?:(?:정\s*답|답안?|answer|key)\s*[:：]\s*|정\s*답\s+(?=[①-⑩]))(.*)$", re.I)
+REPEATED_CHOICE = re.compile(r"^([①-⑩])\s+(?!(?:및|and)\s+)([^①-⑳]+)$",re.I)
 SOLUTION = re.compile(r"^(?:해\s*설|풀이|explanation|solution)\s*[:：]", re.I)
 GROUP = re.compile(r"\[\s*\d+\s*[-~～–]\s*\d+\s*\]|공통\s*(?:지문|보기)|questions?\s+\d+\s*[-–]\s*\d+", re.I)
 WRITTEN = re.compile(r"주관식|단답형|서술형|(?:쓰|기술하|서술하|작성하|설명하|계산하|적으|구하)(?:시오|라|세요)|short[ -]answer|\b(?:write|describe|calculate|list)\b", re.I)
@@ -227,7 +228,16 @@ def read_choices(lines):
     return paragraph(prompt), choices, labels, family
 
 
-def choice_key(text, labels, family):
+def choice_key(text, labels, family, choices=None):
+    # A printed marker followed by a full option is evidence only if both agree.
+    if (family=="numeric" and choices and not KEY_ONLY.fullmatch(text.strip()) and
+            (match:=REPEATED_CHOICE.fullmatch(text.strip()))):
+        def option(value):
+            value=re.sub(r"\s+", "", value)
+            return value[:1].lower()+value[1:]
+        matches=[i for i,s in enumerate(choices) if option(s)==option(match[2])]
+        require(matches==[CIRCLED.index(match[1])], "Answer text does not match the printed option")
+        return [matches[0]+1]
     entries = re.split(r"\s*(?:[,，、·]|및|and)\s*|\s+", text.strip(), flags=re.I)
     parsed = []
     for entry in entries:
@@ -279,7 +289,7 @@ def classify(lines, answer_lines, allow_ungraded=False):
         require(not re.search(r"주관식|단답형|서술형|short[ -]answer", stem, re.I), "Written prompt contains choice markers")
         try:
             require(keys and keys[0], "Choice question lacks an explicit source answer")
-            answer = choice_key(keys[0], labels, family)
+            answer = choice_key(keys[0], labels, family, choices)
         except ValueError:
             if not allow_ungraded:
                 raise
@@ -391,6 +401,10 @@ def make_question(meta, number, entry, fields):
                     sourceCombined=False, originalQuestionText="\n".join(entry["question"]),
                     originalAnswerText="\n".join(entry["answer"]), examTags=[dict(year=year,grade=grade,number=number)],
                     **fields)
+    if len(entry["answer"])>1 and len(question["answer"])==1:
+        key = ANSWER.match(entry["answer"][0])
+        if key and REPEATED_CHOICE.fullmatch(key[1]) and not KEY_ONLY.fullmatch(key[1]):
+            question["learnerExplanation"]="\n".join(entry["answer"][1:])
     if entry["answerPages"]:
         question["sourceAnswerStartPage"] = entry["answerPages"][0]["page"]
     if entry["sharedPages"]:
