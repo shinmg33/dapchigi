@@ -53,6 +53,7 @@ const errors=[],pages=[];let browser,env;
  }
  await guest.screenshot({path:path.join(out,'corrected-mobile.png'),fullPage:false});
  // Guest can start drafting; sign-in is required to submit.
+ await env.withSecurityRulesDisabled(c=>setDoc(doc(c.firestore(),'reviewControl/reportPhotos'),{enabled:true}));
  await open(learner);await learner.locator('.report-question').click();
  assert.equal(await learner.locator('#reportForm input[type=radio]').count(),0);
  await learner.locator('#reportMessage').fill('원문과 답이 달라요. <img src=x onerror=alert(1)>');
@@ -65,6 +66,10 @@ const errors=[],pages=[];let browser,env;
  await learner.locator('#registerHandle').click();await learner.locator('#handle').waitFor({state:'hidden'});
  assert.match(await learner.locator('#reportIdentity').innerText(),/문항검토자.*공개/);
  assert.match(await learner.locator('#reportMessage').inputValue(),/원문/);
+ await learner.waitForFunction(()=>document.querySelector('#reportPhotoPick').textContent==='사진 첨부');
+ await learner.locator('#reportFile').setInputFiles(path.join(root,'icons/icon-192.png'));
+ await learner.locator('#reportPreview').waitFor();
+ await learner.waitForFunction(()=>!document.querySelector('#reportSend').disabled);
  await learner.locator('#reportSend').click();await learner.waitForFunction(()=>document.querySelector('#reportStatus').textContent.includes('접수했습니다'));
  assert.equal(await learner.evaluate(async()=> (await SCHContent.db.doc('reports/'+SCHContent.state.user.uid+'~an~pdf-0340').get({source:'server'})).data().reporterName),'문항검토자');
  await learner.locator('#reportDialog').waitFor({state:'hidden'});
@@ -74,6 +79,8 @@ const errors=[],pages=[];let browser,env;
  await admin.goto(base+'admin.html?subject=an&question=pdf-0340');await admin.waitForFunction(()=>window.SCHContent?.auth);await login(admin,editor);await admin.waitForFunction(()=>!document.querySelector('#adminWorkspace').hidden);
  await admin.waitForFunction(()=>document.querySelector('#reportsList').textContent.includes('원문과 답이 달라요.'));
  assert.equal(await admin.locator('.admin-report img').count(),0,'report text is not HTML');
+ await admin.getByRole('button',{name:'제보 사진 보기',exact:true}).click();
+ await admin.locator('.admin-report img[alt="제보 사진"]').evaluate(async img=>{await img.decode();if(!img.src.startsWith('data:image/jpeg;base64,'))throw Error('photo was not re-encoded');});
  assert.equal(await admin.locator('.reporter-id code').textContent(),reporter.uid);
  await admin.locator('.admin-report select').selectOption('reviewing');await admin.locator('.admin-report textarea').fill('근거를 대조하고 있습니다.');await admin.getByRole('button',{name:'중간 답변 보내기',exact:true}).click();await admin.getByText('제보자의 내 제보에 답변을 전달했습니다.',{exact:true}).waitFor();
  await learner.locator('.report-question').click();await learner.waitForFunction(()=>document.querySelector('#reportPrevious').textContent.includes('근거를 대조'));await learner.locator('#reportClose').click();

@@ -40,7 +40,37 @@
     try{return await read(bitmap,[0,0,bitmap.width,bitmap.height]);}
     finally{bitmap.close();}
   }
-  function mount(host,jumps,view,sheet){
+  // A PDF text layer can contain Latin names that the small page bitmap lost.
+  // Offer it separately, only for a clearly aligned span of the same explanation.
+  // The OCR version is never silently "corrected" from the bank being edited.
+  function matchingText(q,text){
+    const doc=new DOMParser().parseFromString(q.bodyHtml||'','text/html');
+    const source=doc.querySelector('.source-explanation')?.textContent||q.originalAnswerText||'';
+    if(!source||source.length>50000)return '';
+    const compact=s=>s.toLowerCase().replace(/[^a-z0-9가-힣]/g,'');
+    const lines=source.trim().split(/\r?\n/),scan=compact(text);
+    if(scan.length<20)return '';
+    const triples=s=>new Set(Array.from({length:s.length-2},(_,i)=>s.slice(i,i+3)));
+    const keys=triples(scan);
+    const hits=[];
+    for(let i=0;i<lines.length;i++){
+      const line=compact(lines[i]);
+      if(line.length<10)continue;
+      const grams=triples(line);
+      let count=0;
+      for(const gram of grams)if(keys.has(gram))count++;
+      if(count>=6&&count>=grams.size*.3)hits.push(i);
+    }
+    if(!hits.length)return '';
+    const chunk=lines.slice(hits[0],hits.at(-1)+1).join('\n');
+    const flat=compact(chunk);
+    if(flat===scan||flat.length<scan.length*.78||flat.length>scan.length*1.2)return '';
+    const candidates=triples(flat);
+    let matches=0;
+    for(const key of keys)if(candidates.has(key))matches++;
+    return matches>=12&&matches>=keys.size*.38?chunk:'';
+  }
+  function mount(host,jumps,view,sheet,q){
     const dialog=host.closest('dialog'),editor=dialog.querySelector('#rfEditor');
     const create=(tag,parent,text)=>{
       const node=document.createElement(tag);
@@ -51,6 +81,8 @@
     const toggle=create('button',jumps,'글자 인식');
     toggle.id='rfOcr';toggle.disabled=true;toggle.title='원문 글자 인식 (OCR)';
     const bar=create('div',host),msg=create('small',bar),quick=create('button',bar);
+    const compare=create('button',bar);
+    let alternative='',showingExisting=false;
     bar.className='ocr-bar';msg.setAttribute('role','status');
     const panel=create('div',host),result=create('textarea',panel),actions=create('div',panel);
     panel.className='ocr-result';result.rows=4;
@@ -75,7 +107,7 @@
       controller?.abort();controller=null;drag=null;
       box.remove();sheet.classList.remove('ocr-pick');host.classList.remove('ocr-open');
       toggle.setAttribute('aria-pressed','false');toggle.textContent='글자 인식';
-      panel.hidden=bar.hidden=true;view.hidden=false;result.value='';
+      panel.hidden=bar.hidden=compare.hidden=true;view.hidden=false;result.value='';alternative='';
     }
     function reset(){cancel();img=area=null;toggle.disabled=true;}
     function ready(image,region,isAnswer){
@@ -87,6 +119,7 @@
       toggle.disabled=false;
     }
     function select(message){
+      compare.hidden=true;
       panel.hidden=true;view.hidden=false;bar.hidden=false;
       sheet.classList.add('ocr-pick');box.remove();drag=null;
       msg.textContent=message||'읽을 부분을 드래그하세요.';
@@ -119,6 +152,8 @@
         const text=await read(img,bounds.map((v,i)=>v*(i%2?img.naturalHeight:img.naturalWidth)),request.signal);
         if(request!==controller)return;
         view.hidden=true;panel.hidden=false;result.value=text;destination();
+        alternative=answer?matchingText(q,text):'';
+        showingExisting=false;compare.hidden=!alternative;compare.textContent='기존 글자 보기';
         msg.textContent='인식한 글자를 확인하세요.';copy.textContent='복사';
       }catch(e){if(request===controller)select(e.message||fail);}
       finally{if(request===controller)controller=null;}
@@ -140,6 +175,13 @@
     });
     sheet.addEventListener('lostpointercapture',()=>{if(drag){box.remove();drag=null;}});
     retry.onclick=()=>select();
+    compare.onclick=()=>{
+      [result.value,alternative]=[alternative,result.value];
+      showingExisting=!showingExisting;
+      compare.textContent=showingExisting?'OCR 결과 보기':'기존 글자 보기';
+      msg.textContent=showingExisting?'기존 해설에서 찾은 부분':'인식한 글자를 확인하세요.';
+      copy.textContent='복사';destination();
+    };
     copy.onclick=async()=>{
       try{await navigator.clipboard.writeText(result.value);copy.textContent='복사됨';}
       catch{result.focus();result.select();msg.textContent='선택한 글자를 복사하세요.';}

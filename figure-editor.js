@@ -275,7 +275,7 @@
     notice.setAttribute('role','status');
     view.tabIndex=0;view.setAttribute('role','region');view.setAttribute('aria-label','원문 PDF 전체 페이지');
     view.append(sheet,notice);host.append(controls,view);
-    if(id==='rfSource')ocr=window.SCHSourceOCR?.mount(host,jumps,view,sheet);
+    if(id==='rfSource')ocr=window.SCHSourceOCR?.mount(host,jumps,view,sheet,q);
     out.disabled=true;
     toggle.onclick=()=>{
       host.hidden=!host.hidden;

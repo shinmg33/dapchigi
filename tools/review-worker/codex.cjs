@@ -44,8 +44,11 @@ function decodePhoto(input){
         '$s.Position=0',
         'try{$im=[Drawing.Image]::FromStream($s,$false,$true);if($im.RawFormat.Guid -ne [Drawing.Imaging.ImageFormat]::Jpeg.Guid){exit 3};$im.Dispose()}catch{exit 3}'
       ].join(';')]]:
-    [process.env.SCH_BANK_PYTHON||'python3',['-I','-B','-c',[
-      'import sys,io','from PIL import Image','data=sys.stdin.buffer.read()',
+    // Linux CI installs Pillow in the user's site. Ignore PYTHON* overrides
+    // and exclude the working directory without hiding the installed decoder.
+    [process.env.SCH_BANK_PYTHON||'python3',['-E','-B','-c',[
+      'import sys','if sys.path and not sys.path[0]: sys.path.pop(0)',
+      'import io','from PIL import Image','data=sys.stdin.buffer.read()',
       'if not data: sys.exit(0)','try:',
       '    with Image.open(io.BytesIO(data),formats=["JPEG"]) as im: im.load()',
       'except Exception: sys.exit(3)'
