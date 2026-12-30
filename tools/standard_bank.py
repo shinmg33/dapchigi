@@ -265,6 +265,13 @@ def revise(q, edit, documents):
         validate_regions(q, documents)
         if before['sourceAnswerPages']:
             require(q['sourceAnswerPages'], 'Cannot discard answer evidence')
+        # New, disjoint clips replace the legacy question and solution scans.
+        # In particular, don't re-append a combined answer image before grading.
+        if {'sourcePages','sourceAnswerPages'} <= changed and q.get('sourceAnswerPages'):
+            for field in ('sourceImages','sourceAnswerImages','sourceCombined','sourcePageFallback','questionSourceAfterAnswer'):
+                q.pop(field, None)
+    if 'answer' in changed and q['answer'] and not before['answer']:
+        q.pop('answerResolution', None)
     if changed & (GRADING | {'sourceAnswerPages'}) and q['answer'] and (q.get('intakeKind') or not before['answer']):
         require(q.get('sourceAnswerPages'), f'{key}: missing source answer evidence')
     # A revised source crop or text no longer proves the old table offsets.
