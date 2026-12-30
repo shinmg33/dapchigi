@@ -287,17 +287,26 @@
     const solved=unique.filter(q=>sameExams.has(q)?completedExam(q):!!record(q)).length;
     return {solved,total,percent:total?solved*100/total:0};
   }
+  function examDetails(kind,label,rows){
+    const count=rows.length;
+    const frequency=count>=3?'frequent':count===2?'repeated':'single';
+    return el('details',{class:'exam-history '+kind,'data-frequency':frequency},[
+      el('summary',{},[
+        label ? el('span',{},label) : null,
+        count>1 ? el('strong',{},count+'회 기출') : null,
+      ]),
+      el('ul',{},rows)
+    ]);
+  }
+
   function repeatedExamLinks(q){
     const others=sameExams.get(q);
     if(!others)return null;
     const years=[...new Set(others.map(x=>x.year))].sort((a,b)=>a-b);
-    return el('details',{class:'same-exams'},[
-      el('summary',{},'동일 기출 · '+years.join(' · ')+'년'),
-      el('ul',{},others.map(x=>{
-        const label=x.source+' ('+x.no+'번)';
-        return el('li',{},x===q?label+' · 현재 문항':el('a',{href:'?'+new URLSearchParams({subject:x.sid,question:x.no,view:'single',year:'',section:'',filter:'all',grade:'',query:''})},label));
-      }))
-    ]);
+    return examDetails('same-exams',years.join(' · ')+'년',others.map(x=>{
+      const label=x.source+' ('+x.no+'번)';
+      return el('li',{},x===q?label+' · 현재 문항':el('a',{href:'?'+new URLSearchParams({subject:x.sid,question:x.no,view:'single',year:'',section:'',filter:'all',grade:'',query:''})},label));
+    }));
   }
   // The labels below are citations within their predecessor's answer
   // box. Keep their IDs reachable for saved links, records and later edits.
@@ -995,14 +1004,17 @@
   }
 
   function examHistory(item) {
-    const tags=item.examTags;
-    if(!tags?.length || tags.length===1 && !selectedExam(item))return null;
-    const format=t=>[t.year+'년',t.grade && t.grade+'학년',t.number?t.number+'번':'번호 미상'].filter(Boolean).join(' ');
+    const tags=item.examTags||[];
+    // A second PDF may be another copy of the same exam. Only distinct
+    // papers add to the full count, even when a year or grade is selected.
+    const extra=(item.otherPapers||[]).filter(p=>p.source!==item.source);
+    if(!tags.length && !extra.length)return null;
     const current=selectedExam(item);
-    return el('details',{class:'exam-history'},[
-      el('summary',{},current ? format(current) : '출제 이력 '+tags.length+'건'),
-      el('ul',{},tags.map(t=>el('li',{},format(t))))
-    ]);
+    if(tags.length===1 && !extra.length && !current)return null;
+    const format=t=>[t.year+'년',t.grade && t.grade+'학년',t.number?t.number+'번':'번호 미상'].filter(Boolean).join(' ');
+    const labels=tags.length?tags.map(format):[item.source];
+    labels.push(...extra.map(p=>p.source));
+    return examDetails('exam-papers',current && format(current),labels.map(text=>el('li',{},text)));
   }
 
   function renderOx(item,rec,showAnswer) {
@@ -1106,8 +1118,7 @@
         el("span", {}, item.source),
         written ? el("span", {class:'badge'}, ox?'O/X':'주관식') : null,
         examHistory(item),repeatedExamLinks(item),
-        ...(item.otherPapers || []).filter(p=>p.source!==item.source).map(p=>el('span',{class:'source-label'},'· '+p.source)),
-        isSingle() ? el("span", {}, `· ${scopeAll ? shortTitle(subjectById.get(Groups.viewId(item.sid)).title) : item.section}`) : null,
+        scopeAll ? el('span',{},'· '+shortTitle(subjectById.get(Groups.viewId(item.sid)).title)) : null,
         Study.wrongCount(record(item)) ? el("span", { class: "wrong-count" }, `누적 오답 ${Study.wrongCount(record(item))}회`) : null,
         item.mode === "A" ? el("span", { class: "badge a" }, "최근 3개년") : null,
         item.flag && !written ? el("span", { class: "badge flag" }, item.stemMissing ? "발문 미복원" : ungraded ? "채점 제외" : item.imported ? "원문 답 확인" : "기존 답안 재검토") : null,
@@ -1395,6 +1406,7 @@
       ? visibleTables(item.sourceTables?.explanation,sourceText,item.originalAnswerText) : item.sourceTables?.explanation;
     const zone = item.learnerExplanation ? 'learner-explain' : item.questionExplanation ? 'question-explain' : item.recoveredExplanation ? 'recovered-explain' : 'source-explain';
     const expWrap = el('div', {class:'explain' + (item.learnerExplanation ? ' learner-explanation' : '')}, [
+      item.section ? el('p',{class:'answer-section'},[el('span',{},'단원'),item.section]) : null,
       el('p', {class:'answer-line'}, item.answer.length
         ? `정답: ${item.choiceLabels?Reviewed.names(item,item.answer):item.answer.map(n=>CIRCLED[n-1] || n).join(', ')}` : ungraded ? '채점 제외 · 정답 미확정' : '원문 해설에서 답을 확인하세요.'),
     ]);
@@ -1639,8 +1651,7 @@
 
   function renderList(list,{reuse=false,priority}={}) {
     listedItems=list;
-    view.list(list,studyCard,(q,i)=>prefs.sort!=='qnum'&&q.section!==list[i-1]?.section?
-      el('h2',{class:'section-title'},q.section):null,{reuse,priority});
+    view.list(list,studyCard,{reuse,priority});
     $('#empty').hidden=list.length>0;
   }
 
@@ -1725,7 +1736,9 @@
     const item=queue[pos];
     $("#empty").hidden = Boolean(item||readingCard);
     $("#total").textContent = queue.length;
-    $("#jump").value = item ? pos + 1 : 0;
+    const position=item ? pos + 1 : 0;
+    $("#jump").value = position;
+    view.position(position,queue.length);
     $("#jump").max = queue.length;
     $("#jump").disabled=!queue.length;
     $("#readingPosition").hidden=!readingCard;
@@ -1956,11 +1969,6 @@
     const items = scopeItems();
     const scopeQuestions = groupedStudy() ? uniqueExams(items) : items;
     const recs = scopeQuestions.map(it => record(it)).filter(Boolean);
-    const progress = $('#scopeProgress');
-    progress.max = scopeQuestions.length || 1;
-    progress.value = recs.length;
-    progress.setAttribute('aria-valuetext', scopeQuestions.length
-      ? scopeQuestions.length + '문제 중 ' + recs.length + '문제 풀이' : '현재 범위에 문항 없음');
     const ok = recs.filter((r) => r.ok).length;
     const pct = recs.length ? Math.round((ok / recs.length) * 100) : 0;
     $("#stats").innerHTML =
