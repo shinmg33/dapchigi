@@ -96,6 +96,7 @@ def validate_key(q, reviewed):
     if answers:
         require(reviewed is True and not q.get('stemMissing') and not q.get('shortAnswer'),
                 'Automatic grading requires explicit review and a complete question')
+        require(all(choices[n-1] != '(원문 공란)' for n in answers), 'A blank option cannot be a grading key')
     q['manualReview'] = not bool(answers)
     q['flag'] = q['manualReview'] and not q.get('shortAnswer') and not q.get('oxAnswers')
     q['answerText'] = ', '.join(q['choiceLabels'][i-1] if q.get('choiceLabels') else str(i) for i in answers)
@@ -265,6 +266,14 @@ def revise(q, edit, documents):
         validate_regions(q, documents)
         if before['sourceAnswerPages']:
             require(q['sourceAnswerPages'], 'Cannot discard answer evidence')
+        # New, disjoint clips replace the legacy question and solution scans.
+        # In particular, don't re-append a combined answer image before grading.
+        if (q.get('sourceGroup') and q.get('questionSourceAfterAnswer') and
+                {'sourcePages','sourceAnswerPages'} <= changed and q.get('sourceAnswerPages')):
+            for field in ('sourceImages','sourceAnswerImages','sourceCombined','sourcePageFallback','questionSourceAfterAnswer'):
+                q.pop(field, None)
+    if 'answer' in changed and q['answer'] and not before['answer']:
+        q.pop('answerResolution', None)
     if changed & (GRADING | {'sourceAnswerPages'}) and q['answer'] and (q.get('intakeKind') or not before['answer']):
         require(q.get('sourceAnswerPages'), f'{key}: missing source answer evidence')
     # A revised source crop or text no longer proves the old table offsets.

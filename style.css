@@ -1046,6 +1046,15 @@ body:not(.single) #list > .card { content-visibility: auto; contain-intrinsic-si
 .shared-case { margin:12px 0 16px; padding:12px 16px; background:var(--surface); border-left:3px solid var(--accent); line-height:1.75; }
 .shared-case > strong { display:block; color:var(--accent); margin-bottom:6px; font-size:.87em; }
 .shared-case p { white-space:pre-line; margin:0; }
+.case-variants {display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .45rem;margin:1em 0 .5em;font-size:.88em}
+.case-variants strong {margin-inline-end:.3em;color:var(--muted)}
+.case-variants a,.case-variants [aria-current] {display:inline-flex;align-items:center;min-height:34px;padding:0 .5em;border-radius:7px}
+.case-variants a {color:var(--accent);text-underline-offset:.22em}
+.case-variants a:hover,.case-variants [aria-current] {color:var(--accent);background:var(--accent-soft)}
+.case-variants [aria-current] {font-weight:700}
+.case-context {padding:.8em 1em;margin-bottom:1em;background:var(--surface);border-inline-start:3px solid var(--accent);line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
+.choice.blank-choice:disabled {cursor:default;opacity:.55;border-style:dashed;background:transparent;box-shadow:none}
+@media(max-width:480px){.case-variants strong{flex-basis:100%}.case-variants{column-gap:.25em}}
 .images { margin: 16px 0; gap: 12px; }
 .images img { object-fit: contain; }
 .image-button { display: inline-block; max-width: 100%; padding: 0; min-height: 0; border: 0; border-radius: 8px; background: transparent; cursor: zoom-in; vertical-align: top; }

@@ -90,7 +90,7 @@
       "id": "an",
       "title": "마취통증의학 (2026 원문)",
       "count": 373,
-      "sha256": "7e6b8ef067089f83a62529344a8c82ec0ac111df5686470e1e00ddc807ad8cd2"
+      "sha256": "26307abacafa18360101287ecb87d002a617a6817fadfa5e31fbcca6f47b196f"
     },
     {
       "id": "eye",
@@ -142,6 +142,11 @@
     }
   ],
   "sourcesSha256": "09e14186e444ce80a59fc589b8d67ba0b0a91a4fb337874dcd9ae56748accfc5",
-  "revisions": {},
-  "bundleSha256": "73a81320444d41e67c3328605864ae76dd8f13907efabd5f79f2cc24359323de"
+  "revisions": {
+    "an~pdf-0195": 1,
+    "an~pdf-0196": 1,
+    "an~pdf-0197": 1,
+    "an~pdf-0198": 1
+  },
+  "bundleSha256": "effe125f6df7bca04efb5e7f93306989d51bfffbf0f93db51b78b47b108053bb"
 }

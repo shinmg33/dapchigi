@@ -61,7 +61,22 @@
   function answerCount(q) {
     return q.acceptAny && q.answer.length && q.adminCorrection?.answerMode!=='replace' ? 1 : q.answer.length;
   }
-  const api = {answerCount, studyRange, changeStudied, wrongCount, attemptCount, afterAttempt, afterSelfReview, isSaved, inWrongReview, completion};
+  // A missing printed option keeps its slot. Never shift the following key.
+  function blankChoice(item,n){
+    return item.choices[n-1]==='(원문 공란)'&&!item.choiceMedia?.[n]&&!item.answer.includes(n);
+  }
+  function sharedPrompt(item,find){
+    if(item.sharedCase||!Array.isArray(item.sourceGroup)||item.sourceGroup.length<2||!item.choices?.length)return null;
+    const split=item.stem.lastIndexOf('다음 중');
+    if(split<30)return null;
+    const common=item.stem.slice(0,split);
+    if(!/[.?!]\s+$/.test(common))return null;
+    const peers=item.sourceGroup.map(part=>find(part.no));
+    if(!peers.some(q=>q?.no===item.no)||!peers.every(q=>q?.choices?.length&&
+      q.stem?.startsWith(common+'다음 중')&&q.sourceDocument===item.sourceDocument))return null;
+    return {common,peers};
+  }
+  const api = {answerCount, blankChoice, sharedPrompt, studyRange, changeStudied, wrongCount, attemptCount, afterAttempt, afterSelfReview, isSaved, inWrongReview, completion};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.DapchigiStudy = api;
 })(typeof globalThis !== 'undefined' ? globalThis : window);

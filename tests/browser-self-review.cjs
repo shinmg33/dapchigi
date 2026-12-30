@@ -94,8 +94,11 @@ async function checkControls(card,selected){
     await control(card(3),'exclude').tap();
     await page.locator('#next').tap();
     await checkControls(card(4));
-    assert.equal(await page.locator('#total').innerText(),'2');
-    assert.equal(await page.locator('#prev').isDisabled(),true,'navigation drops completed manual questions');
+    assert.equal(await page.locator('#total').innerText(),'3');
+    await page.locator('#prev').tap();
+    await checkControls(card(3),'exclude');
+    await page.locator('#next').tap();
+    await checkControls(card(4));
     await control(card(4),'exclude').tap();
     await checkControls(card(4),'exclude');
 
