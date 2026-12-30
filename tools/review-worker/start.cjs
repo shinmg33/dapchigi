@@ -4,13 +4,13 @@ const {login,decideWith,reviewProfile,checkPhotoDecoder}=require('./codex.cjs');
 const {queue,fresh,beforeActivation,legacyReply,defaultLimits}=require('./queue.cjs');
 const C=require('../../content-core.js');
 const root=path.resolve(__dirname,'../..');
-function load(){
-  const raw=fs.readFileSync(path.join(root,'question-bank.js'),'utf8').replace(/\r\n/g,'\n');
+function parseBank(raw,version){
+  raw=raw.replace(/\r\n/g,'\n');
   const hash=require('node:crypto').createHash('sha256').update(raw).digest('hex');
-  if(hash!==version.bankSha256)throw Error('question-release');
-  const data=JSON.parse(raw.replace(/^window\.DAPCHIGI = /,'').replace(/;\s*$/,''));
+  const prefix='window.DAPCHIGI = ';
+  if(hash!==version.bankSha256||!raw.startsWith(prefix)||!raw.trimEnd().endsWith(';'))throw Error('question-release');
+  const data=JSON.parse(raw.trimEnd().slice(prefix.length,-1));
   if(data.schemaVersion!==1 || !data.count || !Array.isArray(data.subjects))throw Error('question-release');
-  globalThis.DAPCHIGI={sourceDocuments:data.sourceDocuments};
   const questions=new Map();
   for(const s of data.subjects)for(const q of s.items){
     if(s.compiledBankSchema!==1||q.sid!==s.id||questions.has(C.key(s.id,q.no)))throw Error('question-release');
@@ -27,6 +27,14 @@ function load(){
   }
   if(questions.size!==data.count)throw Error('question-release');
   require('./codex.cjs').indexBoundaries(questions);
+  return {data,questions};
+}
+function localBank(){
+  return parseBank(fs.readFileSync(path.join(root,'question-bank.js'),'utf8'),version);
+}
+function load(){
+  const {data,questions}=localBank();
+  globalThis.DAPCHIGI={sourceDocuments:data.sourceDocuments};
   return questions;
 }
 function media(q){
@@ -51,7 +59,7 @@ function releaseGuard(read,localVersion,core,repairs,proofreading){
     };
     const live=await (await get('version.json')).json();
     if(!live.version||live.questionHash!==localVersion.questionHash||live.bankSha256!==localVersion.bankSha256)throw Error('question-release');
-    if(live.version===verified)return;
+    if(live.version===verified)return live;
     const response=await get('content-core.js');
     if(!Buffer.from(await response.arrayBuffer()).equals(core))throw Error('question-release');
     if(repairs){
@@ -63,10 +71,11 @@ function releaseGuard(read,localVersion,core,repairs,proofreading){
       if(!Buffer.from(await data.arrayBuffer()).equals(proofreading))throw Error('question-release');
     }
     verified=live.version;
+    return live;
   };
 }
-const checkRelease=releaseGuard(fetch,version,fs.readFileSync(path.join(root,'content-core.js')),
-  fs.readFileSync(path.join(root,'reviewed-bank.js')),fs.readFileSync(path.join(root,'proofreading.js')));
+const verificationFiles=['content-core.js','reviewed-bank.js','proofreading.js'].map(name=>fs.readFileSync(path.join(root,name)));
+const guardFor=target=>releaseGuard(fetch,target,...verificationFiles);
 function watch(db,worker,since,send,ready=()=>{},observe){
   // Two reports may progress at once. Claims are acquired after a slot opens
   // so a slow evidence check cannot exhaust the next report's lease.
@@ -119,6 +128,15 @@ function watch(db,worker,since,send,ready=()=>{},observe){
     try{await task;}catch{failed=true;console.warn('Review paused. Check Codex login, release, limits and network.');}
     finally{pending.delete(id);}
     const latest=await db.doc('reports/'+id).get();
+    // A pre-claim sync failure leaves an expired retry lease unchanged.
+    // Do not spin on that same job while Pages or Firebase is unavailable.
+    if(failed&&latest.exists&&latest.data().status==='reviewing'&&
+       submission.isEqual(latest.data().lastSubmittedAt)&&
+       ['retry','review','write'].includes(latest.data().automation?.phase)){
+      const tag='review:'+id;
+      if(!waits.has(tag))schedule(tag,()=>report(latest),60000);
+      return;
+    }
     if(latest.exists && (latest.data().status==='open'||legacyReply(latest.data(),since)) &&
        submission.isEqual(latest.data().lastSubmittedAt)){
       if(failed)schedule('review:'+id,()=>run(id,submission),60000);
@@ -191,9 +209,17 @@ async function start(){
   if(process.env.FIRESTORE_EMULATOR_HOST)throw Error('unexpected-emulator');
   const {Firestore,FieldValue,Timestamp}=require('@google-cloud/firestore');
   const db=new Firestore({projectId:'dapchigi-shinmg33'});
-  const questions=load();
-  await checkRelease();
-  if(!process.argv.includes('--live')){
+  const live=process.argv.includes('--live');
+  const cache=fs.existsSync(path.join(__dirname,'pc-cache.enabled'));
+  const base=localBank();
+  const sync=cache&&live?require('./bank-sync.cjs').installed({base,parseBank,guardFor}):null;
+  const checkRelease=sync?()=>sync.current().guard():guardFor(version);
+  if(sync)await sync.refresh();
+  else{
+    globalThis.DAPCHIGI={sourceDocuments:base.data.sourceDocuments};
+    await checkRelease();
+  }
+  if(!live){
     await db.doc('reviewControl/activation').get();
     await db.terminate();
     console.log('Read-only checks passed. Use --live to activate new reports.');return;
@@ -202,7 +228,6 @@ async function start(){
   const daily=limit('SCH_REVIEW_DAILY',defaultLimits.daily);
   const perUser=limit('SCH_REVIEW_PER_USER',defaultLimits.perUser);
   const decide=decideWith(undefined,undefined,media);
-  const cache=fs.existsSync(path.join(__dirname,'pc-cache.enabled'));
   if(cache)process.env.SCH_PC_CACHE='1';
   const prepare=process.env.SCH_PC_CACHE==='1'?require('./pc-bank.cjs').prepare:null;
   const file=path.resolve(root,'../review-outcomes.json');
@@ -212,19 +237,21 @@ async function start(){
     fs.writeFileSync(file+'.tmp',data);
     fs.renameSync(file+'.tmp',file);
   },prior):undefined;
+  const questions=sync?{get:key=>sync.current().questions.get(key)}:base.questions;
   const worker=queue({db,questions,stamp:()=>FieldValue.serverTimestamp(),time:t=>Timestamp.fromMillis(t),includeBacklog,
-    decide:prepare?async(input,...args)=>{await prepare(input.q);return decide(input,...args);}:decide,checkRelease,
+    decide:prepare?async(input,...args)=>{await prepare(input.q,sync?.current().assets);return decide(input,...args);}:decide,checkRelease,
     daily,perUser,onOutcome});
   const send=await require('./alerts.cjs').setup(db);
   const since=await worker.start();
   await db.doc('reviewControl/reportPhotos').set({enabled:true,at:FieldValue.serverTimestamp()});
-  const stop=watch(db,worker,since,send,()=>{
+  const stop=watch(db,sync?sync.protect(worker):worker,since,send,()=>{
     if(cache)fs.writeFileSync(path.join(__dirname,'pc-cache.ready'),fs.readFileSync(path.join(__dirname,'pc-cache.enabled')));
     console.log('Listening for new SCH library reports since '+since.toDate().toISOString()+
       (includeBacklog?' and earlier open or reply-only reports.':'.'));
     if(process.send)process.send({state:'ready',daily,perUser});
   },onOutcome);
-  process.once('SIGINT',async()=>{stop();await db.terminate();process.exit(0);});
+  const timer=sync?.poll();
+  process.once('SIGINT',async()=>{clearInterval(timer);stop();await db.terminate();process.exit(0);});
 }
 if(require.main===module&&process.send)process.once('disconnect',()=>process.exit(1));
 if(require.main===module)start().catch(e=>{
@@ -232,4 +259,4 @@ if(require.main===module)start().catch(e=>{
   console.error('Startup failed:',known.includes(e.message)?e.message:(e.code||'check Firestore credentials or network'));
   process.exit(1);
 });
-module.exports={watch,media,load,releaseGuard,observeReviews};
+module.exports={watch,media,load,releaseGuard,observeReviews,parseBank,guardFor,localBank};

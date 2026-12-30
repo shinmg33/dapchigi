@@ -18,3 +18,7 @@ reviews.sqlite3*
 /img/
 cloud-config.generated.json
 .firebase/
+tools/review-worker/pc-sync/
+tools/review-worker/pc-cache.*
+tools/review-worker/pc-inventory.json
+tools/review-worker/pc-rules.txt

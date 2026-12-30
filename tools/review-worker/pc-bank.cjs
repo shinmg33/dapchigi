@@ -16,20 +16,23 @@ async function bytes(url,limit=1024*1024*120){
 function save(file,b){
   fs.mkdirSync(path.dirname(file),{recursive:true});
   const tmp=file+'.'+crypto.randomUUID()+'.part';
-  fs.writeFileSync(tmp,b,{flag:'wx'});fs.renameSync(tmp,file);
+  try{fs.writeFileSync(tmp,b,{flag:'wx'});fs.renameSync(tmp,file);}
+  finally{fs.rmSync(tmp,{force:true});}
 }
+// Called only inside the one-time installer's separate staging directory.
 async function bank(){
-  const file=path.join(root,'question-bank.js');
-  const local=JSON.parse(fs.readFileSync(path.join(root,'version.json'),'utf8'));
-  const live=JSON.parse(await bytes(site+'version.json?check='+Date.now(),4096));
-  if(!/^[a-f0-9]{64}$/.test(local.bankSha256)||live.questionHash!==local.questionHash||
-     live.bankSha256!==local.bankSha256)throw Error('question-release');
-  const matches=b=>crypto.createHash('sha256').update(b.toString('utf8').replace(/\r\n/g,'\n')).digest('hex')===local.bankSha256;
-  if(!fs.existsSync(file)||!matches(fs.readFileSync(file))){
-    const b=await bytes(site+'question-bank.js?release='+encodeURIComponent(live.version));
-    if(!matches(b))throw Error('question-integrity');
-    save(file,b);
-  }
+  if(process.argv[2]!=='--stage'||fs.existsSync(path.join(__dirname,'pc-cache.enabled')))throw Error('stage only');
+  const {remote,download,decode,same}=require('./bank-sync.cjs');
+  const {guardFor,parseBank}=require('./start.cjs');
+  const live=await remote(),guard=guardFor(live);
+  await guard();
+  const bundle=await download(live);
+  decode(bundle,live,parseBank);
+  if(!same(await guard(),live))throw Error('question-release');
+  save(path.join(root,'question-bank.js'),bundle.raw);
+  save(path.join(root,'offline-data.js'),bundle.offline);
+  save(path.join(root,'version.json'),JSON.stringify(live));
+  save(path.join(__dirname,'pc-inventory.json'),JSON.stringify(bundle.hashes));
   console.log('Question bank verified.');
 }
 let manifest;
@@ -60,16 +63,19 @@ async function imageBytes(file,expected,read=bytes){
   }
   throw Error(mismatch?'image-integrity':'image-download');
 }
-async function prepare(q){
-  if(!manifest)manifest=JSON.parse(fs.readFileSync(path.join(root,'offline-data.js'),'utf8').replace(/^globalThis\.DAPCHIGI_OFFLINE = /,'').replace(/;\s*$/,'')).assets;
+async function prepare(q,assets){
+  if(!assets&&!manifest)manifest=JSON.parse(fs.readFileSync(path.join(root,'offline-data.js'),'utf8').replace(/^globalThis\.DAPCHIGI_OFFLINE = /,'').replace(/;\s*$/,'')).assets;
+  const inventory=assets||manifest;
   const files=filesFor(q);
-  await Promise.all(files.map(async f=>{
+  const results=await Promise.allSettled(files.map(async f=>{
     // An incomplete attachment set is a cache problem, not an ambiguous report.
-    if(!manifest[f])throw Error('image-integrity');
+    if(!inventory[f])throw Error('image-integrity');
     const dest=path.join(root,f);
-    if(fs.existsSync(dest)&&hash(fs.readFileSync(dest))===manifest[f])return;
-    save(dest,await imageBytes(f,manifest[f]));
+    if(fs.existsSync(dest)&&hash(fs.readFileSync(dest))===inventory[f])return;
+    save(dest,await imageBytes(f,inventory[f]));
   }));
+  const failed=results.find(r=>r.status==='rejected');
+  if(failed)throw failed.reason;
 }
+module.exports={prepare,filesFor,imageBytes,bytes,save,site};
 if(require.main===module)bank().catch(e=>{console.error('Bank verification failed:',e.message);process.exitCode=1;});
-module.exports={prepare,filesFor,imageBytes};

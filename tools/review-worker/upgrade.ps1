@@ -12,12 +12,13 @@ $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
 $nonce = [guid]::NewGuid().ToString()
 $worker = 'tools\review-worker'
 $files = @('version.json','offline-data.js','question-bank.js','content-core.js','reviewed-bank.js','proofreading.js',
+    "$worker\bank-sync.cjs","$worker\question-rules.cjs","$worker\deploy-photos.cjs","$worker\pc-rules.txt","$worker\pc-inventory.json",
     "$worker\codex.cjs","$worker\alerts.cjs","$worker\queue.cjs","$worker\pc-bank.cjs","$worker\start.cjs","$worker\pc-cache.enabled")
 
 # S4U tasks can hide CommandLine, ExecutablePath and GetOwnerSid even from
 # the same interactive user. Match the installed supervisor to the task engine,
 # its health heartbeat and its actual child. Never select a Node process by name.
-function Get-SchSupervisedListener {
+function Get-SchSupervisedListener([switch]$AllowWaiting) {
     $t = Get-ScheduledTask -TaskPath '\' -TaskName 'SCH library - report review' -ErrorAction SilentlyContinue
     if (!$t -or $t.State -ne 'Running' -or $t.Principal.LogonType -ne 'S4U' -or
         !(Test-SchOwner $t.Principal.UserId) -or @($t.Actions).Count -ne 1) { return }
@@ -30,15 +31,20 @@ function Get-SchSupervisedListener {
     if ($engine.Count -ne 1) { return }
     $health = Get-Content -LiteralPath (Join-Path $agent 'health.json') -Raw -Encoding UTF8 | ConvertFrom-Json
     $age = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds() - $health.updated
-    if ($health.pid -ne $engine[0].EnginePID -or $health.state -ne 'listening' -or $age -lt 0 -or $age -gt 90000) { return }
+    if ($health.pid -ne $engine[0].EnginePID -or $age -lt 0 -or $age -gt 90000) { return }
     $children = @(Get-CimInstance Win32_Process -Filter "Name='node.exe' AND ParentProcessId=$([int]$health.pid)")
-    if ($children.Count -ne 1 -or $children[0].ProcessId -ne $health.listener) { return }
+    # An outdated bank can make the old listener exit on every restart.
+    # Only the verified, idle task engine can substitute during preflight.
+    if ($AllowWaiting -and $children.Count -eq 0 -and $health.state -ne 'listening') {
+        return [pscustomobject]@{ProcessId=$health.pid; ParentProcessId=$null; ScheduledTask=$t}
+    }
+    if ($health.state -ne 'listening' -or $children.Count -ne 1 -or $children[0].ProcessId -ne $health.listener) { return }
     return [pscustomobject]@{ProcessId=$children[0].ProcessId; ParentProcessId=$health.pid; ScheduledTask=$t}
 }
 
-function Get-SchListener {
+function Get-SchListener([switch]$AllowWaiting) {
     # A separate exam-admissions task can share Node and the modules folder.
-    $managed = Get-SchSupervisedListener
+    $managed = Get-SchSupervisedListener -AllowWaiting:$AllowWaiting
     if ($managed) { $managed }
     Get-CimInstance -ClassName Win32_Process -Filter "Name='node.exe'" | Where-Object {
         (!$managed -or $_.ProcessId -ne $managed.ProcessId) -and
@@ -56,7 +62,7 @@ function Test-SchOwner([string]$user) {
 }
 
 function Get-SchInstallation {
-    $nodes = @(Get-SchListener)
+    $nodes = @(Get-SchListener -AllowWaiting)
     if ($nodes.Count -ne 1) { throw 'Cannot identify one running SCH review listener. Check that the review task is running under this account.' }
     $live = $nodes[0]
     if ($live.PSObject.Properties['ScheduledTask']) {
@@ -127,7 +133,7 @@ function Test-SchTask {
 
 function Stop-SchListener {
     Test-SchTask
-    $prior = @(Get-SchListener | ForEach-Object { $_.ProcessId; if ($_.PSObject.Properties['ScheduledTask']) { $_.ParentProcessId } } | Where-Object { $_ })
+    $prior = @(Get-SchListener -AllowWaiting | ForEach-Object { $_.ProcessId; if ($_.PSObject.Properties['ScheduledTask']) { $_.ParentProcessId } } | Where-Object { $_ })
     if ((Get-ScheduledTask @task).State -eq 'Running') { Stop-ScheduledTask @task }
     $end = (Get-Date).AddSeconds(30)
     do {
@@ -176,7 +182,8 @@ try {
     # Stage on the target volume so replacement and backup are one file operation.
     $backup = Join-Path $root ".sch-review-backup-$nonce"
     Write-Output "Checking $($task.TaskName) and the deployed question bank."
-    & $node (Join-Path $PSScriptRoot 'pc-bank.cjs')
+    Copy-SchVerified (Join-Path $stage 'firestore.rules') (Join-Path $PSScriptRoot 'pc-rules.txt')
+    & $node (Join-Path $PSScriptRoot 'pc-bank.cjs') --stage
     if ($LASTEXITCODE -ne 0) { throw 'Question bank verification failed.' }
     & (Join-Path $PSScriptRoot 'install.ps1') -NodePath $node -CodexPath $old.Codex -InstalledModules $env:NODE_PATH
     [IO.File]::WriteAllText((Join-Path $PSScriptRoot 'pc-cache.enabled'),$nonce)
@@ -199,7 +206,7 @@ try {
     & $node $deploy
     if ($LASTEXITCODE -ne 0) { throw 'Firestore verification or deployment failed. The previous listener was not stopped.' }
     Test-SchTask
-    $running = @(Get-SchListener)
+    $running = @(Get-SchListener -AllowWaiting)
     if ($running.Count -ne 1 -or $running[0].ProcessId -ne $old.Listener) { throw 'The listener changed during preflight. Retry the update.' }
     if (Get-CimInstance Win32_Process -Filter "ParentProcessId=$($old.Listener) AND Name <> 'conhost.exe'") {
         throw 'The review worker is busy. Retry after the current job completes.'
