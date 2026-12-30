@@ -17,6 +17,7 @@ ID = re.compile(r'[a-z0-9_]{1,60}~[a-z0-9_-]{1,60}')
 EDITABLE = {'section', 'stem', 'choices', 'answer', 'explanation', 'sourcePages', 'sourceAnswerPages'}
 GRADING = {'stem', 'choices', 'answer'}
 METADATA = {'source', 'year', 'examTags'}
+RESTORATION = {'choiceMedia', 'retireCrops'}
 
 
 class SourceText(HTMLParser):
@@ -64,7 +65,7 @@ def validate_regions(q, documents):
             isinstance(q['sourceAnswerPages'], list), 'Question regions required')
     questions = q['sourcePages'] + q.get('sharedCase', {}).get('regions', [])
     answers = q['sourceAnswerPages']
-    for region in questions + answers:
+    for region in questions + answers + list(q.get('choiceMedia', {}).values()):
         require(isinstance(region, dict) and set(region) == {'src','page','rect','size'}, 'Unexpected source region fields')
         n = region['page']
         require(type(n) is int and 1 <= n <= len(pages) and region['src'] == pages[n-1],
@@ -175,6 +176,7 @@ def editable(q):
         parser.close()
         values['explanation'] = ''.join(parser.parts).strip()
     values.update({k:q.get(k) for k in sorted(METADATA)})
+    values.update(choiceMedia=q.get('choiceMedia', {}), retireCrops=[])
     return values
 
 
@@ -193,11 +195,22 @@ def revise(q, edit, documents):
     text(edit['reason'], 'reason', 1000)
     require(edit['baseSha256'] == digest(canonical(q)), f'{key}: stale revision, regenerate draft')
     patch = edit['set']
-    require(isinstance(patch, dict) and patch and set(patch) <= EDITABLE | METADATA, f'{key}: invalid revision')
+    require(isinstance(patch, dict) and patch and set(patch) <= EDITABLE | METADATA | RESTORATION, f'{key}: invalid revision')
     require(type(edit['gradingReviewed']) is bool, 'Specify gradingReviewed')
     before = editable(q)
     changed = {k for k in patch if canonical(patch[k]) != canonical(before[k])}
     require(changed, f'{key}: empty revision')
+    restored = (q.get('manualReview') and not before['answer'] and bool(patch.get('answer'))
+                and {'sourcePages','sourceAnswerPages'} <= changed and bool(patch['sourceAnswerPages']))
+    if changed & RESTORATION:
+        require(restored and edit['gradingReviewed'], f'{key}: review the original question and answer scans')
+    if 'choiceMedia' in changed:
+        require(not before['choices'] and 'choices' in changed and isinstance(patch['choiceMedia'], dict),
+                f'{key}: only restore missing picture choices')
+    if 'retireCrops' in changed:
+        crops = patch['retireCrops']
+        require(isinstance(crops, list) and all(k in ('images','images_a') and q.get(k) for k in crops),
+                f'{key}: specify only replaced legacy crops')
     if 'source' in changed:
         text(patch['source'], 'source', 500)
         if q.get('header') == q['source']:
@@ -257,7 +270,15 @@ def revise(q, edit, documents):
             q['choices'] = patch['choices']
         q['answer'] = patch['answer']
         validate_key(q, edit['gradingReviewed'])
-        q['gradingVersion'] = 'bank-' + digest(canonical([key, q['stem'], q['choices'], q['answer']]))[:20]
+        basis = [key, q['stem'], q['choices'], q['answer']]
+        if 'choiceMedia' in changed:
+            media = patch['choiceMedia']
+            expected = {str(i) for i, choice in enumerate(q['choices'], 1) if choice != '(원문 공란)'}
+            require(len(expected) >= 2 and set(media) == expected, 'Provide one picture per nonblank choice')
+            require(len({canonical(r) for r in media.values()}) == len(media), 'Duplicate picture choices')
+            q['choiceMedia'] = media
+            basis.append(media)
+        q['gradingVersion'] = 'bank-' + digest(canonical(basis))[:20]
         q.pop('equivalentGradingVersion', None)
         q['searchText'] = ''
     if changed & {'sourcePages', 'sourceAnswerPages'}:
@@ -268,10 +289,18 @@ def revise(q, edit, documents):
             require(q['sourceAnswerPages'], 'Cannot discard answer evidence')
         # New, disjoint clips replace the legacy question and solution scans.
         # In particular, don't re-append a combined answer image before grading.
-        if (q.get('sourceGroup') and q.get('questionSourceAfterAnswer') and
+        if restored or (q.get('sourceGroup') and q.get('questionSourceAfterAnswer') and
                 {'sourcePages','sourceAnswerPages'} <= changed and q.get('sourceAnswerPages')):
             for field in ('sourceImages','sourceAnswerImages','sourceCombined','sourcePageFallback','questionSourceAfterAnswer'):
                 q.pop(field, None)
+        if restored:
+            for field in patch.get('retireCrops', []):
+                q[field] = []
+            if 'choiceMedia' in changed:
+                q.pop('questionNotice', None)
+                q.pop('hideQuestionFigures', None)
+            if q.get('headerHtml', '').startswith('<strong>원문 기재 답:'):
+                q['headerHtml'] = ''
     if 'answer' in changed and q['answer'] and not before['answer']:
         q.pop('answerResolution', None)
     if changed & (GRADING | {'sourceAnswerPages'}) and q['answer'] and (q.get('intakeKind') or not before['answer']):

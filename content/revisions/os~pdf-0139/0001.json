@@ -1,0 +1,49 @@
+{
+  "id": "os~pdf-0139",
+  "baseSha256": "d7b0412fd83fea46879ac5945056cbf210ace6afdb957cf3889a7272c6aef3d0",
+  "reason": "정형외과학 86쪽. 사진은 없으나 발문에 명시된 영상 소견과 선지 세 개를 기재 순서대로 사용했다. 정답란에 건열골절이 명시되어 있다.",
+  "gradingReviewed": true,
+  "set": {
+    "stem": "유도선수의 둘째손가락 X선 사진에서 아래쪽에 작은 골편이 보인다. 진단은?",
+    "choices": [
+      "건열골절",
+      "이물질",
+      "석회화"
+    ],
+    "answer": [
+      1
+    ],
+    "sourcePages": [
+      {
+        "src": "assets/sources/os/p0086.webp",
+        "page": 86,
+        "rect": [
+          29,
+          103,
+          716,
+          167
+        ],
+        "size": [
+          745,
+          1053
+        ]
+      }
+    ],
+    "sourceAnswerPages": [
+      {
+        "src": "assets/sources/os/p0086.webp",
+        "page": 86,
+        "rect": [
+          29,
+          173,
+          716,
+          361
+        ],
+        "size": [
+          745,
+          1053
+        ]
+      }
+    ]
+  }
+}

@@ -74,6 +74,30 @@ class StandardBankTests(unittest.TestCase):
             with self.subTest(fields=fields), self.assertRaises(ValueError):
                 self.register(**fields)
 
+    def test_picture_restoration_needs_exact_choices_and_separate_evidence(self):
+        self.row.update(choices=[], answer=[], manualReview=True, flag=True, images=['old.jpg'],
+                        sourcePages=[], sourceAnswerPages=[], questionSourceAfterAnswer=True)
+        left = dict(self.source, rect=[0, 25, 80, 100])
+        right = dict(self.source, rect=[90, 25, 190, 100])
+        change = self.revision(choices=['그림 ①', '(원문 공란)', '그림 ③'], answer=[3],
+                               sourcePages=[self.source], sourceAnswerPages=self.item['sourceAnswerPages'],
+                               choiceMedia={'1': left, '3': right}, retireCrops=['images'])
+        change['gradingReviewed'] = True
+        for bad in [dict(choiceMedia={'1': left}), dict(choiceMedia={'1': left, '2': right}),
+                    dict(choiceMedia={'1': left, '3': left}), dict(answer=[2]),
+                    dict(choiceMedia={'1': left, '3': dict(right, page=2)}),
+                    dict(choiceMedia={'1': left, '3': dict(right, rect=[0, 50, 205, 109])}),
+                    dict(choiceMedia={'1': left, '3': dict(right, rect=[0, 105, 130, 121])}),
+                    dict(sourceAnswerPages=[]), dict(retireCrops=['stem'])]:
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                bank.revise(deepcopy(self.row), dict(change, set={**change['set'], **bad}), self.docs)
+        bank.revise(self.row, change, self.docs)
+        self.assertFalse(self.row['manualReview'])
+        self.assertNotIn('questionSourceAfterAnswer', self.row)
+        self.assertEqual(self.row['images'], [])
+        self.assertEqual(self.row['choiceMedia']['3'], right)
+        self.assertEqual(self.row['answer'], [3])
+
     def test_stale_or_repeated_edit_cannot_overwrite(self):
         self.row.update(bodyHtml='<p>Alpha &amp; beta</p>', gradingVersion='keep')
         change = self.revision(explanation='Updated.')

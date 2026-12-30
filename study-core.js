@@ -67,13 +67,14 @@
   }
   function sharedPrompt(item,find){
     if(item.sharedCase||!Array.isArray(item.sourceGroup)||item.sourceGroup.length<2||!item.choices?.length)return null;
-    const split=item.stem.lastIndexOf('다음 중');
-    if(split<30)return null;
+    const lead=['다음 중','이 환자에 대한 설명으로'].find(s=>item.stem.lastIndexOf(s)>=30);
+    if(!lead)return null;
+    const split=item.stem.lastIndexOf(lead);
     const common=item.stem.slice(0,split);
     if(!/[.?!]\s+$/.test(common))return null;
     const peers=item.sourceGroup.map(part=>find(part.no));
     if(!peers.some(q=>q?.no===item.no)||!peers.every(q=>q?.choices?.length&&
-      q.stem?.startsWith(common+'다음 중')&&q.sourceDocument===item.sourceDocument))return null;
+      q.stem?.startsWith(common+lead)&&q.sourceDocument===item.sourceDocument))return null;
     return {common,peers};
   }
   const api = {answerCount, blankChoice, sharedPrompt, studyRange, changeStudied, wrongCount, attemptCount, afterAttempt, afterSelfReview, isSaved, inWrongReview, completion};

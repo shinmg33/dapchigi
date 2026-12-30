@@ -1,0 +1,154 @@
+{
+  "id": "eye~pdf-0293",
+  "baseSha256": "c1e0713e16ad5faf3bc41b313608e5d81bad7182b020e6e4fc2bf8346174deaf",
+  "reason": "안과 124~125쪽. 23-21 원문의 진단명 ①~④를 번호별 해설 사진과 일대일 대조했다. ④가 망막박리이고 ⑤는 원문 공란이다. 126쪽의 18-04~05는 별도 문항으로 사진과 정답이 다르다.",
+  "gradingReviewed": true,
+  "set": {
+    "stem": "다음 해설 사진 중 망막박리 소견을 보이는 것은?",
+    "choices": [
+      "사진 ①",
+      "사진 ②",
+      "사진 ③",
+      "사진 ④",
+      "(원문 공란)"
+    ],
+    "answer": [
+      4
+    ],
+    "sourcePages": [
+      {
+        "src": "assets/sources/eye/p0124.webp",
+        "size": [
+          745,
+          1053
+        ],
+        "page": 124,
+        "rect": [
+          40,
+          751,
+          705,
+          795
+        ]
+      }
+    ],
+    "sourceAnswerPages": [
+      {
+        "src": "assets/sources/eye/p0124.webp",
+        "size": [
+          745,
+          1053
+        ],
+        "page": 124,
+        "rect": [
+          40,
+          796,
+          655,
+          973
+        ]
+      },
+      {
+        "src": "assets/sources/eye/p0125.webp",
+        "size": [
+          745,
+          1053
+        ],
+        "page": 125,
+        "rect": [
+          48,
+          247,
+          375,
+          271
+        ]
+      },
+      {
+        "src": "assets/sources/eye/p0125.webp",
+        "size": [
+          745,
+          1053
+        ],
+        "page": 125,
+        "rect": [
+          48,
+          429,
+          350,
+          450
+        ]
+      },
+      {
+        "src": "assets/sources/eye/p0125.webp",
+        "size": [
+          745,
+          1053
+        ],
+        "page": 125,
+        "rect": [
+          48,
+          586,
+          240,
+          610
+        ]
+      }
+    ],
+    "choiceMedia": {
+      "1": {
+        "src": "assets/sources/eye/p0125.webp",
+        "size": [
+          745,
+          1053
+        ],
+        "page": 125,
+        "rect": [
+          52,
+          55,
+          242,
+          245
+        ]
+      },
+      "2": {
+        "src": "assets/sources/eye/p0125.webp",
+        "size": [
+          745,
+          1053
+        ],
+        "page": 125,
+        "rect": [
+          52,
+          272,
+          220,
+          425
+        ]
+      },
+      "3": {
+        "src": "assets/sources/eye/p0125.webp",
+        "size": [
+          745,
+          1053
+        ],
+        "page": 125,
+        "rect": [
+          52,
+          451,
+          243,
+          584
+        ]
+      },
+      "4": {
+        "src": "assets/sources/eye/p0125.webp",
+        "size": [
+          745,
+          1053
+        ],
+        "page": 125,
+        "rect": [
+          52,
+          611,
+          243,
+          742
+        ]
+      }
+    },
+    "retireCrops": [
+      "images_a"
+    ]
+  }
+}

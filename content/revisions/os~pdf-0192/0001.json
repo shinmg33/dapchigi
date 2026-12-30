@@ -1,0 +1,125 @@
+{
+  "id": "os~pdf-0192",
+  "baseSha256": "99a259eb902ae404bb772ce9c229ed698270fab24e740cf56b154fc9822cbee0",
+  "reason": "정형외과학 115쪽. 세 출처에 공통인 척추 그림 다섯 개와 답 ⑤를 대조했다.",
+  "gradingReviewed": true,
+  "set": {
+    "choices": [
+      "그림 ①",
+      "그림 ②",
+      "그림 ③",
+      "그림 ④",
+      "그림 ⑤"
+    ],
+    "answer": [
+      5
+    ],
+    "choiceMedia": {
+      "1": {
+        "src": "assets/sources/os/p0115.webp",
+        "page": 115,
+        "rect": [
+          43,
+          101,
+          149,
+          254
+        ],
+        "size": [
+          745,
+          1053
+        ]
+      },
+      "2": {
+        "src": "assets/sources/os/p0115.webp",
+        "page": 115,
+        "rect": [
+          163,
+          101,
+          280,
+          254
+        ],
+        "size": [
+          745,
+          1053
+        ]
+      },
+      "3": {
+        "src": "assets/sources/os/p0115.webp",
+        "page": 115,
+        "rect": [
+          299,
+          101,
+          410,
+          254
+        ],
+        "size": [
+          745,
+          1053
+        ]
+      },
+      "4": {
+        "src": "assets/sources/os/p0115.webp",
+        "page": 115,
+        "rect": [
+          447,
+          101,
+          565,
+          254
+        ],
+        "size": [
+          745,
+          1053
+        ]
+      },
+      "5": {
+        "src": "assets/sources/os/p0115.webp",
+        "page": 115,
+        "rect": [
+          583,
+          101,
+          681,
+          254
+        ],
+        "size": [
+          745,
+          1053
+        ]
+      }
+    },
+    "sourcePages": [
+      {
+        "src": "assets/sources/os/p0115.webp",
+        "page": 115,
+        "rect": [
+          30,
+          55,
+          709,
+          264
+        ],
+        "size": [
+          745,
+          1053
+        ]
+      }
+    ],
+    "sourceAnswerPages": [
+      {
+        "src": "assets/sources/os/p0115.webp",
+        "page": 115,
+        "rect": [
+          31,
+          270,
+          715,
+          439
+        ],
+        "size": [
+          745,
+          1053
+        ]
+      }
+    ],
+    "retireCrops": [
+      "images"
+    ]
+  }
+}

@@ -86,7 +86,7 @@ const base=process.env.DAPCHIGI_BASE_URL||pathToFileURL(require.resolve('../inde
     assert.ok(await crop.evaluate(clipped),'retry hides annotations again');
 
     await page.setViewportSize({width:1280,height:900});
-    await open('eye','pdf-0417');
+    await open('eye','pdf-0351');
     await expand();
     assert.equal(await card.locator('.choices .choice').count(),5);
     await source.locator('img').evaluate(img=>img.decode());
