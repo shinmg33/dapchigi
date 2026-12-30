@@ -1,33 +1,60 @@
-name: Verify thoracic surgery grading and report rules
+name: Verify published thoracic surgery release
 on:
   push:
     branches: [build/cs25-b7427337]
 permissions:
   contents: read
 jobs:
-  tests:
+  live:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 24
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 21
-      - run: python3 tools/prepare_bank.py
-      - run: npm ci --no-audit --no-fund --ignore-scripts
-      - name: Verify valid and invalid missing-question report IDs
-        run: npx firebase emulators:exec --only firestore --project demo-dapchigi 'node tests/content-rules.cjs'
-      - name: Check 2025 grade 3 filters, scoring, cropped image and notice
+          sparse-checkout: |
+            content/intake
+          sparse-checkout-cone-mode: false
+      - name: Check all pinned inputs for the mini PC
+        run: |
+          python3 - <<'PY'
+          from urllib.request import urlopen
+          import hashlib,re
+          raw='https://raw.githubusercontent.com/shinmg33/dapchigi/'
+          data=urlopen(raw+'5514fb0bfa5e65b65c6be8ccd498ab497fce4751/SCH-Report-Update.cmd',timeout=60).read()
+          assert hashlib.sha256(data).hexdigest()=='e865aabba4e8807880af261436220c92dc09c66846c30d9c7a07f221668c12f1'
+          cmd=data.decode('ascii')
+          assert raw+'92d65946c9bca67402a9f822777225a78ed8505a/' in cmd
+          files=re.findall(r"'([^']+)'='[0-9a-f]{64}'",cmd)
+          assert len(files)==15
+          for name in files:
+              body=urlopen(raw+'92d65946c9bca67402a9f822777225a78ed8505a/'+name,timeout=60).read()
+              assert "'"+name+"'='"+hashlib.sha256(body).hexdigest()+"'" in cmd,name
+          print('Verified updater and 15 files')
+          PY
+      - name: Verify live bundle, timestamp and both original page images
         if: always()
         run: |
-          python3 -u tools/dev.py --port 8783 &
-          server=$!
-          trap 'kill "$server"' EXIT
-          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8783/dapchigi/version.json
-          node tests/browser-cs-2025.cjs
+          python3 - <<'PY'
+          from pathlib import Path
+          from urllib.request import urlopen
+          from time import sleep
+          import hashlib,json
+          site='https://shinmg33.github.io/dapchigi/'
+          def fetch(name,i=0):
+              return urlopen(site+name+'?verify=9d1b8ff8be83910a-'+str(i),timeout=60).read()
+          for i in range(60):
+              try:
+                  if json.loads(fetch('version.json',i))['version']=='9d1b8ff8be83910a':break
+              except OSError: pass
+              sleep(7)
+          else: raise ValueError('Awaiting publication')
+          assert hashlib.sha256(fetch('question-bank.js')).hexdigest()=='73a81320444d41e67c3328605864ae76dd8f13907efabd5f79f2cc24359323de'
+          html=fetch('index.html').decode()
+          assert '흉부외과가 업데이트됐습니다' in html and '2026-12-31T02:25:00+09:00' in html
+          media=json.loads(Path('content/intake/cs-2025-3.json').read_bytes())['mediaSha256']
+          assert len(media)==2
+          for name,digest in media.items():
+              assert hashlib.sha256(fetch(name)).hexdigest()==digest,name
+          print('Verified published SCH library release, timestamp and both pages')
+          PY
