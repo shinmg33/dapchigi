@@ -134,6 +134,16 @@ setLogLevel('silent');
    await assertFails(submit(nonGoogle));
  }
  await checkIdentity();
+ for(const n of [1,10,16,19,25]){
+   const uid='anexam'+n,db=env.authenticatedContext(uid,google).firestore();
+   await env.withSecurityRulesDisabled(async c=>{await setDoc(doc(c.firestore(),'talkProfiles/'+uid),{name:'원문확인'});});
+   const send=i=>submit(db,{...report,uid,reporterName:'원문확인',no:'an-2026-2-'+i},true,'reports/'+uid+'~an~an-2026-2-'+i);
+   await assertFails(send(26));
+   await assertSucceeds(send(n),'anesthesia report '+n);
+   await env.withSecurityRulesDisabled(async c=>{
+     for(const p of ['reports/'+uid+'~an~an-2026-2-'+n,'reportLimits/'+uid,'talkProfiles/'+uid])await deleteDoc(doc(c.firestore(),p));
+   });
+ }
  {
    const uid='photouser',client=env.authenticatedContext(uid,google).firestore();
    const control='reviewControl/reportPhotos',id=uid+'~an~pdf-0340',path='reportImages/'+id;

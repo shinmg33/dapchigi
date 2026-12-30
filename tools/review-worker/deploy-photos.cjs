@@ -4,7 +4,8 @@ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypt
 const projectId='dapchigi-shinmg33',project='projects/'+projectId;
 const release=project+'/releases/cloud.firestore';
 const before='35fc798c4187959e70bb2392f28cde1b8f177c41d47bcf18d428dd1145675ec4';
-const after='151737cc728da135ad86f8cfd5d4341556bf5b2b7fcc34889d2459d1beea7597';
+const photos='151737cc728da135ad86f8cfd5d4341556bf5b2b7fcc34889d2459d1beea7597';
+const after='3fad53076a2eb308412029b69c00f61f1809e0076980ac3834ec336acd2df8df';
 const digest=s=>crypto.createHash('sha256').update(s.replace(/\r\n/g,'\n').trim()).digest('hex');
 function check(condition,message){if(!condition)throw Object.assign(Error(message),{safe:true});}
 async function deploy(call,content){
@@ -18,7 +19,7 @@ async function deploy(call,content){
   }
   const base=await current();
   if(base.hash===after)return 'already current';
-  check(base.hash===before,'The live rules differ from the SCH release. Nothing was overwritten.');
+  check(base.hash===photos||base.hash===before,'The live rules differ from the SCH release. Nothing was overwritten.');
   const next=await call('POST',project+'/rulesets',{source:{files:[{name:base.name,content}]}});
   check(next.name?.startsWith(project+'/rulesets/'),'Could not compile the rules.');
   check((await call('GET',release)).rulesetName===base.rule,'The active rules changed. No deployment was made.');
@@ -43,10 +44,10 @@ async function main(){
     return res.data;
   };
   const content=fs.readFileSync(path.resolve(__dirname,'../../firestore.rules'),'utf8');
-  console.log('Private report photo rules:',await deploy(call,content));
+  console.log('Question and private report rules:',await deploy(call,content));
 }
 if(require.main===module)main().catch(e=>{
   console.error(e.safe?e.message:'Cannot verify the Firebase rules. Check the existing Google Cloud login, Firebase Rules permissions and connection.',e.response?.status||'');
   process.exitCode=1;
 });
-module.exports={deploy,digest,before,after};
+module.exports={deploy,digest,before,photos,after};

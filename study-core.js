@@ -58,7 +58,10 @@
     }
     return next;
   }
-  const api = {studyRange, changeStudied, wrongCount, attemptCount, afterAttempt, afterSelfReview, isSaved, inWrongReview, completion};
+  function answerCount(q) {
+    return q.acceptAny && q.answer.length && q.adminCorrection?.answerMode!=='replace' ? 1 : q.answer.length;
+  }
+  const api = {answerCount, studyRange, changeStudied, wrongCount, attemptCount, afterAttempt, afterSelfReview, isSaved, inWrongReview, completion};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.DapchigiStudy = api;
 })(typeof globalThis !== 'undefined' ? globalThis : window);
