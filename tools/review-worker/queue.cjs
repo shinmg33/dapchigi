@@ -127,6 +127,10 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, 
       const used=paid?0:(await read(tx,'reviewUsage',counter))?.count||0;
       const spent=paid?0:(await read(tx,'reviewUsage',user))?.count||0;
       const blocked=!paid&&(used>=daily||spent>=perUser);
+      // IDs are reused on resubmission. Bind the private image to this exact
+      // submission and keep its bytes off the job, notifications and proposal.
+      const image=!blocked&&r.hasPhoto===true?await read(tx,'reportImages',id):null;
+      const photo=image&&image.uid===r.uid&&same(r.lastSubmittedAt,image.at)?image.photo:null;
       const phase=blocked?'retry':'review';
       const expiry=blocked?resetAt(t):t+duration;
       const job={submission:r.lastSubmittedAt,phase,until:time(expiry),lease,...(backlog?{backlog:true}:{}),
@@ -142,7 +146,7 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, 
         tx.set(ref('reviewUsage',counter),{count:used+1});
         tx.set(ref('reviewUsage',user),{count:spent+1});
       }
-      return {job,id,key,r,old};
+      return {job,id,key,r,old,photo};
     });
   }
   async function guarded(task,fn){
@@ -249,7 +253,7 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, 
   async function processReport(id,since){
     const task=await claim(id,since);
     if(!task)return;
-    const {job,key,r,old}=task, q=questions.get(key);
+    const {job,key,r,old,photo}=task, q=questions.get(key);
     const observe=(phase,code)=>{
       // Post-commit observations only. A disk error must never retry a
       // committed draft or change a moderation decision.
@@ -286,9 +290,12 @@ function queue({db, stamp, time, questions, decide, checkRelease, now=Date.now, 
       const basis=q?await C.basis(q):null;
       const problem=!q||old&&!C.valid(old,q,basis);
       const result=problem?{reason:'현재 문항이나 이전 정정의 기준이 변경됐습니다.'}:
+        r.hasPhoto&&!require('./codex.cjs').validReportPhoto(photo)?
+          {reason:'제보 사진을 확인할 수 없습니다.',question:'사진을 다시 첨부해 달라고 요청해 주세요.'}:
         r.suggestion&&!job.instruction?{reason:'제보자가 보낸 수정안이 있습니다.',question:'수정안을 불러와 원문과 비교해 주세요.'}:
         await Promise.race([
-          decide({q,old:old?.enabled?old:null,category:r.category,message:r.message,followUp:r.followUp,instruction:job.instruction},
+          decide({q,old:old?.enabled?old:null,category:r.category,message:r.message,followUp:r.followUp,instruction:job.instruction,
+              ...(r.hasPhoto?{photo}:{})},
             ()=>expired?false:guarded(task,({change,j})=>!expired&&(j.phase==='write'||change('write'))),
             active,controller.signal),
           new Promise((_,reject)=>{deadline=setTimeout(()=>{

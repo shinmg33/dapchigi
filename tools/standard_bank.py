@@ -265,6 +265,14 @@ def revise(q, edit, documents):
             require(q['sourceAnswerPages'], 'Cannot discard answer evidence')
     if changed & (GRADING | {'sourceAnswerPages'}) and q['answer'] and (q.get('intakeKind') or not before['answer']):
         require(q.get('sourceAnswerPages'), f'{key}: missing source answer evidence')
+    # A revised source crop or text no longer proves the old table offsets.
+    if q.get('intakeKind') and q.get('sourceTables'):
+        if changed & {'stem','sourcePages'}:
+            q['sourceTables'].pop('question',None)
+        if changed & {'explanation','sourceAnswerPages'}:
+            q['sourceTables'].pop('explanation',None)
+        if not q['sourceTables']:
+            q.pop('sourceTables')
 
 
 def assemble(root):

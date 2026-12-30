@@ -1,0 +1,12 @@
+@echo off
+setlocal
+title SCH library - Private report photos
+echo Checking the SCH library mini PC update...
+powershell.exe -NoLogo -NoProfile -Command "$ErrorActionPreference='Stop'; [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; $base='https://raw.githubusercontent.com/shinmg33/dapchigi/827631adfddcd42785655dc2a6e6bdc1e7866f69/'; $files=@{'version.json'='7fdea35d25a31746b22a96ae2f22e60fbb87243caf59236e66025a2efe066b30';'offline-data.js'='4ceee6c99fb018f641f3bda852420a6e74b872997862e5c40696ff56b44be965';'content-core.js'='c97ba30e4ecc32541ba32e5043cc97659b10e02dcc92a554e227a1db81720d62';'proofreading.js'='1883c887bccd99a93940d7731d46d04dea5a0efecfbfe6768810564af281e715';'reviewed-bank.js'='7767cbfdbd9cce85d867cb13fc34ea62f221d2cc87456b56a93f05799d15016f';'firestore.rules'='41ebcef8747627eddd40bdc9367ac363deea510234dfa233adb25a124a95dcff';'tools/review-worker/queue.cjs'='69a4456a39933d1be8f367c719e273574bb333dd6203deafce7853ff1c09d9b2';'tools/review-worker/start.cjs'='59f23f946b1d88a38a961dad31ebb60013bf159f5fd82bbc28c094343ad2b46a';'tools/review-worker/alerts.cjs'='95027c27538f65b1d210c3885fe9bebeed502830b01c5cb9d9b555c2a5608dbb';'tools/review-worker/codex.cjs'='0444a7d724606acacfcc3592bfe31211e14ecc3af8d01516792d9a20f196f426';'tools/review-worker/pc-bank.cjs'='e13a79c62f498c11a5acbb2ca356019d61e55376d403201daef443548d694bd6';'tools/review-worker/package.json'='2b2c8e7c9761edf2287833cb8de2281ead1fd95da577bd3c7daac8cabca82a0f';'tools/review-worker/install.ps1'='13e19f122faa59b11e2b615a7bd0e148cdef58a0fdcfa8ce29f611090261d852';'tools/review-worker/upgrade.ps1'='15e5f79bf4336afa5249cdefb22f2b1c0a633bd456697a9b92beb4c249f7c13d';'tools/review-worker/deploy-photos.cjs'='5327f29ae2b4293a3613f0fa0a10d939137952d2cbf1c9a38221a7622a17bb8b'}; $stage=Join-Path $env:LOCALAPPDATA ('SCH-review\updates\'+[guid]::NewGuid().ToString()); [void][IO.Directory]::CreateDirectory((Join-Path $stage 'tools\review-worker')); foreach($file in $files.Keys){$target=Join-Path $stage $file; Invoke-WebRequest -UseBasicParsing -Uri ($base+$file) -OutFile $target -TimeoutSec 90; if((Get-FileHash -Algorithm SHA256 -LiteralPath $target).Hash -ne $files[$file]){throw ('Invalid release file '+$file)}}; Write-Output 'Verified the release files.'; & (Join-Path $stage 'tools\review-worker\upgrade.ps1')"
+if errorlevel 1 (
+  echo Update was not completed. Check the error above.
+  pause
+  exit /b 1
+)
+echo Finished. Reopen the report form on the study site.
+pause

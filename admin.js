@@ -855,6 +855,23 @@
     };
     form.append(caption,status,reply,save,cancel);
     box.append(b,reporter,heading,node('p',r.message));
+    if(r.hasPhoto){
+      const show=node('button','제보 사진 보기');
+      show.type='button';box.append(show);
+      show.onclick=async()=>{
+        const uid=api.state.user?.uid;
+        show.disabled=true;
+        try{
+          const doc=await api.db.doc('reportImages/'+r.uid+'~'+C.key(r.sid,r.no)).get({source:'server'});
+          if(!box.isConnected||!api.state.admin||uid!==api.state.user?.uid)return;
+          const photo=doc.data();
+          if(!photo?.at?.isEqual(r.lastSubmittedAt))throw Error();
+          const image=node('img');image.alt='제보 사진';image.style.maxWidth='100%';
+          image.src='data:image/jpeg;base64,'+photo.photo.toBase64();
+          show.replaceWith(image);
+        }catch{show.disabled=false;show.textContent='사진 다시 불러오기';}
+      };
+    }
     if(r.previousNote)box.append(node('strong','이전 답변'),node('p',r.previousNote));
     if(r.followUp)box.append(node('strong','추가 설명'),node('p',r.followUp));
     if(item&&C.missingPrompt(item)&&!item.stemMissing)

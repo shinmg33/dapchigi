@@ -97,20 +97,43 @@
     if (!auth) throw new Error('계정 연결을 사용할 수 없습니다. 웹사이트에서 다시 열어 주세요.');
     await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
   }
-  async function submitReport(q, category, message, previous, followUp, suggestion) {
+  async function checkReportPhotos(){
+    const run=roleSerial;
+    if(!db||!state.user||api.reportPhotoEnabled)return;
+    try{
+      const settings=await db.doc('reviewControl/reportPhotos').get({source:'server'});
+      if(run!==roleSerial||settings.data()?.enabled!==true)return;
+      api.reportPhotoEnabled=true;
+      window.dispatchEvent(new Event('sch:report-photos'));
+    }catch{} // Older deployments offer local text recognition only.
+  }
+  async function submitReport(q, category, message, previous, followUp, suggestion, photo) {
     const uid = signedIn();
     message = message.trim();
-    if (!C.categories.includes(category) || !message || message.length > 4000) throw new Error('제보 종류를 선택하고 내용을 4,000자 이내로 입력해 주세요.');
+    if (!C.categories.includes(category) || !message || message.length > 4000) throw new Error('수정 요청을 4,000자 이내로 입력해 주세요.');
     if (!questions.has(C.key(q.sid, q.no))) throw new Error('문항을 찾을 수 없습니다.');
     const limit = db.doc(`reportLimits/${uid}`), ref = db.doc(`reports/${uid}~${C.key(q.sid, q.no)}`);
     const profile = db.doc(`talkProfiles/${uid}`);
+    const picture=db.doc('reportImages/'+uid+'~'+C.key(q.sid,q.no));
+    let jpeg;
+    if(photo!=null){
+      if(previous||!api.reportPhotoEnabled||typeof photo!=='string'||!/^data:image\/jpeg;base64,\/9j\//.test(photo))
+        throw Error('사진을 보낼 수 없어요. 다시 선택해 주세요.');
+      jpeg=firebase.firestore.Blob.fromBase64String(photo.split(',')[1]);
+      if(jpeg.toUint8Array().length>307200)throw Error('사진 크기를 줄여 주세요.');
+    }
     await db.runTransaction(async tx => {
-      let extra={};
+      let extra={},attachment=jpeg;
       if(previous){
         const old=await readCurrent(tx,ref,previous);
         if(old.uid!==uid||!C.reportState(old).canFollowUp||!followUp?.trim()||followUp.length>4000)
           throw Error('추가 설명을 확인하고 최신 제보를 다시 열어 주세요.');
         extra={followUp:followUp.trim(),previousNote:old.moderatorNote||old.previousNote||''};
+        if(old.hasPhoto){
+          const existing=(await tx.get(picture)).data();
+          if(!existing?.photo||!existing.at.isEqual(old.lastSubmittedAt))throw Error('제보 사진을 다시 확인해 주세요.');
+          attachment=existing.photo;
+        }
         if(suggestion)extra.suggestion=C.normalize(suggestion,originals.get(C.key(q.sid,q.no)).choices.length);
       }
       const reporterName = (await tx.get(profile)).data()?.name;
@@ -122,6 +145,10 @@
       }
       if (auth.currentUser?.uid !== uid) throw new Error('로그인 계정이 변경되었습니다. 다시 제출해 주세요.');
       tx.set(limit, {lastSubmittedAt:stamp()});
+      if(attachment){
+        extra.hasPhoto=true;
+        tx.set(picture,{uid,photo:attachment,at:stamp()});
+      }else if(api.reportPhotoEnabled)tx.delete(picture);
       tx.set(ref, {uid, sid:q.sid, no:String(q.no), category, message, reporterName, status:'open', moderatorNote:'', ...extra,
         updatedAt:stamp(), lastSubmittedAt:stamp()});
     });
@@ -368,7 +395,7 @@
   }
   const api = window.SCHContent = {state, questions, originals, corrections, login, errorMessage, submitReport, saveCorrection, moderate,
     followUp,editQuestion,requestDetails,sendProposal,submitVote,respondToProposal,publishReviewed,publishAsAdmin,
-    publishReporterEdit,deferToAdmin,
+    publishReporterEdit,deferToAdmin,reportPhotoEnabled:false,checkReportPhotos,
     metrics,get db(){return db;}, get auth(){return auth;}, getHash};
   api.ready = (async () => {
     try {
@@ -382,7 +409,8 @@
       auth.languageCode = 'ko';
       auth.onAuthStateChanged(user => {
         const run = ++roleSerial;
-        roleStop?.(); state.user=user; state.admin=false; notify();
+        roleStop?.(); api.reportPhotoEnabled=false; state.user=user; state.admin=false; notify();
+        if(user&&document.getElementById('reportDialog')?.open)checkReportPhotos();
         if (user) roleStop=db.doc(`admins/${user.uid}`).onSnapshot(s => {
           if (run === roleSerial) {state.admin=s.exists && s.data().active === true; notify();}
         },()=>{if(run===roleSerial){state.admin=false;notify();}});

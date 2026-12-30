@@ -13,6 +13,7 @@ from pdf_intake_registry import (add_record, admission_lock, canonical, digest, 
                                  integrate, number_ok, require, validate)
 
 from pdf_extraction import (HEADER, auto_regions, classify, make_question, planned_regions, read_pdf)
+import pdf_tables
 
 
 def extract(pdf, meta, out):
@@ -71,6 +72,7 @@ def extract(pdf, meta, out):
                         lines[0] = m[3]
                     entry[role].extend(lines)
                     entry[role+"Pages"].append(dict(src=path, page=page, size=size, rect=r["rect"]))
+                    pdf_tables.collect(entry,role,entry[role+"Pages"][-1],graphics,automatic="regions" not in meta)
         except (ValueError, KeyError, TypeError) as error:
             issues.append(dict(page=page, reason=str(error)))
             current = None
@@ -94,6 +96,7 @@ def extract(pdf, meta, out):
                 require(isinstance(ref,dict) and isinstance(ref.get("no"),str) and ref.get("reason","").strip(),
                         "A repeated exam question needs an existing subject question number and a reason")
                 question["intakeRepeatOf"] = dict(no=ref["no"],reason=ref["reason"])
+            pdf_tables.attach(question,entry)
             items.append(question)
         except (ValueError, KeyError, TypeError) as error:
             issues.append(dict(number=number, reason=str(error)))

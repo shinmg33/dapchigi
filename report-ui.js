@@ -2,6 +2,7 @@
   'use strict';
   const api=window.SCHContent, C=window.SCHContentCore;
   const dialog=document.createElement('dialog'); dialog.className='content-dialog'; dialog.setAttribute('aria-labelledby','reportTitle');
+  // Older multi-select drafts are converted only when this account reopens that question.
   const copyIssues={
     missing:'발문이 빠지고 보기나 그림만 있어요',
     choices:'보기가 빠지거나 번호·순서가 달라요',
@@ -13,16 +14,8 @@
     merged:'여러 문항이 하나로 합쳐졌어요',
     explanation:'해설이 빠지거나 잘렸어요',
     spacing:'지문·보기의 띄어쓰기가 잘못됐어요',
-    ocr:'문자 인식(OCR) 오류가 있어요',
-    custom:'기타 이유 직접 설명'
+    ocr:'문자 인식(OCR) 오류가 있어요'
   };
-  // Compact labels are presentation only. Keep the full issue text in the review payload.
-  const issueNames={
-    missing:'발문 누락',choices:'보기 누락·순서',answer:'정답 불일치',stem:'지문 오류',
-    table:'표 누락·오류',figure:'그림 누락·오류',grouped:'공통 자료 연결',merged:'문항 합쳐짐',
-    explanation:'해설 누락',spacing:'띄어쓰기',ocr:'문자 인식 오류',custom:'직접 설명'
-  };
-  // This static template never includes user-provided content.
   dialog.id='reportDialog';
   dialog.innerHTML=`<form id="reportForm">
     <div class="content-dialog-head"><div><h2 id="reportTitle">문제 오류 제보</h2><p id="reportQuestion"></p></div><button type="button" id="reportClose" class="ghost" aria-label="제보 창 닫기">닫기</button></div>
@@ -30,140 +23,214 @@
       <div id="reportExisting" hidden>
         <p id="reportPrevious" class="report-previous"></p>
         <div class="rp-tools"></div>
+        <p class="report-replace">다시 보내면 이전 제보와 답변이 대체돼요.</p>
       </div>
-      <button type="button" id="reportEdit" aria-haspopup="dialog" aria-labelledby="reportEditTitle" aria-describedby="reportEditHint"><span class="edit-label"><strong id="reportEditTitle">내가 직접 고치기</strong><span id="reportEditHint">수정 전후를 확인한 뒤 닉네임으로 공개해요.</span></span></button>
-      <fieldset id="reportCategory">
-        <legend>어떤 문제가 있나요?</legend>
-        <label><input type="radio" name="reportKind" value="copy" required aria-labelledby="reportCopyTitle" aria-describedby="reportCopyHint" aria-controls="reportCopyOptions">
-          <span><strong id="reportCopyTitle">원문을 옮기는 과정에서 오류가 생겼어요</strong><small id="reportCopyHint">지문, 보기, 그림 등이 원문과 달라요.</small></span>
-        </label>
-        <label><input type="radio" name="reportKind" value="source" aria-labelledby="reportSourceTitle" aria-describedby="reportSourceHint">
-          <span><strong id="reportSourceTitle">원문 자체에 문제가 있어요</strong><small id="reportSourceHint">원래 정답이나 해설을 검토해 주세요.</small></span>
-        </label>
-        <label><input type="radio" name="reportKind" value="other" aria-labelledby="reportOtherTitle" aria-describedby="reportOtherHint" aria-controls="reportDetails">
-          <span><strong id="reportOtherTitle">기타</strong><small id="reportOtherHint">직접 적거나 마침표(.)로 전체 검토를 요청해요.</small></span>
-        </label>
-        <fieldset id="reportCopyOptions" hidden disabled>
-          <legend>어디가 잘못됐나요? <span>여러 개 선택 가능</span> <span id="reportCount"></span></legend>
-          <div class="copy-issues">${Object.entries(copyIssues).map(([key,label])=>
-            `<label${key==='missing'?' id="reportMissingOption"':''}><input type="checkbox" name="copyIssue" value="${key}" id="report${key[0].toUpperCase()+key.slice(1)}"${key==='custom'?' aria-controls="reportDetails"':''} aria-label="${issueNames[key]} · ${label}"><span>${issueNames[key]}</span></label>`
-          ).join('')}</div>
-        </fieldset>
-      </fieldset>
-      <button type="button" id="reportMore" class="ghost" hidden aria-controls="reportDetails" aria-expanded="false">세부 설명 추가 (선택)</button>
-      <label id="reportDetails" hidden><span>제보 내용</span><textarea id="reportMessage" rows="4" maxlength="4000" disabled aria-describedby="reportHelp reportLength reportStatus"></textarea><small id="reportLength"></small></label>
+      <label id="reportDetails" for="reportMessage">AI에게 어떻게 고쳐 달라고 할까요?</label>
+      <textarea id="reportMessage" rows="4" required maxlength="4000" aria-describedby="reportQuestion reportHelp reportLength reportStatus" placeholder="예) 해설 첫 줄에 붙은 ⑤번을 마지막 보기로 옮겨 줘."></textarea>
+      <div class="report-meta">
+        <input type="file" id="reportFile" accept="image/*" hidden>
+        <button type="button" class="ghost" id="reportPhotoPick" aria-controls="reportPhoto"></button>
+        <span id="reportLength" hidden></span>
+        <button type="button" class="ghost" id="reportNextDraft" hidden>다른 임시 저장 글</button>
+      </div>
+      <div id="reportPhoto" hidden>
+        <div class="report-photo-row">
+          <img id="reportPreview" alt="선택한 사진 미리보기" hidden>
+          <span id="reportPhotoNote" role="status"></span>
+          <button type="button" class="ghost" id="reportPhotoRemove">사진 빼기</button>
+        </div>
+        <div id="reportOcr" hidden>
+          <textarea id="reportOcrText" rows="3" aria-label="사진에서 인식한 글 확인 및 수정"></textarea>
+          <button type="button" id="reportOcrUse">요청에 글자 넣기</button>
+        </div>
+      </div>
+      <p id="reportHelp">사진과 글에서 환자 이름과 등록번호를 빼 주세요.</p>
       <p id="reportIdentity" role="status"></p>
-      <p id="reportHelp">계정 정보를 제외한 제보와 문항은 AI와 관리자가 검토할 수 있어요. 개인정보는 적지 마세요.</p>
-      <details class="report-credit-help"><summary>크레딧과 수정안 처리 안내</summary>
-        문항당 첫 제보에만 1크레딧을 받아요. 다시 보내면 이전 제보와 답변이 대체돼요. 관리자가 바로 반영하거나 수정안 승인을 요청할 수 있어요.
-      </details>
     </div>
-    <div class="content-buttons"><p id="reportStatus" role="status" aria-live="polite"></p><button type="button" id="reportLogin">Google로 로그인</button><button type="button" id="reportChooseName" hidden>닉네임 만들기</button><button type="submit" id="reportSend" aria-describedby="reportIdentity">제보 보내기</button></div>
+    <div class="content-buttons">
+      <p id="reportStatus" role="status" aria-live="polite"></p>
+      <button type="button" id="reportEdit" class="ghost" aria-haspopup="dialog">내가 직접 고치기</button>
+      <button type="button" id="reportLogin">Google로 로그인</button>
+      <button type="button" id="reportChooseName" hidden>닉네임 만들기</button>
+      <button type="submit" id="reportSend" aria-describedby="reportIdentity">AI에 수정 요청</button>
+    </div>
   </form>`;
   document.body.append(dialog);
-  const $=id=>dialog.querySelector('#'+id);
-  const icon=window.SCHUI?.icon;
-  if(icon){
-    $('reportTitle').prepend(icon('flag'));
-    $('reportEdit').prepend(icon('pen'));
-    $('reportEdit').append(icon('right'));
-    $('reportClose').replaceChildren(icon('close'));
-    for(const [i,label] of [...$('reportCategory').querySelectorAll(':scope > label')].entries())
-      label.prepend(icon(['copy','book','chat'][i]));
+  const $=id=>dialog.querySelector('#'+id), input=$('reportMessage');
+  if(window.SCHUI?.icon){
+    $('reportTitle').prepend(SCHUI.icon('flag'));
+    $('reportEdit').prepend(SCHUI.icon('pen'));
+    $('reportClose').replaceChildren(SCHUI.icon('close'));
   }
-  const kinds={
-    copy:{category:'문제·선지',message:'[원문 대조] 앱에 옮긴 내용이 원문과 달라요.'},
-    source:{category:'해설',message:'[원문 검토] 원문 자체의 정답이나 해설을 검토해 주세요.'},
-    other:{category:'기타'}
-  };
-  const choices=$('reportForm').elements.reportKind, input=$('reportMessage');
-  const checks=[...$('reportCopyOptions').querySelectorAll('input')];
-  const selectedIssues=()=>checks.filter(c=>c.checked).map(c=>c.value);
-  let current, busy=false, opener, session=0, owner=api.state.user?.uid || 'guest',extra=false;
-  let notes={copy:'',source:'',other:''};
-  function prefix(){
-    if(choices.value!=='copy')return kinds[choices.value]?.message||'';
-    const issues=selectedIssues().filter(k=>k!=='custom');
-    if(!issues.length&&!$('reportCustom').checked)return kinds.copy.message;
-    // The review worker uses this prefix to select its source-comparison task.
-    const lines=issues.map(k=>copyIssues[k]+'.');
-    return '[원문 대조] '+[...lines,'원문과 비교해서 잘못 옮긴 부분을 수정해 주세요.'].join('\n');
-  }
+  let current, busy=false, opener, session=0, owner=api.state.user?.uid || 'guest', remaining=[];
   const draftKey=(account=owner)=>`sch.report.draft.${account}.${C.key(current.sid,current.no)}`;
-  function draftValue(sent=false){
-    let kind=choices.value,issues=selectedIssues();
-    const texts={...notes,[kind]:input.value};
-    if(sent){
-      // A hidden text field or a draft for a different category was not sent.
-      if(!input.disabled)texts[kind]='';
-      if(kind==='copy')issues=texts.copy.trim()?['custom']:[];
-      kind=Object.keys(kinds).find(k=>texts[k].trim())||(issues.length?'copy':'');
-      if(!kind)return null;
+  // Never write image bytes or unconfirmed OCR to the text draft or journal.
+  const pictures=new Map();
+  const picture=()=>current&&pictures.get(draftKey());
+  const canAttach=()=>api.reportPhotoEnabled===true;
+  const picker=$('reportPhotoPick'),fileInput=$('reportFile'),ocrText=$('reportOcrText');
+  async function jpeg(file){
+    if(!file||!file.type.startsWith('image/')||file.type==='image/svg+xml')throw Error('format');
+    const img=new Image(),url=URL.createObjectURL(file);
+    try{
+      img.src=url;await img.decode();
+      const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+      const w=img.naturalWidth,h=img.naturalHeight;
+      if(!w||!h)throw Error('size');
+      for(let side=Math.min(1280,Math.max(w,h));side>0;side=Math.floor(side*.75)){
+        const scale=side/Math.max(w,h);
+        canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));
+        ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        for(const quality of [.9,.76,.6]){
+          const data=canvas.toDataURL('image/jpeg',quality);
+          if(data.startsWith('data:image/jpeg;base64,')&&data.length<=300000)return data;
+        }
+      }
+      throw Error('size');
+    }finally{URL.revokeObjectURL(url);}
+  }
+  function renderPicture(){
+    const pic=picture(),img=$('reportPreview');
+    $('reportPhoto').hidden=!pic;
+    img.hidden=!pic?.url;
+    if(!pic?.url)img.removeAttribute('src');
+    else if(img.getAttribute('src')!==pic.url)img.src=pic.url;
+    $('reportPhotoNote').textContent=!pic?'':pic.error||
+      (pic.loading?(pic.attach?'사진 준비 중…':'사진에서 글자를 읽고 있어요…'):
+        pic.attach?(canAttach()?'사진 1장을 함께 보내요.':'사진을 전송할 수 없어요. 사진을 빼고 다시 선택해 주세요.'):
+        '사진은 전송되지 않아요. 읽은 글자를 확인해 주세요.');
+    $('reportOcr').hidden=!pic?.text;
+    ocrText.value=pic?.text||'';
+    $('reportOcrUse').disabled=!ocrText.value.trim();
+  }
+  function removePicture(){
+    pictures.delete(draftKey());renderPicture();buttons();input.focus();
+  }
+  async function selectPicture(file){
+    if(!file||busy||!dialog.open)return;
+    const key=draftKey(),pic={attach:canAttach(),loading:true};
+    pictures.set(key,pic);
+    const update=()=>{
+      if(picture()!==pic||!dialog.open)return;
+      renderPicture();buttons();
+      $('reportPhoto').scrollIntoView({block:'nearest'});
+    };
+    update();
+    try{
+      pic.url=await jpeg(file);
+      if(pictures.get(key)!==pic)return;
+      if(!pic.attach){
+        update();
+        pic.text=(await window.SCHSourceOCR.readPhoto(file)).trim();
+        if(!pic.text)pic.error='읽을 글자가 없어요. 글자가 선명한 사진을 선택해 주세요.';
+      }
+    }catch{
+      pic.error=pic.url?'글자를 읽지 못했어요. 다른 사진을 선택하거나 직접 적어 주세요.':
+        '사진을 열 수 없어요. JPG나 PNG 파일을 선택해 주세요.';
+    }finally{pic.loading=false;update();}
+  }
+  let pickSession;
+  picker.onclick=()=>{pickSession=session;fileInput.click();};
+  fileInput.onchange=()=>{
+    const file=fileInput.files[0];fileInput.value='';
+    if(pickSession!==undefined&&pickSession!==session)return;
+    selectPicture(file);
+  };
+  dialog.addEventListener('paste',event=>{
+    const file=Array.from(event.clipboardData?.files||[]).find(f=>f.type.startsWith('image/'));
+    if(file){event.preventDefault();selectPicture(file);}
+  });
+  $('reportPhotoRemove').onclick=removePicture;
+  ocrText.oninput=()=>{
+    const pic=picture();
+    if(pic&&!pic.attach)pic.text=ocrText.value;
+    $('reportOcrUse').disabled=!ocrText.value.trim();
+  };
+  $('reportOcrUse').onclick=()=>{
+    if(!picture()||picture().attach||!ocrText.value.trim())return;
+    const text=[input.value.trimEnd(),ocrText.value.trim()].filter(Boolean).join('\n');
+    if(text.length>input.maxLength){
+      $('reportPhotoNote').textContent='요청에 넣을 글자를 '+(text.length-input.maxLength)+'자 더 줄여 주세요.';
+      return;
     }
-    return JSON.stringify({kind,category:kinds[kind].category,message:texts[kind],texts,issues});
+    input.value=text;saveDraft();removePicture();input.setSelectionRange(text.length,text.length);
+  };
+  function draftValue(sent=false){
+    const [message,...rest]=sent?remaining:[input.value,...remaining];
+    return message||rest.length?JSON.stringify({kind:'other',category:'기타',message,remaining:rest}):null;
   }
   function saveDraft(){
-    if(!current||!choices.value)return;
-    notes[choices.value]=input.value;
-    try{localStorage.setItem(draftKey(),draftValue());}catch{}
+    if(!current)return;
+    const value=draftValue();
+    try{
+      if(value)localStorage.setItem(draftKey(),value);
+      else localStorage.removeItem(draftKey());
+    }catch{}
   }
   function restoreDraft(){
-    let draft;
-    try{draft=JSON.parse(localStorage.getItem(draftKey()));}catch{}
-    // Restore only saved choices. A missing-looking prompt is not a user selection.
-    const text=typeof draft?.message==='string'?draft.message:'';
-    const kind=draft?.kind==='missing'?'copy':
-      typeof draft?.kind==='string'&&Object.hasOwn(kinds,draft.kind)?draft.kind:text?'other':'';
-    notes=Object.fromEntries(Object.keys(kinds).map(k=>[k,typeof draft?.texts?.[k]==='string'?draft.texts[k]:'']));
-    if(kind)notes[kind]=text;
-    const issues=Array.isArray(draft?.issues)?draft.issues:
-      [...(draft?.kind==='missing'?['missing']:[]),...(notes.copy?['custom']:[])];
-    for(const check of checks)check.checked=issues.includes(check.value);
-    for(const choice of choices)choice.checked=choice.value===kind;
-    input.value=kind?notes[kind]:'';
-    extra=!!notes.source;
+    let d;
+    try{d=JSON.parse(localStorage.getItem(draftKey()));}catch{}
+    const text=typeof d?.message==='string'?d.message:'';
+    if(Array.isArray(d?.remaining)){
+      input.value=text;
+      remaining=d.remaining.filter(v=>typeof v==='string'&&v.trim());
+      return;
+    }
+    const kind=d?.kind==='missing'?'copy':d?.kind;
+    const issues=d?.kind==='missing'?['missing']:Array.isArray(d?.issues)?d.issues:[];
+    const selected=issues.filter(k=>typeof k==='string'&&k!=='custom'&&Object.hasOwn(copyIssues,k));
+    // Don't silently submit notes from a second category together with this one.
+    const drafts=['copy','source','other'].map(k=>{
+      const note=kind===k?text:typeof d?.texts?.[k]==='string'?d.texts[k]:'';
+      if(k==='copy'&&(selected.length||note||kind==='copy')){
+        const lines=selected.map(id=>copyIssues[id]+'.');
+        return '[원문 대조] '+[...lines,note||'앱에 옮긴 내용이 원문과 달라요.'].join('\n');
+      }
+      if(k==='source'&&(note||kind==='source'))
+        return '[원문 검토] 원문 자체의 정답이나 해설을 검토해 주세요.'+(note?'\n'+note:'');
+      return note;
+    });
+    const active=['copy','source','other'].indexOf(kind);
+    input.value=active>=0?drafts.splice(active,1)[0]:text;
+    remaining=drafts.filter(v=>v.trim());
+  }
+  function requestCategory(text){
+    // Plain prompts use the existing general-purpose review path. Keep the
+    // worker's specialist handling for explanation art and legacy requests.
+    if(text.startsWith('[원문 검토]'))return '해설';
+    const copy=text.startsWith('[원문 대조]');
+    const area=C.reportCategory?.('문제·선지',copy?text:'[원문 대조] '+text);
+    return area==='해설'?'해설':copy?'문제·선지':'기타';
   }
   let cooldown=0,countdown;
   const profile=()=>window.SCHDiscussion?.reportProfile?.(api.state.user?.uid);
   function buttons(){
     clearTimeout(countdown);
     const remain=Math.max(0,Math.ceil((cooldown-Date.now())/1000));
-    $('reportLogin').hidden=!!api.state.user;
-    const member=profile(), name=member?.name;
-    const identity=!api.state.user?'제보가 반영되면 해설 끝에 닉네임이 공개돼요.':
+    const member=profile(),name=member?.name,loggedIn=!!api.state.user;
+    const identity=!loggedIn?'제보하려면 로그인해 주세요.':
       member?.failed?'닉네임을 확인하지 못했어요. 다시 로그인해 주세요.':
       !member?.ready?'닉네임을 확인하고 있어요.':
-      name?'반영되면 해설 끝에 “'+name+'님의 제보로 수정된 페이지입니다.”라고 공개돼요.':
-      '제보하려면 먼저 닉네임을 정해 주세요. 제보가 반영되면 해설 끝에 닉네임이 공개돼요.';
+      name?'반영 시 닉네임 “'+name+'”이 공개돼요.':'제보하려면 닉네임이 필요해요.';
     if($('reportIdentity').textContent!==identity)$('reportIdentity').textContent=identity;
-    $('reportChooseName').hidden=!member?.ready||!!name;
-    $('reportChooseName').disabled=busy||!navigator.onLine;
-    $('reportSend').hidden=!api.state.user||!$('reportChooseName').hidden;
-    const other=choices.value==='other',copy=choices.value==='copy',source=choices.value==='source';
-    const options=$('reportCopyOptions'),details=$('reportDetails'),direct=copy&&$('reportCustom').checked;
-    if(copy&&details.parentElement!==options)options.append(details);
-    else if(!copy&&details.parentElement===options)$('reportMore').after(details);
-    const count=selectedIssues().length;
-    $('reportCount').textContent=copy&&count?count+'개 선택':'';
-    options.hidden=!copy;
-    options.disabled=!copy||busy;
-    $('reportMore').disabled=busy;
-    $('reportMore').hidden=!source||extra;
-    $('reportMore').setAttribute('aria-expanded',String(source&&extra));
-    $('reportEdit').disabled=busy||!navigator.onLine;
-    details.hidden=input.disabled=!(other||direct||(source&&extra));
-    input.required=other||direct;
-    details.querySelector('span').textContent=direct?'AI에게 어떻게 고쳐 달라고 할까요?':other?'제보 내용':'세부 설명 (선택)';
-    input.placeholder=direct?'예) ⑤번 보기가 해설 첫 줄에 붙어 있어요. 원문을 보고 보기로 옮겨 주세요.':
-      other?'어디가 이상했나요? 마침표(.) 하나만 보내도 문항 전체를 검토해요.':'예) 원문 82쪽의 정답과 해설이 서로 달라요.';
-    const head=prefix(),limit=4000-(head?head.length+1:0),size=input.value.trim().length;
-    const tooLong=!input.disabled&&size>limit;
-    input.maxLength=limit;
-    input.setCustomValidity(tooLong?'내용을 '+limit+'자로 줄여 주세요.':'');
-    $('reportLength').textContent=tooLong?(size-limit)+'자를 줄여 주세요.':size+' / '+limit+'자';
-    $('reportSend').disabled=busy||!!remain||!name||!member.ready||!api.state.user||!navigator.onLine||!choices.value||tooLong||(input.required&&!size);
-    $('reportSend').textContent=busy?'처리 중…':remain?remain+'초 후 전송':'제보 보내기';
-    $('reportLogin').disabled=busy;$('reportMessage').readOnly=busy;$('reportCategory').disabled=busy;
+    $('reportLogin').hidden=loggedIn;
+    $('reportChooseName').hidden=!loggedIn||!member?.ready||!!name;
+    $('reportSend').hidden=!loggedIn||!$('reportChooseName').hidden;
+    for(const id of ['reportLogin','reportChooseName','reportEdit'])$(id).disabled=busy||!navigator.onLine;
+    $('reportNextDraft').hidden=!remaining.length;
+    $('reportNextDraft').disabled=busy;
+    const pic=picture();
+    picker.textContent=canAttach()?(pic?'사진 바꾸기':'사진 첨부'):'사진에서 글자 가져오기';
+    picker.disabled=$('reportPhotoRemove').disabled=busy;
+    input.readOnly=busy;
+    const size=input.value.trim().length,limit=input.maxLength;
+    input.setCustomValidity(size>limit?'4,000자 이내로 줄여 주세요.':'');
+    $('reportLength').hidden=size<limit-500;
+    $('reportLength').textContent=size+' / '+limit+'자';
+    const pendingPhoto=pic&&(pic.loading||pic.error||!pic.attach||!canAttach());
+    $('reportSend').disabled=busy||!!pendingPhoto||!!remain||!name||!member?.ready||!loggedIn||!navigator.onLine||!size||size>limit;
+    $('reportSend').textContent=busy?'전송 중…':remain?remain+'초 후 전송':'AI에 수정 요청';
     if(remain&&dialog.open)countdown=setTimeout(buttons,300);
   }
   function fit(){
@@ -193,20 +260,22 @@
     $('reportExisting').hidden=false;
     window.SCHReport.actions?.(report,tools);
     $('reportEdit').hidden=!!tools.querySelector('[data-direct-edit]');
-    $('reportPrevious').textContent=`이전 제보 · ${window.SCHReport.label(report)}\n다시 보내면 이전 제보와 답변이 대체돼요.${report.moderatorNote ? '\n답변 · '+report.moderatorNote : ''}`;
+    $('reportPrevious').textContent=`이전 제보 · ${window.SCHReport.label(report)}${report.moderatorNote ? '\n답변 · '+report.moderatorNote : ''}`;
   }
   window.addEventListener('sch:report-inbox',previous);
   window.addEventListener('sch:report-profile',buttons);
+  window.addEventListener('sch:report-photos',()=>{renderPicture();buttons();});
   $('reportChooseName').onclick=()=>{saveDraft();window.SCHDiscussion?.askName();};
   window.SCHReport={open(q,trigger){
     ++session;current=q;opener=trigger;busy=false;
-    $('reportQuestion').textContent=`${window.SCHSubjects.number(q)}번 · ${q.source}`;
-    restoreDraft();
-    $('reportStatus').textContent=!navigator.onLine?'오프라인입니다. 작성 내용은 이 기기에 임시 보관됩니다.':api.state.user?'':'제보를 보내려면 Google 계정으로 로그인해 주세요.';
+    const groups=window.SCHSubjects,subject=groups.subjects.find(s=>s.id===groups.viewId(q.sid,q.no,q.section));
+    $('reportQuestion').textContent=[groups.number(q)+'번',subject?.title?.replace(/\s*\(.*?\)\s*$/,'').trim()].filter(Boolean).join(' · ');
+    api.checkReportPhotos?.();
+    restoreDraft();renderPicture();
+    $('reportStatus').textContent=navigator.onLine?'':'오프라인에서는 보낼 수 없어요.';
     dialog.showModal();buttons();fit();previous();
     dialog.querySelector('.report-fields').scrollTop=0;
-    $('reportTitle').tabIndex=-1;
-    $('reportTitle').focus({preventScroll:true});
+    if(!matchMedia('(pointer: coarse)').matches)input.focus({preventScroll:true});
   }};
   $('reportClose').onclick=()=>{
     if(!busy&&current)window.SCHReport.closeProgress?.(current);
@@ -214,7 +283,12 @@
   };
   dialog.addEventListener('close',()=>{if(dialog.open)return;clearTimeout(countdown);++session;opener?.focus({preventScroll:true});});
   input.addEventListener('input',()=>{saveDraft();buttons();});
-  $('reportMore').onclick=()=>{extra=true;buttons();input.focus();};
+  $('reportNextDraft').onclick=()=>{
+    if(!remaining.length||busy)return;
+    if(input.value.trim())remaining.push(input.value);
+    input.value=remaining.shift();
+    saveDraft();buttons();input.focus();
+  };
   $('reportEdit').onclick=()=>{
     if(!api.state.user){$('reportLogin').click();return;}
     if(!profile()?.name){
@@ -224,35 +298,30 @@
     }
     window.SCHReport.edit(current);
   };
-  $('reportCategory').addEventListener('change',event=>{
-    if(event.target.name==='reportKind')input.value=notes[choices.value]||'';
-    else if(event.target.name!=='copyIssue')return;
-    saveDraft();buttons();
-    if(event.target===$('reportCustom')&&!input.disabled)input.focus();
-    if(!input.disabled&&(event.target.name==='reportKind'||event.target===$('reportCustom')))input.scrollIntoView({block:'nearest'});
-  });
   $('reportLogin').onclick=async()=>{
     const run=session;
     busy=true;saveDraft();buttons();
-    try{await api.login();if(run===session)$('reportStatus').textContent='로그인됐습니다. 내용을 확인하고 제보 보내기를 눌러 주세요.';}
+    try{await api.login();if(run===session)$('reportStatus').textContent='로그인했습니다.';}
     catch(e){if(run===session)$('reportStatus').textContent=api.errorMessage(e);}
     finally{if(run===session){busy=false;buttons();}}
   };
   $('reportForm').onsubmit=async event=>{
     event.preventDefault();buttons();
     if(!dialog.open||$('reportSend').disabled||owner!==api.state.user?.uid)return;
-    const kind=kinds[choices.value], text=input.disabled?'':input.value.trim();
-    const message=[prefix(),text].filter(Boolean).join('\n');
+    const message=input.value.trim();
+    const photo=picture();
     const sentSession=session,sentKey=draftKey(),sentOwner=owner,question=current;
     const previousSubmission=window.SCHReport.find?.(question)?.lastSubmittedAt?.toMillis?.()||0;
     saveDraft();
-    const sentDraft=draftValue(),remaining=draftValue(true);
+    const sentDraft=draftValue(),unsent=draftValue(true);
     busy=true;buttons();$('reportStatus').textContent='서버에 제출 중…';
     try{
-      await api.submitReport(question,C.reportCategory?.(kind.category,message)??kind.category,message);
+      await api.submitReport(question,requestCategory(message),message,undefined,undefined,undefined,photo?.url);
+      if(photo&&pictures.get(sentKey)===photo)pictures.delete(sentKey);
+      if(current&&draftKey()===sentKey)renderPicture();
       try{
         if(sentDraft===localStorage.getItem(sentKey)){
-          if(remaining)localStorage.setItem(sentKey,remaining);
+          if(unsent)localStorage.setItem(sentKey,unsent);
           else localStorage.removeItem(sentKey);
         }
       }catch{}
@@ -278,19 +347,19 @@
     const next=api.state.user?.uid || 'guest';
     if(owner!==next){
       ++session;busy=false;cooldown=0;
-      let keepGuest=owner==='guest' && dialog.open && !!choices.value;
+      let keepGuest=owner==='guest' && dialog.open && !!(input.value||remaining.length);
       if(keepGuest)try{
         const guest=draftKey(), member=draftKey(next), data=localStorage.getItem(guest);
         if(localStorage.getItem(member))keepGuest=false;
         else if(data){localStorage.setItem(member,data);localStorage.removeItem(guest);}
       }catch{}
-      owner=next;
+      pictures.clear();owner=next;renderPicture();
       if(current&&!keepGuest)restoreDraft();
-      if(dialog.open)$('reportStatus').textContent='로그인 계정이 변경되었습니다. 제보 내용을 다시 확인해 주세요.';
+      if(dialog.open)$('reportStatus').textContent='계정이 바뀌었어요. 내용을 확인해 주세요.';
     }
     buttons();previous();
   });
-  window.addEventListener('online',()=>{buttons();if(dialog.open)$('reportStatus').textContent='연결되었습니다. 작성 내용을 확인하고 전송해 주세요.';});window.addEventListener('offline',()=>{buttons();if(dialog.open)$('reportStatus').textContent='오프라인입니다. 아직 서버에 제출되지 않았습니다.';});
+  window.addEventListener('online',()=>{buttons();if(dialog.open)$('reportStatus').textContent='';});window.addEventListener('offline',()=>{buttons();if(dialog.open)$('reportStatus').textContent='오프라인에서는 보낼 수 없어요.';});
 })();
 
 // A report has one stable key per account and question. Never award credits
@@ -984,15 +1053,14 @@
         pending.add(key(r));busy=true;
         fields.inert=true;back.disabled=send.disabled=find('#rfClose').disabled=true;
         status.textContent=direct?'문항을 저장하고 있어요.':'보내는 중…';
-        const saved=proposal?await api.publishReporterEdit(r,patch,revision):
-          direct?await api.editQuestion(q,patch,revision,r.uid,author):
-          await api.followUp(r,text,patch);
+        if(proposal)await api.publishReporterEdit(r,patch,revision);
+        else if(direct)await api.editQuestion(q,patch,revision,r.uid,author);
+        else await api.followUp(r,text,patch);
         if(feedback?.dialog!==formDialog)return;
         if(direct){
           sent=true;send.hidden=back.hidden=find('#rfPrivacy').hidden=true;
           find('#rfTitle').textContent='문항에 반영했어요';
-          find('#rfHelp').textContent=proposal?'승인한 수정안을 '+saved+'판에 반영하고 제보를 완료했어요.':
-            author+'님이 직접 수정한 '+saved+'판입니다. 변경한 내용은 아래에서 확인하세요.';
+          find('#rfHelp').textContent=proposal?'제보 처리가 완료됐어요.':'';
           status.textContent='저장 완료';fields.scrollTop=0;
           find('#rfClose').textContent=proposal?'결과로 돌아가기':'수정한 문항 보기';
           return;
@@ -1411,7 +1479,7 @@
         '띄어쓰기를 고친 초안이에요. 승인하기 전까지 문항은 그대로예요.':
         '해설 끝에 붙은 보기를 분리한 초안이에요. 원문과 비교해 승인하거나 관리자 확인을 기다려 주세요.';
       const applied=appliedFor(r);
-      if(applied&&!offline)get('.rp-description').textContent=r.appliedRevision+'판에 반영된 항목  '+changedFields(applied)+' · 현재 문항은 이후에 다시 수정됐을 수 있어요.';
+      if(applied&&!offline)get('.rp-description').textContent=changedFields(applied)+' 반영 완료';
       actions(r,get('.rp-tools'));
       showComparison(r);
       history(r,get('.rp-history'));

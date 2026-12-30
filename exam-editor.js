@@ -293,13 +293,34 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title,re
     });
   }
   const draft=()=>items[pos].draft;
+  function batchable(item){
+    const d=item.draft;
+    // Only unchanged, unambiguous, single-key five-choice text on one page.
+    return !remote&&!d.reviewed&&!item.notes.length&&!item.labels&&!d.hide&&!d.repeat&&!d.reason&&
+      d.kind==='choice'&&d.choices.length===5&&new Set(d.choices).size===5&&d.choices.every(s=>s.trim())&&
+      d.stem.trim()&&d.answer.length===1&&d.answer[0]>=1&&d.answer[0]<=5&&d.explanation.trim()&&
+      item.regions.length===2&&item.regions[0].role==='question'&&item.regions[1].role==='answer'&&
+      item.regions[0].page===item.regions[1].page&&
+      (!item.original||Object.keys(d).every(k=>k==='reviewed'||JSON.stringify(item.original[k])===JSON.stringify(d[k])));
+  }
+  const needsCheck=item=>!item.draft.reviewed&&(item.notes.length>0||
+    item.draft.kind==='choice'&&!item.draft.answer.length);
+  function reviewCounts(){
+    const risks=items.filter(needsCheck).length, ready=items.filter(batchable).length;
+    $('exRisk').hidden=!risks;
+    $('exRisk').textContent='확인 필요 '+risks;
+    $('exBatch').hidden=ready<2;
+    $('exBatch').textContent='한꺼번에 대조 '+Math.min(ready,8);
+  }
   function nav(){
     const done=items.filter(r=>r.draft.reviewed).length;
+    reviewCounts();
     $('exProgress').textContent='검토 완료 '+done+' / '+items.length+'문항';
     $('exPending').disabled=done===items.length;
     $('exList').replaceChildren(...items.map(({draft:d},i)=>{
       const b=btn(d.number,()=>{pos=i;reviewItem();},'small',d.number+'번 '+(d.reviewed?'검토 완료':'미검토'));
       if(d.reviewed)b.classList.add('done');
+      if(needsCheck(items[i])){b.classList.add('risk');b.title=items[i].notes.join(' · ');}
       if(i===pos)b.setAttribute('aria-current','true');
       return b;
     }));
@@ -311,6 +332,10 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title,re
     refresh();
   }
   function changed(){
+    queueMicrotask(()=>{
+      reviewCounts();
+      $('exList').children[pos]?.classList.toggle('risk',needsCheck(items[pos]));
+    });
     saves.mark('edits:'+pos);
     if(draft().reviewed){draft().reviewed=false;nav();}
     ticket=null;status();
@@ -357,6 +382,14 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title,re
     changed();draft()[name]=$(id).value;
   };
   $('exHide').onchange=()=>{changed();draft().hide=$('exHide').checked;};
+  async function regionCanvas({page,rect:[x,y,r,b],size:[w,h]}){
+    const source=await image(page);
+    const canvas=el('canvas'),sx=source.naturalWidth/w,sy=source.naturalHeight/h;
+    const left=Math.round(x*sx),top=Math.round(y*sy);
+    canvas.width=Math.max(1,Math.round(r*sx)-left);canvas.height=Math.max(1,Math.round(b*sy)-top);
+    canvas.getContext('2d').drawImage(source,-left,-top);
+    return canvas;
+  }
   async function evidence(item){
     const key=++view;
     $('exCrops').replaceChildren();$('exEvidence').scrollTop=0;
@@ -371,13 +404,10 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title,re
           block.append(el('small',img.alt),img);$('exCrops').append(block);
           continue;
         }
-        const {role,page,rect:[x,y,r,b],size:[w,h]}=region;
-        const source=await image(page);
+        const {role,page}=region;
+        const canvas=await regionCanvas(region);
         if(view!==key)return;
-        const block=el('div'),canvas=el('canvas'),sx=source.naturalWidth/w,sy=source.naturalHeight/h;
-        const left=Math.round(x*sx),top=Math.round(y*sy);
-        canvas.width=Math.max(1,Math.round(r*sx)-left);canvas.height=Math.max(1,Math.round(b*sy)-top);
-        canvas.getContext('2d').drawImage(source,-left,-top);
+        const block=el('div');
         block.append(el('small',roles[role]+' · '+page+'쪽'),canvas);
         $('exCrops').append(block);
       }
@@ -411,6 +441,60 @@ export async function setup({$,post,notice,el,btn,icon,options,subjects,title,re
     if(index>=0){pos=index;reviewItem();}
   }
   $('exPending').onclick=pending;
+  $('exRisk').onclick=()=>{
+    let i=items.findIndex((r,k)=>k>pos&&needsCheck(r));
+    if(i<0)i=items.findIndex(needsCheck);
+    if(i>=0){pos=i;reviewItem();}
+  };
+  const compare=$('exCompare'),accept=$('exAccept'),rows=$('exCompareRows');
+  let batchId=0;
+  $('exCloseCompare').onclick=()=>compare.close();
+  compare.onclose=()=>{batchId++;rows.replaceChildren();accept.onclick=null;};
+  $('exBatch').onclick=async()=>{
+    const id=++batchId,batch=items.filter(batchable).slice(0,8),selected=new Set();
+    if(!batch.length)return nav();
+    rows.replaceChildren();accept.disabled=true;compare.showModal();compare.scrollTop=0;
+    let ready=false;
+    const count=()=>{
+      accept.textContent='대조한 '+selected.size+'문항 검토 완료';
+      accept.disabled=!ready||!selected.size;
+    };
+    try{
+      for(const item of batch){
+        const d=item.draft,section=el('section'),bar=el('div',null,'section'),pair=el('div',null,'pair');
+        const original=el('div'),preview=el('div');
+        for(const region of item.regions){
+          const canvas=await regionCanvas(region);
+          if(id!==batchId||!compare.open)return;
+          original.append(canvas);
+        }
+        preview.append(el('strong',d.stem));
+        d.choices.forEach((c,i)=>preview.append(el('p',(i+1)+'. '+c,d.answer.includes(i+1)?'key':'')));
+        preview.append(el('p','정답 '+d.answer[0]+'번','key'),el('p',d.explanation));
+        selected.add(item);
+        const defer=btn('개별 검토로 남기기',()=>{
+          if(selected.has(item))selected.delete(item);else selected.add(item);
+          defer.textContent=selected.has(item)?'개별 검토로 남기기':'다시 포함';
+          section.classList.toggle('deferred',!selected.has(item));count();
+        },'small');
+        bar.append(el('strong',d.number+'번 · '+item.regions[0].page+'쪽'),defer);
+        pair.append(original,preview);section.append(bar,pair);rows.append(section);
+      }
+      ready=true;count();
+      accept.onclick=()=>{
+        if(id!==batchId||!compare.open||!selected.size)return;
+        for(const item of selected)if(!items.includes(item)||!batchable(item))return compare.close();
+        for(const item of selected){
+          item.original??=clone(item.draft);
+          item.draft.reviewed=true;saves.mark('edits:'+items.indexOf(item));
+        }
+        ticket=null;compare.close();nav();
+        if(items.every(r=>r.draft.reviewed))reviewItem();else pending();
+      };
+    }catch(e){
+      if(id===batchId){compare.close();status('원문을 불러오지 못했습니다. '+e.message,'bad');}
+    }
+  };
   $('exDone').onclick=()=>{
     const d=draft();
     if(!d.stem.trim())return status('원문에서 지문을 옮겨 주세요.','bad');

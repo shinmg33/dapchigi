@@ -4,8 +4,12 @@ import re
 
 if __package__:
     from .pdf_intake_registry import check_rect, number_ok, require
+    from . import pdf_tables
+    from .clean_text import clean_text
 else:
     from pdf_intake_registry import check_rect, number_ok, require
+    import pdf_tables
+    from clean_text import clean_text
 
 MAX_PAGES = 300
 
@@ -18,17 +22,93 @@ def check_page(width, height):
 CIRCLED = "①②③④⑤⑥⑦⑧⑨⑩"
 LETTERS = ("가나다라마바사아자차", "ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊ")
 HEADER = re.compile(r"^(?:(?:문항|문제|question|Q)\s*\.?\s*(\d+)\s*(?:[.):번]\s*)?|(\d+)\s*[.)]\s+)(.+)$", re.I)
-ANSWER = re.compile(r"^(?:정답|답안?|answer|key)\s*[:：]\s*(.*)$", re.I)
-SOLUTION = re.compile(r"^(?:해설|풀이|explanation|solution)\s*[:：]", re.I)
+ANSWER = re.compile(r"^(?:정\s*답|답안?|answer|key)\s*[:：]\s*(.*)$", re.I)
+SOLUTION = re.compile(r"^(?:해\s*설|풀이|explanation|solution)\s*[:：]", re.I)
 GROUP = re.compile(r"\[\s*\d+\s*[-~～–]\s*\d+\s*\]|공통\s*(?:지문|보기)|questions?\s+\d+\s*[-–]\s*\d+", re.I)
 WRITTEN = re.compile(r"주관식|단답형|서술형|(?:쓰|기술하|서술하|작성하|설명하|계산하|적으|구하)(?:시오|라|세요)|short[ -]answer|\b(?:write|describe|calculate|list)\b", re.I)
-LABEL = re.compile(r"^\s*(?:[①-⑩]|\(\d+\)|[가나다라마바사ㄱㄴㄷㄹㅁㅂㅅ][.)])")
+LABEL = re.compile(r"^\s*(?:([①-⑩])|\((\d{1,2})\)|\(?([가나다라마바사아자차ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊ])[.)])\s*(.*)$")
+UNKNOWN = re.compile(r"[\ufffd\ue000-\uf8ff]|\(cid:\d+\)",re.I)
+PREFIX = re.compile(r"^(?:[-–—•●◦▪▫‣◆◇■□▶▸►➢➤➔⮚➝⇨🡸🡪🡺✓✔★※ü→←⇒↔↑↓↳⟶]|->|=>)$")
+SPLIT_LABEL = re.compile(r"^(?:[①-⑩]|\(\d{1,2}\)|\(?[가나다라마바사아자차ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊ][.)])$")
+KEY_ONLY = re.compile(r"^(?:[①-⑩]|\d{1,2}번?)(?:\s*[,，、·]\s*(?:[①-⑩]|\d{1,2}번?))*$")
+LEAK = re.compile(
+    r"(?:정\s*답|해\s*설|풀이|답안?|(?<!short )\banswer|\bkey|\bsolution)\s*[:：]"
+    r"|[✔✓☑✅]|[(\[（]\s*(?:정\s*답|답안?|correct|answer|key)(?=\s|[)）\]:：①-⑳\d])"
+    r"|(?:정\s*답|답안|answer|key)\s*(?:[①-⑳]|\d+번)",re.I)
+
+
+def uncertain_key(lines):
+    """Never choose just the first line of a continued or disputed key."""
+    for i,line in enumerate(lines):
+        if not ANSWER.match(line):
+            continue
+        rest = lines[i+1:]
+        if rest and (KEY_ONLY.fullmatch(rest[0]) or
+                     re.match(r'^(?:또는|및|혹은|아니면|추가|정정|or\b|and\b|→|⇒|->|,|/|\+)',rest[0],re.I)):
+            return True
+        if any(re.search(r'(?:정\s*답\s*(?:정정|수정|변경|없|오류|[:：])|정정\s*[:：]|복수\s*정답|'
+                         r'(?:수정|변경)된\s*답|(?:corrected|revised)\s+(?:answer|key))',s,re.I)
+               for s in rest):
+            return True
+    return False
+
+
+def answer_rows(lines):
+    """Recognize split keys only if the entire next row is an unambiguous key."""
+    result = []
+    for line in lines:
+        if result and (m:=ANSWER.match(result[-1])) and not m[1] and KEY_ONLY.fullmatch(line):
+            result[-1] += ' '+line
+        elif ANSWER.match(line):
+            result.extend(re.split(r'\s+(?=(?:해\s*설|풀이|explanation|solution)\s*[:：])',line,maxsplit=1,flags=re.I))
+        else:
+            result.append(line)
+    return result
+
+
+def wraps(a, b):
+    """Strong continuation evidence only. Generic short rows may be missing choices."""
+    if (not a or not b or a.endswith(('.','?','!','。','？')) or LABEL.match(b) or
+            re.match(r'^(?:\d+[.)]|[A-Ja-j][.)]|[①-⑳]|[-•●▶]\s|\[)',b) or
+            ANSWER.match(b) or SOLUTION.match(b) or HEADER.match(b) or '|' in a+b):
+        return False
+    if re.search(r'\([^()]*$',a) and re.match(r'^[^()]*\)',b):
+        return True
+    if re.search(r'(?:[→⇒↔←⟶=,，]|->|=>)$',a):
+        return True
+    return bool(len(a)>=8 and
+                (re.match(r'^(?:한다|됩니다|합니다|있을|있다|없다|된다|것이다|않는다|이다|다)(?:[.!?,)]|\s|$)',b)
+                 or re.search(r'(?:해야|할 수|될 수|하기 위해|으로 인해|에 대한|이므로|있으며|하지만)$',a)))
+
+
+def paragraph(lines):
+    merged = []
+    for line in lines:
+        if merged and (wraps(merged[-1],line) or PREFIX.fullmatch(merged[-1])):
+            merged[-1] += ('' if merged[-1].endswith('(') else ' ')+line
+        else:
+            merged.append(line)
+    return '\n'.join(merged).strip()
 
 
 def styled_choices(rows):
     """A uniquely styled alternative can disclose the key in the source image."""
-    styles = {str(style) for text,style in rows if LABEL.match(text)}
-    return len(styles)>1
+    # A marker and its text may be emitted as separate spans, even across
+    # different PDF blocks. Compare the complete style set of each option.
+    choices = []
+    current = None
+    for text,style in rows:
+        text = clean_text(text).strip()
+        if not text:
+            continue
+        if LABEL.match(text) or re.match(r'^(?:[A-Ja-j]|\d{1,2})\)',text):
+            current = set()
+            choices.append(current)
+        elif HEADER.match(text) or ANSWER.match(text) or SOLUTION.match(text):
+            current = None
+        if current is not None:
+            current.add(str(style))
+    return len({frozenset(styles) for styles in choices})>1
 
 
 def read_pdf(filename, *, bounded=False):
@@ -53,8 +133,9 @@ def read_pdf(filename, *, bounded=False):
                              page.extract_words(extra_attrs=["fontname","non_stroking_color"])]
                 bitmap = render.render(scale=1.5)
                 try:
-                    yield [float(page.width), float(page.height)], words, bool(page.images or page.curves or page.lines
-                          or page.rects or page.annots or styled_choices(decorated)), bitmap.to_pil().convert("RGB")
+                    extra = bool(page.images or page.curves or page.annots or styled_choices(decorated))
+                    graphics = pdf_tables.inspect(page, words, extra, lines_from)
+                    yield [float(page.width),float(page.height)], words, graphics, bitmap.to_pil().convert("RGB")
                 finally:
                     bitmap.close()
                     render.close()
@@ -67,53 +148,83 @@ def read_pdf(filename, *, bounded=False):
             if bounded:
                 check_page(page.rect.width, page.rect.height)
             pix = page.get_pixmap(matrix=pymupdf.Matrix(1.5, 1.5), colorspace=pymupdf.csRGB, alpha=False)
-            spans = [(s["text"],(s["font"],s["color"])) for block in page.get_text("dict",flags=pymupdf.TEXTFLAGS_DICT & ~pymupdf.TEXT_PRESERVE_IMAGES)["blocks"]
-                     for line in block.get("lines",[]) for s in line["spans"]]
-            yield [page.rect.width, page.rect.height], [w[:5] for w in page.get_text("words")], \
-                bool(page.get_image_info() or page.get_drawings() or page.first_annot or styled_choices(spans)), \
+            blocks = page.get_text("dict",flags=pymupdf.TEXTFLAGS_DICT & ~pymupdf.TEXT_PRESERVE_IMAGES)["blocks"]
+            runs = [s for block in blocks for line in block.get("lines",[]) for s in line["spans"]]
+            spans = [(s["text"],(s["font"],s["color"],round(s["size"],1))) for s in
+                     sorted(runs,key=lambda s:(round(s["origin"][1]),s["origin"][0]))]
+            words = [w[:5] for w in page.get_text("words")]
+            extra = bool(page.get_image_info() or page.first_annot or styled_choices(spans))
+            yield [page.rect.width, page.rect.height], words, pdf_tables.inspect(page, words, extra, lines_from), \
                 Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
 
 
 def lines_from(words, width):
     rows = []
     for x, y, right, bottom, word in sorted(words, key=lambda w: (w[1], w[0])):
-        if not rows or abs(rows[-1][0][1] - y) > max(2, (bottom - y) * .35):
+        # Glyphs from a symbol font can have a different ascender on the same baseline.
+        anchor = rows[-1][0] if rows else None
+        if not anchor or (abs(anchor[1]-y)>max(2,(bottom-y)*.35) and
+                          min(anchor[3],bottom)-y < .65*max(anchor[3]-anchor[1],bottom-y)):
             rows.append([])
         rows[-1].append((x, y, right, bottom, word))
     result = []
     for row in rows:
         row.sort()
         wide_gap = any(b[0] - a[2] > width * .15 for a, b in zip(row, row[1:]))
-        result.append((min(w[1] for w in row), max(w[3] for w in row), " ".join(w[4] for w in row), wide_gap))
+        line = clean_text(" ".join(w[4] for w in row)).strip()
+        line = line.translate(str.maketrans({'🡪':'→','🡺':'→','🡸':'←','⇨':'⇒'}))
+        if line:
+            result.append((min(w[1] for w in row), max(w[3] for w in row), line, wide_gap))
     return result
 
 
 def tokens(line):
-    return [s.strip() for s in re.split(r"\s+(?=[" + CIRCLED + "])", line.strip()) if s.strip()]
+    # Circled labels can touch preceding PDF text. Plain parenthesized numbers
+    # are split inline only in a row starting with an explicit choice label.
+    line = clean_text(line).strip()
+    bounds = r"(?=[①-⑩])"
+    if re.match(r"^\(\d{1,2}\)",line):
+        bounds = r"\s+(?=\(\d{1,2}\))|"+bounds
+    return [s.strip() for s in re.split(bounds,line) if s.strip()]
+
+
+def choice_rows(lines):
+    pending = None
+    for line in (part for row in lines for part in tokens(row)):
+        if pending:
+            require(not LABEL.match(line) and not HEADER.match(line) and not PREFIX.fullmatch(line),
+                    "Empty choice before another marker")
+            line, pending = pending+' '+line, None
+        if SPLIT_LABEL.fullmatch(line):
+            pending = line
+        else:
+            yield line
+    require(not pending, "Choice label without text")
 
 
 def read_choices(lines):
     prompt, choices, labels, family = [], [], [], None
-    for line in (part for line in lines for part in tokens(line)):
-        match = re.match(r"^(?:([①-⑩])|\((\d+)\)|\(?([가나다라마바사아자차ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊ])[.)])\s*(.*)$", line)
+    for line in choice_rows(lines):
+        match = LABEL.match(line)
         if not match:
             require(not re.match(r"^\d+[.)]\s", line), "Possible nested question or numbered alternatives; check boundaries")
             if choices:
-                # A free-standing new sentence after an alternative may be a missing label.
-                # Only text inside the explicitly segmented alternative can be published.
-                raise ValueError("Unlabelled line inside choices; verify line wrapping and source labels")
+                require(wraps(choices[-1],line), "Unlabelled line inside choices; verify line wrapping and source labels")
+                choices[-1] = paragraph([choices[-1],line])
+                continue
             prompt.append(line)
             continue
         circled, numeric, letter, text = match.groups()
         style = "numeric" if circled or numeric else next(a for a in LETTERS if letter in a)
         index = CIRCLED.index(circled) + 1 if circled else int(numeric) if numeric else style.index(letter) + 1
-        require((family is None or family == style) and index == len(choices) + 1 and text,
+        require((family is None or family == style) and index == len(choices) + 1 and text and
+                not re.search(r'[①-⑳]|\s\(\d{1,2}\)\s',text),
                 "Missing, mixed, repeated or empty choice labels")
         family = style
         choices.append(text)
         labels.append(letter or str(index))
     require(len(set(choices)) == len(choices), "Repeated choice text")
-    return "\n".join(prompt).strip(), choices, labels, family
+    return paragraph(prompt), choices, labels, family
 
 
 def choice_key(text, labels, family):
@@ -132,17 +243,20 @@ def choice_key(text, labels, family):
 
 def classify(lines, answer_lines, allow_ungraded=False):
     """Classify and construct learner fields from source lines, never from a suggested type."""
+    lines = [clean_text(s).strip() for s in lines]
+    answer_lines = answer_rows([clean_text(s).strip() for s in answer_lines])
     raw = "\n".join(lines)
     require(lines and not any(ANSWER.match(line) or SOLUTION.match(line) for line in lines),
             "Missing stem or solution included in question region")
     prompt_text = re.sub(r"\bshort[ -]answer\s*[:：]", "", raw, flags=re.I)
-    require(not re.search(r"(?:정답|해설|풀이|answer|solution)\s*[:：]", prompt_text, re.I),
-            "Answer or explanation marker inside question")
     require(not re.search(r"[✔✓☑✅]|\((?:정답|correct)\)",raw,re.I), "Marked answer in source question or choices")
-    require(not any("\ufffd" in t or re.search(r"\(cid:\d+\)",t) for t in lines+answer_lines), "Unreadable PDF text encoding")
+    require(not LEAK.search(prompt_text),
+            "Answer or explanation marker inside question")
+    require(not any(UNKNOWN.search(t) for t in lines+answer_lines), "Unreadable PDF text encoding")
     require(not any(HEADER.match(line) for line in lines[1:]), "Multiple numbered questions in a single region")
     keys = [m.group(1).strip() for line in answer_lines if (m := ANSWER.match(line))]
     require(len(keys) <= 1, "Multiple answer keys in the same source region")
+    require(not uncertain_key(answer_lines), "Ambiguous or amended answer")
     ox = bool(re.search(r"(?<![a-z])O\s*[/·]\s*X(?![a-z])|참\s*[/·]\s*거짓|true\s*/\s*false", raw, re.I))
     if ox:
         require(len(lines) >= 2 and " / " not in raw, "Check O/X prompt and individual statements")
@@ -157,6 +271,11 @@ def classify(lines, answer_lines, allow_ungraded=False):
             "Multiple prompt endings; verify whether these are separate questions")
     if choices:
         require(len(choices) >= 2, "Only one choice present")
+        require(not any(m and CIRCLED.index(m[1])>=len(choices) for m in
+                        (re.match(r'^([①-⑩])',s) for s in answer_lines)),
+                "Explanation references an absent choice")
+        require(not any(LABEL.match(line) for line in answer_lines[:1]),
+                "Choice marker precedes the answer key; verify the source boundary")
         require(not re.search(r"주관식|단답형|서술형|short[ -]answer", stem, re.I), "Written prompt contains choice markers")
         try:
             require(keys and keys[0], "Choice question lacks an explicit source answer")
@@ -176,8 +295,8 @@ def classify(lines, answer_lines, allow_ungraded=False):
 
 def auto_regions(page, size, words, has_graphics, current):
     rows = lines_from(words, size[0])
-    require(rows and not has_graphics, "Image, drawing, table or scan; mark page regions from the source")
-    require(not any(row[3] for row in rows), "Possible columns or table; mark page regions")
+    require(rows and not pdf_tables.manual(has_graphics), "Image, drawing, table or scan; mark page regions from the source")
+    require(not pdf_tables.unknown_gap(rows, has_graphics), "Possible columns or table; mark page regions")
     regions = []
     for top, bottom, line, _ in rows:
         require(not GROUP.search(line), "Shared question material; mark a shared region and question numbers")
@@ -198,6 +317,9 @@ def auto_regions(page, size, words, has_graphics, current):
                                 start=bool(match)))
         regions[-1]["bottom"] = max(regions[-1]["bottom"], bottom)
         regions[-1]["lines"].append(line)
+    for table in pdf_tables.grids(has_graphics):
+        require(any(pdf_tables.contains(r['rect'], table['rect']) for r in regions),
+                "표가 문항이나 정답 경계에 걸립니다. 원문 영역을 확인하세요.")
     return regions, current
 
 
@@ -255,6 +377,8 @@ def planned_regions(specs, size, words, image, *, visual_review=False):
 
 
 def make_question(meta, number, entry, fields):
+    shared = "\n".join(entry["shared"])
+    require(not LEAK.search(shared) and not UNKNOWN.search(shared), "Check answer marks or unreadable text in shared passage")
     doc, source = meta["documentId"], meta["source"]
     year, grade = meta.get("year"), meta.get("grade")
     question = dict(no=f"{doc}-{number}", printedNumber=number, displayNo=number,

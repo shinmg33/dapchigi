@@ -64,6 +64,37 @@ def check_rect(rect, size):
     require(0 <= x < right <= size[0] and 0 <= y < bottom <= size[1], "Region outside page")
 
 
+def validate_tables(q):
+    for zone, layouts in q.get("sourceTables", {}).items():
+        question = zone == "question"
+        require(zone in ("question","explanation") and not (question and q.get("questionSourceAfterAnswer")),
+                "Unexpected or hidden table zone")
+        pages = q["sourcePages"] if question else q["sourceAnswerPages"]
+        text = q["stem"] if question else q.get("learnerExplanation",q["originalAnswerText"])
+        previous = 0
+        for table in layouts:
+            region = table["region"]
+            rect = region["rect"]
+            check_rect(rect,region["size"])
+            require(any(all(region[k]==p[k] for k in ("page","src","size")) and
+                        all(p["rect"][i]<=rect[i]<rect[i+2]<=p["rect"][i+2] for i in (0,1)) for p in pages),
+                    "Table outside its source zone")
+            start,end = table["start"],table["end"]
+            require(type(start) is int and type(end) is int and previous<=start<end<=len(text)
+                    and table["mode"] in ("source","table"), "Invalid table range")
+            previous = end
+            if table["mode"] == "table":
+                rows = table["cells"]
+                require(len(rows)>=2 and len(rows[0])>=2 and all(len(r)==len(rows[0]) for r in rows),
+                        "Invalid table grid")
+                cursor = 0
+                for row in rows:
+                    for a,b in row:
+                        require(type(a) is int and type(b) is int and cursor==a<=b<=end-start, "Invalid table cell")
+                        cursor = b
+                require(cursor==end-start,"Incomplete table grid")
+
+
 def validate(record, root):
     doc = record["documentId"]
     require(record["schemaVersion"] == 1 and re.fullmatch(r"[a-z][a-z0-9-]{0,39}", doc),
@@ -100,6 +131,7 @@ def validate(record, root):
                     a, b = qr["rect"], ar["rect"]
                     require(max(a[0], b[0]) >= min(a[2], b[2]) or max(a[1], b[1]) >= min(a[3], b[3]),
                             f"{q['no']}: answer exposed in question region")
+        validate_tables(q)
         answers = q["answer"]
         require(isinstance(answers, list) and all(type(a) is int and 1 <= a <= len(q["choices"]) for a in answers)
                 and len(answers) == len(set(answers)), f"{q['no']}: invalid answer")

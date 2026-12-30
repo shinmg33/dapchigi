@@ -1,6 +1,6 @@
 'use strict';
 const path=require('node:path'),fs=require('node:fs');
-const {login,decideWith,reviewProfile}=require('./codex.cjs');
+const {login,decideWith,reviewProfile,checkPhotoDecoder}=require('./codex.cjs');
 const {queue,fresh,beforeActivation,legacyReply,defaultLimits}=require('./queue.cjs');
 const C=require('../../content-core.js');
 const root=path.resolve(__dirname,'../..');
@@ -187,6 +187,7 @@ function observeReviews(save,prior={}){
 async function start(){
   login();
   reviewProfile();
+  if(!checkPhotoDecoder())throw Error('image-integrity');
   if(process.env.FIRESTORE_EMULATOR_HOST)throw Error('unexpected-emulator');
   const {Firestore,FieldValue,Timestamp}=require('@google-cloud/firestore');
   const db=new Firestore({projectId:'dapchigi-shinmg33'});
@@ -201,6 +202,8 @@ async function start(){
   const daily=limit('SCH_REVIEW_DAILY',defaultLimits.daily);
   const perUser=limit('SCH_REVIEW_PER_USER',defaultLimits.perUser);
   const decide=decideWith(undefined,undefined,media);
+  const cache=fs.existsSync(path.join(__dirname,'pc-cache.enabled'));
+  if(cache)process.env.SCH_PC_CACHE='1';
   const prepare=process.env.SCH_PC_CACHE==='1'?require('./pc-bank.cjs').prepare:null;
   const file=path.resolve(root,'../review-outcomes.json');
   let prior;
@@ -214,7 +217,9 @@ async function start(){
     daily,perUser,onOutcome});
   const send=await require('./alerts.cjs').setup(db);
   const since=await worker.start();
+  await db.doc('reviewControl/reportPhotos').set({enabled:true,at:FieldValue.serverTimestamp()});
   const stop=watch(db,worker,since,send,()=>{
+    if(cache)fs.writeFileSync(path.join(__dirname,'pc-cache.ready'),fs.readFileSync(path.join(__dirname,'pc-cache.enabled')));
     console.log('Listening for new SCH library reports since '+since.toDate().toISOString()+
       (includeBacklog?' and earlier open or reply-only reports.':'.'));
     if(process.send)process.send({state:'ready',daily,perUser});
@@ -223,7 +228,7 @@ async function start(){
 }
 if(require.main===module&&process.send)process.once('disconnect',()=>process.exit(1));
 if(require.main===module)start().catch(e=>{
-  const known=['codex-login','codex-model','quota-config','question-release','unexpected-emulator','dot-config'];
+  const known=['codex-login','codex-model','quota-config','question-release','unexpected-emulator','dot-config','image-integrity'];
   console.error('Startup failed:',known.includes(e.message)?e.message:(e.code||'check Firestore credentials or network'));
   process.exit(1);
 });
