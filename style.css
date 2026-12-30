@@ -367,6 +367,10 @@ main { max-width: 900px; margin: 16px auto 80px; padding: 0 16px; }
 .choice-media img { position: absolute; display: block; height: auto; max-width: none; }
 .choice-media.media-unavailable { display: flex; align-items: center; padding: 8px; color: var(--muted); background: var(--card); font-size: .8125rem; }
 .choice-with-media { display: grid; grid-template-columns: minmax(0,1fr) 52px; align-items: start; gap: 8px; }
+.choices.picture-choices { grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); }
+.picture-choices .choice { align-items: center; }
+.picture-choices .choice-content > [data-hl-zone] { display: none; }
+.picture-choices .choice-media { width: min(100%,calc(210px * var(--media-ratio))); margin-inline: auto; }
 .choice-zoom { min-width: 44px; min-height: 44px; padding: 8px; color: var(--accent); }
 .choice-missing { display: block; font-size: .8125rem; color: var(--muted); }
 .ai-generated-explanation, .related-source-explanation { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 8px; }

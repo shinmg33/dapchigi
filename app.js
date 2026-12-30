@@ -293,7 +293,7 @@
     if(!groupedStudy())return list;
     return window.SCHContentCore.collapseOccupational(list,sameExams,hasAttempt,preferred,linkedQuestion);
   }
-  const uniqueExams=items=>window.SCHContentCore.collapseOccupational(items,sameExams,hasAttempt);
+  const uniqueExams=items=>window.SCHContentCore.collapseOccupational(items.filter(q=>!fragmentOf(q)),sameExams,hasAttempt);
   function completion(items){
     const unique=uniqueExams(items),total=unique.length;
     const solved=unique.filter(q=>sameExams.has(q)?completedExam(q):!!record(q)).length;
@@ -301,11 +301,12 @@
   }
   function examDetails(kind,label,rows){
     const count=rows.length;
-    const frequency=count>=3?'frequent':count===2?'repeated':'single';
+    if(count<2)return null;
+    const frequency=count>=3?'frequent':'repeated';
     return el('details',{class:'exam-history '+kind,'data-frequency':frequency},[
       el('summary',{},[
         label ? el('span',{},label) : null,
-        count>1 ? el('strong',{},count+'회 기출') : null,
+        el('strong',{},count+'회 기출'),
       ]),
       el('ul',{},rows)
     ]);
@@ -322,9 +323,11 @@
   }
   // The labels below are citations within their predecessor's answer
   // box. Keep their IDs reachable for saved links, records and later edits.
-  const answerFragments=new Set(['uro:235','uro:266','uro:285','uro:301','uro:327','uro:329','uro:352']);
+  const answerFragments=new Set(['uro:235','uro:266','uro:285','uro:301','uro:327','uro:329','uro:352',
+    'os:pdf-0237','eye:pdf-0270']);
   const fragmentOf=item=>!item.adminCorrection&&(item.answerFragment||answerFragments.has(itemKey(item)));
-  const continuedAnswer=item=>answerFragments.has(item.sid+':'+(Number(item.no)+1));
+  const adjacentNo=(item,offset)=>String(item.no).replace(/\d+$/,n=>String(Number(n)+offset).padStart(n.length,'0'));
+  const continuedAnswer=item=>answerFragments.has(item.sid+':'+adjacentNo(item,1));
   const readingState=(id,history)=>history?.concepts.has(id)?null:window.SCHConcepts?.state(id);
   function matches(item,history) {
     if(excludedFromStudy(item))return false;
@@ -1050,13 +1053,12 @@
     // A second PDF may be another copy of the same exam. Only distinct
     // papers add to the full count, even when a year or grade is selected.
     const extra=(item.otherPapers||[]).filter(p=>p.source!==item.source);
-    if(!tags.length && !extra.length)return null;
+    if(tags.length<2 && !extra.length)return null;
     const current=selectedExam(item);
-    if(tags.length===1 && !extra.length && !current)return null;
     const format=t=>[t.year+'년',t.grade && t.grade+'학년',t.number?t.number+'번':'번호 미상'].filter(Boolean).join(' ');
     const labels=tags.length?tags.map(format):[item.source];
     labels.push(...extra.map(p=>p.source));
-    return examDetails('exam-papers',current && format(current),labels.map(text=>el('li',{},text)));
+    return examDetails('exam-papers',current && format(current),[...new Set(labels)].map(text=>el('li',{},text)));
   }
 
   function renderOx(item,rec,showAnswer) {
@@ -1228,6 +1230,9 @@
 
   function appendChoices(card,{item,original,editedChoices,ox,ungraded,manual,rec,multi,graded,showAnswer,selection}){
     const list = el("ol", { class: "choices" });
+    const picturesOnly=item.choiceMedia && item.choices.every((text,i)=>Study.blankChoice(item,i+1)||
+      (item.choiceMedia[i+1] && [`그림 ${CIRCLED[i]}`,`사진 ${CIRCLED[i]}`].includes(text)));
+    if(picturesOnly)list.classList.add('picture-choices');
     if(item.choiceLabels && multi && !graded)card.append(el('div',{class:'letter-guide'},[
       el('strong',{},'복수 선택 · 2개 이상 고르기'),
       el('span',{class:'letter-count',role:'status'},'')
@@ -1270,7 +1275,7 @@
     if (list.childElementCount) card.append(list);
     if(fragmentOf(item))card.append(el('div',{class:'linked-question-notice'},[
       '앞 문항의 해설에서 나뉜 부분입니다. ',
-      el('a',{href:'?subject='+item.sid+'&question='+(Number(item.no)-1)},'원래 문항으로 이동')
+      el('a',{href:'?subject='+item.sid+'&question='+adjacentNo(item,-1)},'원래 문항으로 이동')
     ]));
     const protectedSource = item.questionSourceAfterAnswer || item.sourceCombined || item.sourcePageFallback;
     const preview = manual && !showAnswer && protectedSource;
@@ -2018,7 +2023,7 @@
     $('#studyScope').textContent=scope; $('#studyScope').title=scope;
     updateAccountStats();
     const items = scopeItems();
-    const scopeQuestions = groupedStudy() ? uniqueExams(items) : items;
+    const scopeQuestions = groupedStudy() ? uniqueExams(items) : items.filter(q=>!fragmentOf(q));
     const recs = scopeQuestions.map(it => record(it)).filter(Boolean);
     const ok = recs.filter((r) => r.ok).length;
     const pct = recs.length ? Math.round((ok / recs.length) * 100) : 0;

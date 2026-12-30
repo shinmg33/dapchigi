@@ -14,9 +14,21 @@ test('ordinary and incomplete groups do not assume peers or invent a shared stem
     const index=new Map(subject.items.map(item=>[item.no,item]));
     for(const item of subject.items){
       const group=sharedPrompt(item,no=>index.get(no));
-      if(group)for(const peer of group.peers)assert.ok(peer.stem.startsWith(group.common+'다음 중'));
+      if(group)for(const peer of group.peers){
+        assert.ok(peer.stem.startsWith(group.common));
+        assert.match(peer.stem.slice(group.common.length),/^(다음 중|이 환자에 대한 설명으로)/);
+      }
     }
   }
+});
+test('the three spine variants preserve their own prompts and the unresolved answer',()=>{
+  const index=new Map(subjects.find(s=>s.id==='os').items.map(q=>[q.no,q]));
+  const study=sharedPrompt(index.get('pdf-0225'),no=>index.get(no));
+  assert.match(study.common,/구해면체/);
+  assert.deepEqual(study.peers.map(q=>q.stem.slice(study.common.length)),
+    ['맞는','맞는','틀린'].map(word=>'이 환자에 대한 설명으로 '+word+' 것은?'));
+  assert.deepEqual(study.peers.map(q=>q.answer),[[4],[],[5]]);
+  assert.equal(study.peers[1].manualReview,true);
 });
 test('four transfusion variants keep the original slots, crop boundaries and answer counts',()=>{
   const index=new Map(subjects.find(s=>s.id==='an').items.map(q=>[q.no,q]));

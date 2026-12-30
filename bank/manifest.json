@@ -90,13 +90,13 @@
       "id": "an",
       "title": "마취통증의학 (2026 원문)",
       "count": 373,
-      "sha256": "26307abacafa18360101287ecb87d002a617a6817fadfa5e31fbcca6f47b196f"
+      "sha256": "5119eb961b54fefbec5171c9d8b5135efe05da9d3a77fe49e5336d6300f62b14"
     },
     {
       "id": "eye",
       "title": "안과학 (2026 원문)",
       "count": 462,
-      "sha256": "52bc6eaf4f8e40b4cb648e92de9e5e9daa6d4de39540a01dead193a0f510a2da"
+      "sha256": "dda25e2f3a9cde1daf2f82a25488c622f17c43ff3e7b67697608a61ba636f11a"
     },
     {
       "id": "lm2",
@@ -120,7 +120,7 @@
       "id": "os",
       "title": "정형외과학 (2026 원문)",
       "count": 379,
-      "sha256": "0f1404fe86f40d8646d267d4f899b346c8f12d3e2fb8d94fb84384d9d666eac5"
+      "sha256": "9ef3be4094c5ef508fab8fe1431c7f2926778cb8ffb1e5080561606cb684447e"
     },
     {
       "id": "path_cheonan1",
@@ -143,10 +143,17 @@
   ],
   "sourcesSha256": "09e14186e444ce80a59fc589b8d67ba0b0a91a4fb337874dcd9ae56748accfc5",
   "revisions": {
+    "an~pdf-0072": 1,
     "an~pdf-0195": 1,
     "an~pdf-0196": 1,
     "an~pdf-0197": 1,
-    "an~pdf-0198": 1
+    "an~pdf-0198": 1,
+    "an~pdf-0230": 1,
+    "eye~pdf-0293": 1,
+    "eye~pdf-0417": 1,
+    "os~pdf-0139": 1,
+    "os~pdf-0192": 1,
+    "os~pdf-0201": 1
   },
-  "bundleSha256": "effe125f6df7bca04efb5e7f93306989d51bfffbf0f93db51b78b47b108053bb"
+  "bundleSha256": "f32616563a96b22031c317a49a1f8c26a8cd4ea522828dc660f09bb8dfdb5a33"
 }
