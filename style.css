@@ -85,7 +85,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  max-width: 900px;
+  width: min(900px, 100% - 24px);
   margin: 6px auto 0;
   padding: 4px 6px 4px 12px;
   color: var(--text);
