@@ -313,7 +313,20 @@ main { max-width: 900px; margin: 16px auto 80px; padding: 0 16px; }
 .source-clip { position: relative; overflow: hidden; display: block; width: 100%; padding: 0; background: white; cursor: zoom-in; }
 .source-clip img { position: absolute; height: auto; max-width: none; margin: 0; border-radius: 0; }
 .structured-stem { white-space: pre-line; }
-.source-bullet-lead { white-space: nowrap; }
+.source-bullet-lead { display: inline-block; white-space: nowrap; }
+.pdf-space { white-space: normal; }
+.pdf-glyph::before { content: attr(data-symbol); }
+.pdf-glyph:has(mark) { background: var(--mark, #ffda7380); }
+.pdf-tight, .pdf-original-label { display: none !important; }
+.choice-content > span[data-hl-zone], .source-explanation, .stem {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.explain .pdf-plate { margin: 2px 0; }
+.explain .pdf-plate::after { display: none; }
+.explain .pdf-plate .source-clip { border-radius: 0; }
+.explain .admin-correction { padding: 0; margin: .5rem 0; border: none; }
 .source-table-block { margin: 16px 0; max-width: 100%; min-width: 0; white-space: normal; font-weight: 400; }
 .source-table-scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
 .source-table { width: 100%; border-collapse: collapse; font-size: .875rem; line-height: 1.6; text-align: left; }

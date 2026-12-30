@@ -1,6 +1,6 @@
 {
   "name": "dapchigi",
-  "version": "2.6.0",
+  "version": "2.6.1",
   "private": true,
   "scripts": {
     "bank:check": "python tools/prepare_bank.py",

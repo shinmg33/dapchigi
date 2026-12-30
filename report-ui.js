@@ -903,15 +903,14 @@
         pending.add(key(r));busy=true;
         fields.inert=true;back.disabled=send.disabled=find('#rfClose').disabled=true;
         status.textContent=direct?'문항을 저장하고 있어요.':'보내는 중…';
-        const saved=proposal?await api.publishReporterEdit(r,patch,revision):
-          direct?await api.editQuestion(q,patch,revision,r.uid,author):
-          await api.followUp(r,text,patch);
+        if(proposal)await api.publishReporterEdit(r,patch,revision);
+        else if(direct)await api.editQuestion(q,patch,revision,r.uid,author);
+        else await api.followUp(r,text,patch);
         if(feedback?.dialog!==formDialog)return;
         if(direct){
           sent=true;send.hidden=back.hidden=find('#rfPrivacy').hidden=true;
           find('#rfTitle').textContent='문항에 반영했어요';
-          find('#rfHelp').textContent=proposal?'승인한 수정안을 '+saved+'판에 반영하고 제보를 완료했어요.':
-            author+'님이 직접 수정한 '+saved+'판입니다. 변경한 내용은 아래에서 확인하세요.';
+          find('#rfHelp').textContent=proposal?'제보 처리가 완료됐어요.':'';
           status.textContent='저장 완료';fields.scrollTop=0;
           find('#rfClose').textContent=proposal?'결과로 돌아가기':'수정한 문항 보기';
           return;
@@ -1330,7 +1329,7 @@
         '띄어쓰기를 고친 초안이에요. 승인하기 전까지 문항은 그대로예요.':
         '해설 끝에 붙은 보기를 분리한 초안이에요. 원문과 비교해 승인하거나 관리자 확인을 기다려 주세요.';
       const applied=appliedFor(r);
-      if(applied&&!offline)get('.rp-description').textContent=r.appliedRevision+'판에 반영된 항목  '+changedFields(applied)+' · 현재 문항은 이후에 다시 수정됐을 수 있어요.';
+      if(applied&&!offline)get('.rp-description').textContent=changedFields(applied)+' 반영 완료';
       actions(r,get('.rp-tools'));
       showComparison(r);
       history(r,get('.rp-history'));

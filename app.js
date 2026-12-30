@@ -81,6 +81,8 @@
 
   let filter = Preferences.valid("app","filter",prefs.filter) ? prefs.filter : "all";
   let scopeAll = prefs.scopeAll === true;
+  // The return route belongs to this tab, not to the synced study preferences.
+  let collectionReturn = null;
   let attemptedHere = new Set();
   let retrying = new Set();
   let query = typeof prefs.query === "string" ? prefs.query.slice(0,500) : "";
@@ -170,7 +172,12 @@
     for(const [name,fallback]of Object.entries(defaults))if(studySettings()[name]!==fallback)params.set(name,String(studySettings()[name]));
     params.set('view',prefs.view);
     const next=location.pathname+'?'+params+location.hash;
-    if(next!==location.pathname+location.search+location.hash)history.replaceState(history.state,'',next);
+    if(next!==location.pathname+location.search+location.hash || !!history.state?.collectionReturn!==!!collectionReturn){
+      const state={...history.state};
+      if(collectionReturn)state.collectionReturn=collectionReturn;
+      else delete state.collectionReturn;
+      history.replaceState(state,'',next);
+    }
   }
   function applyRemotePreferences(map, reset=false) {
     const clean=Preferences.clean(map), values=clean.app;
@@ -492,16 +499,15 @@
     return math.restore(out.join(""));
   }
 
-  function renderReadableText(text) {
+  function renderReadableText(text,formulaItem) {
     const fragment = document.createDocumentFragment();
-    // PDF extraction can place a list marker on its own line. Collapse only
-    // that gap visually; keep the original characters for saved highlights.
-    const bullets = /(^|\n)([ \t]*[•●◦▪▫‣])([ \t]*\r?\n(?:[ \t]*\r?\n)*[ \t]*)([^\s•●◦▪▫‣])/gu;
     let cursor = 0;
-    for (const match of text.matchAll(bullets)) {
-      fragment.append(text.slice(cursor,match.index), match[1],
-        el('span', {class:'source-bullet-lead'}, match[2]+match[3]+match[4]));
-      cursor = match.index+match[0].length;
+    const math=/\\[([]|\$/.test(text)?SCHMath.tokens(text):[];
+    if(formulaItem)math.push(...SCHMath.changes(formulaItem,'explanation',text));
+    for (const [start,end,kind] of SCHPdfReading.ranges(text)) {
+      if(math.some(t=>t.start<end&&start<t.end))continue;
+      fragment.append(text.slice(cursor,start),el('span',{class:kind},text.slice(start,end)));
+      cursor=end;
     }
     fragment.append(text.slice(cursor));
     return fragment;
@@ -509,25 +515,32 @@
 
   // Layout offsets use Unicode code points. Keep every original text character
   // in the DOM so existing highlight ranges still refer to the same content.
-  function renderTableText(text, layouts) {
+  function renderTableText(text, layouts, answer, formulaItem) {
     const chars = Array.from(text), fragment = document.createDocumentFragment();
     let cursor = 0;
+    if(answer){
+      const prefix=SCHPdfReading.duplicateHeader(text,answer);
+      if(prefix && prefix <= (layouts?.[0]?.start ?? chars.length)){
+        fragment.append(el('span',{class:'pdf-original-label','aria-hidden':'true'},text.slice(0,prefix)));
+        cursor=prefix;
+      }
+    }
     for (const layout of layouts || []) {
-      fragment.append(renderReadableText(chars.slice(cursor, layout.start).join('')));
+      fragment.append(renderReadableText(chars.slice(cursor, layout.start).join(''),formulaItem));
       const raw = chars.slice(layout.start, layout.end);
       const block = el('div', {class:'source-table-block'});
       if (layout.mode === 'source') {
         const retained=el('span', {class:'table-retained-text', 'aria-hidden':'true'}, raw.join(''));
         const figure=renderSourceFigure(layout.region, layout.diagram?'원문 도식 · '+layout.region.diagramAlt:'원문 표');
-        if(layout.diagram){
-          block.classList.add('source-diagram');
-          figure.querySelector('img').addEventListener('error',()=>{
-            figure.remove();
-            retained.classList.remove('table-retained-text');
-            retained.removeAttribute('aria-hidden');
-            block.classList.remove('source-table-image','source-diagram');
-          },{once:true});
-        }
+        if(layout.plate)block.classList.add('pdf-plate');
+        if(layout.diagram)block.classList.add('source-diagram');
+        figure.querySelector('img').addEventListener('error',()=>{
+          figure.remove();
+          retained.classList.remove('table-retained-text');
+          retained.removeAttribute('aria-hidden');
+          block.classList.remove('source-table-image','source-diagram','pdf-plate');
+          layout.onError?.();
+        },{once:true});
         block.append(retained,figure);
         block.classList.add('source-table-image');
       } else {
@@ -556,7 +569,7 @@
       }
       fragment.append(block); cursor = layout.end;
     }
-    fragment.append(renderReadableText(chars.slice(cursor).join('')));
+    fragment.append(renderReadableText(chars.slice(cursor).join(''),formulaItem));
     return fragment;
   }
 
@@ -929,7 +942,7 @@
         prev.disabled = page === 1; next.disabled = page === doc.pages.length;
       };
       input.addEventListener('change',()=>change(input.value));
-      details.append(el('p', {class:'source-label'}, '잘리지 않은 전체 페이지입니다. 표·사진과 다음 페이지의 이어지는 해설을 확인할 수 있습니다.'),
+      details.append(
         el('div', {class:'source-navigation'}, [prev, input, el('span',{},`/ ${doc.pages.length}쪽`), next]), imageButton);
       change(page);
     });
@@ -1076,6 +1089,9 @@
     for(const field of card.querySelectorAll('.source-explanation'))SCHMath.render(field,item,'explanation');
     for(const field of card.querySelectorAll('.ox-question,[data-hl-zone="shared-case"],.previous-question'))SCHMath.render(field);
     SCHProofreading.paint(card, item, SCHMath.walker);
+    for(const field of card.querySelectorAll('.source-explanation,.stem-zone,.choice-content,.shared-case')){
+      SCHPdfReading.symbols(field);
+    }
     applyCardHighlights(card, item);
     return card;
   }
@@ -1126,10 +1142,11 @@
       }}, '학습 목록으로 돌아가기'),
     ]));
     if (ungraded) card.append(el('p',{class:'source-label question-notice'},item.stemMissing
-      ? '발문이 없어 자동 채점하지 않습니다. 복원된 자료는 참고용입니다.'
-      : '정답이 확정되지 않아 자동 채점하지 않습니다. 해설을 확인해 주세요.'));
-    else if (item.questionNotice && !editedStem && !editedChoices) card.append(el('p', {class:'source-label question-notice'}, item.questionNotice));
-    if (staleGrading(item)) card.append(el('p', {class:'source-label grading-revised'}, '지문, 보기 또는 채점 기준이 바뀐 문항입니다. 이전 학습 기록은 보관되어 있으며, 현재 기준으로 다시 풀 수 있습니다.'));
+      ? '발문 누락 · 채점 보류'
+      : '정답 미확정 · 채점 보류'));
+    else if (item.questionNotice && !editedStem && !editedChoices &&
+      !/(?:발문을 정리했습니다|일부 보기는 원문 해설에 따라 복원되어 있습니다|어떤 회차의 보기인지는 구분되지 않습니다)/.test(item.questionNotice)) card.append(el('p', {class:'source-label question-notice'}, item.questionNotice));
+    if (staleGrading(item)) card.append(el('p', {class:'source-label grading-revised'}, '문항 변경 · 다시 풀 수 있습니다.'));
   }
 
   function appendQuestionFigures(card,item){
@@ -1176,7 +1193,7 @@
       const media=item.choiceMedia?.[n], missing=item.choiceMediaMissing?.includes(n);
       const zone = editedChoices && original.choices[i] !== text
         ? `admin-ch-${i}-${window.SCHContentCore.readingId(text)}` : choiceZone(item,i);
-      const body=el('span',{class:'choice-content'},el("span", { "data-hl-zone": zone, ...(editedChoices ? {class:'structured-stem'} : {}) }, text));
+      const body=el('span',{class:'choice-content'},el("span", { "data-hl-zone": zone, ...(editedChoices ? {class:'structured-stem'} : {}) }, renderReadableText(text)));
       SCHMath.render(body,item,'choice:'+i);
       if(media)body.append(renderChoiceMedia(media,`${n}번 선택지 그림`));
       if(missing)body.append(el('span',{class:'choice-missing'},'원문 사진 미복원'));
@@ -1318,7 +1335,7 @@
     // explanation remains the main text until its contents actually change.
     const showOriginalReview = !editedExplanation && !editedAnswer;
     const editNotes = d ? [
-      d.reason !== '커뮤니티 직접 수정' ? el('p', {class:'source-label'}, d.reason) : null,
+      editedAnswer && d.reason !== '커뮤니티 직접 수정' ? el('p', {class:'source-label'}, d.reason) : null,
       d.references.length ? el('ul', {}, d.references.map(url=>el('li',{},el('a',{href:url,target:'_blank',rel:'noopener noreferrer'},url)))) : null,
     ].filter(Boolean) : [];
     if (editedStem || editedChoices) {
@@ -1342,8 +1359,7 @@
       const old = item.learnerPreviousQuestion;
       const prefix = old.revised ? 'revised-' : '';
       card.append(el('details', {class:'previous-question learner-previous-question'}, [
-        el('summary', {}, '이전 버전의 문제·보기와 형광펜 표시'),
-        el('p', {class:'source-label'}, '원문을 다시 대조하여 위의 문제와 보기를 정리했습니다.'),
+        el('summary', {}, '이전 문제와 형광펜'),
         el('div', {'data-hl-zone':`${prefix}stem`}, renderStem(old.stem)),
         el('ol', {}, old.choices.map((text,i)=>el('li', {'data-hl-zone':`${prefix}ch-${i}`},text))),
       ]));
@@ -1352,7 +1368,6 @@
       const old = item.previousQuestion;
       const previous = el('details', {class:'previous-question'}, [
         el('summary', {}, '정리 전 문제·보기와 기존 형광펜 표시'),
-        el('p', {class:'source-label'}, '문제와 해설이 섞였던 정리 전 내용입니다. 위의 정리된 문제로 학습하세요.'),
         el('div', {'data-hl-zone':'stem'}, renderStem(old.stem)),
         el('ol', {}, old.choices.map((text,i)=>el('li', {'data-hl-zone':`ch-${i}`},text))),
       ]);
@@ -1384,22 +1399,23 @@
         ? `정답: ${item.choiceLabels?Reviewed.names(item,item.answer):item.answer.map(n=>CIRCLED[n-1] || n).join(', ')}` : ungraded ? '채점 제외 · 정답 미확정' : '원문 해설에서 답을 확인하세요.'),
     ]);
     if (editedExplanation) {
-      const title = d.editorName ? '커뮤니티 직접 수정' : '정정 해설';
       expWrap.append(el('section', {class:'admin-correction'}, [
-        el('strong', {}, `${title} · ${d.revision}판`),
-        ...editNotes,
-        el('div', {class:'source-explanation', 'data-hl-zone':`admin-explain-${d.revision}`}, renderReadableText(d.explanation)),
+        ...(editNotes.length ? [el('details',{class:'previous-question'},[el('summary',{},'근거 보기'),...editNotes])] : []),
+        el('div', {class:'source-explanation', 'data-hl-zone':`admin-explain-${d.revision}`}, renderTableText(d.explanation,[],item.answer)),
       ]));
     }
-    if (showOriginalReview && item.answerResolution) expWrap.append(el('div', {class:'answer-resolution'}, [
-      el('strong', {}, item.answer.length ? '채점 기준 검토' : '원문 확인이 필요한 문항'),
-      el('p', {}, item.answerResolution.note),
-    ]));
-    if (showOriginalReview && item.clinicalReview?.note) expWrap.append(el('p', {class:'source-label'}, item.clinicalReview.note));
+    if(showOriginalReview){
+      const note=item.answerResolution?.note;
+      if(note && (!item.answer.length || item.sourceExplanationDisputed || /불일치|오류|상충|논란|정답이 다|복수 정답|이견|잘못|틀렸|정정했습니다/.test(note))){
+        expWrap.append(el('p',{class:'review-caution'},note));
+      }
+      if(/미복원|복원되지|누락|불확실/.test(item.clinicalReview?.note||'')){
+        expWrap.append(el('p',{class:'source-label'},item.clinicalReview.note));
+      }
+    }
     if (showOriginalReview && item.editorialReview) expWrap.append(el('ul', {class:'ai-evidence'}, item.editorialReview.references.map(ref=>el('li',{},el('a',{href:ref.url,target:'_blank',rel:'noopener noreferrer'},ref.title)))));
     if (item.sourceGroup?.length > 1) expWrap.append(el('details', {class:'related-source-explanation grouped-questions'}, [
       el('summary', {}, `같은 원문에 묶인 문제 ${item.sourceGroup.length}개`),
-      el('p', {class:'source-label'}, '현재 문항의 보기와 정답에 맞춰 해설을 구분했습니다. 다른 문항은 각각 풀어볼 수 있습니다.'),
       el('ul', {}, item.sourceGroup.map(part => {
         const target = window.SCHContent.questions.get(window.SCHContentCore.key(item.sid,part.no));
         const label = `${Groups.number(target || part)}번 · ${part.source}`;
@@ -1417,22 +1433,33 @@
       }, `따로 풀기 · ${Groups.number(other)}번 · ${other.source}`)));
     }
     const sourceSection = editedExplanation ? el('details', {class:'related-source-explanation'}, el('summary',{},'정정 전 해설·원문 확인')) : expWrap;
-    if (item.sourceExplanationDisputed) sourceSection.append(el('p',{class:'review-caution'},'원문 해설에 오류가 보고되었습니다. 원문과 함께 확인하세요.'));
+    if (item.sourceExplanationDisputed) sourceSection.append(el('p',{class:'review-caution'},'원문 해설 오류 제보 있음'));
     const sourceBody = item.sourceExplanationDisputed && (!editedAnswer || editedExplanation)
       ? el('details', {class:'related-source-explanation disputed-explanation'}, [el('summary',{},'원문 해설 확인')]) : sourceSection;
-    sourceBody.append(el('p', {class:'source-label'}, item.explanationOrigin || (item.recoveredExplanation ? 'PDF에서 복구한 원문 해설' : '원문 해설')));
+    let restoredPlates=false;
+    const fallbackArt=()=>{ if(restoredPlates){
+      restoredPlates=false;
+      sourceSection.append(el('div',{class:'images'},answerImages.map(src=>renderArtwork(item,true,src))));
+    }};
     const placed=Reviewed.placeDiagrams(sourceText,SCHMath.layouts(item,'explanation',sourceText,answerTables),answerFigures);
     if (sourceText) sourceBody.append(el('div', {class:'source-explanation', 'data-hl-zone':readingZone(item,zone)},
-      renderTableText(sourceText, placed.layouts)));
+      renderTableText(sourceText, placed.layouts, item.answer,item)));
     else if (item.imported && item.bodyHtml) {
       const original = el('div', {'data-hl-zone':'explain', html:item.bodyHtml});
       const text = original.querySelector('.source-explanation');
+      for(const label of original.querySelectorAll('.source-label')){
+        if(label.textContent.trim()==='원문 해설')label.hidden=true;
+      }
       if (text && (item.sourceTables?.explanation?.length || !text.childElementCount)) {
-        text.replaceChildren(renderTableText(text.textContent,SCHMath.layouts(item,'explanation',text.textContent,item.sourceTables?.explanation)));
+        const raw=text.textContent;
+        const plates=SCHPdfReading.originalTables(item,raw,window.DAPCHIGI.sourceDocuments?.[item.sourceDocument]?.pages,answerImages);
+        restoredPlates=!!plates;
+        const layouts=plates?.map(p=>({...p,onError:fallbackArt})) || SCHMath.layouts(item,'explanation',raw,item.sourceTables?.explanation);
+        text.replaceChildren(renderTableText(raw,layouts,item.answer,item));
       }
       sourceBody.append(original);
     }
-    else sourceBody.append(el('p', {class:'source-label'}, '원문에 별도 설명이 없습니다. 아래 원문에서 정답을 확인하세요.'));
+    else sourceBody.append(el('p', {class:'source-label'}, '별도 해설 없음'));
     // Retain marks from the old duplicate only for identical text offsets.
     if (d && !editedExplanation) {
       const source = sourceBody.querySelector('[data-hl-zone]');
@@ -1458,7 +1485,7 @@
     // Answer artwork never goes in the question, even when the answer is revised.
     if(answerCrop)expWrap.append(el('div',{class:'answer-figure corrected-answer-figure'},
       renderSourceFigure(answerCrop,item.no+'번 해설 그림')));
-    if (answerImages.length) {
+    if (answerImages.length && !restoredPlates) {
       const art=el('div',{class:'images'},SCHFigure.distinct(item,true,answerImages).map(src=>renderArtwork(item,true,src)));
       const formulaOnly=['an~pdf-0053','lm2~pdf-0008','lm3~pdf-0016'].includes(window.SCHContentCore.key(item.sid,item.no));
       sourceSection.append(formulaOnly&&SCHMath.changes(item,'explanation',window.SCHContentCore.explanationOf(item)).length
@@ -1496,8 +1523,8 @@
     const fullSource = renderFullSource(item);
     if (fullSource) {
       expWrap.append(fullSource);
-      if(!editedExplanation && isSingle() && (continuedAnswer(item) ||
-        (minimalText && defaultArt && !answerImages.length && !answerFigures.length && item.sourceAnswerPages?.length)))
+      if(!restoredPlates && !editedExplanation && isSingle() && (continuedAnswer(item) ||
+        (minimalText && !item.bodyHtml && defaultArt && !answerImages.length && !answerFigures.length && item.sourceAnswerPages?.length)))
         fullSource.open=true;
     }
     const {editorName,reporterName}=item.adminCorrection||{};
@@ -1735,6 +1762,7 @@
   // Remote record patches never commit a cursor or reset a reading session.
   function transition(action='conditions',options={}){
     if(action==='records')return receiveRecords(options);
+    if(!isCollection(filter)||action==='restore'||action==='filter')collectionReturn=null;
     if(action==='navigate'){
       selectStep(options.step);
       if(options.rebuild){pinnedReading=linkedQuestion=null;rebuildQueue();}
@@ -1953,6 +1981,7 @@
   }
 
   const isCollection=k=>['wrong','twice','saved','ink'].includes(k);
+  const activeCollection=kind=>filter===kind && (scopeAll || !!collectionReturn);
   function inCollection(item,kind){
     if(kind==='ink')return hasInk(item);
     if(kind==='saved')return isSaved(item);
@@ -1964,8 +1993,10 @@
       const kind = button.dataset.collection;
       const count = allItems.filter(item=>inCollection(item,kind)).length;
       button.querySelector('.collection-count').textContent = count;
-      button.classList.toggle('active',scopeAll && filter === kind);
-      button.setAttribute('aria-pressed',String(scopeAll && filter === kind));
+      const active=activeCollection(kind);
+      button.classList.toggle('active',active);
+      button.setAttribute('aria-pressed',String(active));
+      button.title=active?'이전 학습으로 돌아가기':'';
     }
     if (isCollection(filter)) {
       const counts = subjects.map(s => ({subject:s,count:s.items.filter(item=>inCollection(item,filter)).length}));
@@ -1979,28 +2010,75 @@
     }
   }
 
-  function openCollection(kind, sid = '', target=null) {
-    if (sid && !subjectById.has(sid)) return;
-    clearStudyLink();
-    scopeAll = !sid; filter = kind; section = ''; year = ''; gradeFilter = ''; query = '';
-    if (sid) prefs.subject = sid;
+  const collectionFields=['subject','section','year','yearMode','grade','query','filter','scopeAll','sort','view'];
+  function resetCollectionView(){
+    cancelSearch();clearStudyLink();
     queue = []; pos = 0; clearDrafts(); peeked.clear(); attemptedHere.clear(); retrying.clear();
     openMemos.clear(); openAiEdits.clear(); openSourcePanels.clear();
+  }
+
+  function returnFromCollection(){
+    const saved=collectionReturn;
+    const sid=saved?.subject||subject().id;
+    collectionReturn=null;
+    resetCollectionView();
+    scopeAll=false;prefs.subject=sid;
+    filter=saved?.filter||'unsolved';section=saved?.section||'';query=saved?.query||'';
+    year=saved?.year||'';gradeFilter=saved?.grade||'';
+    panelAnchor=saved?.anchor||null;
+    if(saved){
+      yearMode=saved.yearMode;prefs.sort=saved.sort;prefs.view=saved.view;
+      const current=Groups.find(subjects,sid,saved.cursor);
+      if(saved.adjacent && current && !matches(current)){
+        // A just-graded question no longer belongs in the unsolved queue.
+        prefs.pos[sid]=saved.adjacent;panelAnchor=null;
+      }else if(saved.cursor)prefs.pos[sid]=saved.cursor;
+      else delete prefs.pos[sid];
+      readingCard=reading?.get(saved.concept)||null;
+      if(saved.pinned)pinnedReading=readingCard;
+      if(saved.linked)linkedQuestion=current||null;
+    }
+    showCollectionView(collectionFields);
+  }
+
+  function openCollection(kind, sid = '', target=null) {
+    if (sid && !subjectById.has(sid)) return;
+    if(!isCollection(filter)){
+      // Save only navigation. Attempts made during review stay in the live journal.
+      const anchor=panelAnchor||view.anchor();
+      const adjacent=isSingle() && queue[pos] && !linkedQuestion && !readingCard &&
+        (queue.slice(pos+1).find(matches)||queue.slice(0,pos).findLast(matches));
+      collectionReturn={
+        owner:studyOwner,subject:subject().id,section,year,yearMode,grade:gradeFilter,
+        filter,query,sort:prefs.sort,view:prefs.view,cursor:prefs.pos[subject().id],
+        adjacent:adjacent?Groups.cursor(adjacent,subject().id):null,
+        concept:readingCard?.id,pinned:!!pinnedReading,linked:!!linkedQuestion,
+        anchor:{id:anchor.id,part:anchor.part,offset:anchor.offset,scroll:anchor.scroll}
+      };
+    }
+    panelAnchor=null;
+    resetCollectionView();
+    scopeAll = !sid; filter = kind; section = ''; year = ''; gradeFilter = ''; query = '';
+    if (sid) prefs.subject = sid;
     if(target){
       prefs.view='single';year=notebookYear.value;yearMode='since';
-      $('#yearMode').value=yearMode;
       query=notebookSearch.value.trim().toLowerCase();
       queue=[target];
       if(studied(target))linkedQuestion=target;
       if(!$('#studyControls').hidden)$('#toggleBar').click();
       if(!$('#appSettings').hidden)$('#toggleSettings').click();
     }
+    showCollectionView(['subject','section','year','grade','query','filter','scopeAll',...(target?['yearMode','view']:[])]);
+  }
+
+  function showCollectionView(fields){
+    session.engage();
     $('#subject').value = subject().id;
     $('#activeSubjPill').textContent = shortTitle(subject().title);
     document.title = `SCH library · ${shortTitle(subject().title)}`;
+    $('#yearMode').value=yearMode;$('#sort').value=prefs.sort;
     $('#search').value = query;
-    fillSections(); fillYears(); fillGrades(); transition();
-    commitPreferences(['subject','section','year','grade','query','filter','scopeAll',...(target?['yearMode','view']:[])]);
+    fillSections(); fillYears(); fillGrades(); transition('collection',{fields});
     window.scrollTo({top:0});
   }
 
@@ -2524,6 +2602,8 @@
       else if(name==='grade')gradeFilter=value;else if(name==='filter')filter=value;else if(name==='scopeAll')scopeAll=value;
       else if(name==='query')query=value;else prefs[name]=value;
     }
+    const origin=history.state?.collectionReturn;
+    if(isCollection(filter)&&origin?.owner===studyOwner&&subjectById.has(origin.subject))collectionReturn=origin;
     const requested=reading?.get(urlParams.get('concept'));
     if(requested && subject().items.some(q=>q.sid===requested.sid)){
       prefs.view='single';scopeAll=false;readingCard=requested;
@@ -2672,7 +2752,11 @@
       for (const b of $('#filters').querySelectorAll('[data-filter]')) b.classList.toggle("active", b === btn);
       transition('filter',{fields:['filter','scopeAll','subject','section']});
     });
-    document.querySelectorAll('[data-collection]').forEach(button => button.addEventListener('click', () => openCollection(button.dataset.collection)));
+    document.querySelectorAll('[data-collection]').forEach(button => button.addEventListener('click', () => {
+      const kind=button.dataset.collection;
+      if(activeCollection(kind))returnFromCollection();
+      else openCollection(kind);
+    }));
     $('#reviewSubject').addEventListener('change', e => openCollection(filter,e.target.value));
     $('#leaveCollection').addEventListener('click', () => { const sid = subject().id; filter = 'all'; selectSubject(sid); });
 
@@ -3462,7 +3546,7 @@
     resetTutor();clearDrafts();peeked.clear();attemptedHere.clear();retrying.clear();
     openMemos.clear();openAiEdits.clear();aiDrafts.clear();openSourcePanels.clear();
     dirtyCards.clear();dirtyList=false;contentUpdates.clear();reviewFilterChanged=false;
-    cancelSearch();panelAnchor=null;session.reset();
+    cancelSearch();panelAnchor=null;collectionReturn=null;session.reset();
     $('#resumeRemote').hidden=true;
   }
   function receiveRecords(snapshot){

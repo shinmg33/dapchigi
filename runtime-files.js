@@ -73,6 +73,7 @@ self.SCH_RUNTIME = [
   "runtime-files.js",
   "study-session.js",
   "study-view.js",
+  "pdf-reading.js",
   "study-features.js",
   "ui-common.css",
   "admin-nav.js"

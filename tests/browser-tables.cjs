@@ -1,10 +1,17 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const base=process.env.DAPCHIGI_BASE_URL||'http://127.0.0.1:8770/dapchigi/';
-const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../data.js'),'utf8').replace(/^window\.DAPCHIGI = /,'').replace(/;\s*$/,''));
+const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../question-bank.js'),'utf8').replace(/^window\.DAPCHIGI = /,'').replace(/;\s*$/,''));
 const subjects=data.subjects.map(s=>({...s,items:s.items.filter(q=>q.sourceTables)})).filter(s=>s.items.length);
-const fixture={...data,subjects};
+const fixture={...data,subjects,count:subjects.reduce((n,s)=>n+s.items.length,0)};
 const oldStemText=stem=>stem.split(' / ').map(p=>p.includes(' | ')?p.split(' | ').map(c=>c.trim()).join(''):p).join('');
+// Match the application's offset walker: exclude typeset copies, retain raw math.
+const highlightText=root=>root.evaluate(el=>{
+ const walker=SCHMath.walker(el);let text='';
+ for(let node=walker.nextNode();node;node=walker.nextNode())text+=node.nodeValue;
+ return text;
+});
+const displayUnits=text=>require('../formula.js').plain(text);
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
  try{
@@ -21,17 +28,23 @@ const oldStemText=stem=>stem.split(' / ').map(p=>p.includes(' | ')?p.split(' | '
    if(process.env.SCH_LIVE_TABLE_TEST&&!['an:pdf-0215','ob:436','pm:772','os:pdf-0213','an:pdf-0068'].includes(s.id+':'+q.no))continue;
    await open(s.id,q.no);const before=await progress();
    assert.equal(await page.locator('.explain').count(),0,'explanation stays hidden before opening');
-   assert.equal(await page.locator('.stem-zone').textContent(),oldStemText(q.stem),`${s.id}:${q.no} stem highlight offsets`);
+   const display=require('../proofreading.js').display(q);
+   assert.equal(await highlightText(page.locator('.stem-zone')),displayUnits(q.sourceTables.question?.length ? display.stem.replaceAll(' / ','') : oldStemText(display.stem)),`${s.id}:${q.no} stem highlight offsets`);
    assert.equal(await page.locator('.stem-zone .source-table-block').count(),q.sourceTables.question?.length||0);
    await page.getByRole('button',{name:'해설 보기',exact:true}).click();
+   // Three old PM fraction grids were replaced by reviewed KaTeX equations.
+   const equations=q.sid==='pm'&&['813','934','940'].includes(q.no);
    if(q.sourceTables.explanation){
-    const source=q.learnerExplanation||q.questionExplanation||q.recoveredExplanation||q.originalAnswerText;
-    const zone=source?(q.learnerExplanation?'learner-explain':q.questionExplanation?'question-explain':q.recoveredExplanation?'recovered-explain':'source-explain'):'explain';
+    const source=display.learnerExplanation||display.questionExplanation||display.recoveredExplanation||display.originalAnswerText;
+    let zone=source?(q.learnerExplanation?'learner-explain':q.questionExplanation?'question-explain':q.recoveredExplanation?'recovered-explain':'source-explain'):'explain';
+    while(source&&Object.hasOwn(q.priorReading||{},zone))zone='audit-'+zone;
     const expected=source||await page.evaluate(html=>{const n=document.createElement('div');n.innerHTML=html;return n.textContent},q.bodyHtml);
-    assert.equal(await page.locator(`[data-hl-zone="${zone}"]`).textContent(),expected,`${s.id}:${q.no} explanation retains all text`);
-    assert.equal(await page.locator('.explain .source-table-block').count(),q.sourceTables.explanation.length);
+    assert.equal(await highlightText(page.locator(`[data-hl-zone="${zone}"]`)),displayUnits(expected),`${s.id}:${q.no} explanation retains all text`);
+    assert.equal(await page.locator('.explain .source-table-block').count(),equations?0:q.sourceTables.explanation.length,s.id+':'+q.no);
+    if(equations)assert.ok(await page.locator('.explain .katex').count()>=2,'reviewed fractions must render');
    }
    for(const [zone,layouts]of Object.entries(q.sourceTables)){
+    if(equations&&zone==='explanation')continue;
     const blocks=page.locator((zone==='question'?'.stem-zone':'.explain')+' .source-table-block');
     for(let i=0;i<layouts.length;i++){
      const t=layouts[i],block=blocks.nth(i);tables++;

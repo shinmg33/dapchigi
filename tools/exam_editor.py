@@ -29,7 +29,7 @@ PLAIN = re.compile(r'^(?:\[?(?:문항|문제|문|Q)\s*)?([1-9]\d{0,5})\s*(?:번[
 KEY = re.compile(r'^(정\s*답|답안?|answer|key)\s*(?:[):：.]|\s+(?=[①-⑩\d]))\s*(.*)$', re.I)
 SOLUTION = re.compile(r'^(해\s*설|풀이|explanation|solution)\s*[):：.]', re.I)
 MARK = re.compile(r'^(?:[①-⑩]|\(\d+\)|\d+\)|[A-Ja-j가나다라마바사아자차ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊ][.)])\s*(.*)$')
-LEAK = re.compile(r'(?:정답|해설|풀이|답안?|(?<!short )\banswer|solution)\s*[:：]|[✔✓☑✅]|\((?:정답|correct)\)',re.I)
+LEAK = pdf.LEAK
 
 
 def header(line):
@@ -116,9 +116,11 @@ def read_pages(raw, *, replay=None):
                 else:
                     ocr=[] if words else scan_words(image,size)
                 parts, current, wide = suggest(size, words or ocr, current)
-                pages.append(dict(size=size,words=words,webp=data,parts=parts,ocr=ocr,
+                if wide and pdf.pdf_tables.grids(graphics):
+                    wide = pdf.pdf_tables.unknown_gap(pdf.lines_from(words,size[0]), graphics)
+                pages.append(dict(size=size,words=words,webp=data,parts=parts,ocr=ocr,graphics=graphics,
                                   caution='스캔 · 문자 인식' if ocr else '스캔 · 직접 전사' if not words else '다단 또는 표' if wide else
-                                          '그림 또는 서식' if graphics else ''))
+                                          '그림 또는 서식' if pdf.pdf_tables.manual(graphics) else ''))
     except ImportError as exc:
         raise ValueError('PDF 판독기가 필요합니다. 이 PC에서 python -m pip install -r requirements.txt 를 실행하세요.') from exc
     except Exception as exc:
@@ -202,6 +204,7 @@ def group_pages(pages, layout, meta):
                     entry['scans'].append(role)
                 entry[role+'Pages'].append(dict(src=f"assets/sources/{meta['documentId']}/p{i:04d}.webp",
                                               page=i,size=page['size'],rect=r['rect']))
+                pdf.pdf_tables.collect(entry,role,entry[role+'Pages'][-1],page.get('graphics'))
                 if page['caution']:
                     entry['warnings'].append(page['caution'])
     missing = [n for n in meta['numbers'] if not grouped[n]['questionPages']]
@@ -213,13 +216,13 @@ def candidate(n, entry):
     lines, answers = entry['questionDraft'], entry['answer']
     notes = list(dict.fromkeys(entry['warnings']))
     normalized = [re.sub(r'^(\d+)\)\s*',r'(\1) ',l) for l in lines]
-    keys = ['정답: '+m[2] if (m:=KEY.match(l)) else l for l in answers]
+    keys = pdf.answer_rows(['정답: '+m[2] if (m:=KEY.match(l)) else l for l in answers])
     try:
         try:
             fields = pdf.classify(normalized,keys)
         except ValueError:
             fields = pdf.classify(normalized,keys,True)
-    except ValueError:
+    except ValueError as error:
         fields = dict(stem='',choices=[],answer=[])
         for line in (s for l in lines for s in pdf.tokens(l)):
             m = MARK.match(line)
@@ -229,7 +232,25 @@ def candidate(n, entry):
                 fields['choices'][-1]+=' '+line
             else:
                 fields['stem']=(fields['stem']+'\n'+line).strip()
-        notes.append('발문과 보기 경계를 확인하세요.')
+        notes.append({
+            'Unreadable PDF text encoding':'판독되지 않은 기호가 있습니다.',
+            'Missing, mixed, repeated or empty choice labels':'보기 번호의 순서·누락을 확인하세요.',
+            'Repeated choice text':'같은 보기가 반복됩니다.',
+            'Multiple numbered questions in a single region':'두 문항이 한 영역에 있습니다.',
+            'Multiple answer keys in the same source region':'정답이 여러 줄에 표시됩니다.',
+            'Ambiguous or amended answer':'이어지는 정답 또는 정정 표기가 있습니다.',
+            'Answer or explanation marker inside question':'문제 영역에 정답 또는 해설 표시가 있습니다.',
+            'Marked answer in source question or choices':'보기에 정답 표시가 있습니다.',
+            'Explanation references an absent choice':'해설에 보기 수를 넘는 번호가 있습니다. 누락된 보기를 확인하세요.',
+            'Unlabelled line inside choices; verify line wrapping and source labels':'보기 중간에 번호가 없는 줄이 있습니다.',
+        }.get(str(error),'발문과 보기 경계를 확인하세요.'))
+    if entry.get('pdfTables'):
+        notes.append('표 범위와 셀 순서를 확인하세요.')
+    if not entry['sharedPages'] and any(pdf.GROUP.search(l) for l in lines):
+        notes.append('공통 지문과 연결된 문항 번호를 확인하세요.')
+    if fields.get('choices') and len(fields['choices']) < 5 and any(
+            re.search(r'그림|사진|다음 표|[Ff]igure',l) for l in lines):
+        notes.append('그림 또는 표와 보기를 대조하세요.')
     ox = fields.get('oxAnswers') if not entry['scans'] else None
     if not fields['answer'] and not fields.get('shortAnswer') and not ox:
         notes.append('정답을 확정할 수 없어 채점을 보류했습니다.')
@@ -263,6 +284,8 @@ def confirmed(meta, n, entry, edit):
             '선택형은 보기 2~20개, 주관식은 보기 없이 입력하세요.')
     for choice in choices:
         bank.text(choice,'choice',4000)
+    require(isinstance(explanation,str) and not pdf.UNKNOWN.search('\n'.join([edit['stem'],*choices,explanation,*entry['shared']])),
+            '판독되지 않은 문자를 원문과 대조해 수정하세요.')
     require(len({c.strip() for c in choices})==len(choices),'중복된 보기를 확인하세요.')
     require(not LEAK.search('\n'.join([edit['stem'],*choices,*entry['shared']])),
             '지문·공통 지문·보기에 정답이나 해설 표시가 있습니다. 영역과 전사를 확인하세요.')
@@ -286,8 +309,9 @@ def confirmed(meta, n, entry, edit):
     if answer:
         require(entry['answerPages'],'정답 근거 영역을 먼저 지정하세요.')
         def explicit(text):
-            found = [m[2] for l in text.splitlines() if (m:=KEY.match(l))]
-            require(len(found)==1,'명확한 정답 한 줄이 필요합니다. 모호하면 채점을 보류하세요.')
+            rows = pdf.answer_rows(['정답: '+m[2] if (m:=KEY.match(l)) else l for l in text.splitlines()])
+            found = [m[1] for l in rows if (m:=pdf.ANSWER.match(l))]
+            require(len(found)==1 and not pdf.uncertain_key(rows),'명확한 정답 한 줄이 필요합니다. 모호하면 채점을 보류하세요.')
             labels = fields.get('choiceLabels')
             try:
                 return pdf.choice_key(found[0],list(labels) if labels else [str(i+1) for i in range(len(choices))],
@@ -310,6 +334,7 @@ def confirmed(meta, n, entry, edit):
         bank.text(edit['repeat'],'repeat',60)
         bank.text(edit['reason'],'reason',500)
         q['intakeRepeatOf']=dict(no=edit['repeat'],reason=edit['reason'])
+    pdf.pdf_tables.attach(q,entry)
     return q
 
 
