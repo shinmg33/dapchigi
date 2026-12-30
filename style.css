@@ -95,7 +95,9 @@ body {
   word-break: keep-all;
   text-wrap: balance;
 }
-#examNotice button { flex: none; min-height: 36px; color: var(--accent); background: var(--card); }
+#examNotice > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+#examNotice time { font-size: 12px; white-space: nowrap; color: var(--muted); }
+#examNotice button { flex: none; min-height: 44px; color: var(--accent); background: var(--card); }
 
 .active-subj-pill {
   display: inline-block;
