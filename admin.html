@@ -12,6 +12,14 @@
   #reviewConfirm .section-help {margin-top:0}
   #reviewCommit {background:var(--accent);color:var(--bg);font-weight:700;flex:1}
   .admin-page .section-help {line-height:1.6;overflow-wrap:anywhere}
+  #adminSurvey {grid-column:1/-1;scroll-margin-top:1rem}
+  #surveyStatus:empty {display:none}
+  #surveyResponses article {border-top:1px solid var(--line);padding:1rem 0;overflow-wrap:anywhere}
+  #surveyResponses time {font-size:.85rem;color:var(--muted)}
+  #surveyResponses dl {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr));gap:1rem;margin:.55rem 0 0}
+  #surveyResponses dt {color:var(--accent);font-size:.9rem;font-weight:650}
+  #surveyResponses dd {white-space:pre-wrap;line-height:1.6;margin:.25rem 0 0}
+  @media(max-width:800px){.admin-shortcuts #surveyLink {grid-column:1/-1}}
   .admin-report .edit-report {width:100%;margin-block:.6rem;text-align:center;background:var(--accent-soft);color:var(--accent);border-color:transparent}
   .admin-report .reply-form {background:var(--bg);padding:.7rem;border-radius:.7rem}
   .admin-report .reply-form p {margin:0}
@@ -82,6 +90,7 @@
   <a href="#incomingReports">오류 제보</a>
   <a href="#questionSearch">문항 찾기</a>
   <a href="#adminUsage">이용 현황</a>
+  <a id="surveyLink" href="#adminSurvey">시험 설문</a>
 </nav>
 <section id="reviewQueue" tabindex="-1" class="admin-box" aria-labelledby="reviewTitle">
   <div class="review-heading">
@@ -167,7 +176,20 @@
   <div id="correctionPreview" class="admin-preview" hidden></div>
 </form>
 </div>
-<div class="content-buttons"><button type="button" id="reloadCorrection" class="ghost">현재 게시본 다시 불러오기</button><button type="button" id="loadHistory" class="ghost">정정 이력 보기</button></div><div id="correctionHistory" class="admin-history"></div></div></section></div>
+<div class="content-buttons"><button type="button" id="reloadCorrection" class="ghost">현재 게시본 다시 불러오기</button><button type="button" id="loadHistory" class="ghost">정정 이력 보기</button></div><div id="correctionHistory" class="admin-history"></div></div></section>
+<section id="adminSurvey" tabindex="-1" class="admin-box" aria-labelledby="surveyTitle">
+  <div class="usage-head">
+    <h2 id="surveyTitle">시험 설문 응답</h2>
+    <div class="content-buttons">
+      <button id="surveyRefresh" type="button" aria-controls="surveyResponses">응답 보기</button>
+      <button id="surveyClose" type="button" class="ghost" hidden>접기</button>
+    </div>
+  </div>
+  <p id="surveyStatus" class="section-help" role="status"></p>
+  <div id="surveyResponses"></div>
+  <button type="button" id="surveyMore" aria-controls="surveyResponses" hidden>응답 더 보기</button>
+</section>
+</div>
 <section id="adminUsage" tabindex="-1" class="admin-box" hidden aria-labelledby="usageTitle">
 <div class="usage-head"><h2 id="usageTitle">서비스 이용 현황</h2><button id="usageRefresh" type="button">사용량 새로고침</button></div>
 <p id="usageTime" class="section-help" role="status"></p>

@@ -1,0 +1,29 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "examSurvey2026": {
+      ".indexOn": [
+        "submittedAt"
+      ],
+      ".read": "auth != null && auth.token.email_verified == true && root.child('surveyAdmins').child(auth.uid).val() == true && query.orderByChild == 'submittedAt' && query.limitToLast != null && query.limitToLast <= 26",
+      "$uid": {
+        ".read": "auth != null && auth.token.email_verified == true && auth.uid == $uid",
+        ".write": "auth != null && auth.token.email_verified == true && auth.uid == $uid && !data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['feature','inconvenience','submittedAt']) && (newData.child('feature').val().replace(' ','').replace('\\t','').replace('\\r','').replace('\\n','').replace('\u3000','').length > 0 || newData.child('inconvenience').val().replace(' ','').replace('\\t','').replace('\\r','').replace('\\n','').replace('\u3000','').length > 0)",
+        "feature": {
+          ".validate": "newData.isString() && newData.val().length <= 1000"
+        },
+        "inconvenience": {
+          ".validate": "newData.isString() && newData.val().length <= 1000"
+        },
+        "submittedAt": {
+          ".validate": "newData.isNumber() && newData.val() == now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}

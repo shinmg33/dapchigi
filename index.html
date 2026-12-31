@@ -94,6 +94,41 @@
     <progress id="scopeProgress" aria-label="현재 학습 범위에서의 문항 위치" value="0" max="1"></progress>
   </section>
 
+  <dialog id="examSurvey" aria-labelledby="examSurveyTitle" aria-describedby="surveyIntro">
+    <header>
+      <button type="button" id="surveyDismiss" aria-label="설문 닫기" autofocus>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+      </button>
+      <svg class="survey-art" viewBox="0 0 150 120" aria-hidden="true">
+        <g transform="rotate(13 78 60)">
+          <rect x="43" y="17" width="68" height="91" rx="8" fill="#a5c4ff"/>
+          <rect x="36" y="12" width="68" height="91" rx="8" fill="#fff"/>
+          <path d="M50 32h26m-26 11h40M50 76h20m-20 10h31" stroke="#9cb5e6" stroke-width="5" stroke-linecap="round"/>
+          <path d="m52 58 7 6 13-14" fill="none" stroke="#108260" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <path d="M110 35a27 27 0 1 0 0 54 27 27 0 1 0 0-54" fill="#63dfb6"/>
+        <path d="m98 62 8 8 16-17" stroke="#124457" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="m19 18 3 9 9 3-9 3-3 9-3-9-9-3 9-3zM121 5l2 7 7 2-7 2-2 7-2-7-7-2 7-2z" fill="#ffdc86"/>
+      </svg>
+      <span>SCH library · 이용 설문</span>
+      <h2 id="examSurveyTitle">시험 수고하셨습니다!</h2>
+      <p id="surveyIntro">시험을 준비하며 느낀 점을 들려주세요.</p>
+    </header>
+    <form id="examSurveyForm">
+      <label for="surveyFeature"><b>1</b> 어떤 기능이 추가되면 좋을까요?</label>
+      <textarea id="surveyFeature" name="feature" rows="3" maxlength="1000" placeholder="공부할 때 필요했던 기능을 알려주세요."></textarea>
+      <label for="surveyInconvenience"><b>2</b> 사용하면서 어떤 점이 불편했나요?</label>
+      <textarea id="surveyInconvenience" name="inconvenience" rows="3" maxlength="1000" placeholder="어느 화면에서 무엇이 불편했는지 적어주세요."></textarea>
+      <p class="survey-help">한 문항만 답해도 됩니다. 응답은 관리자만 확인합니다.</p>
+      <p id="surveyFeedback" role="status"></p>
+      <footer>
+        <button type="button" id="surveyLater">나중에</button>
+        <button type="submit" id="surveySend">제출하기</button>
+      </footer>
+    </form>
+    <div id="surveyThanks" hidden role="status"><strong>의견 감사합니다!</strong><button type="button" id="surveyFinish">확인</button></div>
+  </dialog>
+
   <dialog id="accountDialog" class="content-dialog" aria-labelledby="accountTitle">
     <div class="content-dialog-head"><h2 id="accountTitle" data-icon="user">내 계정</h2><button id="closeAccount" type="button" class="ghost" autofocus>닫기</button></div>
     <div class="account-tabs" role="group" aria-label="내 계정 메뉴">
@@ -104,6 +139,7 @@
     </div>
     <section id="accountHome">
     <p id="accountOwner"></p>
+    <button type="button" id="surveyOpen" hidden aria-haspopup="dialog">시험 설문 참여하기</button>
     <div id="communityProfile"></div>
     <section class="account-progress" aria-labelledby="accountStudy">
       <div><h3 id="accountStudy"><label class="progress-range"><span id="progressLabel">전체 진도율</span><select id="progressYear" aria-label="진도율 기준 연도"></select></label></h3><strong id="accountPercent" aria-live="polite"></strong></div>
@@ -446,6 +482,7 @@
   <script src="sync-core.js"></script>
   <script src="sync-pages.js"></script>
   <script src="cloud-sync.js"></script>
+  <script src="exam-survey.js"></script>
   <script src="content-core.js"></script>
   <script src="reviewed-bank.js"></script>
   <script src="figure-editor.js"></script>

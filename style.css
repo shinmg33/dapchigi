@@ -80,6 +80,64 @@ body {
 
 .topbar-row + .topbar-row { margin-top: 6px; }
 
+body:has(#examSurvey[open]) { overflow: hidden; }
+#examSurvey {
+  width:min(560px,calc(100vw - 24px)); max-width:100%; max-height:calc(100dvh - 32px);
+  padding:0; margin:auto; border:none; border-radius:20px; color:var(--text); background:var(--card);
+  box-shadow:0 18px 80px #08193650; overflow:auto; overscroll-behavior:contain;
+  --pad:clamp(18px,5vw,32px);
+}
+#examSurvey::backdrop { background:rgba(6,16,35,.62); }
+#examSurvey header {
+  position:relative; overflow:hidden; color:white; padding:26px var(--pad);
+  background:radial-gradient(ellipse at 94% 120%,#4385d7,transparent 55%),linear-gradient(115deg,#12326c,#224d9e);
+}
+#examSurvey header span { display:block; font-weight:650; font-size:14px; color:#c7dcff; }
+#examSurvey h2 { position:relative; font-size:clamp(24px,5.8vw,32px); letter-spacing:-.045em; line-height:1.25; margin:12px 0 8px; color:inherit; }
+#examSurvey header p { margin:0; color:#e1edff; font-size:15px; line-height:1.55; word-break:keep-all; }
+#examSurvey .survey-art { position:absolute; width:21%; right:6%; bottom:9%; }
+#examSurvey #surveyDismiss {
+  position:absolute; top:6px; right:6px; display:grid; place-items:center; color:white;
+  width:44px; height:44px; padding:0; background:transparent; border:none; border-radius:50%;
+}
+#examSurvey #surveyDismiss:hover { background:#ffffff20; }
+#examSurvey #surveyDismiss:focus-visible { outline:2px solid white; outline-offset:-5px; }
+#examSurvey form { padding:24px var(--pad) var(--pad); }
+#examSurvey label { display:flex; align-items:center; gap:9px; margin:0 0 10px; font-size:17px; line-height:1.4; font-weight:650; letter-spacing:-.025em; }
+#examSurvey label b { display:grid; place-items:center; background:var(--accent-soft); color:var(--accent); border-radius:7px; flex:none; width:25px; height:25px; font-size:14px; }
+#examSurvey textarea {
+  display:block; box-sizing:border-box; width:100%; min-height:78px; resize:vertical; margin:0;
+  border:1px solid var(--control-line); border-radius:10px; background:var(--bg);
+  color:var(--text); padding:12px 14px; font:inherit; font-size:16px; line-height:1.55;
+}
+#examSurvey textarea + label { margin-top:21px; }
+#examSurvey textarea::placeholder { color:var(--muted); font-size:14px; }
+#examSurvey .survey-help,#surveyFeedback { margin:13px 0 0; color:var(--muted); font-size:14px; line-height:1.55; word-break:keep-all; }
+#surveyFeedback:empty { display:none; }
+#surveyFeedback[data-error] { color:var(--bad); }
+#examSurvey footer { display:flex; gap:10px; margin:20px 0 0; padding:0; }
+#examSurvey footer button,#surveyFinish { font-size:16px; min-height:48px; border-radius:10px; font-weight:650; }
+#examSurvey #surveyLater { flex:1; color:var(--muted); background:var(--card); border:1px solid var(--line); }
+#examSurvey #surveySend,#examSurvey #surveyFinish { flex:2; color:white; border:1px solid transparent; background:var(--accent-fill); }
+#examSurvey #surveySend:disabled { opacity:.64; }
+#examSurvey [hidden] { display:none; }
+#surveyThanks { text-align:center; padding:var(--pad); }
+#surveyThanks strong { display:block; font-size:21px; margin:4px 0 26px; }
+#surveyFinish { width:100%; }
+#surveyOpen { background:var(--accent-soft); color:var(--accent); margin-bottom:12px; }
+@media(max-width:520px){
+  #examSurvey header { padding-block:21px; }
+  #examSurvey .survey-art { width:76px; bottom:14px; right:10px; }
+  #examSurvey h2 { margin:10px 0; }
+  #examSurvey header p { max-width:74%; font-size:14px; }
+  #examSurvey label { font-size:16px; }
+  #examSurvey form { padding-block:18px; }
+  #examSurvey textarea { height:88px; }
+  #examSurvey .survey-help { font-size:13px; }
+}
+@media(max-width:359px){ #examSurvey .survey-art { display:none; } #examSurvey header p { max-width:none; } }
+@media(max-height:630px){ #examSurvey header p,#examSurvey .survey-art { display:none; } #examSurvey header { padding-block:12px; } }
+
 #examNotice:not([hidden]) {
   display: flex;
   align-items: center;

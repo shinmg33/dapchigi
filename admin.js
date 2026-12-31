@@ -85,9 +85,11 @@
       editorChoices=[];lastStem=originalHash='';$('editAnswers').replaceChildren();$('editorStatus').textContent='';
       baseline=[];$('beforeQuestion').replaceChildren();$('editChanges').textContent='';$('combinedError').textContent='';
       completed=false;reportCursor=null;$('reportsStatus').textContent='';$('moreReports').hidden=true;
+      resetSurvey();
       $('reportsList').replaceChildren();$('correctionHistory').replaceChildren();$('correctionForm').reset();$('correctionPreview').replaceChildren();$('editor').hidden=true;
       watchReviews();
       if(next){search();loadReports();const params=new URLSearchParams(location.search);const selected=api.questions.get(C.key(params.get('subject'),params.get('question')));if(selected)selectQuestion(selected);}
+      if(next&&location.hash==='#adminSurvey')$('adminSurvey').scrollIntoView({block:'start'});
     }
     controls();
   }
@@ -906,6 +908,69 @@
   $('pendingReports').onclick=()=>{if(completed)loadReports(false,false);};
   $('doneReports').onclick=()=>{if(!completed)loadReports(false,true);};
   $('refreshReports').onclick=()=>loadReports();$('moreReports').onclick=()=>loadReports(true);
+  const surveyList=$('surveyResponses'), surveyRefresh=$('surveyRefresh'), surveyMore=$('surveyMore');
+  let surveyRun=0,surveyCursor=null;
+  function resetSurvey(){
+    ++surveyRun;surveyCursor=null;
+    surveyList.replaceChildren();
+    $('surveyStatus').textContent='';
+    surveyMore.hidden=$('surveyClose').hidden=true;
+    surveyRefresh.disabled=surveyMore.disabled=false;
+    surveyRefresh.textContent='응답 보기';
+  }
+  function surveyCard({submittedAt,feature,inconvenience}){
+    const entry=node('article'), answers=node('dl');
+    for(const [label,value] of [['추가되었으면 하는 기능',feature],['불편했던 점',inconvenience]]){
+      const pair=node('div');
+      pair.append(node('dt',label),node('dd',value||'미응답'));
+      answers.append(pair);
+    }
+    entry.append(node('time',new Date(submittedAt).toLocaleString('ko-KR')),answers);
+    return entry;
+  }
+  async function loadSurvey(more=false){
+    if(!identity||!api.state.admin||api.auth.currentUser?.uid!==identity||surveyRefresh.disabled)return;
+    const run=++surveyRun, size=25;
+    const current=()=>run===surveyRun&&api.state.admin&&api.auth.currentUser?.uid===identity;
+    $('surveyClose').hidden=false;
+    surveyRefresh.disabled=surveyMore.disabled=true;
+    $('surveyStatus').textContent='응답 확인 중…';
+    try{
+      if(!navigator.onLine)throw Error('offline');
+      let query=firebase.database().ref('examSurvey2026').orderByChild('submittedAt');
+      if(more&&surveyCursor)query=query.endBefore(surveyCursor.submittedAt,surveyCursor.key);
+      const snapshot=await query.limitToLast(size+1).get();
+      if(!current())return;
+      const entries=[];
+      snapshot.forEach(child=>{entries.push({key:child.key,data:child.val()});});
+      const rows=entries.reverse().slice(0,size);
+      const cards=rows.map(row=>surveyCard(row.data));
+      if(more)surveyList.append(...cards);
+      else surveyList.replaceChildren(...cards);
+      // RTDB breaks timestamp ties by child key. Exclude only the last displayed row.
+      const last=rows.at(-1);
+      surveyCursor=last&&{submittedAt:last.data.submittedAt,key:last.key};
+      surveyMore.hidden=entries.length<=size;
+      surveyRefresh.textContent='새로고침';
+      const count=surveyList.childElementCount;
+      $('surveyStatus').textContent=count?(surveyMore.hidden?'총 '+count+'건':count+'건 표시 중'):'아직 응답이 없습니다.';
+    }catch(e){
+      if(!current())return;
+      if(/permission[ _-]denied/i.test(e.code+' '+e.message)){
+        resetSurvey();
+        $('surveyStatus').textContent='설문 열람 권한을 확인해 주세요.';
+      }else $('surveyStatus').textContent='응답을 불러오지 못했습니다. 다시 시도해 주세요.';
+    }finally{
+      if(current())surveyRefresh.disabled=surveyMore.disabled=false;
+    }
+  }
+  $('surveyLink').onclick=e=>{
+    if(!e.ctrlKey&&!e.shiftKey&&!e.metaKey&&!e.altKey&&$('surveyClose').hidden)loadSurvey();
+  };
+  surveyRefresh.onclick=()=>loadSurvey();
+  surveyMore.onclick=()=>loadSurvey(true);
+  $('surveyClose').onclick=()=>{resetSurvey();surveyRefresh.focus();};
+  window.addEventListener('pagehide',resetSurvey);
   window.addEventListener('sch:content-state',authState);window.addEventListener('online',controls);window.addEventListener('offline',controls);
   window.addEventListener('beforeunload',e=>{if(dirty||unsaved()||saving()||editingReview()){e.preventDefault();e.returnValue='';}});
   api.ready.then(authState);authState();

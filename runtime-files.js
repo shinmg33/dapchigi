@@ -15,6 +15,7 @@ self.SCH_RUNTIME = [
   "cloud-config.js",
   "sync-core.js",
   "cloud-sync.js",
+  "exam-survey.js",
   "theory.html",
   "theory.css",
   "theory.js",
