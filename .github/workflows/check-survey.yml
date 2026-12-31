@@ -1,0 +1,67 @@
+name: Verify exam survey on existing Pages site
+on:
+  push:
+    branches: [check/post-exam-e00ec7c7]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DAPCHIGI_BASE_URL: https://shinmg33.github.io/dapchigi/
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tests
+            vendor
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --no-fund --no-audit
+      - name: Verify release on Pages
+        run: |
+          python3 - <<'PY'
+          import time,pathlib,urllib.request
+          def live(name,i=0):
+              with urllib.request.urlopen('https://shinmg33.github.io/dapchigi/'+name+'?v=d77d87e5a30804d4-'+str(i),timeout=40) as res:return res.read()
+          for i in range(62):
+              try:
+                  if live('version.json',i)==pathlib.Path('version.json').read_bytes():break
+              except OSError:pass
+              time.sleep(6)
+          else:raise ValueError('Waiting for Pages')
+          for name in ['index.html','style.css','vendor/firebase.js','exam-survey.js','cloud-config.js','admin.html','admin.js','offline-data.js','runtime-files.js']:
+              assert live(name)==pathlib.Path(name).read_bytes(),name
+          PY
+      - name: Check public announcement, reopen and private admin screen without a sign-in
+        run: |
+          node - <<'JS'
+          const {chromium}=require('playwright'),assert=require('node:assert/strict'),base=process.env.DAPCHIGI_BASE_URL;
+          (async()=>{
+            const browser=await chromium.launch({channel:'chrome',headless:true});
+            try{
+              const p=await browser.newPage({serviceWorkers:'block',viewport:{width:390,height:844}});
+              p.setDefaultTimeout(15000);
+              await p.goto(base,{waitUntil:'domcontentloaded'});
+              const modal=p.locator('#examSurvey');
+              await modal.waitFor();
+              assert.equal(await modal.locator('textarea').count(),2);
+              assert.equal(await p.locator('#examSurveyTitle').innerText(),'시험 수고하셨습니다!');
+              assert.equal(await p.locator('#surveySend').innerText(),'Google로 로그인');
+              assert.equal(await p.evaluate(()=>typeof firebase.database().ref('examSurvey2026').orderByChild('submittedAt').endBefore),'function');
+              await p.locator('#surveyLater').click();
+              await p.locator('#openAccount').click();
+              await p.locator('#surveyOpen').click();
+              await modal.waitFor();
+              await p.goto(base+'admin.html#adminSurvey',{waitUntil:'domcontentloaded'});
+              assert.equal(await p.locator('#adminSurvey').count(),1);
+              assert.ok(!await p.locator('#adminSurvey').isVisible());
+              assert.equal(await p.locator('#surveyResponses article').count(),0);
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+      - name: Verify the released form using only simulated responses
+        run: node tests/browser-exam-survey.cjs
